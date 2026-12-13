@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.149.0",
+  "release": "0.150.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -45491,6 +45491,379 @@
         "crocetti-rubini-meeus-identidade-2008"
       ],
       "operationalization": "Comparar duas anotações autorais sobre a mesma escolha, distinguindo manutenção, alternativa apenas considerada e substituição declarada, e preservando seu intervalo."
+    },
+    {
+      "id": "obo-mfoem-000002",
+      "kind": "construto",
+      "label": "Formação situada de uma avaliação afetiva",
+      "definition": "Processo de formar uma avaliação de um acontecimento com relevância afetiva. A ficha distingue a sequência de avaliação do julgamento resultante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000007",
+      "kind": "faceta",
+      "label": "Disposição momentânea para agir durante uma emoção",
+      "definition": "Prontidão para determinada ação associada à ocasião emocional. A disposição proposta e o comportamento realizado têm registros distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000009",
+      "kind": "faceta",
+      "label": "Raiva em uma ocasião no MFOEM",
+      "definition": "Estado desagradável associado a ativação e antagonismo em uma situação. A ocorrência, a ação pensada e a ação que aconteceu exigem descrições distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000011",
+      "kind": "faceta",
+      "label": "Irritação referida a um episódio",
+      "definition": "Estado desagradável delimitado a um incômodo. No recorte do MFOEM, apresenta intensidade inferior à raiva e tem menor associação com a atribuição de culpa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000018",
+      "kind": "faceta",
+      "label": "Desprezo diante de avaliação interpessoal",
+      "definition": "Estado afetivo associado à avaliação desfavorável de uma pessoa ou de uma ação, com possível referência a uma norma de convivência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000025",
+      "kind": "faceta",
+      "label": "Ciúme diante de ameaça percebida a um vínculo",
+      "definition": "Estado afetivo em uma ocasião na qual a pessoa percebe que outra relação poderia ameaçar um vínculo valorizado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000026",
+      "kind": "faceta",
+      "label": "Medo ligado a uma ameaça percebida",
+      "definition": "Estado aversivo centrado em possível ameaça, com disposição a se retirar ou interromper a exposição em algumas situações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000028",
+      "kind": "faceta",
+      "label": "Ansiedade referida a uma ameaça distante",
+      "definition": "Estado desagradável referido a uma ameaça prospectiva. As informações sobre sua distância e ocorrência podem ser imprecisas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000032",
+      "kind": "faceta",
+      "label": "Surpresa em encontro com o inesperado",
+      "definition": "Estado desencadeado por acontecimento que contraria uma expectativa. A valência pode variar conforme a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000033",
+      "kind": "faceta",
+      "label": "Interesse afetivo no encontro com um conteúdo",
+      "definition": "Estado de envolvimento com conteúdo que suscita exploração ou aprendizagem, circunscrito à ocasião descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000034",
+      "kind": "faceta",
+      "label": "Alegria referida a avanço percebido em uma meta",
+      "definition": "Estado agradável associado a progresso percebido em uma meta importante, inclusive quando o avanço supera a expectativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000042",
+      "kind": "construto",
+      "label": "Felicidade referida a experiência favorável no MFOEM",
+      "definition": "Categoria afetiva geral para reação positiva atribuída a uma experiência. A alegria ligada ao avanço de meta é uma forma mais específica nessa ontologia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000047",
+      "kind": "faceta",
+      "label": "Contentamento em uma ocasião no MFOEM",
+      "definition": "Estado agradável de intensidade mais branda no recorte do MFOEM. Pode ocorrer com pouca disposição para alterar o que está acontecendo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000056",
+      "kind": "faceta",
+      "label": "Tristeza ligada a perda ou insucesso percebido",
+      "definition": "Estado desagradável referido a um acontecimento avaliado como perda ou insucesso. O referente é parte da descrição da ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000085",
+      "kind": "faceta",
+      "label": "Avaliação da desejabilidade de consequências previstas",
+      "definition": "Apreciação sobre quão bem-vindos seriam os possíveis efeitos futuros de um acontecimento, separada da avaliação da chance desses efeitos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000201",
+      "kind": "faceta",
+      "label": "Humor festivo percebido em um período",
+      "definition": "Tom afetivo de diversão ou disposição festiva descrito ao longo de uma janela, sem objeto único obrigatório.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000218",
+      "kind": "faceta",
+      "label": "Desfrute referido à experiência em curso",
+      "definition": "Estado afetivo agradável cujo referente é uma experiência enquanto ela está acontecendo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs150-episodio-incomodo-e-resposta-possivel",
+      "kind": "indicador",
+      "label": "Incômodo situado e resposta considerada",
+      "definition": "Identificar o incômodo de uma ocasião comum e distinguir sensação relatada, resposta considerada e resposta que ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Identificar o incômodo de uma ocasião comum e distinguir sensação relatada, resposta considerada e resposta que ocorreu."
+    },
+    {
+      "id": "hirs150-avaliacao-de-ato-e-evidencia-em-cena",
+      "kind": "indicador",
+      "label": "Ato avaliado e informação disponível na cena",
+      "definition": "Registrar o ato mostrado numa cena fictícia, a norma de convivência em questão e qual parte da avaliação a pessoa estendeu ao personagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar o ato mostrado numa cena fictícia, a norma de convivência em questão e qual parte da avaliação a pessoa estendeu ao personagem."
+    },
+    {
+      "id": "hirs150-ameaca-percebida-e-fatos-do-vinculo",
+      "kind": "indicador",
+      "label": "Ameaça percebida ao vínculo e fatos da cena",
+      "definition": "Numa situação fictícia, anotar a mudança observável numa interação e o que o personagem interpreta como ameaça ao vínculo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Numa situação fictícia, anotar a mudança observável numa interação e o que o personagem interpreta como ameaça ao vínculo."
+    },
+    {
+      "id": "hirs150-ameaca-presente-e-acao-considerada",
+      "kind": "indicador",
+      "label": "Ameaça percebida na cena e ação considerada",
+      "definition": "Numa cena fictícia neutra, registrar a pista apontada como ameaça presente, a reação descrita e a opção considerada pelo personagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Numa cena fictícia neutra, registrar a pista apontada como ameaça presente, a reação descrita e a opção considerada pelo personagem."
+    },
+    {
+      "id": "hirs150-previsao-desfavoravel-e-horizonte-de-tempo",
+      "kind": "indicador",
+      "label": "Previsão desfavorável e horizonte atribuído",
+      "definition": "Registrar qual consequência futura preocupa um personagem fictício, quando ela poderia ocorrer e o que permanece desconhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar qual consequência futura preocupa um personagem fictício, quando ela poderia ocorrer e o que permanece desconhecido."
+    },
+    {
+      "id": "hirs150-expectativa-documentada-e-desfecho-divergente",
+      "kind": "indicador",
+      "label": "Expectativa anterior e acontecimento divergente",
+      "definition": "Comparar previsão escrita e acontecimento registrado, guardando a diferença e eventual valência declarada em campos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Comparar previsão escrita e acontecimento registrado, guardando a diferença e eventual valência declarada em campos separados."
+    },
+    {
+      "id": "hirs150-elemento-engajador-e-proxima-exploracao",
+      "kind": "indicador",
+      "label": "Elemento que motivou continuar explorando",
+      "definition": "Registrar o elemento específico de um conteúdo que despertou interesse e o próximo passo exploratório pretendido ou realizado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar o elemento específico de um conteúdo que despertou interesse e o próximo passo exploratório pretendido ou realizado."
+    },
+    {
+      "id": "hirs150-avanco-percebido-e-expectativa-anterior",
+      "kind": "indicador",
+      "label": "Avanço percebido e expectativa anterior",
+      "definition": "Registrar a meta em andamento, o avanço que a pessoa considerou favorável e a expectativa anterior somente se estiver disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar a meta em andamento, o avanço que a pessoa considerou favorável e a expectativa anterior somente se estiver disponível."
+    },
+    {
+      "id": "hirs150-contentamento-e-manutencao-da-situacao",
+      "kind": "indicador",
+      "label": "Contentamento e disposição de manter a situação",
+      "definition": "Descrever a situação que a pessoa considerou agradável, a preferência declarada de continuar ou mudar e o momento do relato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrever a situação que a pessoa considerou agradável, a preferência declarada de continuar ou mudar e o momento do relato."
+    },
+    {
+      "id": "hirs150-referente-de-perda-e-reacao-relatada",
+      "kind": "indicador",
+      "label": "Perda ou insucesso referido em um episódio",
+      "definition": "Identificar o resultado indisponível ou perdido num episódio de baixo risco, registrar eventual tristeza relatada e deixar em aberto diferentes reações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Identificar o resultado indisponível ou perdido num episódio de baixo risco, registrar eventual tristeza relatada e deixar em aberto diferentes reações."
+    },
+    {
+      "id": "hirs150-efeito-antecipado-e-desejabilidade-declarada",
+      "kind": "indicador",
+      "label": "Efeito previsto e desejabilidade declarada",
+      "definition": "Para dois efeitos futuros imaginados, anotar qual seria desejável, qual parece mais provável e se essas avaliações diferem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Para dois efeitos futuros imaginados, anotar qual seria desejável, qual parece mais provável e se essas avaliações diferem."
+    },
+    {
+      "id": "hirs150-humor-em-duas-ocasioes-e-eventos-associados",
+      "kind": "indicador",
+      "label": "Tom festivo relatado em dois momentos",
+      "definition": "Registrar a presença ou ausência declarada de disposição festiva em dois momentos da janela e eventual acontecimento associado em cada um.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar a presença ou ausência declarada de disposição festiva em dois momentos da janela e eventual acontecimento associado em cada um."
+    },
+    {
+      "id": "hirs150-parte-agradavel-durante-experiencia",
+      "kind": "indicador",
+      "label": "Parte agradável da experiência em curso",
+      "definition": "Registrar qual componente da atividade ficou agradável durante a execução e em que passo apareceu, distinguindo avaliação posterior quando disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar qual componente da atividade ficou agradável durante a execução e em que passo apareceu, distinguindo avaliação posterior quando disponível."
     }
   ],
   "relations": [
@@ -101010,6 +101383,543 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "crocetti-rubini-meeus-identidade-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000002",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000007",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000009",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000011",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000011",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000197",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000018",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000018",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-desprezo-referido-a-acao-alheia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000025",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000026",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000028",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000028",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000171",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000032",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000032",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-epistemica-surpresa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000033",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000033",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-epistemica-curiosidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000034",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000042",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000042",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000047",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000042",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000047",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-contentamento-apos-exito",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000056",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000056",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-tristeza-apos-desfecho-de-realizacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31",
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000085",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000226",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000201",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000193",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000201",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000198",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000218",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-episodio-incomodo-e-resposta-possivel",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000011",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-avaliacao-de-ato-e-evidencia-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000018",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-ameaca-percebida-e-fatos-do-vinculo",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000025",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-ameaca-presente-e-acao-considerada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000026",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-previsao-desfavoravel-e-horizonte-de-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000028",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-expectativa-documentada-e-desfecho-divergente",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000032",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-elemento-engajador-e-proxima-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000033",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-avanco-percebido-e-expectativa-anterior",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000034",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-contentamento-e-manutencao-da-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000047",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-referente-de-perda-e-reacao-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000056",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-efeito-antecipado-e-desejabilidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000085",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-humor-em-duas-ocasioes-e-eventos-associados",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000201",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs150-parte-agradavel-durante-experiencia",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000218",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
       ]
     }
   ],

@@ -1,6 +1,6 @@
 {
-  "version": "1.55.0",
-  "ontology_release": "0.149.0",
+  "version": "1.56.0",
+  "ontology_release": "0.150.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7465,6 +7465,84 @@
       "context": "Revisão voluntária de registros referentes à mesma escolha e ao mesmo domínio.",
       "window": "Intervalo entre as duas anotações identificadas. Sem segunda anotação, registrar indisponibilidade.",
       "limitation": "As duas anotações podem compartilhar fonte e enquadramento. Ausência de anotação não demonstra ausência de mudança."
+    },
+    "hirs150-episodio-incomodo-e-resposta-possivel": {
+      "method": "Autorreflexão voluntária após uma interrupção leve.",
+      "context": "Tarefa cotidiana interrompida, sem expor outras pessoas.",
+      "window": "Da interrupção à resposta imediata ou à ausência dela.",
+      "limitation": "A origem da irritação e sua frequência em outras ocasiões permanecem indeterminadas."
+    },
+    "hirs150-avaliacao-de-ato-e-evidencia-em-cena": {
+      "method": "Análise descritiva de cena fictícia, com norma e avaliação separadas.",
+      "context": "Uma situação imaginária de convivência, sem relato de conflito real.",
+      "window": "Da leitura da cena à avaliação descrita.",
+      "limitation": "A observação diz respeito a uma interpretação da cena. Não identifica emoção por expressão facial."
+    },
+    "hirs150-ameaca-percebida-e-fatos-do-vinculo": {
+      "method": "Análise descritiva de cena ficcional com possibilidade de indicar ambiguidade.",
+      "context": "Cena de baixa intensidade sobre duas amizades fictícias.",
+      "window": "Da mudança na interação à interpretação apresentada.",
+      "limitation": "A interpretação pode ter explicações alternativas. Não diagnostica ciúme ou infere intenção de outra pessoa."
+    },
+    "hirs150-ameaca-presente-e-acao-considerada": {
+      "method": "Análise de cena e declaração do que está disponível na descrição.",
+      "context": "Cenário fictício de aviso inesperado, sem solicitação de exposição.",
+      "window": "Da percepção da pista à ação pensada ou à pausa.",
+      "limitation": "A pista pode ter outros significados. O registro não valida perigo objetivo ou resposta de medo clínica."
+    },
+    "hirs150-previsao-desfavoravel-e-horizonte-de-tempo": {
+      "method": "Autorreflexão sobre cenário ficcional com referência temporal.",
+      "context": "Uma entrega futura de resultado incerto e de baixo risco.",
+      "window": "Até a previsão inicial, antes de informação posterior.",
+      "limitation": "Horizonte e incerteza percebidos não fornecem diagnóstico ou probabilidade objetiva."
+    },
+    "hirs150-expectativa-documentada-e-desfecho-divergente": {
+      "method": "Observação de anotações autorais e declaração facultativa da reação.",
+      "context": "Atividade comum com previsão e evento verificável.",
+      "window": "Da previsão ao primeiro relato posterior ao acontecimento.",
+      "limitation": "A divergência entre registros não identifica uma emoção quando a pessoa não relata o que sentiu."
+    },
+    "hirs150-elemento-engajador-e-proxima-exploracao": {
+      "method": "Autorreflexão situada com distinção entre plano e ação.",
+      "context": "Leitura, estudo livre ou criação escolhidos voluntariamente.",
+      "window": "Do primeiro contato à escolha de continuar ou parar.",
+      "limitation": "O episódio não estabelece preferência duradoura ou eficácia da aprendizagem."
+    },
+    "hirs150-avanco-percebido-e-expectativa-anterior": {
+      "method": "Registro voluntário de progresso percebido e seu referente.",
+      "context": "Projeto simples, com unidade escolhida e nenhuma meta de desempenho imposta.",
+      "window": "Da comparação com o marco anterior até a reação relatada.",
+      "limitation": "Progresso percebido e progresso medido com critério explícito são dados diferentes."
+    },
+    "hirs150-contentamento-e-manutencao-da-situacao": {
+      "method": "Diário reflexivo referente a um acontecimento neutro.",
+      "context": "Intervalo de descanso ou lazer escolhido, com privacidade.",
+      "window": "Da experiência até o relato breve de sua continuidade ou encerramento.",
+      "limitation": "Duração, cansaço ou outras obrigações podem influir na decisão de permanecer."
+    },
+    "hirs150-referente-de-perda-e-reacao-relatada": {
+      "method": "Descrição voluntária de episódio leve ou fictício.",
+      "context": "Pode usar o fim de uma atividade recreativa e omitir o assunto.",
+      "window": "Do acontecimento ao primeiro relato que a pessoa deseja guardar.",
+      "limitation": "A ausência de relato não demonstra ausência de tristeza ou risco clínico."
+    },
+    "hirs150-efeito-antecipado-e-desejabilidade-declarada": {
+      "method": "Escolha declarada em cenário com condições explícitas.",
+      "context": "Consequências fictícias de reorganizar uma atividade simples.",
+      "window": "Antes de conhecer os efeitos ocorridos.",
+      "limitation": "Preferência declarada e chance subjetiva são registros distintos. Nenhuma delas fornece frequência observada."
+    },
+    "hirs150-humor-em-duas-ocasioes-e-eventos-associados": {
+      "method": "Autorrelato breve em duas janelas, sem somar escores.",
+      "context": "Situações comuns sem pedido de alteração de humor.",
+      "window": "Duas ocasiões com datas e intervalos declarados.",
+      "limitation": "Relatos da mesma pessoa podem compartilhar contexto e viés. Duas ocasiões não confirmam padrão duradouro."
+    },
+    "hirs150-parte-agradavel-durante-experiencia": {
+      "method": "Observação declarada de atividade própria durante ou logo após o trecho.",
+      "context": "Experiência de lazer voluntária, sem anexar material de terceiros.",
+      "window": "Do trecho recordado à anotação da avaliação naquela etapa.",
+      "limitation": "Uma experiência agradável não determina preferência geral nem benefício psicológico."
     }
   }
 }

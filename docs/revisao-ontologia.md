@@ -783,3 +783,21 @@ A fonte primária estudou adolescentes. As atividades originais servem a
 registros descritivos localizados e preservam os bloqueios instrumentais.
 [Crocetti et al., 2008](https://doi.org/10.1016/j.adolescence.2007.09.002) ·
 [Folha de curadoria](../catalog/sources/hio-inferencia-tempo-e-compromisso.tsv)
+
+### Atlas 0.150.0. Referentes de episódios afetivos
+
+O lote incorpora 17 classes da edição MFOEM já identificada, com a
+classe de origem e o pai publicados na folha de curadoria. A hierarquia
+do Atlas conserva distinções entre humor na janela, emoção situada,
+disposição para agir e avaliação. São 13 operações próprias de registro
+com origem, método, contexto, janela e limitações. O recorte de raiva
+e a disposição para agir ficam como fichas conceituais.
+[Emotion Ontology](https://purl.obolibrary.org/obo/mfoem.owl) ·
+[Folha de curadoria](../catalog/sources/hio-mfoem-afetos-e-referentes.tsv)
+
+Cinco roteiros originais separam incômodo e resposta, expectativa escrita
+e desfecho registrado, interesse e exploração, desejabilidade e chance
+percebida, além de experiência agradável e avaliação posterior. O registro
+da diferença entre previsão e desfecho preserva a reação como declaração
+facultativa. As atividades mantêm o consentimento e evitam inferência
+automática de emoção a partir de comportamento ou expressão facial.

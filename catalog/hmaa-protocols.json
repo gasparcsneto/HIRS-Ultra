@@ -1,5 +1,5 @@
 {
-  "version": "1.65.0",
+  "version": "1.66.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -20723,6 +20723,231 @@
               "id": "qualificar",
               "prompt": "A segunda anotação documenta mudança, apenas consideração ou continuidade? O que ficou indeterminado?",
               "observable": "Situação documentada e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_incomodo_e_efeito_na_atividade",
+      "title": "Distinguir incômodo e resposta numa tarefa comum",
+      "instruction": "Use uma interrupção leve de uma tarefa cotidiana ou imagine uma. É suficiente escrever que tipo de tarefa foi. Descreva o que sentiu, se desejar, e o que aconteceu.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar referente, experiência declarada e ação em campos distintos.",
+        "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+        "limitation": "A origem da irritação e sua frequência em outras ocasiões permanecem indeterminadas.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Distinguir incômodo e resposta numa tarefa comum» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs150-episodio-incomodo-e-resposta-possivel",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs150-episodio-incomodo-e-resposta-possivel, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que interrompeu a tarefa? O caso foi ocorrido ou imaginado?",
+              "observable": "Situação e origem declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve um incômodo que deseja registrar? Pode indicar que não houve ou omitir.",
+              "observable": "Incômodo declarado ou campo omitido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que pensou fazer e o que fez naquele momento, se fez algo?",
+              "observable": "Resposta pensada e resposta relatada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conferir_desfecho_com_previsao_escrita",
+      "title": "Comparar uma previsão anotada com o acontecimento",
+      "instruction": "Escolha uma previsão neutra anotada antes de uma atividade comum. Compare-a com o desfecho que foi registrado. Se quiser, descreva sua reação separadamente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o contraste documental da experiência que a pessoa declara ter sentido.",
+        "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+        "limitation": "A divergência entre registros não identifica uma emoção quando a pessoa não relata o que sentiu.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Comparar uma previsão anotada com o acontecimento» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs150-expectativa-documentada-e-desfecho-divergente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs150-expectativa-documentada-e-desfecho-divergente, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "A previsão foi anotada antes do acontecimento? Pode omitir o conteúdo específico.",
+              "observable": "Procedência e ordem temporal"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte do registro do acontecimento coincide com a previsão e que parte diverge?",
+              "observable": "Concordância e divergência registradas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Deseja registrar uma reação a essa diferença? É possível deixar a reação em aberto.",
+              "observable": "Valência declarada ou omissão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_interesse_em_conteudo_cotidiano",
+      "title": "Descrever o ponto em que um conteúdo despertou interesse",
+      "instruction": "Pense em uma explicação, leitura ou demonstração que encontrou por escolha própria. Descreva apenas o tipo de conteúdo e o elemento que levou você a continuar, se aconteceu.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar o interesse e a diferença entre planejar e realizar uma exploração.",
+        "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+        "limitation": "O episódio não estabelece preferência duradoura ou eficácia da aprendizagem.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever o ponto em que um conteúdo despertou interesse» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs150-elemento-engajador-e-proxima-exploracao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs150-elemento-engajador-e-proxima-exploracao, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de atividade encontrou o conteúdo?",
+              "observable": "Contexto geral"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual elemento chamou sua atenção a ponto de querer explorar mais?",
+              "observable": "Referente do interesse"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que fez em seguida? Se ficou apenas na intenção, registre isso.",
+              "observable": "Exploração prevista ou realizada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_desejabilidade_e_chance_em_cena",
+      "title": "Comparar efeito desejável e efeito esperado",
+      "instruction": "Considere um exemplo fictício em que mudar a ordem de uma atividade pode reduzir a espera ou exigir mais preparação. Examine cada efeito em separado.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir desejabilidade declarada, chance percebida e informação necessária.",
+        "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+        "limitation": "Preferência declarada e chance subjetiva são registros distintos. Nenhuma delas fornece frequência observada.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Comparar efeito desejável e efeito esperado» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs150-efeito-antecipado-e-desejabilidade-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs150-efeito-antecipado-e-desejabilidade-declarada, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual efeito seria mais desejável para você na cena?",
+              "observable": "Efeito desejado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual efeito parece mais provável com o que está escrito?",
+              "observable": "Efeito mais esperado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação adicional poderia alterar sua preferência ou sua previsão?",
+              "observable": "Condição de revisão declarada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_desfrute_em_etapa_de_lazer",
+      "title": "Descrever uma parte agradável de uma atividade",
+      "instruction": "Escolha um trecho de lazer comum, como escutar música ou arrumar materiais de desenho. Descreva em palavras próprias uma parte agradável se houve uma. Pode omitir qual foi a atividade.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Localizar a experiência agradável na execução e guardar a avaliação posterior separadamente.",
+        "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+        "limitation": "Uma experiência agradável não determina preferência geral nem benefício psicológico.",
+        "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever uma parte agradável de uma atividade» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs150-parte-agradavel-durante-experiencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs150-parte-agradavel-durante-experiencia, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que etapa da atividade você percebeu a parte agradável?",
+              "observable": "Etapa e referente da experiência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que estava acontecendo nesse trecho? Pode omitir detalhes.",
+              "observable": "Condição relatada da ocasião"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Na avaliação depois de terminar, gostou da mesma parte ou de outra? A resposta pode ficar em aberto.",
+              "observable": "Avaliação posterior distinta"
             }
           ]
         }

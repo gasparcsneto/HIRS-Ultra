@@ -12642,6 +12642,201 @@
           "observable": "Situação documentada e lacunas"
         }
       ]
+    },
+    {
+      "id": "separar_incomodo_e_efeito_na_atividade",
+      "title": "Distinguir incômodo e resposta numa tarefa comum",
+      "instruction": "Use uma interrupção leve de uma tarefa cotidiana ou imagine uma. É suficiente escrever que tipo de tarefa foi. Descreva o que sentiu, se desejar, e o que aconteceu.",
+      "purpose": "Registrar referente, experiência declarada e ação em campos distintos.",
+      "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "A origem da irritação e sua frequência em outras ocasiões permanecem indeterminadas.",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs150-episodio-incomodo-e-resposta-possivel",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000011",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Distinguir incômodo e resposta numa tarefa comum» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que interrompeu a tarefa? O caso foi ocorrido ou imaginado?",
+          "observable": "Situação e origem declarada"
+        },
+        {
+          "prompt": "Houve um incômodo que deseja registrar? Pode indicar que não houve ou omitir.",
+          "observable": "Incômodo declarado ou campo omitido"
+        },
+        {
+          "prompt": "O que pensou fazer e o que fez naquele momento, se fez algo?",
+          "observable": "Resposta pensada e resposta relatada"
+        }
+      ]
+    },
+    {
+      "id": "conferir_desfecho_com_previsao_escrita",
+      "title": "Comparar uma previsão anotada com o acontecimento",
+      "instruction": "Escolha uma previsão neutra anotada antes de uma atividade comum. Compare-a com o desfecho que foi registrado. Se quiser, descreva sua reação separadamente.",
+      "purpose": "Separar o contraste documental da experiência que a pessoa declara ter sentido.",
+      "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "observacao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "A divergência entre registros não identifica uma emoção quando a pessoa não relata o que sentiu.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs150-expectativa-documentada-e-desfecho-divergente",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000032",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Comparar uma previsão anotada com o acontecimento» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "A previsão foi anotada antes do acontecimento? Pode omitir o conteúdo específico.",
+          "observable": "Procedência e ordem temporal"
+        },
+        {
+          "prompt": "Que parte do registro do acontecimento coincide com a previsão e que parte diverge?",
+          "observable": "Concordância e divergência registradas"
+        },
+        {
+          "prompt": "Deseja registrar uma reação a essa diferença? É possível deixar a reação em aberto.",
+          "observable": "Valência declarada ou omissão"
+        }
+      ]
+    },
+    {
+      "id": "situar_interesse_em_conteudo_cotidiano",
+      "title": "Descrever o ponto em que um conteúdo despertou interesse",
+      "instruction": "Pense em uma explicação, leitura ou demonstração que encontrou por escolha própria. Descreva apenas o tipo de conteúdo e o elemento que levou você a continuar, se aconteceu.",
+      "purpose": "Situar o interesse e a diferença entre planejar e realizar uma exploração.",
+      "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "O episódio não estabelece preferência duradoura ou eficácia da aprendizagem.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs150-elemento-engajador-e-proxima-exploracao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000033",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever o ponto em que um conteúdo despertou interesse» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que tipo de atividade encontrou o conteúdo?",
+          "observable": "Contexto geral"
+        },
+        {
+          "prompt": "Qual elemento chamou sua atenção a ponto de querer explorar mais?",
+          "observable": "Referente do interesse"
+        },
+        {
+          "prompt": "O que fez em seguida? Se ficou apenas na intenção, registre isso.",
+          "observable": "Exploração prevista ou realizada"
+        }
+      ]
+    },
+    {
+      "id": "separar_desejabilidade_e_chance_em_cena",
+      "title": "Comparar efeito desejável e efeito esperado",
+      "instruction": "Considere um exemplo fictício em que mudar a ordem de uma atividade pode reduzir a espera ou exigir mais preparação. Examine cada efeito em separado.",
+      "purpose": "Distinguir desejabilidade declarada, chance percebida e informação necessária.",
+      "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000005",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Preferência declarada e chance subjetiva são registros distintos. Nenhuma delas fornece frequência observada.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs150-efeito-antecipado-e-desejabilidade-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000085",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Comparar efeito desejável e efeito esperado» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual efeito seria mais desejável para você na cena?",
+          "observable": "Efeito desejado"
+        },
+        {
+          "prompt": "Qual efeito parece mais provável com o que está escrito?",
+          "observable": "Efeito mais esperado"
+        },
+        {
+          "prompt": "Que informação adicional poderia alterar sua preferência ou sua previsão?",
+          "observable": "Condição de revisão declarada"
+        }
+      ]
+    },
+    {
+      "id": "situar_desfrute_em_etapa_de_lazer",
+      "title": "Descrever uma parte agradável de uma atividade",
+      "instruction": "Escolha um trecho de lazer comum, como escutar música ou arrumar materiais de desenho. Descreva em palavras próprias uma parte agradável se houve uma. Pode omitir qual foi a atividade.",
+      "purpose": "Localizar a experiência agradável na execução e guardar a avaliação posterior separadamente.",
+      "completion": "Guardar os elementos da comparação que deseja registrar, incluindo omissões ou informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Uma experiência agradável não determina preferência geral nem benefício psicológico.",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs150-parte-agradavel-durante-experiencia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000218",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias da atividade «Descrever uma parte agradável de uma atividade» em armazenamento local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que etapa da atividade você percebeu a parte agradável?",
+          "observable": "Etapa e referente da experiência"
+        },
+        {
+          "prompt": "O que estava acontecendo nesse trecho? Pode omitir detalhes.",
+          "observable": "Condição relatada da ocasião"
+        },
+        {
+          "prompt": "Na avaliação depois de terminar, gostou da mesma parte ou de outra? A resposta pode ficar em aberto.",
+          "observable": "Avaliação posterior distinta"
+        }
+      ]
     }
   ]
 }
