@@ -464,13 +464,18 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
 function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: AtlasObservation) => ReactElement }) {
   const [method, setMethod] = useState('')
   const [context, setContext] = useState('')
+  const [resultKind, setResultKind] = useState('')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
   const invalidPeriod = Boolean(startDate && endDate && startDate > endDate)
+  const storedKinds = new Set(entries.map((entry) => entry.result_kind))
+  const kinds = Object.entries(resultKinds).filter(([kind]) => storedKinds.has(kind))
+  const kindFilter = kinds.length > 1 && storedKinds.has(resultKind) ? resultKind : ''
   const visible = (invalidPeriod ? [] : entries)
     .filter((entry) => {
       const day = entry.observed_at.slice(0, 10)
       return (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context)
+        && (!kindFilter || entry.result_kind === kindFilter)
         && (!startDate || day >= startDate) && (!endDate || day <= endDate)
     })
     .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
@@ -489,6 +494,11 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
         <option value="">Todos os métodos</option>
         {Object.entries(methods).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
       </select></label>
+      {kinds.length > 1 && <label>Tipo de resultado<select value={kindFilter}
+        onChange={(event) => setResultKind(event.target.value)}>
+        <option value="">Todos os tipos</option>
+        {kinds.map(([kind, title]) => <option key={kind} value={kind}>{title}</option>)}
+      </select></label>}
       <label>Contexto do registro<select value={context} onChange={(event) => setContext(event.target.value)}>
         <option value="">Todos os contextos</option>
         {Object.entries(contexts).map(([value, title]) => <option key={value} value={value}>{title}</option>)}

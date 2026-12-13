@@ -146,6 +146,10 @@ contagem mensal dos vínculos cuja data está disponível. Diferentes
 vínculos podem remeter ao mesmo registro. A contagem ajuda a examinar
 a distribuição temporal da investigação e usa somente os dados já
 exibidos na perspectiva temporal.
+Quando há mais de um tipo de resultado, o filtro permite separar
+registros descritivos, experimentos originais e resultados externos
+declarados. Um caderno pode guardar um registro descritivo e um
+experimento. O tipo de resultado complementa a identificação da fonte.
 
 As características com vínculos nos relatórios abrem seu dossiê
 no Atlas. Os links do relatório para o Atlas e o Histórico oferecem

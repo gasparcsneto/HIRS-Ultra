@@ -971,8 +971,33 @@ test('registra detecção visual com marcas de software, consentimento e exclus�
   await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
   await page.getByText('Grafo científico da característica', { exact: true }).click()
   await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  const target = 'hirs24-deteccao-resposta'
+  const diary = crypto.randomUUID()
+  const privateText = 'Anotação sintética reservada para a cronologia.'
+  expect((await request.post('/api/personal/entries', { headers, data: {
+    id: diary, activity_id: 'trajetoria', activity_version: '1.0.0', context: 'estudo', narrative: privateText,
+  } })).status()).toBe(200)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: target, node_version: 1, source_id: diary, method: 'caderno', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+  await page.goto('/#atlas?caracteristica=' + target + '&perspectiva=temporal')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const chronology = page.getByRole('region', { name: 'Temporal', exact: true })
+  const records = chronology.locator('ol.timeline')
+  await expect(records.getByRole('listitem')).toHaveCount(2)
+  await chronology.getByLabel('Método do registro').selectOption('caderno')
+  await chronology.getByLabel('Tipo de resultado').selectOption('experimento_original')
+  await expect(records).toContainText('Experimento original')
+  await expect(records).not.toContainText('Registro descritivo')
+  await expect(chronology.getByRole('status')).toHaveText('1 de 2 vínculos exibidos.')
+  await chronology.getByLabel('Tipo de resultado').selectOption('observacao_descritiva')
+  await expect(records).toContainText('Registro descritivo')
+  await expect(records).not.toContainText('Experimento original')
+  await expect(chronology.getByText(privateText, { exact: true })).toHaveCount(0)
+
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
-  const evidence = await (await request.get('/api/personal/evidence/hirs24-deteccao-resposta')).json()
+  expect((await request.delete('/api/personal/entries/' + diary, { headers })).status()).toBe(204)
+  const evidence = await (await request.get('/api/personal/evidence/' + target)).json()
   expect(evidence.links).toEqual([])
 })
 
