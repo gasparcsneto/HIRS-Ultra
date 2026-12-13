@@ -3022,6 +3022,7 @@ async fn guided_protocol_persists_resumes_records_descriptive_evidence_and_respe
     assert_eq!(
         observed["recorded_protocol"],
         json!({
+            "id": activity,
             "title":"Contrastar ação e interpretação de um episódio",
             "method":"reflexao"
         })

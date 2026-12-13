@@ -172,6 +172,14 @@ passe a outra edição. Registros sem edição de roteiro têm ausência
 explícita. A apresentação exclui os textos associados a esses vínculos e
 as condições de consentimento e exclusão continuam aplicáveis.
 
+Quando há grupos diferentes na cronologia, o filtro de protocolo e
+edição restringe os vínculos pelo identificador público do protocolo,
+a edição da atividade e a versão do roteiro. Registros sem
+correspondência no catálogo formam a opção de protocolo indisponível,
+com as versões guardadas ainda visíveis em cada linha. O filtro pode ser
+combinado com contexto, método e datas. A demonstração de equivalência
+entre medições exige evidência própria.
+
 Uma convergência declarada conta registros distintos vinculados à mesma
 revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.
 A comparabilidade longitudinal e a independência dependem de evidências

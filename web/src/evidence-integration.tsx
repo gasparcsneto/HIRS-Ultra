@@ -48,7 +48,7 @@ export type RecordedProtocolVersions = {
 type AtlasObservation = RecordedProtocolVersions & {
   link_id: string; node: string; revision: number; method: string; direction: string
   context: string | null; observed_at: string; result_kind: string
-  recorded_protocol?: { title: string; method: PlanningMethod }
+  recorded_protocol?: { id: string; title: string; method: PlanningMethod }
 }
 type Graph = {
   version: string; ontology_release: string; root: string; coverage: string[]; inference: string; evaluated_psychometrically: boolean
@@ -497,17 +497,26 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
   const [method, setMethod] = useState('')
   const [context, setContext] = useState('')
   const [resultKind, setResultKind] = useState('')
+  const [protocol, setProtocol] = useState('')
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
   const invalidPeriod = Boolean(startDate && endDate && startDate > endDate)
   const storedKinds = new Set(entries.map((entry) => entry.result_kind))
   const kinds = Object.entries(resultKinds).filter(([kind]) => storedKinds.has(kind))
   const kindFilter = kinds.length > 1 && storedKinds.has(resultKind) ? resultKind : ''
+  const protocolKey = (entry: AtlasObservation) => entry.recorded_protocol?.id
+    ? JSON.stringify([entry.recorded_protocol.id, entry.activity_version, entry.protocol_guide_version]) : 'ausente'
+  const protocols = new Map(entries.map((entry) => [
+    protocolKey(entry), entry.recorded_protocol?.id
+      ? `${entry.recorded_protocol.title} · ${observationVersions(entry)}` : 'Protocolo identificado indisponível',
+  ]))
+  const protocolFilter = protocols.size > 1 && protocols.has(protocol) ? protocol : ''
   const visible = (invalidPeriod ? [] : entries)
     .filter((entry) => {
       const day = entry.observed_at.slice(0, 10)
       return (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context)
         && (!kindFilter || entry.result_kind === kindFilter)
+        && (!protocolFilter || protocolKey(entry) === protocolFilter)
         && (!startDate || day >= startDate) && (!endDate || day <= endDate)
     })
     .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
@@ -530,6 +539,11 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
         onChange={(event) => setResultKind(event.target.value)}>
         <option value="">Todos os tipos</option>
         {kinds.map(([kind, title]) => <option key={kind} value={kind}>{title}</option>)}
+      </select></label>}
+      {protocols.size > 1 && <label>Protocolo e edição<select value={protocolFilter}
+        onChange={(event) => setProtocol(event.target.value)}>
+        <option value="">Todos os protocolos</option>
+        {[...protocols].map(([key, title]) => <option key={key} value={key}>{title}</option>)}
       </select></label>}
       <label>Contexto do registro<select value={context} onChange={(event) => setContext(event.target.value)}>
         <option value="">Todos os contextos</option>

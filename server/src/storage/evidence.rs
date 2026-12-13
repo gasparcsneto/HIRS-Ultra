@@ -405,6 +405,7 @@ fn current_links<'a>(
 
 #[derive(Serialize)]
 struct RecordedProtocol {
+    id: &'static str,
     title: &'static str,
     method: crate::research::hmaa::Method,
 }
@@ -541,6 +542,7 @@ fn atlas_evidence(
                         protocol.execution.version,
                     )
                     .then_some(RecordedProtocol {
+                        id: activity.id,
                         title: activity.title,
                         method: activity.method,
                     })
