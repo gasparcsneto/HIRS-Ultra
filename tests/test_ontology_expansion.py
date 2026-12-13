@@ -2805,6 +2805,36 @@ class OntologyExpansionTest(unittest.TestCase):
              "obo-mf-2025-07-08", "ocde-piaac-c2-2021-problema"},
         )
 
+    def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sources = review.load(catalog / "sources/hio-digcomp30-fontes.json")
+        sheet = catalog / "sources/hio-digcomp30-competencias-e-observaveis.tsv"
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        classified = classes.overrides(sheet)
+        before, _, old_links = current_graph(base)
+        after, parents, links = current_graph(release)
+        self.assertEqual({key: after[key] for key in before}, before)
+        self.assertEqual({key: links[key] for key in old_links}, old_links)
+        areas = {row["id"] for row in batch["nodes"] if row["kind"] == "subdominio"}
+        features = {row["id"] for row in batch["nodes"] if row["kind"] == "faceta"}
+        indicators = {row["id"] for row in batch["nodes"] if row["kind"] == "indicador"}
+        self.assertEqual((len(areas), len(features), len(indicators)), (5, 21, 21))
+        self.assertTrue(all(parents[area] == {"macro-48"} for area in areas))
+        self.assertEqual(sorted(sum(area in parents[feature] for feature in features) for area in areas),
+                         [3, 4, 4, 4, 6])
+        self.assertTrue(all(classified[key] == (1, "agrupamento") for key in features | areas))
+        self.assertEqual(set().union(*(links[key].keys() for key in features)), indicators)
+        source_id = sources[0]["id"]
+        for feature in features:
+            self.assertEqual(len(links[feature]), 1)
+            self.assertEqual(list(links[feature].values()), [{source_id}])
+        self.assertIn("10.2760/0001149", sources[0]["citation"])
+        self.assertIn("CC BY 4.0", sources[0]["citation"])
+
     def test_motivated_reasoning_observations_preserve_the_existing_goals(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-motivated-reasoning-operations-batch.json")

@@ -1,6 +1,6 @@
 {
-  "version": "1.69.0",
-  "ontology_release": "0.163.0",
+  "version": "1.70.0",
+  "ontology_release": "0.164.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8077,6 +8077,132 @@
       "context": "Produção vocal própria e voluntária, sem gravação.",
       "window": "Do início da oportunidade à tentativa ou recusa.",
       "limitation": "O resultado descreve uma ocorrência autoobservada. Língua, condições de voz e acesso de quem participa limitam comparações. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-busca-filtragem-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Catálogo fictício com objetivo de busca e critério de pertinência declarados.",
+      "window": "Da primeira consulta ao primeiro ajuste.",
+      "limitation": "A qualidade do acervo e a linguagem disponível afetam os resultados. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-avaliacao-informacao-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Resumo e fonte com datas identificáveis, em material fictício.",
+      "window": "Da leitura da afirmação à inspeção da passagem.",
+      "limitation": "A concordância documental é específica do material mostrado. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-gestao-informacao-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Conjunto local simulado de arquivos com nomes curtos e duas categorias.",
+      "window": "Da decisão de organização à tentativa de recuperação.",
+      "limitation": "Familiaridade com nomes de arquivo pode contribuir. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-interacao-contextual-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Dois canais hipotéticos com condições de acesso explicitadas.",
+      "window": "Antes do envio, em cenário hipotético.",
+      "limitation": "A escolha descreve o cenário apresentado e não inclui envio externo. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-compartilhamento-responsavel-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Partilha simulada com papéis e finalidades declarados, sem realizar envio.",
+      "window": "Antes da decisão de partilha fictícia.",
+      "limitation": "Permissão para uma finalidade não estabelece permissão para outras. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-participacao-civica-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Aviso fictício de consulta comunitária, anterior a qualquer ação real.",
+      "window": "Antes da consulta ou participação.",
+      "limitation": "A resposta não representa um parecer jurídico ou exercício real de um direito. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-colaboracao-digital-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Quadro de tarefas fictício, com duas versões e autoria possivelmente incompleta.",
+      "window": "Entre duas versões disponibilizadas.",
+      "limitation": "A atribuição depende de um histórico suficiente para identificar a contribuição. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-conduta-digital-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Duas audiências hipotéticas com condições de comunicação diferentes.",
+      "window": "Da leitura à produção da variante.",
+      "limitation": "Adequação do texto depende do contexto e não permite inferir a disposição pessoal. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-identidade-digital-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Perfil fictício e regras simuladas de acesso, sem consulta de contas.",
+      "window": "Durante leitura das duas regras.",
+      "limitation": "Visibilidade real exigiria verificação do serviço, sem consultar perfis de pessoas. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-desenvolvimento-conteudo-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Nota digital original e neutra, escrita e revista no laboratório.",
+      "window": "Entre duas versões escritas localmente.",
+      "limitation": "Legibilidade declarada não substitui uma avaliação de acessibilidade. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-integracao-conteudo-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Aviso local elaborado com dois bilhetes fictícios.",
+      "window": "Da leitura dos bilhetes à revisão do aviso.",
+      "limitation": "Marcação de origem não demonstra originalidade jurídica. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-direitos-licencas-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Material fictício com uma finalidade expressamente permitida e outra em aberto.",
+      "window": "Antes de reutilização simulada.",
+      "limitation": "A aplicação depende do texto integral da licença e do contexto jurídico. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-pensamento-computacional-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Ordenação simples de números fictícios, sem dados ou serviços externos.",
+      "window": "Da primeira regra ao segundo caso.",
+      "limitation": "Desempenho depende da formulação, da linguagem e do material usado. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-protecao-dispositivos-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Cenário hipotético de perda de um dispositivo, sem ação de segurança real.",
+      "window": "Antes de qualquer ação em dispositivo real.",
+      "limitation": "O cenário registra uma justificativa e não demonstra eficácia de proteção. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-dados-privacidade-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Formulário fictício de reserva, com nomes de campos e sem valores pessoais.",
+      "window": "Antes de preenchimento.",
+      "limitation": "A necessidade declarada depende da finalidade e do desenho do serviço. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-bem-estar-digital-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Uso digital individual voluntário, com possibilidade de pausa sem interferir na rotina.",
+      "window": "Durante um intervalo de uso delimitado.",
+      "limitation": "Uma pausa não permite interpretar bem-estar, dependência ou efeito clínico. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-impactos-ambientais-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Dispositivo fictício com problema de funcionamento, antes de qualquer intervenção.",
+      "window": "Na decisão simulada.",
+      "limitation": "O registro não estima o impacto do ciclo de vida ou o custo ambiental das alternativas. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-problemas-tecnicos-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Interface hipotética com diferença de comportamento entre duas telas.",
+      "window": "Do primeiro relato à especificação da condição.",
+      "limitation": "Uma descrição reproduzível não determina causa técnica. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-necessidades-respostas-digitais-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Dois avisos fictícios com apresentações distintas, sob uma necessidade especificada.",
+      "window": "Da identificação da necessidade à escolha.",
+      "limitation": "Preferência declarada e acessibilidade efetiva precisam de investigação própria. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-solucoes-criativas-digitais-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Processo fictício de organização de avisos, antes de testar opções.",
+      "window": "Antes da experimentação dos arranjos.",
+      "limitation": "Uma proposta diferente não demonstra novidade geral nem superioridade. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs164-necessidades-aprendizagem-digital-registro": {
+      "method": "Registro descritivo de uma operação ou decisão digital em material original e sem dados pessoais.",
+      "context": "Operação digital neutra já realizada ou demonstrada, sem coleta de credenciais.",
+      "window": "Da ocorrência retrospectiva ao plano de verificação.",
+      "limitation": "A confiança e a execução observada podem divergir. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

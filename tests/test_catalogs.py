@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 550)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 486)
+        self.assertEqual(len({row["id"] for row in protocols}), 560)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 496)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 234, 3: 166, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 240, 3: 170, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,16 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs164-busca-filtragem-registro",
+            "hirs164-avaliacao-informacao-registro",
+            "hirs164-gestao-informacao-registro",
+            "hirs164-compartilhamento-responsavel-registro",
+            "hirs164-colaboracao-digital-registro",
+            "hirs164-identidade-digital-registro",
+            "hirs164-integracao-conteudo-registro",
+            "hirs164-direitos-licencas-registro",
+            "hirs164-dados-privacidade-registro",
+            "hirs164-necessidades-respostas-digitais-registro",
             "hirs163-unidade-conservada-em-calculo",
             "hirs163-interpretacao-de-notacao-antes-de-calcular",
             "hirs163-pistas-de-separacao-sonora",

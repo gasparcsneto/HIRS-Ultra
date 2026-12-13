@@ -15255,6 +15255,396 @@
           "observable": "Interrupção ou limite de observação"
         }
       ]
+    },
+    {
+      "id": "ajustar_consulta_apos_resultado_de_exemplo",
+      "title": "Ajustar uma consulta após ver resultados de exemplo",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Em um catálogo de exemplo, guardar a expressão de busca inicial, o termo ou filtro revisado, e a razão da revisão. Você pode omitir uma resposta.",
+      "purpose": "Mudança entre duas consultas, registrada em relação a uma necessidade e um resultado anterior.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-informacao",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "A qualidade do acervo e a linguagem disponível afetam os resultados.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-busca-filtragem-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-busca-filtragem",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Ajustar uma consulta após ver resultados de exemplo». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que informação você procuraria em um catálogo fictício de oficinas gratuitas?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Qual termo inicial e que termo ou filtro acrescentaria se os resultados incluíssem apenas oficinas pagas?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que resultado esperaria obter e como identificaria uma busca ainda ambígua?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "conferir_passagem_para_afirmacao_virtual",
+      "title": "Conferir uma passagem para sustentar uma afirmação",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Comparar um resumo fictício com um documento datado. Registrar qual passagem sustenta, contradiz ou deixa sem apoio uma afirmação delimitada. Você pode omitir uma resposta.",
+      "purpose": "Vínculo verificável entre uma afirmação delimitada, um trecho consultado e a data ou edição do documento.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-informacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "A concordância documental é específica do material mostrado.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-avaliacao-informacao-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-avaliacao-informacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Conferir uma passagem para sustentar uma afirmação». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Considere o resumo «A biblioteca abre aos sábados desde junho». Em um aviso hipotético, lê-se «Horário aos sábados a partir de 13 de julho». Qual é a afirmação a conferir?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Que parte do aviso sustenta ou contradiz o resumo?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que referência, data ou trecho faltaria para ampliar a conclusão?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "organizar_tres_arquivos_ficticios",
+      "title": "Organizar três arquivos fictícios para reencontrar um",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Usar três nomes fictícios de arquivos. Registrar como agrupou os arquivos, qual regra permite encontrar um deles e se o nome escolhido é ambíguo. Você pode omitir uma resposta.",
+      "purpose": "Tentativa registrada de recuperar um arquivo específico depois de aplicar uma regra de organização.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-informacao",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Familiaridade com nomes de arquivo pode contribuir.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-gestao-informacao-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-gestao-informacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Organizar três arquivos fictícios para reencontrar um». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine três arquivos, programa de maio, programa de junho e nota de junho. Como você os agruparia?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Que regra usaria para reencontrar apenas o programa de junho?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que nome ou posição poderia gerar confusão e como o distinguiria?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_destino_de_arquivo_ficticio",
+      "title": "Cotejar destinatário e permissão em uma partilha fictícia",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Em uma partilha simulada, registrar qual versão de um arquivo seria destinada a quem e qual autorização aparece para essa finalidade. Você pode omitir uma resposta.",
+      "purpose": "Registro do destinatário, da versão do material e da base de autorização antes de uma partilha proposta.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-comunicacao",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Permissão para uma finalidade não estabelece permissão para outras.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-compartilhamento-responsavel-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-compartilhamento-responsavel",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Cotejar destinatário e permissão em uma partilha fictícia». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que arquivo e finalidade aparecem no cenário que você escolheu?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Que audiência precisaria do arquivo e que autorização você verificaria antes de compartilhar?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que versão ou parte deixaria de fora se a autorização fosse insuficiente?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "atribuir_contribuicao_entre_versoes",
+      "title": "Examinar uma contribuição entre duas versões fictícias",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Em duas versões fictícias de um quadro de tarefas, indicar o que mudou, se é possível atribuir a ação e qual responsabilidade ainda precisa de confirmação. Você pode omitir uma resposta.",
+      "purpose": "Diferença entre versões de um recurso coletivo, com o registro disponível sobre origem e atribuição da contribuição.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-comunicacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "A atribuição depende de um histórico suficiente para identificar a contribuição.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-colaboracao-digital-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-colaboracao-digital",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Examinar uma contribuição entre duas versões fictícias». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine duas versões de um quadro. Na primeira, a tarefa é «reunir notas». Na segunda, «reunir notas e datar». Qual mudança está documentada?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Se o quadro não registra autoria, o que é possível dizer sobre a contribuição de cada pessoa?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que registro seria necessário para atribuir essa alteração?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "verificar_audiencias_de_perfil_ficticio",
+      "title": "Verificar duas audiências de um perfil fictício",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Comparar dois perfis fictícios com o mesmo apelido e suas regras de visibilidade. Registrar o que cada audiência poderia ver e a incógnita restante. Você pode omitir uma resposta.",
+      "purpose": "Distinção de campos visíveis a duas audiências segundo regras de acesso descritas para o mesmo perfil.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-comunicacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Visibilidade real exigiria verificação do serviço, sem consultar perfis de pessoas.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-identidade-digital-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-identidade-digital",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Verificar duas audiências de um perfil fictício». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em um perfil fictício, apelido é público e descrição aparece só para colaboradores. Quais são as duas audiências?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Que campo cada audiência poderia consultar segundo essas regras?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que condição precisaria confirmar para saber se a regra também se aplica a versões antigas do perfil?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "marcar_origem_na_sintese_digital",
+      "title": "Marcar a origem de informações em uma síntese",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Integrar dois bilhetes fictícios em um aviso breve, indicando para cada trecho de onde veio a informação e o que foi acrescentado na síntese. Você pode omitir uma resposta.",
+      "purpose": "Procedência atribuída a fatos e a formulações acrescentadas em um material que integra duas fontes.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-criacao",
+      "method": "observacao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Marcação de origem não demonstra originalidade jurídica.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-integracao-conteudo-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-integracao-conteudo",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Marcar a origem de informações em uma síntese». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Dois bilhetes fictícios informam «Oficina às 15h» e «Vagas limitadas a oito». Que fato deve ficar associado a cada bilhete?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Escreva uma síntese breve ou descreva sua estrutura. Atribua a cada parte sua origem.",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que formulação acrescentou por conta própria ou permaneceu incerta?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_licenca_com_finalidade_de_uso",
+      "title": "Cotejar as condições de uma licença de exemplo",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Para um material fictício com permissão expressa para leitura privada, comparar duas finalidades, estudo individual e publicação aberta, e registrar a condição que exigiria confirmação. Você pode omitir uma resposta.",
+      "purpose": "Correspondência declarada entre uma condição de licença disponível e a finalidade de reutilização proposta.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-criacao",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "A aplicação depende do texto integral da licença e do contexto jurídico.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-direitos-licencas-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-direitos-licencas",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Cotejar as condições de uma licença de exemplo». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Um material fictício admite estudo privado. Você quer consultá-lo ou disponibilizá-lo publicamente? Registre a finalidade escolhida.",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Que condição expressa se aplica à finalidade escolhida?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "O que precisaria confirmar para decidir sobre um uso que o texto não menciona?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "minimizar_campos_de_formulario_ficticio",
+      "title": "Distinguir campos necessários em um formulário fictício",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Em um formulário fictício de reserva de sala, marcar quais dados são estritamente necessários ao objetivo e quais poderiam ser omitidos. Usar apenas nomes de campos. Você pode omitir uma resposta.",
+      "purpose": "Identificação dos campos que a pessoa considera necessários ou dispensáveis para a finalidade indicada em um formulário.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-seguranca-bem-estar",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "A necessidade declarada depende da finalidade e do desenho do serviço.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-dados-privacidade-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-dados-privacidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir campos necessários em um formulário fictício». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Uma reserva fictícia de sala pede horário, duração, finalidade genérica e endereço residencial. Qual é o objetivo do formulário?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Que nomes de campos manteria como necessários e quais deixaria de fora? Não preencha valores reais.",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que mudança de finalidade exigiria reexaminar sua decisão?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
+    },
+    {
+      "id": "relacionar_ajuste_de_texto_a_uma_necessidade",
+      "title": "Relacionar um ajuste de texto a uma necessidade de leitura",
+      "instruction": "Use somente os exemplos fictícios da atividade ou materiais neutros de elaboração própria. Comparar duas apresentações fictícias de um aviso com uma necessidade de leitura especificada. Registrar o ajuste escolhido e o que precisaria confirmar com a pessoa. Você pode omitir uma resposta.",
+      "purpose": "Ajuste de uma apresentação ligado a uma necessidade de leitura declarada e a um critério de confirmação a obter.",
+      "completion": "Guardar o registro e a condição que precisaria ser confirmada, ou declarar informação insuficiente.",
+      "edition": "1.0.0",
+      "scope": "digcomp30-area-problemas",
+      "method": "reflexao",
+      "source": "jrc-digcomp30-2025",
+      "limitation": "Preferência declarada e acessibilidade efetiva precisam de investigação própria.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs164-necessidades-respostas-digitais-registro",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "digcomp30-necessidades-respostas-digitais",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Relacionar um ajuste de texto a uma necessidade de leitura». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine um aviso em fonte pequena e outro com texto maior. A pessoa relata dificuldade de leitura. Que necessidade ela declarou?",
+          "observable": "Material e condição declarados"
+        },
+        {
+          "prompt": "Qual apresentação você ofereceria primeiro, considerando o relato, e que outra opção procuraria?",
+          "observable": "Escolha, ação ou verificação relatada"
+        },
+        {
+          "prompt": "Que informação da pessoa ou teste de leitura seria necessário para confirmar a utilidade do ajuste?",
+          "observable": "Informação ausente ou limite identificado"
+        }
+      ]
     }
   ]
 }

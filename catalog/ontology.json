@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.163.0",
+  "release": "0.164.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -48101,6 +48101,591 @@
         "obo-mf-2025-07-08"
       ],
       "operationalization": "Se desejar, diga uma palavra neutra inventada por você mesmo em ambiente privado. Registre só a ocorrência da tentativa e a presença de interrupção ou impossibilidade. A palavra pode ficar fora do registro."
+    },
+    {
+      "id": "digcomp30-area-informacao",
+      "kind": "subdominio",
+      "label": "Busca, avaliação e gestão de informação (DigComp 3.0)",
+      "definition": "Operações de localizar, examinar e organizar informação em ambientes digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "digcomp30-area-comunicacao",
+      "kind": "subdominio",
+      "label": "Comunicação e colaboração digital (DigComp 3.0)",
+      "definition": "Interações, participação, direitos de escolha e coordenação com outras pessoas em meios digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "digcomp30-area-criacao",
+      "kind": "subdominio",
+      "label": "Criação de conteúdo digital (DigComp 3.0)",
+      "definition": "Produção e integração de conteúdo e elaboração de instruções, com atenção a autoria e licenças.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "digcomp30-area-seguranca-bem-estar",
+      "kind": "subdominio",
+      "label": "Segurança, bem-estar e uso responsável (DigComp 3.0)",
+      "definition": "Participação segura e responsável em ambientes digitais, com atenção a privacidade, inclusão e efeitos ambientais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "digcomp30-area-problemas",
+      "kind": "subdominio",
+      "label": "Identificação e resolução de problemas digitais (DigComp 3.0)",
+      "definition": "Identificação de necessidades e dificuldades e planejamento de respostas compatíveis com recursos e condições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "digcomp30-busca-filtragem",
+      "kind": "faceta",
+      "label": "Busca e filtragem de informação digital (DigComp 3.0)",
+      "definition": "Formulação de uma necessidade de informação e uso de consultas e filtros para localizar conteúdo pertinente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-busca-filtragem-registro",
+      "kind": "indicador",
+      "label": "Ajuste de consulta após um resultado irrelevante",
+      "definition": "Mudança entre duas consultas, registrada em relação a uma necessidade e um resultado anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um catálogo de exemplo, guardar a expressão de busca inicial, o termo ou filtro revisado, e a razão da revisão."
+    },
+    {
+      "id": "digcomp30-avaliacao-informacao",
+      "kind": "faceta",
+      "label": "Avaliação de informação digital (DigComp 3.0)",
+      "definition": "Exame da pertinência, da origem, do conteúdo e do modo de geração de uma informação digital.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-avaliacao-informacao-registro",
+      "kind": "indicador",
+      "label": "Correspondência conferida entre afirmação e fonte",
+      "definition": "Vínculo verificável entre uma afirmação delimitada, um trecho consultado e a data ou edição do documento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar um resumo fictício com um documento datado. Registrar qual passagem sustenta, contradiz ou deixa sem apoio uma afirmação delimitada."
+    },
+    {
+      "id": "digcomp30-gestao-informacao",
+      "kind": "faceta",
+      "label": "Gestão de informação digital (DigComp 3.0)",
+      "definition": "Organização, processamento e recuperação de informação ou dados em meios digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-gestao-informacao-registro",
+      "kind": "indicador",
+      "label": "Recuperação de registro após escolha de regra de organização",
+      "definition": "Tentativa registrada de recuperar um arquivo específico depois de aplicar uma regra de organização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Usar três nomes fictícios de arquivos. Registrar como agrupou os arquivos, qual regra permite encontrar um deles e se o nome escolhido é ambíguo."
+    },
+    {
+      "id": "digcomp30-interacao-contextual",
+      "kind": "faceta",
+      "label": "Interação por meios digitais (DigComp 3.0)",
+      "definition": "Escolha e uso de formas de interação mediadas por tecnologia conforme o contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-interacao-contextual-registro",
+      "kind": "indicador",
+      "label": "Canal escolhido conforme a disponibilidade do interlocutor",
+      "definition": "Escolha de um canal associada a uma condição declarada de acesso ou disponibilidade de uma audiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Diante de dois canais fictícios com horários e recursos diferentes, indicar qual atende uma necessidade de comunicação delimitada e por quê."
+    },
+    {
+      "id": "digcomp30-compartilhamento-responsavel",
+      "kind": "faceta",
+      "label": "Compartilhamento responsável em meios digitais (DigComp 3.0)",
+      "definition": "Seleção do que compartilhar, com quem e por qual meio, considerando as consequências para as pessoas envolvidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-compartilhamento-responsavel-registro",
+      "kind": "indicador",
+      "label": "Destinatário e autorização conferidos antes de uma partilha",
+      "definition": "Registro do destinatário, da versão do material e da base de autorização antes de uma partilha proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em uma partilha simulada, registrar qual versão de um arquivo seria destinada a quem e qual autorização aparece para essa finalidade."
+    },
+    {
+      "id": "digcomp30-participacao-civica",
+      "kind": "faceta",
+      "label": "Participação cívica por tecnologias digitais (DigComp 3.0)",
+      "definition": "Uso de meios digitais para participação social, exercício de direitos e tomada de decisões sobre serviços e oportunidades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-participacao-civica-registro",
+      "kind": "indicador",
+      "label": "Canal público e condição de participação identificados",
+      "definition": "Identificação de um percurso de participação e de um requisito verificável no aviso que descreve a oportunidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um aviso fictício de consulta comunitária, localizar prazo, canal de participação e uma informação que precisaria verificar em fonte oficial."
+    },
+    {
+      "id": "digcomp30-colaboracao-digital",
+      "kind": "faceta",
+      "label": "Colaboração por tecnologias digitais (DigComp 3.0)",
+      "definition": "Coordenação de contribuições e produção conjunta de recursos ou conhecimento com meios digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-colaboracao-digital-registro",
+      "kind": "indicador",
+      "label": "Mudança entre versões associada a uma contribuição identificada",
+      "definition": "Diferença entre versões de um recurso coletivo, com o registro disponível sobre origem e atribuição da contribuição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em duas versões fictícias de um quadro de tarefas, indicar o que mudou, se é possível atribuir a ação e qual responsabilidade ainda precisa de confirmação."
+    },
+    {
+      "id": "digcomp30-conduta-digital",
+      "kind": "faceta",
+      "label": "Conduta respeitosa em interações digitais (DigComp 3.0)",
+      "definition": "Adaptação da conduta e da comunicação digital às normas e à diversidade do contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-conduta-digital-registro",
+      "kind": "indicador",
+      "label": "Adaptação de mensagem a um contexto de comunicação",
+      "definition": "Mudança na formulação de uma mensagem neutra associada a um contexto de interação previamente especificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Reescrever um aviso neutro fictício para dois contextos informados, mantendo a informação essencial. Indicar qual mudança buscou facilitar o entendimento."
+    },
+    {
+      "id": "digcomp30-identidade-digital",
+      "kind": "faceta",
+      "label": "Gestão da identidade digital (DigComp 3.0)",
+      "definition": "Gestão da presença, da identidade e da reputação associadas ao uso de serviços digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-identidade-digital-registro",
+      "kind": "indicador",
+      "label": "Visibilidade diferenciada entre duas audiências de um perfil",
+      "definition": "Distinção de campos visíveis a duas audiências segundo regras de acesso descritas para o mesmo perfil.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar dois perfis fictícios com o mesmo apelido e suas regras de visibilidade. Registrar o que cada audiência poderia ver e a incógnita restante."
+    },
+    {
+      "id": "digcomp30-desenvolvimento-conteudo",
+      "kind": "faceta",
+      "label": "Desenvolvimento de conteúdo digital (DigComp 3.0)",
+      "definition": "Criação ou edição de conteúdo para expressar ou comunicar algo por meios digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-desenvolvimento-conteudo-registro",
+      "kind": "indicador",
+      "label": "Informação essencial preservada em uma revisão digital",
+      "definition": "Informações verificáveis que foram mantidas ou modificadas entre as duas versões de um texto próprio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Editar uma nota original curta para facilitar a leitura. Guardar quais partes informativas foram mantidas, alteradas ou ficaram ambíguas."
+    },
+    {
+      "id": "digcomp30-integracao-conteudo",
+      "kind": "faceta",
+      "label": "Integração e reelaboração de conteúdo digital (DigComp 3.0)",
+      "definition": "Organização e reelaboração de informações ou conteúdos para produzir um material novo com procedência preservada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-integracao-conteudo-registro",
+      "kind": "indicador",
+      "label": "Trecho próprio e contribuição das fontes marcados em uma síntese",
+      "definition": "Procedência atribuída a fatos e a formulações acrescentadas em um material que integra duas fontes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Integrar dois bilhetes fictícios em um aviso breve, indicando para cada trecho de onde veio a informação e o que foi acrescentado na síntese."
+    },
+    {
+      "id": "digcomp30-direitos-licencas",
+      "kind": "faceta",
+      "label": "Direitos autorais e licenças digitais (DigComp 3.0)",
+      "definition": "Reconhecimento e aplicação de condições relacionadas a direitos autorais, licenças e reutilização de conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-direitos-licencas-registro",
+      "kind": "indicador",
+      "label": "Condição de licença cotejada com a finalidade de reutilização",
+      "definition": "Correspondência declarada entre uma condição de licença disponível e a finalidade de reutilização proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Para um material fictício com permissão expressa para leitura privada, comparar duas finalidades, estudo individual e publicação aberta, e registrar a condição que exigiria confirmação."
+    },
+    {
+      "id": "digcomp30-pensamento-computacional",
+      "kind": "faceta",
+      "label": "Pensamento computacional e programação (DigComp 3.0)",
+      "definition": "Decomposição de problemas e elaboração de instruções executáveis para resolver uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-pensamento-computacional-registro",
+      "kind": "indicador",
+      "label": "Sequência de instruções aplicada a dois casos-limite",
+      "definition": "Resultados obtidos ao executar a mesma sequência de instruções em exemplos com e sem empate.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Escrever uma regra para organizar três números. Registrar o resultado ao aplicar a regra a um caso com empate e outro com todos os números diferentes."
+    },
+    {
+      "id": "digcomp30-protecao-dispositivos",
+      "kind": "faceta",
+      "label": "Proteção de dispositivos e conteúdo digital (DigComp 3.0)",
+      "definition": "Escolha e adoção de medidas que reduzam riscos a dispositivos e ao conteúdo que armazenam.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-protecao-dispositivos-registro",
+      "kind": "indicador",
+      "label": "Medida de proteção escolhida para um risco declarado",
+      "definition": "Associação entre um risco declarado e uma medida de proteção selecionada para o reduzir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um cenário fictício de perda de dispositivo, distinguir uma medida para preservar acesso aos arquivos de outra para restringir acesso por terceiros."
+    },
+    {
+      "id": "digcomp30-dados-privacidade",
+      "kind": "faceta",
+      "label": "Proteção de dados pessoais e privacidade digital (DigComp 3.0)",
+      "definition": "Gestão de riscos à privacidade e ao uso de dados próprios e de outras pessoas em ambientes digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-dados-privacidade-registro",
+      "kind": "indicador",
+      "label": "Campos indispensáveis e dispensáveis distinguidos em um formulário",
+      "definition": "Identificação dos campos que a pessoa considera necessários ou dispensáveis para a finalidade indicada em um formulário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um formulário fictício de reserva de sala, marcar quais dados são estritamente necessários ao objetivo e quais poderiam ser omitidos. Usar apenas nomes de campos."
+    },
+    {
+      "id": "digcomp30-bem-estar-digital",
+      "kind": "faceta",
+      "label": "Apoio ao bem-estar em ambientes digitais (DigComp 3.0)",
+      "definition": "Escolha de formas de uso que favoreçam bem-estar e inclusão, com atenção a benefícios, riscos e alternativas fora do ambiente digital.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-bem-estar-digital-registro",
+      "kind": "indicador",
+      "label": "Pausa combinada e pausa realizada registradas separadamente",
+      "definition": "Marcas reconhecíveis de uma pausa planejada e da pausa efetivamente realizada, quando houve uma.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em uma tarefa digital voluntária de baixo risco, marcar o momento em que planejou uma pausa e, se a fez, o momento em que a realizou. Registrar eventual interrupção externa."
+    },
+    {
+      "id": "digcomp30-impactos-ambientais",
+      "kind": "faceta",
+      "label": "Atenção a impactos ambientais da tecnologia digital (DigComp 3.0)",
+      "definition": "Consideração de efeitos ambientais associados à produção, ao uso, à manutenção e ao descarte de tecnologias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-impactos-ambientais-registro",
+      "kind": "indicador",
+      "label": "Alternativas de continuidade de uso ou descarte explicitadas",
+      "definition": "Opções de continuidade de uso, reparo ou descarte e condições ou informações necessárias para compará-las.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em cenário fictício de dispositivo com defeito, listar uma condição que permitiria reparo, uma alternativa de descarte e o que falta verificar sobre cada opção."
+    },
+    {
+      "id": "digcomp30-problemas-tecnicos",
+      "kind": "faceta",
+      "label": "Identificação e resolução de problemas técnicos (DigComp 3.0)",
+      "definition": "Descrição de dificuldades de funcionamento e tentativa de soluções compatíveis com a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-problemas-tecnicos-registro",
+      "kind": "indicador",
+      "label": "Falha descrita com condição necessária à reprodução",
+      "definition": "Sequência mínima de condições, ação e resultado que permite tentar reproduzir uma dificuldade descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Num cenário fictício em que um botão não funciona apenas em uma tela, registrar estado inicial, operação, resultado observado e informação ausente para repetir a observação."
+    },
+    {
+      "id": "digcomp30-necessidades-respostas-digitais",
+      "kind": "faceta",
+      "label": "Necessidades e respostas tecnológicas (DigComp 3.0)",
+      "definition": "Seleção e adaptação de ferramentas digitais às necessidades, preferências e condições de acesso das pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-necessidades-respostas-digitais-registro",
+      "kind": "indicador",
+      "label": "Ajuste de apresentação associado a uma necessidade de leitura",
+      "definition": "Ajuste de uma apresentação ligado a uma necessidade de leitura declarada e a um critério de confirmação a obter.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar duas apresentações fictícias de um aviso com uma necessidade de leitura especificada. Registrar o ajuste escolhido e o que precisaria confirmar com a pessoa."
+    },
+    {
+      "id": "digcomp30-solucoes-criativas-digitais",
+      "kind": "faceta",
+      "label": "Soluções criativas com tecnologias digitais (DigComp 3.0)",
+      "definition": "Exploração de alterações em produtos ou processos digitais para resolver problemas ou responder a uma finalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-solucoes-criativas-digitais-registro",
+      "kind": "indicador",
+      "label": "Proposta digital alternativa com critério de comparação",
+      "definition": "Alternativas produzidas para organizar uma operação digital e condição observável usada para compará-las.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Para uma tarefa fictícia de organizar três avisos em fluxo repetido, propor dois arranjos possíveis e declarar uma condição observável para compará-los."
+    },
+    {
+      "id": "digcomp30-necessidades-aprendizagem-digital",
+      "kind": "faceta",
+      "label": "Necessidades de aprendizagem digital (DigComp 3.0)",
+      "definition": "Identificação de lacunas e escolha de formas de aprender, revisar ou apoiar competências digitais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "id": "hirs164-necessidades-aprendizagem-digital-registro",
+      "kind": "indicador",
+      "label": "Dificuldade específica ligada a uma etapa de aprendizagem",
+      "definition": "Ligação entre uma dificuldade concreta, uma etapa de prática e uma verificação prevista da aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Identificar uma operação digital neutra que gerou dúvida e escrever como verificaria se uma etapa de prática resolveu a dificuldade. Evitar dados de contas ou dispositivos."
     }
   ],
   "relations": [
@@ -107316,6 +107901,664 @@
       "source_ids": [
         "obo-mf-2025-07-08"
       ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-area-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-area-criacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-area-seguranca-bem-estar",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-area-problemas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-48",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-busca-filtragem",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-informacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-busca-filtragem-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-busca-filtragem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-avaliacao-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-informacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-avaliacao-informacao-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-avaliacao-informacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-gestao-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-informacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-gestao-informacao-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-gestao-informacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-interacao-contextual",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-interacao-contextual-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-interacao-contextual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-compartilhamento-responsavel",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-compartilhamento-responsavel-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-compartilhamento-responsavel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-participacao-civica",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-participacao-civica-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-participacao-civica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-colaboracao-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-colaboracao-digital-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-colaboracao-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-conduta-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-conduta-digital-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-conduta-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-identidade-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-comunicacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-identidade-digital-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-identidade-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-desenvolvimento-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-criacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-desenvolvimento-conteudo-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-desenvolvimento-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-integracao-conteudo",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-criacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-integracao-conteudo-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-integracao-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-direitos-licencas",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-criacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-direitos-licencas-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-direitos-licencas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-pensamento-computacional",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-criacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-pensamento-computacional-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-pensamento-computacional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-protecao-dispositivos",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-seguranca-bem-estar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-protecao-dispositivos-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-protecao-dispositivos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-dados-privacidade",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-seguranca-bem-estar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-dados-privacidade-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-dados-privacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-bem-estar-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-seguranca-bem-estar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-bem-estar-digital-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-bem-estar-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-impactos-ambientais",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-seguranca-bem-estar",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-impactos-ambientais-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-impactos-ambientais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-problemas-tecnicos",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-problemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-problemas-tecnicos-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-problemas-tecnicos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-necessidades-respostas-digitais",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-problemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-necessidades-respostas-digitais-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-necessidades-respostas-digitais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-solucoes-criativas-digitais",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-problemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-solucoes-criativas-digitais-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-solucoes-criativas-digitais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "digcomp30-necessidades-aprendizagem-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-area-problemas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs164-necessidades-aprendizagem-digital-registro",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-necessidades-aprendizagem-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
     }
   ],
   "sources": [
@@ -108481,6 +109724,12 @@
       "id": "cogatlas-tarefas-2026-12-13",
       "citation": "Cognitive Atlas, registros de tarefas da API v-alpha consultados em 2026-12-13. Sinal e resposta conhecidos com espera variável, tsk_4a57abb949dc8. Escolha entre respostas para classes de estímulos, tsk_4a57abb949934. SHA-256 da resposta pública ff0279e970bbc792169cc76af3ccb81be7cbf9a4a9265bf1bf5e70b7bfb7fa95. A documentação da API apresenta CC BY-SA 3.0 US. Tarefa HIRS com estímulo, parâmetros e redação próprios.",
       "locator": "https://www.cognitiveatlas.org/api/v-alpha/task",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "jrc-digcomp30-2025",
+      "citation": "Cosgrove, J. e Cachia, R. DigComp 3.0: European Digital Competence Framework, 5ª ed., Joint Research Centre e Publications Office of the European Union, 2025. DOI on-line 10.2760/0001149, JRC144121. Áreas 1 a 5 e competências 1.1 a 5.4 conferidas no resumo oficial e confrontadas com a errata vigente. Direitos CC BY 4.0 conforme página de recursos do JRC. Rótulos em português, definições resumidas e indicadores originais de responsabilidade do HIRS Ultra, sem endosso da Comissão Europeia.",
+      "locator": "https://publications.jrc.ec.europa.eu/repository/handle/JRC144121",
       "accessed_on": "2026-12-13"
     }
   ]

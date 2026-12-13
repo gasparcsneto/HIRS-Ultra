@@ -993,3 +993,26 @@ Os roteiros são originais do HIRS e cada coleta exige consentimento
 próprio. Os relatos sustentam descrições das situações escolhidas.
 O laboratório oferece indeterminação e ausência de observação e
 preserva a diferença entre ação descrita e hipótese.
+
+### Atlas 0.164.0. Competências digitais situadas
+
+A curadoria do DigComp 3.0 inclui as cinco áreas e as 21 competências
+da quinta edição no macrodomínio de comportamento digital. Os códigos
+e rótulos de origem permanecem rastreáveis. A classe transversal é
+agrupamento de competência. Uso de tecnologia, oportunidade de acesso,
+conhecimento, ação observada e autopercepção são informações distintas.
+O recorte usa as denominações atuais de busca, avaliação e gestão de
+informação e de identificação e atendimento de necessidades de
+aprendizagem. A errata foi conferida no nível das áreas e competências.
+[Publicação do JRC](https://doi.org/10.2760/0001149) · [Errata oficial](https://joint-research-centre.ec.europa.eu/scientific-activities/key-competences-lifelong-learning/digital-competence-framework-digcomp/digcomp-30-resources/digcomp-30-errata_en)
+
+O HIRS Ultra responde pela adaptação dos rótulos e pelos resumos em
+português brasileiro, sem endosso da Comissão Europeia. A referência
+do JRC é reutilizada sob CC BY 4.0. Os 21 indicadores e os dez roteiros
+são originais e descrevem operações delimitadas, como cotejar uma
+afirmação com uma fonte, identificar a audiência de um perfil ou
+minimizar os campos de um formulário. As atividades usam registros
+neutros ou cenários fictícios e preservam consentimento, procedência,
+contexto e recusa. Os resultados não fornecem nível DigComp, norma ou
+escore psicométrico.
+[Orientações de reutilização](https://joint-research-centre.ec.europa.eu/projects-and-activities/education-and-training/digital-transformation-education/digital-competence-framework-digcomp/digcomp-30-resources_en) · [Folha de curadoria](../catalog/sources/hio-digcomp30-competencias-e-observaveis.tsv)
