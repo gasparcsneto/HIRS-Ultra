@@ -43,6 +43,14 @@ versão medida, sem carregar identificador da fonte ou criar um vínculo
 de evidência automaticamente. A data do histórico é de ingestão.
 [Folha dos observáveis do DPE](../catalog/sources/hio-observaveis-do-extrator-dpe.tsv) · [Referência para MATTR](https://doi.org/10.1080/09296171003643098)
 
+O resumo diário separa contexto declarado, formato de origem e versão
+do extrator. A taxa de pontuação por 100 palavras divide a soma de
+marcas pela soma das palavras das fontes que registraram ambas as
+contagens e contêm ao menos uma palavra. Uma fonte só de pontuação
+continua no total de marcas. A taxa fica indisponível quando o grupo
+carece de denominador. O navegador calcula essa descrição a partir das
+contagens autorizadas. O banco mantém somente os campos existentes.
+
 A demonstração de modelos DPE/DCHIM usa uma série sintética criada
 pelo servidor, com ticks regulares, contexto binário, método fixo e
 ausências explícitas. A API lê o relatório em memória e independe do

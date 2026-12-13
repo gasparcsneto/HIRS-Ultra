@@ -470,10 +470,36 @@ test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ p
   expect(data.digital_sources[0].punctuation_marks).toBe(1)
   expect(data.digital_sources[0].paragraph_blocks).toBe(1)
   expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
-  const words = page.getByRole('link', { name: 'Palavras', exact: true })
-  await expect(words).toHaveAttribute('href', '#atlas?caracteristica=hirs169-tokens-alfanumericos&perspectiva=processual')
+  const textId = crypto.randomUUID()
+  for (const [id, text] of [[textId, 'Uma fonte sem marcas'], [crypto.randomUUID(), '!!!']]) {
+    const imported = await request.post('/api/dpe/import', {
+      headers: { Origin: baseURL! },
+      data: {
+        id, channel: 'texto_colado', accepted: true,
+        consent_version: data.digital_sources[0].consent_version,
+        content: { kind: 'texto', text },
+      },
+    })
+    expect(imported.ok()).toBe(true)
+  }
+  await page.reload()
+  const dayRows = page.getByRole('heading', { name: 'Histórico diário por contexto' }).locator('..').getByRole('listitem')
+  await expect(dayRows).toHaveCount(2)
+  await expect(dayRows.filter({ hasText: 'Arquivo JSON' })).toContainText('25 sinais por 100 palavras (em 4 palavras)')
+  const pasted = dayRows.filter({ hasText: 'Texto colado' })
+  await expect(pasted).toContainText('3 sinais de pontuação em 2 fonte(s)')
+  await expect(pasted).toContainText('0 sinais por 100 palavras (em 4 palavras)')
+  const revoked = await request.post('/api/dpe/sources/' + textId + '/revoke', {
+    headers: { Origin: baseURL! }, data: {},
+  })
+  expect(revoked.ok()).toBe(true)
+  await page.reload()
+  await expect(pasted).toContainText('3 sinais de pontuação em 1 fonte(s)')
+  await expect(pasted).not.toContainText('por 100 palavras')
+  const jsonWords = page.locator('article.card').filter({ has: page.getByRole('heading', { name: 'Arquivo JSON' }) }).getByRole('link', { name: 'Palavras', exact: true })
+  await expect(jsonWords).toHaveAttribute('href', '#atlas?caracteristica=hirs169-tokens-alfanumericos&perspectiva=processual')
   await expect(page.getByRole('link', { name: 'Diversidade lexical em janelas de 20 palavras' })).toHaveCount(0)
-  await words.click()
+  await jsonWords.click()
   await expect(page.getByText(/Contar os elementos após a segmentação por caracteres/)).toBeVisible()
   await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
   await expect(page.getByRole('alert')).toHaveText('É necessário consentimento ativo.')
