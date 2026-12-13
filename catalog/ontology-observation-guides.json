@@ -1,6 +1,6 @@
 {
-  "version": "1.81.0",
-  "ontology_release": "0.175.0",
+  "version": "1.82.0",
+  "ontology_release": "0.176.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9127,6 +9127,138 @@
       "context": "Cotidiano escolhido, sem exposição a substâncias ou instruções de indução.",
       "window": "No mesmo período do relato ou com indicação de recordação posterior.",
       "limitation": "Odor relatado, fonte verificada e sensibilidade olfativa são informações diferentes. A ausência de relato não mede percepção. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-preocupacao-condicao-e-manutencao-referidas": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Exemplo neutro sem registro de condição de saúde, diagnóstico ou história pessoal.",
+      "window": "Antes e depois de uma atualização explicitada no cenário.",
+      "limitation": "Manutenção do relato em uma ocasião não estabelece ansiedade como disposição ou condição clínica. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-alternativa-reelaborada-apos-requisito-novo": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Atividade original de criação, sem itens de escala ou comparação normativa.",
+      "window": "Entre o plano inicial e sua revisão.",
+      "limitation": "A revisão observada também depende de compreensão e familiaridade. Não fornece escore ou estabilidade de criatividade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-pergunta-construida-a-partir-de-lacuna": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Atividade textual sem busca externa obrigatória, com acesso e conhecimentos prévios declarados quando relevantes.",
+      "window": "Após a primeira leitura e antes de conhecer a resposta.",
+      "limitation": "Formular uma pergunta depende das oportunidades e dos conhecimentos. O resultado não mede curiosidade como traço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-situacao-de-risco-percebida-e-reacao-referida": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Descrição fictícia e leve. A atividade não requer contato com os riscos mencionados.",
+      "window": "Após a descrição da condição e antes da resolução da cena.",
+      "limitation": "Risco percebido, risco efetivo, precaução e medo referidos são diferentes. A cena não mede propensão ao medo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-energias-referidas-e-contextos-de-uma-ocasiao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cena de baixo impacto sem orientar esforço, sono ou tratamento.",
+      "window": "No início e no fim da ocasião distinguida na narrativa.",
+      "limitation": "Estado referido em dois momentos e disposição habitual são informações distintas. As condições não estimam a causa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-previsao-desfavoravel-antes-de-uma-ocasiao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cenário neutro sem estímulos aversivos, dados de saúde ou itens de instrumento.",
+      "window": "No momento da antecipação, antes de saber o resultado.",
+      "limitation": "A previsão desfavorável pode ser informativa e não mede ansiedade, medo ou evitação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-tempo-declarado-entre-opcao-nova-e-decisao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Opções fictícias reversíveis, sem incentivo ou pressão aplicada ao participante.",
+      "window": "Entre a apresentação da novidade e a decisão hipotética.",
+      "limitation": "Uma decisão preceder a consulta não demonstra impulsividade. A disponibilidade da informação precisa ser conhecida. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-preferencia-de-estrutura-em-dois-arranjos": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Duas descrições com finalidade comum, sem itens ou pontuação de instrumento.",
+      "window": "Antes da execução imaginada.",
+      "limitation": "Preferência em um exemplo não estabelece organização habitual. A condição de escolha deve constar no registro. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-primeiro-passo-marcado-depois-da-decisao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cenário fictício e escolha fácil de omitir.",
+      "window": "Após a decisão e antes de qualquer medida de conclusão.",
+      "limitation": "Um primeiro passo pode depender do contexto. Início de esforço e manutenção posterior não são equivalentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-meta-de-desempenho-e-referencia-escolhida": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Exemplo fictício sem comparar pessoas nem metas clínicas ou laborais reais.",
+      "window": "Na formulação, antes de observar o progresso.",
+      "limitation": "A meta declarada não confirma prontidão, nível de capacidade ou ambição estável. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-criterio-de-qualidade-adicional-na-revisao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Situação fictícia sem incentivo à revisão excessiva ou juízo sobre a pessoa.",
+      "window": "Entre o primeiro produto e a decisão de revisar.",
+      "limitation": "Critério atribuído e comportamento repetido em vários contextos são informações diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-elemento-interpessoal-e-sentimento-referidos": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cena de baixo impacto sem dados de terceiras pessoas ou histórias íntimas.",
+      "window": "Na ocorrência descrita ou logo após sua recordação.",
+      "limitation": "Vínculo atribuído pela personagem não demonstra sensibilidade afetiva estável ou causalidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-continuidade-do-contato-declarada-e-janela": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cena fictícia sem identificadores, conteúdo de mensagens ou dados de terceiros.",
+      "window": "Em duas janelas nomeadas no relato.",
+      "limitation": "Frequência e continuidade documentadas são diferentes de apego, qualidade do vínculo ou necessidade de aprovação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-mudanca-de-referente-do-foco-narrado": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Relato fictício, sem induzir experiências alteradas ou investigar crenças íntimas.",
+      "window": "Durante fases indicadas da execução narrada.",
+      "limitation": "Uma mudança relatada de foco não comprova estado alterado, autoesquecimento estável ou autotranscendência. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-escolha-reconhecida-como-propria-em-contexto": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cena de aprendizagem fictícia sem decisão com consequências reais.",
+      "window": "Na descrição de uma escolha delimitada.",
+      "limitation": "A existência de opções não prova satisfação de autonomia; a experiência declarada exige registro distinto. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-atividade-e-experiencia-de-eficacia-relatadas": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Atividade simbólica sem classificação de competência objetiva.",
+      "window": "Logo após a tentativa narrada.",
+      "limitation": "Eficácia vivida e acerto observado são dois referentes. Nenhum deles estabelece satisfação ampla da necessidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-experiencia-de-conexao-referida-numa-troca": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cena fictícia sem inferir vínculos reais, história clínica ou apoio social habitual.",
+      "window": "Em relação à troca delimitada na cena.",
+      "limitation": "Conexão relatada, ações cooperativas e qualidade do vínculo têm registros diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-consequencia-externa-citada-como-razao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Descrição neutra sem impor punição, incentivo real ou decisão vinculante.",
+      "window": "Antes da ação hipotética ou na justificativa relatada.",
+      "limitation": "Uma consequência está presente no cenário e pode não ser motivo. Registre separadamente a razão explicitada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-coerencia-declarada-com-dois-compromissos": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Atividade descritiva sem exigir que a pessoa informe valores próprios.",
+      "window": "Depois de apresentar dois compromissos e a razão para a ação.",
+      "limitation": "A associação relatada é situada. Estabilidade e integração motivacional exigem evidências próprias. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-interesse-na-propria-atividade-citado-como-razao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cenário autoral, sem exercício de medição da motivação ou recompensa real.",
+      "window": "Na justificativa, antes de observar o desfecho imaginado.",
+      "limitation": "O interesse em um episódio e a regulação motivacional inferida têm evidências diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-cobranca-propria-descrita-como-razao": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Exemplo fictício sem solicitar situações de culpa ou sofrimento pessoais.",
+      "window": "Na justificativa da ação, distinguindo explicação anterior de reconstrução posterior.",
+      "limitation": "A declaração de dever não estabelece origem histórica da motivação, responsabilidade ou padrão persistente. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs176-urgencia-referida-e-verificacao-suspensa": {
+      "method": "Registro descritivo de situação fictícia, com oportunidade, razão declarada ou resultado narrado em campos distintos.",
+      "context": "Cena voluntária sem impor tempo limite ao participante e sem reproduzir itens do MDMQ.",
+      "window": "Na descrição da sequência da decisão.",
+      "limitation": "Urgência, número de passos e qualidade da decisão são informações distintas. Um relato não estima estratégia habitual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

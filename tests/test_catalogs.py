@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 612)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 548)
+        self.assertEqual(len({row["id"] for row in protocols}), 619)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 555)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 280, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 287, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -292,6 +292,13 @@ class CatalogTest(unittest.TestCase):
             "hirs175-expressao-planejada-proposito-e-coerencia-declarada",
             "hirs175-perspectiva-alheia-e-endosso-separados",
             "hirs175-odor-percebido-e-fonte-apenas-atribuida",
+            "hirs176-pergunta-construida-a-partir-de-lacuna",
+            "hirs176-tempo-declarado-entre-opcao-nova-e-decisao",
+            "hirs176-criterio-de-qualidade-adicional-na-revisao",
+            "hirs176-escolha-reconhecida-como-propria-em-contexto",
+            "hirs176-consequencia-externa-citada-como-razao",
+            "hirs176-interesse-na-propria-atividade-citado-como-razao",
+            "hirs176-urgencia-referida-e-verificacao-suspensa",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

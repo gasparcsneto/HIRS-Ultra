@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.175.0",
+  "release": "0.176.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -50748,6 +50748,292 @@
         "obo-mf-2025-07-08"
       ],
       "operationalization": "Se desejar, relatar um odor encontrado em uma situação comum sem adicionar estímulos, distinguindo percepção e inferência sobre a fonte."
+    },
+    {
+      "id": "hirs176-preocupacao-condicao-e-manutencao-referidas",
+      "kind": "indicador",
+      "label": "Condição e manutenção de uma preocupação relatada",
+      "definition": "Registro voluntário da condição a que se refere uma preocupação e de sua continuidade, cessação ou indeterminação após informação adicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Num cenário fictício de esperar confirmação de uma tarefa neutra, descrever a preocupação atribuída e o que a personagem relata depois de receber uma atualização."
+    },
+    {
+      "id": "hirs176-alternativa-reelaborada-apos-requisito-novo",
+      "kind": "indicador",
+      "label": "Alternativa reelaborada após aparecer um requisito",
+      "definition": "Registro de como uma proposta autoral foi alterada ao incorporar uma condição que não constava do primeiro plano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Propor um arranjo com fichas fictícias e, ao receber uma restrição escrita de espaço, descrever o que mudou e por que foi escolhido."
+    },
+    {
+      "id": "hirs176-pergunta-construida-a-partir-de-lacuna",
+      "kind": "indicador",
+      "label": "Busca voluntária de informação a partir de uma lacuna",
+      "definition": "Registro da pergunta que a pessoa formula para esclarecer algo numa descrição curta, do referente e da fonte que escolheria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Em uma ficha fictícia de materiais com duas informações omitidas, formular voluntariamente uma pergunta e indicar onde procuraria a resposta."
+    },
+    {
+      "id": "hirs176-situacao-de-risco-percebida-e-reacao-referida",
+      "kind": "indicador",
+      "label": "Situação de risco percebida e reação referida",
+      "definition": "Registro descritivo de uma condição percebida como risco físico em cena fictícia, separado da reação afetiva atribuída à personagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Em um relato fictício de uma rota que apresenta um aviso de piso escorregadio, distinguir a condição de risco indicada, a eventual reação nomeada e a ação descrita."
+    },
+    {
+      "id": "hirs176-energias-referidas-e-contextos-de-uma-ocasiao",
+      "kind": "indicador",
+      "label": "Energia referida e atividade de uma ocasião",
+      "definition": "Registro da energia ou entusiasmo que a pessoa nomeia e da condição de atividade que ela considera relevante naquela janela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Em exemplo ficcional de preparação e encerramento de uma atividade leve, registrar o que a personagem descreve sobre a disposição e qual atividade ocorria em cada momento."
+    },
+    {
+      "id": "hirs176-previsao-desfavoravel-antes-de-uma-ocasiao",
+      "kind": "indicador",
+      "label": "Condição futura e resultado desfavorável antecipado",
+      "definition": "Registro de uma ocasião futura e do resultado desfavorável antecipado nela, distinguindo o que foi conhecido e o que permaneceu em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em cenário inventado de organizar materiais para amanhã, marcar uma possibilidade desfavorável mencionada antes da tarefa e o que a tornaria incerta."
+    },
+    {
+      "id": "hirs176-tempo-declarado-entre-opcao-nova-e-decisao",
+      "kind": "indicador",
+      "label": "Ordem declarada entre descobrir opção nova e escolher",
+      "definition": "Registro da ordem descrita entre conhecer uma opção nova, consultar informação disponível e decidir prosseguir ou esperar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em um caso inventado de escolha de materiais, indique se a personagem escolheu antes ou depois da consulta prevista. Anote qual momento ficou desconhecido."
+    },
+    {
+      "id": "hirs176-preferencia-de-estrutura-em-dois-arranjos",
+      "kind": "indicador",
+      "label": "Preferência declarada de estrutura entre dois arranjos",
+      "definition": "Registro de qual arranjo foi escolhido numa tarefa fictícia, com justificativa sobre previsibilidade, ordem ou flexibilidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em dois planos neutros para tarefa de fichas, um com sequência prescrita e outro com sequência livre, indique a preferência da personagem e o motivo que consta na cena."
+    },
+    {
+      "id": "hirs176-primeiro-passo-marcado-depois-da-decisao",
+      "kind": "indicador",
+      "label": "Primeiro passo declarado depois de decidir começar",
+      "definition": "Registro separado de uma intenção de começar, da oportunidade disponível e do primeiro passo que a personagem relata ter iniciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em uma cena de preparação de material, distingua a intenção, o momento em que um recurso fica disponível e a ação realizada narrada."
+    },
+    {
+      "id": "hirs176-meta-de-desempenho-e-referencia-escolhida",
+      "kind": "indicador",
+      "label": "Meta de desempenho e referência explicitadas",
+      "definition": "Registro da comparação que a personagem faz entre o ponto de partida descrito e a meta que pretende assumir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em um exemplo de aprendizagem de uma regra, anotar o nível de partida narrado, a meta escolhida e a referência usada para descrevê-la."
+    },
+    {
+      "id": "hirs176-criterio-de-qualidade-adicional-na-revisao",
+      "kind": "indicador",
+      "label": "Critério de qualidade adicional antes da revisão",
+      "definition": "Registro de um critério que a pessoa acrescenta à própria revisão e do requisito original que ele preserva ou ultrapassa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em um projeto neutro de fichas imaginadas, indique a condição mínima de conclusão e um critério voluntário adicional que a personagem decide usar."
+    },
+    {
+      "id": "hirs176-elemento-interpessoal-e-sentimento-referidos",
+      "kind": "indicador",
+      "label": "Elemento de uma interação e sentimento correspondente relatado",
+      "definition": "Registro do elemento de uma relação que a personagem vincula ao sentimento que nomeou durante uma ocasião fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em relato neutro de receber um agradecimento inventado, registre a pista interpessoal e como a personagem descreve a experiência, se ela a nomear."
+    },
+    {
+      "id": "hirs176-continuidade-do-contato-declarada-e-janela",
+      "kind": "indicador",
+      "label": "Continuidade de contato relatada em duas janelas",
+      "definition": "Registro de comunicação ou contato voluntário entre personagens, com indicação de intervalo e tipo de vínculo informado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em narrativa fictícia, distinga contato descrito em dois momentos, tipo de vínculo mencionado e eventual intervalo sem informação."
+    },
+    {
+      "id": "hirs176-mudanca-de-referente-do-foco-narrado",
+      "kind": "indicador",
+      "label": "Referente do foco declarado durante uma atividade",
+      "definition": "Registro de que parte da atenção a personagem relata dedicar a si, ao objeto da atividade ou a outro referente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em cena neutra de montar um desenho, indique se e quando a personagem relata mudar o foco de preocupações consigo para o que está fazendo."
+    },
+    {
+      "id": "hirs176-escolha-reconhecida-como-propria-em-contexto",
+      "kind": "indicador",
+      "label": "Escolha reconhecida como própria sob condição declarada",
+      "definition": "Registro da opção que uma pessoa descreve como voluntariamente assumida e da condição de escolha disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Num cenário inventado, compare duas maneiras de organizar a atividade e diga qual a personagem aceita com endosso próprio e qual condição favorece ou limita a escolha."
+    },
+    {
+      "id": "hirs176-atividade-e-experiencia-de-eficacia-relatadas",
+      "kind": "indicador",
+      "label": "Atividade e experiência de eficácia relatadas separadamente",
+      "definition": "Registro da atividade que a personagem descreve e do que ela relata acerca de sua eficácia naquela condição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Em uma cena fictícia de reorganizar fichas, distinguir a ação tentada, o produto descrito e se a personagem relata ter se sentido eficaz."
+    },
+    {
+      "id": "hirs176-experiencia-de-conexao-referida-numa-troca",
+      "kind": "indicador",
+      "label": "Experiência de conexão referida numa troca",
+      "definition": "Registro da sensação de conexão que a personagem voluntariamente nomeia em relação a uma interação concreta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Em uma cena inventada de preparar uma atividade em dupla, indicar se a personagem disse que se sentiu conectada e qual descrição acompanha a atribuição."
+    },
+    {
+      "id": "hirs176-consequencia-externa-citada-como-razao",
+      "kind": "indicador",
+      "label": "Consequência externa citada como razão para agir",
+      "definition": "Registro de uma consequência indicada como contingente à ação e que a personagem descreve como razão de sua escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Num cenário fictício de tarefa com etiquetas, marcar a regra de consequência externa narrada e a razão que a personagem dá para agir ou recusar."
+    },
+    {
+      "id": "hirs176-coerencia-declarada-com-dois-compromissos",
+      "kind": "indicador",
+      "label": "Coerência declarada com compromissos pessoais da personagem",
+      "definition": "Registro de uma relação explicitada pela personagem entre uma ação e compromissos descritos em contextos diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Em um cenário de escolher procedimento de trabalho fictício, indicar que compromisso a personagem apresenta como razão e se o associa a um segundo compromisso já narrado."
+    },
+    {
+      "id": "hirs176-interesse-na-propria-atividade-citado-como-razao",
+      "kind": "indicador",
+      "label": "Interesse na própria atividade referido como razão",
+      "definition": "Registro da razão declarada para agir, com distinção entre interesse pela atividade em si, resultado separado e razão indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Em exemplo inventado de escolher montar uma figura, anotar se a personagem cita a própria montagem como interessante ou um resultado distinto que deseja obter."
+    },
+    {
+      "id": "hirs176-cobranca-propria-descrita-como-razao",
+      "kind": "indicador",
+      "label": "Cobrança própria declarada como razão situada",
+      "definition": "Registro de uma obrigação que a personagem declara impor a si e da ação a que ela vincula essa obrigação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryan-deci-2000"
+      ],
+      "operationalization": "Em uma narrativa neutra, distinguir uma regra externa vigente de uma cobrança que a personagem diz fazer a si mesma, se as duas estiverem descritas."
+    },
+    {
+      "id": "hirs176-urgencia-referida-e-verificacao-suspensa",
+      "kind": "indicador",
+      "label": "Decisão urgente relatada e etapa de verificação suspensa",
+      "definition": "Registro de urgência declarada e de uma verificação que a personagem descreveu como omitida, abreviada ou ainda não realizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mdmq-br-2017"
+      ],
+      "operationalization": "Em caso inventado de selecionar um material sob um prazo narrado, distinguir o prazo, a opção escolhida e a verificação que não coube, se houver."
     }
   ],
   "relations": [
@@ -112846,6 +113132,314 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-preocupacao-condicao-e-manutencao-referidas",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-ansiedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-alternativa-reelaborada-apos-requisito-novo",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-criatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-pergunta-construida-a-partir-de-lacuna",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-curiosidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-situacao-de-risco-percebida-e-reacao-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-medo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-energias-referidas-e-contextos-de-uma-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-vivacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-previsao-desfavoravel-antes-de-uma-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ha1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-tempo-declarado-entre-opcao-nova-e-decisao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ns2",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-preferencia-de-estrutura-em-dois-arranjos",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ns4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-primeiro-passo-marcado-depois-da-decisao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ps1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-meta-de-desempenho-e-referencia-escolhida",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ps3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-criterio-de-qualidade-adicional-na-revisao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ps4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-elemento-interpessoal-e-sentimento-referidos",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-rd1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-continuidade-do-contato-declarada-e-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-rd3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-mudanca-de-referente-do-foco-narrado",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-st1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-escolha-reconhecida-como-propria-em-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-autonomia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-atividade-e-experiencia-de-eficacia-relatadas",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-competencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-experiencia-de-conexao-referida-numa-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-necessidades-vinculo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-consequencia-externa-citada-como-razao",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-coerencia-declarada-com-dois-compromissos",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-integrada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-interesse-na-propria-atividade-citado-como-razao",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-intrinseca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-cobranca-propria-descrita-como-razao",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-regulacoes-introjetada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryan-deci-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs176-urgencia-referida-e-verificacao-suspensa",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-hipervigilancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mdmq-br-2017"
       ]
     }
   ],

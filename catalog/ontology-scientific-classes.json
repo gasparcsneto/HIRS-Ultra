@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.175.0",
+  "ontology_release": "0.176.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4119,6 +4119,28 @@
     "hirs175-primeira-avaliacao-e-reavaliacao-do-evento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs175-principio-relacional-e-opcao-de-trato": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs175-recurso-objeto-da-meta-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs175-rotina-relatada-e-finalidade-assumida-em-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs175-rotina-relatada-e-finalidade-assumida-em-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-alternativa-reelaborada-apos-requisito-novo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-atividade-e-experiencia-de-eficacia-relatadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-cobranca-propria-descrita-como-razao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-coerencia-declarada-com-dois-compromissos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-consequencia-externa-citada-como-razao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-continuidade-do-contato-declarada-e-janela": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-criterio-de-qualidade-adicional-na-revisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-elemento-interpessoal-e-sentimento-referidos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-energias-referidas-e-contextos-de-uma-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-escolha-reconhecida-como-propria-em-contexto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-experiencia-de-conexao-referida-numa-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-interesse-na-propria-atividade-citado-como-razao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-meta-de-desempenho-e-referencia-escolhida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-mudanca-de-referente-do-foco-narrado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-pergunta-construida-a-partir-de-lacuna": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-preferencia-de-estrutura-em-dois-arranjos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-preocupacao-condicao-e-manutencao-referidas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-previsao-desfavoravel-antes-de-uma-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-primeiro-passo-marcado-depois-da-decisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-situacao-de-risco-percebida-e-reacao-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-tempo-declarado-entre-opcao-nova-e-decisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs176-urgencia-referida-e-verificacao-suspensa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

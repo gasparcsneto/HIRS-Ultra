@@ -1,5 +1,5 @@
 {
-  "version": "1.90.0",
+  "version": "1.91.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -26626,6 +26626,321 @@
             {
               "id": "qualificar",
               "prompt": "A origem foi verificada, ficou apenas suposta ou permanece indeterminada?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "formular_pergunta_de_esclarecimento_voluntaria",
+      "title": "Formular uma pergunta sobre uma informação ausente",
+      "instruction": "Em uma ficha fictícia de materiais com duas informações omitidas, formular voluntariamente uma pergunta e indicar onde procuraria a resposta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "hexaco-taxonomia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da pergunta que a pessoa formula para esclarecer algo numa descrição curta, do referente e da fonte que escolheria.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Formular uma pergunta depende das oportunidades e dos conhecimentos. O resultado não mede curiosidade como traço.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Formular uma pergunta sobre uma informação ausente». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-pergunta-construida-a-partir-de-lacuna",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-pergunta-construida-a-partir-de-lacuna, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Um catálogo fictício diz que há dois tipos de ficha, mas deixa em aberto para que servem. Que contexto considera relevante?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que pergunta você escolheria para esclarecer uma lacuna, se desejar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que origem de informação buscaria e qual outra lacuna permaneceria?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "reconstruir_ordem_entre_novidade_e_escolha",
+      "title": "Reconstruir a ordem entre novidade e escolha",
+      "instruction": "Em um caso inventado de escolha de materiais, indique se a personagem escolheu antes ou depois da consulta prevista. Anote qual momento ficou desconhecido. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "tci-temperamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da ordem descrita entre conhecer uma opção nova, consultar informação disponível e decidir prosseguir ou esperar.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma decisão preceder a consulta não demonstra impulsividade. A disponibilidade da informação precisa ser conhecida.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Reconstruir a ordem entre novidade e escolha». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-tempo-declarado-entre-opcao-nova-e-decisao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-tempo-declarado-entre-opcao-nova-e-decisao, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma cena oferece uma ficha nova que a personagem ainda não usou. Que informação estava disponível?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quando a personagem decidiu experimentar e quando consultou a explicação no relato que você construir?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que acontecimento ainda não é possível datar ou ordenar?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_criterio_adicional_de_revisao",
+      "title": "Descrever um critério voluntário de revisão",
+      "instruction": "Em um projeto neutro de fichas imaginadas, indique a condição mínima de conclusão e um critério voluntário adicional que a personagem decide usar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "tci-temperamento",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de um critério que a pessoa acrescenta à própria revisão e do requisito original que ele preserva ou ultrapassa.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Critério atribuído e comportamento repetido em vários contextos são informações diferentes.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever um critério voluntário de revisão». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-criterio-de-qualidade-adicional-na-revisao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-criterio-de-qualidade-adicional-na-revisao, revisão 1. Fonte gutierrez-zotes-tci-r-2015. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em um arranjo fictício, as fichas precisam ficar separadas por cor. Qual condição mínima deve ser satisfeita?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que outro critério a personagem poderia usar ao revisar, se desejar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação indicaria que ela fez essa revisão em vez de só planejar?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_opcao_disponivel_e_endosso",
+      "title": "Distinguir opção disponível e escolha assumida",
+      "instruction": "Num cenário inventado, compare duas maneiras de organizar a atividade e diga qual a personagem aceita com endosso próprio e qual condição favorece ou limita a escolha. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sdt-necessidades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da opção que uma pessoa descreve como voluntariamente assumida e da condição de escolha disponível.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "A existência de opções não prova satisfação de autonomia; a experiência declarada exige registro distinto.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir opção disponível e escolha assumida». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-escolha-reconhecida-como-propria-em-contexto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-escolha-reconhecida-como-propria-em-contexto, revisão 1. Fonte ryan-deci-2000. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma personagem pode ordenar fichas por cor ou tamanho. Que condições a cena oferece para optar?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que decisão ela descreve como própria e que condição poderia limitar essa escolha?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que permanece desconhecido sobre como ela experimentou a decisão?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_consequencia_e_razao_para_acao",
+      "title": "Distinguir consequência prevista e razão para agir",
+      "instruction": "Num cenário fictício de tarefa com etiquetas, marcar a regra de consequência externa narrada e a razão que a personagem dá para agir ou recusar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "sdt-regulacoes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma consequência indicada como contingente à ação e que a personagem descreve como razão de sua escolha.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma consequência está presente no cenário e pode não ser motivo. Registre separadamente a razão explicitada.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir consequência prevista e razão para agir». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-consequencia-externa-citada-como-razao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-consequencia-externa-citada-como-razao, revisão 1. Fonte ryan-deci-2000. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Num cenário inventado, a personagem pode guardar as fichas e receber uma caixa extra. Qual é a consequência prevista?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O cenário que você imaginar diz que a personagem agiu por causa da caixa, gostava da atividade ou informa outra razão?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que motivação ficaria em aberto sem uma razão declarada?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_interesse_da_atividade_e_desfecho",
+      "title": "Distinguir interesse na atividade e resultado esperado",
+      "instruction": "Em exemplo inventado de escolher montar uma figura, anotar se a personagem cita a própria montagem como interessante ou um resultado distinto que deseja obter. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sdt-regulacoes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da razão declarada para agir, com distinção entre interesse pela atividade em si, resultado separado e razão indeterminada.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O interesse em um episódio e a regulação motivacional inferida têm evidências diferentes.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir interesse na atividade e resultado esperado». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-interesse-na-propria-atividade-citado-como-razao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-interesse-na-propria-atividade-citado-como-razao, revisão 1. Fonte ryan-deci-2000. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma personagem diz que gosta de montar padrões e também quer guardar um exemplar. Que componentes aparecem?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que frase indica interesse na própria atividade e qual apresenta um resultado separado?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação continuaria em aberto para saber por que ela agiu naquele momento?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_urgencia_e_verificacao_suspensa",
+      "title": "Descrever urgência e uma verificação suspensa",
+      "instruction": "Em caso inventado de selecionar um material sob um prazo narrado, distinguir o prazo, a opção escolhida e a verificação que não coube, se houver. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "mdmq-conflito",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de urgência declarada e de uma verificação que a personagem descreveu como omitida, abreviada ou ainda não realizada.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Urgência, número de passos e qualidade da decisão são informações distintas. Um relato não estima estratégia habitual.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever urgência e uma verificação suspensa». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs176-urgencia-referida-e-verificacao-suspensa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-urgencia-referida-e-verificacao-suspensa, revisão 1. Fonte mdmq-br-2017. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Num cenário fictício, espera-se escolher uma ficha antes de fechar uma caixa. Que prazo foi anunciado?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que opção foi ou seria escolhida e qual verificação pode ter sido abreviada ou omitida?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que precisaria saber para comparar a qualidade das escolhas?",
               "observable": "Informação adicional ou limitação"
             }
           ]

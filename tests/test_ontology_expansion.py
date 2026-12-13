@@ -2903,6 +2903,14 @@ class OntologyExpansionTest(unittest.TestCase):
              "obo-mf-2025-07-08", "obo-mfoem-2025-07-31"},
         )
 
+    def test_temperament_and_motivation_observations_keep_reasons_distinct(self):
+        self.assert_new_direct_observations(
+            "ontology-temperament-motivation-observables-batch.json",
+            "hio-observaveis-de-temperamento-e-motivacao.tsv", 22,
+            {"macro-01", "macro-02", "macro-06", "macro-12", "macro-22"},
+            {"hexaco-official-facets", "gutierrez-zotes-tci-r-2015", "ryan-deci-2000", "mdmq-br-2017"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

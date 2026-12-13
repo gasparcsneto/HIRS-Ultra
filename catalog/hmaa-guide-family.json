@@ -17673,6 +17673,279 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "formular_pergunta_de_esclarecimento_voluntaria",
+      "title": "Formular uma pergunta sobre uma informação ausente",
+      "instruction": "Em uma ficha fictícia de materiais com duas informações omitidas, formular voluntariamente uma pergunta e indicar onde procuraria a resposta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da pergunta que a pessoa formula para esclarecer algo numa descrição curta, do referente e da fonte que escolheria.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "hexaco-taxonomia",
+      "method": "reflexao",
+      "source": "hexaco-official-facets",
+      "limitation": "Formular uma pergunta depende das oportunidades e dos conhecimentos. O resultado não mede curiosidade como traço.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-pergunta-construida-a-partir-de-lacuna",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "hexaco-faceta-curiosidade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Formular uma pergunta sobre uma informação ausente». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Um catálogo fictício diz que há dois tipos de ficha, mas deixa em aberto para que servem. Que contexto considera relevante?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que pergunta você escolheria para esclarecer uma lacuna, se desejar?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que origem de informação buscaria e qual outra lacuna permaneceria?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "reconstruir_ordem_entre_novidade_e_escolha",
+      "title": "Reconstruir a ordem entre novidade e escolha",
+      "instruction": "Em um caso inventado de escolha de materiais, indique se a personagem escolheu antes ou depois da consulta prevista. Anote qual momento ficou desconhecido. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da ordem descrita entre conhecer uma opção nova, consultar informação disponível e decidir prosseguir ou esperar.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "tci-temperamento",
+      "method": "observacao",
+      "source": "gutierrez-zotes-tci-r-2015",
+      "limitation": "Uma decisão preceder a consulta não demonstra impulsividade. A disponibilidade da informação precisa ser conhecida.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-tempo-declarado-entre-opcao-nova-e-decisao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "tci-r-ns2",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Reconstruir a ordem entre novidade e escolha». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Uma cena oferece uma ficha nova que a personagem ainda não usou. Que informação estava disponível?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Quando a personagem decidiu experimentar e quando consultou a explicação no relato que você construir?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que acontecimento ainda não é possível datar ou ordenar?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_criterio_adicional_de_revisao",
+      "title": "Descrever um critério voluntário de revisão",
+      "instruction": "Em um projeto neutro de fichas imaginadas, indique a condição mínima de conclusão e um critério voluntário adicional que a personagem decide usar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de um critério que a pessoa acrescenta à própria revisão e do requisito original que ele preserva ou ultrapassa.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "tci-temperamento",
+      "method": "reflexao",
+      "source": "gutierrez-zotes-tci-r-2015",
+      "limitation": "Critério atribuído e comportamento repetido em vários contextos são informações diferentes.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-criterio-de-qualidade-adicional-na-revisao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "tci-r-ps4",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever um critério voluntário de revisão». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em um arranjo fictício, as fichas precisam ficar separadas por cor. Qual condição mínima deve ser satisfeita?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que outro critério a personagem poderia usar ao revisar, se desejar?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que informação indicaria que ela fez essa revisão em vez de só planejar?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_opcao_disponivel_e_endosso",
+      "title": "Distinguir opção disponível e escolha assumida",
+      "instruction": "Num cenário inventado, compare duas maneiras de organizar a atividade e diga qual a personagem aceita com endosso próprio e qual condição favorece ou limita a escolha. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da opção que uma pessoa descreve como voluntariamente assumida e da condição de escolha disponível.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "sdt-necessidades",
+      "method": "reflexao",
+      "source": "ryan-deci-2000",
+      "limitation": "A existência de opções não prova satisfação de autonomia; a experiência declarada exige registro distinto.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-escolha-reconhecida-como-propria-em-contexto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sdt-necessidades-autonomia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir opção disponível e escolha assumida». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Uma personagem pode ordenar fichas por cor ou tamanho. Que condições a cena oferece para optar?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que decisão ela descreve como própria e que condição poderia limitar essa escolha?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "O que permanece desconhecido sobre como ela experimentou a decisão?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_consequencia_e_razao_para_acao",
+      "title": "Distinguir consequência prevista e razão para agir",
+      "instruction": "Num cenário fictício de tarefa com etiquetas, marcar a regra de consequência externa narrada e a razão que a personagem dá para agir ou recusar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de uma consequência indicada como contingente à ação e que a personagem descreve como razão de sua escolha.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "sdt-regulacoes",
+      "method": "observacao",
+      "source": "ryan-deci-2000",
+      "limitation": "Uma consequência está presente no cenário e pode não ser motivo. Registre separadamente a razão explicitada.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-consequencia-externa-citada-como-razao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sdt-regulacoes-externa",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir consequência prevista e razão para agir». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Num cenário inventado, a personagem pode guardar as fichas e receber uma caixa extra. Qual é a consequência prevista?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "O cenário que você imaginar diz que a personagem agiu por causa da caixa, gostava da atividade ou informa outra razão?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que motivação ficaria em aberto sem uma razão declarada?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_interesse_da_atividade_e_desfecho",
+      "title": "Distinguir interesse na atividade e resultado esperado",
+      "instruction": "Em exemplo inventado de escolher montar uma figura, anotar se a personagem cita a própria montagem como interessante ou um resultado distinto que deseja obter. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da razão declarada para agir, com distinção entre interesse pela atividade em si, resultado separado e razão indeterminada.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "sdt-regulacoes",
+      "method": "reflexao",
+      "source": "ryan-deci-2000",
+      "limitation": "O interesse em um episódio e a regulação motivacional inferida têm evidências diferentes.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-interesse-na-propria-atividade-citado-como-razao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sdt-regulacoes-intrinseca",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir interesse na atividade e resultado esperado». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Uma personagem diz que gosta de montar padrões e também quer guardar um exemplar. Que componentes aparecem?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que frase indica interesse na própria atividade e qual apresenta um resultado separado?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que informação continuaria em aberto para saber por que ela agiu naquele momento?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_urgencia_e_verificacao_suspensa",
+      "title": "Descrever urgência e uma verificação suspensa",
+      "instruction": "Em caso inventado de selecionar um material sob um prazo narrado, distinguir o prazo, a opção escolhida e a verificação que não coube, se houver. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de urgência declarada e de uma verificação que a personagem descreveu como omitida, abreviada ou ainda não realizada.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "mdmq-conflito",
+      "method": "observacao",
+      "source": "mdmq-br-2017",
+      "limitation": "Urgência, número de passos e qualidade da decisão são informações distintas. Um relato não estima estratégia habitual.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs176-urgencia-referida-e-verificacao-suspensa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mdmq-hipervigilancia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever urgência e uma verificação suspensa». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Num cenário fictício, espera-se escolher uma ficha antes de fechar uma caixa. Que prazo foi anunciado?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que opção foi ou seria escolhida e qual verificação pode ter sido abreviada ou omitida?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "O que precisaria saber para comparar a qualidade das escolhas?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

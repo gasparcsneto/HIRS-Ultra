@@ -1155,3 +1155,20 @@ publicada das facetas e preserva o bloqueio de aplicação. As atividades
 dispensam itens, chaves de pontuação e comparações normativas. Um
 referente ligado diretamente ao macrodomínio recebeu indicador, sem
 roteiro dependente de um subdomínio que o catálogo ainda não estabelece.
+
+### Atlas 0.176.0. Temperamento, motivação e decisão
+
+Vinte e dois candidatos acrescentam um primeiro indicador a referentes
+de personalidade, temperamento, motivação, caráter e decisão. A
+curadoria separa interesse na atividade, consequência externa e
+cobrança própria quando a razão é explicitada. Outros registros tratam
+de oportunidades de escolha, condições que acompanham uma decisão e
+sequências narradas em uma ocasião delimitada.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-temperamento-e-motivacao.tsv)
+
+Sete roteiros usam cenários de baixo impacto e permitem deixar a
+interpretação em aberto. Os modelos teóricos orientam a descrição;
+os exemplos dispensam itens de instrumentos, chaves e classificações.
+As respostas não permitem estimar escores, classificar necessidades
+psicológicas ou atribuir um traço persistente. HEXACO, TCI-R e MDMQ
+preservam a situação de aplicação registrada no SIRE.
