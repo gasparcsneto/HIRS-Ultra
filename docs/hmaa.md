@@ -117,6 +117,13 @@ filtra vínculos elegíveis para conclusão e reaproveitamento.
 Os relatórios mostram vínculos autorizados da área para preservar
 a distinção entre restrições do plano e cobertura de registros.
 
+Quando a investigação pontual tem um foco definido, o plano sinaliza
+quais roteiros estão ligados a um indicador sem vínculo vigente.
+O contexto é considerado se foi selecionado no plano. Em caso de
+empate, o plano prioriza um roteiro com essa lacuna. Orçamento,
+elegibilidade, finalidade e solicitação explícita continuam com
+precedência. O indicador informa uma oportunidade de registro.
+
 A investigação pontual reutiliza a conclusão contextual conforme
 a edição, finalidade e janela vigentes. No modo longitudinal,
 o intervalo mínimo de 1 a 90 dias é contado desde a última

@@ -110,6 +110,7 @@ const reasons: Record<string, string> = {
   atividade_autorizada: 'Atividade autorizada',
   finalidade_declarada: 'Compatível com a finalidade',
   lacuna_de_registro: 'Escopo sem vínculos de evidência',
+  indicador_sem_vinculo_no_plano: 'Indicador sem vínculo vigente para este plano',
   evita_repeticao: 'Preserva atividades concluídas',
   observacao_contextual_disponivel: 'Observação contextual disponível',
   coletar_primeira_observacao: 'Coletar a primeira observação e vinculá-la no Atlas',

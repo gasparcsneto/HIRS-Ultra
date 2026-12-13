@@ -1781,6 +1781,84 @@ async fn authored_protocol_requires_the_atlas_indicator_and_keeps_reuse_local() 
 }
 
 #[tokio::test]
+async fn hmaa_explains_indicator_gap_in_the_plans_context_and_after_revocation() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!("reese-coerencia");
+    settings["context"] = json!("estudo");
+    settings["minutes"] = json!(95);
+    settings["effort"] = json!(10);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+
+    let has_gap = || async {
+        let snapshot = hmaa_get(&router).await;
+        let candidate = snapshot["candidates"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["activity"]["id"] == "entrevista_identidade")
+            .unwrap();
+        assert_eq!(
+            snapshot["eligibility"]["expected_information_gain"],
+            Value::Null
+        );
+        candidate["reasons"]
+            .as_array()
+            .unwrap()
+            .contains(&json!("indicador_sem_vinculo_no_plano"))
+    };
+    assert!(has_gap().await);
+    let correct = "6f21b39b-41ae-453d-ad5f-9f5fda46764a";
+    for (id, node, context, gap) in [
+        (
+            "45f24ead-f6cf-44db-a2c1-fc669cd80a80",
+            "reese21-ordem-relato",
+            "estudo",
+            true,
+        ),
+        (
+            "59fd9dfd-25fb-49c8-8689-d1f58fba6ce9",
+            "reese21-tempo-e-lugar",
+            "trabalho",
+            true,
+        ),
+        (correct, "reese21-tempo-e-lugar", "estudo", false),
+    ] {
+        assert_eq!(local(&router, Method::POST, "/api/dpe/import",
+            json!({"id":id,"context":context,"channel":"texto_colado","accepted":true,"consent_version":"1.0.0",
+                   "content":{"kind":"texto","text":"Fonte contextual sintética para verificar lacunas."}})).await.0, StatusCode::CREATED);
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({"node_id":node,"node_version":1,"method":"dpe","source_id":id,
+                   "direction":"inconclusiva","accepted":true})
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+        assert_eq!(has_gap().await, gap);
+    }
+    let route = format!("/api/dpe/sources/{correct}/revoke");
+    assert_eq!(
+        local(&router, Method::POST, &route, json!({})).await.0,
+        StatusCode::NO_CONTENT
+    );
+    assert!(has_gap().await);
+}
+
+#[tokio::test]
 async fn hmaa_composes_a_budgeted_plan_with_inheritance_progression_and_participant_control() {
     let root = private_test_root();
     let router = app(
