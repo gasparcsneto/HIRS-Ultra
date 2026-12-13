@@ -71,6 +71,8 @@ pub(super) struct Observation {
     evidence: String,
     #[serde(skip)]
     pub(super) saved_versions: SavedProtocolVersions,
+    #[serde(skip)]
+    saved_experiment: bool,
 }
 
 #[derive(Clone, Default, Serialize)]
@@ -522,12 +524,7 @@ fn atlas_evidence(
                 .flatten();
             let result_kind = match observation.method.as_str() {
                 "avaliacao_externa" => "resultado_externo_declarado",
-                "caderno"
-                    if activity
-                        .is_some_and(|a| a.eligibility == "experimento_original_descritivo") =>
-                {
-                    "experimento_original"
-                }
+                "caderno" if observation.saved_experiment => "experimento_original",
                 _ => "observacao_descritiva",
             };
             records_by_method
@@ -964,6 +961,7 @@ fn observation(row: &rusqlite::Row<'_>, first: usize) -> rusqlite::Result<Observ
         observed_at: row.get(first + 3)?,
         evidence: row.get(first + 4)?,
         saved_versions: SavedProtocolVersions::default(),
+        saved_experiment: false,
     })
 }
 
@@ -980,7 +978,11 @@ pub fn links(conn: &Connection, node_ids: Option<&[&str]>) -> rusqlite::Result<V
     let sql = format!(
         "SELECT e.id, e.node_id, e.node_version, e.direction, e.linked_at, e.consent_version,
                 e.consent_accepted_at, s.method, s.id, s.context, s.observed_at, s.evidence,
-                p.activity_version, p.protocol_guide_version
+                p.activity_version, p.protocol_guide_version,
+                CASE WHEN json_valid(p.narrative) THEN
+                    COALESCE(json_type(p.narrative,'$.draft.block.kind')='text'
+                        AND json_type(p.narrative,'$.summary.trials')='integer',0)
+                ELSE 0 END
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
          LEFT JOIN personal_entries p ON s.method='caderno' AND s.id=p.id AND p.profile_id=e.profile_id
             AND p.protocol_guide_version IS NOT NULL
@@ -993,6 +995,7 @@ pub fn links(conn: &Connection, node_ids: Option<&[&str]>) -> rusqlite::Result<V
             activity_version: row.get(12)?,
             protocol_guide_version: row.get(13)?,
         };
+        observation.saved_experiment = row.get(14)?;
         Ok(Link {
             id: row.get(0)?,
             node_id: row.get(1)?,

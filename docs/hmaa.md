@@ -149,7 +149,11 @@ exibidos na perspectiva temporal.
 Quando há mais de um tipo de resultado, o filtro permite separar
 registros descritivos, experimentos originais e resultados externos
 declarados. Um caderno pode guardar um registro descritivo e um
-experimento. O tipo de resultado complementa a identificação da fonte.
+experimento. A classificação do experimento acompanha o relatório
+estruturado salvo pelo roteiro, inclusive quando a edição histórica
+está fora do catálogo atual. Uma anotação livre continua descritiva.
+A cronologia recebe o tipo e as edições disponíveis. O relatório
+detalhado permanece no caderno e na exportação privada.
 
 As características com vínculos nos relatórios abrem seu dossiê
 no Atlas. Os links do relatório para o Atlas e o Histórico oferecem

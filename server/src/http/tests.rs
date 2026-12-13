@@ -3421,6 +3421,86 @@ async fn original_experiment_requires_complete_typed_observations_and_erases_loc
         snapshot["report"]["reused"][0]["activity"]["id"],
         "retencao_espacial_original"
     );
+    let note = "5bd25ef5-8980-4459-b720-8efdd11e2554";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({"id":note,"activity_id":"trajetoria","activity_version":"1.0.0",
+                   "context":"estudo","narrative":entry["experiment"].to_string()}),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({"node_id":dossier["node"]["id"],"node_version":dossier["node"]["version"],
+                   "source_id":note,"method":"caderno","direction":"inconclusiva","accepted":true}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    {
+        let path = root.path().join("data/hirs.sqlite3");
+        let db = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
+        assert_eq!(
+            db.execute(
+                "UPDATE personal_entries SET activity_id='experimento_historico',
+                 activity_version='0.9.0', protocol_guide_version='0.8.0' WHERE id=?",
+                [entry["id"].as_str().unwrap()],
+            )
+            .unwrap(),
+            1
+        );
+    }
+    let (_, historical) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(
+        historical["atlas_evidence"]["source_groups"],
+        json!([{"method":"caderno","records":2,
+                "result_kinds":{"experimento_original":1,"observacao_descritiva":1}}])
+    );
+    let historical_records = &historical["atlas_evidence"]["observations"];
+    let experiment = historical_records
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|observation| observation["result_kind"] == "experimento_original")
+        .unwrap();
+    assert_eq!(experiment["activity_version"], "0.9.0");
+    assert!(experiment.get("recorded_protocol").is_none());
+    assert!(!historical.to_string().contains("presentation_ms"));
+    let (_, historical_export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let entries = historical_export["personal_research"]["entries"]
+        .as_array()
+        .unwrap();
+    let archived = entries.iter().find(|row| row["id"] == entry["id"]).unwrap();
+    assert!(archived["activity_label"].is_null());
+    assert_eq!(archived["experiment"], entry["experiment"]);
+    assert!(
+        entries
+            .iter()
+            .find(|row| row["id"] == note)
+            .unwrap()
+            .get("experiment")
+            .is_none()
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::DELETE,
+            &format!("/api/personal/entries/{note}"),
+            Value::Null
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
     assert_eq!(
         local(&router, Method::DELETE, &entry_route, Value::Null)
             .await

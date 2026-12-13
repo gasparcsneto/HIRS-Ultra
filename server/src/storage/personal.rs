@@ -177,24 +177,29 @@ const SELECT: &str = "SELECT id,activity_id,activity_version,consent_version,con
 
 fn read_entry(row: &rusqlite::Row<'_>) -> rusqlite::Result<Entry> {
     let activity_id = row.get::<_, String>(1)?;
+    let activity_version = row.get::<_, String>(2)?;
+    let guide_version: Option<String> = row.get(8)?;
     let activity_label = ACTIVITIES
         .iter()
-        .find(|activity| activity.id == activity_id)
+        .find(|activity| activity.id == activity_id && activity.version == activity_version)
         .map(|activity| activity.name)
-        .or_else(|| crate::research::hmaa::activity(&activity_id).map(|activity| activity.title));
+        .or_else(|| {
+            let activity = crate::research::hmaa::activity(&activity_id)?;
+            let protocol = activity.protocol.as_ref()?;
+            (activity.edition == activity_version
+                && guide_version.as_deref() == Some(protocol.execution.version))
+            .then_some(activity.title)
+        });
     let narrative = row.get::<_, String>(6)?;
-    let guide_version: Option<String> = row.get(8)?;
+    // The stored report carries the procedure; catalogue changes should not change its type.
     let experiment = guide_version
         .as_ref()
-        .and_then(|_| crate::research::hmaa::activity(&activity_id))
-        .and_then(|activity| activity.protocol.as_ref())
-        .and_then(|protocol| protocol.execution.experiment)
         .and_then(|_| serde_json::from_str(&narrative).ok());
     Ok(Entry {
         id: row.get(0)?,
         activity_id,
         activity_label,
-        activity_version: row.get(2)?,
+        activity_version,
         consent_version: row.get(3)?,
         consent_accepted_at: row.get(4)?,
         context: row.get(5)?,
