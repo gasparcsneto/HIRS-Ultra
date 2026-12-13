@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 341)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 291)
+        self.assertEqual(len({row["id"] for row in protocols}), 351)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 301)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 148, 3: 107, 4: 38, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 154, 3: 109, 4: 40, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -318,6 +318,11 @@ class CatalogTest(unittest.TestCase):
             "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
             "hirs124-localizacao-visual-resposta", "hirs124-aprendizagem-perceptiva-visual-em-blocos",
             "hirs124-identificacao-auditiva-classe", "hirs124-localizacao-auditiva-com-regiao-programada",
+            "hirs56-iniciativa-atribuida-na-busca-de-objetivo", "hirs56-capacidade-atribuida-a-personagem-em-acao",
+            "hirs43-principio-de-conduta-em-cenario", "hirs30-agencia-proposta", "hirs30-comunhao-apoio",
+            "hirs83-afeto-declarado-por-atributo-de-personagem", "hirs83-gratidao-beneficio-e-acao-atribuida",
+            "hirs83-orgulho-declarado-por-atributo-em-situacao-social", "hirs107-orgulho-explicito-por-consequencia-na-vinheta",
+            "hirs83-vergonha-declarada-referida-a-acao-propria",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

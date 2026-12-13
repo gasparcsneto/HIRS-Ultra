@@ -7650,6 +7650,396 @@
           "observable": "Condições de reprodução e condicionantes"
         }
       ]
+    },
+    {
+      "id": "comparar_iniciativa_sob_mesmo_resultado",
+      "edition": "1.0.0",
+      "title": "Comparar iniciativa sob o mesmo resultado",
+      "scope": "abele-facetas-agencia-comunhao",
+      "source": "abele-agencia-comunhao-facetas-2016",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs56-iniciativa-atribuida-na-busca-de-objetivo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "abele-agencia-assertividade",
+        "version": 1
+      },
+      "instruction": "Crie duas cenas de trabalho coletivo fictício com os mesmos recursos e resultado. Em uma, a personagem começa por conta própria. Na outra, aguarda orientação.",
+      "purpose": "Distinguir quem iniciou uma ação e a iniciativa que o leitor atribui à personagem.",
+      "completion": "Guardar as duas ações, o fundamento da leitura e sua incerteza.",
+      "limitation": "Iniciativa nesta cena não identifica disposição geral. Igualdade de recursos e resultado ajuda a delimitar o cotejo.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Comparar iniciativa sob o mesmo resultado». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o objetivo e quais são os recursos e resultados comuns das cenas?",
+          "observable": "Condições comuns"
+        },
+        {
+          "prompt": "O que a personagem faz em cada versão e em que momento começa?",
+          "observable": "Ação e início de cada versão"
+        },
+        {
+          "prompt": "Você atribui mais iniciativa a uma versão? Indique o fundamento ou deixe a atribuição em aberto.",
+          "observable": "Atribuição e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "separar_capacidade_atribuida_e_tentativa",
+      "edition": "1.0.0",
+      "title": "Separar capacidade atribuída e tentativa descrita",
+      "scope": "abele-facetas-agencia-comunhao",
+      "source": "abele-agencia-comunhao-facetas-2016",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs56-capacidade-atribuida-a-personagem-em-acao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "abele-agencia-competencia",
+        "version": 1
+      },
+      "instruction": "Escreva uma cena curta e neutra em que uma personagem fictícia tenta alcançar um objetivo. Registre sua leitura com base no que a cena informa.",
+      "purpose": "Distinguir o desempenho narrado da capacidade atribuída pelo leitor.",
+      "completion": "Guardar objetivo, tentativa, fundamento e ao menos uma limitação ou dúvida.",
+      "limitation": "Uma tentativa pode depender dos recursos, da experiência ou da situação. Ela não mede capacidade individual.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar capacidade atribuída e tentativa descrita». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é o objetivo e o que a personagem fez para tentar alcançá-lo?",
+          "observable": "Objetivo e tentativa narrada"
+        },
+        {
+          "prompt": "Você atribui alguma capacidade à personagem? Que ação do texto sustenta a impressão?",
+          "observable": "Capacidade atribuída e fundamento"
+        },
+        {
+          "prompt": "Que outra explicação é possível ou que informação falta?",
+          "observable": "Alternativa ou evidência insuficiente"
+        }
+      ]
+    },
+    {
+      "id": "registrar_principio_e_conduta_em_cena",
+      "edition": "1.0.0",
+      "title": "Registrar um princípio e uma conduta em cena",
+      "scope": "abele-facetas-agencia-comunhao",
+      "source": "abele-agencia-comunhao-facetas-2016",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs43-principio-de-conduta-em-cenario",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "abele-comunhao-moralidade",
+        "version": 1
+      },
+      "instruction": "Imagine uma situação neutra em que uma personagem segue, contesta ou ignora uma regra de convivência. Use apenas a cena fictícia.",
+      "purpose": "Distinguir princípio considerado, conduta descrita e interpretação.",
+      "completion": "Guardar princípio, ato e razões para dúvida ou para distinguir regra formal e afabilidade.",
+      "limitation": "A resposta documenta o enquadramento escolhido para uma cena. Gentileza, regra formal e apreciação moral podem divergir.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um princípio e uma conduta em cena». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que regra ou princípio parece pertinente à cena, se algum?",
+          "observable": "Princípio mencionado ou ausência"
+        },
+        {
+          "prompt": "Qual foi a conduta descrita e como você a interpretou?",
+          "observable": "Conduta e interpretação separadas"
+        },
+        {
+          "prompt": "O que na leitura dependeu de simpatia, da regra formal ou de informação ausente?",
+          "observable": "Afabilidade, regra formal e dúvida"
+        }
+      ]
+    },
+    {
+      "id": "descrever_iniciativa_e_oportunidade_de_fala",
+      "edition": "1.0.0",
+      "title": "Descrever iniciativa e oportunidade de fala",
+      "scope": "ipc-dimensoes",
+      "source": "wiggins-agency-communion-1991",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs30-agencia-proposta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ipc-dimensoes-agencia",
+        "version": 1
+      },
+      "instruction": "Escolha uma reunião voluntária, ou imagine uma. Descreva uma proposta e indique que oportunidades os papéis tinham para falar, sem identificar pessoas.",
+      "purpose": "Situar uma proposta, as oportunidades de fala e o desfecho registrado.",
+      "completion": "Guardar a iniciativa, as condições da troca e o desfecho ou sua ausência.",
+      "limitation": "Função, turno de fala e espaço de atuação podem condicionar a iniciativa. Registros de uma interação não medem agência como traço.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever iniciativa e oportunidade de fala». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que proposta surgiu e em que etapa da conversa?",
+          "observable": "Iniciativa situada"
+        },
+        {
+          "prompt": "Que oportunidades os papéis tinham para falar antes e depois da proposta?",
+          "observable": "Oportunidades de fala"
+        },
+        {
+          "prompt": "Qual foi o primeiro desfecho observável? O que ainda ficou em aberto?",
+          "observable": "Desfecho ou falta de informação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_apoio_e_resposta_na_interacao",
+      "edition": "1.0.0",
+      "title": "Descrever apoio e resposta na interação",
+      "scope": "ipc-dimensoes",
+      "source": "wiggins-agency-communion-1991",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs30-comunhao-apoio",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ipc-dimensoes-comunhao",
+        "version": 1
+      },
+      "instruction": "Escolha uma ocasião voluntária em que alguém ofereceu apoio prático ou imagine uma cena breve. Registre a ação em termos gerais e evite dados de outras pessoas.",
+      "purpose": "Documentar a oferta, a ocasião e uma resposta observável.",
+      "completion": "Guardar a ação e o contexto, registrando aceitação, recusa ou resposta indisponível.",
+      "limitation": "A resposta observável pode ter várias explicações. Ela não revela emoção alheia nem disposição geral de comunhão.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever apoio e resposta na interação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de apoio foi oferecido e em que contexto?",
+          "observable": "Oferta e contexto"
+        },
+        {
+          "prompt": "Houve aceitação, recusa, silêncio ou resposta indisponível?",
+          "observable": "Resposta registrada ou ausência"
+        },
+        {
+          "prompt": "Que circunstância ajuda a situar o ato sem atribuir motivos ou sentimentos à outra pessoa?",
+          "observable": "Limite da descrição"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_admiracao_por_atributo_e_por_ato",
+      "edition": "1.0.0",
+      "title": "Distinguir admiração por atributo e por ato",
+      "scope": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs83-afeto-declarado-por-atributo-de-personagem",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pekrun-admiracao-por-atributo-alheio",
+        "version": 1
+      },
+      "instruction": "Em uma oficina fictícia, Lia distingue padrões visuais com facilidade. Em outro momento, oferece uma régua a uma colega. Use a categoria afetiva que fizer sentido, inclusive nenhuma ou indeterminada.",
+      "purpose": "Registrar categoria afetiva e seu referente como campos independentes.",
+      "completion": "Guardar referente da leitura e categoria afetiva disponível, com possibilidade de omitir.",
+      "limitation": "Reconhecer uma habilidade difere de sentir admiração. O roteiro descreve respostas a uma cena.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir admiração por atributo e por ato». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atributo foi descrito e que ação aparece separadamente na cena?",
+          "observable": "Atributo e ação descritos"
+        },
+        {
+          "prompt": "Houve admiração, outra categoria, nenhuma ou algo indeterminado?",
+          "observable": "Categoria afetiva facultativa"
+        },
+        {
+          "prompt": "Se houve categoria, ela se referia ao atributo, ao ato ou a outro referente?",
+          "observable": "Referente, dúvida ou recusa"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_gratidao_beneficio_e_atribuicao",
+      "edition": "1.0.0",
+      "title": "Distinguir gratidão, benefício e atribuição",
+      "scope": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs83-gratidao-beneficio-e-acao-atribuida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pekrun-gratidao-por-beneficio-atribuido",
+        "version": 1
+      },
+      "instruction": "Considere uma situação neutra, por exemplo uma ferramenta disponibilizada em um projeto fictício. Registre categorias gerais sem nomes ou falas de terceiros.",
+      "purpose": "Separar o benefício percebido, a ação à qual ele foi atribuído e a categoria afetiva.",
+      "completion": "Guardar os três campos, permitindo informação insuficiente em cada um.",
+      "limitation": "Reconhecer um benefício não implica gratidão. Uma atribuição registrada não estabelece causalidade ou intenção alheia.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir gratidão, benefício e atribuição». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tipo de benefício apareceu na situação, se algum?",
+          "observable": "Benefício percebido ou ausência"
+        },
+        {
+          "prompt": "A que ação o benefício foi atribuído? Pode deixar em aberto.",
+          "observable": "Ação atribuída ou incerteza"
+        },
+        {
+          "prompt": "Gratidão foi uma categoria adequada aqui? Aceite também outra categoria, nenhuma ou recusa.",
+          "observable": "Categoria afetiva facultativa"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_orgulho_por_atributo_em_contexto",
+      "edition": "1.0.0",
+      "title": "Distinguir orgulho por atributo em contexto social",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs83-orgulho-declarado-por-atributo-em-situacao-social",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pekrun-orgulho-por-atributo-proprio",
+        "version": 1
+      },
+      "instruction": "Considere uma cena fictícia ou situação neutra que possa descrever sem indicar atributo pessoal. Separe a categoria do afeto, o tipo de referente e o contexto.",
+      "purpose": "Distinguir atributo, ato e resultado como possíveis referentes em um contexto social.",
+      "completion": "Guardar as três categorias ou a ausência de informação de cada uma.",
+      "limitation": "Concluir uma tarefa ou receber um resultado não informa qual é o referente do orgulho. O roteiro permite abstenção sem relato pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir orgulho por atributo em contexto social». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que tipo de contexto a cena ocorreu?",
+          "observable": "Categoria de contexto social"
+        },
+        {
+          "prompt": "Que categoria afetiva se aplica, se houver? A resposta pode ficar vazia.",
+          "observable": "Categoria afetiva facultativa"
+        },
+        {
+          "prompt": "O referente seria um atributo, um ato, um resultado ou ficou indeterminado?",
+          "observable": "Tipo de referente"
+        }
+      ]
+    },
+    {
+      "id": "separar_orgulho_social_e_consequencia",
+      "edition": "1.0.0",
+      "title": "Separar orgulho social e consequência descrita",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs107-orgulho-explicito-por-consequencia-na-vinheta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pekrun-orgulho-social-por-consequencia-de-acao-propria",
+        "version": 1
+      },
+      "instruction": "Numa leitura fictícia, Raquel propôs um rodízio e depois mais pessoas participaram. Ela disse que sentiu orgulho de ver mais gente ler após sua proposta. Registre a relação declarada ou indique o que ficou incerto.",
+      "purpose": "Distinguir ação de personagem, consequência social e atribuição expressa no relato.",
+      "completion": "Guardar o ato, a consequência e o que a fala sustenta, ou deixar o referente em aberto.",
+      "limitation": "A fala ficcional explicita o que a personagem atribui à própria ação. Ela não é um relato afetivo do participante nem demonstra relação causal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar orgulho social e consequência descrita». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ato a personagem realizou e que consequência social a narrativa descreve?",
+          "observable": "Ato próprio e consequência separados"
+        },
+        {
+          "prompt": "Que sentimento e referente o texto declara expressamente, se declara algum?",
+          "observable": "Declaração e referente textual ou ausência"
+        },
+        {
+          "prompt": "O texto liga a consequência à ação da personagem? Onde ficou a dúvida?",
+          "observable": "Atribuição declarada e evidência insuficiente"
+        }
+      ]
+    },
+    {
+      "id": "classificar_referente_de_vergonha_em_cena",
+      "edition": "1.0.0",
+      "title": "Classificar o referente de vergonha em cena",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "method": "reflexao",
+      "indicator": {
+        "id": "hirs83-vergonha-declarada-referida-a-acao-propria",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "pekrun-vergonha-por-acao-propria",
+        "version": 1
+      },
+      "instruction": "Num clube fictício, uma pessoa trocou a ordem combinada de duas breves apresentações. Ao perceber a troca, disse sentir vergonha de ter mudado a ordem. Registre apenas a categoria e o tipo de referente, sem evocar lembranças pessoais.",
+      "purpose": "Distinguir ação, atributo ou consequência como referente de uma categoria declarada.",
+      "completion": "Guardar categoria e tipo de referente, ou a recusa sem detalhes.",
+      "limitation": "Uma categoria sem referente fica indeterminada. A atividade não exige caso humilhante ou descrição de uma ação pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Classificar o referente de vergonha em cena». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Prefere trabalhar com a cena fictícia ou omitir esta atividade?",
+          "observable": "Participação ou recusa"
+        },
+        {
+          "prompt": "Que categoria afetiva o texto declara: vergonha, outra categoria, nenhuma ou indeterminada?",
+          "observable": "Categoria no texto"
+        },
+        {
+          "prompt": "A categoria se refere a uma ação, um atributo ou uma consequência? Registre somente o tipo ou a dúvida.",
+          "observable": "Tipo de referente ou incerteza"
+        }
+      ]
     }
   ]
 }

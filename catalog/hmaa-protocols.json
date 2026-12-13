@@ -1,5 +1,5 @@
 {
-  "version": "1.36.0",
+  "version": "1.37.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -14573,6 +14573,456 @@
               "id": "qualificar",
               "prompt": "Que limitações do ambiente ou do dispositivo afetam a interpretação?",
               "observable": "Condições de reprodução e condicionantes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_iniciativa_sob_mesmo_resultado",
+      "title": "Comparar iniciativa sob o mesmo resultado",
+      "instruction": "Crie duas cenas de trabalho coletivo fictício com os mesmos recursos e resultado. Em uma, a personagem começa por conta própria. Na outra, aguarda orientação.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "abele-facetas-agencia-comunhao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir quem iniciou uma ação e a iniciativa que o leitor atribui à personagem.",
+        "completion": "Guardar as duas ações, o fundamento da leitura e sua incerteza.",
+        "limitation": "Iniciativa nesta cena não identifica disposição geral. Igualdade de recursos e resultado ajuda a delimitar o cotejo.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Comparar iniciativa sob o mesmo resultado». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs56-iniciativa-atribuida-na-busca-de-objetivo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs56-iniciativa-atribuida-na-busca-de-objetivo, revisão 1. Fonte abele-agencia-comunhao-facetas-2016. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é o objetivo e quais são os recursos e resultados comuns das cenas?",
+              "observable": "Condições comuns"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que a personagem faz em cada versão e em que momento começa?",
+              "observable": "Ação e início de cada versão"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você atribui mais iniciativa a uma versão? Indique o fundamento ou deixe a atribuição em aberto.",
+              "observable": "Atribuição e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_capacidade_atribuida_e_tentativa",
+      "title": "Separar capacidade atribuída e tentativa descrita",
+      "instruction": "Escreva uma cena curta e neutra em que uma personagem fictícia tenta alcançar um objetivo. Registre sua leitura com base no que a cena informa.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "abele-facetas-agencia-comunhao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o desempenho narrado da capacidade atribuída pelo leitor.",
+        "completion": "Guardar objetivo, tentativa, fundamento e ao menos uma limitação ou dúvida.",
+        "limitation": "Uma tentativa pode depender dos recursos, da experiência ou da situação. Ela não mede capacidade individual.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar capacidade atribuída e tentativa descrita». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs56-capacidade-atribuida-a-personagem-em-acao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs56-capacidade-atribuida-a-personagem-em-acao, revisão 1. Fonte abele-agencia-comunhao-facetas-2016. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é o objetivo e o que a personagem fez para tentar alcançá-lo?",
+              "observable": "Objetivo e tentativa narrada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você atribui alguma capacidade à personagem? Que ação do texto sustenta a impressão?",
+              "observable": "Capacidade atribuída e fundamento"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outra explicação é possível ou que informação falta?",
+              "observable": "Alternativa ou evidência insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_principio_e_conduta_em_cena",
+      "title": "Registrar um princípio e uma conduta em cena",
+      "instruction": "Imagine uma situação neutra em que uma personagem segue, contesta ou ignora uma regra de convivência. Use apenas a cena fictícia.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "abele-facetas-agencia-comunhao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir princípio considerado, conduta descrita e interpretação.",
+        "completion": "Guardar princípio, ato e razões para dúvida ou para distinguir regra formal e afabilidade.",
+        "limitation": "A resposta documenta o enquadramento escolhido para uma cena. Gentileza, regra formal e apreciação moral podem divergir.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um princípio e uma conduta em cena». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs43-principio-de-conduta-em-cenario",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs43-principio-de-conduta-em-cenario, revisão 1. Fonte abele-agencia-comunhao-facetas-2016. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que regra ou princípio parece pertinente à cena, se algum?",
+              "observable": "Princípio mencionado ou ausência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual foi a conduta descrita e como você a interpretou?",
+              "observable": "Conduta e interpretação separadas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que na leitura dependeu de simpatia, da regra formal ou de informação ausente?",
+              "observable": "Afabilidade, regra formal e dúvida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_iniciativa_e_oportunidade_de_fala",
+      "title": "Descrever iniciativa e oportunidade de fala",
+      "instruction": "Escolha uma reunião voluntária, ou imagine uma. Descreva uma proposta e indique que oportunidades os papéis tinham para falar, sem identificar pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ipc-dimensoes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma proposta, as oportunidades de fala e o desfecho registrado.",
+        "completion": "Guardar a iniciativa, as condições da troca e o desfecho ou sua ausência.",
+        "limitation": "Função, turno de fala e espaço de atuação podem condicionar a iniciativa. Registros de uma interação não medem agência como traço.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever iniciativa e oportunidade de fala». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs30-agencia-proposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs30-agencia-proposta, revisão 1. Fonte wiggins-agency-communion-1991. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que proposta surgiu e em que etapa da conversa?",
+              "observable": "Iniciativa situada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que oportunidades os papéis tinham para falar antes e depois da proposta?",
+              "observable": "Oportunidades de fala"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual foi o primeiro desfecho observável? O que ainda ficou em aberto?",
+              "observable": "Desfecho ou falta de informação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_apoio_e_resposta_na_interacao",
+      "title": "Descrever apoio e resposta na interação",
+      "instruction": "Escolha uma ocasião voluntária em que alguém ofereceu apoio prático ou imagine uma cena breve. Registre a ação em termos gerais e evite dados de outras pessoas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ipc-dimensoes",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Documentar a oferta, a ocasião e uma resposta observável.",
+        "completion": "Guardar a ação e o contexto, registrando aceitação, recusa ou resposta indisponível.",
+        "limitation": "A resposta observável pode ter várias explicações. Ela não revela emoção alheia nem disposição geral de comunhão.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever apoio e resposta na interação». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs30-comunhao-apoio",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs30-comunhao-apoio, revisão 1. Fonte wiggins-agency-communion-1991. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de apoio foi oferecido e em que contexto?",
+              "observable": "Oferta e contexto"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve aceitação, recusa, silêncio ou resposta indisponível?",
+              "observable": "Resposta registrada ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que circunstância ajuda a situar o ato sem atribuir motivos ou sentimentos à outra pessoa?",
+              "observable": "Limite da descrição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_admiracao_por_atributo_e_por_ato",
+      "title": "Distinguir admiração por atributo e por ato",
+      "instruction": "Em uma oficina fictícia, Lia distingue padrões visuais com facilidade. Em outro momento, oferece uma régua a uma colega. Use a categoria afetiva que fizer sentido, inclusive nenhuma ou indeterminada.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar categoria afetiva e seu referente como campos independentes.",
+        "completion": "Guardar referente da leitura e categoria afetiva disponível, com possibilidade de omitir.",
+        "limitation": "Reconhecer uma habilidade difere de sentir admiração. O roteiro descreve respostas a uma cena.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir admiração por atributo e por ato». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs83-afeto-declarado-por-atributo-de-personagem",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs83-afeto-declarado-por-atributo-de-personagem, revisão 1. Fonte pekrun-controle-valor-2024. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atributo foi descrito e que ação aparece separadamente na cena?",
+              "observable": "Atributo e ação descritos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve admiração, outra categoria, nenhuma ou algo indeterminado?",
+              "observable": "Categoria afetiva facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se houve categoria, ela se referia ao atributo, ao ato ou a outro referente?",
+              "observable": "Referente, dúvida ou recusa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_gratidao_beneficio_e_atribuicao",
+      "title": "Distinguir gratidão, benefício e atribuição",
+      "instruction": "Considere uma situação neutra, por exemplo uma ferramenta disponibilizada em um projeto fictício. Registre categorias gerais sem nomes ou falas de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "pekrun-emocoes-sociais-sobre-outras-pessoas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar o benefício percebido, a ação à qual ele foi atribuído e a categoria afetiva.",
+        "completion": "Guardar os três campos, permitindo informação insuficiente em cada um.",
+        "limitation": "Reconhecer um benefício não implica gratidão. Uma atribuição registrada não estabelece causalidade ou intenção alheia.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir gratidão, benefício e atribuição». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs83-gratidao-beneficio-e-acao-atribuida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs83-gratidao-beneficio-e-acao-atribuida, revisão 1. Fonte pekrun-controle-valor-2024. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tipo de benefício apareceu na situação, se algum?",
+              "observable": "Benefício percebido ou ausência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A que ação o benefício foi atribuído? Pode deixar em aberto.",
+              "observable": "Ação atribuída ou incerteza"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Gratidão foi uma categoria adequada aqui? Aceite também outra categoria, nenhuma ou recusa.",
+              "observable": "Categoria afetiva facultativa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_orgulho_por_atributo_em_contexto",
+      "title": "Distinguir orgulho por atributo em contexto social",
+      "instruction": "Considere uma cena fictícia ou situação neutra que possa descrever sem indicar atributo pessoal. Separe a categoria do afeto, o tipo de referente e o contexto.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir atributo, ato e resultado como possíveis referentes em um contexto social.",
+        "completion": "Guardar as três categorias ou a ausência de informação de cada uma.",
+        "limitation": "Concluir uma tarefa ou receber um resultado não informa qual é o referente do orgulho. O roteiro permite abstenção sem relato pessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Distinguir orgulho por atributo em contexto social». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs83-orgulho-declarado-por-atributo-em-situacao-social",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs83-orgulho-declarado-por-atributo-em-situacao-social, revisão 1. Fonte pekrun-controle-valor-2024. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de contexto a cena ocorreu?",
+              "observable": "Categoria de contexto social"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que categoria afetiva se aplica, se houver? A resposta pode ficar vazia.",
+              "observable": "Categoria afetiva facultativa"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O referente seria um atributo, um ato, um resultado ou ficou indeterminado?",
+              "observable": "Tipo de referente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_orgulho_social_e_consequencia",
+      "title": "Separar orgulho social e consequência descrita",
+      "instruction": "Numa leitura fictícia, Raquel propôs um rodízio e depois mais pessoas participaram. Ela disse que sentiu orgulho de ver mais gente ler após sua proposta. Registre a relação declarada ou indique o que ficou incerto.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir ação de personagem, consequência social e atribuição expressa no relato.",
+        "completion": "Guardar o ato, a consequência e o que a fala sustenta, ou deixar o referente em aberto.",
+        "limitation": "A fala ficcional explicita o que a personagem atribui à própria ação. Ela não é um relato afetivo do participante nem demonstra relação causal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar orgulho social e consequência descrita». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs107-orgulho-explicito-por-consequencia-na-vinheta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs107-orgulho-explicito-por-consequencia-na-vinheta, revisão 1. Fonte pekrun-controle-valor-2024. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ato a personagem realizou e que consequência social a narrativa descreve?",
+              "observable": "Ato próprio e consequência separados"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que sentimento e referente o texto declara expressamente, se declara algum?",
+              "observable": "Declaração e referente textual ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O texto liga a consequência à ação da personagem? Onde ficou a dúvida?",
+              "observable": "Atribuição declarada e evidência insuficiente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "classificar_referente_de_vergonha_em_cena",
+      "title": "Classificar o referente de vergonha em cena",
+      "instruction": "Num clube fictício, uma pessoa trocou a ordem combinada de duas breves apresentações. Ao perceber a troca, disse sentir vergonha de ter mudado a ordem. Registre apenas a categoria e o tipo de referente, sem evocar lembranças pessoais.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir ação, atributo ou consequência como referente de uma categoria declarada.",
+        "completion": "Guardar categoria e tipo de referente, ou a recusa sem detalhes.",
+        "limitation": "Uma categoria sem referente fica indeterminada. A atividade não exige caso humilhante ou descrição de uma ação pessoal.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Classificar o referente de vergonha em cena». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs83-vergonha-declarada-referida-a-acao-propria",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs83-vergonha-declarada-referida-a-acao-propria, revisão 1. Fonte pekrun-controle-valor-2024. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Prefere trabalhar com a cena fictícia ou omitir esta atividade?",
+              "observable": "Participação ou recusa"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que categoria afetiva o texto declara: vergonha, outra categoria, nenhuma ou indeterminada?",
+              "observable": "Categoria no texto"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A categoria se refere a uma ação, um atributo ou uma consequência? Registre somente o tipo ou a dúvida.",
+              "observable": "Tipo de referente ou incerteza"
             }
           ]
         }

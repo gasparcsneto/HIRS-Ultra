@@ -1042,3 +1042,15 @@ A apresentação, a resposta e a referência são campos separados. A
 pessoa pode declarar contexto, comparação indisponível ou recusa.
 Os roteiros auditivos descrevem observações existentes sem anexar sons.
 [Proveniência e limites no Atlas](revisao-ontologia.md#percepção-visual-e-auditiva-no-rdoc)
+
+### Iniciativa, apoio e referentes afetivos em interações
+
+O catálogo 1.37.0 acrescenta dez roteiros descritivos entre Standard,
+Advanced e Deep. Os roteiros de agência e comunhão separam condições,
+ações, atribuições e respostas. Os roteiros afetivos conservam a
+categoria declarada e seu referente, como atributo, ato ou consequência.
+A pessoa pode registrar dúvida ou recusar sem descrever caso pessoal.
+Cada roteiro recolhe apenas seu próprio registro consentido e o vincula
+à revisão correspondente no Atlas. As cenas são autorais e os roteiros
+sustentam descrições situadas.
+[Abele e colaboradores](https://doi.org/10.3389/fpsyg.2016.01810) · [Wiggins](https://doi.org/10.5749/9780816683567-006) · [Pekrun](https://doi.org/10.1007/s10648-024-09909-7)
