@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, type Foundation } from './api'
 import { planningReasons, stopReasons, type Snapshot } from './assessment'
-import { atlasHref, perspectives, type Coverage, type Perspective } from './evidence-integration'
+import { atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
 
 export function ParticipantDashboard({ foundation }: { foundation: Foundation }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>()
-  const [evidence, setEvidence] = useState<Coverage[]>([])
+  const [evidence, setEvidence] = useState<Coverage[]>()
   const [error, setError] = useState('')
   const [evidenceError, setEvidenceError] = useState(false)
 
@@ -32,7 +32,7 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
   const macros = snapshot?.scopes.filter((scope) => scope.kind === 'macrodominio' && scope.level > 0) ?? []
   const investigated = macros.filter((scope) => scope.links > 0)
   const gaps = configured && snapshot.status === 'ativo' ? macros.filter((scope) => scope.candidate_indicators > 0 && scope.observed_indicators === 0) : []
-  const currentEvidence = evidence.filter((entry) => entry.active_revision)
+  const currentEvidence = evidence?.filter((entry) => entry.active_revision) ?? []
   const atlasRoot = focus?.id ?? ''
   const suggestion = snapshot?.candidates[0]
   const next = snapshot?.running ?? suggestion
@@ -94,12 +94,14 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
       </>}
       <section className="card panel">
         <h2>Evidências recentes</h2>
-        {evidenceError ? <p role="status">A consulta aos vínculos de evidência está indisponível.</p> : currentEvidence.length === 0
-          ? <p>Ainda não há vínculos à revisão atual do Atlas.</p>
-          : <ul>{currentEvidence.slice(0, 5).map((row) => <li key={row.node_id}>
+        {evidenceError && <p role="status">A consulta aos vínculos de evidência está indisponível.</p>}
+        {!evidenceError && !evidence && <p role="status">Consultando vínculos no Atlas…</p>}
+        {evidence && currentEvidence.length === 0 && <p>Ainda não há vínculos à revisão atual do Atlas.</p>}
+        {currentEvidence.length > 0 && <ul>{currentEvidence.slice(0, 5).map((row) => <li key={row.node_id}>
             <a href={atlasHref(row.node_id)}>{foundation.ontology.nodes.find((node) => node.id === row.node_id && node.version === row.revision)?.label ?? row.node_id}</a>
-            {' · '}<time dateTime={row.last_observed}>{row.last_observed.slice(0, 10).split('-').reverse().join('/')}</time>
-            {row.contrary > 0 && ` · ${row.contrary} vínculos contrários`}
+            {' · '}{row.methods.length === 1 ? observationDateOrigin(row.methods[0]) : 'Data mais recente entre as fontes'}
+            {' '}<time dateTime={row.last_observed}>{row.last_observed.slice(0, 10).split('-').reverse().join('/')}</time>
+            {row.contrary > 0 && ` · ${row.contrary} ${row.contrary === 1 ? 'vínculo contrário declarado' : 'vínculos contrários declarados'}`}
           </li>)}</ul>}
       </section>
       {gaps.length > 0 && <section className="card panel">
