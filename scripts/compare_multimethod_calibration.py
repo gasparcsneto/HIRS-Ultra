@@ -11,7 +11,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import binomtest, chi2, f, fligner, mannwhitneyu, norm, t
+from scipy.stats import beta, binomtest, chi2, f, fligner, mannwhitneyu, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -1037,32 +1037,42 @@ def audit_mixture_study(report):
     return dict(nominal=NOMINAL, gate=MIXTURE_GATE, mixture_fractions=fractions, results=results)
 
 
+def nonnegative_mixture_interval(lines):
+    lower, upper = Fraction(0), Fraction(1)
+    for start, end in lines:
+        slope = end - start
+        if slope > 0:
+            lower = max(lower, -start / slope)
+        elif slope < 0:
+            upper = min(upper, -start / slope)
+        elif start < 0:
+            return None
+    return (lower, upper) if lower <= upper else None
+
+
+def mixture_counts(group):
+    available = group["before_selection"]["n"]
+    selected = group["after_selection"]
+    count, hits = selected["n"], selected["covered"]
+    if not 0 <= hits <= count <= available or not available:
+        raise ValueError("Contagens da auditoria incompatíveis.")
+    return available, count, hits
+
+
 def mixture_feasible_interval(strata, minimum_coverage, minimum_retained):
     """Intersect admitted-mass and covered-mass conditions on the same mixture fraction."""
     if not strata or not 0 < minimum_retained <= 1 or not 0 <= minimum_coverage <= 1:
         raise ValueError("Critérios de viabilidade da mistura inválidos.")
-    lower, upper = Fraction(0), Fraction(1)
+    lines = []
     for control, perturbed in strata:
         retained, covered = [], []
         for group in (control, perturbed):
-            available = group["before_selection"]["n"]
-            selected = group["after_selection"]
-            count, hits = selected["n"], selected["covered"]
-            if not 0 <= hits <= count <= available or not available:
-                raise ValueError("Contagens da auditoria incompatíveis.")
+            available, count, hits = mixture_counts(group)
             retained.append(Fraction(count, available))
             covered.append(Fraction(hits, available))
-        margins = [(a - minimum_retained) for a in retained]
-        coverage = [(c - minimum_coverage * a) for a, c in zip(retained, covered)]
-        for start, end in (margins, coverage):
-            slope = end - start
-            if slope > 0:
-                lower = max(lower, -start / slope)
-            elif slope < 0:
-                upper = min(upper, -start / slope)
-            elif start < 0:
-                return None
-    return (lower, upper) if lower <= upper else None
+        lines.append(tuple(a - minimum_retained for a in retained))
+        lines.append(tuple(c - minimum_coverage * a for a, c in zip(retained, covered)))
+    return nonnegative_mixture_interval(lines)
 
 
 def audit_mixture_frontier(report):
@@ -1082,6 +1092,42 @@ def audit_mixture_frontier(report):
             results.append(dict(error_model=error_model, paired_audit_n=size, mode=mode,
                                 minimum_retained=float(floor), feasible_mixture=endpoints))
     return dict(nominal=NOMINAL, gate=MIXTURE_GATE, results=results)
+
+
+def lower_admission_and_coverage_margin(group, alpha):
+    """Bound the admission rate and the unconditional excess of covered mass."""
+    available, count, hits = mixture_counts(group)
+    low_retained = beta.ppf(alpha, count, available - count + 1) if count else 0.
+    high_retained = beta.isf(alpha, count + 1, available - count) if count < available else 1.
+    low_coverage = beta.ppf(alpha, hits, count - hits + 1) if hits else 0.
+    excess = low_coverage - NOMINAL
+    # A negative excess is smallest at the upper admission bound.
+    return float(low_retained), float((low_retained if excess >= 0 else high_retained) * excess)
+
+
+def audit_mixture_frontier_monte_carlo(report):
+    """Reuse validation counts with simultaneous one-sided binomial bounds."""
+    groups = list(audit_mixture_groups(report))
+    # Across designs, arms and strata, three one-sided bounds per arm.
+    comparisons = sum(6 * len(strata) for _, _, _, strata in groups)
+    if not comparisons:
+        raise ValueError("A auditoria precisa de contagens de validação nos braços.")
+    alpha = .05 / comparisons
+    results = []
+    for error_model, size, mode, strata in groups:
+        bounds = [tuple(lower_admission_and_coverage_margin(group, alpha) for group in arms)
+                  for arms in strata.values()]
+        coverage_lines = [(first[1], second[1]) for first, second in bounds]
+        for floor in (Fraction(3, 5), Fraction(4, 5), Fraction(19, 20)):
+            point = mixture_feasible_interval(list(strata.values()), Fraction(str(NOMINAL)), floor)
+            retained_lines = [(first[0] - float(floor), second[0] - float(floor)) for first, second in bounds]
+            interval = nonnegative_mixture_interval(coverage_lines + retained_lines)
+            results.append(dict(error_model=error_model, paired_audit_n=size, mode=mode,
+                                minimum_retained=float(floor),
+                                mixture_from_counts=[float(value) for value in point] if point else None,
+                                mixture_with_simultaneous_bounds=[float(value) for value in interval] if interval else None))
+    return dict(nominal=NOMINAL, gate=MIXTURE_GATE, confidence=0.95,
+                comparisons=comparisons, individual_alpha=alpha, results=results)
 
 
 def main():
@@ -1109,12 +1155,18 @@ def main():
                              help="repondera o JSON sintético de localização e dispersão, sem nova simulação")
     study_group.add_argument("--paired-audit-frontier", type=Path,
                              help="resolve a faixa de mistura com cobertura e retenção simultâneas")
+    study_group.add_argument("--paired-audit-frontier-monte-carlo", type=Path,
+                             help="testa a faixa de mistura com limites simultâneos de erro Monte Carlo")
     args = parser.parse_args()
     start = perf_counter()
-    if args.paired_audit_mixtures or args.paired_audit_frontier:
-        source = (args.paired_audit_mixtures or args.paired_audit_frontier).read_bytes()
-        simulation = json.loads(source)
-        results = audit_mixture_frontier(simulation) if args.paired_audit_frontier else audit_mixture_study(simulation)
+    mixture_analyses = ((args.paired_audit_mixtures, audit_mixture_study),
+                        (args.paired_audit_frontier, audit_mixture_frontier),
+                        (args.paired_audit_frontier_monte_carlo, audit_mixture_frontier_monte_carlo))
+    mixture = next(((path, analyze) for path, analyze in mixture_analyses if path is not None), None)
+    if mixture:
+        path, analyze = mixture
+        source = path.read_bytes()
+        results = analyze(json.loads(source))
         results["simulation_sha256"] = sha256(source).hexdigest()
     elif args.reference_dependence or args.reference_bounds or args.reference_bernstein:
         results = reference_dependence_study(include_covariance_bounds=args.reference_bounds,

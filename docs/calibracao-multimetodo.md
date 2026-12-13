@@ -697,3 +697,34 @@ permanece aplicável a referências de independência desconhecida.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --paired-audit-frontier /tmp/hirs-localizacao-dispersao.json --output /tmp/hirs-fronteira.json
 ```
+
+### Incerteza Monte Carlo da fronteira
+
+Reutilizamos as contagens da fase de validação. Para cada braço e
+estrato, calculamos limites unilaterais, inferior e superior para a
+retenção `A` e inferior para `K`, a cobertura entre admitidos. Condicionar
+ao número admitido permite usar limites binomiais para `K`. As 432
+comparações incluem todos os braços e estratos. A correção de Bonferroni
+preserva a cobertura simultânea nominal de 95% mesmo com o pareamento
+entre braços e a sobreposição entre o marginal e as caudas. A garantia se
+refere a repetições independentes do simulador nas condições fixadas.
+
+O limite inferior para o excedente de cobertura é o menor produto
+`A(K − 0,90)` no retângulo dos limites. Usamos a menor retenção se o
+excedente for positivo e a maior se for negativo. As misturas admissíveis
+satisfazem simultaneamente a retenção escolhida e excedente não negativo
+no marginal e nas caudas. A análise mantém as mesmas condições e os
+limites de abstenção anteriores.
+
+As estimativas pontuais admitiram 12, 12 e quatro dos 24 braços nos pisos
+de retenção de 60%, 80% e 95%. Com os limites simultâneos, nenhum braço
+admitiu uma fração certificada. O resultado descreve a força da evidência
+sob esse método conservador e essa quantidade de repetições. As caudas
+têm menos alvos e a auditoria ainda se abstém de recomendar transferência.
+Uma inversão numérica da distribuição binomial, seguida de programação
+linear, reproduziu a classificação dos 72 resultados. O SHA-256 do JSON
+de saída foi `31b1961810446587f5968c7fda64323e58fcb697b1379548b9357c55669756a3`.
+
+```bash
+python3 scripts/compare_multimethod_calibration.py --paired-audit-frontier-monte-carlo /tmp/hirs-localizacao-dispersao.json --output /tmp/hirs-fronteira-monte-carlo.json
+```
