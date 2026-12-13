@@ -603,14 +603,21 @@ async fn personal_records_require_separate_consent_and_are_locally_erasable() {
     let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
     assert_eq!(export["personal_research"]["entries"][0], entry);
     assert_eq!(export["personal_research"]["profile"]["active"], false);
-    let (_, review) = local(
+    let (status, review) = local(
         &router,
         Method::GET,
         "/api/research/curation-review",
         Value::Null,
     )
     .await;
-    assert_eq!(review["records"].as_array().unwrap().len(), 25);
+    assert_eq!(status, StatusCode::OK);
+    let records = review["records"].as_array().unwrap();
+    assert!(!records.is_empty());
+    assert!(
+        records
+            .iter()
+            .all(|record| record["decision"] == "bloqueado")
+    );
     assert!(!review.to_string().contains("Participante fictício"));
     assert!(!review.to_string().contains("transição fictícia"));
     assert_eq!(
