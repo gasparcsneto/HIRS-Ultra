@@ -215,6 +215,9 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           const current = latest.get(row.node_id)
           const canOpen = current !== undefined && current.status !== 'descontinuado'
           const historical = !isCurrent(row)
+          const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
+          const displayLabel = (canOpen ? recorded?.label : current?.label)
+            ?? current?.label ?? recorded?.label ?? row.node_id
           return <li key={row.node_id + ':' + row.revision}>
             <button type="button" disabled={busy || !canOpen}
               onClick={() => void run(async () => {
@@ -223,7 +226,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
                 await refresh(row.node_id)
               })}>
               {historical && canOpen && 'Abrir dossiê com histórico de '}
-              {byRevision.get(`${row.node_id}:${row.revision}`)?.label ?? current?.label ?? row.node_id}</button>
+              {displayLabel}</button>
             <p>Revisão {row.revision}{historical ? ' · histórica' : ''} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
             <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
               {' · '}Datas disponíveis das fontes de {row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
