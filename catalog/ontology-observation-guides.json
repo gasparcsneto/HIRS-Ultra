@@ -1,6 +1,6 @@
 {
-  "version": "1.45.0",
-  "ontology_release": "0.139.0",
+  "version": "1.46.0",
+  "ontology_release": "0.140.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6871,6 +6871,90 @@
       "context": "Atividade cotidiana de baixo risco ou cenário fictício, sem identificação de terceiros e sem fornecer material íntimo.",
       "window": "Após ler um cenário sem causa afirmada.",
       "limitation": "A ação descrita não demonstra intenção ou responsabilidade causal."
+    },
+    "hirs140-categoria-de-sabor-declarada-em-refeicao-habitual": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Durante a lembrança da alimentação ou após a ocasião.",
+      "limitation": "O relato não isola gustação, olfato e textura, nem calibra limiar gustativo."
+    },
+    "hirs140-odor-percebido-e-fonte-na-rotina": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "No momento da observação voluntária ou após a rotina.",
+      "limitation": "Reconhecer ou atribuir fonte ao odor não mede limiar ou identidade química."
+    },
+    "hirs140-textura-relatada-de-objeto-cotidiano": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Após manuseio cotidiano já ocorrido.",
+      "limitation": "Não mede limiar, sensibilidade ou função neurológica. Pistas concomitantes precisam permanecer separadas."
+    },
+    "hirs140-posicao-percebida-e-referencia-visual": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Antes e após eventual verificação voluntária de uma posição passada.",
+      "limitation": "O relato de posição não separa sinais proprioceptivos, memória e visão, nem mede função motora."
+    },
+    "hirs140-recordacao-situada-e-sinal-consultado-separadamente": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Entre recordar e consultar uma referência independente, quando existir.",
+      "limitation": "A experiência de recordar e a ocorrência histórica são distintas. Uma pista pode alterar a reconstrução."
+    },
+    "hirs140-informacao-avaliada-e-juizo-expresso": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Antes de conhecer qualquer retorno sobre a conclusão.",
+      "limitation": "A opinião declarada não comprova a verdade da crença ou a qualidade geral do julgamento."
+    },
+    "hirs140-detalhe-imaginado-e-lembranca-referida": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Após imaginar a situação e antes de conversar sobre uma solução.",
+      "limitation": "Declarar a origem de um detalhe não comprova se ele é original ou efetivamente lembrado."
+    },
+    "hirs140-etapas-imaginadas-e-criterio-de-conclusao": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Antes de iniciar a atividade ou ao reconstruir explicitamente o plano anterior.",
+      "limitation": "Planejamento declarado não demonstra execução ou eficácia da sequência."
+    },
+    "hirs140-condicao-ainda-ausente-e-desejo-declarado": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Antes de ocorrer a condição desejada.",
+      "limitation": "Desejo declarado não estabelece compromisso, esforço ou probabilidade de realização."
+    },
+    "hirs140-mudanca-de-foco-para-cenario-imaginado-referida": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "No episódio ou no registro voluntário imediatamente posterior.",
+      "limitation": "O relato não identifica causas do episódio, atenção habitual ou condição clínica."
+    },
+    "hirs140-condicao-em-que-uma-proposicao-e-tomada-como-verdadeira": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Antes e depois de encontrar informação que pudesse alterar a conclusão.",
+      "limitation": "O relato não mede a força da crença e não confirma a proposição."
+    },
+    "hirs140-continuacao-imediata-esperada-em-sequencia-curta": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Entre duas etapas da sequência, antes de conhecer a segunda.",
+      "limitation": "Registra uma previsão situada. Não mede experiência vivida de tempo ou capacidade de antecipação."
+    },
+    "hirs140-elemento-anterior-citado-ao-ligar-duas-etapas": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Imediatamente após a segunda etapa, com indicação de consulta quando existir.",
+      "limitation": "A observação descreve o uso declarado de um detalhe anterior, sem isolar experiência temporal ou memória."
+    },
+    "hirs140-informacao-propria-enviada-e-confirmacao-separadas": {
+      "method": "Observação situada ou relato voluntário com procedência identificada.",
+      "context": "Episódio cotidiano já ocorrido ou cenário fictício. Sem induzir exposição, esforço físico ou fornecimento de informações íntimas.",
+      "window": "Entre a emissão e o primeiro retorno disponível.",
+      "limitation": "Confirmar recebimento não demonstra entendimento, intenção ou aceitação."
     }
   }
 }

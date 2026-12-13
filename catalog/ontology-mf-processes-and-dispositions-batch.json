@@ -1,0 +1,1000 @@
+{
+  "base_release": "0.139.0",
+  "release": "0.140.0",
+  "nodes": [
+    {
+      "id": "obo-mf-0000019",
+      "kind": "subdominio",
+      "label": "Modalidades perceptivas e corporais na MF",
+      "definition": "Conjunto de processos da experiência perceptiva segundo sinais do ambiente ou do próprio corpo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000020",
+      "kind": "subdominio",
+      "label": "Processos mentais situados na MF",
+      "definition": "Agrupamento de processos mentais com recorte de recordação, deliberação, imaginação e planejamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000033",
+      "kind": "subdominio",
+      "label": "Disposições mentais na MF",
+      "definition": "Classes teóricas de condições disposicionais, diferenciadas dos processos concretos nos quais podem se realizar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000080",
+      "kind": "subdominio",
+      "label": "Experiência imediata do tempo na MF",
+      "definition": "Agrupamento teórico da ligação entre acontecimentos recentes e a projeção do próximo momento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000021",
+      "kind": "subdominio",
+      "label": "Processos interpessoais na MF",
+      "definition": "Classes de processos em que duas pessoas participam como agentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000054",
+      "kind": "faceta",
+      "label": "Percepção gustativa na MF",
+      "definition": "Processo de perceber características de sabor em relação a substâncias no ambiente percebidas pela boca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-categoria-de-sabor-declarada-em-refeicao-habitual",
+      "kind": "indicador",
+      "label": "Categoria de sabor percebida em alimentação habitual",
+      "definition": "Registrar uma experiência de sabor em alimentação habitual já ocorrida, as categorias descritas pela pessoa e a presença de cheiro percebido separadamente. Não fazer prova de substâncias para o registro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar uma experiência de sabor em alimentação habitual já ocorrida, as categorias descritas pela pessoa e a presença de cheiro percebido separadamente. Não fazer prova de substâncias para o registro."
+    },
+    {
+      "id": "obo-mf-0000055",
+      "kind": "faceta",
+      "label": "Percepção olfativa na MF",
+      "definition": "Processo de perceber características de odor do ambiente por estímulos associados ao olfato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-odor-percebido-e-fonte-na-rotina",
+      "kind": "indicador",
+      "label": "Odor percebido e fonte considerada",
+      "definition": "Registrar um odor percebido em situação cotidiana já vivida, a categoria que a pessoa atribui e se a fonte foi observada ou apenas suspeitada. Não induzir exposição ao odor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar um odor percebido em situação cotidiana já vivida, a categoria que a pessoa atribui e se a fonte foi observada ou apenas suspeitada. Não induzir exposição ao odor."
+    },
+    {
+      "id": "obo-mf-0000056",
+      "kind": "faceta",
+      "label": "Percepção tátil na MF",
+      "definition": "Processo de perceber propriedades de objetos ou contato por sinais associados à pele.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-textura-relatada-de-objeto-cotidiano",
+      "kind": "indicador",
+      "label": "Textura percebida de objeto de uso cotidiano",
+      "definition": "Registrar qual textura foi percebida ao manusear espontaneamente um objeto comum e se a pessoa também teve pistas visuais ou auditivas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar qual textura foi percebida ao manusear espontaneamente um objeto comum e se a pessoa também teve pistas visuais ou auditivas."
+    },
+    {
+      "id": "obo-mf-0000068",
+      "kind": "faceta",
+      "label": "Propriocepção na MF",
+      "definition": "Processo pelo qual a posição e o movimento do próprio corpo podem ser representados a partir de sinais internos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-posicao-percebida-e-referencia-visual",
+      "kind": "indicador",
+      "label": "Posição de membro percebida e possibilidade de verificação",
+      "definition": "Em rotina já realizada, registrar como a pessoa pensava estar posicionado um membro e se observou uma referência visual depois, sem solicitar postura, esforço ou privação visual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em rotina já realizada, registrar como a pessoa pensava estar posicionado um membro e se observou uma referência visual depois, sem solicitar postura, esforço ou privação visual."
+    },
+    {
+      "id": "obo-mf-0000069",
+      "kind": "faceta",
+      "label": "Nocicepção na MF",
+      "definition": "Classe de processos relacionados à detecção de sinais de dano tecidual real ou iminente. A taxonomia mantém essa classe distinta de um relato de dor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000002",
+      "kind": "faceta",
+      "label": "Recordação como processo na MF",
+      "definition": "Processo mental dirigido a um acontecimento anterior cuja ocorrência deixou condições para sua recordação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-recordacao-situada-e-sinal-consultado-separadamente",
+      "kind": "indicador",
+      "label": "Recordação situada e pista consultada",
+      "definition": "Registrar o que foi lembrado em um episódio cotidiano e se houve uma pista anterior, posterior ou nenhuma pista identificada. Separar o que foi verificado por registro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar o que foi lembrado em um episódio cotidiano e se houve uma pista anterior, posterior ou nenhuma pista identificada. Separar o que foi verificado por registro."
+    },
+    {
+      "id": "obo-mf-0000006",
+      "kind": "faceta",
+      "label": "Julgamento como processo na MF",
+      "definition": "Processo de apreciar informação que resulta em convicção ou opinião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-informacao-avaliada-e-juizo-expresso",
+      "kind": "indicador",
+      "label": "Informação avaliada e julgamento expresso",
+      "definition": "Registrar uma informação inicial, o critério empregado e a opinião formulada ou suspensa em situação neutra. Aceitar uma resposta não decidida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar uma informação inicial, o critério empregado e a opinião formulada ou suspensa em situação neutra. Aceitar uma resposta não decidida."
+    },
+    {
+      "id": "obo-mf-0000015",
+      "kind": "faceta",
+      "label": "Imaginação como processo na MF",
+      "definition": "Processo de combinar palavras ou imagens mentais para considerar entidades ou situações além daquelas já encontradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-detalhe-imaginado-e-lembranca-referida",
+      "kind": "indicador",
+      "label": "Detalhe imaginado e lembrança de partida",
+      "definition": "Em cenário neutro, registrar um detalhe sugerido pela memória e um detalhe novo deliberadamente imaginado, marcando quando não consegue distingui-los.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em cenário neutro, registrar um detalhe sugerido pela memória e um detalhe novo deliberadamente imaginado, marcando quando não consegue distingui-los."
+    },
+    {
+      "id": "obo-mf-0000027",
+      "kind": "faceta",
+      "label": "Planejamento mental na MF",
+      "definition": "Organização mental de etapas representadas em um processo imaginado para atingir uma meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-etapas-imaginadas-e-criterio-de-conclusao",
+      "kind": "indicador",
+      "label": "Etapas imaginadas para uma atividade ainda não realizada",
+      "definition": "Registrar duas etapas imaginadas e o critério que indicaria conclusão de uma atividade simples, antes de qualquer execução. Marcar o que ainda é hipótese.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar duas etapas imaginadas e o critério que indicaria conclusão de uma atividade simples, antes de qualquer execução. Marcar o que ainda é hipótese."
+    },
+    {
+      "id": "obo-mf-0000045",
+      "kind": "faceta",
+      "label": "Desejo de condição futura na MF",
+      "definition": "Processo de representar uma condição que ainda não ocorre e desejar que ela se concretize.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-condicao-ainda-ausente-e-desejo-declarado",
+      "kind": "indicador",
+      "label": "Condição ainda ausente e desejo declarado",
+      "definition": "Registrar uma condição cotidiana ainda ausente, o desejo relatado de torná-la possível e se há intenção declarada de agir. Manter desejo separado de plano ou decisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar uma condição cotidiana ainda ausente, o desejo relatado de torná-la possível e se há intenção declarada de agir. Manter desejo separado de plano ou decisão."
+    },
+    {
+      "id": "obo-mf-0000059",
+      "kind": "faceta",
+      "label": "Devaneio episodicamente referido na MF",
+      "definition": "Episódio breve no qual o foco no ambiente imediato cede lugar em alguma medida a um cenário imaginado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-mudanca-de-foco-para-cenario-imaginado-referida",
+      "kind": "indicador",
+      "label": "Mudança de foco para cenário imaginado",
+      "definition": "Registrar, se espontaneamente notado, quando o foco passou de uma atividade em curso para um cenário imaginado e se a pessoa percebeu o retorno. Não exigir o conteúdo do cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar, se espontaneamente notado, quando o foco passou de uma atividade em curso para um cenário imaginado e se a pessoa percebeu o retorno. Não exigir o conteúdo do cenário."
+    },
+    {
+      "id": "obo-mf-0000041",
+      "kind": "faceta",
+      "label": "Crença como disposição na MF",
+      "definition": "Disposição a representar uma proposição como verdadeira, distinta do ato situado de julgá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-condicao-em-que-uma-proposicao-e-tomada-como-verdadeira",
+      "kind": "indicador",
+      "label": "Condição em que uma proposição é tomada como verdadeira",
+      "definition": "Registrar uma proposição cotidiana de baixo risco, em que condição a pessoa a considera verdadeira e que informação a levaria a suspendê-la. Usar cenário fictício quando preferir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar uma proposição cotidiana de baixo risco, em que condição a pessoa a considera verdadeira e que informação a levaria a suspendê-la. Usar cenário fictício quando preferir."
+    },
+    {
+      "id": "obo-mf-0000070",
+      "kind": "faceta",
+      "label": "Memória como disposição na MF",
+      "definition": "Disposição que pode se manifestar num processo de recordar, distinguida da recordação efetiva em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000076",
+      "kind": "faceta",
+      "label": "Modalidade intencional na MF",
+      "definition": "Classe estrutural proposta para caracterizar como um objeto é representado na experiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000081",
+      "kind": "faceta",
+      "label": "Antecipação imediata na experiência temporal",
+      "definition": "Componente proposto para descrever como acontecimentos atuais são projetados para o momento seguinte na experiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-continuacao-imediata-esperada-em-sequencia-curta",
+      "kind": "indicador",
+      "label": "Continuação imediata esperada",
+      "definition": "Em sequência original curta, registrar a continuação esperada antes de apresentar a próxima etapa e o aspecto da primeira cena usado nessa projeção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em sequência original curta, registrar a continuação esperada antes de apresentar a próxima etapa e o aspecto da primeira cena usado nessa projeção."
+    },
+    {
+      "id": "obo-mf-0000082",
+      "kind": "faceta",
+      "label": "Retenção imediata na experiência temporal",
+      "definition": "Componente proposto para descrever ligação de uma experiência imediatamente passada ao que se percebe no presente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-elemento-anterior-citado-ao-ligar-duas-etapas",
+      "kind": "indicador",
+      "label": "Elemento anterior citado para ligar duas etapas",
+      "definition": "Após dois acontecimentos originais próximos, registrar qual detalhe da etapa anterior foi mencionado ao explicar a segunda, distinguindo leitura atual de consulta ao primeiro estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Após dois acontecimentos originais próximos, registrar qual detalhe da etapa anterior foi mencionado ao explicar a segunda, distinguindo leitura atual de consulta ao primeiro estímulo."
+    },
+    {
+      "id": "obo-mf-0000040",
+      "kind": "faceta",
+      "label": "Comunicação como processo interpessoal na MF",
+      "definition": "Processo de transmissão de informação entre agentes em uma interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "hirs140-informacao-propria-enviada-e-confirmacao-separadas",
+      "kind": "indicador",
+      "label": "Informação enviada e confirmação recebida",
+      "definition": "Registrar o tipo de informação enviada pela própria pessoa em uma situação cotidiana e se houve confirmação verificável de recebimento, sem guardar conteúdo ou identificação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar o tipo de informação enviada pela própria pessoa em uma situação cotidiana e se houve confirmação verificável de recebimento, sem guardar conteúdo ou identificação."
+    },
+    {
+      "id": "obo-mf-0000058",
+      "kind": "faceta",
+      "label": "Vínculo afetivo duradouro na MF",
+      "definition": "Ligação afetiva orientada a outro específico e caracterizada por continuidade ao longo do tempo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "obo-mf-0000019",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000033",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000080",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000021",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000054",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-categoria-de-sabor-declarada-em-refeicao-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000054",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000055",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-odor-percebido-e-fonte-na-rotina",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000055",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000056",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-textura-relatada-de-objeto-cotidiano",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000056",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000068",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-posicao-percebida-e-referencia-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000068",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000069",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000002",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000002",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-memoria-episodica",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "obo-mf-2025-07-08",
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-recordacao-situada-e-sinal-consultado-separadamente",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000002",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000006",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-informacao-avaliada-e-juizo-expresso",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000006",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000015",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-detalhe-imaginado-e-lembranca-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000015",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000027",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-etapas-imaginadas-e-criterio-de-conclusao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000027",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000045",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-condicao-ainda-ausente-e-desejo-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000045",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000059",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000020",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-mudanca-de-foco-para-cenario-imaginado-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000059",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000041",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000033",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-condicao-em-que-uma-proposicao-e-tomada-como-verdadeira",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000041",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000070",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000033",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000076",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000033",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000081",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000080",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-continuacao-imediata-esperada-em-sequencia-curta",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000081",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000082",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000080",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-elemento-anterior-citado-ao-ligar-duas-etapas",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000082",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000040",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000021",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs140-informacao-propria-enviada-e-confirmacao-separadas",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000040",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000058",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000021",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    }
+  ],
+  "sources": []
+}

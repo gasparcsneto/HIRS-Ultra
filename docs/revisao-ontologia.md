@@ -605,3 +605,19 @@ Classificações sobre culpa, vergonha, apreço, nojo interpessoal, nojo
 moral, fronteiras corporais e crença sobrenatural foram catalogadas
 sem coleta específica nesta edição. Os oito roteiros voluntários
 preservam enquadramento, origem da informação e opção de omissão.
+
+### Atlas 0.140.0. Processos e disposições na Mental Functioning Ontology
+
+O recorte licenciado da MF liga percepção, recordação, imaginação,
+planejamento, comunicação e experiência imediata do tempo a referentes
+com filiação nativa conferida. Cinco agrupamentos e 18 referentes
+candidatos conservam as classes transversais. A
+[folha de curadoria](../catalog/sources/hio-processos-e-disposicoes-na-ontologia-mf.tsv)
+explicita 14 propostas de observação e suas limitações.
+
+Memória como disposição e recordação ocorrida têm referentes próprios.
+Nocicepção, modalidade intencional, vínculo duradouro e disposição de
+memória ficam catalogados sem indicador direto neste recorte. Os
+registros sensoriais são voluntários, partem de ocasiões já vividas e
+distinguem pistas concomitantes. Eles não medem limiares sensoriais ou
+função neurológica. [Mental Functioning Ontology](https://purl.obolibrary.org/obo/mf.owl)

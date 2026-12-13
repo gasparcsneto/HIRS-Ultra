@@ -1260,3 +1260,12 @@ inspiração, arrependimento em ficção, reação a um sinal fictício de
 deterioração e explicação atribuída ao acaso. Os registros conservam a
 distinção entre observação, emoção nomeada e interpretação. Cada roteiro
 pede consentimento próprio e admite omissão ou indeterminação.
+
+#### Percepção, recordação e etapas imaginadas
+
+Sete roteiros descrevem cheiro e fonte possível, textura e pistas
+concomitantes, recordação e consulta, imaginação e origem de detalhes,
+etapas de um plano, desejo e intenção, e confirmação de recebimento de
+uma comunicação. O participante escolhe ocasiões de baixo risco ou
+cenários fictícios. Cada roteiro preserva os campos de procedência,
+consentimento próprio e possibilidade de omissão.

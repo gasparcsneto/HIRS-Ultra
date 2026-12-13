@@ -1,5 +1,5 @@
 {
-  "version": "1.55.0",
+  "version": "1.56.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -18743,6 +18743,321 @@
               "id": "qualificar",
               "prompt": "Que outra explicação cabe nos mesmos dados e o que diferenciaria as duas?",
               "observable": "Alternativa e informação necessária"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_odor_e_fonte_possivel_na_rotina",
+      "title": "Descrever odor percebido e fonte possível",
+      "instruction": "Lembre uma situação cotidiana em que percebeu um cheiro espontaneamente. Use somente experiências já ocorridas e omita locais ou pessoas identificáveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000019",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar sensação descrita e hipótese sobre sua fonte.",
+        "completion": "Guardar ocasião, categoria atribuída ao cheiro, fonte observada ou suposta e limite do registro.",
+        "limitation": "Reconhecer ou atribuir fonte ao odor não mede limiar ou identidade química.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever odor percebido e fonte possível». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-odor-percebido-e-fonte-na-rotina",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_recurso_ambiente, edição 1.0.0. Indicador hirs140-odor-percebido-e-fonte-na-rotina, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que tipo de ocasião você percebeu o odor?",
+              "observable": "Situação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que categoria lhe atribuiu? Que fonte considerou possível?",
+              "observable": "Odor e atribuição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte foi observada e que parte ficou como hipótese?",
+              "observable": "Proveniência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_textura_e_pistas_concomitantes",
+      "title": "Registrar textura percebida e outras pistas sensoriais",
+      "instruction": "Escolha um objeto comum que você já tenha usado. Descreva a textura lembrada e se também viu ou ouviu algo na ocasião.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000019",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a experiência tátil relatada e as pistas concomitantes.",
+        "completion": "Guardar contexto, textura e outros sinais ou indeterminação.",
+        "limitation": "Não mede limiar, sensibilidade ou função neurológica. Pistas concomitantes precisam permanecer separadas.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar textura percebida e outras pistas sensoriais». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-textura-relatada-de-objeto-cotidiano",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs140-textura-relatada-de-objeto-cotidiano, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de objeto foi usado e em que ocasião?",
+              "observable": "Objeto e contexto"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que textura você percebeu?",
+              "observable": "Textura declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outra pista sensorial estava disponível, se você lembra?",
+              "observable": "Pistas concomitantes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_recordacao_e_pista_consultada",
+      "title": "Distinguir recordação e pista consultada",
+      "instruction": "Considere um episódio cotidiano de baixo risco que você tenha lembrado antes ou depois de consultar uma nota. Não revele o conteúdo da nota se for pessoal.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000020",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a recordação inicial, a pista e o que pôde ser verificado.",
+        "completion": "Guardar ordem temporal, dado lembrado e origem da pista ou ausência.",
+        "limitation": "A experiência de recordar e a ocorrência histórica são distintas. Uma pista pode alterar a reconstrução.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir recordação e pista consultada». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-recordacao-situada-e-sinal-consultado-separadamente",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs140-recordacao-situada-e-sinal-consultado-separadamente, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de detalhe você recordou inicialmente?",
+              "observable": "Detalhe lembrado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual pista foi consultada e em que momento?",
+              "observable": "Pista e sequência temporal"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte ficou confirmada, alterada ou indeterminada?",
+              "observable": "Estado da verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 13,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_detalhe_lembrado_e_imaginado_em_cena",
+      "title": "Separar o que foi lembrado do que foi imaginado numa cena",
+      "instruction": "Leia o cenário fictício “Há duas cadeiras vazias perto de uma janela”. Pense em uma continuação. Depois descreva um detalhe que lembra do cenário e um que tenha criado.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000020",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a procedência atribuída a detalhes recordados e imaginados.",
+        "completion": "Guardar os dois detalhes ou a impossibilidade de separar suas origens.",
+        "limitation": "Declarar a origem de um detalhe não comprova se ele é original ou efetivamente lembrado.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Separar o que foi lembrado do que foi imaginado numa cena». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-detalhe-imaginado-e-lembranca-referida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de explorar_restricao_criativa, edição 1.0.0. Indicador hirs140-detalhe-imaginado-e-lembranca-referida, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que detalhe você lembra do cenário inicial?",
+              "observable": "Detalhe atribuído à lembrança"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que detalhe surgiu apenas na sua continuação?",
+              "observable": "Detalhe deliberadamente imaginado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você consultou novamente a descrição? Alguma origem ficou incerta?",
+              "observable": "Consulta e indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "delimitar_etapas_antes_de_atividade_simples",
+      "title": "Delimitar etapas imaginadas antes de uma atividade",
+      "instruction": "Escolha uma atividade cotidiana ainda por realizar. Pense em duas etapas possíveis e no que indicaria que ela terminou.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000020",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar uma sequência imaginada e seu critério antes da execução.",
+        "completion": "Guardar objetivo, duas etapas, critério e condição ainda hipotética.",
+        "limitation": "Planejamento declarado não demonstra execução ou eficácia da sequência.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Delimitar etapas imaginadas antes de uma atividade». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-etapas-imaginadas-e-criterio-de-conclusao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de alternativas_em_estudo, edição 1.0.0. Indicador hirs140-etapas-imaginadas-e-criterio-de-conclusao, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual atividade está planejando?",
+              "observable": "Objetivo escolhido"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que duas etapas você imagina e em que ordem?",
+              "observable": "Sequência imaginada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Como saberia que terminou? Que parte continua como hipótese?",
+              "observable": "Critério e indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 5,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_desejo_e_intencao_de_agir",
+      "title": "Distinguir condição desejada e intenção de agir",
+      "instruction": "Escolha uma condição cotidiana que você gostaria que ocorresse. Indique, se quiser, se também pretende agir.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000020",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar o desejo declarado e a existência de intenção em campos distintos.",
+        "completion": "Guardar condição, desejo, intenção facultativa e limite do registro.",
+        "limitation": "Desejo declarado não estabelece compromisso, esforço ou probabilidade de realização.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir condição desejada e intenção de agir». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-condicao-ainda-ausente-e-desejo-declarado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de motivo_tarefa, edição 1.0.0. Indicador hirs140-condicao-ainda-ausente-e-desejo-declarado, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que condição ainda não ocorre e você gostaria de ver acontecer?",
+              "observable": "Condição desejada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você pretende fazer algo em relação a ela ou prefere deixar em aberto?",
+              "observable": "Intenção ou indeterminação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da resposta é desejo e que parte já é um plano?",
+              "observable": "Fonte declarada do registro"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_envio_e_confirmacao_de_recebimento",
+      "title": "Registrar envio e confirmação de recebimento",
+      "instruction": "Escolha uma situação cotidiana na qual você enviou informação. Registre a categoria da comunicação, sem reproduzir conteúdo, nomes ou canais identificáveis.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000021",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar emissão, confirmação e interpretação de entendimento.",
+        "completion": "Guardar emissão, confirmação disponível e condição não verificada.",
+        "limitation": "Confirmar recebimento não demonstra entendimento, intenção ou aceitação.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar envio e confirmação de recebimento». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs140-informacao-propria-enviada-e-confirmacao-separadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs140-informacao-propria-enviada-e-confirmacao-separadas, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de informação você enviou e em qual contexto geral?",
+              "observable": "Emissão e contexto"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O registro indica que foi recebida? Que sinal sustentou isso?",
+              "observable": "Confirmação ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte do entendimento ficou sem verificação?",
+              "observable": "Limite da observação"
             }
           ]
         }
