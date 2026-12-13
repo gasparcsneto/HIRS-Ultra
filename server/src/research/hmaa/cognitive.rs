@@ -342,24 +342,30 @@ impl BinaryStimulus {
     }
 
     fn expected_response(&self, kind: Kind) -> Option<bool> {
-        if kind == Kind::ClassificarContornoSonoro {
+        if matches!(
+            kind,
+            Kind::ClassificarContornoSonoro | Kind::CompararSeAAlturaSonoraMudou
+        ) {
             let pair = match self.condition {
                 0 => [330, 495],
                 1 => [440, 660],
                 _ => return None,
             };
             let [first, second] = self.audio_frequencies?;
-            let higher = first < second;
-            let ordered = if higher {
-                [first, second]
+            let different = first != second;
+            let choice = if kind == Kind::CompararSeAAlturaSonoraMudou {
+                different
+            } else if different {
+                first < second
             } else {
-                [second, first]
+                return None;
             };
-            return (ordered == pair
-                && self.expected == higher
+            return (pair.contains(&first)
+                && pair.contains(&second)
+                && self.expected == choice
                 && self.display.is_empty()
                 && self.preview.is_empty())
-            .then_some(higher);
+            .then_some(choice);
         }
         if kind == Kind::LocalizarAlvoEmDuasLinhas {
             let (upper, lower) = self.display.split_once(" │ ")?;
@@ -619,6 +625,7 @@ pub enum Kind {
     ReconhecerArranjoAposExposicoes,
     LocalizarAlvoEmDuasLinhas,
     ClassificarContornoSonoro,
+    CompararSeAAlturaSonoraMudou,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -921,6 +928,7 @@ pub enum Block {
     ReconhecerArranjoAposExposicoes { trials: Vec<Detection> },
     LocalizarAlvoEmDuasLinhas { trials: Vec<Detection> },
     ClassificarContornoSonoro { trials: Vec<Detection> },
+    CompararSeAAlturaSonoraMudou { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1210,6 +1218,9 @@ impl Block {
             }
             Self::LocalizarAlvoEmDuasLinhas { trials } => (trials, Kind::LocalizarAlvoEmDuasLinhas),
             Self::ClassificarContornoSonoro { trials } => (trials, Kind::ClassificarContornoSonoro),
+            Self::CompararSeAAlturaSonoraMudou { trials } => {
+                (trials, Kind::CompararSeAAlturaSonoraMudou)
+            }
 
             _ => return None,
         };
@@ -1635,7 +1646,8 @@ impl Submission {
             | Block::DetectarAlvoEmDuasSeries { .. }
             | Block::ReconhecerArranjoAposExposicoes { .. }
             | Block::LocalizarAlvoEmDuasLinhas { .. }
-            | Block::ClassificarContornoSonoro { .. } => {
+            | Block::ClassificarContornoSonoro { .. }
+            | Block::CompararSeAAlturaSonoraMudou { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels
@@ -1849,6 +1861,10 @@ mod tests {
             (
                 Kind::ClassificarContornoSonoro,
                 "classificar_contorno_sonoro",
+            ),
+            (
+                Kind::CompararSeAAlturaSonoraMudou,
+                "comparar_se_a_altura_sonora_mudou",
             ),
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),

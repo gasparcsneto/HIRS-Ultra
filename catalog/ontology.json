@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.127.0",
+  "release": "0.128.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -40213,6 +40213,31 @@
         "nih-toolbox-motor-development-2013"
       ],
       "operationalization": "Registrar continuidade, pausas e motivo declarado de encerramento de uma atividade rotineira já realizada, incluindo duração disponível ou desconhecida."
+    },
+    {
+      "id": "rdoc-discriminacao-pareada-de-altura-sonora",
+      "kind": "faceta",
+      "label": "Discriminação pareada de altura sonora",
+      "definition": "Resposta de igualdade ou diferença a dois tons em condições de apresentação delimitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ]
+    },
+    {
+      "id": "hirs128-resposta-a-repeticao-ou-mudanca-de-altura",
+      "kind": "indicador",
+      "label": "Resposta a repetição ou mudança de altura sonora",
+      "definition": "Apresentar dois tons autorais e registrar se a pessoa declara repetição ou mudança da altura. Separar resposta, confiança, omissão e interrupção. Guardar a condição programada e as marcas de software da apresentação e da consulta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ],
+      "operationalization": "Apresentar dois tons autorais e registrar se a pessoa declara repetição ou mudança da altura. Separar resposta, confiança, omissão e interrupção. Guardar a condição programada e as marcas de software da apresentação e da consulta."
     }
   ],
   "relations": [
@@ -89065,6 +89090,34 @@
       "source_ids": [
         "nih-toolbox-motor-development-2013"
       ]
+    },
+    {
+      "from": {
+        "id": "rdoc-discriminacao-pareada-de-altura-sonora",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-auditiva",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs128-resposta-a-repeticao-ou-mudanca-de-altura",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-discriminacao-pareada-de-altura-sonora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ]
     }
   ],
   "sources": [
@@ -90086,6 +90139,12 @@
       "id": "nih-toolbox-motor-domain-index-2026",
       "citation": "NIH Toolbox. Motor Assessments. Classificação exibida no índice oficial, consultada em 13 de dezembro de 2026. SHA-256 das páginas em ordem: 25014a984aebd2c4a1611c4184b5b16ed499a623246355b428937dafd25a1715.",
       "locator": "https://nihtoolbox.org/domain/motor/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nimh-rdoc-auditory-perception-paradigms-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Auditory Perception, unidade Paradigms. Famílias de comparação igual/diferente. Operacionalização original do HIRS. Captura SHA-256 36c99196f1af1943afd31b14a36ff1acca531457a8874fb6fbe34db7ccd9fb76.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#paradigm_203",
       "accessed_on": "2026-12-13"
     }
   ]

@@ -447,3 +447,15 @@ As relações não estabelecem equivalência de medidas. O digest do lote
 aditivo sobre a edição 0.126.0 é
 `35d99c835d304a97b7e8649a56b2aa8575c292efbb78c58e0d626f6e9739f256`.
 [Ficha com proveniência](../catalog/sources/hio-dominios-afetivo-e-motor-nih-toolbox.tsv)
+
+### Discriminação auditiva pareada
+
+O Atlas 0.128.0 vincula a resposta a repetição ou mudança de altura
+à discriminação auditiva pareada. A família igual/diferente consta
+na seção Paradigms da fonte RDoC. A operação candidata é original e
+conserva separada a tarefa de indicar a direção da mudança. A
+aplicação documenta escolha e condições de apresentação, sem inferir
+limiares ou capacidade auditiva clínica. O digest do lote sobre a
+edição 0.127.0 é
+`29e62ce84ff5304986d0d75954a7b300326b8610cd9dde3ea367307d737123d3`.
+[Proveniência RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#paradigm_203)

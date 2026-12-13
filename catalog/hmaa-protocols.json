@@ -1,5 +1,5 @@
 {
-  "version": "1.42.0",
+  "version": "1.43.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -16120,6 +16120,36 @@
               "observable": "Motivo declarado ou incerteza"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "comparar_se_a_altura_sonora_mudou",
+      "title": "Distinguir tons de altura igual ou diferente",
+      "scope": "rdoc-percepcao-modalidades",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Use um volume confortável. Escute os dois tons e indique se a altura foi a mesma ou mudou. Se não ouvir bem, interrompa ou deixe a tentativa sem resposta.",
+      "protocol": {
+        "purpose": "Descrever respostas à repetição ou mudança da altura em dois pares de frequências programadas.",
+        "completion": "Guardar escolhas, omissões, confiança facultativa, interrupções e marcas de software após uma sequência de oito pares.",
+        "limitation": "Os sons usam duas faixas discretas. Reprodução, ambiente e audibilidade afetam a tarefa. O registro não fornece limiares auditivos nem latência física.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa, interrupções e marcas de software nesta comparação de alturas. A tarefa não grava o ambiente.",
+        "atlas_node": "hirs128-resposta-a-repeticao-ou-mudanca-de-altura",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "comparar_se_a_altura_sonora_mudou",
+          "reason": "Sequências sonoras autorais com pares de mesma altura e de mudança. A unidade Paradigms da percepção auditiva do RDoC registra a família igual/diferente."
         }
       }
     }

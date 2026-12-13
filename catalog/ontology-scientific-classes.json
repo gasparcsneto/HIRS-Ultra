@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.127.0",
+  "ontology_release": "0.128.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3280,6 +3280,8 @@
     "hirs127-carga-usual-e-apoio-na-acao-registrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs127-deslocamento-fonte-do-trajeto-e-pausas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs127-continuidade-e-interrupcao-em-atividade-habitual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs127-continuidade-e-interrupcao-em-atividade-habitual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "rdoc-discriminacao-pareada-de-altura-sonora": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
+    "hirs128-resposta-a-repeticao-ou-mudanca-de-altura": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

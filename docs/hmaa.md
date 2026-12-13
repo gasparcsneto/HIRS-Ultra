@@ -1120,3 +1120,14 @@ ajustes de manuseio, condição de deslocamento, pausas e origem do
 registro. As atividades admitem recusa, preservam consentimento próprio
 e usam categorias gerais sem dados de terceiros.
 [Taxonomias e limites](revisao-ontologia.md#domínios-afetivos-e-motores-no-nih-toolbox)
+
+### Discriminação de pares sonoros
+
+O catálogo 1.43.0 reutiliza a apresentação sonora local para oito pares,
+com quatro repetições de altura e quatro mudanças. Em cada faixa,
+os dois tons aparecem tanto em pares repetidos quanto em pares com
+mudança. A pessoa registra se a altura foi a mesma ou diferente.
+A consulta usa a mesma janela de software da tarefa de classificação
+de direção. Os resultados permanecem separados por finalidade e
+protocolo. Falha da reprodução interrompe a tentativa e não produz
+uma resposta. [Paradigmas da percepção auditiva](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#paradigm_203)

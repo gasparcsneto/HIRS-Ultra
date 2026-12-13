@@ -3056,6 +3056,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "localizar_alvo_em_duas_linhas",
         ),
         ("rdoc-percepcao-modalidades", "classificar_contorno_sonoro"),
+        (
+            "rdoc-percepcao-modalidades",
+            "comparar_se_a_altura_sonora_mudou",
+        ),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3223,6 +3227,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "reconhecer_arranjo_apos_exposicoes"
                 | "localizar_alvo_em_duas_linhas"
                 | "classificar_contorno_sonoro"
+                | "comparar_se_a_altura_sonora_mudou"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];

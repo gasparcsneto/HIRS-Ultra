@@ -5065,5 +5065,93 @@
         "expected": true
       }
     ]
+  },
+  "comparar_se_a_altura_sonora_mudou": {
+    "indicator": "hirs128-resposta-a-repeticao-ou-mudanca-de-altura",
+    "labels": [
+      "Faixa de 330 a 495 Hz",
+      "Faixa de 440 a 660 Hz"
+    ],
+    "legend": "Comparação original de igualdade de altura",
+    "prompt": "Os dois tons tiveram a mesma altura ou alturas diferentes?",
+    "yes": "Alturas diferentes",
+    "no": "Mesma altura",
+    "limit_ms": 5000,
+    "preview_step_ms": 350,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          330
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          660
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          660
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          495
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          330
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          440
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          440
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          495
+        ],
+        "expected": false
+      }
+    ]
   }
 }

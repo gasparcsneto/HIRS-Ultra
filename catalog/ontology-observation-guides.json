@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.127.0",
+  "ontology_release": "0.128.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6325,6 +6325,12 @@
       "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
       "window": "Da duração habitual já ocorrida, sem prolongar a atividade para medir desempenho.",
       "limitation": "Encerrar ou pausar pode refletir objetivo, contexto ou cansaço. O registro não mede resistência clínica ou capacidade máxima."
+    },
+    "hirs128-resposta-a-repeticao-ou-mudanca-de-altura": {
+      "method": "comparação auditiva original e descritiva",
+      "context": "Tons locais sintetizados. A audibilidade depende da saída de som e a pessoa pode interromper ou omitir.",
+      "window": "Uma resposta por par após a reprodução programada e a consulta visual.",
+      "limitation": "Igualdade e diferença são respostas da tarefa. Falta de audibilidade, omissão e interrupção ficam separadas. Sem inferência de limiar ou capacidade auditiva clínica."
     }
   }
 }
