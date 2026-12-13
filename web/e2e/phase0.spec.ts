@@ -2785,6 +2785,17 @@ test('classificação de tons espera a reprodução e mantém o rascunho', async
   expect(trial.preview_ms).toBeGreaterThanOrEqual(600)
   expect(trial.onset_ms - trial.preview_ms).toBeGreaterThanOrEqual(500)
   await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.evaluate(() => {
+    Object.defineProperty(window, 'AudioContext', {
+      configurable: true,
+      value: class UnavailableAudioContext {
+        constructor() { throw new Error('Áudio sintético indisponível') }
+      },
+    })
+  })
+  await start.click()
+  await expect(task.getByRole('status')).toContainText('Áudio indisponível para esta tentativa.')
+  await expect(task.getByText(/1 de 8 tentativas registradas/)).toBeVisible()
   await page.reload()
   await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
 })
