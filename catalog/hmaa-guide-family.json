@@ -14436,6 +14436,240 @@
           "observable": "Referência preservada, interrupção e incerteza"
         }
       ]
+    },
+    {
+      "id": "distinguir_prazer_por_companhia_e_atividade",
+      "title": "Distinguir o prazer da companhia e o da atividade",
+      "instruction": "Escolha uma interação de convivência tranquila, sem identificar outras pessoas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Situar o prazer declarado e os possíveis elementos da ocasião.",
+      "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000035",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Companhia, atividade e ambiente podem coexistir na mesma observação. O registro guarda a atribuição feita pela pessoa.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs160-prazer-referido-a-contato-e-acao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000038",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Distinguir o prazer da companhia e o da atividade» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Houve prazer nessa ocasião ou isso ficou incerto?",
+          "observable": "Experiência declarada"
+        },
+        {
+          "prompt": "Você o associou à companhia, à atividade compartilhada ou a outra condição?",
+          "observable": "Referente declarado"
+        },
+        {
+          "prompt": "Que fatores coexistiram e ficaram difíceis de distinguir?",
+          "observable": "Atribuições simultâneas ou incerteza"
+        }
+      ]
+    },
+    {
+      "id": "separar_inquietude_de_acao_que_ocorreu",
+      "title": "Separar a vontade de agir da ação que aconteceu",
+      "instruction": "Se quiser, use uma ocasião cotidiana de baixo incômodo, sem mencionar o assunto ou dados de outras pessoas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir a inquietude declarada da ação cogitada e do que se realizou.",
+      "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000006",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "O registro não identifica uma causa para a inquietude. A ação cogitada e a ação realizada podem ter a mesma fonte narrativa.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs160-inquietacao-e-acao-realizada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000111",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Separar a vontade de agir da ação que aconteceu» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Você percebeu inquietude ou vontade de agir, ou isso ficou incerto?",
+          "observable": "Sensação referida"
+        },
+        {
+          "prompt": "Que tipo genérico de ação veio à mente, se houve alguma?",
+          "observable": "Ação cogitada"
+        },
+        {
+          "prompt": "A ação ocorreu naquele intervalo?",
+          "observable": "Execução, não ocorrência ou informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "situar_calma_e_movimento_na_ocasiao",
+      "title": "Situar uma sensação de calma em repouso ou movimento",
+      "instruction": "Escolha uma situação neutra que possa situar de forma genérica. Você pode informar que não percebeu calma ou que ficou incerto. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Registrar sensação declarada e condição de movimento em campos próprios.",
+      "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000006",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Movimento e calma podem coexistir. O relato não estima ativação fisiológica.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs160-calma-e-condicao-de-movimento",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000114",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar uma sensação de calma em repouso ou movimento» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em qual ocasião neutra se baseou?",
+          "observable": "Ocasião delimitada"
+        },
+        {
+          "prompt": "Você percebeu calma ou tranquilidade naquele momento?",
+          "observable": "Sensação declarada"
+        },
+        {
+          "prompt": "Havia repouso, movimento, alternância ou informação insuficiente?",
+          "observable": "Condição de movimento"
+        }
+      ]
+    },
+    {
+      "id": "separar_bem_estar_geral_e_episodio",
+      "title": "Separar disposição geral e episódio agradável",
+      "instruction": "Escolha um intervalo breve do dia, sem precisar explicar o motivo ou descrever fatos íntimos. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir uma experiência referida ao intervalo de uma experiência agradável pontual.",
+      "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000193",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "Os dois campos são retrospectivos e podem compartilhar origem. Um relato pontual não caracteriza o restante do intervalo.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs160-bem-estar-geral-e-episodio-localizado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000198",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Separar disposição geral e episódio agradável» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que parte do dia você escolheu?",
+          "observable": "Início e fim aproximados"
+        },
+        {
+          "prompt": "Você recorda algum sentimento geral de bem-estar durante esse período?",
+          "observable": "Bem-estar declarado no período"
+        },
+        {
+          "prompt": "Você o relacionou a um momento específico ou ficou desconhecido?",
+          "observable": "Episódio identificado ou origem incerta"
+        }
+      ]
+    },
+    {
+      "id": "situar_desalento_no_intervalo",
+      "title": "Situar um desalento percebido no tempo",
+      "instruction": "Se for adequado e você quiser, use um episódio de baixo incômodo. Você pode omitir o assunto e registrar apenas o momento. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Distinguir a extensão declarada do desalento de eventual referência a um evento.",
+      "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000193",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "A duração é aproximada e a narrativa não permite avaliar gravidade, recorrência ou condição clínica.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs160-desalento-ao-longo-de-janela",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000216",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar um desalento percebido no tempo» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual janela breve você considerou?",
+          "observable": "Janela declarada"
+        },
+        {
+          "prompt": "O desalento foi percebido em um momento, em parte da janela ou a extensão ficou incerta?",
+          "observable": "Extensão referida"
+        },
+        {
+          "prompt": "Se quiser, indique se havia associação percebida a um evento específico, sem descrevê-lo.",
+          "observable": "Associação relatada ou omitida"
+        }
+      ]
+    },
+    {
+      "id": "situar_momento_de_sensacao_ja_percebida",
+      "title": "Situar uma sensação corporal já percebida",
+      "instruction": "Se já tinha percebido um desconforto leve no estômago e quiser registrar, use descrições genéricas. Use apenas uma sensação percebida espontaneamente. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "purpose": "Situar uma sensação já percebida mantendo a origem desconhecida ou separada.",
+      "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000003",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "O relato descreve a sensação e o momento. A origem e a avaliação de saúde permanecem indeterminadas.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs160-local-e-momento-de-sensacao-estomacal",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000122",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias a «Situar uma sensação corporal já percebida» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quando ocorreu, aproximadamente, se você quiser informar?",
+          "observable": "Momento aproximado"
+        },
+        {
+          "prompt": "Pode indicar o local de forma genérica ou prefere omitir?",
+          "observable": "Local declarado ou omitido"
+        },
+        {
+          "prompt": "O que foi diretamente sentido e o que você deixou como explicação incerta?",
+          "observable": "Observação e hipótese ou ausência de informação"
+        }
+      ]
     }
   ]
 }

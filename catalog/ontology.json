@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.159.0",
+  "release": "0.160.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -47776,6 +47776,84 @@
         "obo-mf-2025-07-08"
       ],
       "operationalization": "Registrar a descrição da direção da seta em relação à borda marcada do cartão e à borda da mesa, antes e depois do giro. Diferenciar giro realizado, direção desconhecida e mudança da referência."
+    },
+    {
+      "id": "hirs160-prazer-referido-a-contato-e-acao",
+      "kind": "indicador",
+      "label": "Prazer referido ao contato social e à atividade compartilhada",
+      "definition": "Registro situado que distingue prazer atribuído à companhia, ao conteúdo da atividade compartilhada ou a condições ainda não identificadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em uma ocasião de convivência, registrar separadamente se a pessoa percebeu prazer, a que o atribuiu e o que poderia ter contribuído além da companhia."
+    },
+    {
+      "id": "hirs160-inquietacao-e-acao-realizada",
+      "kind": "indicador",
+      "label": "Inquietação com ação cogitada e ação realizada",
+      "definition": "Registro declarado de inquietude ou vontade de fazer algo, com separação entre a ação que veio à mente e a ação que ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em uma ocasião de baixo incômodo, registrar se havia vontade de agir, qual ação genérica foi considerada e se houve execução ou informação insuficiente."
+    },
+    {
+      "id": "hirs160-calma-e-condicao-de-movimento",
+      "kind": "indicador",
+      "label": "Calma referida e condição de movimento na mesma ocasião",
+      "definition": "Registro de tranquilidade percebida com indicação separada de repouso, movimento, alternância ou condição desconhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Anotar se houve sensação de calma e se a pessoa estava em repouso ou em movimento, sem inferir o primeiro campo a partir do segundo."
+    },
+    {
+      "id": "hirs160-bem-estar-geral-e-episodio-localizado",
+      "kind": "indicador",
+      "label": "Bem-estar geral referido e episódio agradável localizado",
+      "definition": "Relato que separa um sentimento geral de bem-estar numa janela da identificação de um episódio agradável delimitado dentro dela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Escolher uma janela breve, registrar o que se referia à janela e marcar separadamente se houve episódio localizado; permitir origem indeterminada."
+    },
+    {
+      "id": "hirs160-desalento-ao-longo-de-janela",
+      "kind": "indicador",
+      "label": "Desalento referido ao período e eventual evento identificado",
+      "definition": "Relato sobre desalento percebido numa janela temporal, com distinção entre extensão atribuída ao período e associação a um evento particular.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Quando for voluntário e apropriado, informar se o desalento foi atribuído a um momento, a parte da janela ou se essa distinção ficou desconhecida."
+    },
+    {
+      "id": "hirs160-local-e-momento-de-sensacao-estomacal",
+      "kind": "indicador",
+      "label": "Local e momento declarados de uma sensação estomacal",
+      "definition": "Registro opcional do local aproximado e do momento de um desconforto estomacal já percebido, com separação de explicações sobre a sua origem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Se já foi percebido e quiser registrar, declarar local genérico e momento aproximado. Manter qualquer hipótese de origem separada, opcional ou desconhecida."
     }
   ],
   "relations": [
@@ -106640,6 +106718,90 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs160-prazer-referido-a-contato-e-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000038",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs160-inquietacao-e-acao-realizada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000111",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs160-calma-e-condicao-de-movimento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000114",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs160-bem-estar-geral-e-episodio-localizado",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000198",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs160-desalento-ao-longo-de-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000216",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs160-local-e-momento-de-sensacao-estomacal",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000122",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
       ]
     }
   ],

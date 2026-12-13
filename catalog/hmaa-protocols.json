@@ -1,5 +1,5 @@
 {
-  "version": "1.75.0",
+  "version": "1.76.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -22793,6 +22793,276 @@
               "id": "qualificar",
               "prompt": "Você conseguiu manter a mesa como referência? O que ficou desconhecido ou interrompeu a atividade?",
               "observable": "Referência preservada, interrupção e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_prazer_por_companhia_e_atividade",
+      "title": "Distinguir o prazer da companhia e o da atividade",
+      "instruction": "Escolha uma interação de convivência tranquila, sem identificar outras pessoas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000035",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar o prazer declarado e os possíveis elementos da ocasião.",
+        "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+        "limitation": "Companhia, atividade e ambiente podem coexistir na mesma observação. O registro guarda a atribuição feita pela pessoa.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Distinguir o prazer da companhia e o da atividade» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs160-prazer-referido-a-contato-e-acao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs160-prazer-referido-a-contato-e-acao, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Houve prazer nessa ocasião ou isso ficou incerto?",
+              "observable": "Experiência declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você o associou à companhia, à atividade compartilhada ou a outra condição?",
+              "observable": "Referente declarado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que fatores coexistiram e ficaram difíceis de distinguir?",
+              "observable": "Atribuições simultâneas ou incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_inquietude_de_acao_que_ocorreu",
+      "title": "Separar a vontade de agir da ação que aconteceu",
+      "instruction": "Se quiser, use uma ocasião cotidiana de baixo incômodo, sem mencionar o assunto ou dados de outras pessoas. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000006",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a inquietude declarada da ação cogitada e do que se realizou.",
+        "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+        "limitation": "O registro não identifica uma causa para a inquietude. A ação cogitada e a ação realizada podem ter a mesma fonte narrativa.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Separar a vontade de agir da ação que aconteceu» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs160-inquietacao-e-acao-realizada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs160-inquietacao-e-acao-realizada, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Você percebeu inquietude ou vontade de agir, ou isso ficou incerto?",
+              "observable": "Sensação referida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que tipo genérico de ação veio à mente, se houve alguma?",
+              "observable": "Ação cogitada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A ação ocorreu naquele intervalo?",
+              "observable": "Execução, não ocorrência ou informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_calma_e_movimento_na_ocasiao",
+      "title": "Situar uma sensação de calma em repouso ou movimento",
+      "instruction": "Escolha uma situação neutra que possa situar de forma genérica. Você pode informar que não percebeu calma ou que ficou incerto. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000006",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar sensação declarada e condição de movimento em campos próprios.",
+        "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+        "limitation": "Movimento e calma podem coexistir. O relato não estima ativação fisiológica.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Situar uma sensação de calma em repouso ou movimento» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs160-calma-e-condicao-de-movimento",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs160-calma-e-condicao-de-movimento, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em qual ocasião neutra se baseou?",
+              "observable": "Ocasião delimitada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você percebeu calma ou tranquilidade naquele momento?",
+              "observable": "Sensação declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Havia repouso, movimento, alternância ou informação insuficiente?",
+              "observable": "Condição de movimento"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "separar_bem_estar_geral_e_episodio",
+      "title": "Separar disposição geral e episódio agradável",
+      "instruction": "Escolha um intervalo breve do dia, sem precisar explicar o motivo ou descrever fatos íntimos. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000193",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir uma experiência referida ao intervalo de uma experiência agradável pontual.",
+        "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+        "limitation": "Os dois campos são retrospectivos e podem compartilhar origem. Um relato pontual não caracteriza o restante do intervalo.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Separar disposição geral e episódio agradável» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs160-bem-estar-geral-e-episodio-localizado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs160-bem-estar-geral-e-episodio-localizado, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que parte do dia você escolheu?",
+              "observable": "Início e fim aproximados"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você recorda algum sentimento geral de bem-estar durante esse período?",
+              "observable": "Bem-estar declarado no período"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você o relacionou a um momento específico ou ficou desconhecido?",
+              "observable": "Episódio identificado ou origem incerta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_desalento_no_intervalo",
+      "title": "Situar um desalento percebido no tempo",
+      "instruction": "Se for adequado e você quiser, use um episódio de baixo incômodo. Você pode omitir o assunto e registrar apenas o momento. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000193",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a extensão declarada do desalento de eventual referência a um evento.",
+        "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+        "limitation": "A duração é aproximada e a narrativa não permite avaliar gravidade, recorrência ou condição clínica.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Situar um desalento percebido no tempo» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs160-desalento-ao-longo-de-janela",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs160-desalento-ao-longo-de-janela, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual janela breve você considerou?",
+              "observable": "Janela declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O desalento foi percebido em um momento, em parte da janela ou a extensão ficou incerta?",
+              "observable": "Extensão referida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se quiser, indique se havia associação percebida a um evento específico, sem descrevê-lo.",
+              "observable": "Associação relatada ou omitida"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_momento_de_sensacao_ja_percebida",
+      "title": "Situar uma sensação corporal já percebida",
+      "instruction": "Se já tinha percebido um desconforto leve no estômago e quiser registrar, use descrições genéricas. Use apenas uma sensação percebida espontaneamente. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000003",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma sensação já percebida mantendo a origem desconhecida ou separada.",
+        "completion": "Guardar a descrição disponível ou marcar condição desconhecida, ausente ou omitida.",
+        "limitation": "O relato descreve a sensação e o momento. A origem e a avaliação de saúde permanecem indeterminadas.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Situar uma sensação corporal já percebida» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs160-local-e-momento-de-sensacao-estomacal",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs160-local-e-momento-de-sensacao-estomacal, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Quando ocorreu, aproximadamente, se você quiser informar?",
+              "observable": "Momento aproximado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Pode indicar o local de forma genérica ou prefere omitir?",
+              "observable": "Local declarado ou omitido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que foi diretamente sentido e o que você deixou como explicação incerta?",
+              "observable": "Observação e hipótese ou ausência de informação"
             }
           ]
         }

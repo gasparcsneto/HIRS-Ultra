@@ -1,6 +1,6 @@
 {
-  "version": "1.65.0",
-  "ontology_release": "0.159.0",
+  "version": "1.66.0",
+  "ontology_release": "0.160.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7927,6 +7927,42 @@
       "context": "Se tiver papel e lápis, marque uma borda do papel e desenhe uma seta apontando para essa borda. Alinhe o papel a uma borda da mesa. Compare a direção da seta em relação a essa marca e a uma borda da mesa. Gire apenas o papel um quarto de volta e compare novamente.",
       "window": "Antes e depois de um único giro declarado do cartão.",
       "limitation": "O registro descreve um julgamento individual e as referências usadas. A execução manual não fornece tempo de reação ou uma medida psicométrica espacial."
+    },
+    "hirs160-prazer-referido-a-contato-e-acao": {
+      "method": "Situar o prazer declarado e os possíveis elementos da ocasião.",
+      "context": "Escolha uma interação de convivência tranquila, sem identificar outras pessoas.",
+      "window": "Uma ocasião de convivência delimitada.",
+      "limitation": "Companhia, atividade e ambiente podem coexistir na mesma observação. O registro guarda a atribuição feita pela pessoa."
+    },
+    "hirs160-inquietacao-e-acao-realizada": {
+      "method": "Distinguir a inquietude declarada da ação cogitada e do que se realizou.",
+      "context": "Se quiser, use uma ocasião cotidiana de baixo incômodo, sem mencionar o assunto ou dados de outras pessoas.",
+      "window": "Da sensação referida à ação relatada ou à ausência de ação.",
+      "limitation": "O registro não identifica uma causa para a inquietude. A ação cogitada e a ação realizada podem ter a mesma fonte narrativa."
+    },
+    "hirs160-calma-e-condicao-de-movimento": {
+      "method": "Registrar sensação declarada e condição de movimento em campos próprios.",
+      "context": "Escolha uma situação neutra que possa situar de forma genérica. Você pode informar que não percebeu calma ou que ficou incerto.",
+      "window": "Uma única ocasião com indicação do momento da sensação.",
+      "limitation": "Movimento e calma podem coexistir. O relato não estima ativação fisiológica."
+    },
+    "hirs160-bem-estar-geral-e-episodio-localizado": {
+      "method": "Distinguir uma experiência referida ao intervalo de uma experiência agradável pontual.",
+      "context": "Escolha um intervalo breve do dia, sem precisar explicar o motivo ou descrever fatos íntimos.",
+      "window": "Uma parte do dia, com indicação de um episódio se houver.",
+      "limitation": "Os dois campos são retrospectivos e podem compartilhar origem. Um relato pontual não caracteriza o restante do intervalo."
+    },
+    "hirs160-desalento-ao-longo-de-janela": {
+      "method": "Distinguir a extensão declarada do desalento de eventual referência a um evento.",
+      "context": "Se for adequado e você quiser, use um episódio de baixo incômodo. Você pode omitir o assunto e registrar apenas o momento.",
+      "window": "Uma janela breve do cotidiano delimitada pela própria pessoa.",
+      "limitation": "A duração é aproximada e a narrativa não permite avaliar gravidade, recorrência ou condição clínica."
+    },
+    "hirs160-local-e-momento-de-sensacao-estomacal": {
+      "method": "Situar uma sensação já percebida mantendo a origem desconhecida ou separada.",
+      "context": "Se já tinha percebido um desconforto leve no estômago e quiser registrar, use descrições genéricas. Use apenas uma sensação percebida espontaneamente.",
+      "window": "Um único momento previamente percebido.",
+      "limitation": "O relato descreve a sensação e o momento. A origem e a avaliação de saúde permanecem indeterminadas."
     }
   }
 }

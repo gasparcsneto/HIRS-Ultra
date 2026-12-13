@@ -783,6 +783,30 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertIn("borda da mesa", guides["hirs159-orientacao-com-dois-referenciais"]["context"])
         self.assertIn("meio de escrita", guides["hirs159-unidades-escritas-em-intervalo-registrado"]["limitation"])
 
+    def test_mfoem_observations_distinguish_mood_episode_and_referent(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv"
+        batch = review.load(catalog / "ontology-mfoem-mood-social-and-sensation-observables-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, _, observations = current_graph(release)
+        pairs = {
+            "000038": "prazer-referido-a-contato-e-acao",
+            "000111": "inquietacao-e-acao-realizada",
+            "000114": "calma-e-condicao-de-movimento",
+            "000198": "bem-estar-geral-e-episodio-localizado",
+            "000216": "desalento-ao-longo-de-janela",
+            "000122": "local-e-momento-de-sensacao-estomacal",
+        }
+        for code, detail in pairs.items():
+            self.assertEqual(observations[f"obo-mfoem-{code}"], {f"hirs160-{detail}": {"obo-mfoem-2025-07-31"}})
+        self.assertTrue(all(row["kind"] == "indicador" for row in batch["nodes"]))
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        self.assertIn("coexistir", guides["hirs160-calma-e-condicao-de-movimento"]["limitation"])
+        self.assertIn("compartilhar origem", guides["hirs160-bem-estar-geral-e-episodio-localizado"]["limitation"])
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1947,6 +1971,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-ders-edicoes-e-episodios.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-leitura-escrita-e-orientacao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

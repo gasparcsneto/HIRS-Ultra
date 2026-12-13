@@ -945,3 +945,14 @@ de outra fixa no ambiente, antes e depois de um giro. Esse recorte é um
 processo de julgamento, classificado como atividade. O registro conserva
 a referência utilizada e a possibilidade de declarar incerteza.
 [Mental Functioning Ontology](https://purl.obolibrary.org/obo/mf.owl)
+
+### Atlas 0.160.0. Humor, referentes sociais e sensações
+
+Seis estados já catalogados recebem indicadores diretos e roteiros originais.
+O registro distingue prazer associado à companhia e à atividade, inquietude
+e ação realizada, calma e movimento, bem-estar geral e episódio delimitado,
+extensão do desalento e evento atribuído, sensação já percebida e hipótese de
+origem. Cada roteiro usa consentimento próprio. Os campos preservam o período,
+a origem do relato e a possibilidade de omitir ou manter uma resposta incerta.
+O resultado é descritivo e a avaliação clínica permanece fora do protocolo.
+[Folha de curadoria](../catalog/sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv) · [Emotion Ontology (MFOEM)](https://purl.obolibrary.org/obo/mfoem.owl)

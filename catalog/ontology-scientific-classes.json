@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.159.0",
+  "ontology_release": "0.160.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3888,6 +3888,12 @@
     "hirs159-respostas-distintas-em-janela-conhecida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs159-unidades-escritas-em-intervalo-registrado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "mf-referenciais-de-orientacao-visual": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
-    "obo-mf-0000009": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"}
+    "obo-mf-0000009": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "hirs160-bem-estar-geral-e-episodio-localizado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs160-calma-e-condicao-de-movimento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs160-desalento-ao-longo-de-janela": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs160-inquietacao-e-acao-realizada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs160-local-e-momento-de-sensacao-estomacal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs160-prazer-referido-a-contato-e-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }
