@@ -1,5 +1,8 @@
 //! Original descriptive browser tasks. Timings are client observations.
-use std::{collections::BTreeMap, sync::LazyLock};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::LazyLock,
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -349,7 +352,46 @@ impl BinaryStimulus {
             .map_or(self.preview.len(), |tones| tones.len())
     }
 
+    fn shape_order_matches(&self) -> Option<bool> {
+        let length = match self.condition / 3 {
+            0 => 3,
+            1 => 5,
+            _ => return None,
+        };
+        let observed: Vec<_> = self.preview.iter().map(String::as_str).collect();
+        let compared: Vec<_> = self.display.split_whitespace().collect();
+        let original: BTreeSet<_> = observed.iter().copied().collect();
+        let proposed: BTreeSet<_> = compared.iter().copied().collect();
+        if observed.len() != length
+            || compared.len() != length
+            || original.len() != length
+            || proposed.len() != length
+            || original
+                .union(&proposed)
+                .any(|shape| !matches!(*shape, "○" | "△" | "□" | "◇" | "☆" | "▽"))
+        {
+            return None;
+        }
+        let positions: Vec<_> = observed
+            .iter()
+            .zip(&compared)
+            .enumerate()
+            .filter_map(|(index, (before, after))| (before != after).then_some(index))
+            .collect();
+        let change = match positions.as_slice() {
+            [] => 0,
+            [left, right] if right - left == 1 && original == proposed => 1,
+            [_] if original != proposed => 2,
+            _ => return None,
+        };
+        let same_order = change == 0;
+        (self.condition % 3 == change && self.expected == same_order).then_some(same_order)
+    }
+
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ConferirOrdemDeFormas {
+            return self.shape_order_matches();
+        }
         if kind == Kind::PreverSimbolosEmTresTrechos {
             let circle = matches!(self.outcome_shape.as_ref()?, OutcomeShape::Circulo);
             return (self.condition < 3 && self.expected == circle && self.display.is_empty())
@@ -640,6 +682,7 @@ pub enum Kind {
     ClassificarContornoSonoro,
     CompararSeAAlturaSonoraMudou,
     PreverSimbolosEmTresTrechos,
+    ConferirOrdemDeFormas,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -944,6 +987,7 @@ pub enum Block {
     ClassificarContornoSonoro { trials: Vec<Detection> },
     CompararSeAAlturaSonoraMudou { trials: Vec<Detection> },
     PreverSimbolosEmTresTrechos { trials: Vec<Detection> },
+    ConferirOrdemDeFormas { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1239,6 +1283,7 @@ impl Block {
             Self::PreverSimbolosEmTresTrechos { trials } => {
                 (trials, Kind::PreverSimbolosEmTresTrechos)
             }
+            Self::ConferirOrdemDeFormas { trials } => (trials, Kind::ConferirOrdemDeFormas),
 
             _ => return None,
         };
@@ -1666,7 +1711,8 @@ impl Submission {
             | Block::LocalizarAlvoEmDuasLinhas { .. }
             | Block::ClassificarContornoSonoro { .. }
             | Block::CompararSeAAlturaSonoraMudou { .. }
-            | Block::PreverSimbolosEmTresTrechos { .. } => {
+            | Block::PreverSimbolosEmTresTrechos { .. }
+            | Block::ConferirOrdemDeFormas { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

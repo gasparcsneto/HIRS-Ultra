@@ -2842,3 +2842,38 @@ test('previsão em três trechos revela o resultado depois da escolha', async ({
   await expect(task.getByText(/1 de 24 tentativas/)).toBeVisible()
   await expect(feedback).toBeVisible()
 })
+
+test('comparação de formas só abre resposta após a sequência e retoma o registro', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc20-memoria-trabalho&protocolo=conferir_ordem_de_formas&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Comparar ordem de formas/ }).click()
+  const task = page.getByRole('group', { name: 'Comparação original da ordem de formas' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const affirm = task.getByRole('button', { name: 'Mesmas formas e ordem', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(affirm).toHaveCount(0)
+  await affirm.click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('conferir_ordem_de_formas')
+  expect(block.trials).toHaveLength(1)
+  expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+  expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(1400)
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 24 tentativas/)).toBeVisible()
+})

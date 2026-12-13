@@ -1179,3 +1179,13 @@ retomar uma prática. Cada roteiro tem consentimento próprio. A ficha de observ
 expectativa prospectiva de reconstrução retrospectiva. A pessoa pode indicar
 incerteza e omitir detalhes. O registro descreve a crença declarada e as
 condições escolhidas.
+
+#### Comparar ordem de formas após apresentação serial
+
+A atividade original alterna ordens de três e cinco formas. Cada extensão
+é cruzada com repetição exata, troca de posições vizinhas e substituição de
+uma forma. As seis condições têm quatro tentativas cada. O servidor
+recalcula a chave a partir dos estímulos publicados. O histórico mantém
+erros, omissões, confiança facultativa, condição e marcas do navegador.
+A extensão da sequência e seu tempo total de exposição covariam. O registro
+é descritivo e não estima a capacidade individual de memória.

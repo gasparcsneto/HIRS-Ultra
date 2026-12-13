@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 405)
+        self.assertEqual(len({row["id"] for row in protocols}), 406)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 351)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 190, 3: 119, 4: 48, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 190, 3: 120, 4: 48, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -904,7 +904,7 @@ class CatalogTest(unittest.TestCase):
                                     "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series",
                                     "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas",
                                     "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou",
-                                    "prever_simbolos_em_tres_trechos"})
+                                    "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1062,6 +1062,31 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "conferir_ordem_de_formas":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (500, 400))
+                self.assertEqual(len({tuple(row["preview"]) for row in trials}), 24)
+                self.assertEqual(len(fixture["labels"]), 6)
+                groups, position_sums = Counter(), Counter()
+                for position, row in enumerate(trials, 1):
+                    condition = row["condition"]
+                    size = (3, 5)[condition // 3]
+                    original = row["preview"]
+                    proposed = row["display"].split()
+                    self.assertEqual((len(original), len(proposed)), (size, size))
+                    self.assertEqual((len(set(original)), len(set(proposed))), (size, size))
+                    self.assertLessEqual(set(original + proposed), set("○△□◇☆▽"))
+                    positions = [i for i, pair in enumerate(zip(original, proposed))
+                                 if pair[0] != pair[1]]
+                    change = condition % 3
+                    self.assertEqual(row["expected"], change == 0)
+                    self.assertEqual(len(positions), (0, 2, 1)[change])
+                    self.assertEqual(set(original) == set(proposed), change != 2)
+                    if change == 1:
+                        self.assertEqual(positions[1] - positions[0], 1)
+                    groups[condition] += 1
+                    position_sums[condition] += position
+                self.assertEqual(groups, dict.fromkeys(range(6), 4))
+                self.assertEqual(position_sums, dict.fromkeys(range(6), 50))
             elif name == "prever_simbolos_em_tres_trechos":
                 self.assertEqual([row["condition"] for row in trials], [0]*8 + [1]*8 + [2]*8)
                 for block, count in enumerate((6, 2, 6)):

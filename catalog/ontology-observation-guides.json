@@ -1,6 +1,6 @@
 {
-  "version": "1.37.0",
-  "ontology_release": "0.131.0",
+  "version": "1.38.0",
+  "ontology_release": "0.132.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6505,6 +6505,12 @@
       "context": "Cenário fictício ou situação cotidiana escolhida, sem identificação de pessoas, dados de saúde ou valores financeiros.",
       "window": "Antes da ação quando possível. Quando retrospectivo, assinalar que se trata de reconstrução.",
       "limitation": "A crença situada não estima automaticidade, força do hábito ou manutenção futura."
+    },
+    "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes": {
+      "method": "Experimento original de comparação de sequência serial com alternativa observada posteriormente e verificação programática.",
+      "context": "Mesmo navegador e método de entrada, em estudo, trabalho ou cotidiano, com ambiente escolhido pelo participante.",
+      "window": "Uma execução voluntária. As 24 tentativas alternam seis condições de extensão e mudança.",
+      "limitation": "As marcas do navegador não calibram duração física. Extensão e tempo total de apresentação covariam. Discriminação das formas e familiarização podem afetar respostas. Não estima capacidade de memória."
     }
   }
 }

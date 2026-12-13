@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.131.0",
+  "ontology_release": "0.132.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3348,6 +3348,7 @@
     "hirs131-intervalo-esperado-ate-consequencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs131-mudanca-social-esperada-de-uma-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs131-plausibilidade-de-mudanca-emocional-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs131-plausibilidade-de-mudanca-social-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs131-plausibilidade-de-mudanca-social-fixada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

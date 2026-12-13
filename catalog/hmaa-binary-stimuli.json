@@ -5312,5 +5312,289 @@
         "expected": true
       }
     ]
+  },
+  "conferir_ordem_de_formas": {
+    "labels": [
+      "Três formas · ordem repetida",
+      "Três formas · troca de posições vizinhas",
+      "Três formas · substituição de uma forma",
+      "Cinco formas · ordem repetida",
+      "Cinco formas · troca de posições vizinhas",
+      "Cinco formas · substituição de uma forma"
+    ],
+    "indicator": "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes",
+    "legend": "Comparação original da ordem de formas",
+    "prompt": "A sequência repetiu as mesmas formas na mesma ordem?",
+    "yes": "Mesmas formas e ordem",
+    "no": "Mudou alguma forma ou a ordem",
+    "limit_ms": 6000,
+    "preview_step_ms": 500,
+    "post_preview_ms": 400,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "☆ ▽ ○",
+        "expected": true,
+        "preview": [
+          "☆",
+          "▽",
+          "○"
+        ]
+      },
+      {
+        "condition": 4,
+        "display": "▽ ☆ △ □ ◇",
+        "expected": false,
+        "preview": [
+          "☆",
+          "▽",
+          "△",
+          "□",
+          "◇"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "☆ ▽ □",
+        "expected": false,
+        "preview": [
+          "◇",
+          "▽",
+          "□"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "☆ ◇ △ □ ○",
+        "expected": true,
+        "preview": [
+          "☆",
+          "◇",
+          "△",
+          "□",
+          "○"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "◇ □ ○",
+        "expected": false,
+        "preview": [
+          "□",
+          "◇",
+          "○"
+        ]
+      },
+      {
+        "condition": 5,
+        "display": "▽ □ ☆ △ ◇",
+        "expected": false,
+        "preview": [
+          "○",
+          "□",
+          "☆",
+          "△",
+          "◇"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "○ □ ☆",
+        "expected": false,
+        "preview": [
+          "○",
+          "△",
+          "☆"
+        ]
+      },
+      {
+        "condition": 5,
+        "display": "▽ △ ○ ☆ ◇",
+        "expected": false,
+        "preview": [
+          "▽",
+          "□",
+          "○",
+          "☆",
+          "◇"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "☆ ○ ◇ □ ▽",
+        "expected": true,
+        "preview": [
+          "☆",
+          "○",
+          "◇",
+          "□",
+          "▽"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "◇ ○ ☆",
+        "expected": true,
+        "preview": [
+          "◇",
+          "○",
+          "☆"
+        ]
+      },
+      {
+        "condition": 4,
+        "display": "□ ○ ☆ △ ◇",
+        "expected": false,
+        "preview": [
+          "□",
+          "☆",
+          "○",
+          "△",
+          "◇"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "○ ◇ ▽",
+        "expected": false,
+        "preview": [
+          "○",
+          "▽",
+          "◇"
+        ]
+      },
+      {
+        "condition": 5,
+        "display": "△ ○ □ ☆ ▽",
+        "expected": false,
+        "preview": [
+          "△",
+          "○",
+          "□",
+          "◇",
+          "▽"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "◇ □ ☆",
+        "expected": false,
+        "preview": [
+          "□",
+          "◇",
+          "☆"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "○ ▽ □ ☆ △",
+        "expected": true,
+        "preview": [
+          "○",
+          "▽",
+          "□",
+          "☆",
+          "△"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "☆ ◇ ○",
+        "expected": false,
+        "preview": [
+          "☆",
+          "◇",
+          "△"
+        ]
+      },
+      {
+        "condition": 4,
+        "display": "□ △ ▽ ◇ ○",
+        "expected": false,
+        "preview": [
+          "□",
+          "△",
+          "◇",
+          "▽",
+          "○"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "▽ □ △",
+        "expected": true,
+        "preview": [
+          "▽",
+          "□",
+          "△"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "□ △ ○",
+        "expected": false,
+        "preview": [
+          "□",
+          "○",
+          "△"
+        ]
+      },
+      {
+        "condition": 4,
+        "display": "☆ ○ ◇ △ ▽",
+        "expected": false,
+        "preview": [
+          "☆",
+          "○",
+          "◇",
+          "▽",
+          "△"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "△ ◇ □",
+        "expected": true,
+        "preview": [
+          "△",
+          "◇",
+          "□"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "○ ◇ ▽ □ ☆",
+        "expected": true,
+        "preview": [
+          "○",
+          "◇",
+          "▽",
+          "□",
+          "☆"
+        ]
+      },
+      {
+        "condition": 5,
+        "display": "◇ △ ▽ □ ○",
+        "expected": false,
+        "preview": [
+          "◇",
+          "△",
+          "▽",
+          "□",
+          "☆"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "△ ◇ ○",
+        "expected": false,
+        "preview": [
+          "▽",
+          "◇",
+          "○"
+        ]
+      }
+    ]
   }
 }

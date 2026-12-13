@@ -3061,6 +3061,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "comparar_se_a_altura_sonora_mudou",
         ),
         ("rdoc-valencia-positiva", "prever_simbolos_em_tres_trechos"),
+        ("rdoc20-memoria-trabalho", "conferir_ordem_de_formas"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3230,6 +3231,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "classificar_contorno_sonoro"
                 | "comparar_se_a_altura_sonora_mudou"
                 | "prever_simbolos_em_tres_trechos"
+                | "conferir_ordem_de_formas"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3352,6 +3354,22 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);
             assert_eq!(summary["conditions"][1]["counts"]["trials"], 8);
             assert_eq!(summary["conditions"][2]["counts"]["trials"], 8);
+        }
+        if kind == "conferir_ordem_de_formas" {
+            assert_eq!(summary["trials"], 24);
+            assert_eq!(summary["exact"], 23);
+            let conditions = summary["conditions"].as_array().unwrap();
+            assert_eq!(conditions.len(), 6);
+            assert_eq!(conditions[0]["counts"]["omissions"], 1);
+            assert!(
+                conditions
+                    .iter()
+                    .all(|group| group["counts"]["trials"] == 4)
+            );
+            assert_eq!(
+                entry["experiment"]["draft"]["block"]["trials"][0]["preview_ms"],
+                1500
+            );
         }
         if kind == "reconhecer_arranjo_apos_exposicoes" {
             assert_eq!(summary["trials"], 8);

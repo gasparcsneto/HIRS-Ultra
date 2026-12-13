@@ -507,3 +507,11 @@ de saúde e finanças permanecem apenas catalogadas. Os roteiros usam relatos
 ou cenários fictícios, preservam a natureza da fonte da expectativa e dispensam
 intervenções, dados sensíveis e registros de terceiros. A declaração de
 plausibilidade não constitui probabilidade calibrada.
+
+### Atlas 0.132.0. Comparação de sequências de formas
+
+O indicador descreve julgamentos de correspondência após codificação serial,
+com extensão e tipo de alteração programados. A unidade [Paradigms do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/limited-capacity#paradigm_314)
+documenta detecção de mudanças e codificação de sequências. Estímulos e
+procedimento foram construídos para o HIRS. O contraste admite efeitos de
+exposição, visão e familiaridade e não oferece medida validada de memória.
