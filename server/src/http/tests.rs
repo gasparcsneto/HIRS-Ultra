@@ -1600,7 +1600,7 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
     assert_eq!(
         dossier["atlas_evidence"]["source_groups"],
-        json!([{"method":"dpe","records":1}])
+        json!([{"method":"dpe","records":1,"result_kinds":{"observacao_descritiva":1}}])
     );
     assert_eq!(
         dossier["atlas_evidence"]["independence"],
@@ -3996,7 +3996,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
         assert_eq!(
             dossier["atlas_evidence"]["source_groups"],
-            json!([{"method":"caderno","records":1}])
+            json!([{"method":"caderno","records":1,"result_kinds":{"experimento_original":1}}])
         );
         assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
         let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
@@ -4141,6 +4141,43 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 "summary.confidence_accuracy.brier"
             );
             assert_eq!(field["atlas_evidence"]["observations"], json!([]));
+            let note = "32383d14-fb12-40cf-b416-65fb0d29a6aa";
+            let (status, _) = local(
+                &router,
+                Method::POST,
+                "/api/personal/entries",
+                json!({"id":note,"activity_id":"trajetoria","activity_version":"1.0.0",
+                       "context":"estudo","narrative":"Relato sintético com localização protegida."}),
+            )
+            .await;
+            assert_eq!(status, StatusCode::OK);
+            let (status, _) = local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({"node_id":indicator,"node_version":dossier["node"]["version"],
+                       "source_id":note,"method":"caderno","direction":"inconclusiva","accepted":true}),
+            )
+            .await;
+            assert_eq!(status, StatusCode::NO_CONTENT);
+            let (_, mixed) = local(&router, Method::GET, &route, Value::Null).await;
+            assert_eq!(
+                mixed["atlas_evidence"]["source_groups"],
+                json!([{"method":"caderno","records":2,
+                        "result_kinds":{"experimento_original":1,"observacao_descritiva":1}}])
+            );
+            assert!(!mixed["atlas_evidence"].to_string().contains(note));
+            assert_eq!(
+                local(
+                    &router,
+                    Method::DELETE,
+                    &format!("/api/personal/entries/{note}"),
+                    Value::Null
+                )
+                .await
+                .0,
+                StatusCode::NO_CONTENT
+            );
         } else {
             assert!(summary.get("confidence_accuracy").is_none());
         }
@@ -4452,7 +4489,7 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
     let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
     assert_eq!(
         dossier["atlas_evidence"]["source_groups"],
-        json!([{"method":"dpe","records":2}])
+        json!([{"method":"dpe","records":2,"result_kinds":{"observacao_descritiva":2}}])
     );
     assert_eq!(
         dossier["atlas_evidence"]["declared_agreement"],
@@ -4544,7 +4581,7 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
     let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
     assert_eq!(
         dossier["atlas_evidence"]["source_groups"],
-        json!([{"method":"dpe","records":1}])
+        json!([{"method":"dpe","records":1,"result_kinds":{"observacao_descritiva":1}}])
     );
     assert_eq!(dossier["atlas_evidence"]["declared_agreement"], json!([]));
     assert_eq!(

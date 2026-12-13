@@ -474,6 +474,7 @@ fn summarize_direction(records: &DirectionRecords<'_>) -> DirectionSummary {
 struct AtlasMethodGroup {
     method: String,
     records: usize,
+    result_kinds: BTreeMap<&'static str, usize>,
 }
 
 #[derive(Serialize)]
@@ -497,15 +498,11 @@ fn atlas_evidence(
 ) -> AtlasEvidence {
     let current: Vec<_> = current_links(selected, study, consent, links).collect();
     let mut directions_by_node = BTreeMap::<_, EvidenceDirections<'_>>::new();
-    let mut records_by_method = BTreeMap::<String, BTreeSet<&str>>::new();
+    let mut records_by_method = BTreeMap::<&str, BTreeMap<&'static str, BTreeSet<&str>>>::new();
     let observations: Vec<_> = current
         .iter()
         .map(|link| {
             let observation = &link.observation;
-            records_by_method
-                .entry(observation.method.clone())
-                .or_default()
-                .insert(&observation.id);
             if matches!(link.direction.as_str(), "relacionada" | "contraria") {
                 let directions = directions_by_node
                     .entry((link.node_id.as_str(), link.node_version))
@@ -533,6 +530,12 @@ fn atlas_evidence(
                 }
                 _ => "observacao_descritiva",
             };
+            records_by_method
+                .entry(&observation.method)
+                .or_default()
+                .entry(result_kind)
+                .or_default()
+                .insert(&observation.id);
             let recorded_protocol = activity.and_then(|activity| {
                 let protocol = activity.protocol.as_ref()?;
                 observation
@@ -590,9 +593,13 @@ fn atlas_evidence(
         independence: "nao_estabelecida_pela_proveniencia",
         source_groups: records_by_method
             .into_iter()
-            .map(|(method, ids)| AtlasMethodGroup {
-                method,
-                records: ids.len(),
+            .map(|(method, by_kind)| AtlasMethodGroup {
+                method: method.into(),
+                records: by_kind.values().map(BTreeSet::len).sum(),
+                result_kinds: by_kind
+                    .into_iter()
+                    .map(|(kind, ids)| (kind, ids.len()))
+                    .collect(),
             })
             .collect(),
         supporting: observations

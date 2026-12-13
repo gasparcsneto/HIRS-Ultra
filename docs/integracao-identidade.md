@@ -160,6 +160,12 @@ contagem de registros. As direções contrária e inconclusiva descrevem
 vínculos. A independência e o ganho de informação individual permanecem
 indeterminados.
 
+No recorte integrativo, os registros do caderno mostram a distribuição
+por tipo de resultado, incluindo os roteiros descritivos e os
+experimentos originais. A contagem considera cada fonte vigente uma
+vez por método e tipo, mesmo quando ela sustenta mais de um vínculo.
+O resumo exibe totais, com a narrativa reservada ao caderno.
+
 ## Grafo científico no Atlas
 
 O dossiê local oferece um recorte navegável com a edição do Atlas,

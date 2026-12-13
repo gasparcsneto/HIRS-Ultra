@@ -78,7 +78,7 @@ interface Dossier {
       node: string; revision: number; related: DirectionSummary; contrary: DirectionSummary
     }[]
     supporting: number; contrary: number; inconclusive: number; missing_context: number
-    source_groups: { method: string; records: number }[]
+    source_groups: { method: string; records: number; result_kinds?: Record<string, number> }[]
     independence: 'nao_estabelecida_pela_proveniencia'
   }
   links: { id: string; node_version: number; direction: string; observation: Observation }[]
@@ -483,8 +483,14 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
       </details>}
       {records.source_groups.length > 0 && <details>
         <summary>Métodos e possível origem comum</summary>
-        <ul>{records.source_groups.map(({ method, records: count }) =>
-          <li key={method}>{methods[method]} · {count} {count === 1 ? 'registro distinto' : 'registros distintos'}</li>)}</ul>
+        <ul>{records.source_groups.map(({ method, records: count, result_kinds }) =>
+          <li key={method}>
+            <span>{methods[method]} · {count} {count === 1 ? 'registro distinto' : 'registros distintos'}</span>
+            {method === 'caderno' && result_kinds && <ul>
+              {Object.entries(result_kinds).map(([kind, subtotal]) =>
+                <li key={kind}>{resultKinds[kind] ?? kind} · {subtotal}</li>)}
+            </ul>}
+          </li>)}</ul>
         <p>Registros do mesmo tipo podem compartilhar influências. Tipos diferentes também podem partir da mesma pessoa, situação ou instrumento.</p>
         <p>Independência das fontes ainda não estabelecida. A confirmação de uma característica exige evidências de medição apropriadas.</p>
       </details>}
