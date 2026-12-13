@@ -807,6 +807,23 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertIn("coexistir", guides["hirs160-calma-e-condicao-de-movimento"]["limitation"])
         self.assertIn("compartilhar origem", guides["hirs160-bem-estar-geral-e-episodio-localizado"]["limitation"])
 
+    def test_mfoem_visible_behavior_keeps_emotion_unassigned(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-expressao-movimento-e-fala-mfoem.tsv"
+        batch = review.load(catalog / "ontology-mfoem-observable-expression-and-movement-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        links = [edge for edge in batch["relations"] if edge["predicate"] == "operacionaliza"]
+        paths = review.load(catalog / "ontology-scientific-classes.json")["nodes"]
+        self.assertEqual(len(links), 8)
+        self.assertEqual(len({edge["to"]["id"] for edge in links}), 8)
+        self.assertTrue(all(paths[edge["to"]["id"]]["class"] == "comportamento" for edge in links))
+        fields = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        self.assertIn("emoção", fields["hirs161-sorriso-visivel-e-fronteiras-do-trecho"]["limitation"])
+        self.assertIn("áudio inacessível", fields["hirs161-trecho-audivel-sem-enunciado"]["limitation"])
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1972,6 +1989,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-leitura-escrita-e-orientacao.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-expressao-movimento-e-fala-mfoem.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.160.0",
+  "ontology_release": "0.161.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3894,6 +3894,14 @@
     "hirs160-desalento-ao-longo-de-janela": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs160-inquietacao-e-acao-realizada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs160-local-e-momento-de-sensacao-estomacal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs160-prazer-referido-a-contato-e-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs160-prazer-referido-a-contato-e-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-aproximacao-referida-com-referencia-explicita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-franzimento-e-visibilidade-da-testa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-oscilacao-vocal-e-pausa-distintas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-sem-movimento-visivel-no-trecho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-sobrancelhas-e-retorno-a-posicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-sorriso-visivel-e-fronteiras-do-trecho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-transicao-abrupta-em-movimento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs161-trecho-audivel-sem-enunciado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -956,3 +956,13 @@ origem. Cada roteiro usa consentimento próprio. Os campos preservam o período,
 a origem do relato e a possibilidade de omitir ou manter uma resposta incerta.
 O resultado é descritivo e a avaliação clínica permanece fora do protocolo.
 [Folha de curadoria](../catalog/sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv) · [Emotion Ontology (MFOEM)](https://purl.obolibrary.org/obo/mfoem.owl)
+
+### Atlas 0.161.0. Expressão e movimentos observáveis
+
+Os indicadores distinguem movimento facial, trajetória e características
+audíveis em condições declaradas. A observação pode marcar mudanças
+visíveis e manter o trecho como indeterminado quando houver corte,
+oclusão ou captação insuficiente. Cinco roteiros originais têm consentimento
+próprio e guardam apenas as marcas descritivas. A investigação das
+expressões preserva a incerteza sobre emoções, intenções e causas.
+[Folha de curadoria](../catalog/sources/hio-expressao-movimento-e-fala-mfoem.tsv) · [Emotion Ontology (MFOEM)](https://purl.obolibrary.org/obo/mfoem.owl)

@@ -176,3 +176,10 @@ edições, evidências, termos, decisões, dependências externas
 e minutas para revisão pelo proprietário. Os formulários e
 rascunhos privados continuam fora do repositório.
 [Ações do proprietário](../HUMAN_ACTION_REQUIRED.md) · [Linhagem](../catalog/skae-lineage.json) · [MMQ](https://doi.org/10.1093/geronb/57.1.P19) · [MFQ](https://doi.org/10.1037/0882-7974.5.4.482)
+
+Na fundação sintética autenticada da edição 0.160.0, a normalização
+examinou 1.422 indicadores vigentes e encontrou 10 grupos de definição
+repetida e cinco grupos de operação repetida. Os rótulos normalizados
+eram distintos. Textos genéricos de registro aparecem em operações com
+alvos e procedências diferentes. O relatório preserva esses casos para
+revisão, com a definição, a operação e o vínculo vigentes de cada item.

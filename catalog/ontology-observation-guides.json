@@ -1,6 +1,6 @@
 {
-  "version": "1.66.0",
-  "ontology_release": "0.160.0",
+  "version": "1.67.0",
+  "ontology_release": "0.161.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7963,6 +7963,54 @@
       "context": "Se já tinha percebido um desconforto leve no estômago e quiser registrar, use descrições genéricas. Use apenas uma sensação percebida espontaneamente.",
       "window": "Um único momento previamente percebido.",
       "limitation": "O relato descreve a sensação e o momento. A origem e a avaliação de saúde permanecem indeterminadas."
+    },
+    "hirs161-sorriso-visivel-e-fronteiras-do-trecho": {
+      "method": "Marcar a presença e os limites aproximados de um sorriso em condições declaradas.",
+      "context": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade.",
+      "window": "Um único trecho em que o rosto esteve observável.",
+      "limitation": "A imagem ou a observação mostra comportamento facial. A emoção, o motivo e a espontaneidade permanecem indeterminados."
+    },
+    "hirs161-sobrancelhas-e-retorno-a-posicao": {
+      "method": "Distinguir posição inicial, elevação visível e retorno aproximado.",
+      "context": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade.",
+      "window": "Da primeira posição visível à eventual volta.",
+      "limitation": "Ângulo, luz e enquadramento podem alterar o que se vê. Uma marca isolada não identifica surpresa ou outro estado."
+    },
+    "hirs161-franzimento-e-visibilidade-da-testa": {
+      "method": "Identificar um movimento de franzir e indicar quando a região estava visível.",
+      "context": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade.",
+      "window": "Uma única ocasião em que a testa esteve visível.",
+      "limitation": "Movimento facial, luz e ponto de vista podem gerar marcas visualmente parecidas. O motivo permanece desconhecido."
+    },
+    "hirs161-transicao-abrupta-em-movimento": {
+      "method": "Descrever o trajeto antes e depois de uma mudança observada.",
+      "context": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade.",
+      "window": "Imediatamente antes e depois de uma mudança indicada.",
+      "limitation": "A avaliação visual de abrupto depende da taxa de apresentação e do ponto de vista. Faltando continuidade, registre a dúvida."
+    },
+    "hirs161-trecho-audivel-sem-enunciado": {
+      "method": "Registrar um intervalo audível e a presença ou ausência de fala.",
+      "context": "Use, se disponível, um trecho breve de voz própria que já esteja guardado localmente. Registre somente a marca e a duração aproximada.",
+      "window": "Um intervalo curto de captação declarada com início e fim aproximados.",
+      "limitation": "A ausência de enunciado só é descritiva para o intervalo audível. Interrupção ou áudio inacessível deixa o comportamento desconhecido."
+    },
+    "hirs161-aproximacao-referida-com-referencia-explicita": {
+      "method": "Observação descritiva de posição relativa com a referência indicada pelo participante.",
+      "context": "Uma interação cujo consentimento e condições de registro estejam confirmados. O relato guarda apenas uma referência genérica.",
+      "window": "Antes e depois de um deslocamento ou inclinação.",
+      "limitation": "A trajetória fica indeterminada quando a referência ou o deslocamento próprio não podem ser vistos. Aproximação não demonstra intenção."
+    },
+    "hirs161-sem-movimento-visivel-no-trecho": {
+      "method": "Observação descritiva de um trecho delimitado, com visibilidade marcada.",
+      "context": "Trecho próprio e local, com indicação do que esteve enquadrado.",
+      "window": "Um intervalo com início e fim aproximados.",
+      "limitation": "O enquadramento limita a capacidade de perceber movimentos. A ausência observada restringe-se às partes visíveis."
+    },
+    "hirs161-oscilacao-vocal-e-pausa-distintas": {
+      "method": "Marcação descritiva de oscilação perceptível durante emissão e de pausa, em campos separados.",
+      "context": "Voz própria em gravação local previamente disponível, com condições de ruído declaradas.",
+      "window": "Do começo ao fim de um enunciado ou trecho audível.",
+      "limitation": "Pausa, oscilação vocal e captação insuficiente têm consequências distintas. O relato não caracteriza causa nem disfluência clínica."
     }
   }
 }

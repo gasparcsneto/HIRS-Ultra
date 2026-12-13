@@ -1,5 +1,5 @@
 {
-  "version": "1.76.0",
+  "version": "1.77.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -23063,6 +23063,231 @@
               "id": "qualificar",
               "prompt": "O que foi diretamente sentido e o que você deixou como explicação incerta?",
               "observable": "Observação e hipótese ou ausência de informação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "observar_fronteiras_de_um_sorriso",
+      "title": "Delimitar um sorriso observado",
+      "instruction": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mfoem-000125",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Marcar a presença e os limites aproximados de um sorriso em condições declaradas.",
+        "completion": "Guardar somente as marcas disponíveis ou o motivo da ausência de observação.",
+        "limitation": "A imagem ou a observação mostra comportamento facial. A emoção, o motivo e a espontaneidade permanecem indeterminados.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Delimitar um sorriso observado» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs161-sorriso-visivel-e-fronteiras-do-trecho",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs161-sorriso-visivel-e-fronteiras-do-trecho, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Havia um trecho visível? Foi uma simulação ou observação já disponível?",
+              "observable": "Condição e procedência da observação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você notou início e fim aproximados de um sorriso ou algum limite ficou desconhecido?",
+              "observable": "Marcas observadas do movimento"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O rosto ficou coberto ou fora do campo em algum ponto?",
+              "observable": "Visibilidade e interrupções"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "observar_elevacao_e_retorno_de_sobrancelhas",
+      "title": "Observar uma elevação e o retorno das sobrancelhas",
+      "instruction": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mfoem-000125",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir posição inicial, elevação visível e retorno aproximado.",
+        "completion": "Guardar somente as marcas disponíveis ou o motivo da ausência de observação.",
+        "limitation": "Ângulo, luz e enquadramento podem alterar o que se vê. Uma marca isolada não identifica surpresa ou outro estado.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Observar uma elevação e o retorno das sobrancelhas» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs161-sobrancelhas-e-retorno-a-posicao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs161-sobrancelhas-e-retorno-a-posicao, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual posição inicial era visível?",
+              "observable": "Posição inicial exibida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você notou elevação em um ou ambos os lados?",
+              "observable": "Lado e elevação observados"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O retorno pôde ser observado ou o trecho terminou antes?",
+              "observable": "Retorno ou limite da observação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "situar_franzimento_em_trecho_visivel",
+      "title": "Situar um franzimento da testa num trecho",
+      "instruction": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mfoem-000125",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar um movimento de franzir e indicar quando a região estava visível.",
+        "completion": "Guardar somente as marcas disponíveis ou o motivo da ausência de observação.",
+        "limitation": "Movimento facial, luz e ponto de vista podem gerar marcas visualmente parecidas. O motivo permanece desconhecido.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Situar um franzimento da testa num trecho» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs161-franzimento-e-visibilidade-da-testa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs161-franzimento-e-visibilidade-da-testa, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que parte do trecho a testa ficou visível?",
+              "observable": "Trecho e enquadramento"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você observou um movimento de franzir ou ficou incerto?",
+              "observable": "Movimento observado ou dúvida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve mudança de luz, ângulo ou visibilidade no mesmo momento?",
+              "observable": "Condições alternativas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "situar_mudanca_abrupta_em_trajeto_visivel",
+      "title": "Situar uma mudança abrupta num movimento",
+      "instruction": "Use uma situação simulada ou um trecho próprio já disponível localmente. Guarde apenas as marcas descritas. Você pode indicar ausência de material ou visibilidade. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mfoem-000134",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o trajeto antes e depois de uma mudança observada.",
+        "completion": "Guardar somente as marcas disponíveis ou o motivo da ausência de observação.",
+        "limitation": "A avaliação visual de abrupto depende da taxa de apresentação e do ponto de vista. Faltando continuidade, registre a dúvida.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Situar uma mudança abrupta num movimento» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs161-transicao-abrupta-em-movimento",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs161-transicao-abrupta-em-movimento, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual movimento foi visto e o que acontecia antes da mudança?",
+              "observable": "Trajeto ou posição anterior"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que mudança pôde ser descrita e a posição depois ficou visível?",
+              "observable": "Mudança e posição seguinte"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O meio de observação, ponto de vista ou enquadramento mudou?",
+              "observable": "Continuidade da observação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_silencio_de_falha_de_captacao",
+      "title": "Separar silêncio observado de falha de captação",
+      "instruction": "Use, se disponível, um trecho breve de voz própria que já esteja guardado localmente. Registre somente a marca e a duração aproximada. Você pode registrar «sem informação» ou «prefiro não responder» em qualquer campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mfoem-000152",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar um intervalo audível e a presença ou ausência de fala.",
+        "completion": "Guardar somente as marcas disponíveis ou o motivo da ausência de observação.",
+        "limitation": "A ausência de enunciado só é descritiva para o intervalo audível. Interrupção ou áudio inacessível deixa o comportamento desconhecido.",
+        "consent": "Autorizo guardar as respostas voluntárias a «Separar silêncio observado de falha de captação» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs161-trecho-audivel-sem-enunciado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs161-trecho-audivel-sem-enunciado, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O trecho estava audível? Que início e fim conseguiu identificar?",
+              "observable": "Condição de captação e período"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Houve fala, ausência observável de fala ou informação insuficiente?",
+              "observable": "Status descritivo da fala"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Algo interrompeu ou impediu escutar o trecho completo?",
+              "observable": "Limites de escuta"
             }
           ]
         }
