@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.137.0",
+  "ontology_release": "0.138.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3412,6 +3412,10 @@
     "hirs136-piaac-numeracia-maioria-em-conjunto-condicionado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs137-rdoc-ultimo-elemento-de-dois-grupos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "grondin2010-percepcao-temporal": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "grondin2010-comparacao-de-duracoes": {"revision": 1, "class": "capacidade_cognitiva", "basis": "ficha_de_curadoria"},
+    "hirs138-julgamento-de-duracao-em-duas-janelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

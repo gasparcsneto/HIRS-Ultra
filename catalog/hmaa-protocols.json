@@ -1,5 +1,5 @@
 {
-  "version": "1.53.0",
+  "version": "1.54.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -18325,6 +18325,66 @@
           "steps": [],
           "experiment": "escolher_documento_que_contem_um_dado",
           "reason": "Materiais originais e pareados nos dois formatos. A procedência conceitual é a seleção de texto pertinente no capítulo de letramento do PIAAC."
+        }
+      }
+    },
+    {
+      "id": "comparar_duracao_de_formas",
+      "title": "Comparar a duração de duas formas no navegador",
+      "scope": "grondin2010-percepcao-temporal",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Observe as formas A e B em sequência. Depois informe qual apareceu por mais tempo. A tarefa pausa a tentativa se os intervalos do navegador saírem da faixa programada.",
+      "protocol": {
+        "purpose": "Descrever comparações de duração sob dois contrastes de temporização programados.",
+        "completion": "Guardar 12 respostas ou omissões e as janelas de software válidas. Registrar desvios como interrupções.",
+        "limitation": "As marcas do navegador não calibram a tela ou a latência física. Atenção, ordem, apresentação e dispositivo podem influenciar respostas. A tarefa não mede capacidade individual de percepção temporal.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa, interrupções e marcas de software da comparação de duração. Posso pausar ou encerrar.",
+        "atlas_node": "hirs138-julgamento-de-duracao-em-duas-janelas",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "comparar_duracao_de_formas",
+          "reason": "Estímulos e tempos planejados originais. A comparação deriva das janelas programadas e o ensaio exige tolerância de software. A revisão de Grondin situa a percepção de duração."
+        }
+      }
+    },
+    {
+      "id": "verificar_meta_com_acoes_limitadas",
+      "title": "Verificar se uma meta pode ser alcançada com poucas etapas",
+      "scope": "piaac-c2-problema",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Comece com zero fichas de cada cor. Cada etapa acrescenta as fichas da tabela. As etapas podem se repetir dentro do limite. Para resolver, as duas metas precisam ser atingidas exatamente.",
+      "protocol": {
+        "purpose": "Observar o julgamento da viabilidade de um plano finito com duas metas e ações restritas.",
+        "completion": "Guardar 12 respostas ou omissões, condição de limite, confiança facultativa, interrupções e marcas do navegador.",
+        "limitation": "São julgamentos em cenários discretos originais. Os grupos também podem diferir na aritmética dos casos. A escolha não registra execução real ou capacidade de planejamento.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa, interrupções e marcas da tarefa original de metas com ações limitadas. Posso pausar ou encerrar.",
+        "atlas_node": "hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "verificar_meta_com_acoes_limitadas",
+          "reason": "O servidor enumera as combinações possíveis dentro do limite declarado. O quadro PIAAC situa a comparação de operadores sob restrições."
         }
       }
     }

@@ -1240,3 +1240,14 @@ com uma informação, com conteúdo organizado em campos ou em frases.
 Respostas, omissões, confiança facultativa e marcas temporais descrevem
 a atividade. Apresentação, leitura e familiaridade podem afetar os
 registros. As tarefas não estimam capacidade cognitiva individual.
+
+#### Comparação de duração e planejamento discreto
+
+A comparação visual registra a programação e os tempos observados
+pelo relógio do navegador. Se uma das duas janelas diverge em mais de
+120 ms, o participante pode retomar e o desvio fica como interrupção.
+As marcas não substituem uma calibração física da tela. A tarefa de
+planejamento pergunta se é possível atingir exatamente duas metas de
+contagem em até uma ou duas etapas. O servidor enumera as combinações
+permitidas. Ambas registram resultados descritivos e distinguem
+condições, escolhas, omissões e confiança facultativa.

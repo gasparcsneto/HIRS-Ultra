@@ -60,6 +60,8 @@ struct BinaryStimulus {
     conditional_counts: Option<[[u8; 2]; 2]>,
     notice_comparison: Option<NoticeComparison>,
     document_search: Option<DocumentSearch>,
+    planned_slots_ms: Option<[u32; 2]>,
+    finite_plan: Option<FinitePlan>,
 }
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
@@ -116,6 +118,36 @@ struct DocumentSearch {
     target: u8,
     first: [u8; 2],
     second: [u8; 2],
+}
+
+#[derive(Deserialize)]
+struct FinitePlan {
+    budget: u8,
+    goal: [u8; 2],
+    deltas: [[u8; 2]; 2],
+}
+
+impl FinitePlan {
+    fn reachable(&self) -> Option<bool> {
+        if !(1..=2).contains(&self.budget)
+            || self.goal == [0, 0]
+            || self.goal.iter().any(|value| *value > 6)
+            || self
+                .deltas
+                .iter()
+                .any(|delta| *delta == [0, 0] || delta.iter().any(|value| *value > 3))
+        {
+            return None;
+        }
+        Some((0..=self.budget).any(|a| {
+            (0..=self.budget - a).any(|b| {
+                [
+                    a * self.deltas[0][0] + b * self.deltas[1][0],
+                    a * self.deltas[0][1] + b * self.deltas[1][1],
+                ] == self.goal
+            })
+        }))
+    }
 }
 
 #[derive(Deserialize)]
@@ -492,6 +524,29 @@ impl BinaryStimulus {
     }
 
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::CompararDuracaoDeFormas {
+            let [a, b] = self.planned_slots_ms?;
+            let contrast = match self.condition {
+                0 => (520, 800),
+                1 => (480, 1000),
+                _ => return None,
+            };
+            let answer = a > b;
+            return ((a.min(b), a.max(b)) == contrast
+                && self.preview == ["Forma A", "Forma B"]
+                && self.display.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::VerificarMetaComAcoesLimitadas {
+            let plan = self.finite_plan.as_ref()?;
+            let answer = plan.reachable()?;
+            return (self.condition + 1 == usize::from(plan.budget)
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
         if kind == Kind::IdentificarUltimoSimboloDeUmGrupo {
             return self.matches_last_group_item();
         }
@@ -756,6 +811,7 @@ impl BinaryStimulus {
 struct BinaryDesign {
     labels: Vec<String>,
     preview_step_ms: Option<u32>,
+    max_slot_deviation_ms: Option<u32>,
     post_preview_ms: Option<u32>,
     limit_ms: u32,
     trials: Vec<BinaryStimulus>,
@@ -883,6 +939,8 @@ pub enum Kind {
     DetectarConflitoEntreAvisos,
     IdentificarUltimoSimboloDeUmGrupo,
     EscolherDocumentoQueContemUmDado,
+    CompararDuracaoDeFormas,
+    VerificarMetaComAcoesLimitadas,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -1041,6 +1099,7 @@ enum InterruptionReason {
     PaginaOculta,
     PerdaDeFoco,
     Manual,
+    TemporizacaoIrregular,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1064,6 +1123,8 @@ pub struct Detection {
     object_choice: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     preview_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    preview_slots_ms: Option<[u32; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedure>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1194,6 +1255,8 @@ pub enum Block {
     DetectarConflitoEntreAvisos { trials: Vec<Detection> },
     IdentificarUltimoSimboloDeUmGrupo { trials: Vec<Detection> },
     EscolherDocumentoQueContemUmDado { trials: Vec<Detection> },
+    CompararDuracaoDeFormas { trials: Vec<Detection> },
+    VerificarMetaComAcoesLimitadas { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1504,6 +1567,10 @@ impl Block {
             Self::EscolherDocumentoQueContemUmDado { trials } => {
                 (trials, Kind::EscolherDocumentoQueContemUmDado)
             }
+            Self::CompararDuracaoDeFormas { trials } => (trials, Kind::CompararDuracaoDeFormas),
+            Self::VerificarMetaComAcoesLimitadas { trials } => {
+                (trials, Kind::VerificarMetaComAcoesLimitadas)
+            }
 
             _ => return None,
         };
@@ -1609,12 +1676,42 @@ impl Detection {
 
     fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
         let frames = stimulus.preview_frames();
-        match (design.preview_step_ms, self.preview_ms) {
+        let nominal = if let Some(planned) = stimulus.planned_slots_ms {
+            let (Some(observed), Some(elapsed), Some(tolerance)) = (
+                self.preview_slots_ms,
+                self.preview_ms,
+                design.max_slot_deviation_ms,
+            ) else {
+                return false;
+            };
+            let total = u64::from(observed[0]) + u64::from(observed[1]);
+            if !(1..=120).contains(&tolerance)
+                || observed
+                    .iter()
+                    .zip(planned)
+                    .any(|(actual, plan)| actual.abs_diff(plan) > tolerance)
+                || (observed[0] > observed[1]) != stimulus.expected
+                || !(total.saturating_sub(3)..=total + 100).contains(&u64::from(elapsed))
+            {
+                return false;
+            }
+            Some(planned.iter().sum::<u32>())
+        } else {
+            if self.preview_slots_ms.is_some() {
+                return false;
+            }
+            design.preview_step_ms.map(|step| step * frames as u32)
+        };
+        match (nominal, self.preview_ms) {
             (None, None) => frames == 0,
-            (Some(step), Some(ms)) => {
-                let nominal = step * frames as u32;
+            (Some(expected), Some(ms)) => {
                 frames > 0
-                    && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
+                    && (expected.saturating_sub(if stimulus.planned_slots_ms.is_some() {
+                        240
+                    } else {
+                        100
+                    })..=expected + 800)
+                        .contains(&ms)
                     && ms < self.onset_ms
                     && design
                         .post_preview_ms
@@ -1938,7 +2035,9 @@ impl Submission {
             | Block::CompararFrequenciaPorCondicao { .. }
             | Block::DetectarConflitoEntreAvisos { .. }
             | Block::IdentificarUltimoSimboloDeUmGrupo { .. }
-            | Block::EscolherDocumentoQueContemUmDado { .. } => {
+            | Block::EscolherDocumentoQueContemUmDado { .. }
+            | Block::CompararDuracaoDeFormas { .. }
+            | Block::VerificarMetaComAcoesLimitadas { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

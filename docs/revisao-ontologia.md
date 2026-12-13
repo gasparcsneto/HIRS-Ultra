@@ -577,3 +577,14 @@ indicadores têm operações, contraste e materiais originais, com
 procedência e consentimento próprios. O registro distingue organização
 dos estímulos, escolha do participante e condição de observação.
 [Unidade de atualização flexível do NIMH](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/flexible-updating#paradigm_313) · [Quadro da OCDE](https://doi.org/10.1787/4bc2342d-en)
+
+### Atlas 0.138.0. Duração visual e viabilidade de ação
+
+A comparação de durações tem referência na revisão de percepção
+temporal de Simon Grondin. As janelas programadas do HIRS e sua tolerância
+são condições do protocolo original. Os timestamps são marcas do
+agendamento do navegador. A viabilidade de uma meta usa casos originais
+de duas contagens e um conjunto finito de ações, com referência
+conceitual à avaliação de ações sob restrições do PIAAC. Ambos seguem
+com indicadores candidatos, sem normas, diagnóstico ou inferência
+individual de capacidade. [Revisão de Grondin](https://doi.org/10.3758/APP.72.3.561) · [Quadro da OCDE](https://doi.org/10.1787/4bc2342d-en)

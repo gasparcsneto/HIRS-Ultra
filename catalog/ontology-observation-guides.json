@@ -1,6 +1,6 @@
 {
-  "version": "1.43.0",
-  "ontology_release": "0.137.0",
+  "version": "1.44.0",
+  "ontology_release": "0.138.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6739,6 +6739,18 @@
       "context": "Tarefa local voluntária com estímulos fictícios originais.",
       "window": "Uma execução de 12 tentativas em duas condições programadas.",
       "limitation": "O resultado depende da apresentação e da familiaridade com os campos. A tarefa não estima proficiência em leitura nem valida a informação do documento."
+    },
+    "hirs138-julgamento-de-duracao-em-duas-janelas": {
+      "method": "Experimento original HIRS de escolha discreta e verificação de condições.",
+      "context": "Navegador local, ambiente e dispositivo declarados, sem gravação e sem dados de terceiros.",
+      "window": "Uma execução voluntária de 12 tentativas nas duas condições programadas.",
+      "limitation": "As marcas do navegador não calibram a tela ou a latência física. Atenção, ordem, apresentação e dispositivo podem influenciar respostas. A tarefa não mede capacidade individual de percepção temporal."
+    },
+    "hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas": {
+      "method": "Experimento original HIRS de escolha discreta e verificação de condições.",
+      "context": "Navegador local, ambiente e dispositivo declarados, sem gravação e sem dados de terceiros.",
+      "window": "Uma execução voluntária de 12 tentativas nas duas condições programadas.",
+      "limitation": "São julgamentos em cenários discretos originais. Os grupos também podem diferir na aritmética dos casos. A escolha não registra execução real ou capacidade de planejamento."
     }
   }
 }

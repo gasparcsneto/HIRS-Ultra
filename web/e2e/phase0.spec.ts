@@ -2954,6 +2954,12 @@ for (const experimental of [
     choice: 'Documento A', expected: true, preview: null,
     presented: 'Qual documento informa o campo “Data de revisão”?',
   },
+  {
+    scope: 'piaac-c2-problema', kind: 'verificar_meta_com_acoes_limitadas',
+    title: 'Verificar se uma meta pode ser alcançada', legend: 'Planejamento original com ações limitadas',
+    choice: 'A meta é possível', expected: true, preview: null,
+    presented: 'É possível atingir exatamente as duas metas com esse limite?',
+  },
 ]) {
   test(`coleta uma tentativa do protocolo original ${experimental.kind} em 320 px`, async ({ page, request, baseURL }) => {
     const headers = { Origin: baseURL! }
@@ -3003,3 +3009,54 @@ for (const experimental of [
     await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
   })
 }
+
+test('compara janelas do navegador e registra desvios como interrupção', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=grondin2010-percepcao-temporal&protocolo=comparar_duracao_de_formas&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Comparar a duração de duas formas/ }).click()
+  const task = page.getByRole('group', { name: 'Comparação original de duração visual' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const first = task.getByRole('button', { name: 'A primeira forma', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await page.evaluate(() => {
+    const original = window.setTimeout.bind(window)
+    window.setTimeout = (callback, delay, ...args) => {
+      if (delay === 800) {
+        window.setTimeout = original
+        return original(callback, 1100, ...args)
+      }
+      return original(callback, delay, ...args)
+    }
+  })
+  await start.click()
+  await expect(task.getByText('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')).toBeVisible()
+  await expect(first).toHaveCount(0)
+  await expect(task.getByText(/0 de 12 tentativas registradas/)).toBeVisible()
+  await start.click()
+  await first.click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const observation = (await saved).postDataJSON().observation
+  expect(observation.interruption_events).toEqual([expect.objectContaining({ reason: 'temporizacao_irregular' })])
+  expect(observation.block.trials).toHaveLength(1)
+  const record = observation.block.trials[0]
+  expect(record).toMatchObject({ signal_present: true, response: true, confidence: null })
+  expect(record.preview_slots_ms).toHaveLength(2)
+  expect(Math.abs(record.preview_slots_ms[0] - 800)).toBeLessThanOrEqual(120)
+  expect(Math.abs(record.preview_slots_ms[1] - 520)).toBeLessThanOrEqual(120)
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 12 tentativas registradas/)).toBeVisible()
+})

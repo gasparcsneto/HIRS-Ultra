@@ -63,6 +63,7 @@ type DirectionalCue = { right: boolean; symbolic: boolean }
 type Notice = { day: number; hour: number }
 type NoticeComparison = { first: Notice; second: Notice }
 type DocumentSearch = { target: number; first: number[]; second: number[] }
+type FinitePlan = { budget: number; goal: number[]; deltas: number[][] }
 const documentFields = [
   { label: 'Data de revisão', value: '12 de maio' },
   { label: 'Horário', value: 'das 9h às 13h' },
@@ -72,12 +73,14 @@ const documentFields = [
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
+  max_slot_deviation_ms?: number
   trials: { condition: number; display: string; expected: boolean; preview?: string[];
     audio_frequencies?: number[];
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
     trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
     length_case?: LengthCase; directional_cue?: DirectionalCue; conditional_counts?: number[][]
-    notice_comparison?: NoticeComparison; document_search?: DocumentSearch }[]
+    notice_comparison?: NoticeComparison; document_search?: DocumentSearch
+    planned_slots_ms?: [number, number]; finite_plan?: FinitePlan }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
@@ -133,6 +136,7 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
+  preview_slots_ms?: [number, number]
   proportion_procedure?: ProportionProcedure; information_detail?: InformationDetail; prospective_window?: ProspectiveWindow; length_disposition?: LengthDisposition }
 type SpatialOrderTrial = {
   shown_cells: number; presentation_ms: number; rule_delay_ms: number | null; recall_ms: number | null
@@ -144,7 +148,7 @@ type SpatialOrderProgress = Pick<SpatialOrderTrial, 'shown_cells' | 'choice' | '
 type SpatialOrderCounts = { completed: number; timed_out: number; refused: number; interrupted: number; positions: SerialRecallCounts }
 type VisualCounts = { trials: number; correct: number; errors: number; omissions: number; confidence_responses: number }
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
-type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual'; elapsed_ms: number }
+type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual' | 'temporizacao_irregular'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
 type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
   | { kind: typeof spatialOrderKind; trials: SpatialOrderTrial[] }
@@ -353,6 +357,20 @@ function DocumentPair({ search, asFields }: { search: DocumentSearch; asFields: 
   </section>)}</div>
 }
 
+function FinitePlanTable({ plan }: { plan: FinitePlan }) {
+  const actions = ['Etapa A', 'Etapa B']
+  return <>
+    <p>Limite de etapas {plan.budget}. Meta de fichas azuis {plan.goal[0]}. Meta de fichas verdes {plan.goal[1]}.</p>
+    <table>
+      <caption>Fichas acrescentadas por etapa</caption>
+      <thead><tr><th scope="col">Etapa</th><th scope="col">Azuis</th><th scope="col">Verdes</th></tr></thead>
+      <tbody>{plan.deltas.map((row, index) => <tr key={actions[index]}>
+        <th scope="row">{actions[index]}</th><td>{row[0]}</td><td>{row[1]}</td>
+      </tr>)}</tbody>
+    </table>
+  </>
+}
+
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
   kind: CognitiveKind; saved?: string; fixedContext: Context | null; savedContext?: Context
   consent: string; disabled: boolean; validDuration: boolean; finish: () => void
@@ -385,7 +403,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const timer = useRef<number | null>(null)
   const activeAudio = useRef<AudioContext | null>(null)
   const cycle = useRef(0)
-  const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null })
+  const timing = useRef({ start: 0, signal: 0, frame: 0, preview: null as number | null,
+    slots: null as [number, number] | null })
   const running = useRef(false)
   const lockedChoice = useRef<Detection | null>(null)
 
@@ -492,7 +511,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     setMarkedInWindow(false)
     const token = ++cycle.current
     running.current = true
-    timing.current = { start: performance.now(), signal: 0, frame: 0, preview: null }
+    timing.current = { start: performance.now(), signal: 0, frame: 0, preview: null, slots: null }
     setScreen({ view: 'aguarde' })
     setMessage('')
     work.current?.focus()
@@ -594,6 +613,35 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
         } catch {
           failAudio()
         }
+      } else if (preview?.length === 2 && fixed?.planned_slots_ms && design?.max_slot_deviation_ms) {
+        const planned = fixed.planned_slots_ms
+        const tolerance = design.max_slot_deviation_ms
+        schedule(400, () => {
+          const began = performance.now()
+          const observed: [number, number] = [0, 0]
+          const presentSlot = (index: 0 | 1) => {
+            const start = performance.now()
+            setScreen({ view: 'antecedente', shown: preview[index] })
+            schedule(planned[index], () => {
+              const elapsed = Math.round(performance.now() - start)
+              if (Math.abs(elapsed - planned[index]) > tolerance) {
+                interrupt('temporizacao_irregular')
+                setMessage('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')
+                return
+              }
+              observed[index] = elapsed
+              if (index === 0) {
+                presentSlot(1)
+                return
+              }
+              timing.current.preview = Math.round(performance.now() - began)
+              timing.current.slots = observed
+              setScreen({ view: 'aguarde' })
+              presentQuestion()
+            })
+          }
+          presentSlot(0)
+        })
       } else if (preview?.length && step) {
         schedule(400, () => {
           const began = performance.now()
@@ -684,6 +732,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       response_ms: accepted ? responseTime : null, input: accepted ? input : null,
       frame_ms: timing.current.frame, confidence: null,
       ...(timing.current.preview === null ? {} : { preview_ms: timing.current.preview }),
+      ...(timing.current.slots === null ? {} : { preview_slots_ms: timing.current.slots }),
       ...(!accepted || objectChoice === undefined ? {} : { object_choice: objectChoice }),
     }
   }
@@ -885,6 +934,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
           {fixed.conditional_counts && <ConditionalFrequencyTable counts={fixed.conditional_counts} />}
           {fixed.notice_comparison && <NoticePair notices={fixed.notice_comparison} />}
           {fixed.document_search && <DocumentPair search={fixed.document_search} asFields={fixed.condition === 0} />}
+          {fixed.finite_plan && <FinitePlanTable plan={fixed.finite_plan} />}
           {card ? screen.ready && <div role="img"
             aria-label={cardSymbolNames[card.symbol] + ', moldura ' + (card.stroke === 'continua' ? 'contínua' : 'tracejada')}
             style={{ border: '3px ' + (card.stroke === 'continua' ? 'solid' : 'dashed'),

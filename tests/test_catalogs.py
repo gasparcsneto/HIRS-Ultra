@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 428)
+        self.assertEqual(len({row["id"] for row in protocols}), 430)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 367)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 134, 4: 49, 5: 15}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 136, 4: 49, 5: 15}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -923,7 +923,8 @@ class CatalogTest(unittest.TestCase):
                                     "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas",
                                     "comparar_medidas_de_regua", "julgar_rota_apos_aviso",
                                     "comparar_frequencia_por_condicao", "detectar_conflito_entre_avisos",
-                                    "identificar_ultimo_simbolo_de_um_grupo", "escolher_documento_que_contem_um_dado"})
+                                    "identificar_ultimo_simbolo_de_um_grupo", "escolher_documento_que_contem_um_dado",
+                                    "comparar_duracao_de_formas", "verificar_meta_com_acoes_limitadas"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1081,6 +1082,31 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "comparar_duracao_de_formas":
+                contrasts = Counter()
+                tolerance = fixture["max_slot_deviation_ms"]
+                self.assertEqual(tolerance, 120)
+                for row in trials:
+                    first, second = row["planned_slots_ms"]
+                    self.assertEqual(sorted((first, second)), [[520, 800], [480, 1000]][row["condition"]])
+                    self.assertGreater(abs(first - second), 2 * tolerance)
+                    self.assertEqual(row["preview"], ["Forma A", "Forma B"])
+                    self.assertEqual(row["expected"], first > second)
+                    contrasts[row["condition"], row["expected"]] += 1
+                self.assertEqual(contrasts, {(mode, yes): 3 for mode in (0, 1) for yes in (False, True)})
+            elif name == "verificar_meta_com_acoes_limitadas":
+                from itertools import product
+                contrasts = Counter()
+                for row in trials:
+                    plan = row["finite_plan"]
+                    budget = plan["budget"]
+                    actions = plan["deltas"]
+                    self.assertEqual(row["condition"], budget - 1)
+                    possible = {tuple(sum(actions[index][k] for index in path) for k in range(2))
+                                for length in range(budget + 1) for path in product((0, 1), repeat=length)}
+                    self.assertEqual(row["expected"], tuple(plan["goal"]) in possible)
+                    contrasts[budget, row["expected"]] += 1
+                self.assertEqual(contrasts, {(budget, yes): 3 for budget in (1, 2) for yes in (False, True)})
             elif name == "identificar_ultimo_simbolo_de_um_grupo":
                 conditions, queries = Counter(), Counter()
                 pairs = {}

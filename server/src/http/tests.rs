@@ -3071,6 +3071,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "identificar_ultimo_simbolo_de_um_grupo",
         ),
         ("piaac-c2-leitura", "escolher_documento_que_contem_um_dado"),
+        (
+            "grondin2010-percepcao-temporal",
+            "comparar_duracao_de_formas",
+        ),
+        ("piaac-c2-problema", "verificar_meta_com_acoes_limitadas"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3122,11 +3127,12 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let answered = index > 0 && !(information && index == 1)
                     && !(length_comparison && index < 3);
                 let recognition = kind == "reconhecimento_arranjos";
+                let slots = stimulus["planned_slots_ms"].as_array();
                 let preview = fixtures[kind]["preview_step_ms"].as_u64().map(|step| {
                     let frames = stimulus["preview"].as_array().or_else(|| stimulus["audio_frequencies"].as_array())
                         .unwrap().len();
                     step * frames as u64
-                });
+                }).or_else(|| slots.map(|times| times.iter().map(|value| value.as_u64().unwrap()).sum()));
                 let onset = preview.unwrap_or_default() + 600
                     + fixtures[kind]["post_preview_ms"].as_u64().unwrap_or_default();
                 let intentional_error = (recognition && [1, 3].contains(&index))
@@ -3158,6 +3164,9 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 }
                 if let Some(preview) = preview {
                     trial["preview_ms"] = json!(preview);
+                }
+                if let Some(slots) = slots {
+                    trial["preview_slots_ms"] = json!(slots);
                 }
                 if answered && !stimulus["object_key"].is_null() {
                     trial["object_choice"] = stimulus["object_key"].clone();
@@ -3256,11 +3265,21 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "detectar_conflito_entre_avisos"
                 | "identificar_ultimo_simbolo_de_um_grupo"
                 | "escolher_documento_que_contem_um_dado"
+                | "comparar_duracao_de_formas"
+                | "verificar_meta_com_acoes_limitadas"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
             trial["signal_present"] = json!(!trial["signal_present"].as_bool().unwrap());
             assert_eq!(post(forged).await, StatusCode::UNPROCESSABLE_ENTITY);
+        }
+        if kind == "comparar_duracao_de_formas" {
+            let mut phase_missing = save.clone();
+            phase_missing["observation"]["block"]["trials"][0]["preview_slots_ms"] = Value::Null;
+            assert_eq!(post(phase_missing).await, StatusCode::UNPROCESSABLE_ENTITY);
+            let mut late_frame = save.clone();
+            late_frame["observation"]["block"]["trials"][0]["preview_slots_ms"] = json!([970, 350]);
+            assert_eq!(post(late_frame).await, StatusCode::UNPROCESSABLE_ENTITY);
         }
         if kind == "proporcoes_cartoes" {
             let mut omitted = save.clone();
@@ -3403,6 +3422,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "detectar_conflito_entre_avisos"
                 | "identificar_ultimo_simbolo_de_um_grupo"
                 | "escolher_documento_que_contem_um_dado"
+                | "comparar_duracao_de_formas"
+                | "verificar_meta_com_acoes_limitadas"
         ) {
             assert_eq!(summary["trials"], 12);
             assert_eq!(summary["exact"], 11);
