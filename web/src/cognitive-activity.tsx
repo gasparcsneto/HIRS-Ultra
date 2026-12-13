@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 
 import spatialOrder from '../../catalog/hmaa-spatial-reordering.json'
 import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
@@ -316,10 +316,13 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   save: (context: Context, observation: Observation) => void
 }) {
   const design = binaryDesign(kind)
+  const consentNotice = useId()
   const regionFrames = kind === 'integracao_regioes_visuais'
   const lengthTrial = kind === 'comparacao_segmentos_em_contexto'
   const informationTrial = kind === 'acesso_informacao_personagem'
   const deferredTask = kind === 'classificacao_com_acao_adiada'
+  const confidenceOptional = !deferredTask && !lengthTrial
+    && (design !== undefined || kind === 'deteccao_visual' || kind === 'estrutura_visual')
   const predictionFeedback = kind === 'previsao_com_retorno' || kind === 'prever_simbolos_em_tres_trechos'
   const silentWait = kind === 'aviso_temporal' || regionFrames
   const answerMillis = design?.limit_ms ?? (kind === 'estrutura_visual' ? 4_000 : 2_000)
@@ -782,8 +785,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       onChange={(event) => setObservation({ ...observation, device: event.target.value as Device })}>
       {Object.entries(devices).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
     </select></label>
+    <p id={consentNotice}>
+      O registro guarda o contexto e o dispositivo declarados, respostas, omissões aplicáveis,
+      marcas do navegador, método de entrada quando disponível e interrupções da tarefa.
+      {confidenceOptional && ' A declaração de confiança é facultativa e pode ser pulada a cada tentativa.'}
+      {informationTrial && ' A justificativa da resposta é facultativa.'}
+      {kind === 'proporcoes_cartoes' && ' A descrição do procedimento de comparação é facultativa.'}
+    </p>
     <label className="checkbox"><input type="checkbox" checked={accepted} disabled={isRunning}
-      onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
+      aria-describedby={consentNotice} onChange={(event) => setAccepted(event.target.checked)} />{consent}</label>
     {deferredTask && total === 0 && !isRunning && <>
       <p>Classifique a moldura do cartão como contínua ou tracejada. Em cada cartão, você pode responder até a tela avançar.
         Mais tarde, se aparecer um losango no centro do cartão, use “Marcar cartão” uma vez naquele cartão e continue
