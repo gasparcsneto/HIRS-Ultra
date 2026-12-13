@@ -2913,6 +2913,14 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_situated_values_and_responses_preserve_distinct_conditions(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-values-and-response-batch.json",
+            "hio-criterios-e-respostas-situadas.tsv", 25,
+            {"macro-01", "macro-08", "macro-38", "macro-44"},
+            {"schwartz-values-2012", "mischel-shoda-1995", "carver-brief-cope-1997", "bcto-hbcp-2026-11-10"},
+        )
+
     def test_actions_by_condition_add_situated_first_observables(self):
         self.assert_new_direct_observations(
             "ontology-actions-by-condition-batch.json",

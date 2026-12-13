@@ -1,6 +1,6 @@
 {
-  "version": "1.93.0",
-  "ontology_release": "0.187.0",
+  "version": "1.94.0",
+  "ontology_release": "0.188.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10315,6 +10315,156 @@
       "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
       "window": "Uma cena fictícia com descrição e ordem disponíveis.",
       "limitation": "Sensação e atividade muscular eletrofisiológica são coisas diferentes. O relato não permite diagnóstico nem atribuição causal. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-criterio-de-escolha-propria-com-opcoes-equivalentes": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma escolha explicada antes de qualquer devolutiva.",
+      "limitation": "A preferência é situada. Se faltar razão explicitada, conserve a lacuna. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-cuidado-de-pessoa-proxima-com-necessidade-explicita": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma oportunidade de escolha com relações e necessidades descritas.",
+      "limitation": "A informação descreve a cena. Vínculo, necessidade e obrigação podem se sobrepor. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-limite-de-acao-e-regra-invocada": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Um contexto social com regra e alternativas descritas antes da escolha.",
+      "limitation": "A aceitação privada, o juízo de justiça e a transferência para outro contexto requerem informação própria. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-novidade-investigada-com-esforco-comparavel": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma decisão com novidade e esforço percebidos marcados separadamente.",
+      "limitation": "Uma opção nova pode também ser preferida por aprendizagem, disponibilidade ou prazer. A avaliação depende das opções apresentadas. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-prazer-esperado-nomeado-em-alternativas": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma escolha antes da atividade, acompanhada de retorno opcional em separado.",
+      "limitation": "Expectativa agradável e experiência após realizar a atividade podem diferir. Prioridades duradouras exigem outras ocasiões com alternativas comparáveis. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-controle-de-recurso-invocado-em-decisao-ficticia": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma decisão hipotética com mesmo recurso e consequências conhecidas.",
+      "limitation": "Delegação, função institucional e preferência sobre recurso são distintas. O registro se limita à decisão fictícia sobre o recurso. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-demonstracao-de-competencia-ante-padrao-social": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma justificativa anterior à execução com padrão social identificado.",
+      "limitation": "Verificar competência exige observar a execução. Reconhecimento esperado e desempenho documentado têm bases diferentes. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-previsibilidade-e-protecao-invocadas-em-rotina": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma decisão na presença de incertezas explicitadas.",
+      "limitation": "A alternativa adotada pode refletir restrições práticas. Investigar estabilidade exige registros comparáveis em mais de uma ocasião. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-continuidade-de-pratica-herdada-citada-na-escolha": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma decisão sobre continuidade ou alteração de prática identificada.",
+      "limitation": "Preservar uma prática pode expressar história, conveniência ou obrigação. O recorte é a prática descrita. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma comparação de alocação com alcance dos benefícios separado do custo.",
+      "limitation": "As razões podem compartilhar origem, tradição e expectativa social. A generalização exige observar outras escolhas e beneficiários. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-par-de-situacoes-e-respostas-descritas": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas ocasiões ou vinhetas com protocolo e contextos conhecidos.",
+      "limitation": "Um único par permite contrastar situações. A regularidade intraindividual exige repetições e exame de dependência entre registros. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-mudanca-de-afeto-com-marco-situacional-referido": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Dois momentos cujas datas ou sequência referida são registradas.",
+      "limitation": "Atribuição causal e descrição habitual exigem desenhos e repetição próprios. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-estrategia-prevista-e-acao-executada-em-resposta": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Um registro prévio e outro posterior à mesma oportunidade.",
+      "limitation": "Planejamento e execução podem buscar finalidades diferentes quando o contexto muda. Avaliar transferência exige outras situações. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-duas-descricoes-da-mesma-cena-com-referente": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma cena com registros antes e depois de informação adicional.",
+      "limitation": "Duas descrições podem refletir dados distintos, ambiguidade ou formulação da pergunta. Investigar crença implícita exige medidas específicas. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-prioridade-de-meta-apos-mudanca-de-condicao": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Dois momentos de escolha no interior do mesmo cenário.",
+      "limitation": "A mudança pode refletir informação, restrição externa e ordem de apresentação. Preferência permanente exige avaliação longitudinal apropriada. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-acontecimento-reconhecido-e-proximo-passo": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma ordem entre informação de ocorrência e formulação da resposta.",
+      "limitation": "O recorte é reconhecer a ocorrência. Satisfação, resignação e adaptação precisam de informação própria. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-responsabilidade-autoatribuida-e-evidencia-da-cena": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma cena cuja ordem entre resultado e atribuição possa ser documentada.",
+      "limitation": "A atribuição pode divergir dos fatos. As conclusões dizem respeito à personagem da vinheta. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-expressao-de-desagrado-e-destinatario-na-cena": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma fala ou gesto fictício após um estressor leve descrito.",
+      "limitation": "A possibilidade de alívio e o motivo declarado precisam de observações próprias. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-pedido-de-acolhimento-e-resposta-disponivel": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Dois momentos distintos de uma interação hipotética.",
+      "limitation": "Pedido, resposta e efeito emocional são partes separadas. Conserve a falta de informação quando o retorno ficar em aberto. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-recusa-explicita-de-fato-com-evidencia-da-cena": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma resposta em cenário sem dano com evidência apresentada de forma definida.",
+      "limitation": "A diferença exige conhecer as pistas disponíveis à personagem e limita a análise à ficção. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-alternativa-positiva-apos-descricao-do-ocorrido": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma situação breve com registros anterior e posterior à releitura.",
+      "limitation": "A confirmação da consequência ou da resolução exigiria detalhe adicional no enredo. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-apoio-social-presente-no-momento-da-pratica": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "O intervalo em que a ação ocorreria no lugar em questão.",
+      "limitation": "A coocorrência descreve a situação; demonstrar efeito exige desenho comparativo apropriado. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-apoio-social-alterado-fora-da-pratica": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Duas janelas diferenciadas de preparação ou retorno e de execução.",
+      "limitation": "Condição fora da execução pode se relacionar à prática por várias vias. Para investigar efeito, é preciso comparar condições com os demais fatores controlados. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-regra-de-grupo-com-versao-e-aplicabilidade": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma mudança com vigência anterior e posterior explicitada.",
+      "limitation": "Adesão, vantagem e efeitos exigem registros e delineamento próprios. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs188-oportunidade-de-contato-e-contato-realizado": {
+      "method": "Registro original em vinheta, tarefa breve ou observação voluntária conforme condições da ficha.",
+      "context": "Recorte único ou comparação breve com condições explicitadas. Use apenas estímulos e registros próprios ou autorizados.",
+      "window": "Uma oportunidade delimitada com confirmação posterior quando disponível.",
+      "limitation": "Encontro e transmissão dependem de evidências próprias. A procedência de cada informação deve acompanhar o registro. A recusa deixa a observação em aberto. Registros podem compartilhar origem."
     }
   }
 }

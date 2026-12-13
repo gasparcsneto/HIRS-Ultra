@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.187.0",
+  "ontology_release": "0.188.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4326,6 +4326,31 @@
     "hirs187-sequencia-em-teclado-e-notas-ausentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs187-tensao-corporal-referida-e-regiao-delimitada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs187-tentativas-apos-obstaculo-identificado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs187-tremor-relatado-e-sequencia-de-ocorrencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs187-tremor-relatado-e-sequencia-de-ocorrencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-acontecimento-reconhecido-e-proximo-passo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-alternativa-positiva-apos-descricao-do-ocorrido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-apoio-social-alterado-fora-da-pratica": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-apoio-social-presente-no-momento-da-pratica": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-continuidade-de-pratica-herdada-citada-na-escolha": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-controle-de-recurso-invocado-em-decisao-ficticia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-criterio-de-escolha-propria-com-opcoes-equivalentes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-cuidado-de-pessoa-proxima-com-necessidade-explicita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-demonstracao-de-competencia-ante-padrao-social": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-duas-descricoes-da-mesma-cena-com-referente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-estrategia-prevista-e-acao-executada-em-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-expressao-de-desagrado-e-destinatario-na-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-limite-de-acao-e-regra-invocada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-mudanca-de-afeto-com-marco-situacional-referido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-novidade-investigada-com-esforco-comparavel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-oportunidade-de-contato-e-contato-realizado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-par-de-situacoes-e-respostas-descritas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-pedido-de-acolhimento-e-resposta-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-prazer-esperado-nomeado-em-alternativas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-previsibilidade-e-protecao-invocadas-em-rotina": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-prioridade-de-meta-apos-mudanca-de-condicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-recusa-explicita-de-fato-com-evidencia-da-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-regra-de-grupo-com-versao-e-aplicabilidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs188-responsabilidade-autoatribuida-e-evidencia-da-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

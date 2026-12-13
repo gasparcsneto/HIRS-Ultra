@@ -19311,6 +19311,162 @@
           "observable": "Continuidade, encerramento ou lacuna"
         }
       ]
+    },
+    {
+      "id": "descrever_continuidade_de_pratica",
+      "title": "Descrever uma prática que se decidiu manter",
+      "instruction": "Escolha uma prática fictícia ou um costume simples que você se sinta à vontade para mencionar. Retenha nomes e detalhes identificáveis.",
+      "purpose": "Registrar a origem atribuída a uma prática, o trecho que se pretende preservar e a razão situada.",
+      "completion": "Concluir depois de guardar prática e razão voluntárias. A parte que você não puder confirmar pode ficar em aberto.",
+      "edition": "1.0.0",
+      "scope": "schwartz-valores",
+      "method": "observacao",
+      "source": "schwartz-values-2012",
+      "limitation": "Preservar uma prática pode expressar história, conveniência ou obrigação. O recorte é a prática descrita.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs188-continuidade-de-pratica-herdada-citada-na-escolha",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "schwartz-valores-tradicao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar meu relato da continuidade da prática ou da cena fictícia no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual prática está em questão e como chegou até quem a realiza?",
+          "observable": "Prática e origem declarada"
+        },
+        {
+          "prompt": "Que parte seria preservada ou alterada? De quem partiria a decisão?",
+          "observable": "Parte considerada e origem da escolha"
+        },
+        {
+          "prompt": "O que mais pesaria na decisão? Pode ser história, conveniência, pressão social, outra razão ou informação em aberto.",
+          "observable": "Razões e lacunas"
+        }
+      ]
+    },
+    {
+      "id": "descrever_alcance_de_uma_escolha",
+      "title": "Descrever o alcance de uma escolha de uso comum",
+      "instruction": "Imagine que um clube pode aplicar o mesmo tempo de voluntariado a dois espaços de uso comum. Crie uma versão simples das alternativas.",
+      "purpose": "Identificar a quem ou a que ambiente se refere a justificativa de uma alocação fictícia.",
+      "completion": "Concluir depois de registrar alternativas, justificativa e alcance. A resposta pode ficar indeterminada.",
+      "edition": "1.0.0",
+      "scope": "schwartz-valores",
+      "method": "observacao",
+      "source": "schwartz-values-2012",
+      "limitation": "As razões podem compartilhar origem, tradição e expectativa social. A generalização exige observar outras escolhas e beneficiários.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "schwartz-valores-universalismo",
+        "version": 1
+      },
+      "consent": "Autorizo guardar somente minha resposta fictícia sobre o uso do recurso e a justificativa que desejar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que duas alternativas com tempo semelhante estão em consideração?",
+          "observable": "Alternativas e tempo"
+        },
+        {
+          "prompt": "Qual alternativa consideraria e que alcance espera que tenha? É possível considerar ambas ou nenhuma.",
+          "observable": "Opção e alcance esperado"
+        },
+        {
+          "prompt": "A razão envolve pessoas próximas, pessoas que a personagem não conhece, ambiente comum ou outro referente?",
+          "observable": "Referente voluntariamente indicado"
+        }
+      ]
+    },
+    {
+      "id": "comparar_respostas_por_situacao",
+      "title": "Comparar respostas descritas em duas situações",
+      "instruction": "Escolha duas cenas fictícias comparáveis ou duas ocasiões que você quer descrever. Registre cada uma separadamente e preserve a origem temporal do relato.",
+      "purpose": "Investigar como uma diferença situada acompanha respostas descritas e reconhecer quando só há uma situação observável.",
+      "completion": "Concluir depois de guardar informações voluntárias das duas situações ou dizer que a segunda ficou em aberto. Para acompanhamento, planeje o retorno no HMAA.",
+      "edition": "1.0.0",
+      "scope": "caps-unidades",
+      "method": "observacao",
+      "source": "mischel-shoda-1995",
+      "limitation": "Um único par permite contrastar situações. A regularidade intraindividual exige repetições e exame de dependência entre registros.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs188-par-de-situacoes-e-respostas-descritas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "caps-padrao-se-entao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as descrições de situações e respostas que decidir registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é a primeira situação, que condição estava presente e que ação teve?",
+          "observable": "Primeira situação e resposta descrita"
+        },
+        {
+          "prompt": "Qual é a segunda situação, o que foi distinto e que ação ocorreu, se houver registro?",
+          "observable": "Segunda situação e resposta ou lacuna"
+        },
+        {
+          "prompt": "Que evidência sustenta a comparação e qual condição ainda precisaria conferir?",
+          "observable": "Indício e limite da comparação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_apoio_fora_da_pratica",
+      "title": "Distinguir apoio fora do período de uma prática",
+      "instruction": "Use um exemplo simples de prática educativa ou de lazer. Descreva uma mudança de condição social ocorrida antes ou depois da prática, omitindo identidades.",
+      "purpose": "Distinguir condições sociais externas à execução do ambiente em que a prática ocorre.",
+      "completion": "Concluir depois de registrar a mudança, a execução conhecida e se a ordem temporal está disponível.",
+      "edition": "1.0.0",
+      "scope": "bcto-050349",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "limitation": "Condição fora da execução pode se relacionar à prática por várias vias. Para investigar efeito, é preciso comparar condições com os demais fatores controlados.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs188-apoio-social-alterado-fora-da-pratica",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-050347",
+        "version": 1
+      },
+      "consent": "Autorizo guardar somente a descrição de contexto e ordem que decidir informar para esta prática no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual prática e qual período de execução estavam previstos?",
+          "observable": "Prática e período referido"
+        },
+        {
+          "prompt": "Qual condição de apoio mudou fora desse período e quando?",
+          "observable": "Condição social e janela informadas"
+        },
+        {
+          "prompt": "A execução foi registrada? Se sim, o que se sabe de sua ordem em relação à mudança?",
+          "observable": "Execução e sequência ou lacuna"
+        }
+      ]
     }
   ]
 }

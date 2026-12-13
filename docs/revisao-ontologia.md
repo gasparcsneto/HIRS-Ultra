@@ -1338,3 +1338,20 @@ escolhido antes de agir e a abertura e continuidade de um contato.
 Preservam origem, contexto e as situações em que faltou oportunidade.
 Descrições corporais usam cenas fictícias sem indução de sintomas.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-acoes-em-condicoes-distintas.tsv)
+
+### Atlas 0.188.0. Critérios de escolha e resposta situada
+
+Vinte e cinco observáveis candidatos dão primeiros vínculos a conceitos
+de valores, respostas situadas, enfrentamento descrito em ficção e
+condições sociais de uma prática. As definições distinguem a regra
+vigente, o contexto de execução, a razão invocada e o que foi possível
+observar. Os registros voluntários sobre terceiros omitem informações
+identificáveis. Os roteiros também aceitam cenas fictícias.
+
+Quatro roteiros originais registram continuidade de uma prática,
+alcance esperado de uma escolha comum, respostas em duas situações
+e apoio social fora da janela de execução. Mantêm condições, origem e
+lacunas de comparação. O roteiro de duas situações pode usar o
+acompanhamento longitudinal com as permissões e cadência do HMAA.
+Os instrumentos de origem seguem a curadoria de edição e elegibilidade.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-criterios-e-respostas-situadas.tsv)

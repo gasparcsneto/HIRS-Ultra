@@ -1,5 +1,5 @@
 {
-  "version": "1.101.0",
+  "version": "1.102.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -28583,6 +28583,186 @@
               "id": "qualificar",
               "prompt": "Que ação deu continuidade ao contato, ou como ele chegou ao fim?",
               "observable": "Continuidade, encerramento ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_continuidade_de_pratica",
+      "title": "Descrever uma prática que se decidiu manter",
+      "instruction": "Escolha uma prática fictícia ou um costume simples que você se sinta à vontade para mencionar. Retenha nomes e detalhes identificáveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "schwartz-valores",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a origem atribuída a uma prática, o trecho que se pretende preservar e a razão situada.",
+        "completion": "Concluir depois de guardar prática e razão voluntárias. A parte que você não puder confirmar pode ficar em aberto.",
+        "limitation": "Preservar uma prática pode expressar história, conveniência ou obrigação. O recorte é a prática descrita.",
+        "consent": "Autorizo guardar meu relato da continuidade da prática ou da cena fictícia no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs188-continuidade-de-pratica-herdada-citada-na-escolha",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs188-continuidade-de-pratica-herdada-citada-na-escolha, revisão 1. Fonte schwartz-values-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual prática está em questão e como chegou até quem a realiza?",
+              "observable": "Prática e origem declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte seria preservada ou alterada? De quem partiria a decisão?",
+              "observable": "Parte considerada e origem da escolha"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que mais pesaria na decisão? Pode ser história, conveniência, pressão social, outra razão ou informação em aberto.",
+              "observable": "Razões e lacunas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_alcance_de_uma_escolha",
+      "title": "Descrever o alcance de uma escolha de uso comum",
+      "instruction": "Imagine que um clube pode aplicar o mesmo tempo de voluntariado a dois espaços de uso comum. Crie uma versão simples das alternativas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "schwartz-valores",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar a quem ou a que ambiente se refere a justificativa de uma alocação fictícia.",
+        "completion": "Concluir depois de registrar alternativas, justificativa e alcance. A resposta pode ficar indeterminada.",
+        "limitation": "As razões podem compartilhar origem, tradição e expectativa social. A generalização exige observar outras escolhas e beneficiários.",
+        "consent": "Autorizo guardar somente minha resposta fictícia sobre o uso do recurso e a justificativa que desejar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados, revisão 1. Fonte schwartz-values-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que duas alternativas com tempo semelhante estão em consideração?",
+              "observable": "Alternativas e tempo"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual alternativa consideraria e que alcance espera que tenha? É possível considerar ambas ou nenhuma.",
+              "observable": "Opção e alcance esperado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A razão envolve pessoas próximas, pessoas que a personagem não conhece, ambiente comum ou outro referente?",
+              "observable": "Referente voluntariamente indicado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_respostas_por_situacao",
+      "title": "Comparar respostas descritas em duas situações",
+      "instruction": "Escolha duas cenas fictícias comparáveis ou duas ocasiões que você quer descrever. Registre cada uma separadamente e preserve a origem temporal do relato.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "caps-unidades",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Investigar como uma diferença situada acompanha respostas descritas e reconhecer quando só há uma situação observável.",
+        "completion": "Concluir depois de guardar informações voluntárias das duas situações ou dizer que a segunda ficou em aberto. Para acompanhamento, planeje o retorno no HMAA.",
+        "limitation": "Um único par permite contrastar situações. A regularidade intraindividual exige repetições e exame de dependência entre registros.",
+        "consent": "Autorizo guardar as descrições de situações e respostas que decidir registrar no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs188-par-de-situacoes-e-respostas-descritas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs188-par-de-situacoes-e-respostas-descritas, revisão 1. Fonte mischel-shoda-1995. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é a primeira situação, que condição estava presente e que ação teve?",
+              "observable": "Primeira situação e resposta descrita"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual é a segunda situação, o que foi distinto e que ação ocorreu, se houver registro?",
+              "observable": "Segunda situação e resposta ou lacuna"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que evidência sustenta a comparação e qual condição ainda precisaria conferir?",
+              "observable": "Indício e limite da comparação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_apoio_fora_da_pratica",
+      "title": "Distinguir apoio fora do período de uma prática",
+      "instruction": "Use um exemplo simples de prática educativa ou de lazer. Descreva uma mudança de condição social ocorrida antes ou depois da prática, omitindo identidades.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcto-050349",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir condições sociais externas à execução do ambiente em que a prática ocorre.",
+        "completion": "Concluir depois de registrar a mudança, a execução conhecida e se a ordem temporal está disponível.",
+        "limitation": "Condição fora da execução pode se relacionar à prática por várias vias. Para investigar efeito, é preciso comparar condições com os demais fatores controlados.",
+        "consent": "Autorizo guardar somente a descrição de contexto e ordem que decidir informar para esta prática no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs188-apoio-social-alterado-fora-da-pratica",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs188-apoio-social-alterado-fora-da-pratica, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual prática e qual período de execução estavam previstos?",
+              "observable": "Prática e período referido"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual condição de apoio mudou fora desse período e quando?",
+              "observable": "Condição social e janela informadas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A execução foi registrada? Se sim, o que se sabe de sua ordem em relação à mudança?",
+              "observable": "Execução e sequência ou lacuna"
             }
           ]
         }
