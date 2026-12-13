@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.164.0",
+  "release": "0.165.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -48686,6 +48686,214 @@
         "jrc-digcomp30-2025"
       ],
       "operationalization": "Identificar uma operação digital neutra que gerou dúvida e escrever como verificaria se uma etapa de prática resolveu a dificuldade. Evitar dados de contas ou dispositivos."
+    },
+    {
+      "id": "hirs165-ordem-lembrada-acao-e-deliberacao",
+      "kind": "indicador",
+      "label": "Primeiro passo anterior à deliberação relatada",
+      "definition": "Registro da ordem referida entre a percepção de um primeiro passo, a ação e a consideração explícita de alternativas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em uma ocasião cotidiana neutra, marcar o primeiro passo que lembra ter realizado e se antes dele recorda escolha consciente de alternativas ou se não consegue determinar a ordem."
+    },
+    {
+      "id": "hirs165-reduzir-prejuizo-razao-expressa",
+      "kind": "indicador",
+      "label": "Redução de prejuízo como razão expressa para agir",
+      "definition": "Registro de uma ação escolhida para reduzir uma consequência desfavorável antecipada, com a razão expressa em campo próprio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Escolher uma ação neutra, como mover um copo para evitar derramamento. Registrar a perda possível que quis evitar, a decisão e a razão que reconhece ter usado."
+    },
+    {
+      "id": "hirs165-autodescricao-na-razao-de-agir",
+      "kind": "indicador",
+      "label": "Autodescrição mencionada ao justificar uma decisão",
+      "definition": "Registro de uma descrição própria que a pessoa liga a uma razão para escolher uma ação naquele episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Se desejar, anotar de forma genérica uma maneira de se descrever, a ação considerada e se essa autodescrição influenciou a decisão ou foi lembrada depois."
+    },
+    {
+      "id": "hirs165-apreciacao-propria-sem-opiniao-atribuida",
+      "kind": "indicador",
+      "label": "Apreciação pessoal de grupo sem atribuição aos outros",
+      "definition": "Registro de como a pessoa avalia um grupo de pertença em uma ocasião, distinguindo seu ponto de vista do que atribui a pessoas externas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ],
+      "operationalization": "Usar uma categoria de grupo genérica ou deixar o grupo sem nome. Registrar uma apreciação própria, sua situação de referência e se atribui a mesma opinião a mais alguém."
+    },
+    {
+      "id": "hirs165-pertenca-na-autodescricao-situada",
+      "kind": "indicador",
+      "label": "Importância declarada de uma pertença para se descrever",
+      "definition": "Registro da relevância atribuída a uma pertença ao falar de si, com indicação do contexto em que apareceu ou ficou em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ],
+      "operationalization": "Escolher uma descrição própria não identificável e registrar se uma pertença aparece nela e se a pessoa justificou sua relevância de forma situada."
+    },
+    {
+      "id": "hirs165-valorizacao-da-realizacao-em-papeis-distintos",
+      "kind": "indicador",
+      "label": "Valorização da realização referida em mais de uma origem",
+      "definition": "Registro de indicativos atribuídos a duas origens identificáveis por papel, associados ao valor da mesma realização no mesmo contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em uma ocasião neutra ou fictícia, anotar que tipo de realização foi valorizada, quais dois papéis a mencionaram e se houve divergência ou informação insuficiente."
+    },
+    {
+      "id": "hirs165-revisao-de-juizo-apos-razao-nova",
+      "kind": "indicador",
+      "label": "Revisão de uma conclusão após uma razão nova",
+      "definition": "Registro de uma conclusão inicial, da razão posterior examinada e do elemento que mudou ou permaneceu indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Escolher um problema cotidiano neutro ou fictício, registrar uma conclusão inicial antes de consultar outro dado, e indicar como a razão nova alterou ou não sua decisão."
+    },
+    {
+      "id": "hirs165-limite-de-contribuicao-declarada",
+      "kind": "indicador",
+      "label": "Parte da realização atribuída a si e parte atribuída a outros fatores",
+      "definition": "Registro do limite da própria contribuição reconhecido ao descrever uma realização delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Se desejar, relatar uma realização simples e separar o que considera ter feito, os fatores que também contribuíram e o que não consegue atribuir a ninguém."
+    },
+    {
+      "id": "hirs165-escolhas-hipoteticas-sobre-retaliacao",
+      "kind": "indicador",
+      "label": "Decisão sobre retaliação em um cenário fictício",
+      "definition": "Registro da escolha declarada entre evitar retaliação, manter uma reparação cabível ou preservar distância, com motivo em campo separado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Em um cenário inventado de desacordo sobre o uso de materiais, distinguir deixar de revidar, pedir reparação e retomar contato. Indicar quais escolhas seriam independentes."
+    },
+    {
+      "id": "hirs165-reconhecimento-de-limite-e-ajuste",
+      "kind": "indicador",
+      "label": "Limite percebido reconhecido sem suspender todo o objetivo",
+      "definition": "Registro de um limite percebido, da reação a esse limite e do ajuste que a pessoa escolheu ou deixou indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Recordar uma tarefa neutra em que havia um limite prático. Registrar o limite, como considerou a própria condição e se escolheu uma forma de seguir ou pausar."
+    },
+    {
+      "id": "hirs165-previsao-e-retorno-registrado",
+      "kind": "indicador",
+      "label": "Diferença entre previsão anterior e retorno observado",
+      "definition": "Registro de valores comparáveis de retorno antecipado antes do resultado e de retorno observado após sua disponibilização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Anotar a expectativa em pontos antes de virar um cartão próprio que mostra 0 ou 2 pontos, mantendo o valor observado em campo distinto. Declarar se a ordem foi efetivamente seguida."
+    },
+    {
+      "id": "hirs165-preferencia-recompensa-por-prazo",
+      "kind": "indicador",
+      "label": "Preferência entre retornos equivalentes em prazos diferentes",
+      "definition": "Registro de preferência declarada entre dois retornos iguais quanto a valor e esforço, com possibilidade de indiferença.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em uma escolha fictícia, os mesmos três pontos podem chegar ao fim da rodada ou no dia seguinte. Registrar a opção, indiferença ou condição faltante, sem atribuir valor monetário."
+    },
+    {
+      "id": "hirs165-preferencia-recompensa-por-esforco",
+      "kind": "indicador",
+      "label": "Preferência entre retornos iguais com número diferente de ações",
+      "definition": "Registro de preferência e esforço percebido quando o mesmo retorno e prazo dependem de sequências de ações diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em uma escolha fictícia, os mesmos três pontos dependem de uma etapa ou de três etapas, com prazo idêntico. Anotar escolha, esforço percebido e justificativa facultativa."
+    },
+    {
+      "id": "hirs165-sinal-de-incentivo-e-destaque-visual",
+      "kind": "indicador",
+      "label": "Sinal associado a incentivo separado de destaque visual",
+      "definition": "Registro de sinal reconhecido por anunciar uma oportunidade, preservando separadamente aquilo que chamou atenção pelo formato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Num cenário fictício com duas marcas simples, registrar qual foi associada a uma oportunidade de retorno e qual ficou visualmente mais evidente, se houve diferença."
+    },
+    {
+      "id": "hirs165-pista-externa-precedente-de-rotina",
+      "kind": "indicador",
+      "label": "Pista externa registrada antes do início de uma rotina",
+      "definition": "Registro da condição ambiental referida e da ordem entre sua ocorrência e o início observado de uma rotina habitual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Escolher uma rotina neutra, como arrumar materiais, e marcar qual pista externa estava presente no começo. Registre se houve a mesma pista sem iniciar a rotina em outra ocasião conhecida."
+    },
+    {
+      "id": "hirs165-aversao-e-violacao-referida",
+      "kind": "indicador",
+      "label": "Aversão relatada em relação a uma quebra de norma",
+      "definition": "Registro da reação de aversão nomeada e do padrão moral que a pessoa considera violado, separando objeto e reação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em uma narrativa fictícia de regra comunitária rompida, marcar se descreveu aversão, reprovação moral, ambas ou indeterminação. Não inclua pessoas ou ocorrências identificáveis. Declare se a reação foi percebida em si durante a leitura ou atribuída à narrativa."
     }
   ],
   "relations": [
@@ -108558,6 +108766,230 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-ordem-lembrada-acao-e-deliberacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006134",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-reduzir-prejuizo-razao-expressa",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050713",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-autodescricao-na-razao-de-agir",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050767",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-apreciacao-propria-sem-opiniao-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-avaliacao-privada-do-grupo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-pertenca-na-autodescricao-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "cse-importancia-para-identidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "luhtanen-crocker-autoestima-coletiva-1992"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-valorizacao-da-realizacao-em-papeis-distintos",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valorizacao-compartilhada-da-realizacao-no-contexto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-revisao-de-juizo-apos-razao-nova",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-discernimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-limite-de-contribuicao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-humildade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-escolhas-hipoteticas-sobre-retaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-perdao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-reconhecimento-de-limite-e-ajuste",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-sd4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-previsao-e-retorno-registrado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-erro-predicao-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-preferencia-recompensa-por-prazo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-atraso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-preferencia-recompensa-por-esforco",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-esforco",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-sinal-de-incentivo-e-destaque-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa-atribuicao-de-saliencia-de-incentivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-pista-externa-precedente-de-rotina",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-pista-ambiental-de-rotina-habitual",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs165-aversao-e-violacao-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000023",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
       ]
     }
   ],

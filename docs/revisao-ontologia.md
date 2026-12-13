@@ -1016,3 +1016,19 @@ neutros ou cenários fictícios e preservam consentimento, procedência,
 contexto e recusa. Os resultados não fornecem nível DigComp, norma ou
 escore psicométrico.
 [Orientações de reutilização](https://joint-research-centre.ec.europa.eu/projects-and-activities/education-and-training/digital-transformation-education/digital-competence-framework-digcomp/digcomp-30-resources_en) · [Folha de curadoria](../catalog/sources/hio-digcomp30-competencias-e-observaveis.tsv)
+
+### Atlas 0.165.0. Motivos, juízos e rotinas em situação
+
+Dezesseis características já catalogadas têm um primeiro indicador
+direto em seis macrodomínios. Atribuição de motivo, apreciação privada
+de um grupo, relevância identitária, revisão de juízo e limite da
+contribuição têm referentes próprios. A curadoria preserva os
+instrumentos CSE e TCI-R bloqueados e não utiliza seus itens.
+[Folha de curadoria e referências por indicador](../catalog/sources/hio-observaveis-de-motivacao-juizo-e-rotina.tsv)
+
+Doze roteiros têm consentimentos próprios e mantêm disponíveis a recusa
+e a indeterminação. Os cenários de recompensa usam pontos fictícios e
+separam prazo, esforço, previsão e retorno. O roteiro de previsão
+depende do relato sobre a ordem e guarda as duas marcas declaradas.
+Uma escolha, um retorno ou a ordem entre uma pista e uma ação não
+demonstram mecanismo cognitivo, disposição estável ou causalidade.

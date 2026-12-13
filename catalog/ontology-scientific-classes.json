@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.164.0",
+  "ontology_release": "0.165.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3960,6 +3960,22 @@
     "hirs164-pensamento-computacional-registro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs164-problemas-tecnicos-registro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs164-protecao-dispositivos-registro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs164-solucoes-criativas-digitais-registro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs164-solucoes-criativas-digitais-registro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-apreciacao-propria-sem-opiniao-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-autodescricao-na-razao-de-agir": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-aversao-e-violacao-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-escolhas-hipoteticas-sobre-retaliacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-limite-de-contribuicao-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-ordem-lembrada-acao-e-deliberacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-pertenca-na-autodescricao-situada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-pista-externa-precedente-de-rotina": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-preferencia-recompensa-por-esforco": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-preferencia-recompensa-por-prazo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-previsao-e-retorno-registrado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-reconhecimento-de-limite-e-ajuste": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-reduzir-prejuizo-razao-expressa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-revisao-de-juizo-apos-razao-nova": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-sinal-de-incentivo-e-destaque-visual": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs165-valorizacao-da-realizacao-em-papeis-distintos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

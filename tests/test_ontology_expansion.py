@@ -2805,6 +2805,16 @@ class OntologyExpansionTest(unittest.TestCase):
              "obo-mf-2025-07-08", "ocde-piaac-c2-2021-problema"},
         )
 
+    def test_motives_and_judgments_preserve_distinct_first_observation_targets(self):
+        self.assert_new_direct_observations(
+            "ontology-motivation-judgment-habit-observables-batch.json",
+            "hio-observaveis-de-motivacao-juizo-e-rotina.tsv", 16,
+            {"macro-03", "macro-06", "macro-08", "macro-11", "macro-12", "macro-39"},
+            {"bcio-moa-hbcp-2026-11-10", "luhtanen-crocker-autoestima-coletiva-1992",
+             "pekrun-controle-valor-2024", "via-classificacao-2004", "gutierrez-zotes-tci-r-2015",
+             "nimh-rdoc-definitions", "obo-mfoem-2025-07-31"},
+        )
+
     def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")

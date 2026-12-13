@@ -1,5 +1,5 @@
 {
-  "version": "1.80.0",
+  "version": "1.81.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -24218,6 +24218,546 @@
               "id": "qualificar",
               "prompt": "Que informação da pessoa ou teste de leitura seria necessário para confirmar a utilidade do ajuste?",
               "observable": "Informação ausente ou limite identificado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_ordem_de_acao_e_deliberacao",
+      "title": "Registrar a ordem entre o primeiro passo e a deliberação",
+      "instruction": "Em uma ocasião cotidiana neutra, marcar o primeiro passo que lembra ter realizado e se antes dele recorda escolha consciente de alternativas ou se não consegue determinar a ordem. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006133",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da ordem referida entre a percepção de um primeiro passo, a ação e a consideração explícita de alternativas.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A ordem lembrada não identifica um mecanismo automático. Atenção, memória e reconstrução podem afetar o relato.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar a ordem entre o primeiro passo e a deliberação». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-ordem-lembrada-acao-e-deliberacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-ordem-lembrada-acao-e-deliberacao, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ocasião e que primeiro passo você recorda?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Você lembra de considerar alguma alternativa antes ou depois do passo?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que deixa a ordem incerta ou incompleta?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_razao_e_prejuizo_antecipado",
+      "title": "Separar a razão da ação e o prejuízo antecipado",
+      "instruction": "Escolher uma ação neutra, como mover um copo para evitar derramamento. Registrar a perda possível que quis evitar, a decisão e a razão que reconhece ter usado. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006133",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma ação escolhida para reduzir uma consequência desfavorável antecipada, com a razão expressa em campo próprio.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "O motivo declarado não demonstra probabilidade do dano nem eficácia objetiva da ação.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar a razão da ação e o prejuízo antecipado». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-reduzir-prejuizo-razao-expressa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-reduzir-prejuizo-razao-expressa, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que consequência desfavorável imaginou na situação neutra?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação considerou e que razão para ela identifica?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação ficou faltando para saber se o prejuízo foi reduzido?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "ligar_decisao_a_autodescricao_facultativa",
+      "title": "Ligar uma decisão a uma autodescrição facultativa",
+      "instruction": "Se desejar, anotar de forma genérica uma maneira de se descrever, a ação considerada e se essa autodescrição influenciou a decisão ou foi lembrada depois. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcio-moa-006133",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma descrição própria que a pessoa liga a uma razão para escolher uma ação naquele episódio.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A autoria do relato não demonstra estabilidade da autodescrição ou causalidade sobre a ação.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Ligar uma decisão a uma autodescrição facultativa». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-autodescricao-na-razao-de-agir",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs165-autodescricao-na-razao-de-agir, revisão 1. Fonte bcio-moa-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação você estava considerando na situação escolhida?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que autodescrição, se alguma, entrou na justificativa da decisão?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A autodescrição ocorreu antes de escolher, depois ou a ordem ficou incerta?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "declarar_apreciacao_propria_de_grupo",
+      "title": "Situar uma apreciação pessoal de um grupo",
+      "instruction": "Usar uma categoria de grupo genérica ou deixar o grupo sem nome. Registrar uma apreciação própria, sua situação de referência e se atribui a mesma opinião a mais alguém. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cse-recorte-autoestima-coletiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de como a pessoa avalia um grupo de pertença em uma ocasião, distinguindo seu ponto de vista do que atribui a pessoas externas.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A apreciação particular não expressa opinião externa, importância para a identidade ou uma medida CSE.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Situar uma apreciação pessoal de um grupo». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-apreciacao-propria-sem-opiniao-atribuida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs165-apreciacao-propria-sem-opiniao-atribuida, revisão 1. Fonte luhtanen-crocker-autoestima-coletiva-1992. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que situação de pertença você quer considerar? O nome do grupo pode ficar em branco.",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual apreciação é sua, naquele momento, sem tentar representar outras pessoas?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que opinião alheia é conhecida diretamente, atribuída ou ficou indeterminada?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "localizar_pertenca_em_autodescricao",
+      "title": "Localizar uma pertença em uma autodescrição",
+      "instruction": "Escolher uma descrição própria não identificável e registrar se uma pertença aparece nela e se a pessoa justificou sua relevância de forma situada. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cse-recorte-autoestima-coletiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da relevância atribuída a uma pertença ao falar de si, com indicação do contexto em que apareceu ou ficou em aberto.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "Aparecer no relato não demonstra que a pertença tenha peso estável, e sua ausência não implica irrelevância.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Localizar uma pertença em uma autodescrição». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-pertenca-na-autodescricao-situada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs165-pertenca-na-autodescricao-situada, revisão 1. Fonte luhtanen-crocker-autoestima-coletiva-1992. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em que contexto foi feita a descrição de si que você deseja revisitar?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Uma pertença foi incluída, omitida ou ficou em aberto? Não é preciso identificar o grupo.",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que sentido essa escolha teve naquele contexto, se puder dizer?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "confrontar_conclusao_com_razao_nova",
+      "title": "Confrontar uma conclusão com uma razão nova",
+      "instruction": "Escolher um problema cotidiano neutro ou fictício, registrar uma conclusão inicial antes de consultar outro dado, e indicar como a razão nova alterou ou não sua decisão. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma conclusão inicial, da razão posterior examinada e do elemento que mudou ou permaneceu indeterminado.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A revisão descreve uma decisão situada, sem indicar sabedoria geral ou correção das fontes consultadas.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Confrontar uma conclusão com uma razão nova». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-revisao-de-juizo-apos-razao-nova",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs165-revisao-de-juizo-apos-razao-nova, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual foi a conclusão inicial e em que material ela se apoiava?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que razão apareceu depois e qual parte da conclusão ela afeta?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que foi mantido, revisto ou ficou em aberto?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "atribuir_partes_de_uma_realizacao",
+      "title": "Atribuir partes de uma realização simples",
+      "instruction": "Se desejar, relatar uma realização simples e separar o que considera ter feito, os fatores que também contribuíram e o que não consegue atribuir a ninguém. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro do limite da própria contribuição reconhecido ao descrever uma realização delimitada.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A atribuição registrada pode estar incompleta e não informa uma disposição estável ou autovalorização.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Atribuir partes de uma realização simples». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-limite-de-contribuicao-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-limite-de-contribuicao-declarada, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual realização neutra você deseja descrever?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual parte considera sua e que outros fatores também contribuíram?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte não consegue atribuir com a informação disponível?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "comparar_previsao_ao_retorno_em_pontos",
+      "title": "Comparar uma previsão com o retorno em pontos",
+      "instruction": "Anotar a expectativa em pontos antes de virar um cartão próprio que mostra 0 ou 2 pontos, mantendo o valor observado em campo distinto. Declarar se a ordem foi efetivamente seguida. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-valencia-positiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de valores comparáveis de retorno antecipado antes do resultado e de retorno observado após sua disponibilização.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "Os valores registram uma diferença descritiva. Não identificam um mecanismo neural de aprendizagem ou um parâmetro latente. As marcas do roteiro não comprovam a ordem da previsão por supervisão externa.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Comparar uma previsão com o retorno em pontos». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-previsao-e-retorno-registrado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de previsao_registrada, edição 1.0.0. Indicador hirs165-previsao-e-retorno-registrado, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Use cartões próprios marcados 0 e 2, virados para baixo. Que retorno em pontos você esperava antes de virar um deles?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que valor apareceu? Mantenha a unidade e a ordem dos dois registros.",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A previsão foi salva antes de ver o resultado? Se a ordem não estiver clara, registre a incerteza e mantenha a diferença em aberto.",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "contrastar_retorno_com_dois_prazos",
+      "title": "Contrastar o mesmo retorno em dois prazos",
+      "instruction": "Em uma escolha fictícia, os mesmos três pontos podem chegar ao fim da rodada ou no dia seguinte. Registrar a opção, indiferença ou condição faltante, sem atribuir valor monetário. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc-valencia-positiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de preferência declarada entre dois retornos iguais quanto a valor e esforço, com possibilidade de indiferença.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "Uma escolha não identifica uma taxa de desconto ou estabilidade da preferência.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Contrastar o mesmo retorno em dois prazos». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-preferencia-recompensa-por-prazo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-preferencia-recompensa-por-prazo, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que diferença há entre as duas opções fictícias de receber três pontos?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual prazo escolheria, ou você seria indiferente nessa situação?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação além do prazo poderia modificar sua escolha?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_etapas_com_retorno_igual",
+      "title": "Comparar alternativas de esforço com o mesmo retorno",
+      "instruction": "Em uma escolha fictícia, os mesmos três pontos dependem de uma etapa ou de três etapas, com prazo idêntico. Anotar escolha, esforço percebido e justificativa facultativa. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "rdoc-valencia-positiva",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de preferência e esforço percebido quando o mesmo retorno e prazo dependem de sequências de ações diferentes.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "O número de ações e o esforço percebido podem divergir. O registro não estima sensibilidade individual ao esforço.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Comparar alternativas de esforço com o mesmo retorno». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-preferencia-recompensa-por-esforco",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-preferencia-recompensa-por-esforco, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual retorno e qual prazo permanecem iguais nas duas opções fictícias?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual sequência parece mais trabalhosa e qual você escolheria?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição ausente poderia mudar a percepção do esforço?",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_pista_e_inicio_de_rotina",
+      "title": "Registrar uma pista externa e o início de uma rotina",
+      "instruction": "Escolher uma rotina neutra, como arrumar materiais, e marcar qual pista externa estava presente no começo. Registre se houve a mesma pista sem iniciar a rotina em outra ocasião conhecida. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rdoc-pistas-e-rotinas-cognitivas-habituais",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da condição ambiental referida e da ordem entre sua ocorrência e o início observado de uma rotina habitual.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A ordem temporal e a repetição não demonstram que a pista seja causa da rotina.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar uma pista externa e o início de uma rotina». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-pista-externa-precedente-de-rotina",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-pista-externa-precedente-de-rotina, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual rotina neutra escolheu e que condição externa estava presente no início?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Em que ordem a condição e o começo da ação ocorreram, se lembra?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Conhece uma ocasião com a mesma condição e sem a ação? Se não houver, registre como informação ausente.",
+              "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_aversao_de_reprovacao_no_cenario",
+      "title": "Separar aversão de reprovação em um cenário",
+      "instruction": "Em uma narrativa fictícia de regra comunitária rompida, marcar se descreveu aversão, reprovação moral, ambas ou indeterminação. Não inclua pessoas ou ocorrências identificáveis. Declare se a reação foi percebida em si durante a leitura ou atribuída à narrativa. Omitir ou declarar informação insuficiente é uma opção em cada campo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000019",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da reação de aversão nomeada e do padrão moral que a pessoa considera violado, separando objeto e reação.",
+        "completion": "Guardar as condições disponíveis e o que ficou indeterminado.",
+        "limitation": "A classificação do relato não demonstra intensidade de uma emoção pessoal ou a legitimidade da norma citada.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar aversão de reprovação em um cenário». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs165-aversao-e-violacao-referida",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs165-aversao-e-violacao-referida, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que padrão moral ou regra a narrativa fictícia apresenta, se houver?",
+              "observable": "Situação ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O relato descreve aversão, reprovação, ambas ou nenhuma informação suficiente?",
+              "observable": "Referente, ação ou registro delimitado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Essa reação foi percebida durante a leitura ou somente atribuída à personagem fictícia?",
+              "observable": "Alternativa, incerteza ou limitação"
             }
           ]
         }

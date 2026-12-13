@@ -1,6 +1,6 @@
 {
-  "version": "1.70.0",
-  "ontology_release": "0.164.0",
+  "version": "1.71.0",
+  "ontology_release": "0.165.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8203,6 +8203,102 @@
       "context": "Operação digital neutra já realizada ou demonstrada, sem coleta de credenciais.",
       "window": "Da ocorrência retrospectiva ao plano de verificação.",
       "limitation": "A confiança e a execução observada podem divergir. Uma recusa deixa a investigação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-ordem-lembrada-acao-e-deliberacao": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Episódio delimitado de início de ação habitual, sem provocar uma situação nova.",
+      "window": "Do primeiro sinal referido até a percepção de uma alternativa.",
+      "limitation": "A ordem lembrada não identifica um mecanismo automático. Atenção, memória e reconstrução podem afetar o relato. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-reduzir-prejuizo-razao-expressa": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Ação cotidiana voluntária de baixo risco, com consequência não ocorrida ou declarada.",
+      "window": "Do reconhecimento da consequência à decisão.",
+      "limitation": "O motivo declarado não demonstra probabilidade do dano nem eficácia objetiva da ação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-autodescricao-na-razao-de-agir": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Episódio neutro escolhido pela pessoa, sem exposição da identidade.",
+      "window": "Da consideração da ação à justificativa percebida.",
+      "limitation": "A autoria do relato não demonstra estabilidade da autodescrição ou causalidade sobre a ação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-apreciacao-propria-sem-opiniao-atribuida": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Pertença voluntariamente considerada com identificação omitida.",
+      "window": "Após uma interação ou ocasião escolhida.",
+      "limitation": "A apreciação particular não expressa opinião externa, importância para a identidade ou uma medida CSE. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-pertenca-na-autodescricao-situada": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Autodescrição voluntária com grupo omitido ou genérico.",
+      "window": "No momento de selecionar e explicar a descrição.",
+      "limitation": "Aparecer no relato não demonstra que a pertença tenha peso estável, e sua ausência não implica irrelevância. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-valorizacao-da-realizacao-em-papeis-distintos": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Situação de realização grupal, sem nomes nem transcrição de conversas pessoais.",
+      "window": "Entre as manifestações referidas sobre a mesma meta.",
+      "limitation": "Concordância entre papéis pode refletir a mesma regra ou coordenação anterior. O registro não confirma consenso ou independência. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-revisao-de-juizo-apos-razao-nova": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Ocasião com dois momentos de apreciação da mesma questão.",
+      "window": "Da primeira conclusão à consideração do dado posterior.",
+      "limitation": "A revisão descreve uma decisão situada, sem indicar sabedoria geral ou correção das fontes consultadas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-limite-de-contribuicao-declarada": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Realização neutra, sem identificar colaboradores ou organizações.",
+      "window": "No momento de descrever a contribuição.",
+      "limitation": "A atribuição registrada pode estar incompleta e não informa uma disposição estável ou autovalorização. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-escolhas-hipoteticas-sobre-retaliacao": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Cenário fictício de desacordo de baixo risco, sem relato de violência ou obrigação de contato.",
+      "window": "Ao considerar a resposta ao desacordo.",
+      "limitation": "Decisões hipotéticas não demonstram perdão. Evitar retaliação não implica reconciliação ou retirada de limites. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-reconhecimento-de-limite-e-ajuste": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Tarefa voluntária de baixa exigência, sem discussão de diagnóstico ou tratamento.",
+      "window": "Da percepção do limite à decisão de ajustar, continuar ou parar.",
+      "limitation": "O episódio não estima autoaceitação como traço nem substitui uma avaliação do instrumento. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-previsao-e-retorno-registrado": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Tarefa original com retorno explícito e unidade de pontos declarada.",
+      "window": "Da previsão antes da revelação ao resultado informado.",
+      "limitation": "Os valores registram uma diferença descritiva. Não identificam um mecanismo neural de aprendizagem ou um parâmetro latente. As marcas do roteiro não comprovam a ordem da previsão por supervisão externa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-preferencia-recompensa-por-prazo": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Cenário simulado com dois prazos e demais condições correspondentes.",
+      "window": "Antes de eventual entrega, sem atraso imposto ao participante.",
+      "limitation": "Uma escolha não identifica uma taxa de desconto ou estabilidade da preferência. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-preferencia-recompensa-por-esforco": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Cenário simulado com esforço descrito e retorno de pontos sem valor monetário.",
+      "window": "Antes da execução das ações hipotéticas.",
+      "limitation": "O número de ações e o esforço percebido podem divergir. O registro não estima sensibilidade individual ao esforço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-sinal-de-incentivo-e-destaque-visual": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Apresentação original com uma regra de sinalização e destaque visual descritos em campos separados.",
+      "window": "Antes de obter retorno, após apresentar os sinais.",
+      "limitation": "Destaque percebido, associação aprendida e disposição para agir são observações diferentes. O registro não mede saliência neural. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-pista-externa-precedente-de-rotina": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Rotina cotidiana de baixo risco em uma ou duas ocasiões conhecidas.",
+      "window": "Da presença da pista ao começo da ação ou fim da oportunidade.",
+      "limitation": "A ordem temporal e a repetição não demonstram que a pista seja causa da rotina. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs165-aversao-e-violacao-referida": {
+      "method": "Registro descritivo de investigação situada, com campos para ocorrência ou interpretação e incerteza.",
+      "context": "Narrativa neutra criada para comparar linguagem de reação e de julgamento moral.",
+      "window": "Após considerar a quebra de norma fictícia.",
+      "limitation": "A classificação do relato não demonstra intensidade de uma emoção pessoal ou a legitimidade da norma citada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

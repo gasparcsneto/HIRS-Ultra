@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 560)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 496)
+        self.assertEqual(len({row["id"] for row in protocols}), 572)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 508)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 240, 3: 170, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 247, 3: 175, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,18 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs165-ordem-lembrada-acao-e-deliberacao",
+            "hirs165-reduzir-prejuizo-razao-expressa",
+            "hirs165-autodescricao-na-razao-de-agir",
+            "hirs165-apreciacao-propria-sem-opiniao-atribuida",
+            "hirs165-pertenca-na-autodescricao-situada",
+            "hirs165-revisao-de-juizo-apos-razao-nova",
+            "hirs165-limite-de-contribuicao-declarada",
+            "hirs165-previsao-e-retorno-registrado",
+            "hirs165-preferencia-recompensa-por-prazo",
+            "hirs165-preferencia-recompensa-por-esforco",
+            "hirs165-pista-externa-precedente-de-rotina",
+            "hirs165-aversao-e-violacao-referida",
             "hirs164-busca-filtragem-registro",
             "hirs164-avaliacao-informacao-registro",
             "hirs164-gestao-informacao-registro",
