@@ -94,6 +94,10 @@ O contrato histórico conserva `observed_at`. A ordem desse campo situa
 os registros na cronologia. A data em que um episódio retrospectivo
 ocorreu pode permanecer desconhecida.
 
+A perspectiva temporal aceita um intervalo inclusivo de datas junto
+com os filtros de método e contexto. O intervalo usa os dias disponíveis
+nas fontes e preserva a origem de cada data junto ao vínculo.
+
 Na cobertura local, uma linha de revisão histórica abre o histórico
 vinculado no dossiê atual. A pessoa pode consultar a definição da
 edição registrada no vínculo. As perspectivas científicas da edição

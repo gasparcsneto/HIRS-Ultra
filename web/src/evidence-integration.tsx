@@ -415,8 +415,15 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
 function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: AtlasObservation) => ReactElement }) {
   const [method, setMethod] = useState('')
   const [context, setContext] = useState('')
-  const visible = entries
-    .filter((entry) => (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context))
+  const [startDate, setStartDate] = useState('')
+  const [endDate, setEndDate] = useState('')
+  const invalidPeriod = Boolean(startDate && endDate && startDate > endDate)
+  const visible = (invalidPeriod ? [] : entries)
+    .filter((entry) => {
+      const day = entry.observed_at.slice(0, 10)
+      return (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context)
+        && (!startDate || day >= startDate) && (!endDate || day <= endDate)
+    })
     .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
   return <>
     <fieldset className="digital-fields">
@@ -430,9 +437,14 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
         {Object.entries(contexts).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
         <option value="ausente">Contexto indisponível</option>
       </select></label>
+      <label>Data inicial<input type="date" value={startDate} aria-invalid={invalidPeriod}
+        onChange={(event) => setStartDate(event.target.value)} /></label>
+      <label>Data final<input type="date" value={endDate} aria-invalid={invalidPeriod}
+        onChange={(event) => setEndDate(event.target.value)} /></label>
     </fieldset>
     <p role="status">{visible.length} de {entries.length} vínculos exibidos.</p>
-    {visible.length ? <ol className="observation-list timeline">{visible.map(row)}</ol>
+    {invalidPeriod ? <p role="alert">A data inicial deve ser anterior ou igual à data final.</p>
+      : visible.length ? <ol className="observation-list timeline">{visible.map(row)}</ol>
       : <p>Sem vínculos para a combinação de filtros.</p>}
     <p>O acompanhamento longitudinal depende de observações com protocolo, revisão, contexto e janela compatíveis. A cronologia documenta as condições de cada registro.</p>
   </>
