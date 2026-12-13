@@ -2913,6 +2913,16 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_context_and_response_contrasts_preserve_methods_and_sources(self):
+        self.assert_new_direct_observations(
+            "ontology-context-and-response-contrast-batch.json",
+            "hio-contextos-e-respostas-candidatas.tsv", 23,
+            {"macro-03", "macro-06", "macro-18", "macro-22", "macro-25", "macro-29"},
+            {"mcgrew-chc-codebook-2014", "murphy-ackermann-handgraaf-2011-svo", "nimh-rdoc-definitions",
+             "nimh-rdoc-matriz-definicoes", "obo-mf-2025-07-08", "obo-mfoem-2025-07-31",
+             "pekrun-controle-valor-2024"},
+        )
+
     def test_experience_and_learning_observables_add_distinct_first_links(self):
         self.assert_new_direct_observations(
             "ontology-experience-and-learning-observables-batch.json",

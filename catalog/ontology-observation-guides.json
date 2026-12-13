@@ -1,6 +1,6 @@
 {
-  "version": "1.89.0",
-  "ontology_release": "0.183.0",
+  "version": "1.90.0",
+  "ontology_release": "0.184.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9919,6 +9919,144 @@
       "context": "Cena original fictícia ou episódio cotidiano voluntário, sem coletar documentos ou nomes de terceiros.",
       "window": "Um plano e seu seguimento na ocasião pretendida.",
       "limitation": "O uso relatado não estabelece benefício. Ocasião indisponível permanece uma categoria própria."
+    },
+    "hirs184-alivio-atribuido-a-melhora-ja-percebida": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Leitura de cena original, com uma condição anterior e uma percepção posterior, sem relatos pessoais de saúde.",
+      "window": "Duas posições temporais previamente descritas.",
+      "limitation": "Os campos registram avaliações da personagem. Um relato não comprova melhora objetiva ou resposta terapêutica. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-preocupacao-e-incerteza-antes-do-desfecho": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Caso fictício de baixa intensidade, com passagem opcional.",
+      "window": "Uma ocasião antes do desfecho.",
+      "limitation": "A vinheta não mede ansiedade clínica ou reação de quem observa. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-adversidade-e-falta-de-alternativa-percebida": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Vinheta inventada de saúde, breve, com possibilidade de omitir.",
+      "window": "Momento anterior ao desfecho ficcional.",
+      "limitation": "O resultado e a percepção suposta têm procedências diferentes. A classificação é da descrição e não da saúde da pessoa que lê. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-melhora-possivel-e-esperanca-atribuida": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cena original fictícia e sem indução de sintomas.",
+      "window": "Antes de uma alteração esperada.",
+      "limitation": "A esperança declarada não constitui previsão de resultado. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-bem-estar-percebido-e-satisfacao-presente": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Leitura voluntária de cena neutra e inventada.",
+      "window": "Uma descrição do momento presente.",
+      "limitation": "A condição percebida e o estado objetivamente verificado exigem fontes próprias. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-tristeza-atribuida-a-alteracao-ja-relatada": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cena fictícia de baixa intensidade escolhida voluntariamente.",
+      "window": "Depois de uma mudança relatada.",
+      "limitation": "Relação narrativa e associação causal são investigações distintas. A leitura não avalia a pessoa. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-detalhe-corporal-como-origem-de-sinal": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cena fictícia sem solicitar evocação de ameaças reais ou produção de sintomas.",
+      "window": "Uma ocasião fictícia com informação disponível identificada.",
+      "limitation": "A atribuição é um elemento do cenário. O risco real e processos fisiológicos não são observados. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-detalhe-do-ambiente-como-origem-de-sinal": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cena original fictícia com condição ambiental descrita.",
+      "window": "Uma ocasião e uma janela de reação na narrativa.",
+      "limitation": "Presença de pista e validade de interpretação dependem de informações diferentes. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-horizonte-de-acontecimento-aversivo-hipotetico": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Vinheta fictícia simples com sinal ou relato de evento futuro.",
+      "window": "Da observação da pista até o evento hipotético.",
+      "limitation": "Proximidade no tempo não estabelece probabilidade, gravidade ou ansiedade. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-interpretacoes-rivais-da-mesma-pista": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cena inventada sem estímulo aversivo real.",
+      "window": "Uma observação antes de informação adicional.",
+      "limitation": "Distribuição ou veracidade das interpretações não se infere da ambiguidade. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-duracao-adversa-esperada-antes-de-exposicao": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cena fictícia leve e opcional.",
+      "window": "Antes do início da possível condição.",
+      "limitation": "A duração esperada não comprova exposição ou mudança afetiva. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-janelas-registradas-de-condicao-aversiva": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cenário fictício sem coleta de episódios pessoais adversos.",
+      "window": "Período de exposição declarado na narrativa.",
+      "limitation": "O roteiro descreve condições de um cenário. Seus efeitos dependeriam de desenho próprio. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-modalidade-oral-na-coordenacao": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Troca oral fictícia ou própria autorizada, sem armazenar áudio ou nomes.",
+      "window": "Uma troca comunicativa delimitada.",
+      "limitation": "A identificação da modalidade não estima competência linguística ou compreensão da mensagem. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-limites-de-enunciado-oral-breve": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Fala original ou cena fictícia com coleta opcional.",
+      "window": "Uma emissão delimitada.",
+      "limitation": "A duração depende de recorte, idioma e procedimento. Nenhuma classificação afetiva decorre de brevidade. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-volume-vocal-menor-que-referencia-situada": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Situação fictícia ou observação própria com referência explicitada; sem guardar gravação.",
+      "window": "Dois trechos comparáveis declarados.",
+      "limitation": "Percepção de volume e intensidade acústica exigem tratamentos distintos. Ambiente e distância afetam a comparação. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-taxa-de-fala-maior-com-mesma-unidade": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Dois trechos de fala da mesma pessoa sob condições comparáveis descritas.",
+      "window": "Duas janelas com duração positiva e regra de pausa explícita.",
+      "limitation": "O contraste descreve os trechos. Fluência, emoção e mudanças individuais requerem evidência adicional. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-taxa-de-fala-menor-com-mesma-unidade": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Anotações simuladas ou próprias com referência e condições declaradas.",
+      "window": "Duas janelas válidas com mesma regra de segmentação.",
+      "limitation": "Pausas, turnos e duração podem explicar diferenças. A operação não indica estado psicológico. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-retorno-esperado-antes-de-sua-exibicao": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Experimento candidato com resultados simbólicos próprios.",
+      "window": "Uma oportunidade anterior ao retorno.",
+      "limitation": "Previsão, preferência e resposta após o retorno são observáveis distintos. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-acao-no-primeiro-momento-apos-retorno": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Tarefa fictícia sem dinheiro, comida ou exposição real.",
+      "window": "Imediatamente após um retorno definido no roteiro.",
+      "limitation": "Uma ação inicial não estima adaptação a longo prazo ou motivo da escolha. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-escolhas-por-bloco-e-retorno-observado": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Experimento candidato de aprendizagem com controle do histórico e escolhas comparáveis.",
+      "window": "Blocos com ordem e exposição registradas.",
+      "limitation": "Frequência por bloco não identifica a taxa de aprendizagem sem modelagem e desenho adequados. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-acertos-por-tempo-de-exposicao-controlado": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Experimento candidato com estímulos equiparados, calibragem física independente e resposta não cronometrada para o desfecho principal.",
+      "window": "Vários níveis de exposição antes da resposta.",
+      "limitation": "A temporização física demanda instrumentação. Um contraste de acertos não mede velocidade geral. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-decisao-por-significado-e-tempo-em-software": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Experimento candidato com familiaridade equiparada e sem itens de instrumentos.",
+      "window": "Uma série por condição com controle de exposição.",
+      "limitation": "Tempos de software dependem do dispositivo, compreensão e motricidade. Interpretação psicológica requer validação. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs184-criterio-de-reparticao-com-beneficiarios-explicitos": {
+      "method": "Registro autorizado de uma vinheta, descrição comparativa ou desenho experimental, conforme a operação individual.",
+      "context": "Cenário original de partilha com alternativas claramente descritas.",
+      "window": "Uma escolha e sua justificativa.",
+      "limitation": "Uma escolha não constitui escore de orientação social e depende do cenário e das opções oferecidas. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
     }
   }
 }

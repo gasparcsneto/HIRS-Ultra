@@ -1273,6 +1273,22 @@ e desempenho em tarefas. O SIRE e o SKAE apontam para as três
 características com a edição brasileira ainda bloqueada.
 [Folha de curadoria](../catalog/sources/hio-metamemoria-cotidiana.tsv) · [Estudo brasileiro](https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/)
 
+### Atlas 0.184.0. Contextos e contrastes de resposta
+
+Vinte e três indicadores candidatos em seis macrodomínios distinguem
+avaliações atribuídas em vinhetas, natureza das pistas e a ordem de
+eventos e respostas. O recorte de comunicação separa modalidade,
+volume relativo, duração e taxa de fala. Os desenhos candidatos de
+aprendizagem e percepção especificam condições de comparação e
+omissões. A medida de tempo físico depende de calibração externa.
+
+Os registros de contexto descrevem as vinhetas e as condições de
+observação, com finalidade e limitações próprias. As propostas
+experimentais aguardam implementação e verificação antes de uso em
+investigações. A curadoria de instrumentos continua em seu fluxo de
+elegibilidade.
+[Folha de curadoria e referências](../catalog/sources/hio-contextos-e-respostas-candidatas.tsv)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As

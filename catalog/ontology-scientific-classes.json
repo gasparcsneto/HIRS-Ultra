@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.183.0",
+  "ontology_release": "0.184.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4255,6 +4255,29 @@
     "mmq183-estrategias-memoria-declaradas": {"revision": 1, "class": "comportamento", "basis": "ficha_de_curadoria"},
     "mmq183-habilidade-memoria-percebida": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"},
     "mmq183-metamemoria-cotidiana": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
-    "mmq183-satisfacao-com-memoria": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"}
+    "mmq183-satisfacao-com-memoria": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"},
+    "hirs184-acao-no-primeiro-momento-apos-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-acertos-por-tempo-de-exposicao-controlado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-adversidade-e-falta-de-alternativa-percebida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-alivio-atribuido-a-melhora-ja-percebida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-bem-estar-percebido-e-satisfacao-presente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-criterio-de-reparticao-com-beneficiarios-explicitos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-decisao-por-significado-e-tempo-em-software": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-detalhe-corporal-como-origem-de-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-detalhe-do-ambiente-como-origem-de-sinal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-duracao-adversa-esperada-antes-de-exposicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-escolhas-por-bloco-e-retorno-observado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-horizonte-de-acontecimento-aversivo-hipotetico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-interpretacoes-rivais-da-mesma-pista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-janelas-registradas-de-condicao-aversiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-limites-de-enunciado-oral-breve": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-melhora-possivel-e-esperanca-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-modalidade-oral-na-coordenacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-preocupacao-e-incerteza-antes-do-desfecho": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-retorno-esperado-antes-de-sua-exibicao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-taxa-de-fala-maior-com-mesma-unidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-taxa-de-fala-menor-com-mesma-unidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-tristeza-atribuida-a-alteracao-ja-relatada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs184-volume-vocal-menor-que-referencia-situada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }
