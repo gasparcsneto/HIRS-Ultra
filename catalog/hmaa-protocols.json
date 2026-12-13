@@ -1,5 +1,5 @@
 {
-  "version": "1.34.0",
+  "version": "1.35.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -14365,6 +14365,36 @@
               "observable": "Limite de comparabilidade"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "reconhecer_arranjo_apos_exposicoes",
+      "title": "Reconhecer arranjos após exposições breves",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Inicie cada tentativa quando quiser. Observe a sequência de telas. Na consulta, indique se o arranjo de figuras apareceu na tentativa atual. A declaração de confiança é facultativa.",
+      "edition": "1.0.0",
+      "scope": "rdoc20-memoria-declarativa",
+      "reuse_days": 7,
+      "protocol": {
+        "purpose": "Descrever reconhecimento com uma ou duas exposições, mantendo a janela total da apresentação e a posição da última exposição.",
+        "completion": "Guardar respostas, omissões, confiança facultativa, marcas de software e interrupções nas condições programadas.",
+        "limitation": "A ordem e os arranjos são fixos. A diferença descreve estas tentativas e pode depender da sequência ou da dificuldade dos arranjos. A tarefa não estima aprendizagem geral, memória clínica ou latência física.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa e marcas de software neste reconhecimento após exposições breves.",
+        "atlas_node": "hirs122-recuperacao-com-exposicoes-e-janelas-definidas",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "reconhecer_arranjo_apos_exposicoes",
+          "reason": "Arranjos autorais. A unidade Behavior de memória declarativa do RDoC orienta a descrição de exposições e consulta. A resposta é de reconhecimento por escolha."
         }
       }
     }

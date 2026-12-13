@@ -3047,6 +3047,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("chc21-gs", "comparar_padroes_pareados"),
         ("chc21-gwm", "detectar_alvo_com_distrator"),
         ("rdoc21-atencao", "detectar_alvo_em_duas_series"),
+        (
+            "rdoc20-memoria-declarativa",
+            "reconhecer_arranjo_apos_exposicoes",
+        ),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3209,6 +3213,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "comparar_padroes_pareados"
                 | "detectar_alvo_com_distrator"
                 | "detectar_alvo_em_duas_series"
+                | "reconhecer_arranjo_apos_exposicoes"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3325,6 +3330,13 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let entry = &export["personal_research"]["entries"][0];
         let summary = &entry["experiment"]["summary"];
         assert_eq!(summary["omissions"], 1);
+        if kind == "reconhecer_arranjo_apos_exposicoes" {
+            assert_eq!(summary["trials"], 8);
+            assert_eq!(summary["exact"], 7);
+            assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);
+            assert_eq!(summary["conditions"][0]["recognition"]["misses"], 0);
+            assert_eq!(summary["conditions"][1]["recognition"]["hits"], 2);
+        }
         if length_comparison {
             assert_eq!(summary["trials"], 12);
             assert_eq!(summary["exact"], 8);

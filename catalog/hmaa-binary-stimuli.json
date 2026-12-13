@@ -4827,5 +4827,101 @@
         "expected": false
       }
     ]
+  },
+  "reconhecer_arranjo_apos_exposicoes": {
+    "indicator": "hirs122-recuperacao-com-exposicoes-e-janelas-definidas",
+    "labels": [
+      "Uma exposição",
+      "Duas exposições"
+    ],
+    "prompt": "Este arranjo apareceu nesta tentativa?",
+    "legend": "Reconhecimento após uma ou duas exposições",
+    "limit_ms": 4000,
+    "yes": "Apareceu",
+    "no": "Não apareceu",
+    "preview_step_ms": 900,
+    "post_preview_ms": 700,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "○ △ □"
+        ],
+        "display": "○ △ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "□ ◇ △",
+          "·",
+          "□ ◇ △"
+        ],
+        "display": "△ ◇ □",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "◇ ○ □",
+          "·",
+          "◇ ○ □"
+        ],
+        "display": "◇ ○ □",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "△ ◇ ○"
+        ],
+        "display": "△ ○ ◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "◇ □ △"
+        ],
+        "display": "□ ◇ △",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ □ △",
+          "·",
+          "○ □ △"
+        ],
+        "display": "○ □ △",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "△ ○ ◇",
+          "·",
+          "△ ○ ◇"
+        ],
+        "display": "◇ ○ △",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "□ ○ ◇"
+        ],
+        "display": "□ ○ ◇",
+        "expected": true
+      }
+    ]
   }
 }

@@ -335,6 +335,22 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::ReconhecerArranjoAposExposicoes {
+            let [first, blank, target] = self.preview.as_slice() else {
+                return None;
+            };
+            let expected_first = match self.condition {
+                0 => "·",
+                1 => target,
+                _ => return None,
+            };
+            let recognized = self.display == *target;
+            return (first == expected_first
+                && blank == "·"
+                && target != "·"
+                && self.expected == recognized)
+                .then_some(recognized);
+        }
         if kind == Kind::DetectarAlvoEmDuasSeries {
             let target = match self.display.as_str() {
                 "○" => true,
@@ -555,6 +571,7 @@ pub enum Kind {
     CompararPadroesPareados,
     DetectarAlvoComDistrator,
     DetectarAlvoEmDuasSeries,
+    ReconhecerArranjoAposExposicoes,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -854,6 +871,7 @@ pub enum Block {
     CompararPadroesPareados { trials: Vec<Detection> },
     DetectarAlvoComDistrator { trials: Vec<Detection> },
     DetectarAlvoEmDuasSeries { trials: Vec<Detection> },
+    ReconhecerArranjoAposExposicoes { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1138,6 +1156,9 @@ impl Block {
             Self::CompararPadroesPareados { trials } => (trials, Kind::CompararPadroesPareados),
             Self::DetectarAlvoComDistrator { trials } => (trials, Kind::DetectarAlvoComDistrator),
             Self::DetectarAlvoEmDuasSeries { trials } => (trials, Kind::DetectarAlvoEmDuasSeries),
+            Self::ReconhecerArranjoAposExposicoes { trials } => {
+                (trials, Kind::ReconhecerArranjoAposExposicoes)
+            }
 
             _ => return None,
         };
@@ -1559,7 +1580,8 @@ impl Submission {
             | Block::ClassificacaoDadoEExplicacao { .. }
             | Block::CompararPadroesPareados { .. }
             | Block::DetectarAlvoComDistrator { .. }
-            | Block::DetectarAlvoEmDuasSeries { .. } => {
+            | Block::DetectarAlvoEmDuasSeries { .. }
+            | Block::ReconhecerArranjoAposExposicoes { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels
@@ -1569,7 +1591,9 @@ impl Submission {
                         counts: VisualCounts::default(),
                         recognition: matches!(
                             kind,
-                            Kind::ReconhecimentoArranjos | Kind::ParesFiguraPalavra
+                            Kind::ReconhecimentoArranjos
+                                | Kind::ParesFiguraPalavra
+                                | Kind::ReconhecerArranjoAposExposicoes
                         )
                         .then(DetectionCounts::default),
                         information: (kind == Kind::AcessoInformacaoPersonagem)
@@ -1771,6 +1795,10 @@ mod tests {
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
             (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
+            (
+                Kind::ReconhecerArranjoAposExposicoes,
+                "reconhecer_arranjo_apos_exposicoes",
+            ),
             (Kind::AtribuicaoFonteExterna, "atribuicao_fonte_externa"),
             (Kind::PistaEspacial, "pista_espacial"),
             (Kind::AvisoTemporal, "aviso_temporal"),

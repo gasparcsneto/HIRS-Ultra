@@ -1014,3 +1014,20 @@ são incomparáveis.
 A fonte identifica as facetas candidatas. A coleta é descritiva, com
 consentimento separado por roteiro. As escalas preliminares do IPIP
 permanecem em curadoria. [Referência do AB5C](https://ipip.ori.org/newAB5CTable.htm)
+
+### Reconhecimento após exposições breves
+
+O catálogo 1.35.0 inclui um experimento original com oito consultas a
+arranjos de figuras. O programa usa três telas por tentativa. Na condição
+de exposição única, as duas primeiras telas contêm um marcador neutro.
+Na condição de duas exposições, o arranjo aparece também na primeira
+tela. A última apresentação e o intervalo nominal de 700 ms até a
+consulta são iguais nas duas condições. As alternativas negativas
+reordenam as mesmas figuras.
+
+A tarefa registra acertos, respostas a arranjos reorganizados, omissões,
+confiança opcional, interrupções e tempos do navegador. A sequência
+fixa e as diferenças entre arranjos limitam o contraste entre condições.
+As marcas de software descrevem a execução que as produziu. O vínculo
+no Atlas documenta reconhecimento com exposição e consulta descritas.
+[Unidade Behavior da memória declarativa no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/declarative-memory)

@@ -2657,3 +2657,48 @@ test('a primeira série de detecção guarda tentativa e mantém o total na reto
   await page.reload()
   await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
 })
+
+test('reconhecimento com duas exposições separa intervalos e retoma o rascunho', async ({ page, request, baseURL }) => {
+  const { reconhecer_arranjo_apos_exposicoes: fixture } = JSON.parse(await readFile(
+    new URL('../../catalog/hmaa-binary-stimuli.json', import.meta.url), 'utf8'))
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc20-memoria-declarativa&protocolo=reconhecer_arranjo_apos_exposicoes&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Reconhecer arranjos após exposições breves/ }).click()
+  const task = page.getByRole('group', { name: fixture.legend, exact: true })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const preview = task.locator('.cognitive-cue[role=status]')
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  for (const trial of fixture.trials.slice(0, 2)) {
+    await start.click()
+    for (const screen of trial.preview) await expect(preview).toHaveText(screen)
+    await expect(task.locator('.cognitive-cue:not([role=status])')).toHaveText(trial.display)
+    await task.getByRole('button', { name: trial.expected ? 'Apareceu' : 'Não apareceu', exact: true }).click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  }
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('reconhecer_arranjo_apos_exposicoes')
+  expect(block.trials.map((trial: { response: boolean }) => trial.response)).toEqual([true, false])
+  for (const trial of block.trials) {
+    expect(trial.preview_ms).toBeGreaterThanOrEqual(2600)
+    expect(trial.onset_ms - trial.preview_ms).toBeGreaterThanOrEqual(700)
+  }
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
