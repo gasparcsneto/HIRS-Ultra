@@ -2943,6 +2943,36 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_practice_and_opportunity_indicators_extend_ancestors_and_sources(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-practice-and-opportunity-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-trajetorias-e-oportunidades.tsv"
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, old_links = current_graph(base)
+        after, _, links = current_graph(release)
+        added = set(after) - set(before)
+        self.assertEqual(len(added), 18)
+        self.assertEqual({key: after[key] for key in before}, before)
+        first_observations = set()
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        for edge in batch["relations"]:
+            target, indicator = edge["to"]["id"], edge["from"]["id"]
+            self.assertEqual(edge["predicate"], "operacionaliza")
+            self.assertEqual(after[indicator]["kind"], "indicador")
+            self.assertEqual(edge["source_ids"], before[target]["source_ids"])
+            previous_links = old_links.get(target, {})
+            self.assertEqual({key: links[target][key] for key in previous_links}, previous_links)
+            if not previous_links:
+                first_observations.add(target)
+            self.assertIn("compartilhar origem", guides[indicator]["limitation"])
+        self.assertEqual(first_observations, {
+            "newell-curva-pratica", "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado",
+            "leach-autodefinicao-nivel-grupal",
+        })
+
     def test_task_design_keeps_parameters_separate_from_behavior_and_software_time(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-task-execution-and-design-batch.json")

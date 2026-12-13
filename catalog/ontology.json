@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.193.0",
+  "release": "0.194.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -54840,6 +54840,240 @@
         "nimh-rdoc-auditory-perception-paradigms-2026"
       ],
       "operationalization": "Reproduzir pares próprios com frequência final nominal presente nas duas direções. Registrar escolhas, omissões, condições, confiança opcional e interrupções."
+    },
+    {
+      "id": "hirs194-desempenho-e-intervalos-de-uma-serie",
+      "kind": "indicador",
+      "label": "Desempenho pareado aos intervalos de uma série de prática",
+      "definition": "Sequência de resultados descritivos acompanhada da distância entre repetições válidas da mesma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ],
+      "operationalization": "Definir antes da coleta uma métrica descritiva simples. Ordenar repetições, anotar pausas e alterações e conservar separadamente as ocasiões sem medida."
+    },
+    {
+      "id": "hirs194-comparacao-apos-pausa-com-metrica-constante",
+      "kind": "indicador",
+      "label": "Comparação entre resultados antes e depois de uma pausa",
+      "definition": "Resultados de duas repetições que cercam uma pausa registrada, medidos com a mesma regra descritiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ],
+      "operationalization": "Indicar quando a pausa começou e terminou ou marcar duração desconhecida. Registrar as duas medidas separadamente e a ocorrência de troca de procedimento."
+    },
+    {
+      "id": "hirs194-meta-horizonte-e-repertorio-de-contato-em-vinhetas",
+      "kind": "indicador",
+      "label": "Meta de interação e horizonte em duas cenas com contatos comparáveis",
+      "definition": "Prioridade social declarada em cenas fictícias que mantêm um conjunto semelhante de contatos e variam o tempo disponível até um evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Preparar duas cenas originais voluntárias. Anotar horizonte estipulado, disponibilidade de contatos por categoria e intenção declarada sem identificar pessoas reais."
+    },
+    {
+      "id": "hirs194-semelhanca-grupal-e-excecao-em-situacao",
+      "kind": "indicador",
+      "label": "Aspectos de semelhança e exceção mencionados sobre um grupo",
+      "definition": "Descrição voluntária de um aspecto compartilhado e de uma diferença percebida em contexto de pertença, em campos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Escolher um grupo fictício ou um grupo cotidiano sem identificá-lo. Descrever quando um aspecto parece comum e quando uma diferença se torna relevante."
+    },
+    {
+      "id": "hirs194-ocasiao-considerada-encerrada-sem-acao-deliberada",
+      "kind": "indicador",
+      "label": "Ocasião reconhecida e deixada sem ação deliberada",
+      "definition": "Registro de uma ocasião em que a pessoa considera regular a reação e resolve não agir ou adiar a ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ],
+      "operationalization": "Propor uma cena neutra. Registrar oportunidade percebida, decisão de adiar ou não agir e situação ainda aberta em campos distintos."
+    },
+    {
+      "id": "hirs194-alternativa-abandonada-antes-de-escolher-estrategia",
+      "kind": "indicador",
+      "label": "Alternativa considerada e abandonada antes de escolher estratégia",
+      "definition": "Alternativa não aplicada, explicitamente lembrada como opção antes da escolha feita em uma situação de regulação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ],
+      "operationalization": "Guardar a alternativa lembrada e a escolha subsequente. Permitir marcar ausência de lembrança e diferenciar momento conhecido de sequência reconstruída."
+    },
+    {
+      "id": "hirs194-adaptacao-a-condicao-alterada-na-execucao",
+      "kind": "indicador",
+      "label": "Ajuste de uma tática quando a condição mudou",
+      "definition": "Diferença observável ou declarada entre a tática iniciada e a continuidade após uma mudança de ambiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gross-extended-2015"
+      ],
+      "operationalization": "Em episódio leve, registrar o primeiro passo, a mudança ocorrida e o passo seguinte ou a decisão explícita de parar. Registrar origem por campo."
+    },
+    {
+      "id": "hirs194-predicao-revisada-em-intervalo-sem-devolutiva",
+      "kind": "indicador",
+      "label": "Previsão de lembrar revista antes de receber devolutiva",
+      "definition": "Duas previsões para o mesmo material feitas antes da checagem, acompanhadas da indicação de que surgiu uma pista entre elas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Usar material original sem dados pessoais. Registrar as previsões, a ordem e a informação que apareceu entre elas ou declarar origem da revisão desconhecida."
+    },
+    {
+      "id": "hirs194-alternativas-colocadas-em-espera-antes-do-teste",
+      "kind": "indicador",
+      "label": "Alternativas reservadas antes de escolher o que testar",
+      "definition": "Opções deixadas para reconsideração, documentadas separadamente da proposta levada à primeira verificação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Em criação autoral, registrar quando as opções foram consideradas e quais ficaram provisoriamente em espera. Verificar a ordem sem exigir os conteúdos."
+    },
+    {
+      "id": "hirs194-acolhimento-relatado-de-pergunta-na-exploracao",
+      "kind": "indicador",
+      "label": "Acolhimento relatado de uma pergunta durante exploração",
+      "definition": "Ação observada ou percebida em resposta a uma pergunta feita enquanto outra solução era examinada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Em cena fictícia voluntária, distinguir pergunta, resposta recebida e oportunidade de prosseguir. Indicar se a resposta foi observada ou imaginada."
+    },
+    {
+      "id": "hirs194-revisao-devolutiva-dirigida-a-ideia-ou-a-pessoa",
+      "kind": "indicador",
+      "label": "Alvo da devolutiva em uma avaliação fictícia de ideia",
+      "definition": "Distinção entre comentário dirigido à ideia apresentada, à pessoa proponente ou a ambos em um episódio fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Descrever brevemente a cena sem reproduzir diálogo real. Registrar a que o comentário se dirige e se houve oportunidade de revisão."
+    },
+    {
+      "id": "hirs194-recurso-acessivel-e-recurso-usado-na-revisao",
+      "kind": "indicador",
+      "label": "Recurso acessível e recurso efetivamente usado em uma revisão",
+      "definition": "Distinção entre meio de apoio acessível e meio descrito como utilizado para revisar uma proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Em cena fictícia, registrar quando a opção ficou disponível, o uso relatado e eventual limite de acesso. Separar opção desconhecida e opção não usada."
+    },
+    {
+      "id": "hirs194-contribuicoes-diferentes-organizadas-em-uma-proposta",
+      "kind": "indicador",
+      "label": "Tipos de contribuição combinados em uma proposta",
+      "definition": "Tipos de contribuição registrados como incorporados juntos, com separação das contribuições deixadas para etapa posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Em equipe fictícia, registrar categorias de contribuição sem pessoas identificadas e o momento da combinação relatada."
+    },
+    {
+      "id": "hirs194-quem-retomou-e-qual-foi-o-gancho-em-dialogo-ficticio",
+      "kind": "indicador",
+      "label": "Papel de retomada e gatilho em um diálogo fictício",
+      "definition": "Evento que antecede a retomada e papel fictício de quem traz o tema de volta ao diálogo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ],
+      "operationalization": "Registrar referência a tema anterior, indicação de retomada e origem da fala em convenções fictícias como pessoa A e B. Permitir pausa ou saída."
+    },
+    {
+      "id": "hirs194-proposta-especulativa-aceita-revista-ou-deixada-aberta",
+      "kind": "indicador",
+      "label": "Resposta a uma explicação especulativa em conversa fictícia",
+      "definition": "Continuação relatada que aceita, modifica ou mantém em aberto uma explicação hipotética introduzida no diálogo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ],
+      "operationalization": "Em diálogo próprio fictício, registrar a hipótese, sua condição declarada de incerteza e a resposta seguinte. Marcar se a sequência é apenas simulada."
+    },
+    {
+      "id": "hirs194-informacao-pretendida-e-informacao-obtida-em-contato",
+      "kind": "indicador",
+      "label": "Informação buscada e informação obtida relatadas em contato",
+      "definition": "Cotejo entre assunto prático especificado antes de um contato e informação alegadamente disponível ao final.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Usar situação cotidiana leve ou fictícia. Guardar a intenção e a disponibilidade da informação em momentos separados, sem identificar participantes."
+    },
+    {
+      "id": "hirs194-proposito-de-contato-afetivo-estavel-apos-alternativa",
+      "kind": "indicador",
+      "label": "Finalidade afetiva mantida ou revista após opção de contato",
+      "definition": "Registro da finalidade de contato relacionada à experiência emocional antes e depois de apresentar uma opção fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Apresentar uma alternativa de contato com restrições declaradas. Registrar finalidade e mudança ou lacuna sem identificar pessoas reais."
+    },
+    {
+      "id": "hirs194-contribuicao-planejada-e-ocasiao-conhecida",
+      "kind": "indicador",
+      "label": "Contribuição planejada e oportunidade conhecida de participar",
+      "definition": "Separação entre uma contribuição desejada, a oportunidade de realizá-la e a execução declarada em um episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Usar grupo fictício ou contexto pessoal sem identificadores. Registrar a intenção, eventual barreira e condição de execução em campos ordenados."
     }
   ],
   "relations": [
@@ -121407,6 +121641,258 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "nimh-rdoc-auditory-perception-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-desempenho-e-intervalos-de-uma-serie",
+        "version": 1
+      },
+      "to": {
+        "id": "newell-curva-pratica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-comparacao-apos-pausa-com-metrica-constante",
+        "version": 1
+      },
+      "to": {
+        "id": "newell-ganho-repeticao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "newell-rosenbloom-1981"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-meta-horizonte-e-repertorio-de-contato-em-vinhetas",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-associacao-meta-emocional-rede-horizonte-limitado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-semelhanca-grupal-e-excecao-em-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-autodefinicao-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-ocasiao-considerada-encerrada-sem-acao-deliberada",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-identificacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-alternativa-abandonada-antes-de-escolher-estrategia",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-selecao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-adaptacao-a-condicao-alterada-na-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-implementacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-predicao-revisada-em-intervalo-sem-devolutiva",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-mnemonica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-alternativas-colocadas-em-espera-antes-do-teste",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-processos-criativos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-acolhimento-relatado-de-pergunta-na-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-ambiente-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-revisao-devolutiva-dirigida-a-ideia-ou-a-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-norma-de-critica-severa-a-ideias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-recurso-acessivel-e-recurso-usado-na-revisao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-meios-de-elaboracao-de-propostas-no-trabalho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-contribuicoes-diferentes-organizadas-em-uma-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-diversidade-de-repertorios-na-equipe",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-quem-retomou-e-qual-foi-o-gancho-em-dialogo-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-retomar-dificuldade-ja-discutida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-proposta-especulativa-aceita-revista-ou-deixada-aberta",
+        "version": 1
+      },
+      "to": {
+        "id": "rose-especular-sobre-dificuldade-na-conversa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rose-corruminacao-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-informacao-pretendida-e-informacao-obtida-em-contato",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-meta-conhecimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-proposito-de-contato-afetivo-estavel-apos-alternativa",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-meta-significado-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs194-contribuicao-planejada-e-ocasiao-conhecida",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-investimento-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
       ]
     }
   ],

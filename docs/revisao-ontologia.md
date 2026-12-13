@@ -1421,3 +1421,19 @@ e procedimento de calibração próprios. Dois novos roteiros voluntários
 guardam um plano e sua execução e descrevem informações usadas em
 uma estimativa fictícia. Ambos preservam o consentimento da coleta.
 [Folha de curadoria](../catalog/sources/hio-execucao-e-delineamento-de-tarefas.tsv)
+
+### Atlas 0.194.0. Trajetórias de prática e oportunidades situadas
+
+Dezoito indicadores candidatos documentam repetições e pausas, alternativas
+consideradas, oportunidades de agir, transições em diálogos fictícios e
+condições de participação. Três recebem um primeiro vínculo direto com a
+característica de origem. Os demais preservam os indicadores anteriores.
+As fichas distinguem resultados contemporâneos, recordações posteriores,
+hipóteses e oportunidades em aberto.
+
+Dois roteiros originais, com consentimentos próprios, registram uma série
+de prática e aspectos compartilhados e distintos em um grupo. Uma série
+curta descreve o que aconteceu nas ocasiões escolhidas. Inferir a melhor
+família de curvas, a contribuição causal da prática ou a intensidade da
+pertença exige outro desenho.
+[Folha de curadoria e fontes por indicador](../catalog/sources/hio-trajetorias-e-oportunidades.tsv)

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.193.0",
+  "ontology_release": "0.194.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4435,6 +4435,24 @@
     "hirs192-origem-percebida-ou-imaginada-com-detalhe-invocado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs192-resposta-compativel-com-pista-concorrente-em-conflito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs193-direcao-auditiva-com-tonalidade-final-pareada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs193-direcao-auditiva-com-tonalidade-final-pareada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-acolhimento-relatado-de-pergunta-na-exploracao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-adaptacao-a-condicao-alterada-na-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-alternativa-abandonada-antes-de-escolher-estrategia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-alternativas-colocadas-em-espera-antes-do-teste": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-comparacao-apos-pausa-com-metrica-constante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-contribuicao-planejada-e-ocasiao-conhecida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-contribuicoes-diferentes-organizadas-em-uma-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-desempenho-e-intervalos-de-uma-serie": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-informacao-pretendida-e-informacao-obtida-em-contato": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-meta-horizonte-e-repertorio-de-contato-em-vinhetas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-ocasiao-considerada-encerrada-sem-acao-deliberada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-predicao-revisada-em-intervalo-sem-devolutiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-proposito-de-contato-afetivo-estavel-apos-alternativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-proposta-especulativa-aceita-revista-ou-deixada-aberta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-quem-retomou-e-qual-foi-o-gancho-em-dialogo-ficticio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-recurso-acessivel-e-recurso-usado-na-revisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-revisao-devolutiva-dirigida-a-ideia-ou-a-pessoa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs194-semelhanca-grupal-e-excecao-em-situacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

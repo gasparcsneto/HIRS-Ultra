@@ -1,5 +1,5 @@
 {
-  "version": "1.107.0",
+  "version": "1.108.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -29292,6 +29292,96 @@
           "steps": [],
           "experiment": "comparar_direcao_com_final_pareado",
           "reason": "Tarefa original controlada com pares programados, frequência final cruzada e resposta registrada após a reprodução dos dois tons."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_trajetoria_de_pratica_e_pausas",
+      "title": "Registrar uma série de prática com pausas",
+      "instruction": "Escolha uma prática leve que você possa repetir em três ocasiões, como desenhar um motivo próprio. Defina antecipadamente um resultado simples para registrar e guarde o rascunho a cada ocasião.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "newell-pratica-desempenho",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Acompanhar a ordem das repetições, as pausas e o resultado descrito, com condições e método declarados.",
+        "completion": "Concluir quando as três ocasiões estiverem descritas, ausentes ou em aberto e a regra usada estiver registrada.",
+        "limitation": "Três ocasiões documentam trajetória curta. Não distinguem de forma confiável famílias de curvas ou efeito causal da prática.",
+        "consent": "Autorizo guardar no laboratório cifrado a descrição da prática e dos resultados por ocasião. Posso deixar ocasiões em aberto, pausar ou excluir.",
+        "atlas_node": "hirs194-desempenho-e-intervalos-de-uma-serie",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs194-desempenho-e-intervalos-de-uma-serie, revisão 1. Fonte newell-rosenbloom-1981. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual atividade e resultado simples você escolheu observar? Descreva a regra de observação.",
+              "observable": "Atividade e regra declaradas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que foi registrado em cada uma das três ocasiões e quais foram as pausas ou mudanças?",
+              "observable": "Ordem, resultado, intervalos e lacunas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais resultados foram anotados na ocasião e quais foram lembrados depois?",
+              "observable": "Procedência e limite de comparação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_ponto_em_comum_e_diferenca_em_grupo",
+      "title": "Descrever um ponto em comum e uma diferença em um grupo",
+      "instruction": "Imagine uma situação de participação em um grupo fictício ou escolha uma situação cotidiana sem mencionar nomes. Descreva um aspecto em comum e uma diferença que tenha sentido naquela situação.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "identificacao-grupal",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a descrição de um aspecto compartilhado e de uma exceção situada na mesma situação de participação.",
+        "completion": "Concluir depois de identificar a situação e registrar a descrição, a fonte ou os campos que preferiu deixar em aberto.",
+        "limitation": "Relatos situados não fornecem escores de identificação, solidariedade ou homogeneidade percebida no grupo inteiro.",
+        "consent": "Autorizo guardar minha descrição voluntária da situação e suas limitações no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs194-semelhanca-grupal-e-excecao-em-situacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs194-semelhanca-grupal-e-excecao-em-situacao, revisão 1. Fonte leach-identificacao-2008. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é a situação e ela é fictícia, observada ou reconstruída de memória?",
+              "observable": "Situação e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ponto em comum parece relevante nessa situação?",
+              "observable": "Ponto em comum relatado"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Há uma diferença que muda quando ou para quem esse ponto é relevante?",
+              "observable": "Diferença situada ou lacuna"
+            }
+          ]
         }
       }
     }
