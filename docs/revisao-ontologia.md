@@ -1066,3 +1066,21 @@ O ajuste proposto em um cenário e a ação efetivamente relatada ocupam
 campos e atividades distintos. Frequência, estabilidade entre contextos
 e validade de medida exigem evidência adicional. Um episódio relatado
 ou uma resposta hipotética descrevem somente o contexto registrado.
+
+### Atlas 0.171.0. Experiência afetiva, voz e contextos sociais
+
+Dezessete referentes já catalogados recebem um primeiro indicador direto.
+A curadoria distingue retorno retirado de impedimento de acesso, forma
+vocal percebida de duração aproximada, credibilidade atribuída de origem
+anunciada e função comunicativa pretendida de interpretação por terceiros.
+Papéis domésticos, de amizade e profissionais descrevem contextos de
+interação fictícios, com preservação da privacidade de terceiros.
+[Folha de curadoria e referências por indicador](../catalog/sources/hio-observaveis-de-experiencia-voz-e-redes.tsv)
+
+Seis roteiros permitem recusar, informar indeterminação ou registrar
+somente as partes que a pessoa escolher. A leitura registra a
+familiaridade declarada com formas escritas, sem classificação de
+capacidade de leitura. As atividades de voz dispensam gravação.
+A duração aproximada e a intensidade percebida têm limitações
+próprias e não fornecem uma medida acústica calibrada. As atividades
+de pontos são fictícias, sem incentivos reais.

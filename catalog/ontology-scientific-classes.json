@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.170.0",
+  "ontology_release": "0.171.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4034,6 +4034,23 @@
     "hirs170-necessidade-percebida-e-apoio-proposto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs170-proposta-iniciada-em-coordenacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs170-regra-de-ordem-escolhida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs170-retomada-apos-pausa-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs170-retomada-apos-pausa-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-acao-omissao-e-responsabilidade-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-contato-de-amizade-como-condicao-da-atividade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-contato-por-papel-profissional-compartilhado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-duracao-de-uma-emissao-continuada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-experiencia-favoravel-ocorrida-e-felicidade-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-familiaridade-declarada-da-forma-escrita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-forma-de-gesto-e-funcao-comunicativa-descritas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-fronteira-de-contato-e-nojo-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-inicio-e-fim-de-raiva-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-intensidade-percebida-dois-trechos-da-propria-fala": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-origem-atribuida-a-uma-ideia-de-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-origem-declarada-e-credibilidade-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-padrao-de-autoavaliacao-e-vergonha-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-papel-domestico-no-contexto-da-atividade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-pista-material-e-nojo-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-retorno-disponivel-com-acesso-impedido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs171-retorno-previamente-disponivel-retirado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

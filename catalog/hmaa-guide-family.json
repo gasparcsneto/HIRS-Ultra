@@ -16815,6 +16815,240 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "anotar_marcos_de_uma_experiencia",
+      "title": "Anotar marcos de uma experiência afetiva",
+      "instruction": "Em episódio leve e voluntário, registrar os marcos na ordem percebida e marcar separadamente o término desconhecido ou a permanência da experiência. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro narrativo dos marcos percebidos de início e fim de uma experiência nomeada como raiva pela própria pessoa.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "obo-mfoem-000001",
+      "method": "reflexao",
+      "source": "obo-mfoem-2025-07-31",
+      "limitation": "São marcos lembrados, sujeitos à imprecisão temporal. Ausência de marco e ausência de experiência têm significados distintos.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs171-inicio-e-fim-de-raiva-referida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "obo-mfoem-000009",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Anotar marcos de uma experiência afetiva». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que momento neutro ou fictício você deseja descrever, se houver?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que início e fim da experiência de raiva recorda ou considera indeterminados?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual intervalo ou aspecto permanece desconhecido?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_pontos_disponiveis_com_barreira",
+      "title": "Descrever uma barreira antes de receber pontos fictícios",
+      "instruction": "em uma tarefa fictícia que mantém pontos no catálogo, registrar a regra conhecida, a tentativa e a barreira de acesso antes de descrever qualquer reação. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro em cenário de tentativas repetidas em que o retorno continua previsto sob uma regra, mas uma condição específica impede recebê-lo.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rdoc-valencia-negativa",
+      "method": "observacao",
+      "source": "nimh-rdoc-definitions",
+      "limitation": "Resposta indica como a pessoa descreve a situação. Ela não mede sofrimento, frustrabilidade ou efeito causal de retirada.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs171-retorno-disponivel-com-acesso-impedido",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-nao-recompensa-por-impedimento-do-retorno",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever uma barreira antes de receber pontos fictícios». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em duas tentativas de juntar fichas, pontos continuam previstos. Que regra você consegue identificar?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que condição específica impede receber os pontos apesar de eles continuarem previstos?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Você pode indicar se a regra, a barreira ou o retorno ficariam incertos.",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_retirada_de_pontos_ficticios",
+      "title": "Descrever uma mudança na regra dos pontos fictícios",
+      "instruction": "Descrever duas rodadas fictícias nas quais a mesma ação permanece possível, mas os pontos deixam de ser disponibilizados na segunda. Registrar a regra de cada rodada. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da sequência que distingue o retorno disponível nas tentativas anteriores e sua posterior retirada da regra.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rdoc-valencia-negativa",
+      "method": "observacao",
+      "source": "nimh-rdoc-definitions",
+      "limitation": "A descrição da regra não mede a reação afetiva. A ausência de retorno pode ter outras causas quando as regras não forem conhecidas.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs171-retorno-previamente-disponivel-retirado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-nao-recompensa-por-retirada-do-retorno",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever uma mudança na regra dos pontos fictícios». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Fichas rendiam pontos na primeira rodada. Que ação permanecia disponível nas duas rodadas?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Na segunda rodada, a regra deixa de oferecer os pontos. Que condição mudou?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Anote o que a cena não diz sobre o motivo da alteração.",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_origem_e_credibilidade_atribuida",
+      "title": "Cotejar pistas sobre a origem de uma mensagem",
+      "instruction": "Comparar descrições fictícias com o mesmo conteúdo e atribuições de origem diferentes. Registrar pista, credibilidade atribuída ou indeterminação, sem presumir veracidade. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro separado da origem indicada junto à mensagem, das pistas acessíveis e da credibilidade que a pessoa lhes atribui.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcio-crencas-sobre-mensagens",
+      "method": "reflexao",
+      "source": "bcio-moa-hbcp-2026-11-10",
+      "limitation": "Credibilidade atribuída é crença relatada. Uma pista contextual não verifica a autenticidade nem a qualidade da mensagem.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs171-origem-declarada-e-credibilidade-atribuida",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcio-moa-006141",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Cotejar pistas sobre a origem de uma mensagem». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine o aviso «As caixas serão guardadas amanhã». Em um cartão ele cita a equipe de organização; no outro a origem não aparece. Que pistas estão escritas?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que credibilidade atribui a cada aviso, se for possível fazer uma distinção?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual informação ajudaria a verificar a origem por outra via?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "explorar_familiaridade_de_formas_escritas",
+      "title": "Explorar familiaridade de duas formas escritas",
+      "instruction": "Exibir a palavra comum «nuvem» e a forma autoral «nuven», sem apresentação oral, e pedir a forma escrita considerada familiar, aceitando ambas, nenhuma ou indeterminação. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Relato de familiaridade com a configuração escrita de uma palavra conhecida em contraste com uma forma alterada autoral, sem escore.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-representacoes-de-palavras-e-fala",
+      "method": "observacao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "A familiaridade é declarada. Conhecimento ortográfico, atenção, variação linguística e estratégia podem contribuir; uma resposta não identifica mecanismo de leitura.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs171-familiaridade-declarada-da-forma-escrita",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0aad4",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Explorar familiaridade de duas formas escritas». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Leia «nuvem» e «nuven» no seu ritmo. Que condição afetou a leitura ou a possibilidade de responder?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que forma parece familiar ou indeterminada? Você pode marcar ambas ou nenhuma.",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Em que pista se apoia, se quiser descrevê-la?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_forma_e_funcao_de_gesto",
+      "title": "Descrever a forma e o propósito de um gesto",
+      "instruction": "Em uma situação neutra de indicar onde deixar um objeto, descrever um gesto inventado e a função pretendida, sem gravar imagens ou atribuir precisão interpretativa. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro separado da configuração corporal e da informação que se pretendia sinalizar com ela.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rdoc-comunicacao-social",
+      "method": "reflexao",
+      "source": "nimh-rdoc-definitions",
+      "limitation": "O propósito informado e a compreensão do interlocutor são distintos. Quando a execução for imaginada, a etiqueta é hipotética.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs171-forma-de-gesto-e-funcao-comunicativa-descritas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rdoc-producao-de-gesto-social-nao-facial",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever a forma e o propósito de um gesto». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Num cenário fictício, alguém precisa indicar onde deixar uma caixa. Que contexto imagina?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual gesto inventaria e qual informação gostaria de sinalizar?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que parte da compreensão pela outra pessoa permanece desconhecida?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

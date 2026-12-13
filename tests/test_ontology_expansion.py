@@ -2876,6 +2876,15 @@ class OntologyExpansionTest(unittest.TestCase):
              "nimh-rdoc-definitions", "martin-usos-humor-2003", "smallwood-schooler-2006"},
         )
 
+    def test_affect_voice_and_social_context_observations_keep_conditions_separate(self):
+        self.assert_new_direct_observations(
+            "ontology-experience-voice-social-context-batch.json",
+            "hio-observaveis-de-experiencia-voz-e-redes.tsv", 17,
+            {"macro-03", "macro-24", "macro-25", "macro-26", "macro-27"},
+            {"bcio-moa-hbcp-2026-11-10", "cogatlas-concepts-2026-12-13",
+             "nimh-rdoc-definitions", "obo-mfoem-2025-07-31"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

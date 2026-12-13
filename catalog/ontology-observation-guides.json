@@ -1,6 +1,6 @@
 {
-  "version": "1.76.0",
-  "ontology_release": "0.170.0",
+  "version": "1.77.0",
+  "ontology_release": "0.171.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8617,6 +8617,108 @@
       "context": "Leitura breve de material próprio, com possibilidade de não observar a mudança.",
       "window": "Do trecho da tarefa até o momento percebido de retorno ou fim da leitura.",
       "limitation": "O momento relatado depende da consciência e da memória. A observação não estabelece ausência de atenção ou condição clínica. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-inicio-e-fim-de-raiva-referida": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Em contexto cotidiano neutro, sem identificação de outras pessoas.",
+      "window": "Durante uma ocasião delimitada ou logo depois.",
+      "limitation": "São marcos lembrados, sujeitos à imprecisão temporal. Ausência de marco e ausência de experiência têm significados distintos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-pista-material-e-nojo-relatado": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Descrição ficcional, sem imagens aversivas e sem exposição.",
+      "window": "Imediatamente após a leitura voluntária.",
+      "limitation": "A ausência de resposta não significa tolerância. Uma descrição fictícia não confirma resposta à exposição real. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-fronteira-de-contato-e-nojo-relatado": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Situação inventada, sem referência a grupos, identidades ou condições de saúde.",
+      "window": "Depois da descrição da cena escolhida.",
+      "limitation": "A reação numa cena não autoriza generalizar para pessoas, grupos ou intenções. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-experiencia-favoravel-ocorrida-e-felicidade-referida": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Evento cotidiano leve ou fictício, sem dados de terceiros.",
+      "window": "Na mesma ocasião ou indicando o intervalo recordado.",
+      "limitation": "A relação é atribuída pela pessoa. Expectativa e experiência já ocorrida são relatadas separadamente. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-acao-omissao-e-responsabilidade-atribuida": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Cenário de baixo impacto, sem informação identificável e sem indução de culpa.",
+      "window": "Durante a leitura e a resposta voluntária.",
+      "limitation": "Atribuição de responsabilidade favorece descrição do juízo e pode coexistir com emoção indeterminada. Não estabelece culpa de fato. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-padrao-de-autoavaliacao-e-vergonha-referida": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Exemplo voluntário fictício, sem exposição pessoal.",
+      "window": "Logo após leitura.",
+      "limitation": "Padrão expresso, emoção e reações de terceiros são informações distintas. A situação não confirma um traço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-retorno-disponivel-com-acesso-impedido": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Situação simulada, sem dinheiro, perda real ou engano experimental.",
+      "window": "Na rodada delimitada da atividade fictícia.",
+      "limitation": "Resposta indica como a pessoa descreve a situação. Ela não mede sofrimento, frustrabilidade ou efeito causal de retirada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-retorno-previamente-disponivel-retirado": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Rodadas fictícias previamente informadas, sem recompensa real.",
+      "window": "Com marcação da rodada em que a regra muda.",
+      "limitation": "A descrição da regra não mede a reação afetiva. A ausência de retorno pode ter outras causas quando as regras não forem conhecidas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-origem-atribuida-a-uma-ideia-de-tarefa": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Problema fictício de organização de materiais, dispensando o relato de pensamentos íntimos.",
+      "window": "Logo depois da proposta ou retomada.",
+      "limitation": "É um relato de atribuição em tarefa neutra. Origem percebida, autoria efetiva e avaliação clínica exigem evidências diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-papel-domestico-no-contexto-da-atividade": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Mapa neutro e fictício, sem nomes, endereços ou composição familiar real.",
+      "window": "Referente à única atividade escolhida.",
+      "limitation": "Descreve o ambiente social escolhido. Não mede qualidade do vínculo ou suporte percebido. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-contato-de-amizade-como-condicao-da-atividade": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Situação inventada e neutra, sem conteúdo de conversas reais.",
+      "window": "Referente a um contato ou troca delimitada.",
+      "limitation": "Disponibilidade de contato, qualidade da amizade e apoio recebido têm registros distintos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-contato-por-papel-profissional-compartilhado": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Cenário inventado, sem empregador, local, identificadores de conta ou dados de colegas.",
+      "window": "Referente a uma situação de contato declarada.",
+      "limitation": "O caso descreve a rede em um contexto, sem medir sociabilidade, desempenho ou extensão da rede. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-origem-declarada-e-credibilidade-atribuida": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Duas descrições originais e fictícias, sem acesso a mensagens pessoais.",
+      "window": "Na leitura de cada descrição, antes de sobrepor as respostas.",
+      "limitation": "Credibilidade atribuída é crença relatada. Uma pista contextual não verifica a autenticidade nem a qualidade da mensagem. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-familiaridade-declarada-da-forma-escrita": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Leitura visual em português brasileiro, sem cronometragem ou comparação normativa.",
+      "window": "Resposta imediatamente após o par impresso.",
+      "limitation": "A familiaridade é declarada. Conhecimento ortográfico, atenção, variação linguística e estratégia podem contribuir; uma resposta não identifica mecanismo de leitura. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-forma-de-gesto-e-funcao-comunicativa-descritas": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Simulação sem contato, gravação ou dados de terceiros.",
+      "window": "Na proposta ou na execução voluntária do gesto.",
+      "limitation": "O propósito informado e a compreensão do interlocutor são distintos. Quando a execução for imaginada, a etiqueta é hipotética. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-intensidade-percebida-dois-trechos-da-propria-fala": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Sem gravação, medidor acústico ou participação de terceiros.",
+      "window": "Comparação durante uma só sessão e com o mesmo ambiente declarado.",
+      "limitation": "Volume percebido não corresponde a decibéis calibrados. Mudanças do ambiente ou esforço podem afetar o relato. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs171-duracao-de-uma-emissao-continuada": {
+      "method": "Registro descritivo voluntário com indicação de relato, situação fictícia ou estimativa manual, conforme a condição.",
+      "context": "Sem gravação. Os dados de conteúdo podem ser omitidos integralmente.",
+      "window": "Um turno de fala com condição declarada.",
+      "limitation": "A duração difere da intensidade vocal e da velocidade de articulação. Uma estimativa manual tem resolução e erro desconhecidos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }
