@@ -16,6 +16,32 @@ def preceding(release, batch):
     })
 
 
+def reviewed_sheet_classes(folder):
+    # These sheets supplied historical nodes before the transverse class manifest.
+    historical = {
+        "hio-cobertura-ampliada.tsv", "hio-indicadores-afeto-metas.tsv",
+        "hio-indicadores-afeto-valores.tsv", "hio-indicadores-chc-2014.tsv",
+        "hio-indicadores-situados.tsv", "hio-indicadores-sociais-identidade.tsv",
+        "hio-observaveis-conceituais.tsv", "hio-observaveis-macrodominios.tsv",
+        "hio-observaveis-planos-contextos.tsv",
+    }
+    # The second published revision names short auditory retention explicitly.
+    declared = {("chc21-ga-um", 2): "capacidade_cognitiva"}
+    for sheet in sorted(folder.glob("hio-*.tsv")):
+        if sheet.name in historical:
+            continue
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            columns = set(next(csv.reader(stream, delimiter="\t"), ()))
+        if not {"id", "class", "version"} <= columns:
+            continue
+        for identifier, (revision, name) in classes.overrides(sheet).items():
+            prior = declared.setdefault((identifier, revision), name)
+            if prior != name:
+                raise ValueError(f"Classificação divergente em {sheet.name}: {identifier} v{revision}")
+    return {identifier: (revision, declared[identifier, revision])
+            for identifier, revision in sorted(declared)}
+
+
 @cache
 def atlas_fixtures(catalog):
     published = review.load(catalog / "ontology.json")
@@ -1109,14 +1135,12 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(prior, curated, sources, release["release"]), batch)
         self.assertEqual(review.expand_batch(prior, batch), release)
         review.assess(prior, release)
-        mapping = classes.overrides(curated)
         current = self.integration_base(catalog)
         sheet = catalog / "sources/hio-processos.tsv"
         extension = review.load(catalog / "ontology-processes-batch.json")
         self.assertEqual(classes.batch(release, sheet, review.load(catalog / "sources/hio-processos-fontes.json"), current["release"]), extension)
         self.assertEqual(review.expand_batch(release, extension), current)
         review.assess(release, current)
-        mapping.update(classes.overrides(sheet))
         latest = self.regulation_base(catalog)
         integrated = review.load(catalog / "ontology-integrated-batch.json")
         integrated_sheet = catalog / "sources/hio-integrado.tsv"
@@ -1125,7 +1149,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(current, integrated), latest)
         review.assess(current, latest)
         self.assertEqual(sum(node["kind"] == "subdominio" for node in latest["nodes"]), 200)
-        mapping.update(classes.overrides(integrated_sheet))
         regulation = review.load(catalog / "ontology-regulation-batch.json")
         regulation_sheet = catalog / "sources/hio-regulacao.tsv"
         published = self.learning_base(catalog)
@@ -1135,7 +1158,6 @@ class OntologyExpansionTest(unittest.TestCase):
         review.assess(latest, published)
         guides = review.load(catalog / "ontology-observation-guides.json")
         self.assertTrue({node["id"] for node in regulation["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
-        mapping.update(classes.overrides(regulation_sheet))
         latest = self.situated_base(catalog)
         learning = review.load(catalog / "ontology-learning-trust-batch.json")
         learning_sheet = catalog / "sources/hio-aprendizagem-confianca.tsv"
@@ -1144,7 +1166,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(published, learning), latest)
         review.assess(published, latest)
         self.assertTrue({node["id"] for node in learning["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
-        mapping.update(classes.overrides(learning_sheet))
         batch = review.load(catalog / "ontology-situated-observation-batch.json")
         sheet = catalog / "sources/hio-observacoes-situadas.tsv"
         current = self.cognitive_base(catalog)
@@ -1153,7 +1174,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(latest, batch), current)
         review.assess(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
-        mapping.update(classes.overrides(sheet))
         latest = self.operational_base(catalog)
         batch = review.load(catalog / "ontology-cognitive-operation-batch.json")
         sheet = catalog / "sources/hio-operacao-cognitiva.tsv"
@@ -1162,7 +1182,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(current, batch), latest)
         review.assess(current, latest)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
-        mapping.update(classes.overrides(sheet))
         current = self.multimethod_base(catalog)
         batch = review.load(catalog / "ontology-operational-coverage-batch.json")
         sheet = catalog / "sources/hio-cobertura-operacional.tsv"
@@ -1171,7 +1190,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(latest, batch), current)
         review.assess(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
-        mapping.update(classes.overrides(sheet))
         batch = review.load(catalog / "ontology-multimethod-batch.json")
         published = self.atlas_release(catalog, batch["release"])
         sheet = catalog / "sources/hio-multimetodo.tsv"
@@ -1180,7 +1198,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(current, batch), published)
         review.assess(current, published)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
-        mapping.update(classes.overrides(sheet))
         taxonomy = review.load(catalog / "ontology-documented-taxonomies-batch.json")
         taxonomy_release = self.atlas_release(catalog, taxonomy["release"])
         taxonomy_base = preceding(taxonomy_release, taxonomy)
@@ -1193,7 +1210,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(sum(n["kind"] == "subdominio" for n in taxonomy["nodes"]), 5)
         self.assertTrue(all(n["status"] == "candidato" and n["kind"] != "indicador" for n in taxonomy["nodes"]))
         self.assertEqual(len([edge for edge in taxonomy["relations"] if edge["predicate"] == "sobrepoe"]), 3)
-        mapping.update(classes.overrides(taxonomy_sheet))
         focused = review.load(catalog / "ontology-focused-cognitive-batch.json")
         focused_release = self.atlas_release(catalog, focused["release"])
         focused_base = preceding(focused_release, focused)
@@ -1211,7 +1227,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "scs-autocompaixao"
                             and set(edge["source_ids"]) == {"neff-autocompaixao-teoria-2003", "scs-autocompaixao-origem"}
                             for edge in focused["relations"]))
-        mapping.update(classes.overrides(focused_sheet))
         primary = review.load(catalog / "ontology-primary-taxonomy-batch.json")
         primary_release = self.atlas_release(catalog, primary["release"])
         primary_base = preceding(primary_release, primary)
@@ -1228,7 +1243,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(vignoles.count("faceta"), 6)
         self.assertTrue(any(edge["predicate"] == "sobrepoe" and edge["to"]["id"] == "caps-padrao-se-entao"
                             and len(edge["source_ids"]) == 2 for edge in primary["relations"]))
-        mapping.update(classes.overrides(primary_sheet))
         social = review.load(catalog / "ontology-social-temperament-batch.json")
         social_release = self.atlas_release(catalog, social["release"])
         social_base = preceding(social_release, social)
@@ -1241,7 +1255,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(sum(n["kind"] == "faceta" for n in social["nodes"]), 21)
         self.assertTrue(all(node["status"] == "candidato" for node in social["nodes"]))
         self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
-        mapping.update(classes.overrides(social_sheet))
         chc = review.load(catalog / "ontology-chc-2014-complement-batch.json")
         chc_release = self.atlas_release(catalog, chc["release"])
         chc_base = preceding(chc_release, chc)
@@ -1254,7 +1267,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(n["kind"] == "construto" and n["status"] == "candidato" for n in chc["nodes"]))
         self.assertIn("chc21-ga-u1-u9", codes)
         self.assertTrue(codes.isdisjoint({"chc21-ga-u1", "chc21-ga-u9", "chc21-ga-up", "chc21-glr-recuperar-la"}))
-        mapping.update(classes.overrides(chc_sheet))
         revision = review.load(catalog / "ontology-chc-2014-revision-batch.json")
         revised_release = self.atlas_release(catalog, revision["release"])
         self.assertEqual(review.expand_batch(chc_release, revision), revised_release)
@@ -1267,7 +1279,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({(edge["from"]["version"], edge["to"]["id"], edge["predicate"])
                           for edge in revised_release["relations"] if edge["from"]["id"] == "chc21-ga-um"},
                          {(1, "chc21-ga", "parte_de"), (2, "chc21-ga", "parte_de")})
-        mapping["chc21-ga-um"] = (2, "capacidade_cognitiva")
         social = review.load(catalog / "ontology-social-emotion-learning-batch.json")
         social_release = self.atlas_release(catalog, social["release"])
         social_base = preceding(social_release, social)
@@ -1281,7 +1292,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(n["status"] == "candidato" for n in social["nodes"]))
         self.assertTrue(all(edge["predicate"] in {"parte_de", "sobrepoe"} for edge in social["relations"]))
         self.assertEqual(sum(n["id"].startswith("luyckx-") and n["kind"] == "faceta" for n in social["nodes"]), 4)
-        mapping.update(classes.overrides(social_sheet))
         affect = review.load(catalog / "ontology-personality-motivation-affect-batch.json")
         affect_release = self.atlas_release(catalog, affect["release"])
         affect_base = preceding(affect_release, affect)
@@ -1302,7 +1312,6 @@ class OntologyExpansionTest(unittest.TestCase):
         outcomes = [node for node in affect["nodes"] if node["id"].startswith("pekrun-resultado-")]
         self.assertEqual(len(outcomes), 7)
         self.assertTrue(all(node["source_ids"] == ["pekrun-controle-valor-2024"] for node in outcomes))
-        mapping.update(classes.overrides(affect_sheet))
         context = review.load(catalog / "ontology-context-taxonomies-coverage-batch.json")
         context_release = self.atlas_release(catalog, context["release"])
         context_base = preceding(context_release, context)
@@ -1328,7 +1337,6 @@ class OntologyExpansionTest(unittest.TestCase):
             if node["kind"] == "indicador":
                 self.assertTrue(all(guides["indicators"][node["id"]][key].strip()
                                     for key in ("method", "context", "window", "limitation")))
-        mapping.update(context_overrides)
         epistemic = review.load(catalog / "ontology-epistemic-emotions-batch.json")
         epistemic_release = self.atlas_release(catalog, epistemic["release"])
         epistemic_base = preceding(epistemic_release, epistemic)
@@ -1351,7 +1359,6 @@ class OntologyExpansionTest(unittest.TestCase):
         for edge in operational:
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
-        mapping.update(epistemic_classes)
         regulation = review.load(catalog / "ontology-metacognitive-regulation-batch.json")
         regulation_release = self.atlas_release(catalog, regulation["release"])
         regulation_base = preceding(regulation_release, regulation)
@@ -1377,7 +1384,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({edge["to"]["id"] for edge in observed}, operations)
         self.assertEqual(len(observed), 2)
         self.assertTrue(all(guides["indicators"][edge["from"]["id"]]["window"].strip() for edge in observed))
-        mapping.update(regulation_classes)
         transverse = review.load(catalog / "ontology-balanced-direct-observables-batch.json")
         transverse_release = self.atlas_release(catalog, transverse["release"])
         transverse_base = preceding(transverse_release, transverse)
@@ -1410,7 +1416,6 @@ class OntologyExpansionTest(unittest.TestCase):
                                 for key in ("method", "context", "window", "limitation")))
         self.assertTrue(all(node["kind"] == "indicador" and node["status"] == "candidato"
                             for node in transverse["nodes"]))
-        mapping.update(transverse_classes)
         pekrun = review.load(catalog / "ontology-pekrun-social-appraisals-batch.json")
         pekrun_release = self.atlas_release(catalog, pekrun["release"])
         pekrun_base = preceding(pekrun_release, pekrun)
@@ -1446,7 +1451,6 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         self.assertEqual({edge["predicate"] for edge in pekrun["relations"]},
                          {"parte_de", "sobrepoe", "operacionaliza"})
-        mapping.update(pekrun_classes)
         balanced = review.load(catalog / "ontology-balanced-values-cognition-batch.json")
         balanced_release = self.atlas_release(catalog, balanced["release"])
         balanced_base = preceding(balanced_release, balanced)
@@ -1479,7 +1483,6 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
         self.assertTrue(all(node["status"] == "candidato" for node in balanced["nodes"]))
-        mapping.update(balanced_classes)
         motor = review.load(catalog / "ontology-rdoc-motor-actions-batch.json")
         motor_release = self.atlas_release(catalog, motor["release"])
         motor_base = preceding(motor_release, motor)
@@ -1517,7 +1520,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertIn("hirs31-plano-motor", linked_indicators["rdoc-acao-motora-planejamento"])
         guide = guides["indicators"][indicator]
         self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
-        mapping.update(classifications)
         perceived = review.load(catalog / "ontology-promis-perceived-cognition-batch.json")
         perceived_release = self.atlas_release(catalog, perceived["release"])
         perceived_base = preceding(perceived_release, perceived)
@@ -1550,7 +1552,6 @@ class OntologyExpansionTest(unittest.TestCase):
         for edge in perceived_edges:
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
-        mapping.update(perceived_classes)
         source_task = review.load(catalog / "ontology-source-attribution-batch.json")
         source_release = self.atlas_release(catalog, source_task["release"])
         source_base = preceding(source_release, source_task)
@@ -1595,7 +1596,6 @@ class OntologyExpansionTest(unittest.TestCase):
         for edge in observed:
             guide = guides["indicators"][edge["from"]["id"]]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
-        mapping.update(sapa_classes)
         contour = review.load(catalog / "ontology-embedded-contour-batch.json")
         contour_release = self.atlas_release(catalog, contour["release"])
         contour_base = preceding(contour_release, contour)
@@ -1643,7 +1643,6 @@ class OntologyExpansionTest(unittest.TestCase):
             guide = guides["indicators"][indicator]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
             self.assertIn("origem comum", guide["limitation"])
-        mapping.update(classes.overrides(chc_sheet))
         existential = review.load(catalog / "ontology-pekrun-existential-emotions-batch.json")
         existential_release = self.atlas_release(catalog, existential["release"])
         existential_base = preceding(existential_release, existential)
@@ -1677,7 +1676,6 @@ class OntologyExpansionTest(unittest.TestCase):
         existential_classes = classes.overrides(existential_sheet)
         self.assertEqual(existential_classes,
                          {domain: (1, "agrupamento"), **dict.fromkeys(states, (1, "estado"))})
-        mapping.update(existential_classes)
         attribution = review.load(catalog / "ontology-social-attributions-context-batch.json")
         attribution_release = self.atlas_release(catalog, attribution["release"])
         attribution_base = preceding(attribution_release, attribution)
@@ -1732,7 +1730,6 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(attribution_classes,
                          {group: (1, "agrupamento"), **dict.fromkeys(beliefs, (1, "crenca")),
                           **dict.fromkeys(attribution_targets, (1, "indicador"))})
-        mapping.update(attribution_classes)
         values = review.load(catalog / "ontology-personality-values-situated-batch.json")
         values_release = self.atlas_release(catalog, values["release"])
         values_base = preceding(values_release, values)
@@ -1773,7 +1770,6 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertIn("origem comum", guide["limitation"])
         value_classes = classes.overrides(values_sheet)
         self.assertEqual(value_classes, dict.fromkeys(value_targets, (1, "indicador")))
-        mapping.update(value_classes)
         interests = review.load(catalog / "ontology-early-situational-interest-batch.json")
         interests_release = self.atlas_release(catalog, interests["release"])
         interests_base = preceding(interests_release, interests)
@@ -1849,7 +1845,6 @@ class OntologyExpansionTest(unittest.TestCase):
                                            **dict.fromkeys(interest_states, (1, "estado")),
                                            **dict.fromkeys(interest_contexts, (1, "contexto")),
                                            **dict.fromkeys(interest_targets, (1, "indicador"))})
-        mapping.update(interest_classes)
         cognitive_social = review.load(catalog / "ontology-cognitive-social-source-observables-batch.json")
         cognitive_social_release = self.atlas_release(catalog, cognitive_social["release"])
         cognitive_social_base = preceding(cognitive_social_release, cognitive_social)
@@ -1889,109 +1884,9 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertIn("origem comum", guide["limitation"])
         cognitive_social_classes = classes.overrides(cognitive_social_sheet)
         self.assertEqual(cognitive_social_classes, dict.fromkeys(cognitive_social_targets, (1, "indicador")))
-        mapping.update(cognitive_social_classes)
-        mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-schindler.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-pertencimento-contextual-allen.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-pertencimento-estetica.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-metodos-distintos.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aquisicao-equilibrada.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-origens-teorias-metacognitivas.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-sono-e-fadiga-conceitual.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-respostas-esteticas-agrado-desagrado.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-valor-da-atividade-e-funcoes-do-plano.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-contextos-diversos.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-resolucao-criativa-e-adocao-digital.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-processos-memoria-declarativa-e-concordancia.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-causais-e-pistas-habituais.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-emocoes-de-desfecho-e-vinculo-seletivo.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-meta-e-orientacao-situada.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-objetos-de-julgamento-proprio-e-alheio.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-contextos-de-interesse-e-criatividade-no-trabalho.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-juizo-e-contexto.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-de-raciocinio-motivado.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aprendizagem-trabalho-e-adocao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-comparacao-e-retorno.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-emocoes-sociais-epistemicas-e-de-realizacao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-dor-percebida-e-funcionamento-fisico.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referentes-e-condicoes.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-e-processos-da-criatividade.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-percepcao-e-avaliacao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-processos-de-regulacao-situada.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-contexto-e-regulacao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-ativacao-e-objetos-da-experiencia.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-apreciacao-e-cognicao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-interesse-e-funcionamento-percebido.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interesse-funcao-e-contexto.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-linguagem-e-sinais-sociais.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-sinal-social-e-contexto.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-ameaca-perda-e-aprendizagem.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-referencia-e-aprendizagem.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-identidade-e-funcoes-metacognitivas.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-identidade-e-funcionamento.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-aspiracoes-e-valoracao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-aspiracoes-e-situacoes.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-condicoes-de-avaliacao-e-busca-de-metas.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-realizacao-e-busca-de-metas.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-agencia-memoria-e-metas-sociais.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-processos-e-contextos.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-avaliacao-realizacao-e-relacoes-agencia.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-aprendizagem-e-contextos-sociais.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-referentes-sociais-e-apreciacoes-de-si.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-autodescricao-acao-e-participacao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-referentes-esteticos-e-teoria-metacognitiva.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-interpretacao-e-funcionalidade.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-acoes-e-documentos.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-de-alocacao-e-acao-situada.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-aprendizagem-autorregulada-zimmerman.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-contraexemplo-condicional.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-atividade-e-do-contexto-pintrich.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-criterios-de-alocacao-social.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-motivacao-e-do-afeto-pintrich.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-metodos-bcto-v20261110.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-experiencia-afetiva-e-funcionamento-obo.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-situados-ab5c.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-operacoes-comunicacao-e-avaliacao-obo.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-dominios-afetivo-e-motor-nih-toolbox.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-discriminacao-auditiva-pareada-rdoc.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-fatores-e-observaveis-spi27.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-previsao-de-simbolos-com-retorno.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-crencas-de-consequencia-e-capacidade-bcio.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-comparacao-de-sequencia-visual-rdoc.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-indicadores-observacionais-em-facetas-ab5c.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-competencias-adultas-piaac-c2.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-experimentos-de-medidas-e-avisos-piaac.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-experimentos-condicao-e-conflito-piaac.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-atualizacao-e-selecao-de-documento.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-duracao-visual-e-viabilidade-de-plano.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-avaliacoes-e-afetos-situados-mfoem.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-processos-e-disposicoes-na-ontologia-mf.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-sinais-situados-de-atencao-criatividade-e-afeto.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-cognitive-atlas-processos.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-regulacao-apoio-e-contexto-narrativo.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-cognitive-atlas-memoria-linguagem-e-aprendizagem.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-artefatos-e-observacao-complementar.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-autorregulacao-metas-e-papeis-bcio.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-tci-r-facetas-e-observaveis.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-mpq-bf-facetas-e-observaveis.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-inferencia-tempo-e-compromisso.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-mfoem-afetos-e-referentes.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-eros-alvo-e-direcao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-maia2-dimensoes-e-observaveis.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-julgamentos-para-agir-e-comunicar-bcio.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-csip-setores-e-observaveis.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-bis11-modelos-e-observaveis.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-identificacao-e-autoestima-grupais.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-ders-edicoes-e-episodios.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-orientacoes-motivacionais-e-perseveracao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observaveis-leitura-escrita-e-orientacao.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-humor-e-referentes-de-experiencia-mfoem.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-expressao-movimento-e-fala-mfoem.tsv"))
-        mapping.update(classes.overrides(catalog / "sources/hio-observavel-sinal-visual-unico.tsv"))
-        classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
+        published = review.load(catalog / "ontology.json")
+        mapping = reviewed_sheet_classes(catalog / "sources")
+        classified = classes.manifest(published, mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",
                     "cif-b114":"condicao_funcional", "tci-dano":"traco_latente",
@@ -2014,7 +1909,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual({key: classified["nodes"][key]["class"] for key in expected}, expected)
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
-            classes.manifest(latest, mapping)
+            classes.manifest(published, mapping)
 
     def test_aesthetic_response_groups_preserve_conceptual_scope_and_provenance(self):
         catalog = review.ROOT / "catalog"
