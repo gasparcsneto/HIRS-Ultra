@@ -217,3 +217,19 @@ a primeira execução teve p50 superior e a réplica apresentou faixas
 próximas. O maior p95 com filtro na réplica menor foi 20,09 ms,
 ante 15,62 ms na base. A dispersão entre blocos limita a estimativa
 de latência de cauda para outros ambientes e cargas.
+
+## Carregamento do catálogo da edição
+
+O servidor serializa uma vez o catálogo fixado na compilação e
+reutiliza os bytes após verificar a sessão de cada solicitação.
+Consultas a registros individuais seguem pelas rotas autenticadas.
+A política HTTP `Cache-Control: no-store` permanece aplicada.
+
+Em dois processos de depuração com Atlas 0.141.0, bancos isolados e
+sessões sintéticas, 24 pares alternados de solicitações em loopback
+após três aquecimentos tiveram medianas de 134,29 ms na base e 1,57 ms
+com a reutilização. Os 3.182.169 bytes da resposta coincidiram em
+todas as solicitações. O teste também confirmou HTTP 401 após
+aquecimento quando a sessão foi omitida. O ensaio mede o servidor
+Cloud aquecido. Rede, primeira solicitação, distribuição de cauda e
+dispositivos físicos exigem medidas próprias.
