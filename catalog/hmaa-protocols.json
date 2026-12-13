@@ -1,5 +1,5 @@
 {
-  "version": "1.49.0",
+  "version": "1.50.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -17783,6 +17783,366 @@
               "id": "qualificar",
               "prompt": "Que acontecimento local contaria como utilidade? Foi registrado ou ainda é hipótese?",
               "observable": "Critério e estado da verificação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 7,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "escolher_documento_para_uma_pergunta",
+      "title": "Escolher um documento para responder a uma pergunta",
+      "instruction": "Imagine que quer descobrir até quando um item emprestado pode ser devolvido. Há um aviso de empréstimos, uma lista de oficinas e uma lista de livros recebidos. Todos os materiais são fictícios.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-leitura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Relacionar escolha de documento a uma pergunta antes de confirmar o conteúdo.",
+        "completion": "Guardar pergunta, documento escolhido, pista e condição para verificar.",
+        "limitation": "Um acerto pode refletir título informativo ou familiaridade com o tema.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Escolher um documento para responder a uma pergunta». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-leitura-selecao-de-texto",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de situar_uma_duvida_de_leitura, edição 1.0.0. Indicador hirs134-piaac-leitura-selecao-de-texto, revisão 1. Fonte ocde-piaac-c2-2021-leitura. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual documento abriria primeiro para responder à pergunta?",
+              "observable": "Documento escolhido"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que pista do título motivou a escolha?",
+              "observable": "Pista de seleção"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação confirmaria ou refutaria a escolha depois de abrir o documento?",
+              "observable": "Critério de confirmação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "deliberar_sobre_duas_afirmacoes_divergentes",
+      "title": "Examinar duas afirmações que divergem",
+      "instruction": "Imagine dois avisos fictícios sobre o horário do mesmo espaço. Um menciona abertura às 10h e outro às 11h. Nenhum informa a data da última revisão.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-leitura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a atribuição de uma afirmação a cada fonte e a condição para decidir se há conflito real.",
+        "completion": "Guardar as afirmações, uma hipótese sobre a diferença e a verificação necessária.",
+        "limitation": "Divergência pode decorrer de recorte temporal, definições ou informação insuficiente.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Examinar duas afirmações que divergem». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-leitura-conflito-entre-textos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs134-piaac-leitura-conflito-entre-textos, revisão 1. Fonte ocde-piaac-c2-2021-leitura. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual afirmação você atribui a cada aviso?",
+              "observable": "Atribuição por fonte"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que pode explicar a diferença sem supor que um autor errou?",
+              "observable": "Hipótese sobre a divergência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação consultaria ou que conclusão deixaria em aberto?",
+              "observable": "Verificação ou abstenção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "formular_situacao_com_unidades",
+      "title": "Formular um problema com grandezas e unidades",
+      "instruction": "Imagine que precisa prever quanta fita vai separar para quatro caixas de larguras diferentes. Defina o que precisaria medir e o que sua primeira aproximação supõe. Não é necessário encontrar um número.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-numeracia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar formulação, hipótese e cálculo em um problema original.",
+        "completion": "Guardar grandezas, unidades, relação proposta e uma limitação.",
+        "limitation": "A escolha descreve a formulação deste problema e depende de escolarização e familiaridade.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Formular um problema com grandezas e unidades». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-numeracia-formulacao-quantitativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs134-piaac-numeracia-formulacao-quantitativa, revisão 1. Fonte ocde-piaac-c2-2021-numeracia. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que grandezas e unidades seriam necessárias?",
+              "observable": "Grandezas e unidades"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que relação você usaria para obter a quantidade total?",
+              "observable": "Relação proposta"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual suposição precisa estar satisfeita para a relação funcionar?",
+              "observable": "Hipótese ou informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "verificar_ordem_de_grandeza_de_um_resultado",
+      "title": "Verificar se um resultado cabe no problema",
+      "instruction": "Imagine distribuir 10 metros de barbante em cinco partes iguais. Uma conta fictícia aponta 20 metros por parte. Descreva uma verificação simples.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-numeracia",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar como a pessoa avalia unidade, ordem de grandeza e consequência do resultado.",
+        "completion": "Guardar resultado avaliado, verificação e condição de uso.",
+        "limitation": "Plausibilidade não demonstra exatidão; o resultado pode depender de condições omitidas.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Verificar se um resultado cabe no problema». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-numeracia-apreciacao-de-resultado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de testar_regra_com_caso_proprio, edição 1.0.0. Indicador hirs134-piaac-numeracia-apreciacao-de-resultado, revisão 1. Fonte ocde-piaac-c2-2021-numeracia. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual é a unidade e que quantidade real o resultado afirma?",
+              "observable": "Unidade e quantidade"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como verificaria se esse valor cabe no total disponível?",
+              "observable": "Verificação de plausibilidade"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que mudança de unidade ou hipótese alteraria a interpretação?",
+              "observable": "Condição de interpretação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 9,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "representar_estados_acoes_e_restricao",
+      "title": "Representar estado, objetivo e ações de um problema",
+      "instruction": "Imagine três pacotes numa bancada. Um deve ir a uma caixa azul, outro a uma caixa amarela e o restante deve ficar na bancada. Você só pode mover um pacote por vez.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-problema",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o estado, a meta e as ações permitidas antes de resolver.",
+        "completion": "Guardar estado inicial, meta, regra de movimento e uma possível informação ausente.",
+        "limitation": "Uma representação incompleta pode decorrer de instrução ambígua ou informação indisponível.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Representar estado, objetivo e ações de um problema». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-problema-modelo-da-situacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_problema_criterio, edição 1.0.0. Indicador hirs134-piaac-problema-modelo-da-situacao, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Como descreveria a situação inicial sem começar a executar o plano?",
+              "observable": "Estado inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual é o estado desejado e quais ações são permitidas?",
+              "observable": "Meta e ações"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da situação você teve de supor?",
+              "observable": "Suposição ou ausência"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_acoes_pelas_restricoes",
+      "title": "Comparar duas ações diante de restrições",
+      "instruction": "Imagine que precisa levar material para uma atividade. Uma caixa é leve e pouco resistente à água. Outra é pesada e tem tampa firme. Defina primeiro uma restrição de peso e outra sobre chuva.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-problema",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Comparar ações usando as mesmas restrições, separando o que se sabe do que fica em aberto.",
+        "completion": "Guardar restrições, comparação entre duas opções e dado pendente.",
+        "limitation": "A melhor opção depende das restrições e do objetivo declarados.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Comparar duas ações diante de restrições». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-problema-opcoes-e-restricoes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_previsao_de_si, edição 1.0.0. Indicador hirs134-piaac-problema-opcoes-e-restricoes, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que duas restrições são relevantes para a sua escolha?",
+              "observable": "Restrições nomeadas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual atende a cada restrição e qual não permite confirmação?",
+              "observable": "Atendimento ou indeterminação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que medida ou condição faria revisar a comparação?",
+              "observable": "Dado necessário para revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_quando_falta_um_dado_do_problema",
+      "title": "Registrar qual dado falta antes de escolher",
+      "instruction": "Imagine que precisa organizar a devolução de material, mas o aviso só informa a sala e não informa a janela de abertura. Decida se já há informação suficiente para uma escolha.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-metacognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar lacuna de compreensão anterior à execução.",
+        "completion": "Guardar a decisão de suficiência e o dado que falta ou uma justificativa de suficiência.",
+        "limitation": "A declaração pode refletir dúvida, cautela ou informação ambígua, sem inferir precisão metacognitiva.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar qual dado falta antes de escolher». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-metacognicao-suficiencia-da-representacao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_externa, edição 1.0.0. Indicador hirs134-piaac-metacognicao-suficiencia-da-representacao, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que está claro no aviso fictício?",
+              "observable": "Informação inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que falta saber antes de escolher? Se considera suficiente, explique.",
+              "observable": "Lacuna ou suficiência declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que decisão depende da informação ausente?",
+              "observable": "Dependência do dado"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "rever_acao_quando_uma_restricao_muda",
+      "title": "Rever uma ação quando uma condição muda",
+      "instruction": "Imagine escolher um caminho para mover uma caixa leve. Depois você recebe a informação de que um corredor vai ficar fechado. Descreva as escolhas antes e depois.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "piaac-c2-metacognicao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a revisão da ação em duas fases de um problema fictício.",
+        "completion": "Guardar ação inicial, mudança, resposta posterior e justificativa.",
+        "limitation": "A alternativa pode depender de custo de troca e disponibilidade de informação.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Rever uma ação quando uma condição muda». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de documentar_troca_regra, edição 1.0.0. Indicador hirs134-piaac-metacognicao-ajuste-ante-a-mudanca, revisão 1. Fonte ocde-piaac-c2-2021-problema. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual ação escolheria com a informação inicial?",
+              "observable": "Ação inicial"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Depois da mudança, você mantém, troca ou suspende a ação?",
+              "observable": "Resposta à mudança"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que fato mudou sua decisão ou permitiu mantê-la?",
+              "observable": "Critério declarado"
             }
           ]
         }

@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 414)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 359)
+        self.assertEqual(len({row["id"] for row in protocols}), 422)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 367)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 35, 2: 192, 3: 123, 4: 49, 5: 15}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 128, 4: 49, 5: 15}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -209,6 +209,14 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs134-piaac-leitura-selecao-de-texto",
+            "hirs134-piaac-leitura-conflito-entre-textos",
+            "hirs134-piaac-numeracia-formulacao-quantitativa",
+            "hirs134-piaac-numeracia-apreciacao-de-resultado",
+            "hirs134-piaac-problema-modelo-da-situacao",
+            "hirs134-piaac-problema-opcoes-e-restricoes",
+            "hirs134-piaac-metacognicao-suficiencia-da-representacao",
+            "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca",
             "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
             "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
             "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",

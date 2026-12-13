@@ -293,6 +293,31 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(current[target], {indicator: {"ipip-ab5c-preliminar"}})
             self.assertTrue(all(methods[indicator][field].strip() for field in ("method", "context", "window", "limitation")))
 
+    def test_piaac_operations_preserve_chapter_and_scope_boundaries(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-competencias-adultas-piaac-c2.tsv"
+        sources = review.load(catalog / "sources/hio-competencias-adultas-piaac-c2-fontes.json")
+        batch = review.load(catalog / "ontology-piaac-adult-skills-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual({item["locator"].split("#")[1] for item in sources},
+                         {"section-d1e5474", "section-d1e11731", "chapter-d1e20777"})
+        self.assertTrue(all("10.1787/4bc2342d-en" in item["citation"] for item in sources))
+        self.assertEqual(sum(node["kind"] == "faceta" for node in batch["nodes"]), 21)
+        self.assertEqual(sum(node["kind"] == "indicador" for node in batch["nodes"]), 18)
+        _, parents, observed = current_graph(release)
+        self.assertEqual(parents["piaac-c2-leitura"], {"macro-24"})
+        self.assertEqual(parents["piaac-c2-numeracia"], {"macro-20"})
+        self.assertEqual(parents["piaac-c2-problema"], {"macro-21"})
+        self.assertEqual(parents["piaac-c2-metacognicao"], {"macro-14"})
+        for suffix in ("problema-recuperacao-de-conhecimento",
+                       "metacognicao-meta-delimitada", "metacognicao-reflexao-entre-instancias"):
+            self.assertFalse(observed.get(f"piaac-c2-{suffix}"))
+        self.assertEqual(observed["piaac-c2-metacognicao-ajuste-ante-a-mudanca"],
+                         {"hirs134-piaac-metacognicao-ajuste-ante-a-mudanca": {"ocde-piaac-c2-2021-problema"}})
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1431,6 +1456,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-crencas-de-consequencia-e-capacidade-bcio.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-comparacao-de-sequencia-visual-rdoc.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-indicadores-observacionais-em-facetas-ab5c.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-competencias-adultas-piaac-c2.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

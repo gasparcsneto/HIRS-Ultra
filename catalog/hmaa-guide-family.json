@@ -10302,6 +10302,318 @@
           "observable": "Critério e estado da verificação"
         }
       ]
+    },
+    {
+      "id": "escolher_documento_para_uma_pergunta",
+      "title": "Escolher um documento para responder a uma pergunta",
+      "instruction": "Imagine que quer descobrir até quando um item emprestado pode ser devolvido. Há um aviso de empréstimos, uma lista de oficinas e uma lista de livros recebidos. Todos os materiais são fictícios.",
+      "purpose": "Relacionar escolha de documento a uma pergunta antes de confirmar o conteúdo.",
+      "completion": "Guardar pergunta, documento escolhido, pista e condição para verificar.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-leitura",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-leitura",
+      "limitation": "Um acerto pode refletir título informativo ou familiaridade com o tema.",
+      "template": {
+        "id": "situar_uma_duvida_de_leitura",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-leitura-selecao-de-texto",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-leitura-selecao-de-texto",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Escolher um documento para responder a uma pergunta». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual documento abriria primeiro para responder à pergunta?",
+          "observable": "Documento escolhido"
+        },
+        {
+          "prompt": "Que pista do título motivou a escolha?",
+          "observable": "Pista de seleção"
+        },
+        {
+          "prompt": "Que informação confirmaria ou refutaria a escolha depois de abrir o documento?",
+          "observable": "Critério de confirmação"
+        }
+      ]
+    },
+    {
+      "id": "deliberar_sobre_duas_afirmacoes_divergentes",
+      "title": "Examinar duas afirmações que divergem",
+      "instruction": "Imagine dois avisos fictícios sobre o horário do mesmo espaço. Um menciona abertura às 10h e outro às 11h. Nenhum informa a data da última revisão.",
+      "purpose": "Registrar a atribuição de uma afirmação a cada fonte e a condição para decidir se há conflito real.",
+      "completion": "Guardar as afirmações, uma hipótese sobre a diferença e a verificação necessária.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-leitura",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-leitura",
+      "limitation": "Divergência pode decorrer de recorte temporal, definições ou informação insuficiente.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Examinar duas afirmações que divergem». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual afirmação você atribui a cada aviso?",
+          "observable": "Atribuição por fonte"
+        },
+        {
+          "prompt": "O que pode explicar a diferença sem supor que um autor errou?",
+          "observable": "Hipótese sobre a divergência"
+        },
+        {
+          "prompt": "Que informação consultaria ou que conclusão deixaria em aberto?",
+          "observable": "Verificação ou abstenção"
+        }
+      ]
+    },
+    {
+      "id": "formular_situacao_com_unidades",
+      "title": "Formular um problema com grandezas e unidades",
+      "instruction": "Imagine que precisa prever quanta fita vai separar para quatro caixas de larguras diferentes. Defina o que precisaria medir e o que sua primeira aproximação supõe. Não é necessário encontrar um número.",
+      "purpose": "Separar formulação, hipótese e cálculo em um problema original.",
+      "completion": "Guardar grandezas, unidades, relação proposta e uma limitação.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-numeracia",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-numeracia",
+      "limitation": "A escolha descreve a formulação deste problema e depende de escolarização e familiaridade.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-numeracia-formulacao-quantitativa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-numeracia-formulacao-quantitativa",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Formular um problema com grandezas e unidades». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que grandezas e unidades seriam necessárias?",
+          "observable": "Grandezas e unidades"
+        },
+        {
+          "prompt": "Que relação você usaria para obter a quantidade total?",
+          "observable": "Relação proposta"
+        },
+        {
+          "prompt": "Qual suposição precisa estar satisfeita para a relação funcionar?",
+          "observable": "Hipótese ou informação ausente"
+        }
+      ]
+    },
+    {
+      "id": "verificar_ordem_de_grandeza_de_um_resultado",
+      "title": "Verificar se um resultado cabe no problema",
+      "instruction": "Imagine distribuir 10 metros de barbante em cinco partes iguais. Uma conta fictícia aponta 20 metros por parte. Descreva uma verificação simples.",
+      "purpose": "Registrar como a pessoa avalia unidade, ordem de grandeza e consequência do resultado.",
+      "completion": "Guardar resultado avaliado, verificação e condição de uso.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-numeracia",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-numeracia",
+      "limitation": "Plausibilidade não demonstra exatidão; o resultado pode depender de condições omitidas.",
+      "template": {
+        "id": "testar_regra_com_caso_proprio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-numeracia-apreciacao-de-resultado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-numeracia-apreciacao-de-resultado",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Verificar se um resultado cabe no problema». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é a unidade e que quantidade real o resultado afirma?",
+          "observable": "Unidade e quantidade"
+        },
+        {
+          "prompt": "Como verificaria se esse valor cabe no total disponível?",
+          "observable": "Verificação de plausibilidade"
+        },
+        {
+          "prompt": "Que mudança de unidade ou hipótese alteraria a interpretação?",
+          "observable": "Condição de interpretação"
+        }
+      ]
+    },
+    {
+      "id": "representar_estados_acoes_e_restricao",
+      "title": "Representar estado, objetivo e ações de um problema",
+      "instruction": "Imagine três pacotes numa bancada. Um deve ir a uma caixa azul, outro a uma caixa amarela e o restante deve ficar na bancada. Você só pode mover um pacote por vez.",
+      "purpose": "Descrever o estado, a meta e as ações permitidas antes de resolver.",
+      "completion": "Guardar estado inicial, meta, regra de movimento e uma possível informação ausente.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-problema",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "limitation": "Uma representação incompleta pode decorrer de instrução ambígua ou informação indisponível.",
+      "template": {
+        "id": "registro_problema_criterio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-problema-modelo-da-situacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-problema-modelo-da-situacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Representar estado, objetivo e ações de um problema». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Como descreveria a situação inicial sem começar a executar o plano?",
+          "observable": "Estado inicial"
+        },
+        {
+          "prompt": "Qual é o estado desejado e quais ações são permitidas?",
+          "observable": "Meta e ações"
+        },
+        {
+          "prompt": "Que parte da situação você teve de supor?",
+          "observable": "Suposição ou ausência"
+        }
+      ]
+    },
+    {
+      "id": "comparar_acoes_pelas_restricoes",
+      "title": "Comparar duas ações diante de restrições",
+      "instruction": "Imagine que precisa levar material para uma atividade. Uma caixa é leve e pouco resistente à água. Outra é pesada e tem tampa firme. Defina primeiro uma restrição de peso e outra sobre chuva.",
+      "purpose": "Comparar ações usando as mesmas restrições, separando o que se sabe do que fica em aberto.",
+      "completion": "Guardar restrições, comparação entre duas opções e dado pendente.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-problema",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "limitation": "A melhor opção depende das restrições e do objetivo declarados.",
+      "template": {
+        "id": "registro_previsao_de_si",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Comparar duas ações diante de restrições». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que duas restrições são relevantes para a sua escolha?",
+          "observable": "Restrições nomeadas"
+        },
+        {
+          "prompt": "Qual atende a cada restrição e qual não permite confirmação?",
+          "observable": "Atendimento ou indeterminação"
+        },
+        {
+          "prompt": "Que medida ou condição faria revisar a comparação?",
+          "observable": "Dado necessário para revisão"
+        }
+      ]
+    },
+    {
+      "id": "registrar_quando_falta_um_dado_do_problema",
+      "title": "Registrar qual dado falta antes de escolher",
+      "instruction": "Imagine que precisa organizar a devolução de material, mas o aviso só informa a sala e não informa a janela de abertura. Decida se já há informação suficiente para uma escolha.",
+      "purpose": "Identificar lacuna de compreensão anterior à execução.",
+      "completion": "Guardar a decisão de suficiência e o dado que falta ou uma justificativa de suficiência.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-metacognicao",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "limitation": "A declaração pode refletir dúvida, cautela ou informação ambígua, sem inferir precisão metacognitiva.",
+      "template": {
+        "id": "registro_fonte_externa",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-metacognicao-suficiencia-da-representacao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-metacognicao-suficiencia-da-representacao",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Registrar qual dado falta antes de escolher». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que está claro no aviso fictício?",
+          "observable": "Informação inicial"
+        },
+        {
+          "prompt": "O que falta saber antes de escolher? Se considera suficiente, explique.",
+          "observable": "Lacuna ou suficiência declarada"
+        },
+        {
+          "prompt": "Que decisão depende da informação ausente?",
+          "observable": "Dependência do dado"
+        }
+      ]
+    },
+    {
+      "id": "rever_acao_quando_uma_restricao_muda",
+      "title": "Rever uma ação quando uma condição muda",
+      "instruction": "Imagine escolher um caminho para mover uma caixa leve. Depois você recebe a informação de que um corredor vai ficar fechado. Descreva as escolhas antes e depois.",
+      "purpose": "Registrar a revisão da ação em duas fases de um problema fictício.",
+      "completion": "Guardar ação inicial, mudança, resposta posterior e justificativa.",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-metacognicao",
+      "method": "reflexao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "limitation": "A alternativa pode depender de custo de troca e disponibilidade de informação.",
+      "template": {
+        "id": "documentar_troca_regra",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Rever uma ação quando uma condição muda». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ação escolheria com a informação inicial?",
+          "observable": "Ação inicial"
+        },
+        {
+          "prompt": "Depois da mudança, você mantém, troca ou suspende a ação?",
+          "observable": "Resposta à mudança"
+        },
+        {
+          "prompt": "Que fato mudou sua decisão ou permitiu mantê-la?",
+          "observable": "Critério declarado"
+        }
+      ]
     }
   ]
 }

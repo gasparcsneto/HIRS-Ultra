@@ -1,6 +1,6 @@
 {
-  "version": "1.39.0",
-  "ontology_release": "0.133.0",
+  "version": "1.40.0",
+  "ontology_release": "0.134.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6595,6 +6595,114 @@
       "context": "Ocasião cotidiana de baixo risco ou cenário fictício. Sem nomes, citações ou outros dados identificáveis de terceiros.",
       "window": "Escolha inicial e busca de aprofundamento em uma janela definida.",
       "limitation": "Interesse e atividade relatados não medem conhecimento, inteligência ou alcance da compreensão."
+    },
+    "hirs134-piaac-leitura-selecao-de-texto": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Antes e depois da primeira consulta.",
+      "limitation": "Um acerto pode refletir título informativo ou familiaridade com o tema."
+    },
+    "hirs134-piaac-leitura-localizacao-no-texto": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Do recebimento da pergunta até localizar ou desistir.",
+      "limitation": "A organização da página e a busca do navegador afetam a tarefa."
+    },
+    "hirs134-piaac-leitura-sentido-literal": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Após ler uma passagem com a fonte ainda acessível.",
+      "limitation": "Paráfrase fraca pode refletir escrita, léxico ou falta de contexto."
+    },
+    "hirs134-piaac-leitura-integracao-de-inferencias": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Após acessar as duas pistas e antes de ver qualquer resposta de referência.",
+      "limitation": "Uma explicação plausível não comprova que seja a única ou a verdadeira."
+    },
+    "hirs134-piaac-leitura-criterio-de-credibilidade": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "No encontro com uma alegação e antes de decidir se será usada.",
+      "limitation": "Atribuição de credibilidade não verifica automaticamente a veracidade da alegação."
+    },
+    "hirs134-piaac-leitura-conflito-entre-textos": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Após ler as duas fontes, antes da síntese.",
+      "limitation": "Divergência pode decorrer de recorte temporal, definições ou informação insuficiente."
+    },
+    "hirs134-piaac-numeracia-formulacao-quantitativa": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Antes de calcular ou medir.",
+      "limitation": "A escolha descreve a formulação deste problema e depende de escolarização e familiaridade."
+    },
+    "hirs134-piaac-numeracia-procedimento-matematico": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Da formulação até obter ou abandonar uma resposta.",
+      "limitation": "A atividade pode usar ferramentas e estratégias diferentes, sem comparação normativa."
+    },
+    "hirs134-piaac-numeracia-apreciacao-de-resultado": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Depois de obter um resultado e antes de usá-lo.",
+      "limitation": "Plausibilidade não demonstra exatidão; o resultado pode depender de condições omitidas."
+    },
+    "hirs134-piaac-problema-modelo-da-situacao": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Antes de procurar ou executar uma opção.",
+      "limitation": "Uma representação incompleta pode decorrer de instrução ambígua ou informação indisponível."
+    },
+    "hirs134-piaac-problema-representacao-externa": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Durante a construção da representação e antes de decidir.",
+      "limitation": "Forma gráfica e forma verbal podem favorecer estratégias diferentes."
+    },
+    "hirs134-piaac-problema-busca-de-acao": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Entre formular a situação e escolher como atuar.",
+      "limitation": "A lista depende de tempo, repertório, fontes e disponibilidade de busca."
+    },
+    "hirs134-piaac-problema-opcoes-e-restricoes": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Antes da execução de uma ação.",
+      "limitation": "A melhor opção depende das restrições e do objetivo declarados."
+    },
+    "hirs134-piaac-problema-aplicacao-de-acao": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "No início da execução e no primeiro retorno disponível.",
+      "limitation": "A mudança observada pode depender de outros fatores além da ação própria."
+    },
+    "hirs134-piaac-metacognicao-suficiencia-da-representacao": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Antes de escolher e após a primeira atualização do enunciado, quando houver.",
+      "limitation": "A declaração pode refletir dúvida, cautela ou informação ambígua, sem inferir precisão metacognitiva."
+    },
+    "hirs134-piaac-metacognicao-executabilidade-das-acoes": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Depois de identificar uma opção e antes de aplicá-la.",
+      "limitation": "Autopercepção de capacidade e disponibilidade observada devem ficar em campos distintos."
+    },
+    "hirs134-piaac-metacognicao-progresso-ante-a-meta": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Em um ponto intermediário definido previamente.",
+      "limitation": "Progresso observado depende do critério e do acesso a um estado intermediário verificável."
+    },
+    "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca": {
+      "method": "Atividade original descritiva. Registrar a origem de cada informação, diferenças entre execução e plano e possíveis omissões.",
+      "context": "Exercício fictício ou episódio cotidiano voluntário e sem risco. Não reproduzir itens da avaliação internacional nem coletar dados de terceiros.",
+      "window": "Antes e depois da mudança apresentada no cenário.",
+      "limitation": "A alternativa pode depender de custo de troca e disponibilidade de informação."
     }
   }
 }

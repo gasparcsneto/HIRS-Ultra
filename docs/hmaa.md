@@ -1199,3 +1199,12 @@ de compromisso registra o critério anterior e a fonte disponível. Os demais
 separam iniciativa, esclarecimento, comparação, pausa e utilidade de
 adaptação. Cada registro se vincula a um indicador próprio, preserva a
 possibilidade de omissão e não produz pontuação de personalidade.
+
+#### Operações de leitura, numeracia e resolução de problemas
+
+Oito roteiros usam cenários fictícios breves. Eles registram escolha de
+fonte, confronto de afirmações, formulação de grandezas, plausibilidade
+quantitativa, representação de um problema, comparação de restrições,
+informação ausente e revisão de ação. Cada resposta mantém vínculo
+próprio ao Atlas e consentimento específico. A interpretação conserva a
+situação escolhida e a natureza descritiva da coleta.

@@ -526,3 +526,23 @@ registra janela, contexto, método e limitação. O episódio observado, a
 interpretação retrospectiva e o cenário fictício conservam procedências
 distintas. Os roteiros que acompanham o recorte têm coleta e consentimento
 próprios. O AB5C segue como fonte conceitual sem aplicação instrumental.
+
+### Atlas 0.134.0. Letramento, numeracia e resolução adaptativa
+
+O recorte usa os três capítulos primários da avaliação de adultos da
+OCDE. Quatro subdomínios mantêm as demandas de leitura e numeracia
+separadas das operações cognitivas e metacognitivas de resolução de
+problemas. A [folha de curadoria](../catalog/sources/hio-competencias-adultas-piaac-c2.tsv)
+mantém cada operação ligada ao capítulo, à revisão do Atlas e a eventuais
+sobreposições candidatas. Essas operações descrevem demandas de uma
+atividade e não estabelecem traços independentes.
+
+De 21 facetas, 18 receberam indicadores descritivos. A recuperação de
+conhecimento anterior, a atribuição de metas e a reflexão entre
+instâncias permanecem apenas catalogadas. O próprio quadro discute
+limitações para avaliá-las em seu desenho de larga escala. Os oito
+roteiros do HIRS empregam cenários e perguntas próprios. O acesso ao
+quadro conceitual permite verificar a procedência das descrições.
+Itens, parâmetros, formulários, níveis de proficiência e normas da
+OCDE ficam fora da coleta e da interpretação do laboratório.
+[Quadro conceitual da OCDE](https://doi.org/10.1787/4bc2342d-en)
