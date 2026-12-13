@@ -176,3 +176,8 @@ instrumentais continuam bloqueadas. A contagem do ASIE considera
 a característica e seus indicadores diretamente ligados, com
 consentimento atual e revisão correspondente. O HMAA usa seus
 critérios próprios de reutilização, finalidade, contexto e prazo.
+
+Quando um registro sustenta mais de um vínculo no dossiê, a
+perspectiva integrativa apresenta as duas contagens. Métodos e
+registros distintos podem compartilhar participante, ocasião
+ou instrumento. A independência permanece indeterminada.

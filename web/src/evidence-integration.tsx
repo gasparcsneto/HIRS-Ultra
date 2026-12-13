@@ -336,6 +336,7 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
   dossier: Dossier; perspective: Perspective; label: (id: string) => string; reportScope?: string
 }) {
   const records = dossier.atlas_evidence
+  const distinctRecords = records.source_groups.reduce((total, group) => total + group.records, 0)
   const study = dossier.study
   const observationRow = (entry: AtlasObservation) => <li key={entry.link_id}>
     <div className="observation-kind">{resultKinds[entry.result_kind]}</div>
@@ -390,6 +391,9 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     </>}
     {perspective === 'integrativa' && <>
       <p>{records.supporting} vínculos relacionados · {records.contrary} contrários · {records.inconclusive} inconclusivos.</p>
+      {distinctRecords < records.observations.length && <p>
+        {records.observations.length} vínculos em {distinctRecords} {distinctRecords === 1 ? 'registro distinto' : 'registros distintos'}.
+      </p>}
       {records.declared_agreement.length ? <ul>{records.declared_agreement.map((group) => <li key={group.node + group.revision}>
         <a href={atlasHref(group.node, 'comportamental', reportScope)}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro

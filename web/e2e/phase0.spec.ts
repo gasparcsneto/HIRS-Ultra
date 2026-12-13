@@ -1372,6 +1372,21 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(returnToReport).toBeVisible()
       await page.reload()
       await expect(perspective).toHaveValue('estrutural')
+      const operationPath = '/api/personal/evidence/' + operation
+      const operationNode = (await (await request.get(operationPath)).json()).node
+      expect((await request.post('/api/personal/evidence', { headers, data: {
+        node_id: operation, node_version: operationNode.version, source_id: source, method: 'dpe',
+        direction: 'relacionada', accepted: true,
+      } })).status()).toBe(204)
+      await page.reload()
+      await perspective.selectOption('integrativa')
+      await expect(integrated.getByText('4 vínculos em 3 registros distintos.', { exact: true })).toBeVisible()
+      const operationLinks = (await (await request.get(operationPath)).json()).links
+      const sharedLink = operationLinks.find(({ node_id, observation }: {
+        node_id: string, observation: { method: string, id: string }
+      }) => node_id === operation && observation.method === 'dpe' && observation.id === source)
+      expect(sharedLink).toBeTruthy()
+      expect((await request.delete('/api/personal/evidence/links/' + sharedLink.id, { headers })).status()).toBe(204)
       await perspective.selectOption('processual')
       const indicatorLink = page.getByRole('region', { name: 'Processual', exact: true })
         .getByRole('link', { name: characteristic.label, exact: true })
