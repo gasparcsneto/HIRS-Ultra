@@ -164,6 +164,7 @@ export type ExperimentReport = {
     structure?: [VisualCounts, VisualCounts]
     conditions?: { label: string; counts: VisualCounts; recognition?: DetectionCounts; information?: InformationCounts; prospective?: ProspectiveCounts; length_dispositions?: { indeterminate: number; refused: number } }[]
     confidence_accuracy?: { stated: number; missing_among_answers: number; brier: number | null }
+    rule_switch?: { same_expected_answer: number; current_only: number; prior_only: number; omitted_when_distinct: number }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
     spatial_order?: [SpatialOrderCounts, SpatialOrderCounts]
     detection?: DetectionCounts }

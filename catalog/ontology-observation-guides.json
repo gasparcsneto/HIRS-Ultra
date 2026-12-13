@@ -1,6 +1,6 @@
 {
-  "version": "1.78.0",
-  "ontology_release": "0.172.0",
+  "version": "1.79.0",
+  "ontology_release": "0.173.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8851,6 +8851,12 @@
       "context": "Dois quadros fictícios comparados com privacidade e sem mudança do ambiente real.",
       "window": "No registro da alteração entre quadros.",
       "limitation": "A retirada pode afetar várias ações. O motivo declarado não confirma um mecanismo ou efeito. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs173-compatibilidade-com-regra-depois-da-troca": {
+      "method": "Contagem da compatibilidade entre a resposta registrada e duas regras explícitas, aplicadas ao mesmo número.",
+      "context": "Protocolo autoral de regra variável, com paridade e múltiplo de três. A ordem dos estímulos permanece fixa.",
+      "window": "Somente nas trocas de regra da execução registrada. Tentativas iniciais, regras repetidas e omissões têm tratamento próprio.",
+      "limitation": "Compatibilidade exclusiva com uma regra não identifica o processo usado pela pessoa. Respostas esperadas coincidentes não discriminam as regras. Omissão, interrupção e recusa não recebem imputação, e campos que compartilham origem podem depender entre si."
     }
   }
 }

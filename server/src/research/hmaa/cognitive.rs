@@ -79,6 +79,22 @@ struct BinaryStimulus {
     finite_plan: Option<FinitePlan>,
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum NumberRule {
+    Parity,
+    DivisibleByThree,
+}
+
+impl NumberRule {
+    fn matches(self, value: u8) -> bool {
+        let divisor = match self {
+            Self::Parity => 2,
+            Self::DivisibleByThree => 3,
+        };
+        value.is_multiple_of(divisor)
+    }
+}
+
 #[derive(Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum LengthUnit {
@@ -462,6 +478,16 @@ impl GridTransform {
 }
 
 impl BinaryStimulus {
+    fn number_rule(&self) -> Option<(NumberRule, u8)> {
+        let (question, value) = self.display.split_once("? ")?;
+        let rule = match question {
+            "O número é par" => NumberRule::Parity,
+            "O número é múltiplo de 3" => NumberRule::DivisibleByThree,
+            _ => return None,
+        };
+        Some((rule, value.parse().ok()?))
+    }
+
     fn preview_frames(&self) -> usize {
         self.audio_frequencies
             .as_ref()
@@ -539,6 +565,11 @@ impl BinaryStimulus {
     }
 
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::TrocaRegra {
+            let (rule, value) = self.number_rule()?;
+            let answer = rule.matches(value);
+            return (self.expected == answer).then_some(answer);
+        }
         if kind == Kind::CompararDuracaoDeFormas {
             let [a, b] = self.planned_slots_ms?;
             let contrast = match self.condition {
@@ -1372,6 +1403,42 @@ struct Summary {
     spatial_order: Option<[SpatialOrderCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedureCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    rule_switch: Option<RuleSwitchCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct RuleSwitchCounts {
+    same_expected_answer: usize,
+    current_only: usize,
+    prior_only: usize,
+    omitted_when_distinct: usize,
+}
+
+fn rule_switch_counts(trials: &[Detection], design: &BinaryDesign) -> Option<RuleSwitchCounts> {
+    let mut counts = RuleSwitchCounts::default();
+    let mut previous: Option<NumberRule> = None;
+    for (trial, stimulus) in trials.iter().zip(&design.trials) {
+        let (current, value) = stimulus.number_rule()?;
+        let condition = previous.map_or(0, |rule| 1 + usize::from(rule != current));
+        if condition != stimulus.condition {
+            return None;
+        }
+        if let Some(prior) = previous.filter(|rule| *rule != current) {
+            let current_answer = current.matches(value);
+            if current_answer == prior.matches(value) {
+                counts.same_expected_answer += 1;
+            } else {
+                match trial.response {
+                    Some(answer) if answer == current_answer => counts.current_only += 1,
+                    Some(_) => counts.prior_only += 1,
+                    None => counts.omitted_when_distinct += 1,
+                }
+            }
+        }
+        previous = Some(current);
+    }
+    Some(counts)
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -1978,6 +2045,7 @@ impl Submission {
             confidence_accuracy: None,
             serial_recall: None, spatial_order: None,
             proportion_procedure: None,
+            rule_switch: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
@@ -2207,6 +2275,9 @@ impl Submission {
                 summary.proportion_procedure = procedure;
                 if kind == Kind::ConfiancaLogica {
                     summary.confidence_accuracy = Some(confidence_accuracy(trials));
+                }
+                if kind == Kind::TrocaRegra {
+                    summary.rule_switch = rule_switch_counts(trials, design);
                 }
             }
         }

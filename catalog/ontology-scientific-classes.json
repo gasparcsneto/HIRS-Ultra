@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.172.0",
+  "ontology_release": "0.173.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4073,6 +4073,7 @@
     "hirs172-registro-consentido-do-desfecho-sem-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs172-sequencia-gradual-documentada-e-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs172-tempos-estimados-dois-procedimentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs172-tipo-e-totalidade-da-meta-formulada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs172-tipo-e-totalidade-da-meta-formulada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs173-compatibilidade-com-regra-depois-da-troca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

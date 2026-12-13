@@ -234,6 +234,11 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
       {' '}{summary.confidence_accuracy.missing_among_answers} respostas sem confiança declarada.
       {' '}Erro quadrático médio das probabilidades de acerto nesta execução (Brier)
       {' '}{summary.confidence_accuracy.brier === null ? 'indisponível' : new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 }).format(summary.confidence_accuracy.brier)}.</p>}
+    {summary.rule_switch && <>
+      <p>Trocas em que as regras dariam respostas diferentes · Apenas regra atual {summary.rule_switch.current_only}
+        {' · '}Apenas regra anterior {summary.rule_switch.prior_only} · Omissões {summary.rule_switch.omitted_when_distinct}.</p>
+      <p>Trocas em que as duas regras dariam a mesma resposta {summary.rule_switch.same_expected_answer}. Nesses casos, o registro não permite saber qual regra foi usada.</p>
+    </>}
     <details>
       <summary>Condições por tentativa</summary>
       <ol>{draft.block.trials.map((trial, index) => {

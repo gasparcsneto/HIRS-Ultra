@@ -1102,3 +1102,20 @@ identifica como o procedimento está descrito no exemplo. Presença de
 componente, fidelidade de execução e efeito da intervenção exigem
 observações distintas. A participação é voluntária, com consentimento
 por atividade e sem observação de terceiros.
+
+### Atlas 0.173.0. Respostas que distinguem regras após a troca
+
+Na tarefa original de decidir paridade ou divisibilidade por três, uma
+mesma resposta às vezes satisfaz as duas regras. O resumo de uma nova
+execução separa as trocas com resposta esperada coincidente, as respostas
+compatíveis somente com uma das regras e as omissões nas trocas com
+respostas esperadas distintas. A ordem e os estímulos originais permanecem
+iguais. O Atlas referencia esse campo descritivo com a atribuição ao
+protocolo e à edição, sem criar um segundo vínculo pessoal automático.
+[Folha de curadoria](../catalog/sources/hio-observavel-de-troca-de-regra.tsv) · [Miyake et al., 2000](https://doi.org/10.1006/cogp.1999.0734)
+
+As contagens são específicas da execução. Uma resposta compatível com a
+regra anterior também pode decorrer de erro aritmético, leitura ou outra
+estratégia. A ordem fixa, o pequeno número de oportunidades e a ausência
+de linha de base adequada impedem atribuir um efeito causal à troca.
+Registros anteriores podem ter o campo indisponível.

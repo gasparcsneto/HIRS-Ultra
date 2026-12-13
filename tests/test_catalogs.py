@@ -229,6 +229,7 @@ class CatalogTest(unittest.TestCase):
             }),
             "comparacao_segmentos_em_contexto": ("hirs54-julgamento-de-igualdade-com-contexto-visual",
                                                  {"summary.conditions[].length_dispositions.indeterminate"}),
+            "responder_com_regra_variavel": ("hirs30-troca-execucao", {"summary.rule_switch"}),
         }
         indicators = set()
         for activity_id, (primary, fields) in expected.items():
@@ -240,7 +241,7 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual({row["field"] for row in outputs}, fields)
             self.assertTrue(all(row["revision"] == 1 for row in outputs))
             indicators.update(row["indicator"] for row in outputs)
-        self.assertEqual(len(indicators), 8)
+        self.assertEqual(len(indicators), 9)
 
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")

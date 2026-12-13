@@ -1,5 +1,5 @@
 {
-  "version": "1.87.0",
+  "version": "1.88.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -4124,7 +4124,14 @@
           "reason": "A tarefa registra condições versionadas e evidências descritivas.",
           "steps": [],
           "experiment": "troca_regra"
-        }
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs173-compatibilidade-com-regra-depois-da-troca",
+            "revision": 1,
+            "field": "summary.rule_switch"
+          }
+        ]
       }
     },
     {

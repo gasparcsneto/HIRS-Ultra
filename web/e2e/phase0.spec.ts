@@ -2236,6 +2236,43 @@ test('integração visual apresenta os quadros antes da resposta e retoma o rasc
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
 })
 
+test('relata quando a resposta distingue duas regras na pesquisa sintética', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  const endpoint = '/api/personal/hmaa'
+  const scope = 'miyake-funcoes'
+  const { revision, settings } = await (await request.get(endpoint)).json()
+  expect((await request.post(endpoint, {
+    headers, data: { revision, settings: { ...settings, level: 4, focus: scope, minutes: 60 } },
+  })).status()).toBe(204)
+  const operate = async (data: object) => {
+    expect((await request.post(endpoint + '/operate', { headers, data })).status()).toBe(204)
+  }
+  await operate({ revision: revision + 1, action: 'iniciar', scope, activity: 'responder_com_regra_variavel' })
+  const expectedAnswers = [true, false, true, false, false, true, false, true, true, false, true, false]
+  const trials = expectedAnswers.map((expected, index) => {
+    const response = index === 10 ? null : index === 4 ? !expected : expected
+    return { signal_present: expected, response, onset_ms: 650, frame_ms: 16,
+      response_ms: response === null ? null : 900, input: response === null ? null : 'toque', confidence: null }
+  })
+  await operate({ revision: revision + 2, action: 'salvar_experimento', context: 'estudo', accepted: true,
+    observation: { device: 'celular', duration_ms: 18000, interruptions: 0, block: { kind: 'troca_regra', trials } } })
+  await operate({ revision: revision + 3, action: 'concluir_roteiro', accepted: true })
+  await page.goto('/#historico')
+  await page.getByText(/^Responder com regras numéricas que mudam · /).click()
+  await expect(page.getByText('Trocas em que as duas regras dariam a mesma resposta 2.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Apenas regra atual 1 · Apenas regra anterior 1 · Omissões 1.', { exact: false })).toBeVisible()
+  const exported = await (await request.get('/api/export')).json()
+  expect(exported.personal_research.entries[0].experiment.summary.rule_switch).toEqual({
+    same_expected_answer: 2, current_only: 1, prior_only: 1, omitted_when_distinct: 1,
+  })
+  const dossier = await (await request.get('/api/personal/evidence/hirs173-compatibilidade-com-regra-depois-da-troca')).json()
+  expect(dossier.atlas_evidence.observations).toEqual([])
+})
+
 test('atribuição de fonte oculta a origem antes da escolha e preserva o rascunho', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)
