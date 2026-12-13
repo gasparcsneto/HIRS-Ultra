@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 625)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 561)
+        self.assertEqual(len({row["id"] for row in protocols}), 630)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 566)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 293, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 298, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -305,6 +305,11 @@ class CatalogTest(unittest.TestCase):
             "hirs177-cuidado-reciproco-identificado-em-dois-sentidos",
             "hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova",
             "hirs177-acao-delegada-e-condicao-de-retorno-declarada",
+            "hirs178-pista-e-desagrado-dirigido-a-si-atribuido",
+            "hirs178-controle-atribuido-sobre-consequencia-e-emocao",
+            "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas",
+            "hirs178-relacao-explicita-entre-regras-de-estudo",
+            "hirs178-estado-do-problema-acao-tentada-e-referencia",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

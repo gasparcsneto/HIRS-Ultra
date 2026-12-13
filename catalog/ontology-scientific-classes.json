@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.177.0",
+  "ontology_release": "0.178.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4159,6 +4159,23 @@
     "hirs177-previsao-antes-e-depois-do-retorno-em-mesma-escala": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs177-resposta-de-profissional-de-saude-descrita-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs177-resultado-esperado-e-criterio-predefinido-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs177-resultado-esperado-e-criterio-predefinido-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-acao-delimitada-e-controle-atribuido-ao-outro": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-afeto-declarado-e-acao-indeterminada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-consequencia-publica-e-vergonha-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-conteudo-descrito-e-reflexao-atribuida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-controle-atribuido-sobre-consequencia-e-emocao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-estado-do-problema-acao-tentada-e-referencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-estimativa-baixa-e-base-narrada-em-cenario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-expressao-facial-esquematica-e-mensagem-sugerida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-marcos-de-sono-e-vigilia-estimados-no-relato": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-ordem-temporal-referida-e-intervalo-incerto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-pista-de-apreco-e-alvo-atribuido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-pista-e-desagrado-dirigido-a-si-atribuido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-probabilidade-ausente-reconhecida-em-cenario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-relacao-explicita-entre-regras-de-estudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-resposta-esperada-em-contextos-contrastantes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs178-suposicoes-de-estudo-expressas-sem-integracao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

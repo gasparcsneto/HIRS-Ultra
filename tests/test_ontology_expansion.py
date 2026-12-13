@@ -2921,6 +2921,15 @@ class OntologyExpansionTest(unittest.TestCase):
              "via-classificacao-2004", "whoqol-dominios"},
         )
 
+    def test_observations_of_social_signals_and_reflection_keep_inferences_explicit(self):
+        self.assert_new_direct_observations(
+            "ontology-social-signals-metacognition-batch.json",
+            "hio-observaveis-de-sinais-sociais-e-metacognicao.tsv", 17,
+            {"macro-01", "macro-03", "macro-14", "macro-16", "macro-21", "macro-25", "macro-27", "macro-41"},
+            {"mischel-shoda-1995", "nimh-rdoc-definitions", "obo-mf-2025-07-08", "obo-mfoem-2025-07-31",
+             "pekrun-controle-valor-2024", "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

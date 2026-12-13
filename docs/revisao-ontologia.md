@@ -1186,3 +1186,19 @@ Seis roteiros usam situações fictícias e a família guiada existente.
 Os participantes podem omitir campos e deixar hipóteses em aberto.
 Os exemplos não aplicam os instrumentos SSES, VIA ou WHOQOL, não medem
 acesso real e não identificam um mecanismo a partir de um episódio.
+
+### Atlas 0.178.0. Sinais sociais e reflexão situada
+
+Dezessete candidatos oferecem um primeiro registro a referentes de
+oito macrodomínios. Em situações sociais, o roteiro separa sinal
+descrito, alvo atribuído e intenção inferida. Na reflexão, preserva
+a distinção entre explicação declarada e vínculo entre crenças. Os
+registros de sono tratam duração estimada, experiência percebida ao
+despertar e marcos narrados em campos distintos.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-sinais-sociais-e-metacognicao.tsv)
+
+Cinco roteiros permitem omitir observações ou indicar informação
+insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
+exposições, sensores, dados de saúde ou formulários PROMIS. As
+atividades não identificam estágio fisiológico, intenção alheia
+ou tipo metacognitivo pessoal.

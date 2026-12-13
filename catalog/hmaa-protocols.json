@@ -1,5 +1,5 @@
 {
-  "version": "1.92.0",
+  "version": "1.93.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -27211,6 +27211,231 @@
             {
               "id": "qualificar",
               "prompt": "O que deve ficar em aberto até haver algum retorno?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_discordancia_do_alvo_atribuido",
+      "title": "Distinguir uma discordância do alvo atribuído",
+      "instruction": "Em cena fictícia de revisão de materiais, diferenciar o comentário sobre o arranjo da impressão de que o comentário se dirige à pessoa. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mfoem-000005",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da pista apresentada e da atribuição de que uma reação desfavorável teria como alvo a própria personagem ou outro referente.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Interpretação do alvo, intenção comunicada e reação real incorporam fontes diferentes.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir uma discordância do alvo atribuído». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs178-pista-e-desagrado-dirigido-a-si-atribuido",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs178-pista-e-desagrado-dirigido-a-si-atribuido, revisão 1. Fonte obo-mfoem-2025-07-31. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Num exemplo fictício, uma pessoa diz «este arranjo pode ficar mais claro». Qual trecho da situação está explícito?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "A fala se refere ao arranjo, à pessoa ou isso permanece incerto no cenário?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que esclarecimento ajudaria a distinguir as interpretações?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "examinar_controle_atribuido_em_consequencia_ficticia",
+      "title": "Examinar controle atribuído em uma consequência fictícia",
+      "instruction": "Em cena inventada de uma ficha guardada no local errado, separar o que a personagem supõe que controlava, o que ocorreu e a experiência afetiva nomeada, se houver. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "pekrun-emocoes-sociais-sobre-si",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da condição que a personagem diz ter podido alterar e da relação que atribui entre essa condição e o desfecho.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Controle atribuído e responsabilidade comprovada são informações diferentes. A emoção pode permanecer indeterminada.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Examinar controle atribuído em uma consequência fictícia». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs178-controle-atribuido-sobre-consequencia-e-emocao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs178-controle-atribuido-sobre-consequencia-e-emocao, revisão 1. Fonte pekrun-controle-valor-2024. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma ficha mudou de lugar numa tarefa fictícia. Que parte da ação efetivamente aparece na cena?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que condição a personagem afirma que poderia controlar e qual consequência associa a ela?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "A experiência afetiva e a causa efetiva estão informadas ou permanecem em aberto?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_tempo_e_restauracao_em_diario_ficticio",
+      "title": "Separar duração e restauração referidas num diário fictício",
+      "instruction": "Num diário fictício de duas manhãs, separar o tempo estimado de sono da sensação de restauração expressa em cada ocasião. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "promis-experiencia-sono",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de como a personagem descreve o repouso percebido ao despertar e da duração que ela relata, se conhecida.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Duração relatada não mede qualidade fisiológica do sono, e o repouso percebido não estima estágios nem diagnóstico.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar duração e restauração referidas num diário fictício». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs178-restauracao-referida-ao-despertar-e-duracao-separadas, revisão 1. Fonte promis-adult-core-domains. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma personagem anotou duração estimada de sono em duas manhãs. Que horas estão explícitas e quais não estão?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que comentário do diário expressa como ela se sentia ao despertar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que não se consegue saber sobre a causa, a duração real ou as condições do sono?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "explicitar_relacao_e_limite_entre_regras_de_estudo",
+      "title": "Explicitar uma relação e seu limite entre regras de estudo",
+      "instruction": "Num plano de estudo fictício, indicar por que duas regras se conectariam, que evidência poderia diferenciá-las e que hipótese permaneceria aberta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "schraw-moshman-formas-teoria",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de duas regras declaradas sobre a aprendizagem e de como a pessoa explicita sua relação ou uma situação que a colocaria em dúvida.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma justificativa no exemplo não caracteriza a organização global da metacognição.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Explicitar uma relação e seu limite entre regras de estudo». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs178-relacao-explicita-entre-regras-de-estudo",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs178-relacao-explicita-entre-regras-de-estudo, revisão 1. Fonte schraw-moshman-teorias-metacognitivas-1995. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Um plano fictício prevê explicar uma ideia em voz baixa e comparar a explicação com o texto estudado. Que duas estratégias aparecem?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que relação o plano propõe entre essas estratégias e que observação ajudaria a examiná-la?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que resultado faria você reconsiderar a relação ou deixá-la indeterminada?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_estado_tentativa_e_indicio_de_avanco",
+      "title": "Separar estado, tentativa e indício de avanço em um problema",
+      "instruction": "Em uma tarefa fictícia de atravessar uma sequência de caixas, indique a condição inicial, uma tentativa narrada e que sinal permitiria avaliar sua progressão. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mf-0000071",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro do estado inicial, da etapa que foi tentada e do critério concreto usado pela personagem para verificar a mudança.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma tentativa de resolução pode ser incerta e não demonstra capacidade geral, estratégia exclusiva ou êxito.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar estado, tentativa e indício de avanço em um problema». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs178-estado-do-problema-acao-tentada-e-referencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs178-estado-do-problema-acao-tentada-e-referencia, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma caixa fictícia precisa passar por uma sequência de nichos. Que condição inicial e que limite estão descritos?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual tentativa a personagem faz primeiro e que condição indicaria progresso?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte da solução ou do resultado ainda está em aberto?",
               "observable": "Informação adicional ou limitação"
             }
           ]

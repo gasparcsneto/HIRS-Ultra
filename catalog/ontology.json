@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.177.0",
+  "release": "0.178.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -51268,6 +51268,227 @@
         "oms-cif-lista-2-1a"
       ],
       "operationalization": "Num caso inventado de solicitação de informação acessível, anotar a resposta verbal descrita e o que a personagem atribui a ela, aceitando indeterminação."
+    },
+    {
+      "id": "hirs178-pista-e-desagrado-dirigido-a-si-atribuido",
+      "kind": "indicador",
+      "label": "Pista descrita e desagrado dirigido a si atribuído",
+      "definition": "Registro da pista apresentada e da atribuição de que uma reação desfavorável teria como alvo a própria personagem ou outro referente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em cena fictícia de revisão de materiais, diferenciar o comentário sobre o arranjo da impressão de que o comentário se dirige à pessoa."
+    },
+    {
+      "id": "hirs178-pista-de-apreco-e-alvo-atribuido",
+      "kind": "indicador",
+      "label": "Pista de apreço e alvo atribuído",
+      "definition": "Registro da expressão de apreço narrada, do alvo apontado e da informação usada para distinguir apreciação da pessoa ou de seu gesto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em agradecimento fictício por uma tarefa, separar o conteúdo explícito e o alvo de apreço que a personagem atribui, permitindo mais de uma leitura."
+    },
+    {
+      "id": "hirs178-afeto-declarado-e-acao-indeterminada",
+      "kind": "indicador",
+      "label": "Afeto dirigido a uma personagem e conduta indeterminada",
+      "definition": "Registro de um afeto que a narrativa associa a outra personagem e das informações fornecidas ou ausentes sobre ação ou reciprocidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em uma história inventada, manter separada a expressão explícita de afeto e qualquer ação posterior que tenha sido descrita."
+    },
+    {
+      "id": "hirs178-consequencia-publica-e-vergonha-atribuida",
+      "kind": "indicador",
+      "label": "Consequência em situação social e vergonha atribuída",
+      "definition": "Registro da consequência avaliada de uma ação da personagem e do enquadramento social que ela associa à vergonha, quando a emoção é nomeada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em exemplo ficcional de uma apresentação curta, distinguir ação, consequência na situação social e emoção expressa ou informação insuficiente."
+    },
+    {
+      "id": "hirs178-controle-atribuido-sobre-consequencia-e-emocao",
+      "kind": "indicador",
+      "label": "Controle atribuído sobre uma consequência e emoção referida",
+      "definition": "Registro da condição que a personagem diz ter podido alterar e da relação que atribui entre essa condição e o desfecho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em cena inventada de uma ficha guardada no local errado, separar o que a personagem supõe que controlava, o que ocorreu e a experiência afetiva nomeada, se houver."
+    },
+    {
+      "id": "hirs178-acao-delimitada-e-controle-atribuido-ao-outro",
+      "kind": "indicador",
+      "label": "Ação delimitada de outra personagem e controle atribuído",
+      "definition": "Registro da ação que a narrativa delimita, da avaliação afetiva relatada e da capacidade de controle que a personagem presume.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em uma discordância fictícia sobre a ordem de usar materiais, descrever a conduta avaliada e distinguir qualquer atribuição sobre o ato de uma avaliação global da pessoa."
+    },
+    {
+      "id": "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas",
+      "kind": "indicador",
+      "label": "Restauração referida ao despertar e duração em campos separados",
+      "definition": "Registro de como a personagem descreve o repouso percebido ao despertar e da duração que ela relata, se conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Num diário fictício de duas manhãs, separar o tempo estimado de sono da sensação de restauração expressa em cada ocasião."
+    },
+    {
+      "id": "hirs178-marcos-de-sono-e-vigilia-estimados-no-relato",
+      "kind": "indicador",
+      "label": "Marcos estimados da alternância entre sono e vigília",
+      "definition": "Registro da sequência relatada de deitar, acordar e permanecer acordado, com distinção entre intenção de dormir e hora percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em escala fictícia de uma noite, anotar os marcos descritos e indicar onde a passagem entre repouso e sono permanece incerta."
+    },
+    {
+      "id": "hirs178-relacao-explicita-entre-regras-de-estudo",
+      "kind": "indicador",
+      "label": "Relação explícita e revisável entre regras de estudo",
+      "definition": "Registro de duas regras declaradas sobre a aprendizagem e de como a pessoa explicita sua relação ou uma situação que a colocaria em dúvida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Num plano de estudo fictício, indicar por que duas regras se conectariam, que evidência poderia diferenciá-las e que hipótese permaneceria aberta."
+    },
+    {
+      "id": "hirs178-suposicoes-de-estudo-expressas-sem-integracao",
+      "kind": "indicador",
+      "label": "Suposições de estudo expressas em um caso delimitado",
+      "definition": "Registro de suposições de aprendizagem que a personagem reconhece separadamente e da relação ainda indeterminada no relato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Em um cenário original de escolher como revisar, anotar duas crenças explicitadas e marcar se sua conexão foi explicada ou ficou em aberto."
+    },
+    {
+      "id": "hirs178-resposta-esperada-em-contextos-contrastantes",
+      "kind": "indicador",
+      "label": "Expectativa declarada em dois contextos contrastantes",
+      "definition": "Registro de consequências esperadas de uma ação sob duas condições explícitas em que o comportamento de interesse permanece comparável no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ],
+      "operationalization": "Em um cenário fictício de procurar ajuda para organizar fichas, anotar o que a personagem espera quando a outra pessoa está disponível e quando a disponibilidade é incerta."
+    },
+    {
+      "id": "hirs178-probabilidade-ausente-reconhecida-em-cenario",
+      "kind": "indicador",
+      "label": "Informação insuficiente sobre probabilidade em cenário declarado",
+      "definition": "Registro da informação que falta para atribuir uma chance a uma consequência desfavorável imaginada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em um cenário, um material ficará na área externa, mas não se informa se o tempo mudará. Marcar que informação precisaria saber antes de atribuir uma chance à perda do papel."
+    },
+    {
+      "id": "hirs178-estimativa-baixa-e-base-narrada-em-cenario",
+      "kind": "indicador",
+      "label": "Estimativa baixa de ocorrência e base narrada",
+      "definition": "Registro da razão apresentada para considerar pequena a chance de um desfecho desfavorável em exemplo com condição conhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em um cenário semelhante de material armazenado, a descrição informa que fica coberto. Anote a base da expectativa de baixa ocorrência do efeito da chuva e o que ainda poderia faltar."
+    },
+    {
+      "id": "hirs178-ordem-temporal-referida-e-intervalo-incerto",
+      "kind": "indicador",
+      "label": "Ordem de eventos referida com intervalo em aberto",
+      "definition": "Registro da ordem temporal que a pessoa relata perceber em um encontro e da possibilidade de desconhecer a duração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em uma cena fictícia com dois estímulos sucessivos descritos, marcar qual foi percebido primeiro e manter uma estimativa de duração separada, se conhecida."
+    },
+    {
+      "id": "hirs178-conteudo-descrito-e-reflexao-atribuida",
+      "kind": "indicador",
+      "label": "Conteúdo descrito e reflexão sobre ele",
+      "definition": "Registro do acontecimento narrado e da reflexão que a personagem declara ter feito sobre a própria interpretação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Num relato fictício de equívoco sobre uma instrução, separar a tarefa, a primeira interpretação e o comentário reflexivo formulado depois."
+    },
+    {
+      "id": "hirs178-estado-do-problema-acao-tentada-e-referencia",
+      "kind": "indicador",
+      "label": "Estado do problema e tentativa de resolução descritos",
+      "definition": "Registro do estado inicial, da etapa que foi tentada e do critério concreto usado pela personagem para verificar a mudança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em uma tarefa fictícia de atravessar uma sequência de caixas, indique a condição inicial, uma tentativa narrada e que sinal permitiria avaliar sua progressão."
+    },
+    {
+      "id": "hirs178-expressao-facial-esquematica-e-mensagem-sugerida",
+      "kind": "indicador",
+      "label": "Expressão facial esquemática e mensagem sugerida",
+      "definition": "Registro de um sinal visual esquemático descrito e da função comunicativa que a pessoa lhe atribui no contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em cena fictícia sem uso de fotografias, separar uma descrição simples de expressão facial da mensagem que ela poderia sugerir. Indicar quando não é possível concluir."
     }
   ],
   "relations": [
@@ -113926,6 +114147,244 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-pista-e-desagrado-dirigido-a-si-atribuido",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000191",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-pista-de-apreco-e-alvo-atribuido",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000192",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-afeto-declarado-e-acao-indeterminada",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-afeto-amoroso-por-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-consequencia-publica-e-vergonha-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-vergonha-social-por-consequencia-de-acao-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-controle-atribuido-sobre-consequencia-e-emocao",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-culpa-por-consequencia-sob-controle-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-acao-delimitada-e-controle-atribuido-ao-outro",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-desprezo-referido-a-acao-alheia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-restauracao-percebida-apos-sono",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-marcos-de-sono-e-vigilia-estimados-no-relato",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-estados-sono-vigilia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-relacao-explicita-entre-regras-de-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-teoria-formal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-suposicoes-de-estudo-expressas-sem-integracao",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-teoria-informal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-resposta-esperada-em-contextos-contrastantes",
+        "version": 1
+      },
+      "to": {
+        "id": "caps-unidades-expectativas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mischel-shoda-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-probabilidade-ausente-reconhecida-em-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial-probabilidade-indeterminada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-estimativa-baixa-e-base-narrada-em-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial-probabilidade-tida-como-baixa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-ordem-temporal-referida-e-intervalo-incerto",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000080",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-conteudo-descrito-e-reflexao-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000101",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-estado-do-problema-acao-tentada-e-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000071",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs178-expressao-facial-esquematica-e-mensagem-sugerida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000091",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
       ]
     }
   ],
