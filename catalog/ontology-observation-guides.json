@@ -1,6 +1,6 @@
 {
-  "version": "1.77.0",
-  "ontology_release": "0.171.0",
+  "version": "1.78.0",
+  "ontology_release": "0.172.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8719,6 +8719,138 @@
       "context": "Sem gravação. Os dados de conteúdo podem ser omitidos integralmente.",
       "window": "Um turno de fala com condição declarada.",
       "limitation": "A duração difere da intensidade vocal e da velocidade de articulação. Uma estimativa manual tem resolução e erro desconhecidos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-tipo-e-totalidade-da-meta-formulada": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Plano curto e original, sem intervenção efetiva.",
+      "window": "No registro da formulação, antes de qualquer execução.",
+      "limitation": "A presença de uma meta formulada não demonstra adesão ou eficácia. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-barreira-e-estrategia-no-mesmo-plano": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Planejamento de exemplo neutro, com obstáculos práticos explicitados.",
+      "window": "Na edição do plano analisada.",
+      "limitation": "Descrição do planejamento não mostra se a estratégia resolve o problema nem se foi aplicada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-compromisso-verbal-explicito-no-plano": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Exemplo com personagens inventados e direito de recusa explícito.",
+      "window": "Na passagem contendo a afirmação ou decisão.",
+      "limitation": "A afirmação observada não assegura motivação, obrigação ou mudança de comportamento. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-atividade-prevista-com-dois-objetivos": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Planejamento fictício para tarefas independentes e de baixo impacto.",
+      "window": "Antes da execução hipotética.",
+      "limitation": "O facilitador é proposto no plano. Cumprimento e benefício causal não foram observados. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-alternativa-de-execucao-planejada-por-apreciacao": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Enunciado ficcional que permite mais de uma razão.",
+      "window": "Na escolha do plano, antes do resultado.",
+      "limitation": "Apreciação esperada e experiência realizada são dados distintos. O cenário não estima motivação pessoal. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-sequencia-gradual-documentada-e-criterio": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Plano neutro e fictício, sem manipulação de esforço real.",
+      "window": "Antes da sessão simulada, distinguindo ordem proposta de ordem executada.",
+      "limitation": "A ordem sugerida é presumida no documento. Não demonstra níveis medidos de capacidade ou dificuldade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-lembrete-com-referencia-a-acao": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Texto fictício sem coleta de notificações pessoais.",
+      "window": "Na leitura do cenário e antes da ação imaginada.",
+      "limitation": "Lembrar que ação fazer e lembrar o resultado desejado são referentes distintos. O efeito do lembrete permanece indeterminado. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-lembrete-com-referencia-a-resultado": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Texto fictício e neutro, sem acesso a notificações pessoais.",
+      "window": "Na leitura do cenário, antes do desfecho imaginado.",
+      "limitation": "A disponibilidade do lembrete não demonstra sua leitura, efeito ou eficácia. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-alternativa-facilitada-e-finalidade-declarada": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Cenário inventado de escolha de material para rotinas simples.",
+      "window": "Na versão do plano que oferece a alternativa.",
+      "limitation": "Disponibilidade, escolha, recompensa e ajuda à meta exigem registros próprios. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-meta-de-acao-anterior-e-substituta": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Plano textual com ações e resultados separados.",
+      "window": "Entre duas revisões fictícias explicitamente datadas.",
+      "limitation": "Um ajuste do plano de execução pode preservar a meta. A redação substituta não implica mudança realizada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-meta-de-resultado-anterior-e-substituta": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Artefato fictício com duas revisões e resultado sem avaliação pessoal.",
+      "window": "Na edição anterior e posterior à mudança declarada.",
+      "limitation": "Uma meta de resultado alterada não demonstra um desfecho atingido. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-observacao-consentida-da-acao-sem-retorno": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Análise de procedimento original fictício com ciência e consentimento explícitos.",
+      "window": "Durante a fase de execução representada no procedimento.",
+      "limitation": "O campo descreve o procedimento e preserva a distinção entre observar, registrar e fornecer retorno. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-registro-consentido-da-acao-sem-retorno": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Cenário fictício e local; não coletar dados de outras pessoas.",
+      "window": "Na etapa de registro definida no procedimento.",
+      "limitation": "Protocolo descrito e procedimento efetivamente realizado são registros distintos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-observacao-consentida-do-desfecho-sem-retorno": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Cenário ficcional, com consentimento conhecido e sem pessoas reais.",
+      "window": "Imediatamente após a conclusão representada no documento.",
+      "limitation": "Observar a disposição final não informa o modo como a ação ocorreu. Ausência no texto e ausência na execução são distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-registro-consentido-do-desfecho-sem-retorno": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Descrição de método fictícia sem guardar dados reais.",
+      "window": "Em uma fase posterior ao evento de execução representado.",
+      "limitation": "Um desfecho registrado não demonstra a ação, nem autorização para guardar dados além da finalidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-conteudo-e-momento-da-devolutiva-da-execucao": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Descrições de ações fictícias sem julgamento normativo ou comparação com outras pessoas.",
+      "window": "Na versão do procedimento em que a devolutiva é prevista.",
+      "limitation": "A descrição da devolutiva não demonstra compreensão, alteração de comportamento ou efeito. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-ambiente-alterado-antes-ou-fora-da-acao": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Cenário neutro com marcação das etapas da rotina.",
+      "window": "Antes do período representado de execução.",
+      "limitation": "Preparar o ambiente antecedente não comprova acesso, execução ou redução de esforço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-objeto-acrescentado-e-uso-desejado": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Ambiente fictício de organização de cartolina, sem fotos de casa ou trabalho.",
+      "window": "Entre as duas versões do cenário.",
+      "limitation": "A inclusão de um recurso não garante que seja usado nem que o efeito seja o esperado. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-obstaculo-de-acesso-e-mudanca-prevista": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Mapa original sem local real ou localização do participante.",
+      "window": "Na comparação antes da visita simulada.",
+      "limitation": "Trajeto proposto e acesso efetivamente disponível são diferentes. Não mede mobilidade nem tempo necessário. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-objeto-ja-presente-e-modificacao-proposta": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Modelo original e neutro, sem dados do ambiente real.",
+      "window": "Antes da avaliação da execução.",
+      "limitation": "Alterar objeto presente, acrescentá-lo ou retirá-lo são condições distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-tempos-estimados-dois-procedimentos": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Cenário original sem executar tarefa cronometrada e sem limites impostos ao participante.",
+      "window": "Na revisão do plano, antes de obter qualquer tempo realizado.",
+      "limitation": "Duração estimada e duração observada exigem registros próprios. Comparação não demonstra economia real. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs172-objeto-retirado-e-finalidade-declarada": {
+      "method": "Inspeção de um procedimento fictício com registro das condições explicitadas e da informação insuficiente.",
+      "context": "Dois quadros fictícios comparados com privacidade e sem mudança do ambiente real.",
+      "window": "No registro da alteração entre quadros.",
+      "limitation": "A retirada pode afetar várias ações. O motivo declarado não confirma um mecanismo ou efeito. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.171.0",
+  "release": "0.172.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -49864,6 +49864,292 @@
         "obo-mfoem-2025-07-31"
       ],
       "operationalization": "Em fala neutra e voluntária, anotar o início e o fim aproximados do turno e qual unidade foi usada para delimitar a emissão."
+    },
+    {
+      "id": "hirs172-tipo-e-totalidade-da-meta-formulada",
+      "kind": "indicador",
+      "label": "Tipo e enunciado da meta formulada",
+      "definition": "Campo documental que classifica um objetivo expresso como ação, resultado, ambos ou indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um plano fictício de organizar materiais, anotar o objetivo expresso e identificar o que seria ação e o que seria resultado."
+    },
+    {
+      "id": "hirs172-barreira-e-estrategia-no-mesmo-plano",
+      "kind": "indicador",
+      "label": "Barreira descrita e estratégia proposta no mesmo plano",
+      "definition": "Registro pareado da condição identificada como barreira e da estratégia que o plano propõe para lidar com ela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Num plano fictício com uma caixa difícil de alcançar, marcar a barreira prevista e a estratégia oferecida, ou ausência de estratégia."
+    },
+    {
+      "id": "hirs172-compromisso-verbal-explicito-no-plano",
+      "kind": "indicador",
+      "label": "Compromisso verbal expresso no exemplo de planejamento",
+      "definition": "Registro da presença, recusa ou indeterminação de um compromisso verbal com uma mudança descrita em cenário fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em uma conversa escrita fictícia, dizer se apareceu uma afirmação de compromisso, uma proposta sem compromisso ou informação insuficiente."
+    },
+    {
+      "id": "hirs172-atividade-prevista-com-dois-objetivos",
+      "kind": "indicador",
+      "label": "Atividade proposta com dois objetivos relacionados",
+      "definition": "Registro de quais dois objetivos o plano descreve como apoiados por uma mesma ação e do motivo alegado para essa ligação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Num plano fictício, identificar a ação proposta que auxiliaria duas metas declaradas e indicar o mecanismo que o texto sugere."
+    },
+    {
+      "id": "hirs172-alternativa-de-execucao-planejada-por-apreciacao",
+      "kind": "indicador",
+      "label": "Alternativa de execução escolhida por apreciação esperada",
+      "definition": "Registro da condição de execução escolhida e da razão explícita ligada a agrado ou satisfação esperada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em uma atividade fictícia com dois materiais neutros, anotar se um material foi escolhido por preferência esperada, conveniência ou razão indeterminada."
+    },
+    {
+      "id": "hirs172-sequencia-gradual-documentada-e-criterio",
+      "kind": "indicador",
+      "label": "Sequência gradual descrita com condições de avanço",
+      "definition": "Registro dos passos na ordem proposta, do critério para avançar e da informação que fundamenta a ordem alegada de dificuldade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Num exemplo de aprendizagem de uma tarefa de cartões, listar dois passos graduais e assinalar onde o plano explicita o critério entre eles."
+    },
+    {
+      "id": "hirs172-lembrete-com-referencia-a-acao",
+      "kind": "indicador",
+      "label": "Lembrete cujo referente é uma ação a realizar",
+      "definition": "Registro do conteúdo funcional do lembrete hipotético e da ação que ele procura lembrar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em cenário de fechar uma caixa, em que aparecem dois recados originais, registrar qual frase lembra o que fazer e em que momento aparece."
+    },
+    {
+      "id": "hirs172-lembrete-com-referencia-a-resultado",
+      "kind": "indicador",
+      "label": "Lembrete cujo referente é o resultado desejado",
+      "definition": "Registro de um lembrete ficcional que apresenta um estado final desejado sem prescrever a ação usada para alcançá-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Marcar se um cartão fictício descreve o resultado final esperado e manter separada qualquer instrução de ação."
+    },
+    {
+      "id": "hirs172-alternativa-facilitada-e-finalidade-declarada",
+      "kind": "indicador",
+      "label": "Alternativa facilitada e finalidade declarada",
+      "definition": "Registro da ação alternativa que o cenário torna disponível, do acesso oferecido e da finalidade a que ela é associada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um plano fictício, indicar que outra atividade passou a ser acessível e por que o plano a associa a uma meta já declarada."
+    },
+    {
+      "id": "hirs172-meta-de-acao-anterior-e-substituta",
+      "kind": "indicador",
+      "label": "Meta de ação anterior e substituta anotadas",
+      "definition": "Registro do enunciado anterior e do enunciado substituto que alteram aquilo que se pretende fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever, em um plano inventado, a antiga ação desejada e a nova ação explicitamente definida. Marcar se somente os meios teriam mudado."
+    },
+    {
+      "id": "hirs172-meta-de-resultado-anterior-e-substituta",
+      "kind": "indicador",
+      "label": "Meta de resultado anterior e substituta anotadas",
+      "definition": "Registro do resultado pretendido em duas revisões que preservam ou alteram explicitamente o objetivo de desfecho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Num exemplo fictício de organização de livros, comparar o que deveria estar concluído antes e depois de atualizar a meta e guardar separadamente a ação proposta."
+    },
+    {
+      "id": "hirs172-observacao-consentida-da-acao-sem-retorno",
+      "kind": "indicador",
+      "label": "Observação consentida de execução sem devolutiva",
+      "definition": "Identificação documental de uma observação consentida da execução em que a cena especifica que não houve retorno à pessoa durante a tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Ler um procedimento fictício de movimentar fichas e marcar se descreve observação consentida, registro persistente ou retorno, sem executar monitoramento."
+    },
+    {
+      "id": "hirs172-registro-consentido-da-acao-sem-retorno",
+      "kind": "indicador",
+      "label": "Registro consentido da execução sem devolutiva",
+      "definition": "Identificação documental de um registro persistente da execução que possui consentimento e cujo procedimento indica ausência de retorno durante a tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um procedimento simulado, descrever qual campo de execução seria guardado, com que autorização e se seria apresentada informação de retorno."
+    },
+    {
+      "id": "hirs172-observacao-consentida-do-desfecho-sem-retorno",
+      "kind": "indicador",
+      "label": "Observação consentida do desfecho sem devolutiva",
+      "definition": "Identificação documental de inspeção de um desfecho após ação, sem registro persistente ou devolutiva prevista no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "No exemplo de ordenar objetos, indicar se a pessoa ao fim inspecionaria a disposição resultante, sem conservar a observação ou a apresentar ao participante fictício."
+    },
+    {
+      "id": "hirs172-registro-consentido-do-desfecho-sem-retorno",
+      "kind": "indicador",
+      "label": "Registro consentido do desfecho sem devolutiva",
+      "definition": "Identificação documental do desfecho persistido, de seu momento e da condição de ausência de devolutiva no procedimento descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Num procedimento ficcional de montagem, indicar se o produto final seria registrado com consentimento, independente da execução, e distinguir devolutiva ausente de indeterminada."
+    },
+    {
+      "id": "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
+      "kind": "indicador",
+      "label": "Conteúdo e momento de uma devolutiva sobre execução",
+      "definition": "Registro das informações sobre o que foi realizado e do ponto da sessão em que elas seriam comunicadas no exemplo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em cenário fictício, marcar o trecho da devolutiva que descreve a execução e o momento em que seria apresentada."
+    },
+    {
+      "id": "hirs172-ambiente-alterado-antes-ou-fora-da-acao",
+      "kind": "indicador",
+      "label": "Ambiente preparado em outro tempo ou local que o da ação",
+      "definition": "Registro da preparação ambiental e dos momentos ou locais separados da ação para a qual ela é proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um cenário fictício, anotar a alteração preparatória, seu local ou momento e onde ou quando a ação seria executada depois."
+    },
+    {
+      "id": "hirs172-objeto-acrescentado-e-uso-desejado",
+      "kind": "indicador",
+      "label": "Objeto acrescentado e função pretendida",
+      "definition": "Registro da entrada de um novo objeto em um ambiente escolhido e da ação que ele deveria viabilizar no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Comparar duas listas fictícias de materiais no mesmo local e assinalar o objeto acrescentado, registrando separadamente seu uso proposto."
+    },
+    {
+      "id": "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
+      "kind": "indicador",
+      "label": "Obstáculo de acesso e alteração proposta ao trajeto",
+      "definition": "Registro da barreira prática declarada para alcançar um local e da mudança específica no acesso que o plano propõe.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em mapa fictício, anotar a barreira e o trajeto alternativo indicado sem transformar as distâncias no mapa em custo pessoal."
+    },
+    {
+      "id": "hirs172-objeto-ja-presente-e-modificacao-proposta",
+      "kind": "indicador",
+      "label": "Objeto já presente e alteração descrita",
+      "definition": "Registro de mudança na configuração de um objeto preexistente e da finalidade atribuída à alteração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em modelo fictício de mesa, anotar o objeto que permanece presente, a modificação proposta e o uso que ela facilitaria em princípio."
+    },
+    {
+      "id": "hirs172-tempos-estimados-dois-procedimentos",
+      "kind": "indicador",
+      "label": "Tempos estimados para executar dois procedimentos",
+      "definition": "Registro lado a lado de estimativas de duração para duas maneiras de executar a mesma ação, mantendo o contexto explícito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em um cenário fictício, registrar a estimativa do procedimento anterior e a do proposto e explicitar se ambas se referem ao mesmo resultado, unidade e contexto."
+    },
+    {
+      "id": "hirs172-objeto-retirado-e-finalidade-declarada",
+      "kind": "indicador",
+      "label": "Objeto retirado e finalidade declarada",
+      "definition": "Registro de objeto que deixa de estar disponível num ambiente fictício e do motivo que o plano atribui à retirada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Comparar a presença de um objeto antes e depois de uma mudança fictícia e registrar a finalidade, se estiver expressa no cenário."
     }
   ],
   "relations": [
@@ -111010,6 +111296,314 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-tipo-e-totalidade-da-meta-formulada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007002",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-barreira-e-estrategia-no-mesmo-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007008",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-compromisso-verbal-explicito-no-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007015",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-atividade-prevista-com-dois-objetivos",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007016",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-alternativa-de-execucao-planejada-por-apreciacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007061",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-sequencia-gradual-documentada-e-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007100",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-lembrete-com-referencia-a-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007141",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-lembrete-com-referencia-a-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007142",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-alternativa-facilitada-e-finalidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007171",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-meta-de-acao-anterior-e-substituta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050445",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-meta-de-resultado-anterior-e-substituta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050446",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-observacao-consentida-da-acao-sem-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007018",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-registro-consentido-da-acao-sem-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007019",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-observacao-consentida-do-desfecho-sem-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007020",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-registro-consentido-do-desfecho-sem-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007021",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007022",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-ambiente-alterado-antes-ou-fora-da-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007152",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-objeto-acrescentado-e-uso-desejado",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007156",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050985",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-objeto-ja-presente-e-modificacao-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050991",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-tempos-estimados-dois-procedimentos",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050994",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs172-objeto-retirado-e-finalidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050995",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
       ]
     }
   ],

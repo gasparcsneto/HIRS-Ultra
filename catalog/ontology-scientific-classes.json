@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.171.0",
+  "ontology_release": "0.172.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4051,6 +4051,28 @@
     "hirs171-papel-domestico-no-contexto-da-atividade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs171-pista-material-e-nojo-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs171-retorno-disponivel-com-acesso-impedido": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs171-retorno-previamente-disponivel-retirado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs171-retorno-previamente-disponivel-retirado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-alternativa-de-execucao-planejada-por-apreciacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-alternativa-facilitada-e-finalidade-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-ambiente-alterado-antes-ou-fora-da-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-atividade-prevista-com-dois-objetivos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-barreira-e-estrategia-no-mesmo-plano": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-compromisso-verbal-explicito-no-plano": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-conteudo-e-momento-da-devolutiva-da-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-lembrete-com-referencia-a-acao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-lembrete-com-referencia-a-resultado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-meta-de-acao-anterior-e-substituta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-meta-de-resultado-anterior-e-substituta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-objeto-acrescentado-e-uso-desejado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-objeto-ja-presente-e-modificacao-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-objeto-retirado-e-finalidade-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-observacao-consentida-da-acao-sem-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-observacao-consentida-do-desfecho-sem-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-obstaculo-de-acesso-e-mudanca-prevista": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-registro-consentido-da-acao-sem-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-registro-consentido-do-desfecho-sem-retorno": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-sequencia-gradual-documentada-e-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-tempos-estimados-dois-procedimentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs172-tipo-e-totalidade-da-meta-formulada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

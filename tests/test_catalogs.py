@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 596)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 532)
+        self.assertEqual(len({row["id"] for row in protocols}), 600)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 536)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 264, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 268, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -275,6 +275,10 @@ class CatalogTest(unittest.TestCase):
             "hirs171-origem-declarada-e-credibilidade-atribuida",
             "hirs171-familiaridade-declarada-da-forma-escrita",
             "hirs171-forma-de-gesto-e-funcao-comunicativa-descritas",
+            "hirs172-barreira-e-estrategia-no-mesmo-plano",
+            "hirs172-atividade-prevista-com-dois-objetivos",
+            "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
+            "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

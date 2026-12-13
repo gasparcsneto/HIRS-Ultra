@@ -17049,6 +17049,162 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "separar_barreira_e_resposta_prevista",
+      "title": "Separar uma barreira e uma resposta prevista em um plano",
+      "instruction": "Num plano fictício com uma caixa difícil de alcançar, marcar a barreira prevista e a estratégia oferecida, ou ausência de estratégia. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro pareado da condição identificada como barreira e da estratégia que o plano propõe para lidar com ela.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcto-007001",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "limitation": "Descrição do planejamento não mostra se a estratégia resolve o problema nem se foi aplicada.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs172-barreira-e-estrategia-no-mesmo-plano",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007008",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar uma barreira e uma resposta prevista em um plano». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Imagine que a caixa procurada está atrás de outras caixas. Que condição limita a ação?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que alteração o plano propõe e a qual condição ela se refere?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual informação seria necessária para observar se a alteração funcionou?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "tracar_acao_e_duas_metas_ficticias",
+      "title": "Traçar uma ação e duas metas fictícias",
+      "instruction": "Num plano fictício, identificar a ação proposta que auxiliaria duas metas declaradas e indicar o mecanismo que o texto sugere. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de quais dois objetivos o plano descreve como apoiados por uma mesma ação e do motivo alegado para essa ligação.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcto-007001",
+      "method": "reflexao",
+      "source": "bcto-hbcp-2026-11-10",
+      "limitation": "O facilitador é proposto no plano. Cumprimento e benefício causal não foram observados.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs172-atividade-prevista-com-dois-objetivos",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007016",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Traçar uma ação e duas metas fictícias». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Um plano fictício pede agrupar fichas para recuperar algumas mais tarde e evitar contá-las duas vezes. Que metas você reconhece ou considera incertas?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Como a mesma ação poderia contribuir para cada meta?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual relação foi proposta no texto e qual dependeria de uma observação adicional?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_acao_desfecho_devolutiva",
+      "title": "Distinguir uma ação, um desfecho e uma devolutiva",
+      "instruction": "Em cenário fictício, marcar o trecho da devolutiva que descreve a execução e o momento em que seria apresentada. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro das informações sobre o que foi realizado e do ponto da sessão em que elas seriam comunicadas no exemplo.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcto-007017",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "limitation": "A descrição da devolutiva não demonstra compreensão, alteração de comportamento ou efeito.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007022",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir uma ação, um desfecho e uma devolutiva». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Num texto fictício, a pessoa move três fichas, obtém uma fila e recebe o comentário «você alternou o lado de origem». Que trecho descreve a ação?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que trecho é retorno sobre o que ela fez e qual é somente o resultado?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Você considera claro quando o retorno seria apresentado? Pode deixar em aberto.",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_alteracao_em_acesso_ficticio",
+      "title": "Descrever a alteração de um acesso fictício",
+      "instruction": "Em mapa fictício, anotar a barreira e o trajeto alternativo indicado sem transformar as distâncias no mapa em custo pessoal. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro da barreira prática declarada para alcançar um local e da mudança específica no acesso que o plano propõe.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "bcto-050348",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "limitation": "Trajeto proposto e acesso efetivamente disponível são diferentes. Não mede mobilidade nem tempo necessário.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-050985",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever a alteração de um acesso fictício». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "No mapa fictício, uma divisória bloqueia o corredor até a mesa de materiais. Qual condição impede o acesso descrito?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que alteração seria proposta e onde ela atuaria?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que condição precisaria ser verificada para saber se o acesso realmente melhorou?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

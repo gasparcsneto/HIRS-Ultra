@@ -1084,3 +1084,21 @@ capacidade de leitura. As atividades de voz dispensam gravação.
 A duração aproximada e a intensidade percebida têm limitações
 próprias e não fornecem uma medida acústica calibrada. As atividades
 de pontos são fictícias, sem incentivos reais.
+
+### Atlas 0.172.0. Condições de procedimentos e planejamento
+
+Vinte e dois indicadores descrevem componentes de procedimentos
+catalogados a partir da Behaviour Change Technique Ontology (BCTO).
+Cada candidato aponta para o referente e mantém o identificador e a
+edição da fonte. A descrição separa formulação, compromisso e mudança
+de meta. Também distingue atribuição de benefício, ação prevista e
+resultado registrado.
+[Folha de curadoria e condições de observação](../catalog/sources/hio-observaveis-de-condicoes-de-procedimentos.tsv) · [Edição da BCTO, CC BY 4.0](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/BehaviourChangeTechniques/bcto.owl)
+
+Quatro roteiros usam exemplos originais fictícios para registrar uma
+barreira e sua estratégia, duas metas associadas a uma ação, a
+devolutiva sobre execução e uma mudança de acesso. A classificação
+identifica como o procedimento está descrito no exemplo. Presença de
+componente, fidelidade de execução e efeito da intervenção exigem
+observações distintas. A participação é voluntária, com consentimento
+por atividade e sem observação de terceiros.

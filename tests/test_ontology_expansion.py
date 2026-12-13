@@ -2885,6 +2885,13 @@ class OntologyExpansionTest(unittest.TestCase):
              "nimh-rdoc-definitions", "obo-mfoem-2025-07-31"},
         )
 
+    def test_procedure_observations_document_intervention_components_not_participant_traits(self):
+        self.assert_new_direct_observations(
+            "ontology-procedure-condition-observables-batch.json",
+            "hio-observaveis-de-condicoes-de-procedimentos.tsv", 22,
+            {"macro-09", "macro-38"}, {"bcto-hbcp-2026-11-10"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

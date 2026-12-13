@@ -1,5 +1,5 @@
 {
-  "version": "1.86.0",
+  "version": "1.87.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -25899,6 +25899,186 @@
             {
               "id": "qualificar",
               "prompt": "Que parte da compreensão pela outra pessoa permanece desconhecida?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "separar_barreira_e_resposta_prevista",
+      "title": "Separar uma barreira e uma resposta prevista em um plano",
+      "instruction": "Num plano fictício com uma caixa difícil de alcançar, marcar a barreira prevista e a estratégia oferecida, ou ausência de estratégia. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcto-007001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro pareado da condição identificada como barreira e da estratégia que o plano propõe para lidar com ela.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Descrição do planejamento não mostra se a estratégia resolve o problema nem se foi aplicada.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Separar uma barreira e uma resposta prevista em um plano». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs172-barreira-e-estrategia-no-mesmo-plano",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs172-barreira-e-estrategia-no-mesmo-plano, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Imagine que a caixa procurada está atrás de outras caixas. Que condição limita a ação?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que alteração o plano propõe e a qual condição ela se refere?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual informação seria necessária para observar se a alteração funcionou?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "tracar_acao_e_duas_metas_ficticias",
+      "title": "Traçar uma ação e duas metas fictícias",
+      "instruction": "Num plano fictício, identificar a ação proposta que auxiliaria duas metas declaradas e indicar o mecanismo que o texto sugere. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcto-007001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de quais dois objetivos o plano descreve como apoiados por uma mesma ação e do motivo alegado para essa ligação.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O facilitador é proposto no plano. Cumprimento e benefício causal não foram observados.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Traçar uma ação e duas metas fictícias». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs172-atividade-prevista-com-dois-objetivos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs172-atividade-prevista-com-dois-objetivos, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Um plano fictício pede agrupar fichas para recuperar algumas mais tarde e evitar contá-las duas vezes. Que metas você reconhece ou considera incertas?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como a mesma ação poderia contribuir para cada meta?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual relação foi proposta no texto e qual dependeria de uma observação adicional?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_acao_desfecho_devolutiva",
+      "title": "Distinguir uma ação, um desfecho e uma devolutiva",
+      "instruction": "Em cenário fictício, marcar o trecho da devolutiva que descreve a execução e o momento em que seria apresentada. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcto-007017",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro das informações sobre o que foi realizado e do ponto da sessão em que elas seriam comunicadas no exemplo.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "A descrição da devolutiva não demonstra compreensão, alteração de comportamento ou efeito.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir uma ação, um desfecho e uma devolutiva». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs172-conteudo-e-momento-da-devolutiva-da-execucao, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Num texto fictício, a pessoa move três fichas, obtém uma fila e recebe o comentário «você alternou o lado de origem». Que trecho descreve a ação?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que trecho é retorno sobre o que ela fez e qual é somente o resultado?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você considera claro quando o retorno seria apresentado? Pode deixar em aberto.",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_alteracao_em_acesso_ficticio",
+      "title": "Descrever a alteração de um acesso fictício",
+      "instruction": "Em mapa fictício, anotar a barreira e o trajeto alternativo indicado sem transformar as distâncias no mapa em custo pessoal. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bcto-050348",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da barreira prática declarada para alcançar um local e da mudança específica no acesso que o plano propõe.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Trajeto proposto e acesso efetivamente disponível são diferentes. Não mede mobilidade nem tempo necessário.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever a alteração de um acesso fictício». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs172-obstaculo-de-acesso-e-mudanca-prevista, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "No mapa fictício, uma divisória bloqueia o corredor até a mesa de materiais. Qual condição impede o acesso descrito?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que alteração seria proposta e onde ela atuaria?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que condição precisaria ser verificada para saber se o acesso realmente melhorou?",
               "observable": "Informação adicional ou limitação"
             }
           ]
