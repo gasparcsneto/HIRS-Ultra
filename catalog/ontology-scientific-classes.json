@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.167.0",
+  "ontology_release": "0.168.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3986,6 +3986,25 @@
     "hirs167-prospectiva-marca-em-janela-parcial": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs167-prospectiva-ocorrencia-de-marca-na-janela-completa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs167-segmentos-indeterminacao-explicita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs167-verbal-palavra-alvo-em-posicao-diferente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs167-verbal-palavra-alvo-em-posicao-diferente": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-ajuste-ou-saida-do-ambiente-de-estudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-comparacao-social-favoravel-como-meta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-conferencia-de-acao-durante-estudo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-contato-tatil-e-aparencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-enfase-relatada-em-duas-leituras": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-experiencia-alheia-mantida-em-aberto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-forma-vista-e-expectativa-distintas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-insuficiencia-de-dominio-a-evitar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-meios-disponiveis-com-finalidade-fixa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-oportunidade-de-decidir-e-espera-relatada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-ordem-dos-tipos-de-exemplos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-posicao-subjetiva-com-referencia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-primeira-pessoa-na-experiencia-relatada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-referencia-social-de-desempenho-evitado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-reformulacao-interna-referida-antes-da-escrita": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-repeticoes-com-pausas-anotadas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-resultado-de-aprendizagem-buscado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-sentido-atribuido-na-narrativa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs168-sequencia-narrativa-com-desfecho-desfavoravel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

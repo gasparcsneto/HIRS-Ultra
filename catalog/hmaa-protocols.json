@@ -1,5 +1,5 @@
 {
-  "version": "1.83.0",
+  "version": "1.84.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -24820,6 +24820,456 @@
               "id": "qualificar",
               "prompt": "Essa reação foi percebida durante a leitura ou somente atribuída à personagem fictícia?",
               "observable": "Alternativa, incerteza ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_forma_vista_de_forma_esperada",
+      "title": "Distinguir o que viu do que esperava ver",
+      "instruction": "Em uma figura estática e neutra, registrar uma característica vista e, se houver, uma expectativa anterior sobre a figura, sem descrever nada fora do quadro. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mf-0000037",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da característica visual que a pessoa relata ter percebido e daquela que esperava antes de observar o material.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O relato descreve experiência subjetiva. Ele não estabelece acuidade, processamento neural ou origem da expectativa.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir o que viu do que esperava ver». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-forma-vista-e-expectativa-distintas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs168-forma-vista-e-expectativa-distintas, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que figura estática e neutra escolheu observar?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que característica você percebeu nela e o que esperava ver antes?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma parte ficou sem visibilidade ou não pôde ser distinguida?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_uma_sensacao_tatil_da_aparencia",
+      "title": "Distinguir sensação tátil de aparência",
+      "instruction": "Se desejar, toque uma superfície comum e registre se percebeu contato ou pressão, separando essas sensações de uma previsão feita só pela aparência. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "obo-mf-0000037",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Marcação do contato ou da pressão relatados em relação à aparência observada de uma superfície neutra.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O relato não estima limiar, sensibilidade clínica ou intensidade física do estímulo.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir sensação tátil de aparência». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-contato-tatil-e-aparencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs168-contato-tatil-e-aparencia, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que superfície cotidiana e segura você escolheu, se quis tocá-la?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que contato ou sensação de pressão percebeu? O que a aparência sugeria antes?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma sensação ficou ambígua ou a tentativa não ocorreu?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "indicar_posicao_percebida_em_espaco_neutro",
+      "title": "Indicar uma posição percebida em espaço neutro",
+      "instruction": "Em um ambiente neutro, descrever a relação percebida do próprio lugar com uma referência estável, sem fornecer endereço ou imagens. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "obo-mf-0000101",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da posição a partir da qual a pessoa descreve perceber um espaço, distinguindo a referência usada de informações sobre o mapa externo.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma indicação espacial em palavras próprias não calibra percepção geométrica nem mede consciência corporal.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Indicar uma posição percebida em espaço neutro». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-posicao-subjetiva-com-referencia",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs168-posicao-subjetiva-com-referencia, revisão 1. Fonte obo-mf-2025-07-08. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que referência local e não identificável escolheu no ambiente?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Como descreve sua posição percebida em relação à referência?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte é uma impressão que ainda não comparou com outras referências?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "situar_meta_de_evitar_comparacao_desfavoravel",
+      "title": "Situar uma meta de evitar comparação desfavorável",
+      "instruction": "Numa situação fictícia de oficina, descrever se a meta seria evitar ficar abaixo de uma referência social. Distinguir isso de evitar piorar em relação a si. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "elliot-metas-realizacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma meta em que o resultado a evitar é descrito em relação ao desempenho de outras pessoas, com comparação e direção em campos distintos.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Uma meta de evitação em cenário escolhido não mede ansiedade nem demonstra a posição no grupo.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Situar uma meta de evitar comparação desfavorável». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-referencia-social-de-desempenho-evitado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs168-referencia-social-de-desempenho-evitado, revisão 1. Fonte elliot-mcgregor-metas-realizacao-2001. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Imagine uma oficina fictícia em que há uma tarefa e uma comparação de resultados entre grupos. Que informação a situação apresenta?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual resultado comparativo alguém poderia querer evitar? A referência é o grupo, o requisito da tarefa ou o próprio resultado anterior?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação faltaria para reconhecer se essa meta foi atingida?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "definir_aprendizagem_que_busca_na_tarefa",
+      "title": "Definir a aprendizagem que busca numa tarefa",
+      "instruction": "Para uma tarefa neutra a praticar, anotar o que quer aprender, como reconheceria avanço e qual requisito da tarefa servirá de referência. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "elliot-metas-realizacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro do resultado desejado de aprendizagem ou melhora próprio, com requisito específico de domínio referido antes da prática.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O registro descreve o objetivo. A aprendizagem precisa de observação separada.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Definir a aprendizagem que busca numa tarefa». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-resultado-de-aprendizagem-buscado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_meta, edição 1.0.0. Indicador hirs168-resultado-de-aprendizagem-buscado, revisão 1. Fonte elliot-mcgregor-metas-realizacao-2001. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tarefa neutra você quer praticar?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que deseja aprender e qual aspecto da tarefa serviria de referência?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que observação separada permitiria verificar o avanço depois?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_tipos_de_exemplos_em_blocos",
+      "title": "Registrar a ordem dos tipos de exemplos",
+      "instruction": "Num exercício voluntário breve com duas classes de exemplo inventadas, anotar a ordem das classes praticadas. Registrar se ficaram agrupadas ou alternadas, sem guardar o conteúdo dos exemplos. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "dunlosky-intercalada",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro dos tipos de exemplos apresentados e dos pontos em que houve manutenção ou mudança de tipo na sequência de prática.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Agrupamento pelo tipo não determina os intervalos entre repetições e não demonstra ganho de aprendizagem.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar a ordem dos tipos de exemplos». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-ordem-dos-tipos-de-exemplos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs168-ordem-dos-tipos-de-exemplos, revisão 1. Fonte dunlosky-aprendizagem-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que dois tipos de exemplo neutro você escolheu para uma prática breve?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que sequência de tipos realmente ocorreu? Use letras ou marcas simples.",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que ponto alternou de tipo e em que ponto manteve o mesmo tipo?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_intervalos_da_pratica_breve",
+      "title": "Registrar os intervalos de uma prática breve",
+      "instruction": "Escolha uma tarefa de prática curta e anote quando começou, as repetições e as interrupções. Use intervalos aproximados quando necessário e declare a precisão da marca. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "dunlosky-distribuida",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro do número de repetições de um mesmo tipo de prática e da maior pausa observada no conjunto anotado.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Intervalos relatados não estimam retenção e não indicam concentração de tipos de materiais.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Registrar os intervalos de uma prática breve». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-repeticoes-com-pausas-anotadas",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs168-repeticoes-com-pausas-anotadas, revisão 1. Fonte dunlosky-aprendizagem-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tarefa voluntária praticou e quando começou?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quantas repetições fez e que pausas conseguiu registrar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual foi o intervalo mais longo conhecido e com que precisão o mediu?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "identificar_sentido_atribuido_ao_episodio",
+      "title": "Identificar o sentido atribuído a um episódio",
+      "instruction": "Escolher um episódio neutro que possa descrever sem identificar pessoas. Escrever em campos separados o que aconteceu, que sentido atribuiu e o que ficou sem interpretação. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "narrativa-conexoes-eu",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro do significado que a pessoa associa a um episódio e da passagem ou do acontecimento em que baseou sua interpretação.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "O significado registrado pertence a essa versão do relato e não confirma efeito causal sobre a identidade.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Identificar o sentido atribuído a um episódio». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-sentido-atribuido-na-narrativa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_identidade, edição 1.0.0. Indicador hirs168-sentido-atribuido-na-narrativa, revisão 1. Fonte mcadams-mclean-2013. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que episódio neutro você quer descrever sem identificar pessoas?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que significado atribuiu a ele e que passagem do relato foi sua referência?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que parte permanece como uma interpretação atual sua ou ainda sem sentido definido?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "identificar_escolhas_de_meio_na_criacao",
+      "title": "Identificar os meios disponíveis numa tarefa de criação",
+      "instruction": "Em tarefa fictícia de elaborar um aviso, mantenha a finalidade e registre quais meios foram oferecidos, qual escolheu e que restrição continuou em vigor. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "amabile-condicoes-de-trabalho-para-ideias",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro separado do objetivo ou restrição mantidos e das maneiras de executar que estavam efetivamente disponíveis no contexto descrito.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "A margem de escolha descreve o contexto. Ela não demonstra aumento da criatividade.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Identificar os meios disponíveis numa tarefa de criação». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-meios-disponiveis-com-finalidade-fixa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs168-meios-disponiveis-com-finalidade-fixa, revisão 1. Fonte amabile-criatividade-componentes-2012. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Imagine preparar um aviso cujo objetivo e horário são fixos. Que finalidade precisa ser preservada?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais meios foram de fato oferecidos no cenário e qual escolheria?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que restrição permanece mesmo com diferentes meios disponíveis?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "comparar_enfase_em_duas_leituras",
+      "title": "Comparar a ênfase em duas leituras",
+      "instruction": "Se desejar, leia duas vezes um enunciado neutro de sua autoria, realçando uma palavra diferente em cada leitura. Guarde somente a posição relativa enfatizada e o que quis realçar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro da palavra percebida como destacada em duas leituras breves voluntárias com o mesmo conteúdo e mudança planejada de foco.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Ênfase pretendida e percebida podem divergir. Sem instrumentação acústica, o relato não mede duração, frequência ou intensidade física.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Comparar a ênfase em duas leituras». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs168-enfase-relatada-em-duas-leituras",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs168-enfase-relatada-em-duas-leituras, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Use uma frase neutra própria, sem guardá-la. Onde pretende colocar a primeira ênfase?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que posição realçou em cada leitura e qual destaque percebeu ao ouvir a própria fala?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que ficou incerto sobre a diferença entre intenção e percepção do destaque?",
+              "observable": "Informação adicional ou limitação"
             }
           ]
         }

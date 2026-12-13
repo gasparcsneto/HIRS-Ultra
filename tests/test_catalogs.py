@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 572)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 508)
+        self.assertEqual(len({row["id"] for row in protocols}), 582)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 518)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 247, 3: 175, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 253, 3: 179, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -251,6 +251,16 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs168-forma-vista-e-expectativa-distintas",
+            "hirs168-contato-tatil-e-aparencia",
+            "hirs168-posicao-subjetiva-com-referencia",
+            "hirs168-referencia-social-de-desempenho-evitado",
+            "hirs168-resultado-de-aprendizagem-buscado",
+            "hirs168-ordem-dos-tipos-de-exemplos",
+            "hirs168-repeticoes-com-pausas-anotadas",
+            "hirs168-sentido-atribuido-na-narrativa",
+            "hirs168-meios-disponiveis-com-finalidade-fixa",
+            "hirs168-enfase-relatada-em-duas-leituras",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

@@ -1,6 +1,6 @@
 {
-  "version": "1.73.0",
-  "ontology_release": "0.167.0",
+  "version": "1.74.0",
+  "ontology_release": "0.168.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -8359,6 +8359,120 @@
       "context": "Atividade original «Recordar palavras após estímulos de intervalo», nas condições declaradas na execução.",
       "window": "Durante a evocação, limitada à tentativa e à condição apresentadas.",
       "limitation": "A localização incorreta de uma palavra não informa a origem do erro ou uma capacidade verbal estável. Uma recusa ou ausência de campo não recebe valor imputado. Campos que compartilham origem pertencem à mesma execução."
+    },
+    "hirs168-forma-vista-e-expectativa-distintas": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Descrição visual voluntária de uma figura simples.",
+      "window": "Da primeira observação à diferenciação da expectativa.",
+      "limitation": "O relato descreve experiência subjetiva. Ele não estabelece acuidade, processamento neural ou origem da expectativa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-contato-tatil-e-aparencia": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Uma superfície doméstica comum e segura, sem estímulo intenso.",
+      "window": "Do contato voluntário à breve descrição.",
+      "limitation": "O relato não estima limiar, sensibilidade clínica ou intensidade física do estímulo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-reformulacao-interna-referida-antes-da-escrita": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Tarefa voluntária de explicação neutra e breve.",
+      "window": "Antes da primeira escrita ou seleção explícita da formulação.",
+      "limitation": "O relato retrospectivo não permite observar diretamente representações linguísticas internas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-primeira-pessoa-na-experiencia-relatada": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Atividade breve de observação, sem conteúdo autobiográfico identificável.",
+      "window": "Durante a descrição da experiência recém-encerrada.",
+      "limitation": "A escolha de linguagem em primeira pessoa não demonstra transformação, estabilidade ou intensidade da autoconsciência. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-posicao-subjetiva-com-referencia": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Um lugar cotidiano e uma referência local, sem localização identificável.",
+      "window": "Da escolha da referência à descrição da posição percebida.",
+      "limitation": "Uma indicação espacial em palavras próprias não calibra percepção geométrica nem mede consciência corporal. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-experiencia-alheia-mantida-em-aberto": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Cena fictícia breve sem pessoas reais identificáveis.",
+      "window": "Da descrição da ação à resposta reflexiva.",
+      "limitation": "A resposta não estabelece qual foi a experiência de outra pessoa ou a validade de atribuições de estados mentais. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-comparacao-social-favoravel-como-meta": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Meta declarada para tarefa voluntária com mais de um critério possível.",
+      "window": "Antes da realização ou avaliação da meta.",
+      "limitation": "A referência social relatada não mostra qual foi o desempenho ou se a meta é habitual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-referencia-social-de-desempenho-evitado": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Tarefa de aprendizagem fictícia com referência externa explícita.",
+      "window": "Ao formular a meta, antes de qualquer devolutiva.",
+      "limitation": "Uma meta de evitação em cenário escolhido não mede ansiedade nem demonstra a posição no grupo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-resultado-de-aprendizagem-buscado": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Exercício de aprendizagem individual escolhido pela pessoa.",
+      "window": "Da escolha da tarefa à especificação do objetivo, antes de praticar.",
+      "limitation": "O registro descreve o objetivo. A aprendizagem precisa de observação separada. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-insuficiencia-de-dominio-a-evitar": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Cenário de aprendizagem sem comparação entre participantes.",
+      "window": "Antes do exercício, ao declarar o critério mínimo.",
+      "limitation": "O relato não demonstra erro ocorrido, desempenho inferior ou padrão persistente de meta. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-ordem-dos-tipos-de-exemplos": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Prática de materiais neutros com classes nomeadas antes de começar.",
+      "window": "Da primeira até a última apresentação planejada.",
+      "limitation": "Agrupamento pelo tipo não determina os intervalos entre repetições e não demonstra ganho de aprendizagem. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-repeticoes-com-pausas-anotadas": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Prática voluntária com possibilidade de interromper sem penalidade.",
+      "window": "Da primeira repetição até o fim da última prática registrada.",
+      "limitation": "Intervalos relatados não estimam retenção e não indicam concentração de tipos de materiais. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-conferencia-de-acao-durante-estudo": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Uma atividade breve de estudo realizada voluntariamente.",
+      "window": "Da verificação durante a tarefa à eventual mudança posterior.",
+      "limitation": "Uma verificação relatada não confirma disponibilidade de atenção sustentada ou eficácia do estudo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-ajuste-ou-saida-do-ambiente-de-estudo": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Ambiente de estudo referido de maneira genérica.",
+      "window": "Do contexto anterior à troca, saída ou manutenção.",
+      "limitation": "O resultado registra o ajuste referido, sem atribuir eficácia, causa ou melhora de aprendizagem. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-sequencia-narrativa-com-desfecho-desfavoravel": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Uma sequência narrativa de baixo risco criada para a atividade.",
+      "window": "Do início ao desfecho, dentro da mesma narrativa.",
+      "limitation": "Uma sequência textual não caracteriza identidade narrativa geral, humor ou atribuição causal real. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-sentido-atribuido-na-narrativa": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Narrativa voluntária e situada, com conteúdo sensível omitido.",
+      "window": "Da descrição factual à interpretação atual da pessoa.",
+      "limitation": "O significado registrado pertence a essa versão do relato e não confirma efeito causal sobre a identidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-oportunidade-de-decidir-e-espera-relatada": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Decisão neutra e voluntária, com oportunidade delimitada.",
+      "window": "Da primeira oportunidade ao momento efetivo ou até o fim da janela declarada.",
+      "limitation": "Tempo de espera não identifica procrastinação estável ou prejudicial. Condições externas podem justificar o intervalo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-meios-disponiveis-com-finalidade-fixa": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Tarefa de criação com finalidade fixa e alternativas de meio explicitadas.",
+      "window": "Após receber as opções e antes de executar a solução.",
+      "limitation": "A margem de escolha descreve o contexto. Ela não demonstra aumento da criatividade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs168-enfase-relatada-em-duas-leituras": {
+      "method": "Registro descritivo voluntário que distingue o episódio e a interpretação de suas condições.",
+      "context": "Leitura voluntária de material próprio, sem armazenar áudio ou texto.",
+      "window": "Da primeira à segunda leitura, com redação mantida.",
+      "limitation": "Ênfase pretendida e percebida podem divergir. Sem instrumentação acústica, o relato não mede duração, frequência ou intensidade física. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

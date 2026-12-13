@@ -1032,3 +1032,21 @@ separam prazo, esforço, previsão e retorno. O roteiro de previsão
 depende do relato sobre a ordem e guarda as duas marcas declaradas.
 Uma escolha, um retorno ou a ordem entre uma pista e uma ação não
 demonstram mecanismo cognitivo, disposição estável ou causalidade.
+
+### Atlas 0.168.0. Experiência, narrativa e aprendizagem
+
+Dezenove características já catalogadas recebem um primeiro indicador
+direto em nove macrodomínios. Os registros de experiência sensorial
+separam a percepção relatada da expectativa. O acompanhamento da
+aprendizagem distingue tipos de exemplo, intervalos e mudanças no
+ambiente de estudo. As metas preservam a direção da intenção e a
+referência usada. Na narrativa, o episódio descrito e o sentido
+atribuído pela própria pessoa ficam em campos distintos.
+[Folha de curadoria e referências por indicador](../catalog/sources/hio-observaveis-de-experiencia-e-aprendizagem.tsv)
+
+Dez roteiros usam a família existente, com consentimento próprio e
+possibilidade de omissão ou recusa. Os registros de fala e percepção
+admitem indeterminação e dispensam gravações, endereços ou nomes de
+outras pessoas. O catálogo guarda datas e contextos declarados quando
+fazem parte da observação. As ocorrências não fornecem diagnóstico,
+escore psicométrico ou confirmação de uma característica individual.

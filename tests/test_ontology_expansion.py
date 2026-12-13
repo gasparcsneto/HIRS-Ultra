@@ -2857,6 +2857,16 @@ class OntologyExpansionTest(unittest.TestCase):
             for indicator in links[target].keys() - old_links[target].keys():
                 self.assertEqual(links[target][indicator], old_links[target][primary])
 
+    def test_experience_and_learning_observables_add_distinct_first_links(self):
+        self.assert_new_direct_observations(
+            "ontology-experience-and-learning-observables-batch.json",
+            "hio-observaveis-de-experiencia-e-aprendizagem.tsv", 19,
+            {"macro-09", "macro-10", "macro-14", "macro-16", "macro-18", "macro-20", "macro-22", "macro-24", "macro-46"},
+            {"amabile-criatividade-componentes-2012", "cogatlas-concepts-2026-12-13", "dunlosky-aprendizagem-2013",
+             "elliot-mcgregor-metas-realizacao-2001", "mcadams-mclean-2013", "mdmq-br-2017", "obo-mf-2025-07-08",
+             "panadero-revisao-srl-2017-pintrich"},
+        )
+
     def test_digcomp_fifth_edition_replays_competencies_as_groups_with_original_indicators(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-digcomp30-competencies-batch.json")
