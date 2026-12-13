@@ -56,6 +56,8 @@ type Graph = {
   edges: { from: string; to: string; relation: string; provenance: string[]; assertion: string }[]
 }
 
+type DirectionSummary = { records: number; methods: string[]; contexts: string[]; missing_context: number }
+
 interface Dossier {
   node: Node
   sources: { id: string; citation: string; locator: string }[]
@@ -72,6 +74,9 @@ interface Dossier {
   atlas_evidence: {
     observations: AtlasObservation[]
     declared_agreement: { node: string; revision: number; distinct_sources: number; methods: number }[]
+    declared_disagreement: {
+      node: string; revision: number; related: DirectionSummary; contrary: DirectionSummary
+    }[]
     supporting: number; contrary: number; inconclusive: number; missing_context: number
     source_groups: { method: string; records: number }[]
     independence: 'nao_estabelecida_pela_proveniencia'
@@ -388,6 +393,15 @@ function LinkedProtocols({ protocols }: { protocols: Dossier['study']['protocols
   </li>)}</ul>
 }
 
+function DirectionDetails({ label, group }: { label: string; group: DirectionSummary }) {
+  return <div className="observation-meta">
+    {label} · {group.records} {group.records === 1 ? 'registro' : 'registros'}
+    {' · '}{group.methods.map(method => methods[method] ?? method).join(', ')}
+    {group.contexts.length > 0 && <> · {group.contexts.map(observationContext).join(', ')}</>}
+    {group.missing_context > 0 && <> · Contexto indisponível em {group.missing_context} {group.missing_context === 1 ? 'registro' : 'registros'}</>}
+  </div>
+}
+
 function PerspectiveView({ dossier, perspective, label, reportScope }: {
   dossier: Dossier; perspective: Perspective; label: (id: string) => string; reportScope?: string
 }) {
@@ -447,7 +461,9 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.window}</p>)}
     </>}
     {perspective === 'integrativa' && <>
-      <p>{records.supporting} vínculos relacionados · {records.contrary} contrários · {records.inconclusive} inconclusivos.</p>
+      <p>{records.supporting} {records.supporting === 1 ? 'vínculo relacionado' : 'vínculos relacionados'}
+        {' · '}{records.contrary} {records.contrary === 1 ? 'contrário' : 'contrários'}
+        {' · '}{records.inconclusive} {records.inconclusive === 1 ? 'inconclusivo' : 'inconclusivos'}.</p>
       {distinctRecords < records.observations.length && <p>
         {records.observations.length} vínculos em {distinctRecords} {distinctRecords === 1 ? 'registro distinto' : 'registros distintos'}.
       </p>}
@@ -455,6 +471,15 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
         <a href={atlasHref(group.node, 'comportamental', reportScope)}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro
       </li>)}</ul> : <p>Sem convergência declarada entre registros distintos para a mesma revisão do catálogo.</p>}
+      {records.declared_disagreement.length > 0 && <details>
+        <summary>Registros com direções opostas</summary>
+        <p>As direções foram declaradas para a mesma característica ou indicador e revisão. Consulte os contextos e tipos de registro antes de interpretar as diferenças.</p>
+        <ul className="observation-list">{records.declared_disagreement.map(group => <li key={group.node + group.revision}>
+          <a href={atlasHref(group.node, 'contextual', reportScope)}>{label(group.node)}</a> · Revisão {group.revision}
+          <DirectionDetails label="Relação declarada" group={group.related} />
+          <DirectionDetails label="Contrária na opinião do participante" group={group.contrary} />
+        </li>)}</ul>
+      </details>}
       {records.source_groups.length > 0 && <details>
         <summary>Métodos e possível origem comum</summary>
         <ul>{records.source_groups.map(({ method, records: count }) =>

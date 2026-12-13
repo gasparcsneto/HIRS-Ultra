@@ -183,6 +183,14 @@ em alvos diferentes, mesmo dentro do mesmo dossiê, mantêm suas direções
 separadas. O contexto e o método continuam disponíveis para examinar
 a comparabilidade. O marcador expressa declarações do participante.
 
+A perspectiva integrativa mostra os registros com direções opostas por
+alvo e revisão. Para cada direção, lista os tipos de registro, os contextos
+declarados e a quantidade de registros sem contexto. O vínculo abre a
+perspectiva contextual no mesmo escopo do relatório. Revogação e exclusão
+atualizam o agrupamento a partir dos registros vigentes. As diferenças de
+contexto orientam a leitura e a investigação complementar. A comparabilidade
+entre esses registros e a independência das fontes permanecem indeterminadas.
+
 No modo longitudinal dos roteiros descritivos originais, o
 planejamento verifica a atividade e as duas edições gravadas antes
 de selecionar uma referência ou um retorno. A cronologia ainda mostra

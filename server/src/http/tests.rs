@@ -4378,8 +4378,8 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
         "43cab411-1872-4b58-a2a2-c72559a91f98",
         "43cab411-1872-4b58-a2a2-c72559a91f99",
     ];
-    for id in inputs {
-        let content = json!({"id":id,"channel":"texto_colado","context":"estudo","accepted":true,
+    for (id, context) in inputs.into_iter().zip([Some("estudo"), None]) {
+        let content = json!({"id":id,"channel":"texto_colado","context":context,"accepted":true,
             "consent_version":"1.0.0","content":{"kind":"texto","text":"Registro sintético nesta sessão."}});
         assert_eq!(
             local(&router, Method::POST, "/api/dpe/import", content)
@@ -4431,6 +4431,10 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
     );
     let (_, dossier) = local(&router, Method::GET, &route, Value::Null).await;
     assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
+    assert_eq!(
+        dossier["atlas_evidence"]["declared_disagreement"],
+        json!([])
+    );
     assert!(
         !dossier["graph"]["coverage"]
             .as_array()
@@ -4461,6 +4465,12 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
             .contains("mesmo nó e revisão")
     );
     assert_eq!(
+        dossier["atlas_evidence"]["declared_disagreement"],
+        json!([{"node":indicator,"revision":1,
+            "related":{"records":1,"methods":["dpe"],"contexts":["estudo"],"missing_context":0},
+            "contrary":{"records":1,"methods":["dpe"],"contexts":[],"missing_context":1}}])
+    );
+    assert_eq!(
         local(
             &router,
             Method::POST,
@@ -4485,6 +4495,10 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
         json!([{"method":"dpe","records":1}])
     );
     assert_eq!(dossier["atlas_evidence"]["declared_agreement"], json!([]));
+    assert_eq!(
+        dossier["atlas_evidence"]["declared_disagreement"],
+        json!([])
+    );
     assert_eq!(dossier["atlas_evidence"]["supporting"], 1);
     assert_eq!(dossier["atlas_evidence"]["contrary"], 1);
     assert!(

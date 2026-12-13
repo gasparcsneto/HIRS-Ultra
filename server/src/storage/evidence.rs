@@ -434,6 +434,42 @@ struct AtlasConvergence {
 }
 
 #[derive(Serialize)]
+struct AtlasDisagreement {
+    node: String,
+    revision: i64,
+    related: DirectionSummary,
+    contrary: DirectionSummary,
+}
+
+#[derive(Serialize)]
+struct DirectionSummary {
+    records: usize,
+    methods: BTreeSet<String>,
+    contexts: BTreeSet<String>,
+    missing_context: usize,
+}
+
+type DirectionRecords<'a> = BTreeMap<(&'a str, &'a str), Option<&'a str>>;
+
+#[derive(Default)]
+struct EvidenceDirections<'a> {
+    related: DirectionRecords<'a>,
+    contrary: DirectionRecords<'a>,
+}
+
+fn summarize_direction(records: &DirectionRecords<'_>) -> DirectionSummary {
+    DirectionSummary {
+        records: records.len(),
+        methods: records.keys().map(|(method, _)| (*method).into()).collect(),
+        contexts: records
+            .values()
+            .filter_map(|context| context.map(str::to_owned))
+            .collect(),
+        missing_context: records.values().filter(|context| context.is_none()).count(),
+    }
+}
+
+#[derive(Serialize)]
 struct AtlasMethodGroup {
     method: String,
     records: usize,
@@ -443,6 +479,7 @@ struct AtlasMethodGroup {
 struct AtlasEvidence {
     observations: Vec<AtlasObservation>,
     declared_agreement: Vec<AtlasConvergence>,
+    declared_disagreement: Vec<AtlasDisagreement>,
     supporting: usize,
     contrary: usize,
     inconclusive: usize,
@@ -458,7 +495,7 @@ fn atlas_evidence(
     links: &[Link],
 ) -> AtlasEvidence {
     let current: Vec<_> = current_links(selected, study, consent, links).collect();
-    let mut related_by_node = BTreeMap::<_, BTreeSet<_>>::new();
+    let mut directions_by_node = BTreeMap::<_, EvidenceDirections<'_>>::new();
     let mut records_by_method = BTreeMap::<String, BTreeSet<&str>>::new();
     let observations: Vec<_> = current
         .iter()
@@ -468,11 +505,19 @@ fn atlas_evidence(
                 .entry(observation.method.clone())
                 .or_default()
                 .insert(&observation.id);
-            if link.direction == "relacionada" {
-                related_by_node
+            if matches!(link.direction.as_str(), "relacionada" | "contraria") {
+                let directions = directions_by_node
                     .entry((link.node_id.as_str(), link.node_version))
-                    .or_default()
-                    .insert((observation.method.as_str(), observation.id.as_str()));
+                    .or_default();
+                let records = if link.direction == "relacionada" {
+                    &mut directions.related
+                } else {
+                    &mut directions.contrary
+                };
+                records.insert(
+                    (observation.method.as_str(), observation.id.as_str()),
+                    observation.context.as_deref(),
+                );
             }
             let activity = (observation.method == "caderno")
                 .then(|| crate::research::hmaa::activity(&observation.evidence))
@@ -514,20 +559,31 @@ fn atlas_evidence(
             }
         })
         .collect();
-    let declared_agreement = related_by_node
-        .into_iter()
-        .filter(|(_, sources)| sources.len() >= 2)
-        .map(|((node, revision), sources)| AtlasConvergence {
-            node: node.into(),
-            revision,
-            distinct_sources: sources.len(),
-            methods: sources
-                .into_iter()
-                .map(|(method, _)| method)
-                .collect::<BTreeSet<_>>()
-                .len(),
-        })
-        .collect();
+    let mut declared_agreement = Vec::new();
+    let mut declared_disagreement = Vec::new();
+    for ((node, revision), directions) in directions_by_node {
+        let related = &directions.related;
+        if related.len() >= 2 {
+            declared_agreement.push(AtlasConvergence {
+                node: node.into(),
+                revision,
+                distinct_sources: related.len(),
+                methods: related
+                    .keys()
+                    .map(|(method, _)| method)
+                    .collect::<BTreeSet<_>>()
+                    .len(),
+            });
+        }
+        if !related.is_empty() && !directions.contrary.is_empty() {
+            declared_disagreement.push(AtlasDisagreement {
+                node: node.into(),
+                revision,
+                related: summarize_direction(related),
+                contrary: summarize_direction(&directions.contrary),
+            });
+        }
+    }
     AtlasEvidence {
         independence: "nao_estabelecida_pela_proveniencia",
         source_groups: records_by_method
@@ -555,6 +611,7 @@ fn atlas_evidence(
             .count(),
         observations,
         declared_agreement,
+        declared_disagreement,
     }
 }
 
@@ -564,6 +621,7 @@ fn scientific_graph(
     instruments: &[Instrument<'_>],
     consent: &personal::Profile,
     links: &[Link],
+    atlas_evidence: &AtlasEvidence,
 ) -> Graph {
     let mut graph = Graph {
         version: "1.1.1",
@@ -737,17 +795,11 @@ fn scientific_graph(
         );
     }
     let mut observed = false;
-    let mut directions = BTreeMap::<_, (bool, bool)>::new();
     for link in current_links(selected, study, consent, links) {
         let Some(target) = latest_node(&link.node_id, Some(link.node_version)) else {
             continue;
         };
         observed = true;
-        let (related, contrary) = directions
-            .entry((link.node_id.as_str(), link.node_version))
-            .or_default();
-        *related |= link.direction == "relacionada";
-        *contrary |= link.direction == "contraria";
         let observation = &link.observation;
         let label = format!(
             "Registro local · {}",
@@ -826,10 +878,7 @@ fn scientific_graph(
     if observed {
         graph.coverage.push("observada");
     }
-    if directions
-        .values()
-        .any(|(related, contrary)| *related && *contrary)
-    {
+    if !atlas_evidence.declared_disagreement.is_empty() {
         graph.coverage.push("evidencias_contraditorias");
     }
     graph
@@ -1096,8 +1145,15 @@ impl Store {
             .filter(|entry| evidence_sources.contains(&entry["id"]))
             .collect();
         let instruments = instrument_matches(&node["id"]);
-        let graph = scientific_graph(node, &study, &instruments, &consent, &dossier_links);
         let atlas_evidence = atlas_evidence(node, &study, &consent, &dossier_links);
+        let graph = scientific_graph(
+            node,
+            &study,
+            &instruments,
+            &consent,
+            &dossier_links,
+            &atlas_evidence,
+        );
         let linked: Vec<_> = dossier_links
             .into_iter()
             .filter(|link| link.node_id == id)

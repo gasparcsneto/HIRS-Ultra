@@ -1491,6 +1491,28 @@ for (const [index, journey] of participantJourneys.entries()) {
       const atlasPath = (node: string, view: string) => '/#atlas?' + new URLSearchParams({
         caracteristica: node, perspectiva: view, relatorio: report.scope,
       })
+      const setDigitalDirection = async (direction: 'contraria' | 'relacionada') => {
+        expect((await request.post('/api/personal/evidence', { headers, data: {
+          node_id: journey.node, node_version: target.node_version, source_id: source,
+          method: 'dpe', direction, accepted: true,
+        } })).status()).toBe(204)
+      }
+      await setDigitalDirection('contraria')
+      await page.reload()
+      const discord = integrated.locator('details').filter({
+        has: page.getByText('Registros com direções opostas', { exact: true }),
+      })
+      await discord.getByText('Registros com direções opostas', { exact: true }).click()
+      await expect(discord.getByText('Relação declarada · 1 registro · Caderno ou entrevista · Estudo', { exact: true })).toBeVisible()
+      await expect(discord.getByText('Contrária na opinião do participante · 1 registro · Observação digital · Trabalho', { exact: true })).toBeVisible()
+      await discord.getByRole('link', { name: characteristic.label, exact: true }).click()
+      await expect(page).toHaveURL(atlasPath(journey.node, 'contextual'))
+      await expect(returnToReport).toBeVisible()
+      await setDigitalDirection('relacionada')
+      await page.reload()
+      await perspective.selectOption('integrativa')
+      await expect(integrated.getByText('2 registros distintos com relação declarada', { exact: false }).first()).toBeVisible()
+      await expect(discord).toHaveCount(0)
       await perspective.selectOption('estrutural')
       const operation = 'meta-ajuste-calibracao'
       const structuralLink = page.getByRole('region', { name: 'Estrutural', exact: true })
