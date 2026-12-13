@@ -1,5 +1,5 @@
 {
-  "version": "2.11.0",
+  "version": "2.12.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -789,7 +789,11 @@
       "regulatory": "pendente",
       "note": "Adaptação brasileira estudada em 60 pessoas, com sete subescalas. O formulário completo, os direitos específicos e a comparação de modalidades continuam pendentes.",
       "construct_ids": [
-        "flavell-conhecimento"
+        "mia185-mudanca-percebida-da-memoria",
+        "mia185-controle-percebido-da-memoria",
+        "mia185-importancia-de-meta-da-memoria",
+        "mia185-preocupacao-em-situacao-de-memoria",
+        "mia185-conhecimento-de-exigencias-da-memoria"
       ]
     }
   ]

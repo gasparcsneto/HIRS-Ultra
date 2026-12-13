@@ -1,6 +1,6 @@
 {
-  "version": "1.90.0",
-  "ontology_release": "0.184.0",
+  "version": "1.91.0",
+  "ontology_release": "0.185.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10057,6 +10057,96 @@
       "context": "Cenário original de partilha com alternativas claramente descritas.",
       "window": "Uma escolha e sua justificativa.",
       "limitation": "Uma escolha não constitui escore de orientação social e depende do cenário e das opções oferecidas. Uma recusa deixa o campo em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-periodos-comparados-na-mudanca-percebida": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Dois períodos com procedência temporal declarada.",
+      "limitation": "Uma informação retrospectiva pode ter vieses de lembrança. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-tarefa-comparada-e-condicoes-alteradas": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma tarefa com duas ocasiões e condições registradas.",
+      "limitation": "Condições diferentes restringem a comparação e não demonstram alteração da habilidade. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-direcao-de-mudanca-e-base-declarada": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Duas ocasiões ou períodos delimitados.",
+      "limitation": "Direção percebida e diferença documentada de desempenho têm bases diferentes. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-condicao-ajustavel-antes-de-lembrar": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma oportunidade prospectiva de lembrar.",
+      "limitation": "Capacidade de ajuste percebida não comprova disponibilidade ou execução. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-limite-de-controle-em-demanda-de-memoria": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma demanda de memória e seus limites.",
+      "limitation": "Limite declarado pode depender de apoio, informação ou circunstância do episódio. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-previsao-de-controle-e-verificacao-posterior": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma expectativa e uma verificação posterior em registros independentes.",
+      "limitation": "Uma coincidência entre previsão e verificação não demonstra generalização ou efeito causal. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-criterio-de-bom-desempenho-em-memoria": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Antes de uma tarefa identificada.",
+      "limitation": "Um critério pessoal descreve a meta e pode divergir da dificuldade ou do desempenho. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-consequencia-relevante-da-meta-de-memoria": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma meta e uma consequência esperada ou relatada.",
+      "limitation": "A consequência esperada não é resultado constatado. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-meta-de-memoria-priorizada-em-conflito": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma escolha em contexto delimitado.",
+      "limitation": "Prioridade e justificativa dependem das opções e dos recursos informados. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-preocupacao-antes-da-demanda-de-memoria": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma ocasião antes da tarefa.",
+      "limitation": "O relato de preocupação é situado e não constitui avaliação clínica. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-objeto-da-preocupacao-em-tarefa-de-memoria": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma preocupação e seu referente declarado.",
+      "limitation": "Objeto presumido e objeto indicado pela própria pessoa têm bases diferentes. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-experiencia-afetiva-antes-e-depois-de-lembrar": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Duas descrições ordenadas pela oportunidade de lembrar.",
+      "limitation": "Diferenças podem refletir a ocasião, a lembrança do relato e as condições de coleta. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-exigencia-de-informacao-na-tarefa-de-memoria": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Antes de uma tentativa delimitada.",
+      "limitation": "Descrever a exigência de informação não demonstra que ela será satisfeita. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-recurso-adequado-justificado-para-tarefa": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma escolha de recurso com justificativa.",
+      "limitation": "Uma justificativa não comprova uso, eficácia ou transferência para outras tarefas. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs185-conhecimento-de-uma-restricao-de-recurso": {
+      "method": "Registro original da descrição voluntária de uma tarefa ou de sua comparação ao longo do tempo.",
+      "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
+      "window": "Uma condição proposta antes de usar o recurso.",
+      "limitation": "Limitações descritas dependem do recurso, da tarefa e da informação disponível. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
     }
   }
 }

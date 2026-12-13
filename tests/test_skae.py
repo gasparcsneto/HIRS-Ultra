@@ -89,6 +89,11 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         self.assertNotEqual(records[mia]["canonical_id"], records[mmq]["canonical_id"])
         self.assertEqual(manifest["plans"][mia]["language"], "pt-BR")
         self.assertEqual(manifest["plans"][mia]["rights"], "pendente")
+        self.assertEqual(manifest["plans"][mia]["construct_ids"], [
+            "mia185-mudanca-percebida-da-memoria", "mia185-controle-percebido-da-memoria",
+            "mia185-importancia-de-meta-da-memoria", "mia185-preocupacao-em-situacao-de-memoria",
+            "mia185-conhecimento-de-exigencias-da-memoria",
+        ])
         self.assertEqual(records["gcos-en-deci-ryan-1985"]["canonical_id"], "inst-deci-ryan-gcos")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])

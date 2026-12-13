@@ -2923,6 +2923,33 @@ class OntologyExpansionTest(unittest.TestCase):
              "pekrun-controle-valor-2024"},
         )
 
+    def test_metamemory_change_preserves_observation_and_construct_classes(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-metamemory-knowledge-and-change-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        sheet = catalog / "sources/hio-metamemoria-conhecimento-e-mudanca.tsv"
+        sources = review.load(catalog / "sources/hio-metamemoria-conhecimento-e-mudanca-fontes.json")
+        self.assertEqual(classes.batch(base, sheet, sources, release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        before, _, _ = current_graph(base)
+        active, parents, links = current_graph(release)
+        self.assertEqual({key: active[key] for key in before}, before)
+        self.assertEqual(len(set(active) - set(before)), 20)
+        constructs = {
+            "mia185-mudanca-percebida-da-memoria": "crenca",
+            "mia185-controle-percebido-da-memoria": "crenca",
+            "mia185-importancia-de-meta-da-memoria": "preferencia",
+            "mia185-preocupacao-em-situacao-de-memoria": "estado",
+            "mia185-conhecimento-de-exigencias-da-memoria": "indeterminado",
+        }
+        classification = classes.overrides(sheet)
+        for key, scientific_class in constructs.items():
+            self.assertEqual(classification[key], (1, scientific_class))
+            self.assertIn("mmq183-metamemoria-cotidiana", parents[key])
+            self.assertEqual(len(links[key]), 3)
+            self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
+
     def test_experience_and_learning_observables_add_distinct_first_links(self):
         self.assert_new_direct_observations(
             "ontology-experience-and-learning-observables-batch.json",

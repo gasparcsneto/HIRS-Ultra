@@ -18999,6 +18999,45 @@
           "observable": "Disponibilidade e incerteza da fonte"
         }
       ]
+    },
+    {
+      "id": "comparar_condicoes_de_memoria_em_duas_ocasioes",
+      "title": "Comparar as condições de uma tarefa de memória em duas ocasiões",
+      "instruction": "Escolha uma tarefa leve própria ou fictícia. Guarde as condições da primeira ocasião. Se uma segunda ocasião comparável estiver disponível, registre as condições em separado e só então descreva o que percebeu, com possibilidade de omitir a comparação.",
+      "purpose": "Documentar as condições que acompanham um relato de mudança em tarefa de memória e a possibilidade de comparar as duas ocasiões.",
+      "completion": "Guardar as informações voluntárias e declarar se a comparação está disponível. Um registro inicial pode ficar em aberto até uma segunda ocasião.",
+      "edition": "1.0.0",
+      "scope": "mmq183-metamemoria-cotidiana",
+      "method": "observacao",
+      "source": "mia-yassuda-et-al-2005",
+      "limitation": "Condições diferentes restringem a comparação e não demonstram alteração da habilidade.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs185-tarefa-comparada-e-condicoes-alteradas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "mia185-mudanca-percebida-da-memoria",
+        "version": 1
+      },
+      "consent": "Autorizo guardar meu relato voluntário e as condições das ocasiões no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa você deseja acompanhar e em que condições ocorreu na primeira ocasião?",
+          "observable": "Tarefa, primeira ocasião e condições"
+        },
+        {
+          "prompt": "Há outra ocasião? Se houver, que recurso, tempo ou condição diferiu? Se não houver, indique que a comparação está em aberto.",
+          "observable": "Segunda ocasião, condições e disponibilidade"
+        },
+        {
+          "prompt": "Que diferença você percebeu e em que informação se apoia? Se a comparação estiver em aberto, o que ainda precisaria ser observado?",
+          "observable": "Diferença percebida, indício ou lacuna"
+        }
+      ]
     }
   ]
 }

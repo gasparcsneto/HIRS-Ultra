@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.184.0",
+  "ontology_release": "0.185.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4278,6 +4278,26 @@
     "hirs184-taxa-de-fala-maior-com-mesma-unidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs184-taxa-de-fala-menor-com-mesma-unidade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs184-tristeza-atribuida-a-alteracao-ja-relatada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs184-volume-vocal-menor-que-referencia-situada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs184-volume-vocal-menor-que-referencia-situada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-condicao-ajustavel-antes-de-lembrar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-conhecimento-de-uma-restricao-de-recurso": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-consequencia-relevante-da-meta-de-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-criterio-de-bom-desempenho-em-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-direcao-de-mudanca-e-base-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-exigencia-de-informacao-na-tarefa-de-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-experiencia-afetiva-antes-e-depois-de-lembrar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-limite-de-controle-em-demanda-de-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-meta-de-memoria-priorizada-em-conflito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-objeto-da-preocupacao-em-tarefa-de-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-periodos-comparados-na-mudanca-percebida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-preocupacao-antes-da-demanda-de-memoria": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-previsao-de-controle-e-verificacao-posterior": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-recurso-adequado-justificado-para-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs185-tarefa-comparada-e-condicoes-alteradas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "mia185-conhecimento-de-exigencias-da-memoria": {"revision": 1, "class": "indeterminado", "basis": "ficha_de_curadoria"},
+    "mia185-controle-percebido-da-memoria": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "mia185-importancia-de-meta-da-memoria": {"revision": 1, "class": "preferencia", "basis": "ficha_de_curadoria"},
+    "mia185-mudanca-percebida-da-memoria": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
+    "mia185-preocupacao-em-situacao-de-memoria": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"}
   }
 }

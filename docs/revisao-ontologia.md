@@ -1289,6 +1289,21 @@ investigações. A curadoria de instrumentos continua em seu fluxo de
 elegibilidade.
 [Folha de curadoria e referências](../catalog/sources/hio-contextos-e-respostas-candidatas.tsv)
 
+### Atlas 0.185.0. Conhecimento e mudança percebida na memória
+
+O estudo brasileiro do MIA fundamenta cinco recortes adicionais no
+subdomínio existente de metamemória. Quinze indicadores distinguem
+mudança percebida, condições consideradas ajustáveis, importância
+da meta, preocupação situada e conhecimento declarado de exigências.
+As sobreposições com características anteriores permanecem candidatas.
+
+O roteiro original acompanha a mesma tarefa em duas ocasiões. Ele
+conserva o registro inicial, as condições em cada ocasião, a origem do
+indício e a possibilidade de abstenção quando falta comparabilidade.
+O dossiê aponta para a referência do MIA, com a aplicação instrumental
+bloqueada durante curadoria.
+[Folha de curadoria](../catalog/sources/hio-metamemoria-conhecimento-e-mudanca.tsv) · [Estudo brasileiro](https://doi.org/10.1590/S0102-79722005000100011)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As
