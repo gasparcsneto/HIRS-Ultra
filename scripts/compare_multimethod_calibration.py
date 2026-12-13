@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import binomtest, chi2, f, norm, t
+from scipy.stats import binomtest, chi2, f, mannwhitneyu, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -818,9 +818,13 @@ def target_quality_study(*, include_scale_bound=False, include_empirical=False):
     return result
 
 
-def paired_variance_shift_study():
+def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
     """Compare observable and reference-based gates under equal projected noise shifts."""
+    if tail_degrees is not None and (not robustness or tail_degrees <= 2):
+        raise ValueError("O ensaio de caudas requer variância finita e comparação robusta ativa.")
     seeds = {"development": (33013, 33023), "validation": (34019, 34031, 34033, 34039)}
+    if robustness:
+        seeds = {"development": (37003, 37013), "validation": (38011, 38023, 38039, 38047)}
     audit_sizes = (16, 64, 128)
     covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
     projection, variance = weights(LOADS, covariance)
@@ -842,11 +846,29 @@ def paired_variance_shift_study():
         truth = target.normal(size=REPLICATES)
         target_noise = target.multivariate_normal(np.zeros(2), covariance, size=REPLICATES)
         perturb_target = target.normal(0, shift_sd, size=REPLICATES)
+        if tail_degrees is not None:
+            # Use one variance-preserving factor per observation. Methods and their
+            # paired reference share the factor, with independent Gaussian draws.
+            tail = np.random.default_rng(np.random.SeedSequence(seed, spawn_key=(3,)))
+            scale_baseline = np.sqrt((tail_degrees - 2) / tail.chisquare(tail_degrees, size=shape))
+            scale_audit = np.sqrt((tail_degrees - 2) / tail.chisquare(tail_degrees, size=shape))
+            scale_target = np.sqrt((tail_degrees - 2) / tail.chisquare(tail_degrees, size=REPLICATES))
+            baseline_noise *= scale_baseline[..., None]
+            reference_baseline *= scale_baseline
+            audit_noise *= scale_audit[..., None]
+            reference_audit *= scale_audit
+            target_noise *= scale_target[..., None]
         return baseline_noise, reference_baseline, audit_noise, reference_audit, perturb_audit, truth, target_noise, perturb_target
 
-    def variance_ratio(candidate, baseline, size):
-        return np.var(candidate[:, :size], axis=1, ddof=1) / np.var(baseline[:, :size], axis=1, ddof=1)
+    def variance_ratio(candidate, baseline):
+        return np.var(candidate, axis=1, ddof=1) / np.var(baseline, axis=1, ddof=1)
 
+    def absolute_rank_rejection(candidate, baseline):
+        test = mannwhitneyu(np.abs(candidate), np.abs(baseline), axis=1,
+                            alternative="greater", method="asymptotic")
+        return test.pvalue < GATE_ALPHA / 2
+
+    development_thresholds = {}
     results = []
     for phase, phase_seeds in seeds.items():
         baseline, ref_base, audit, ref_audit, shift_audit, truth, target, shift_target = [
@@ -873,17 +895,44 @@ def paired_variance_shift_study():
             point = truth + target_error + delta_estimate
             for size in audit_sizes:
                 threshold = f.ppf(1 - GATE_ALPHA / 2, size - 1, size - 1)
-                contrast_failed = variance_ratio(audit_difference + delta_difference, baseline_difference, size) > threshold
-                reference_failed = variance_ratio(audit_projection - ref_audit + delta_reference, baseline_reference, size) > threshold
-                results.append(dict(
-                    phase=phase, mode=mode, paired_audit_n=size,
-                    method_contrast_rejections=int(contrast_failed.sum()), reference_rejections=int(reference_failed.sum()),
-                    joint_rejections=int((contrast_failed | reference_failed).sum()),
-                    predictive=statistics(truth, point, radius, ~(contrast_failed | reference_failed)),
-                ))
-    return dict(nominal=NOMINAL, tail=TAIL, family_gate_alpha=GATE_ALPHA,
-                paired_audit_sizes=audit_sizes, seeds=seeds, replicates_per_seed=REPLICATES,
-                projected_shift_sd=shift_sd, results=results)
+                method_base = baseline_difference[:, :size]
+                method_audit = (audit_difference + delta_difference)[:, :size]
+                reference_base = baseline_reference[:, :size]
+                reference_audit = (audit_projection - ref_audit + delta_reference)[:, :size]
+                method_ratio = variance_ratio(method_audit, method_base)
+                reference_ratio = variance_ratio(reference_audit, reference_base)
+                criteria = [("nominal_f", method_ratio > threshold, reference_ratio > threshold)]
+                if robustness:
+                    if phase == "development" and mode == "compatible":
+                        development_thresholds[size] = {
+                            "method": np.quantile(method_ratio, 1 - GATE_ALPHA / 2, method="higher"),
+                            "reference": np.quantile(reference_ratio, 1 - GATE_ALPHA / 2, method="higher"),
+                        }
+                    cutoffs = development_thresholds[size]
+                    criteria.extend((
+                        ("development_calibrated_variance_ratio", method_ratio > cutoffs["method"],
+                         reference_ratio > cutoffs["reference"]),
+                        ("absolute_ranks_with_known_center", absolute_rank_rejection(method_audit, method_base),
+                         absolute_rank_rejection(reference_audit, reference_base)),
+                    ))
+                for gate, contrast_failed, reference_failed in criteria:
+                    rejected = contrast_failed | reference_failed
+                    result = dict(
+                        phase=phase, mode=mode, paired_audit_n=size,
+                        method_contrast_rejections=int(contrast_failed.sum()), reference_rejections=int(reference_failed.sum()),
+                        joint_rejections=int(rejected.sum()),
+                        predictive=statistics(truth, point, radius, ~rejected),
+                    )
+                    if robustness:
+                        result["gate"] = gate
+                    results.append(result)
+    report = dict(nominal=NOMINAL, tail=TAIL, family_gate_alpha=GATE_ALPHA,
+                  paired_audit_sizes=audit_sizes, seeds=seeds, replicates_per_seed=REPLICATES,
+                  projected_shift_sd=shift_sd, results=results)
+    if robustness:
+        report.update(error_model="gaussian" if tail_degrees is None else "student_t",
+                      tail_degrees=tail_degrees, development_thresholds=development_thresholds)
+    return report
 
 
 def main():
@@ -903,6 +952,8 @@ def main():
                              help="compara intervalos empíricos com rótulo observado e mudança de escala na cauda")
     study_group.add_argument("--paired-variance-shifts", action="store_true",
                              help="compara auditorias de variância com método e referência sintéticos")
+    study_group.add_argument("--paired-variance-robustness", action="store_true",
+                             help="compara rejeição e sensibilidade das auditorias sob caudas pesadas sintéticas")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
@@ -915,6 +966,9 @@ def main():
                                        include_empirical=args.reference_target_quality_empirical)
     elif args.paired_variance_shifts:
         results = paired_variance_shift_study()
+    elif args.paired_variance_robustness:
+        results = {"gaussian": paired_variance_shift_study(robustness=True),
+                   "student_t3": paired_variance_shift_study(robustness=True, tail_degrees=3)}
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:

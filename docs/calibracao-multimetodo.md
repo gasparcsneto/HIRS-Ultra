@@ -536,3 +536,46 @@ abstenção quando faltar suporte independente.
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-variance-shifts --output /tmp/hirs-contrastes-variancia.json
 ```
+
+### Sensibilidade da auditoria de dispersão a caudas pesadas
+
+O ensaio compara a razão F nominal, a mesma razão com limiares
+estimados somente em desenvolvimento e a comparação unilateral por
+postos dos resíduos absolutos em torno do centro conhecido no desenho.
+O último critério detecta mudanças na distribuição da magnitude dos
+resíduos. Os dois contrastes mantêm 2,5% de nível nominal cada.
+As simulações usam 16, 64 e 128 pares, com sementes disjuntas para
+desenvolvimento e validação. Um fator de escala por observação gera
+erros t com três graus de liberdade e preserva suas variâncias
+marginais. A escala compartilhada entre métodos e referência pode
+induzir dependência entre magnitudes mesmo quando os erros têm
+covariância zero. A perturbação extra mantém o mesmo desvio projetado
+entre os braços.
+
+| Condição na validação com 128 pares | F nominal | Razão calibrada no desenvolvimento | Postos absolutos |
+| --- | ---: | ---: | ---: |
+| Gaussiana compatível | 108/2.048 | 91/2.048 | 101/2.048 |
+| Gaussiana com aumento comum aos métodos | 1.841/2.048 | 1.848/2.048 | 1.468/2.048 |
+| t compatível | 743/2.048 | 98/2.048 | 106/2.048 |
+| t com aumento comum aos métodos | 1.671/2.048 | 251/2.048 | 2.019/2.048 |
+
+Os postos rejeitaram 5,2% dos braços t compatíveis, contra 36,3% do
+F usual. Com 16 pares, os postos detectaram 611 de 2.048 aumentos
+comuns nessa condição, o que evidencia a dependência do tamanho da
+auditoria. Sob erros gaussianos, a razão de variâncias detectou mais
+aumentos comuns do que os postos. O limiar da razão calibrada depende
+da distribuição observada no desenvolvimento.
+
+Quando o acréscimo também atinge a referência na mesma direção, os
+três critérios reproduzem exatamente as rejeições do braço compatível.
+Sob caudas pesadas, os postos retiveram 1.942 alvos, com cobertura
+marginal de 74,8% e cobertura de 66,4% na cauda superior. A largura
+média foi 0,709 e a RMSE retida foi 0,329. O centro e as cargas são
+conhecidos na simulação. A experiência preserva a abstenção sem
+referência independente e deixa em aberto centros e cargas
+estimados.
+[Implementação SciPy de Mann–Whitney](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html)
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-variance-robustness --output /tmp/hirs-contrastes-robustos.json
+```
