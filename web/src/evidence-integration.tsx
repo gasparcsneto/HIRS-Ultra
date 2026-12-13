@@ -474,6 +474,14 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
         && (!startDate || day >= startDate) && (!endDate || day <= endDate)
     })
     .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
+  const months = new Map<string, number>()
+  let maxLinksInMonth = 1
+  for (const entry of visible) {
+    const month = entry.observed_at.slice(0, 7)
+    const count = (months.get(month) ?? 0) + 1
+    months.set(month, count)
+    maxLinksInMonth = Math.max(maxLinksInMonth, count)
+  }
   return <>
     <fieldset className="digital-fields">
       <legend>Filtros da cronologia</legend>
@@ -492,6 +500,15 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
         onChange={(event) => setEndDate(event.target.value)} /></label>
     </fieldset>
     <p role="status">{visible.length} de {entries.length} vínculos exibidos.</p>
+    {months.size > 1 && <details>
+      <summary>Vínculos exibidos por mês</summary>
+      <p>A contagem usa as datas disponíveis. Um registro pode ter mais de um vínculo.</p>
+      <ul className="timeline-months">{[...months].map(([month, count]) => <li key={month}>
+        <time dateTime={month}>{month.split('-').reverse().join('/')}</time>
+        <meter aria-hidden="true" min={0} max={maxLinksInMonth} value={count} />
+        <span>{count} {count === 1 ? 'vínculo' : 'vínculos'}</span>
+      </li>)}</ul>
+    </details>}
     {invalidPeriod ? <p role="alert">A data inicial deve ser anterior ou igual à data final.</p>
       : visible.length ? <ol className="observation-list timeline">{visible.map(row)}</ol>
       : <p>Sem vínculos para a combinação de filtros.</p>}

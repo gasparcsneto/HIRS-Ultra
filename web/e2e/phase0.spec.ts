@@ -1241,6 +1241,48 @@ test('preserva a revisão de origem ao abrir um vínculo histórico no Atlas', a
   await expect(page.getByText('Definição na revisão histórica 1', { exact: true })).toHaveCount(0)
 })
 
+test('agrupa vínculos visíveis por mês na cronologia sem revelar valores de origem', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  const target = 'reese21-tempo-e-lugar'
+  for (const assessed_on of ['2026-02-05', '2026-02-19', '2026-03-08']) {
+    const id = crypto.randomUUID()
+    expect((await request.post('/api/personal/assessments', { headers, data: {
+      id, accepted: true, consent_version: '1.0.0', result: {
+        instrument: 'Instrumento sintético reservado', edition: 'teste', measure: 'Contagem',
+        reported_value: 123.45, unit: 'unidades', assessed_on, professional_reference: 'Referência sintética',
+      },
+    } })).status()).toBe(200)
+    expect((await request.post('/api/personal/evidence', { headers, data: {
+      node_id: target, node_version: 1, source_id: id, method: 'avaliacao_externa',
+      direction: 'inconclusiva', accepted: true,
+    } })).status()).toBe(204)
+  }
+  await page.goto('/#atlas?caracteristica=' + target + '&perspectiva=temporal')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const chronology = page.getByRole('region', { name: 'Temporal', exact: true })
+  const overview = chronology.getByText('Vínculos exibidos por mês', { exact: true })
+  await overview.click()
+  const counts = chronology.locator('.timeline-months')
+  const rows = counts.getByRole('listitem')
+  await expect(rows).toHaveCount(2)
+  await expect(rows.nth(0)).toContainText('02/2026')
+  await expect(rows.nth(0)).toContainText('2 vínculos')
+  await expect(rows.nth(1)).toContainText('03/2026')
+  await expect(rows.nth(1)).toContainText('1 vínculo')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  await expect(chronology.getByText('Instrumento sintético reservado')).toHaveCount(0)
+  await expect(chronology.getByText(/123[.,]45/)).toHaveCount(0)
+  await chronology.getByLabel('Data inicial').fill('2026-03-01')
+  await expect(chronology.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
+  await expect(overview).toHaveCount(0)
+})
+
 const participantJourneys = [
   { name: 'Essential', protocol: 'Registrar uma atividade habitual', node: 'atus-episodio-categoria' },
   { name: 'Standard', protocol: 'Cronometrar um bloco de estudo', node: 'atus-episodio-duracao' },

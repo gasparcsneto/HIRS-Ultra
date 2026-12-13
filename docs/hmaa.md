@@ -141,6 +141,11 @@ e a versão do roteiro coincidem com as salvas naquela observação. Quando
 a versão histórica está indisponível, a cronologia conserva os números
 gravados. Esse vínculo de proveniência permite localizar o procedimento
 sem revelar o texto das respostas ou demonstrar independência entre fontes.
+Quando os filtros retornam mais de um mês, a cronologia oferece uma
+contagem mensal dos vínculos cuja data está disponível. Diferentes
+vínculos podem remeter ao mesmo registro. A contagem ajuda a examinar
+a distribuição temporal da investigação e usa somente os dados já
+exibidos na perspectiva temporal.
 
 As características com vínculos nos relatórios abrem seu dossiê
 no Atlas. Os links do relatório para o Atlas e o Histórico oferecem

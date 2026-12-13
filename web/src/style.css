@@ -387,5 +387,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
   border-radius: .5rem;
 }
 .observation-list.timeline li { border-inline-start: .22rem solid var(--accent); }
+.timeline-months { display: grid; gap: .35rem; list-style: none; padding: 0; }
+.timeline-months li { display: grid; grid-template-columns: max-content minmax(1rem, 1fr) max-content; gap: .5rem; align-items: center; }
+.timeline-months meter { width: 100%; accent-color: var(--accent); }
 .observation-kind { color: var(--accent); font-weight: 700; font-size: .85rem; }
 .observation-meta { color: var(--muted); font-size: .875rem; }
