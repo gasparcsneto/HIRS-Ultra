@@ -269,3 +269,33 @@ python3 scripts/classify_ontology.py catalog/ontology.json catalog/sources/hio-e
 
 O digest da revisão da ontologia é
 `8990244ede624a2f73486590ea7690c282cc1a1256da8319c867e92a7858f818`.
+
+## Técnicas de mudança comportamental na BCTO
+
+O Atlas 0.120.0 incorpora um recorte da Behaviour Change Technique
+Ontology do Human Behaviour Change Project. A edição de origem é
+v2026-11-10. A curadoria conferiu o Git blob
+`299bd4e0cc736e64acc711c402ec044385f6a8cd` e o SHA-256
+`764eec11410da13f3013678db201e7ebeb93367d5cb67a60cce04da822ded206`.
+O arquivo declara o mesmo identificador de versão internamente. A
+licença do repositório nesse tag é CC BY 4.0. As fichas em português
+contêm seleção e adaptação descritiva próprias, com o IRI de cada
+classe e de seu pai na fonte. [Artefato BCTO](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/BehaviourChangeTechniques/bcto.owl) · [Licença do tag](https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/LICENSE) · [Marques et al., versão 2](https://doi.org/10.12688/wellcomeopenres.19363.2)
+
+A seleção cobre seis agrupamentos e 40 classes de atividade de
+intervenção nas áreas de metas, monitoramento, apoio e ambiente.
+Essas classes aparecem como atividades na classificação transversal.
+A pessoa pode consultar a distinção entre observar e registrar,
+execução e desfecho, planejar e executar e combinar e fornecer apoio.
+Os agrupamentos ligados aos macrodomínios do HIRS preservam a
+hierarquia interna selecionada da BCTO. As ligações a referentes
+próximos em outras taxonomias indicam sobreposição candidata.
+
+As 14 fichas de indicadores são operacionalizações propostas pelo
+HIRS. Cada ficha especifica uma condição de observação, janela e
+limitação. O lote trata a técnica como contexto para descrever
+registros ou atividades, sem autorizar prescrição de intervenções
+ou aplicação instrumental. Eficácia, validade de medidas e
+comparabilidade individual permanecem questões empíricas.
+[Fichas de origem](../catalog/sources/hio-metodos-bcto-v20261110.tsv) ·
+[Lote versionado](../catalog/ontology-bcto-methods-batch.json)

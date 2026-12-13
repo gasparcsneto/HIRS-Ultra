@@ -1,3 +1,4 @@
+import csv
 import unittest
 from unittest.mock import patch
 
@@ -184,6 +185,37 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(parents[node], {group})
             self.assertEqual(observations[node], {observable: {"panadero-revisao-srl-2017-pintrich"}})
             self.assertTrue(guides[observable]["window"].startswith(phase))
+
+    def test_bcto_methods_keep_source_hierarchy_and_descriptive_observables(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-metodos-bcto-v20261110.tsv"
+        sources = review.load(catalog / "sources/hio-metodos-bcto-v20261110-fontes.json")
+        batch = review.load(catalog / "ontology-bcto-methods-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        _, parents, operational = current_graph(release)
+        guide = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        method_class = classes.overrides(sheet)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            imported = list(csv.DictReader(stream, delimiter="\t"))
+        self.assertEqual(sum(row["kind"] == "subdominio" for row in imported), 6)
+        self.assertEqual(sum(row["kind"] == "faceta" for row in imported), 40)
+        self.assertEqual(sum(row["kind"] == "indicador" for row in imported), 14)
+        for row in imported:
+            identifier = row["id"]
+            if row["natureza"] == "classe_da_ontologia":
+                self.assertTrue(row["source_iri"].endswith("BCIO_" + identifier.removeprefix("bcto-")))
+                self.assertEqual(parents[identifier], {row["parent"]})
+                expected = "agrupamento" if row["kind"] == "subdominio" else "atividade"
+                self.assertEqual(method_class[identifier], (1, expected))
+                if row["parent"].startswith("bcto-"):
+                    self.assertTrue(row["source_parent_iri"].endswith("BCIO_" + row["parent"].removeprefix("bcto-")))
+            else:
+                self.assertEqual(row["natureza"], "operacionalizacao_hirs")
+                self.assertEqual(operational[row["parent"]][identifier], {sources[0]["id"]})
+                self.assertTrue(all(guide[identifier][field].strip() for field in ("method", "context", "window", "limitation")))
 
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
@@ -1138,6 +1170,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-criterios-de-alocacao-social.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-comportamentos-de-comunicacao-e-acao-rdoc.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-regulacao-da-motivacao-e-do-afeto-pintrich.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-metodos-bcto-v20261110.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

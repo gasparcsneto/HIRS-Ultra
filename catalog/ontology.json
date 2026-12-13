@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.119.0",
+  "release": "0.120.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -36244,6 +36244,740 @@
         "panadero-revisao-srl-2017-pintrich"
       ],
       "operationalization": "Registro do desfecho descrito, da causa que a pessoa considera e de uma informação que favorece ou deixa a explicação em aberto."
+    },
+    {
+      "id": "bcto-007001",
+      "kind": "subdominio",
+      "label": "Técnicas orientadas a metas na BCTO",
+      "definition": "Procedimentos usados em intervenções para definir, examinar ou alterar metas de comportamento ou de resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007017",
+      "kind": "subdominio",
+      "label": "Técnicas de monitoramento na BCTO",
+      "definition": "Procedimentos de coleta ou uso de informações sobre a execução de um comportamento e seus desfechos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007028",
+      "kind": "subdominio",
+      "label": "Técnicas de apoio social na BCTO",
+      "definition": "Procedimentos para obter, organizar ou oferecer o auxílio de outra pessoa em relação a um comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007150",
+      "kind": "subdominio",
+      "label": "Técnicas de reestruturação do ambiente na BCTO",
+      "definition": "Alterações do ambiente em que um comportamento ocorre ou ocorreria que procuram facilitar ou dificultar sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050348",
+      "kind": "subdominio",
+      "label": "Técnicas de reestruturação do ambiente físico na BCTO",
+      "definition": "Alterações de condições físicas, objetos, acesso ou tempo do ambiente relevante para executar um comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050349",
+      "kind": "subdominio",
+      "label": "Técnicas de reestruturação do ambiente social na BCTO",
+      "definition": "Alterações de condições sociais relevantes para executar um comportamento, como participação, convivência ou regras de um grupo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007002",
+      "kind": "faceta",
+      "label": "Definir uma meta na intervenção",
+      "definition": "Ação de formular uma meta de comportamento ou de resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007008",
+      "kind": "faceta",
+      "label": "Elaborar uma estratégia orientada à meta",
+      "definition": "Examinar fatores que afetam a ação e propor, selecionar ou rever maneiras de superar barreiras e aproveitar facilitadores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007010",
+      "kind": "faceta",
+      "label": "Planejar detalhes da execução do comportamento",
+      "definition": "Descrever previamente como executar o comportamento, indicando pelo menos uma condição de contexto, frequência, duração ou intensidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007011",
+      "kind": "faceta",
+      "label": "Reexaminar meta de comportamento à luz do progresso",
+      "definition": "Rever a meta sobre o que fazer e considerar se convém ajustá-la diante do avanço registrado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007012",
+      "kind": "faceta",
+      "label": "Examinar discrepância entre comportamento atual e meta",
+      "definition": "Direcionar a atenção para a diferença entre o comportamento atual e uma meta de comportamento, meta de resultado ou plano de ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007013",
+      "kind": "faceta",
+      "label": "Reexaminar meta de resultado à luz do que foi atingido",
+      "definition": "Rever a meta referente ao resultado desejado e considerar seu ajuste com base no que se conseguiu até então.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007015",
+      "kind": "faceta",
+      "label": "Afirmar ou reafirmar compromisso com a mudança",
+      "definition": "Solicitar que a pessoa enuncie ou reafirme seu compromisso de modificar um comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007016",
+      "kind": "faceta",
+      "label": "Integrar metas que se facilitam entre si",
+      "definition": "Orientar a adoção de mais de uma meta quando avançar em uma delas favorece o avanço em outra.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007061",
+      "kind": "faceta",
+      "label": "Planejar um modo agradável de realizar o comportamento",
+      "definition": "Orientar a preparação de uma forma prazerosa ou satisfatória de executar o comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007100",
+      "kind": "faceta",
+      "label": "Organizar etapas graduais até a execução",
+      "definition": "Propor inicialmente passos mais fáceis e aumentar sua dificuldade de maneira alcançável até executar o comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007141",
+      "kind": "faceta",
+      "label": "Orientar uso de lembretes da meta de comportamento",
+      "definition": "Sugerir que a pessoa encontre meios de lembrar o que pretende fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007142",
+      "kind": "faceta",
+      "label": "Orientar uso de lembretes da meta de resultado",
+      "definition": "Sugerir que a pessoa encontre meios de lembrar o resultado que deseja obter com o comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007171",
+      "kind": "faceta",
+      "label": "Facilitar atividade alternativa orientada à meta",
+      "definition": "Possibilitar uma ação alternativa recompensadora que pode favorecer a meta pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007299",
+      "kind": "faceta",
+      "label": "Reexaminar o plano para a meta de comportamento",
+      "definition": "Rever o avanço em direção à meta de comportamento e considerar rever o plano usado para chegar a ela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050445",
+      "kind": "faceta",
+      "label": "Alterar uma meta de comportamento vigente",
+      "definition": "Mudar o objetivo anterior referente àquilo que a pessoa pretende fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050446",
+      "kind": "faceta",
+      "label": "Alterar uma meta de resultado vigente",
+      "definition": "Mudar o objetivo anterior referente ao desfecho desejado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007018",
+      "kind": "faceta",
+      "label": "Observar a execução sem devolutiva",
+      "definition": "Observar o comportamento com ciência da pessoa e sem apresentar retorno a ela sobre sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007019",
+      "kind": "faceta",
+      "label": "Registrar a execução sem devolutiva",
+      "definition": "Conservar um registro do comportamento com ciência da pessoa e sem apresentar retorno a ela sobre sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007020",
+      "kind": "faceta",
+      "label": "Observar o desfecho sem devolutiva",
+      "definition": "Observar o resultado de executar um comportamento com ciência da pessoa e sem devolver informação sobre esse resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007021",
+      "kind": "faceta",
+      "label": "Registrar o desfecho sem devolutiva",
+      "definition": "Conservar um registro do resultado da execução com ciência da pessoa e sem devolver informação sobre esse resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007022",
+      "kind": "faceta",
+      "label": "Fornecer uma devolutiva sobre a execução",
+      "definition": "Apresentar à pessoa informação de retorno sobre seu comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007024",
+      "kind": "faceta",
+      "label": "Automonitorar a execução do comportamento",
+      "definition": "A própria pessoa aplica um método de observação e registro do que faz.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007025",
+      "kind": "faceta",
+      "label": "Automonitorar o desfecho da execução",
+      "definition": "A própria pessoa aplica um método de observação e registro de um resultado de sua ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007066",
+      "kind": "faceta",
+      "label": "Acompanhar a experiência afetiva posterior à ação",
+      "definition": "A própria pessoa aprecia como se sente depois de executar o comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007029",
+      "kind": "faceta",
+      "label": "Orientar a busca de apoio de outra pessoa",
+      "definition": "Sugerir que a pessoa procure auxílio de alguém em relação ao comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007034",
+      "kind": "faceta",
+      "label": "Organizar apoio a ser fornecido por outra pessoa",
+      "definition": "Coordenar as condições de um auxílio que deve vir de uma terceira pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007039",
+      "kind": "faceta",
+      "label": "Fornecer apoio diretamente",
+      "definition": "Entregar diretamente à pessoa o auxílio relativo à execução do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007151",
+      "kind": "faceta",
+      "label": "Reestruturar diretamente o ambiente físico da ação",
+      "definition": "Alterar o ambiente físico que a pessoa vivencia no tempo e local de execução do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007152",
+      "kind": "faceta",
+      "label": "Reestruturar indiretamente o ambiente físico da ação",
+      "definition": "Alterar um ambiente em outro tempo ou local, em relação ao momento e ao espaço de execução do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007156",
+      "kind": "faceta",
+      "label": "Acrescentar objetos ao ambiente físico",
+      "definition": "Introduzir objetos no espaço físico da pessoa para alterar as condições de execução do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007284",
+      "kind": "faceta",
+      "label": "Reduzir uma fonte de distração",
+      "definition": "Diminuir um foco alternativo de atenção que competia com eventos relacionados ao comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050985",
+      "kind": "faceta",
+      "label": "Facilitar acesso ao local de execução do comportamento",
+      "definition": "Reduzir obstáculos práticos ou distância até o espaço em que o comportamento é executado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050991",
+      "kind": "faceta",
+      "label": "Modificar objetos no ambiente físico",
+      "definition": "Alterar objetos já presentes no espaço físico da pessoa para alterar as condições de execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050993",
+      "kind": "faceta",
+      "label": "Reservar tempo protegido para uma ação",
+      "definition": "Alocar um período para executar o comportamento com redução da competição com outras atividades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050994",
+      "kind": "faceta",
+      "label": "Reduzir o tempo necessário para a execução",
+      "definition": "Diminuir o tempo requerido para realizar o comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050995",
+      "kind": "faceta",
+      "label": "Retirar objetos do ambiente físico",
+      "definition": "Remover objetos do espaço da pessoa para alterar as condições de execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050346",
+      "kind": "faceta",
+      "label": "Reestruturar diretamente o ambiente social da ação",
+      "definition": "Alterar a situação social vivenciada pela pessoa no tempo e local de execução do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050347",
+      "kind": "faceta",
+      "label": "Reestruturar indiretamente o ambiente social da ação",
+      "definition": "Alterar a situação social em outro tempo ou local em relação à execução do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050982",
+      "kind": "faceta",
+      "label": "Criar ou ajustar uma regra social sobre o comportamento",
+      "definition": "Criar uma regra de um grupo ou modificar uma regra existente quanto ao comportamento em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050987",
+      "kind": "faceta",
+      "label": "Ampliar exposição a pessoas que realizam o comportamento",
+      "definition": "Aumentar oportunidades de contato com pessoas que praticam o comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs120-detalhes-de-plano-narrados",
+      "kind": "indicador",
+      "label": "Detalhes de execução em um plano descrito",
+      "definition": "Contexto, frequência, duração ou intensidade indicados no plano voluntário, com origem do registro identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Contexto, frequência, duração ou intensidade indicados no plano voluntário, com origem do registro identificada."
+    },
+    {
+      "id": "hirs120-revisao-de-meta-de-acao-com-progresso",
+      "kind": "indicador",
+      "label": "Revisão de uma meta de ação referida ao progresso",
+      "definition": "Meta de comportamento, evidência de progresso e decisão de manter, ajustar ou deixar a meta em aberto, em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Meta de comportamento, evidência de progresso e decisão de manter, ajustar ou deixar a meta em aberto, em campos distintos."
+    },
+    {
+      "id": "hirs120-distancia-descrita-entre-acao-e-meta",
+      "kind": "indicador",
+      "label": "Diferença descrita entre a ação e a meta",
+      "definition": "Registro que coteja a meta ou o plano com uma execução em janela identificada. Usa diferença numérica somente se as unidades forem comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registro que coteja a meta ou o plano com uma execução em janela identificada. Usa diferença numérica somente se as unidades forem comparáveis."
+    },
+    {
+      "id": "hirs120-revisao-de-meta-de-desfecho-com-referencia",
+      "kind": "indicador",
+      "label": "Revisão de uma meta de desfecho referida ao resultado",
+      "definition": "Desfecho pretendido, o que se atingiu, fonte do registro e decisão sobre manter ou rever o alvo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Desfecho pretendido, o que se atingiu, fonte do registro e decisão sobre manter ou rever o alvo."
+    },
+    {
+      "id": "hirs120-revisao-de-plano-distinta-da-meta",
+      "kind": "indicador",
+      "label": "Revisão do plano com meta de comportamento identificada",
+      "definition": "Descrição da meta, da versão anterior do plano e do que a pessoa considera alterar no plano à luz do progresso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrição da meta, da versão anterior do plano e do que a pessoa considera alterar no plano à luz do progresso."
+    },
+    {
+      "id": "hirs120-acao-propria-registrada-em-janela",
+      "kind": "indicador",
+      "label": "Execução própria registrada em uma janela delimitada",
+      "definition": "Registro da própria ação com método, ocorrência, janela e indicação de que a pessoa registrou diretamente ou reconstruiu depois.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registro da própria ação com método, ocorrência, janela e indicação de que a pessoa registrou diretamente ou reconstruiu depois."
+    },
+    {
+      "id": "hirs120-desfecho-proprio-registrado-em-janela",
+      "kind": "indicador",
+      "label": "Desfecho registrado pela própria pessoa em uma janela",
+      "definition": "Resultado definido em termos observáveis, método usado pela própria pessoa e condição em que o resultado ficou disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Resultado definido em termos observáveis, método usado pela própria pessoa e condição em que o resultado ficou disponível."
+    },
+    {
+      "id": "hirs120-experiencia-afetiva-referida-apos-acao",
+      "kind": "indicador",
+      "label": "Experiência afetiva declarada depois da ação",
+      "definition": "Experiência que a pessoa percebeu depois de uma execução identificada. Permite ausência, ambiguidade ou recusa de relato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Experiência que a pessoa percebeu depois de uma execução identificada. Permite ausência, ambiguidade ou recusa de relato."
+    },
+    {
+      "id": "hirs120-orientacao-para-buscar-apoio-recebida",
+      "kind": "indicador",
+      "label": "Orientação relatada para buscar apoio",
+      "definition": "Sugestão recebida para procurar ajuda, descrita sem identificar o emissor e sem presumir que a busca ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Sugestão recebida para procurar ajuda, descrita sem identificar o emissor e sem presumir que a busca ocorreu."
+    },
+    {
+      "id": "hirs120-apoio-organizado-com-condicao-descrita",
+      "kind": "indicador",
+      "label": "Apoio organizado com condição descrita",
+      "definition": "Ação relatada que organizou apoio futuro, tipo de condição combinada e estado conhecido do acordo, sem identificar terceiros.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Ação relatada que organizou apoio futuro, tipo de condição combinada e estado conhecido do acordo, sem identificar terceiros."
+    },
+    {
+      "id": "hirs120-apoio-fornecido-em-ocasiao",
+      "kind": "indicador",
+      "label": "Apoio fornecido em uma ocasião descrita",
+      "definition": "Ato de auxílio diretamente oferecido ou realizado, com distinção entre oferta, entrega e uso relatado, sem dados de outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Ato de auxílio diretamente oferecido ou realizado, com distinção entre oferta, entrega e uso relatado, sem dados de outra pessoa."
+    },
+    {
+      "id": "hirs120-mudanca-fisica-no-momento-da-acao",
+      "kind": "indicador",
+      "label": "Mudança física observada no momento da ação",
+      "definition": "Condição física identificada antes e depois da alteração que ocorre no local e momento da ação observada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Condição física identificada antes e depois da alteração que ocorre no local e momento da ação observada."
+    },
+    {
+      "id": "hirs120-fonte-de-distracao-reduzida-em-contexto",
+      "kind": "indicador",
+      "label": "Fonte de distração reduzida em contexto delimitado",
+      "definition": "Fonte alternativa de atenção e redução observada após ajuste no contexto. A percepção de distração é registrada separadamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Fonte alternativa de atenção e redução observada após ajuste no contexto. A percepção de distração é registrada separadamente."
+    },
+    {
+      "id": "hirs120-janela-reservada-para-acao-e-interrupcoes",
+      "kind": "indicador",
+      "label": "Janela reservada para ação e interrupções relatadas",
+      "definition": "Período reservado, concorrência de outras atividades e interrupções, quando perceptíveis durante a janela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Período reservado, concorrência de outras atividades e interrupções, quando perceptíveis durante a janela."
     }
   ],
   "relations": [
@@ -80257,6 +80991,936 @@
       "source_ids": [
         "panadero-revisao-srl-2017-pintrich"
       ]
+    },
+    {
+      "from": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007028",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007150",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007150",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050349",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007150",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007002",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007002",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-definir-meta",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007008",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007010",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007010",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-planejar-estrategia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007011",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007012",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007013",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007015",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007016",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007061",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007100",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007141",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007142",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007171",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007299",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050445",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050446",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007001",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007018",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007019",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007020",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007021",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007022",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007024",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007024",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-monitorar-comportamento-proprio",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10",
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007025",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007066",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007017",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007066",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-reacao-afetiva-ao-encerrar",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10",
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007029",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007028",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007034",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007028",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007039",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007028",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007151",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007151",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-mudar-ou-deixar-contexto",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10",
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007152",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007156",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007284",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007284",
+        "version": 1
+      },
+      "to": {
+        "id": "gross-processos-modificacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10",
+        "gross-process-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050985",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050991",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050993",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050994",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050995",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050348",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050346",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050349",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050347",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050349",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050982",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050349",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050987",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050349",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-detalhes-de-plano-narrados",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007010",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-revisao-de-meta-de-acao-com-progresso",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007011",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-distancia-descrita-entre-acao-e-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007012",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-revisao-de-meta-de-desfecho-com-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007013",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-revisao-de-plano-distinta-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007299",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-acao-propria-registrada-em-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007024",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-desfecho-proprio-registrado-em-janela",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007025",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-experiencia-afetiva-referida-apos-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007066",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-orientacao-para-buscar-apoio-recebida",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007029",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-apoio-organizado-com-condicao-descrita",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007034",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-apoio-fornecido-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007039",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-mudanca-fisica-no-momento-da-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007151",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-fonte-de-distracao-reduzida-em-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007284",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs120-janela-reservada-para-acao-e-interrupcoes",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050993",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
     }
   ],
   "sources": [
@@ -81201,6 +82865,12 @@
       "citation": "National Institute of Mental Health. RDoC Matrix, Reception of Non-Facial Communication, unidade Behavior. Confere compreensão de humor, ironia ou sarcasmo, e metáfora como exemplos.",
       "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/reception-of-non-facial-communication#behavior_217",
       "accessed_on": "2026-12-12"
+    },
+    {
+      "id": "bcto-hbcp-2026-11-10",
+      "citation": "Human Behaviour Change Project. Behaviour Change Technique Ontology, BCIO v2026-11-10. Arquivo bcto.owl, CC BY 4.0. Seleção, tradução descritiva e operacionalizações próprias do HIRS. SHA-256 764eec11410da13f3013678db201e7ebeb93367d5cb67a60cce04da822ded206.",
+      "locator": "https://github.com/HumanBehaviourChangeProject/ontologies/blob/v2026-11-10/BehaviourChangeTechniques/bcto.owl",
+      "accessed_on": "2026-12-13"
     }
   ]
 }

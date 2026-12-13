@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 315)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 267)
+        self.assertEqual(len({row["id"] for row in protocols}), 320)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 272)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 133, 3: 102, 4: 32, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 136, 3: 102, 4: 34, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -304,6 +304,9 @@ class CatalogTest(unittest.TestCase):
             "hirs41-comparar-habilidade-percebida-referencia", "hirs41-comparar-opiniao-referencia",
             "hirs39-autofoco-interno-ocasiao", "hirs42-experiencia-dificil-e-contexto-mais-amplo",
             "hirs35-relato-ligacao-narrativa-propria",
+            "hirs120-detalhes-de-plano-narrados", "hirs120-distancia-descrita-entre-acao-e-meta",
+            "hirs120-desfecho-proprio-registrado-em-janela", "hirs120-apoio-organizado-com-condicao-descrita",
+            "hirs120-janela-reservada-para-acao-e-interrupcoes",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

@@ -941,3 +941,19 @@ base, dispositivo e entrada limitam as comparações. Os vínculos ao
 codebook CHC documentam operacionalizações candidatas. Velocidade
 perceptiva e controle geral da atenção continuam indeterminados.
 [Indicadores e revisão no Atlas](../catalog/ontology.json)
+
+### Planos, desfechos e condições da execução
+
+O catálogo 1.33.0 inclui cinco roteiros próprios que ligam o Standard
+e o Deep a indicadores
+propostos no recorte da BCTO. É possível descrever os detalhes
+de um plano existente, a execução em comparação com uma meta,
+um desfecho observado, um apoio combinado ou uma janela reservada
+e suas interrupções.
+
+O cotejo pede unidades e janelas compatíveis e admite abstenção
+quando faltarem condições ou registros. Cada roteiro conserva
+consentimento próprio, procedência temporal e possibilidade de
+omissão. As atividades descrevem episódios voluntários e preservam
+a ausência de evidência de eficácia ou de precisão psicométrica.
+[Curadoria e licença da BCTO](revisao-ontologia.md#técnicas-de-mudança-comportamental-na-bcto)

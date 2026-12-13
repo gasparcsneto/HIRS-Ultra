@@ -1,5 +1,5 @@
 {
-  "version": "1.32.0",
+  "version": "1.33.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -13435,6 +13435,231 @@
           "steps": [],
           "experiment": "detectar_alvo_com_distrator",
           "reason": "Estímulos autorais na estrutura binária do HMAA. Operacionalização candidata ligada ao codebook CHC de 2014, com condições específicas de observação."
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_detalhes_de_execucao_no_plano",
+      "title": "Registrar detalhes de execução no próprio plano",
+      "instruction": "Use um plano simples que já tenha formulado para uma atividade cotidiana, ou indique que ainda não há plano.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcto-007001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar os detalhes de execução documentados, situando sua fonte antes de uma eventual ação.",
+        "completion": "Guardar a ação pretendida, os detalhes disponíveis e a origem do plano.",
+        "limitation": "Planejar um detalhe não confirma que ele foi seguido. Quando recuperar o plano pela memória, indique essa condição.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar detalhes de execução no próprio plano». Posso pausar, omitir detalhes ou excluir.",
+        "atlas_node": "hirs120-detalhes-de-plano-narrados",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs120-detalhes-de-plano-narrados, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação o plano previa? Indique a fonte e quando ele foi formulado, se souber.",
+              "observable": "Ação pretendida, fonte e tempo"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Havia indicação de contexto, frequência, duração ou intensidade? Registre apenas os detalhes disponíveis.",
+              "observable": "Detalhes explícitos ou ausência"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Quais detalhes estavam no plano e quais formulou agora? Pode declarar que não consegue separar.",
+              "observable": "Procedência dos detalhes e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "cotejar_meta_de_acao_e_execucao_na_janela",
+      "title": "Cotejar uma meta e a execução na mesma janela",
+      "instruction": "Escolha uma meta própria de baixo risco e um registro da ação correspondente. Indique que não há ação comparável se as janelas ou unidades divergirem.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcto-007001",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever a diferença entre o que se pretendia e o que foi registrado em condições explicitadas.",
+        "completion": "Guardar meta, período, critério e execução ou motivo de abstenção da comparação.",
+        "limitation": "Somente compare quantidades quando unidades e condições forem compatíveis. O cotejo não explica a diferença.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Cotejar uma meta e a execução na mesma janela». Posso pausar, omitir detalhes ou excluir.",
+        "atlas_node": "hirs120-distancia-descrita-entre-acao-e-meta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs120-distancia-descrita-entre-acao-e-meta, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação a meta previa e em qual intervalo?",
+              "observable": "Meta, unidade quando aplicável e intervalo"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que execução foi registrada? A janela e a unidade correspondem às da meta?",
+              "observable": "Execução descrita e comparabilidade"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que diferença pôde observar? Se suspendeu a comparação, indique quais condições ou fontes faltaram.",
+              "observable": "Diferença observável ou abstenção"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_desfecho_em_vez_da_execucao",
+      "title": "Descrever um desfecho observado na própria atividade",
+      "instruction": "Escolha uma atividade cotidiana que já realizou, como organizar material próprio. Descreva o desfecho que pôde observar depois e evite incluir dados de terceiros.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcto-007017",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a ação, o desfecho observado pela própria pessoa e a condição de observação.",
+        "completion": "Guardar o desfecho, a janela e o método usado para conhecê-lo, ou registrar informação indisponível.",
+        "limitation": "A existência de um desfecho depois da atividade não determina que a atividade o causou.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever um desfecho observado na própria atividade». Posso pausar, omitir detalhes ou excluir.",
+        "atlas_node": "hirs120-desfecho-proprio-registrado-em-janela",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs120-desfecho-proprio-registrado-em-janela, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atividade ocorreu e o que você considera um desfecho dela?",
+              "observable": "Ação e desfecho em campos distintos"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que método usou para saber que esse desfecho estava visível? Em qual janela?",
+              "observable": "Método e tempo da observação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual desfecho registrou ou deixou sem confirmação? Indique se ele e a execução estão no mesmo registro.",
+              "observable": "Desfecho disponível e origem comum possível"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_o_apoio_combinado_e_o_que_ocorreu",
+      "title": "Descrever o apoio combinado e o que ocorreu",
+      "instruction": "Se quiser, escolha um arranjo cotidiano de apoio a uma tarefa. Use apenas termos gerais para descrever outras pessoas e dispense nomes ou falas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcto-007028",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a ação de organizar o apoio, as condições combinadas e a entrega ou seu estado desconhecido.",
+        "completion": "Guardar condição combinada, quem desempenhou o papel de organizar em termos gerais e a informação disponível sobre a entrega.",
+        "limitation": "Organizar apoio e recebê-lo descrevem situações diferentes. O relato também não verifica benefício.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever o apoio combinado e o que ocorreu». Posso pausar, omitir detalhes ou excluir.",
+        "atlas_node": "hirs120-apoio-organizado-com-condicao-descrita",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs120-apoio-organizado-com-condicao-descrita, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tarefa motivou a combinação? Que papel você desempenhou?",
+              "observable": "Tarefa e papel em termos gerais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "O que ficou combinado sobre tipo de ajuda, ocasião ou condições? Pode informar que o acordo não chegou a se formar.",
+              "observable": "Apoio organizado ou ausência e condições"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que pôde observar sobre a entrega depois? Pode ter ficado pendente, incerta ou fora do que acompanhou.",
+              "observable": "Entrega relatada ou indeterminada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 4,
+      "minutes": 11,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "conferir_janela_reservada_e_atividades_concorrentes",
+      "title": "Conferir uma janela reservada e suas interrupções",
+      "instruction": "Use um período que reservou para uma ação cotidiana. Você pode indicar que apenas o planejou e ainda não sabe como ocorreu.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "bcto-050348",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir o período previsto, o que competiu pelo tempo e a execução observada na janela.",
+        "completion": "Guardar limites da janela, condições reais conhecidas, interrupções ou lacunas e janela efetivamente utilizável.",
+        "limitation": "Uma janela reservada pode ficar indisponível. Comparar períodos distintos requer condições suficientemente descritas.",
+        "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Conferir uma janela reservada e suas interrupções». Posso pausar, omitir detalhes ou excluir.",
+        "atlas_node": "hirs120-janela-reservada-para-acao-e-interrupcoes",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_fonte_mental, edição 1.0.0. Indicador hirs120-janela-reservada-para-acao-e-interrupcoes, revisão 1. Fonte bcto-hbcp-2026-11-10. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que ação estava prevista e quais limites da janela reservou?",
+              "observable": "Ação e janela original"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Havia outras atividades ou interrupções nessa janela? Indique se sabe por registro da ocasião ou lembrança.",
+              "observable": "Competição, interrupções e origem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Pôde estimar qual parte ficou disponível e o que fez? Pode indicar que o período só foi planejado.",
+              "observable": "Disponibilidade realizada, ação ou informação faltante"
+            }
+          ]
         }
       }
     }

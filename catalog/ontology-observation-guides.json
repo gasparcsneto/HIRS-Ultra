@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.119.0",
+  "ontology_release": "0.120.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -5623,6 +5623,90 @@
       "context": "Atividade de estudo própria com condições declaradas, sem copiar material de terceiros",
       "window": "Na reflexão após a tarefa",
       "limitation": "Uma atribuição é uma hipótese declarada. As informações disponíveis podem ser compatíveis com mais de uma explicação."
+    },
+    "hirs120-detalhes-de-plano-narrados": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Na formulação ou consulta ao plano",
+      "limitation": "Um detalhe planejado não demonstra execução posterior."
+    },
+    "hirs120-revisao-de-meta-de-acao-com-progresso": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Da referência anterior ao momento da revisão",
+      "limitation": "A revisão pode considerar um plano incompleto. Registrar reconstruções e intervalos sem evidência comparável."
+    },
+    "hirs120-distancia-descrita-entre-acao-e-meta": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Na janela prevista para examinar o comportamento",
+      "limitation": "A diferença observada não explica por que a meta deixou de ser atingida."
+    },
+    "hirs120-revisao-de-meta-de-desfecho-com-referencia": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Depois do período previsto para observar o desfecho",
+      "limitation": "Mudanças de critério ou de contexto podem impedir comparação. Rever um resultado não é rever a ação planejada."
+    },
+    "hirs120-revisao-de-plano-distinta-da-meta": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Durante uma revisão programada ou voluntária",
+      "limitation": "A revisão e a implementação do novo plano precisam de registros próprios."
+    },
+    "hirs120-acao-propria-registrada-em-janela": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Durante a ação ou retrospectivamente com origem declarada",
+      "limitation": "A própria observação pode mudar o comportamento. Ausência de registro não demonstra ausência de ação."
+    },
+    "hirs120-desfecho-proprio-registrado-em-janela": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Depois da ação, dentro da janela definida",
+      "limitation": "Atribuir o desfecho à ação exigiria um desenho de comparação. Registro do desfecho e registro da execução podem compartilhar a fonte."
+    },
+    "hirs120-experiencia-afetiva-referida-apos-acao": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Após a ação, com fonte contemporânea ou retrospectiva identificada",
+      "limitation": "Mudanças coincidentes, resultado visível e reconstrução podem influenciar o relato. Ordem temporal não demonstra causa."
+    },
+    "hirs120-orientacao-para-buscar-apoio-recebida": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Na ocasião da sugestão ou em registro posterior identificado",
+      "limitation": "Orientação, busca, organização e recebimento de auxílio são ocorrências diferentes."
+    },
+    "hirs120-apoio-organizado-com-condicao-descrita": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Entre a organização e a ocasião prevista para o apoio",
+      "limitation": "A combinação feita não demonstra entrega ou uso do apoio."
+    },
+    "hirs120-apoio-fornecido-em-ocasiao": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Na ocasião do apoio ou retrospectivamente com origem declarada",
+      "limitation": "Relatar entrega ou uso não confirma benefício ou necessidade geral de auxílio."
+    },
+    "hirs120-mudanca-fisica-no-momento-da-acao": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Durante ou imediatamente em torno da execução",
+      "limitation": "Outras mudanças concomitantes podem limitar o contraste. Distinguir mudança registrada de ajuste apenas cogitado."
+    },
+    "hirs120-fonte-de-distracao-reduzida-em-contexto": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "Na execução ou em duas observações antes e depois do ajuste",
+      "limitation": "Mudar a fonte externa e perceber menos distração exigem descrições próprias. Sem avaliação causal ou de capacidade."
+    },
+    "hirs120-janela-reservada-para-acao-e-interrupcoes": {
+      "method": "registro próprio voluntário com referência de ocasião e janela",
+      "context": "Rotina ou plano escolhido pelo participante, com confidencialidade e sem identificar terceiros",
+      "window": "No planejamento, com registro posterior das condições da janela",
+      "limitation": "Reservar tempo não garante proteção efetiva nem realização da ação. Condições de horários distintos podem não ser comparáveis."
     }
   }
 }

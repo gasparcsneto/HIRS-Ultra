@@ -6714,6 +6714,201 @@
           "observable": "Origem temporal e possível procedência comum"
         }
       ]
+    },
+    {
+      "id": "registrar_detalhes_de_execucao_no_plano",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar detalhes de execução no próprio plano",
+      "scope": "bcto-007001",
+      "indicator": {
+        "id": "hirs120-detalhes-de-plano-narrados",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007010",
+        "version": 1
+      },
+      "source": "bcto-hbcp-2026-11-10",
+      "method": "reflexao",
+      "instruction": "Use um plano simples que já tenha formulado para uma atividade cotidiana, ou indique que ainda não há plano.",
+      "purpose": "Identificar os detalhes de execução documentados, situando sua fonte antes de uma eventual ação.",
+      "completion": "Guardar a ação pretendida, os detalhes disponíveis e a origem do plano.",
+      "limitation": "Planejar um detalhe não confirma que ele foi seguido. Quando recuperar o plano pela memória, indique essa condição.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar detalhes de execução no próprio plano». Posso pausar, omitir detalhes ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação o plano previa? Indique a fonte e quando ele foi formulado, se souber.",
+          "observable": "Ação pretendida, fonte e tempo"
+        },
+        {
+          "prompt": "Havia indicação de contexto, frequência, duração ou intensidade? Registre apenas os detalhes disponíveis.",
+          "observable": "Detalhes explícitos ou ausência"
+        },
+        {
+          "prompt": "Quais detalhes estavam no plano e quais formulou agora? Pode declarar que não consegue separar.",
+          "observable": "Procedência dos detalhes e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "cotejar_meta_de_acao_e_execucao_na_janela",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "title": "Cotejar uma meta e a execução na mesma janela",
+      "scope": "bcto-007001",
+      "indicator": {
+        "id": "hirs120-distancia-descrita-entre-acao-e-meta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007012",
+        "version": 1
+      },
+      "source": "bcto-hbcp-2026-11-10",
+      "method": "reflexao",
+      "instruction": "Escolha uma meta própria de baixo risco e um registro da ação correspondente. Indique que não há ação comparável se as janelas ou unidades divergirem.",
+      "purpose": "Descrever a diferença entre o que se pretendia e o que foi registrado em condições explicitadas.",
+      "completion": "Guardar meta, período, critério e execução ou motivo de abstenção da comparação.",
+      "limitation": "Somente compare quantidades quando unidades e condições forem compatíveis. O cotejo não explica a diferença.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Cotejar uma meta e a execução na mesma janela». Posso pausar, omitir detalhes ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação a meta previa e em qual intervalo?",
+          "observable": "Meta, unidade quando aplicável e intervalo"
+        },
+        {
+          "prompt": "Que execução foi registrada? A janela e a unidade correspondem às da meta?",
+          "observable": "Execução descrita e comparabilidade"
+        },
+        {
+          "prompt": "Que diferença pôde observar? Se suspendeu a comparação, indique quais condições ou fontes faltaram.",
+          "observable": "Diferença observável ou abstenção"
+        }
+      ]
+    },
+    {
+      "id": "descrever_desfecho_em_vez_da_execucao",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever um desfecho observado na própria atividade",
+      "scope": "bcto-007017",
+      "indicator": {
+        "id": "hirs120-desfecho-proprio-registrado-em-janela",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007025",
+        "version": 1
+      },
+      "source": "bcto-hbcp-2026-11-10",
+      "method": "reflexao",
+      "instruction": "Escolha uma atividade cotidiana que já realizou, como organizar material próprio. Descreva o desfecho que pôde observar depois e evite incluir dados de terceiros.",
+      "purpose": "Distinguir a ação, o desfecho observado pela própria pessoa e a condição de observação.",
+      "completion": "Guardar o desfecho, a janela e o método usado para conhecê-lo, ou registrar informação indisponível.",
+      "limitation": "A existência de um desfecho depois da atividade não determina que a atividade o causou.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever um desfecho observado na própria atividade». Posso pausar, omitir detalhes ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade ocorreu e o que você considera um desfecho dela?",
+          "observable": "Ação e desfecho em campos distintos"
+        },
+        {
+          "prompt": "Que método usou para saber que esse desfecho estava visível? Em qual janela?",
+          "observable": "Método e tempo da observação"
+        },
+        {
+          "prompt": "Qual desfecho registrou ou deixou sem confirmação? Indique se ele e a execução estão no mesmo registro.",
+          "observable": "Desfecho disponível e origem comum possível"
+        }
+      ]
+    },
+    {
+      "id": "descrever_o_apoio_combinado_e_o_que_ocorreu",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Descrever o apoio combinado e o que ocorreu",
+      "scope": "bcto-007028",
+      "indicator": {
+        "id": "hirs120-apoio-organizado-com-condicao-descrita",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-007034",
+        "version": 1
+      },
+      "source": "bcto-hbcp-2026-11-10",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha um arranjo cotidiano de apoio a uma tarefa. Use apenas termos gerais para descrever outras pessoas e dispense nomes ou falas.",
+      "purpose": "Distinguir a ação de organizar o apoio, as condições combinadas e a entrega ou seu estado desconhecido.",
+      "completion": "Guardar condição combinada, quem desempenhou o papel de organizar em termos gerais e a informação disponível sobre a entrega.",
+      "limitation": "Organizar apoio e recebê-lo descrevem situações diferentes. O relato também não verifica benefício.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever o apoio combinado e o que ocorreu». Posso pausar, omitir detalhes ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tarefa motivou a combinação? Que papel você desempenhou?",
+          "observable": "Tarefa e papel em termos gerais"
+        },
+        {
+          "prompt": "O que ficou combinado sobre tipo de ajuda, ocasião ou condições? Pode informar que o acordo não chegou a se formar.",
+          "observable": "Apoio organizado ou ausência e condições"
+        },
+        {
+          "prompt": "O que pôde observar sobre a entrega depois? Pode ter ficado pendente, incerta ou fora do que acompanhou.",
+          "observable": "Entrega relatada ou indeterminada"
+        }
+      ]
+    },
+    {
+      "id": "conferir_janela_reservada_e_atividades_concorrentes",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "title": "Conferir uma janela reservada e suas interrupções",
+      "scope": "bcto-050348",
+      "indicator": {
+        "id": "hirs120-janela-reservada-para-acao-e-interrupcoes",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bcto-050993",
+        "version": 1
+      },
+      "source": "bcto-hbcp-2026-11-10",
+      "method": "reflexao",
+      "instruction": "Use um período que reservou para uma ação cotidiana. Você pode indicar que apenas o planejou e ainda não sabe como ocorreu.",
+      "purpose": "Distinguir o período previsto, o que competiu pelo tempo e a execução observada na janela.",
+      "completion": "Guardar limites da janela, condições reais conhecidas, interrupções ou lacunas e janela efetivamente utilizável.",
+      "limitation": "Uma janela reservada pode ficar indisponível. Comparar períodos distintos requer condições suficientemente descritas.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Conferir uma janela reservada e suas interrupções». Posso pausar, omitir detalhes ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação estava prevista e quais limites da janela reservou?",
+          "observable": "Ação e janela original"
+        },
+        {
+          "prompt": "Havia outras atividades ou interrupções nessa janela? Indique se sabe por registro da ocasião ou lembrança.",
+          "observable": "Competição, interrupções e origem"
+        },
+        {
+          "prompt": "Pôde estimar qual parte ficou disponível e o que fez? Pode indicar que o período só foi planejado.",
+          "observable": "Disponibilidade realizada, ação ou informação faltante"
+        }
+      ]
     }
   ]
 }
