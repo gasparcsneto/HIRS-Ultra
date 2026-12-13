@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 647)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 583)
+        self.assertEqual(len({row["id"] for row in protocols}), 651)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 587)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 315, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 319, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -344,6 +344,10 @@ class CatalogTest(unittest.TestCase):
             "hirs181-criterio-conferido-para-produto-de-estudo",
             "hirs183-ocorrencia-de-esquecimento-e-origem",
             "hirs185-tarefa-comparada-e-condicoes-alteradas",
+            "hirs186-posicao-expressa-e-mudanca-proposta",
+            "hirs186-expectativa-de-boa-intencao-e-fonte",
+            "hirs186-trechos-concluidos-de-tarefa-planejada",
+            "hirs186-propriedade-sensorial-espontaneamente-destacada",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",

@@ -2913,6 +2913,13 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertTrue(all(active[node]["kind"] == "indicador" for node in links[key]))
         self.assertEqual(sum("mmq-simon-et-al-2016" in row["source_ids"] for row in batch["nodes"]), 13)
 
+    def test_bfi2_situated_facet_links_preserve_provenance_and_first_observables(self):
+        self.assert_new_direct_observations(
+            "ontology-bfi2-situated-facets-batch.json",
+            "hio-facetas-bfi2-observaveis.tsv", 12,
+            {"macro-01"}, {"soto-john-bfi2-2017"},
+        )
+
     def test_context_and_response_contrasts_preserve_methods_and_sources(self):
         self.assert_new_direct_observations(
             "ontology-context-and-response-contrast-batch.json",

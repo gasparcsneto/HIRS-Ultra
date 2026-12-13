@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.185.0",
+  "ontology_release": "0.186.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4298,6 +4298,18 @@
     "mia185-controle-percebido-da-memoria": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
     "mia185-importancia-de-meta-da-memoria": {"revision": 1, "class": "preferencia", "basis": "ficha_de_curadoria"},
     "mia185-mudanca-percebida-da-memoria": {"revision": 1, "class": "crenca", "basis": "ficha_de_curadoria"},
-    "mia185-preocupacao-em-situacao-de-memoria": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"}
+    "mia185-preocupacao-em-situacao-de-memoria": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "hirs186-descricao-de-desanimo-em-momentos-delimitados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-duas-possibilidades-para-cenario-com-criterio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-expectativa-de-boa-intencao-e-fonte": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-fonte-escolhida-para-explorar-questao-nova": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-momento-de-engajamento-com-vigor-relatado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-necessidade-alheia-percebida-e-considerada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-objeto-da-apreensao-antes-de-escolha-incerta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-posicao-expressa-e-mudanca-proposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-propriedade-sensorial-espontaneamente-destacada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-reformulacao-de-frase-apos-objecao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-transicao-afetiva-e-referencia-temporal": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs186-trechos-concluidos-de-tarefa-planejada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

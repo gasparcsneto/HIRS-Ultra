@@ -19038,6 +19038,162 @@
           "observable": "Diferença percebida, indício ou lacuna"
         }
       ]
+    },
+    {
+      "id": "descrever_posicao_em_escolha_compartilhada",
+      "title": "Descrever uma posição em escolha compartilhada",
+      "instruction": "Escolha uma cena fictícia ou uma escolha compartilhada de baixo impacto. Cuide para omitir nomes e detalhes identificáveis.",
+      "purpose": "Situar uma posição expressa e a mudança que ela propunha em uma escolha conjunta.",
+      "completion": "Concluir após guardar o contexto, a posição e a indicação de resposta disponível, quando autorizados.",
+      "edition": "1.0.0",
+      "scope": "bfi2-ex",
+      "method": "observacao",
+      "source": "soto-john-bfi2-2017",
+      "limitation": "Propor, convencer e obter concordância são eventos diferentes. A ausência de fala pode refletir papéis e oportunidade.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs186-posicao-expressa-e-mudanca-proposta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfi2-assertividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar a descrição da minha posição ou da posição fictícia, sem identificação de interlocutores, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que escolha estava em discussão e quais alternativas estavam disponíveis?",
+          "observable": "Escolha e alternativas"
+        },
+        {
+          "prompt": "Que posição foi expressa e que mudança foi sugerida?",
+          "observable": "Posição e proposta de mudança"
+        },
+        {
+          "prompt": "Houve resposta conhecida? Registre a resposta em termos gerais ou indique que ficou em aberto.",
+          "observable": "Resposta disponível ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "registrar_expectativa_antes_de_cooperacao",
+      "title": "Registrar uma expectativa antes de cooperar em uma cena fictícia",
+      "instruction": "Imagine que duas pessoas de um clube vão organizar materiais pela primeira vez. Escreva a expectativa antes de imaginar o que aconteceu depois.",
+      "purpose": "Separar a expectativa de boa intenção das pistas anteriores e da eventual conduta descrita na ficção.",
+      "completion": "Concluir após guardar a expectativa e sua base ou indicar que a expectativa ficou indeterminada.",
+      "edition": "1.0.0",
+      "scope": "bfi2-am",
+      "method": "observacao",
+      "source": "soto-john-bfi2-2017",
+      "limitation": "Expectativa, conduta observada e confiabilidade são informações distintas. A vinheta não demonstra a conduta de pessoas reais.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs186-expectativa-de-boa-intencao-e-fonte",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfi2-confianca",
+        "version": 1
+      },
+      "consent": "Autorizo guardar minha resposta à cena fictícia e sua justificativa no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que informação as personagens têm antes de combinar a organização dos materiais?",
+          "observable": "Informação anterior disponível"
+        },
+        {
+          "prompt": "Uma delas espera que a outra aja de boa-fé, ou ainda não é possível formar essa expectativa?",
+          "observable": "Expectativa ou indeterminação"
+        },
+        {
+          "prompt": "Qual pista sustentaria a expectativa? Que informação adicional a faria mudar?",
+          "observable": "Pista e possível revisão"
+        }
+      ]
+    },
+    {
+      "id": "acompanhar_trechos_de_tarefa",
+      "title": "Acompanhar os trechos de uma tarefa simples",
+      "instruction": "Escolha uma tarefa curta sem consequências importantes. Escreva as partes previstas e volte depois para apontar o que fez.",
+      "purpose": "Registrar plano, realização e condições de uma ocasião de trabalho delimitada.",
+      "completion": "Concluir após guardar as partes previstas e a realização conhecida ou marcar o retorno como pendente.",
+      "edition": "1.0.0",
+      "scope": "bfi2-co",
+      "method": "observacao",
+      "source": "soto-john-bfi2-2017",
+      "limitation": "As unidades podem exigir esforços diferentes. A relação de trechos concluídos informa a sessão e depende da oportunidade.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs186-trechos-concluidos-de-tarefa-planejada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfi2-produtividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar o plano, a realização e as condições que eu declarar para esta tarefa no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa e janela você escolheu? Quais pequenos trechos estavam previstos?",
+          "observable": "Tarefa, janela e partes"
+        },
+        {
+          "prompt": "Quais trechos você concluiu, quais ficaram pendentes e quais ainda não pode confirmar?",
+          "observable": "Conclusões, pendências e lacunas"
+        },
+        {
+          "prompt": "Alguma condição mudou durante a tarefa? Registre só a que você deseja mencionar.",
+          "observable": "Condição informada"
+        }
+      ]
+    },
+    {
+      "id": "descrever_detalhe_e_apreciacao",
+      "title": "Descrever um detalhe sensorial e a própria apreciação",
+      "instruction": "Escolha uma forma, textura ou composição sonora simples que possa observar em suas condições de acesso. O texto basta, sem carregar arquivos.",
+      "purpose": "Distinguir a propriedade percebida e uma apreciação declarada na mesma exposição.",
+      "completion": "Concluir após guardar uma descrição, com apreciação optativa.",
+      "edition": "1.0.0",
+      "scope": "bfi2-ab",
+      "method": "observacao",
+      "source": "soto-john-bfi2-2017",
+      "limitation": "A descrição depende das condições sensoriais, experiência, acessibilidade e escolha do estímulo. Ausência de detalhes pode indicar falta de informação.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs186-propriedade-sensorial-espontaneamente-destacada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "bfi2-estetica",
+        "version": 1
+      },
+      "consent": "Autorizo guardar a descrição sensorial e apenas a apreciação que eu desejar registrar, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual estímulo você escolheu e em que condições teve acesso a ele?",
+          "observable": "Estímulo e condições"
+        },
+        {
+          "prompt": "Qual detalhe de forma, textura, cor ou som mais chamou sua atenção?",
+          "observable": "Detalhe descrito"
+        },
+        {
+          "prompt": "Você quer registrar alguma apreciação? É possível deixar essa parte em branco.",
+          "observable": "Apreciação opcional"
+        }
+      ]
     }
   ]
 }

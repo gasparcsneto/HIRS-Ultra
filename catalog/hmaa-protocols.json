@@ -1,5 +1,5 @@
 {
-  "version": "1.99.0",
+  "version": "1.100.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -28268,6 +28268,186 @@
               "id": "qualificar",
               "prompt": "Que diferença você percebeu e em que informação se apoia? Se a comparação estiver em aberto, o que ainda precisaria ser observado?",
               "observable": "Diferença percebida, indício ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_posicao_em_escolha_compartilhada",
+      "title": "Descrever uma posição em escolha compartilhada",
+      "instruction": "Escolha uma cena fictícia ou uma escolha compartilhada de baixo impacto. Cuide para omitir nomes e detalhes identificáveis.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bfi2-ex",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Situar uma posição expressa e a mudança que ela propunha em uma escolha conjunta.",
+        "completion": "Concluir após guardar o contexto, a posição e a indicação de resposta disponível, quando autorizados.",
+        "limitation": "Propor, convencer e obter concordância são eventos diferentes. A ausência de fala pode refletir papéis e oportunidade.",
+        "consent": "Autorizo guardar a descrição da minha posição ou da posição fictícia, sem identificação de interlocutores, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs186-posicao-expressa-e-mudanca-proposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs186-posicao-expressa-e-mudanca-proposta, revisão 1. Fonte soto-john-bfi2-2017. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que escolha estava em discussão e quais alternativas estavam disponíveis?",
+              "observable": "Escolha e alternativas"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que posição foi expressa e que mudança foi sugerida?",
+              "observable": "Posição e proposta de mudança"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve resposta conhecida? Registre a resposta em termos gerais ou indique que ficou em aberto.",
+              "observable": "Resposta disponível ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "registrar_expectativa_antes_de_cooperacao",
+      "title": "Registrar uma expectativa antes de cooperar em uma cena fictícia",
+      "instruction": "Imagine que duas pessoas de um clube vão organizar materiais pela primeira vez. Escreva a expectativa antes de imaginar o que aconteceu depois.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bfi2-am",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a expectativa de boa intenção das pistas anteriores e da eventual conduta descrita na ficção.",
+        "completion": "Concluir após guardar a expectativa e sua base ou indicar que a expectativa ficou indeterminada.",
+        "limitation": "Expectativa, conduta observada e confiabilidade são informações distintas. A vinheta não demonstra a conduta de pessoas reais.",
+        "consent": "Autorizo guardar minha resposta à cena fictícia e sua justificativa no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs186-expectativa-de-boa-intencao-e-fonte",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs186-expectativa-de-boa-intencao-e-fonte, revisão 1. Fonte soto-john-bfi2-2017. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que informação as personagens têm antes de combinar a organização dos materiais?",
+              "observable": "Informação anterior disponível"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Uma delas espera que a outra aja de boa-fé, ou ainda não é possível formar essa expectativa?",
+              "observable": "Expectativa ou indeterminação"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual pista sustentaria a expectativa? Que informação adicional a faria mudar?",
+              "observable": "Pista e possível revisão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "acompanhar_trechos_de_tarefa",
+      "title": "Acompanhar os trechos de uma tarefa simples",
+      "instruction": "Escolha uma tarefa curta sem consequências importantes. Escreva as partes previstas e volte depois para apontar o que fez.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bfi2-co",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar plano, realização e condições de uma ocasião de trabalho delimitada.",
+        "completion": "Concluir após guardar as partes previstas e a realização conhecida ou marcar o retorno como pendente.",
+        "limitation": "As unidades podem exigir esforços diferentes. A relação de trechos concluídos informa a sessão e depende da oportunidade.",
+        "consent": "Autorizo guardar o plano, a realização e as condições que eu declarar para esta tarefa no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs186-trechos-concluidos-de-tarefa-planejada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs186-trechos-concluidos-de-tarefa-planejada, revisão 1. Fonte soto-john-bfi2-2017. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual tarefa e janela você escolheu? Quais pequenos trechos estavam previstos?",
+              "observable": "Tarefa, janela e partes"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Quais trechos você concluiu, quais ficaram pendentes e quais ainda não pode confirmar?",
+              "observable": "Conclusões, pendências e lacunas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Alguma condição mudou durante a tarefa? Registre só a que você deseja mencionar.",
+              "observable": "Condição informada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_detalhe_e_apreciacao",
+      "title": "Descrever um detalhe sensorial e a própria apreciação",
+      "instruction": "Escolha uma forma, textura ou composição sonora simples que possa observar em suas condições de acesso. O texto basta, sem carregar arquivos.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "bfi2-ab",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a propriedade percebida e uma apreciação declarada na mesma exposição.",
+        "completion": "Concluir após guardar uma descrição, com apreciação optativa.",
+        "limitation": "A descrição depende das condições sensoriais, experiência, acessibilidade e escolha do estímulo. Ausência de detalhes pode indicar falta de informação.",
+        "consent": "Autorizo guardar a descrição sensorial e apenas a apreciação que eu desejar registrar, no laboratório cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs186-propriedade-sensorial-espontaneamente-destacada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs186-propriedade-sensorial-espontaneamente-destacada, revisão 1. Fonte soto-john-bfi2-2017. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual estímulo você escolheu e em que condições teve acesso a ele?",
+              "observable": "Estímulo e condições"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual detalhe de forma, textura, cor ou som mais chamou sua atenção?",
+              "observable": "Detalhe descrito"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Você quer registrar alguma apreciação? É possível deixar essa parte em branco.",
+              "observable": "Apreciação opcional"
             }
           ]
         }

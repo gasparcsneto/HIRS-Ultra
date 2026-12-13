@@ -1309,3 +1309,17 @@ insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As
 atividades não identificam estágio fisiológico, intenção alheia
 ou tipo metacognitivo pessoal.
+
+### Atlas 0.186.0. Facetas de personalidade em episódios delimitados
+
+A estrutura de facetas do BFI-2 orienta doze primeiros vínculos a
+observáveis candidatos. Os recortes distinguem posição de concordância,
+intenção esperada de conduta observada, trechos previstos de concluídos
+e propriedade sensorial descrita de apreciação pessoal. As ocasiões,
+as fontes e os dados em aberto delimitam cada observação.
+
+Quatro roteiros originais oferecem coleta voluntária independente em
+contextos de baixo impacto. A referência fundamenta o mapa de facetas.
+A equivalência com itens, escalas ou medidas do BFI-2 exigiria estudos
+próprios. A edição instrumental segue no fluxo de elegibilidade.
+[Folha de curadoria](../catalog/sources/hio-facetas-bfi2-observaveis.tsv) · [Artigo de desenvolvimento do BFI-2](https://doi.org/10.1037/pspp0000096)

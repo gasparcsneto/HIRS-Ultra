@@ -1,6 +1,6 @@
 {
-  "version": "1.91.0",
-  "ontology_release": "0.185.0",
+  "version": "1.92.0",
+  "ontology_release": "0.186.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -10147,6 +10147,78 @@
       "context": "Cena fictícia ou situação cotidiana voluntária. A pessoa escolhe o recorte, sem identificar terceiros.",
       "window": "Uma condição proposta antes de usar o recurso.",
       "limitation": "Limitações descritas dependem do recurso, da tarefa e da informação disponível. Uma recusa deixa a observação em aberto. Registros podem compartilhar origem."
+    },
+    "hirs186-posicao-expressa-e-mudanca-proposta": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma conversa e a oportunidade em que a posição foi comunicada.",
+      "limitation": "Propor, convencer e obter concordância são eventos diferentes. A ausência de fala pode refletir papéis e oportunidade. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-momento-de-engajamento-com-vigor-relatado": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Durante um trecho delimitado, anotado logo depois ou marcado como retrospectivo.",
+      "limitation": "Duração e movimento observável são diferentes de vigor sentido; descanso e demanda podem alterar o relato. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-necessidade-alheia-percebida-e-considerada": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma escolha e as informações disponíveis antes da resposta.",
+      "limitation": "A necessidade pode ter sido atribuída, sem confirmação. Considerar uma necessidade é diferente de agir ou ajudar com efeito comprovado. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-reformulacao-de-frase-apos-objecao": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Duas formulações no mesmo diálogo de baixo impacto.",
+      "limitation": "Uma reformulação pode responder a normas, estratégia ou posição social. O relato não demonstra acolhimento pela outra pessoa. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-expectativa-de-boa-intencao-e-fonte": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Um momento anterior a uma cooperação hipotética.",
+      "limitation": "Expectativa, conduta observada e confiabilidade são informações distintas. A vinheta não demonstra a conduta de pessoas reais. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-trechos-concluidos-de-tarefa-planejada": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma janela de trabalho com plano e registro posterior.",
+      "limitation": "As unidades podem exigir esforços diferentes. A relação de trechos concluídos informa a sessão e depende da oportunidade. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-objeto-da-apreensao-antes-de-escolha-incerta": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma escolha anterior ao resultado, com registro retrospectivo assinalado separadamente.",
+      "limitation": "Apreensão pode refletir circunstância e significado situados. A proposta não estabelece condição clínica, frequência ou intensidade habitual. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-descricao-de-desanimo-em-momentos-delimitados": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Dois momentos distinguíveis de uma mesma atividade.",
+      "limitation": "O desânimo é referido em ocasião específica. Uma descrição omitida não informa ausência e os dois momentos podem ser recordados de forma diferente. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-transicao-afetiva-e-referencia-temporal": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Dois momentos de um episódio com ordenação disponível ou explicitamente incerta.",
+      "limitation": "Uma transição não demonstra instabilidade persistente, rapidez fisiológica nem que um evento causou a mudança. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-fonte-escolhida-para-explorar-questao-nova": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma oportunidade de exploração com passos distinguíveis.",
+      "limitation": "Fonte escolhida e fonte consultada são diferentes. A disponibilidade de recursos pode limitar a exploração. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-propriedade-sensorial-espontaneamente-destacada": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma exposição a estímulo identificado com descrição imediatamente posterior.",
+      "limitation": "A descrição depende das condições sensoriais, experiência, acessibilidade e escolha do estímulo. Ausência de detalhes pode indicar falta de informação. A recusa permanece sem observação. Registros podem compartilhar origem."
+    },
+    "hirs186-duas-possibilidades-para-cenario-com-criterio": {
+      "method": "Descrição voluntária em vinheta original ou registro situado, conforme a operação individual.",
+      "context": "Oportunidade breve de baixo impacto. Quando houver contexto interpessoal, usar ficção ou descrição sem identificar pessoas.",
+      "window": "Uma oportunidade com o mesmo enunciado antes da conclusão.",
+      "limitation": "Contagem de propostas não demonstra originalidade normativa, habilidade ou espontaneidade em outro contexto. A recusa permanece sem observação. Registros podem compartilhar origem."
     }
   }
 }
