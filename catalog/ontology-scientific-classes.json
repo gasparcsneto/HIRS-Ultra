@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.176.0",
+  "ontology_release": "0.177.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4141,6 +4141,24 @@
     "hirs176-primeiro-passo-marcado-depois-da-decisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs176-situacao-de-risco-percebida-e-reacao-referida": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs176-tempo-declarado-entre-opcao-nova-e-decisao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs176-urgencia-referida-e-verificacao-suspensa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs176-urgencia-referida-e-verificacao-suspensa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-acao-delegada-e-condicao-de-retorno-declarada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-acao-e-energia-declarada-no-engajamento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-acao-posterior-ao-juizo-de-uma-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-ajuste-de-envolvimento-com-momento-indicado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-compromisso-de-entrega-e-comunicacao-da-mudanca": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-cuidado-reciproco-identificado-em-dois-sentidos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-energia-percebida-durante-um-encontro-estetico": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-explicacao-posterior-e-evidencia-citada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-exploracao-opcional-e-resultado-encontrado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-gesto-de-ajuda-realizado-e-recebimento-descrito": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-instrucao-mantida-com-distracao-relatada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-nova-exposicao-registrada-antes-de-consulta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-opcao-de-transporte-e-restricao-de-uso-descritas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-previsao-antes-e-depois-do-retorno-em-mesma-escala": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-resposta-de-profissional-de-saude-descrita-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs177-resultado-esperado-e-criterio-predefinido-da-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

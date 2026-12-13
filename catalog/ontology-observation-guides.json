@@ -1,6 +1,6 @@
 {
-  "version": "1.82.0",
-  "ontology_release": "0.176.0",
+  "version": "1.83.0",
+  "ontology_release": "0.177.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -9259,6 +9259,114 @@
       "context": "Cena voluntária sem impor tempo limite ao participante e sem reproduzir itens do MDMQ.",
       "window": "Na descrição da sequência da decisão.",
       "limitation": "Urgência, número de passos e qualidade da decisão são informações distintas. Um relato não estima estratégia habitual. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Plano de aprendizagem fictício com instruções próprias.",
+      "window": "Antes de escolher uma estratégia ou iniciar a tarefa.",
+      "limitation": "Leitura de requisitos e disponibilidade não medem aprendizagem realizada nem habilidade. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-resultado-esperado-e-criterio-predefinido-da-tarefa": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Planejamento voluntário de tarefa fictícia, sem exigência de exposição ou desempenho.",
+      "window": "Antes da tentativa, com registro anterior ao resultado.",
+      "limitation": "Uma meta operacional facilita a descrição do progresso. Seu cumprimento não demonstra transferência ou ganho cognitivo durável. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-explicacao-posterior-e-evidencia-citada": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cenário ficcional sem avaliação ou julgamento de estudantes reais.",
+      "window": "Depois de conhecer o resultado do exercício simulado.",
+      "limitation": "Atribuição e evidência de causa são diferentes. Hipóteses concorrentes podem permanecer abertas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-acao-posterior-ao-juizo-de-uma-tarefa": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Episódio fictício de aprendizagem sem metas impostas.",
+      "window": "Após o juízo sobre o exercício e antes da tentativa seguinte.",
+      "limitation": "Reação relatada, ação efetiva e previsão sobre nova execução são informações diferentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-ajuste-de-envolvimento-com-momento-indicado": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Atividade fictícia, sem experimentar distrações ou induzir fadiga.",
+      "window": "Na fase de execução, distinguindo planejamento anterior e avaliação posterior.",
+      "limitation": "O ajuste é descrito funcionalmente, sem atribuir sua ocorrência a um traço de motivação. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-previsao-antes-e-depois-do-retorno-em-mesma-escala": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cenário de previsão sem prêmio ou perda, com evento e critério invariantes no exemplo.",
+      "window": "Antes do retorno e antes de conhecer o resultado da rodada subsequente.",
+      "limitation": "A mudança de previsão não identifica taxa de aprendizagem, regra usada ou estratégia ótima. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-nova-exposicao-registrada-antes-de-consulta": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Plano fictício com unidades originais de estudo.",
+      "window": "Entre a primeira exposição e a tentativa de recuperação.",
+      "limitation": "Reexposição, tempo de estudo e recuperação têm registros próprios. Um relato isolado não estima o efeito do reestudo. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-cuidado-reciproco-identificado-em-dois-sentidos": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cenário fictício e sem identificação de vínculos reais ou dados sensíveis.",
+      "window": "Em relação a duas ações nomeadas no mesmo vínculo fictício.",
+      "limitation": "Reciprocidade narrada, satisfação com o vínculo e traço pessoal são informações distintas. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-gesto-de-ajuda-realizado-e-recebimento-descrito": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cenário de baixo impacto sem praticar ou monitorar ações de terceiros.",
+      "window": "Na sequência entre o gesto descrito e o eventual retorno da outra personagem.",
+      "limitation": "Oferta, ação realizada e efeito para quem recebe exigem informações distintas. A cena não estima gentileza. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-exploracao-opcional-e-resultado-encontrado": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cenário ficcional, sem forçar busca externa nem coletar hábitos digitais reais.",
+      "window": "Após a consulta narrada, identificando o ponto em que houve escolha.",
+      "limitation": "Pergunta formulada, exploração efetiva e novidade percebida têm registros distintos. A observação não mede traço. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-acao-e-energia-declarada-no-engajamento": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Exemplo fictício sem orientação de esforço ou coleta sobre condições de saúde.",
+      "window": "Durante a fase narrada da execução.",
+      "limitation": "A combinação de ação e disposição narradas não estabelece padrão habitual ou condição fisiológica. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Problema original sem teste ou critérios normativos de criatividade e sem aplicação da SSES.",
+      "window": "Depois de apresentar o requisito e antes de qualquer julgamento do produto.",
+      "limitation": "Número de alternativas e adequação ao requisito não estimam criatividade como disposição. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-instrucao-mantida-com-distracao-relatada": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Situação descritiva e de baixo impacto, sem induzir distração real.",
+      "window": "Durante a ocorrência narrada, com referência à instrução anterior.",
+      "limitation": "Manter uma instrução pode ser apropriado ou inadequado conforme a meta. Um episódio não mede autocontrole. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-compromisso-de-entrega-e-comunicacao-da-mudanca": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cooperação inventada sem criar obrigação, comparação ou avaliação moral.",
+      "window": "Entre o compromisso e a entrega ou interrupção narrada.",
+      "limitation": "Compromisso, comunicação e cumprimento efetivo são registros distintos. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-acao-delegada-e-condicao-de-retorno-declarada": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cena fictícia com tarefas reversíveis e sem dados de relações reais.",
+      "window": "Antes do retorno, distinguindo decisão de resultado obtido.",
+      "limitation": "Delegar uma ação não demonstra confiança estável nem capacidade da outra pessoa. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-energia-percebida-durante-um-encontro-estetico": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Contato estético de curta duração e sem estímulos ou ambientes intensos.",
+      "window": "Durante a apreciação ou no relato imediatamente posterior.",
+      "limitation": "Disponibilidade de energia percebida não determina ação, condição fisiológica ou efeito da obra. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-opcao-de-transporte-e-restricao-de-uso-descritas": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cena sem localização real, informações pessoais ou reprodução de itens WHOQOL.",
+      "window": "Na análise de um trajeto e horário fictícios.",
+      "limitation": "Disponibilidade descrita não demonstra acesso efetivo, mobilidade ou qualidade de vida. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
+    },
+    "hirs177-resposta-de-profissional-de-saude-descrita-em-cena": {
+      "method": "Registro voluntário de campo descritivo, com situação, ação, interpretação ou condição declaradas em separado.",
+      "context": "Cena fictícia sem dados de atendimento e sem avaliações sobre profissionais reais.",
+      "window": "Na troca narrada com indicação do papel genérico.",
+      "limitation": "Comportamento relatado, atitude atribuída e qualidade de atendimento não são equivalentes. Uma recusa deixa a observação em aberto. Registros que compartilham origem podem depender entre si."
     }
   }
 }

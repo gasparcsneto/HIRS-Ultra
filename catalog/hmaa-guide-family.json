@@ -17946,6 +17946,240 @@
           "observable": "Informação adicional ou limitação"
         }
       ]
+    },
+    {
+      "id": "identificar_requisitos_de_tarefa_antes_de_aprender",
+      "title": "Identificar requisitos antes de uma tarefa de aprendizagem",
+      "instruction": "Em um exemplo neutro de aprender uma regra de agrupamento, anotar os requisitos explícitos, o material disponível e o que ainda precisaria ser esclarecido. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro dos requisitos e materiais identificados antes de uma tarefa de aprendizagem, com campo separado para condições incertas.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "zimmerman-srl-antecipacao",
+      "method": "observacao",
+      "source": "panadero-revisao-srl-2017-zimmerman",
+      "limitation": "Leitura de requisitos e disponibilidade não medem aprendizagem realizada nem habilidade.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "zimmerman-srl-analisar-tarefa",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Identificar requisitos antes de uma tarefa de aprendizagem». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Para aprender a ordenar fichas, a cena oferece exemplos, mas não fornece a regra completa. Que requisito aparece na descrição?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual recurso já está disponível para a personagem e que informação ela precisaria buscar?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "O que continua em aberto antes de começar?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_resultado_e_explicacao_na_aprendizagem",
+      "title": "Distinguir resultado e explicação numa tarefa de aprendizagem",
+      "instruction": "Num exemplo de tarefa com dificuldade observada, distinguir o resultado, a explicação atribuída pela personagem e a informação que poderia alterar essa interpretação. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro separado do resultado conhecido, da explicação que a pessoa lhe atribui e do indício que apresenta a favor ou contra.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "zimmerman-srl-autorreflexao",
+      "method": "reflexao",
+      "source": "panadero-revisao-srl-2017-zimmerman",
+      "limitation": "Atribuição e evidência de causa são diferentes. Hipóteses concorrentes podem permanecer abertas.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs177-explicacao-posterior-e-evidencia-citada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "zimmerman-srl-atribuir-resultado",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir resultado e explicação numa tarefa de aprendizagem». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Um exemplo fictício relata que a personagem completou três agrupamentos, mas deixou um em aberto. Que resultado foi observado na cena?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Qual explicação a personagem poderia propor e que pista a apoia?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que outra interpretação ou informação permanece possível?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "ordenar_releitura_e_tentativa_de_lembrar",
+      "title": "Ordenar releitura e tentativa de lembrar",
+      "instruction": "Em situação fictícia de estudar rótulos, anotar se houve nova leitura antes de tentar lembrar, sua duração aproximada se conhecida e se havia acesso ao material na consulta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de uma segunda exposição a um mesmo material e da ordem em que ela ocorreu em relação a uma tentativa de recuperação.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "rk-pratica-memoria",
+      "method": "observacao",
+      "source": "roediger-karpicke-2006",
+      "limitation": "Reexposição, tempo de estudo e recuperação têm registros próprios. Um relato isolado não estima o efeito do reestudo.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs177-nova-exposicao-registrada-antes-de-consulta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "rk-reestudo",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Ordenar releitura e tentativa de lembrar». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Uma cena descreve leitura inicial de três rótulos, nova leitura e tentativa de lembrar. Que fase ocorre primeiro?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que material podia ser consultado na segunda leitura e durante a tentativa de lembrar?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual duração ou condição não está disponível no relato?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "descrever_cuidado_reciproco_em_cena_neutra",
+      "title": "Descrever cuidado em duas direções numa cena fictícia",
+      "instruction": "Em uma cena inventada de cooperação, separar gestos prestados e recebidos, indicando o que não foi descrito em cada direção. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de gestos de cuidado que uma narrativa fictícia atribui a duas pessoas em direções recíprocas.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "via-forcas",
+      "method": "reflexao",
+      "source": "via-classificacao-2004",
+      "limitation": "Reciprocidade narrada, satisfação com o vínculo e traço pessoal são informações distintas.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs177-cuidado-reciproco-identificado-em-dois-sentidos",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "via24-amor",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever cuidado em duas direções numa cena fictícia». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em cena inventada, uma personagem ajuda a outra a encontrar fichas, e a segunda ajuda a primeira a guardá-las. Que tipo de relação foi descrito?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que gesto aparece de cada lado e como ele foi recebido, se isso estiver visível no cenário?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Que aspecto da relação fica indeterminado?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "propor_duas_solucoes_para_um_requisito",
+      "title": "Propor duas soluções para preservar um requisito",
+      "instruction": "Em cenário fictício de distinguir grupos de fichas sem etiquetas, propor duas estratégias e registrar qual função elas precisariam preservar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de duas soluções descritas para o mesmo problema e do critério funcional com que seriam comparadas.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "sses-abertura",
+      "method": "reflexao",
+      "source": "ocde-sses-2023",
+      "limitation": "Número de alternativas e adequação ao requisito não estimam criatividade como disposição.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sses-criatividade",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Propor duas soluções para preservar um requisito». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Num cenário original, duas pessoas precisam separar fichas, mas faltam etiquetas. Qual resultado precisa manter-se possível?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que duas alternativas diferentes poderiam responder ao mesmo requisito?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "Qual critério seria importante verificar em ambas?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
+    },
+    {
+      "id": "examinar_delegacao_e_retorno_em_colaboracao",
+      "title": "Examinar uma delegação e o retorno esperado",
+      "instruction": "Em exemplo de guardar fichas em dupla, indicar que parte da ação é delegada, o fundamento declarado e como seria possível conferir o resultado. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "purpose": "Registro de uma decisão de delegar uma ação numa colaboração e da condição que permitiria conferir o retorno mais tarde.",
+      "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+      "edition": "1.0.0",
+      "scope": "sses-colaboracao",
+      "method": "reflexao",
+      "source": "ocde-sses-2023",
+      "limitation": "Delegar uma ação não demonstra confiança estável nem capacidade da outra pessoa.",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs177-acao-delegada-e-condicao-de-retorno-declarada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "sses-confianca",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Examinar uma delegação e o retorno esperado». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em situação inventada de trabalho em dupla, o grupo precisa guardar fichas em dois locais. Que parte da tarefa uma pessoa poderia delegar?",
+          "observable": "Contexto ou condição declarada"
+        },
+        {
+          "prompt": "Que registro ou observação permitiria saber como essa parte foi realizada?",
+          "observable": "Referente ou resultado descritivo"
+        },
+        {
+          "prompt": "O que deve ficar em aberto até haver algum retorno?",
+          "observable": "Informação adicional ou limitação"
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.91.0",
+  "version": "1.92.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -26941,6 +26941,276 @@
             {
               "id": "qualificar",
               "prompt": "O que precisaria saber para comparar a qualidade das escolhas?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "identificar_requisitos_de_tarefa_antes_de_aprender",
+      "title": "Identificar requisitos antes de uma tarefa de aprendizagem",
+      "instruction": "Em um exemplo neutro de aprender uma regra de agrupamento, anotar os requisitos explícitos, o material disponível e o que ainda precisaria ser esclarecido. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "zimmerman-srl-antecipacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro dos requisitos e materiais identificados antes de uma tarefa de aprendizagem, com campo separado para condições incertas.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Leitura de requisitos e disponibilidade não medem aprendizagem realizada nem habilidade.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Identificar requisitos antes de uma tarefa de aprendizagem». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa, revisão 1. Fonte panadero-revisao-srl-2017-zimmerman. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Para aprender a ordenar fichas, a cena oferece exemplos, mas não fornece a regra completa. Que requisito aparece na descrição?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual recurso já está disponível para a personagem e que informação ela precisaria buscar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que continua em aberto antes de começar?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "distinguir_resultado_e_explicacao_na_aprendizagem",
+      "title": "Distinguir resultado e explicação numa tarefa de aprendizagem",
+      "instruction": "Num exemplo de tarefa com dificuldade observada, distinguir o resultado, a explicação atribuída pela personagem e a informação que poderia alterar essa interpretação. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "zimmerman-srl-autorreflexao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro separado do resultado conhecido, da explicação que a pessoa lhe atribui e do indício que apresenta a favor ou contra.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Atribuição e evidência de causa são diferentes. Hipóteses concorrentes podem permanecer abertas.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Distinguir resultado e explicação numa tarefa de aprendizagem». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs177-explicacao-posterior-e-evidencia-citada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs177-explicacao-posterior-e-evidencia-citada, revisão 1. Fonte panadero-revisao-srl-2017-zimmerman. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Um exemplo fictício relata que a personagem completou três agrupamentos, mas deixou um em aberto. Que resultado foi observado na cena?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Qual explicação a personagem poderia propor e que pista a apoia?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outra interpretação ou informação permanece possível?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "ordenar_releitura_e_tentativa_de_lembrar",
+      "title": "Ordenar releitura e tentativa de lembrar",
+      "instruction": "Em situação fictícia de estudar rótulos, anotar se houve nova leitura antes de tentar lembrar, sua duração aproximada se conhecida e se havia acesso ao material na consulta. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "rk-pratica-memoria",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma segunda exposição a um mesmo material e da ordem em que ela ocorreu em relação a uma tentativa de recuperação.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Reexposição, tempo de estudo e recuperação têm registros próprios. Um relato isolado não estima o efeito do reestudo.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Ordenar releitura e tentativa de lembrar». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs177-nova-exposicao-registrada-antes-de-consulta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs177-nova-exposicao-registrada-antes-de-consulta, revisão 1. Fonte roediger-karpicke-2006. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Uma cena descreve leitura inicial de três rótulos, nova leitura e tentativa de lembrar. Que fase ocorre primeiro?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que material podia ser consultado na segunda leitura e durante a tentativa de lembrar?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual duração ou condição não está disponível no relato?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "descrever_cuidado_reciproco_em_cena_neutra",
+      "title": "Descrever cuidado em duas direções numa cena fictícia",
+      "instruction": "Em uma cena inventada de cooperação, separar gestos prestados e recebidos, indicando o que não foi descrito em cada direção. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "via-forcas",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de gestos de cuidado que uma narrativa fictícia atribui a duas pessoas em direções recíprocas.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Reciprocidade narrada, satisfação com o vínculo e traço pessoal são informações distintas.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Descrever cuidado em duas direções numa cena fictícia». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs177-cuidado-reciproco-identificado-em-dois-sentidos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs177-cuidado-reciproco-identificado-em-dois-sentidos, revisão 1. Fonte via-classificacao-2004. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em cena inventada, uma personagem ajuda a outra a encontrar fichas, e a segunda ajuda a primeira a guardá-las. Que tipo de relação foi descrito?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que gesto aparece de cada lado e como ele foi recebido, se isso estiver visível no cenário?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que aspecto da relação fica indeterminado?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "propor_duas_solucoes_para_um_requisito",
+      "title": "Propor duas soluções para preservar um requisito",
+      "instruction": "Em cenário fictício de distinguir grupos de fichas sem etiquetas, propor duas estratégias e registrar qual função elas precisariam preservar. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sses-abertura",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de duas soluções descritas para o mesmo problema e do critério funcional com que seriam comparadas.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Número de alternativas e adequação ao requisito não estimam criatividade como disposição.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Propor duas soluções para preservar um requisito». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Num cenário original, duas pessoas precisam separar fichas, mas faltam etiquetas. Qual resultado precisa manter-se possível?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que duas alternativas diferentes poderiam responder ao mesmo requisito?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Qual critério seria importante verificar em ambas?",
+              "observable": "Informação adicional ou limitação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 14,
+      "id": "examinar_delegacao_e_retorno_em_colaboracao",
+      "title": "Examinar uma delegação e o retorno esperado",
+      "instruction": "Em exemplo de guardar fichas em dupla, indicar que parte da ação é delegada, o fundamento declarado e como seria possível conferir o resultado. Você pode omitir uma resposta ou registrar informação insuficiente.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "sses-colaboracao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registro de uma decisão de delegar uma ação numa colaboração e da condição que permitiria conferir o retorno mais tarde.",
+        "completion": "Guardar os campos voluntários e indicar o que permaneceu indeterminado.",
+        "limitation": "Delegar uma ação não demonstra confiança estável nem capacidade da outra pessoa.",
+        "consent": "Autorizo guardar no laboratório local cifrado as respostas voluntárias a «Examinar uma delegação e o retorno esperado». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs177-acao-delegada-e-condicao-de-retorno-declarada",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs177-acao-delegada-e-condicao-de-retorno-declarada, revisão 1. Fonte ocde-sses-2023. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Em situação inventada de trabalho em dupla, o grupo precisa guardar fichas em dois locais. Que parte da tarefa uma pessoa poderia delegar?",
+              "observable": "Contexto ou condição declarada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que registro ou observação permitiria saber como essa parte foi realizada?",
+              "observable": "Referente ou resultado descritivo"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "O que deve ficar em aberto até haver algum retorno?",
               "observable": "Informação adicional ou limitação"
             }
           ]

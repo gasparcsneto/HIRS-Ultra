@@ -2911,6 +2911,16 @@ class OntologyExpansionTest(unittest.TestCase):
             {"hexaco-official-facets", "gutierrez-zotes-tci-r-2015", "ryan-deci-2000", "mdmq-br-2017"},
         )
 
+    def test_learning_and_participation_observations_keep_time_and_action_distinct(self):
+        self.assert_new_direct_observations(
+            "ontology-learning-participation-reflection-batch.json",
+            "hio-observaveis-de-aprendizagem-participacao-e-reflexao.tsv", 18,
+            {"macro-07", "macro-08", "macro-09", "macro-18", "macro-29", "macro-31", "macro-35", "macro-45"},
+            {"ocde-sses-2023", "oms-cif-lista-2-1a", "panadero-revisao-srl-2017-zimmerman",
+             "roediger-karpicke-2006", "schindler-emocoes-esteticas-2017", "sutton-barto-2018",
+             "via-classificacao-2004", "whoqol-dominios"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")

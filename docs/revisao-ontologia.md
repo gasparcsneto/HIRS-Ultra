@@ -1172,3 +1172,17 @@ os exemplos dispensam itens de instrumentos, chaves e classificações.
 As respostas não permitem estimar escores, classificar necessidades
 psicológicas ou atribuir um traço persistente. HEXACO, TCI-R e MDMQ
 preservam a situação de aplicação registrada no SIRE.
+
+### Atlas 0.177.0. Aprendizagem e participação situada
+
+Dezoito indicadores originais acrescentam uma forma de registro a
+referentes de oito macrodomínios. O recorte de aprendizagem explicita
+a sequência entre requisitos, meta, ação, retorno e explicação
+atribuída. Na participação, os campos guardam condições de uso,
+delegação, cuidado prestado ou recebido e informações ainda ausentes.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-aprendizagem-participacao-e-reflexao.tsv)
+
+Seis roteiros usam situações fictícias e a família guiada existente.
+Os participantes podem omitir campos e deixar hipóteses em aberto.
+Os exemplos não aplicam os instrumentos SSES, VIA ou WHOQOL, não medem
+acesso real e não identificam um mecanismo a partir de um episódio.
