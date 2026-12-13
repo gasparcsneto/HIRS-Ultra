@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 630)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 566)
+        self.assertEqual(len({row["id"] for row in protocols}), 645)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 581)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 298, 3: 182, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 313, 3: 182, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -327,6 +327,21 @@ class CatalogTest(unittest.TestCase):
             "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas",
             "hirs178-relacao-explicita-entre-regras-de-estudo",
             "hirs178-estado-do-problema-acao-tentada-e-referencia",
+            "hirs179-evento-apresentado-por-condicao",
+            "hirs179-acao-pedida-e-emitida-em-tentativa",
+            "hirs179-transformacao-criativa-de-arranjo-comum",
+            "hirs179-pista-de-animacidade-explicitada",
+            "hirs179-autoria-atribuida-e-efeito-percebido",
+            "hirs180-preocupacao-expressa-com-situacao-de-outra-pessoa",
+            "hirs180-capacidade-atribuida-e-exigencia-de-tarefa",
+            "hirs180-questao-de-raciocinio-escolhida-para-explorar",
+            "hirs180-oportunidade-e-primeiro-passo-do-plano",
+            "hirs180-partes-executadas-de-atividade-de-preparacao",
+            "hirs181-expectativa-atribuida-e-referencia-normativa",
+            "hirs181-requisito-de-conhecimento-e-preparacao",
+            "hirs181-descricoes-alternativas-de-um-afeto",
+            "hirs181-criterio-para-rever-estrategia-ja-usada",
+            "hirs181-criterio-conferido-para-produto-de-estudo",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",
