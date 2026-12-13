@@ -6441,6 +6441,279 @@
           "observable": "Apoio declarado, incerteza e origem comum possível"
         }
       ]
+    },
+    {
+      "id": "formular_crenca_propria_e_clareza_de_ideia",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Formular uma crença sobre si em uma situação",
+      "scope": "campbell-clareza-autoconceito",
+      "indicator": {
+        "id": "hirs41-clareza-enunciar-crenca-sobre-si",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "campbell-autoconceito-definicao",
+        "version": 1
+      },
+      "source": "campbell-clareza-autoconceito-1996",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha um papel cotidiano e enuncie uma crença sobre si nesse papel, em suas palavras. Pode indicar que ainda não sabe como formulá-la.",
+      "purpose": "Guardar a crença que a pessoa conseguiu enunciar e a clareza que diz perceber na formulação.",
+      "completion": "Manter o papel, a formulação ou sua ausência e a explicação facultativa do que permanece indefinido.",
+      "limitation": "Fluência de escrita, confiança no conteúdo e clareza da formulação podem variar separadamente. A tarefa não mede clareza geral do autoconceito.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Formular uma crença sobre si em uma situação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em qual papel ou situação quer refletir?",
+          "observable": "Papel delimitado em termos gerais"
+        },
+        {
+          "prompt": "Que crença sobre si consegue enunciar nessa situação? Pode registrar que ainda não encontrou uma formulação.",
+          "observable": "Formulação própria ou ausência"
+        },
+        {
+          "prompt": "Em que sentido a ideia lhe parece clara, ambígua ou incompleta? Distingua entendimento da frase e certeza de que ela é verdadeira.",
+          "observable": "Clareza e certeza declaradas em separado"
+        }
+      ]
+    },
+    {
+      "id": "comparar_crenca_propria_em_duas_datas",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "title": "Comparar uma crença sobre si em duas datas",
+      "scope": "campbell-clareza-autoconceito",
+      "indicator": {
+        "id": "hirs41-continuidade-crenca-em-dois-momentos",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "campbell-autoconceito-estabilidade",
+        "version": 1
+      },
+      "source": "campbell-clareza-autoconceito-1996",
+      "method": "reflexao",
+      "instruction": "Se quiser, use dois registros próprios sobre o mesmo papel, feitos em datas diferentes. Se um faltar, você pode comparar com a lembrança e indicar que foi reconstruída.",
+      "purpose": "Descrever continuidade, mudança ou impossibilidade de cotejar duas formulações sobre si, preservando datas e tipo de fonte.",
+      "completion": "Guardar os dois momentos, a origem de cada formulação e o aspecto comparável ou a razão para suspender o cotejo.",
+      "limitation": "Registros de papéis diferentes podem não ser comparáveis. Recordar uma crença passada a partir de hoje não substitui um registro anterior independente.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Comparar uma crença sobre si em duas datas». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual papel ou situação está em foco? Que duas datas e tipos de fonte estão disponíveis?",
+          "observable": "Dois tempos e origens declaradas"
+        },
+        {
+          "prompt": "Qual formulação associou a cada data? Indique se alguma é apenas lembrada e se o contexto era semelhante.",
+          "observable": "Duas formulações com contexto e origem"
+        },
+        {
+          "prompt": "O significado se manteve, mudou ou não é possível comparar? Indique se retomou material do mesmo episódio em outro roteiro.",
+          "observable": "Continuidade, mudança ou abstenção declaradas"
+        }
+      ]
+    },
+    {
+      "id": "situar_a_referencia_usada_para_comparar_habilidade",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_identidade",
+        "edition": "1.0.0"
+      },
+      "title": "Situar a referência usada para comparar uma habilidade",
+      "scope": "festinger-criterios-comparacao-social",
+      "indicator": {
+        "id": "hirs41-comparar-habilidade-percebida-referencia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "festinger-avaliacao-habilidade",
+        "version": 1
+      },
+      "source": "festinger-comparacao-social-1954",
+      "method": "reflexao",
+      "instruction": "Escolha, se desejar, uma tarefa simples em que usou uma referência percebida em outra pessoa para avaliar o que você conseguiria fazer. Evite nomes, resultados identificáveis ou material de terceiros.",
+      "purpose": "Distinguir referência percebida, comparabilidade das condições e juízo que a pessoa fez sobre a própria habilidade.",
+      "completion": "Guardar tarefa, referência geral, diferenças de condição e avaliação ou incerteza declaradas.",
+      "limitation": "A referência pode ser seletiva, indireta ou envolver condições desiguais. O registro não permite classificar capacidades pessoais.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Situar a referência usada para comparar uma habilidade». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual tarefa você avaliava e que referência percebeu em termos gerais?",
+          "observable": "Tarefa e parâmetro percebido"
+        },
+        {
+          "prompt": "Que condições eram semelhantes e quais eram diferentes, como tempo ou prática? Pode dizer que não tem informação suficiente.",
+          "observable": "Condições e possíveis diferenças"
+        },
+        {
+          "prompt": "O que essa comparação mudou, se algo, na avaliação que fez? Indique o que só supôs sobre a referência.",
+          "observable": "Juízo próprio e informação incerta"
+        }
+      ]
+    },
+    {
+      "id": "identificar_referencia_ao_reexaminar_opiniao",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Identificar a referência ao reexaminar uma opinião",
+      "scope": "festinger-criterios-comparacao-social",
+      "indicator": {
+        "id": "hirs41-comparar-opiniao-referencia",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "festinger-avaliacao-opiniao",
+        "version": 1
+      },
+      "source": "festinger-comparacao-social-1954",
+      "method": "reflexao",
+      "instruction": "Escolha um tema cotidiano de baixo risco em que tenha considerado uma opinião percebida em outra pessoa ou grupo. Registre suas próprias palavras, sem identificar terceiros.",
+      "purpose": "Distinguir a posição inicial, a referência percebida e eventual manutenção, revisão ou incerteza da própria opinião.",
+      "completion": "Guardar o tema, a referência descrita de modo geral e a direção do reexame declarada.",
+      "limitation": "Ter considerado outra opinião não estabelece influência causal, concordância real das pessoas ou correção da própria posição.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Identificar a referência ao reexaminar uma opinião». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual era sua posição inicial sobre o tema? Pode dizer que ainda estava indeciso.",
+          "observable": "Posição própria inicial"
+        },
+        {
+          "prompt": "Que referência percebeu e como teve acesso a ela? Evite nomes e citações.",
+          "observable": "Opinião percebida e tipo de acesso"
+        },
+        {
+          "prompt": "Manteve, revisou ou suspendeu a posição? Separe a consideração da referência de outros motivos.",
+          "observable": "Resultado e motivos declarados em separado"
+        }
+      ]
+    },
+    {
+      "id": "registrar_aspecto_interno_ao_qual_atentou",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Registrar um aspecto interno ao qual prestou atenção",
+      "scope": "fenigstein-autoconsciencia",
+      "indicator": {
+        "id": "hirs39-autofoco-interno-ocasiao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "fenigstein-autoconsciencia-privada",
+        "version": 1
+      },
+      "source": "fenigstein-autoconsciencia-1975",
+      "method": "reflexao",
+      "instruction": "Se desejar, escolha uma ocasião cotidiana e indique se prestou atenção a algo de sua própria experiência, como um pensamento, sensação ou emoção. Pode marcar ausência ou dúvida.",
+      "purpose": "Distinguir o aspecto interno que a pessoa notou, o ponto do episódio e o que passou a interpretar depois.",
+      "completion": "Guardar contexto, foco interno facultativo e momento em que percebeu ou reconstruiu o foco.",
+      "limitation": "A lembrança do foco pode mudar. A atividade documenta uma ocasião sem medir a propensão geral à autoconsciência.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Registrar um aspecto interno ao qual prestou atenção». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que situação simples estava ocorrendo? Use descrição breve.",
+          "observable": "Contexto delimitado"
+        },
+        {
+          "prompt": "Que aspecto de sua experiência percebeu estar em foco naquele momento, se algum?",
+          "observable": "Aspecto interno declarado ou ausência"
+        },
+        {
+          "prompt": "Notou o foco na ocasião ou ao revê-la? Indique se usou o episódio em outro roteiro.",
+          "observable": "Origem temporal e dependência possível"
+        }
+      ]
+    },
+    {
+      "id": "situar_dificuldade_e_outros_aspectos_da_ocasiao",
+      "edition": "1.0.0",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "title": "Situar uma dificuldade entre outros aspectos da ocasião",
+      "scope": "neff-autocompaixao-componentes",
+      "indicator": {
+        "id": "hirs42-experiencia-dificil-e-contexto-mais-amplo",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "neff-consciencia-equilibrada",
+        "version": 1
+      },
+      "source": "neff-autocompaixao-teoria-2003",
+      "method": "reflexao",
+      "instruction": "Se quiser, escolha uma dificuldade leve e cotidiana, como precisar recomeçar uma tarefa simples. Pode pular o relato ou manter detalhes em aberto.",
+      "purpose": "Registrar a dificuldade e os demais aspectos da situação que a pessoa conseguiu distinguir na própria experiência.",
+      "completion": "Guardar a dificuldade delimitada, uma condição contextual ou sua ausência e a origem da percepção.",
+      "limitation": "Considerar outros aspectos da ocasião não estabelece regulação eficaz, autocompaixão habitual ou necessidade de avaliação clínica.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Situar uma dificuldade entre outros aspectos da ocasião». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que dificuldade cotidiana você percebeu e em qual contexto?",
+          "observable": "Dificuldade e ocasião descritas"
+        },
+        {
+          "prompt": "Que outros acontecimentos ou condições distinguiu nessa mesma ocasião? Pode indicar que só percebeu a dificuldade.",
+          "observable": "Aspectos do contexto ou ausência declarada"
+        },
+        {
+          "prompt": "Percebeu esses aspectos naquele momento ou ao refletir depois? Pode deixar parte da resposta em aberto.",
+          "observable": "Origem temporal e lacunas de recordação"
+        }
+      ]
+    },
+    {
+      "id": "narrar_uma_ligacao_interpessoal_em_episodio",
+      "edition": "1.0.0",
+      "template": {
+        "id": "entrevista_identidade",
+        "edition": "1.0.0"
+      },
+      "title": "Narrar uma ligação interpessoal em um episódio",
+      "scope": "narrativa-identidade",
+      "indicator": {
+        "id": "hirs35-relato-ligacao-narrativa-propria",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "narrativa-identidade-comunhao",
+        "version": 1
+      },
+      "source": "mcadams-mclean-2013",
+      "method": "reflexao",
+      "instruction": "Se desejar, escreva em suas palavras sobre um episódio cotidiano de participação, vínculo ou cuidado que tenha sentido para você. Retire nomes, falas e outros detalhes identificáveis.",
+      "purpose": "Separar o acontecimento narrado e a ligação ou o cuidado que a pessoa associa ao episódio.",
+      "completion": "Guardar somente narrativa própria autorizada, significado atribuído e menção de lacunas ou outros relatos da mesma ocasião.",
+      "limitation": "A narrativa expressa a perspectiva de quem descreve. Ela não confirma como outras pessoas perceberam a ligação ou um padrão habitual.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário da atividade «Narrar uma ligação interpessoal em um episódio». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que episódio quer narrar e como você participou? Use papéis gerais para situar as pessoas.",
+          "observable": "Episódio narrado e participação referida"
+        },
+        {
+          "prompt": "A que aspecto ligou participação, vínculo ou cuidado, se houver? Separe o que aconteceu do significado que atribui.",
+          "observable": "Acontecimento e interpretação narrativa"
+        },
+        {
+          "prompt": "Recordou a experiência hoje ou usou um relato anterior? Pode indicar o que está incerto ou já foi narrado.",
+          "observable": "Origem temporal e possível procedência comum"
+        }
+      ]
     }
   ]
 }

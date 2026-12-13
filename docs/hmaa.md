@@ -899,3 +899,24 @@ ocasião podem ter procedência comum. A comparabilidade longitudinal,
 a eficácia das estratégias e a validade psicométrica permanecem
 questões empíricas.
 [Pintrich segundo Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422)
+
+### Autodescrição, comparação e vínculo
+
+Sete roteiros acrescentam registros sobre a formulação de crenças
+sobre si, sua descrição em duas datas, as referências usadas na
+comparação de habilidades e opiniões, o foco interno, a percepção
+contextual de uma dificuldade leve e o vínculo em um relato
+autobiográfico. O roteiro com duas datas pede a procedência de cada
+formulação e permite suspender o cotejo por diferença de contexto
+ou falta de registros.
+
+Os roteiros de comparação distinguem a informação percebida no
+referente, as condições e a interpretação própria. A participação
+é voluntária e a redação evita identificar outras pessoas. As
+observações permanecem situadas, com consentimento próprio e sem
+pontuação psicométrica.
+[Campbell et al.](https://doi.org/10.1037/0022-3514.70.1.141) ·
+[Festinger](https://doi.org/10.1177/001872675400700202) ·
+[Fenigstein et al.](https://doi.org/10.1037/h0076760) ·
+[Neff](https://doi.org/10.1080/15298860309032) ·
+[McAdams e McLean](https://doi.org/10.1177/0963721413475622)

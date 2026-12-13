@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 306)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 260)
+        self.assertEqual(len({row["id"] for row in protocols}), 313)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 267)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 129, 3: 98, 4: 31, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 133, 3: 100, 4: 32, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -300,6 +300,10 @@ class CatalogTest(unittest.TestCase):
             "hirs119-foco-do-interesse-declarado-antes-do-estudo", "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario",
             "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo", "hirs119-afeto-depois-do-encerramento-com-desfecho-referido",
             "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo",
+            "hirs41-clareza-enunciar-crenca-sobre-si", "hirs41-continuidade-crenca-em-dois-momentos",
+            "hirs41-comparar-habilidade-percebida-referencia", "hirs41-comparar-opiniao-referencia",
+            "hirs39-autofoco-interno-ocasiao", "hirs42-experiencia-dificil-e-contexto-mais-amplo",
+            "hirs35-relato-ligacao-narrativa-propria",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
