@@ -1,5 +1,5 @@
 {
-  "version": "1.59.0",
+  "version": "1.60.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -19643,6 +19643,141 @@
               "id": "qualificar",
               "prompt": "Houve descanso, apoio ou outra mudança? O que não é possível situar no tempo?",
               "observable": "Condições concomitantes e informação ausente"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "descrever_ordem_de_busca_com_limite",
+      "title": "Descrever a ordem de busca sob um limite",
+      "instruction": "Imagine que você quer localizar um livro entre quatro estantes. Pode examinar duas. Uma tem etiquetas por autor, duas têm etiquetas por assunto e uma não tem etiquetas. Você lembra o autor e o tema.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-inferencia-e-solucao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar quais opções seriam examinadas primeiro e que pista orienta a busca.",
+        "completion": "Guardar a ordem de exame, a regra declarada e o critério para parar.",
+        "limitation": "O relato pode reconstruir razões posteriormente. A ordem de busca não estima eficiência geral ou estilo fixo.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever a ordem de busca sob um limite». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs144-ordem-de-exame-em-busca-com-limite",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de testar_regra_com_caso_proprio, edição 1.0.0. Indicador hirs144-ordem-de-exame-em-busca-com-limite, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que estante examinaria primeiro? Qual informação usaria?",
+              "observable": "Primeira opção e pista"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que segunda opção escolheria se o livro não estivesse lá? O que orientou a escolha?",
+              "observable": "Segunda opção e condição"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que situação pararia? O que permaneceria em aberto?",
+              "observable": "Critério de parada e lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "considerar_referentes_de_expressao_original",
+      "title": "Examinar possíveis referentes de uma expressão",
+      "instruction": "Leia a passagem original. O mapa ficou ao lado do folheto. Ele tinha uma rota marcada. Considere o referente de ele com base somente nessas duas frases.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Identificar referentes possíveis e a informação que resolveria a ambiguidade.",
+        "completion": "Guardar a interpretação proposta, uma alternativa e a pista relevante.",
+        "limitation": "Mais de um referente pode ser gramaticalmente admissível. A justificativa permanece junto do resultado.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Examinar possíveis referentes de uma expressão». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs144-referente-atribuido-a-segunda-expressao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs144-referente-atribuido-a-segunda-expressao, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "A que pode se referir a palavra ele nesse trecho?",
+              "observable": "Referente considerado"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Há outro referente possível? Que parte do trecho permite ou limita essa leitura?",
+              "observable": "Outra opção e pista da passagem"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que frase seguinte reduziria a dúvida? Você pode manter mais de uma leitura em aberto.",
+              "observable": "Contexto esclarecedor e indeterminação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 21,
+      "id": "comparar_ordem_de_esboco_e_texto_proprio",
+      "title": "Comparar um esboço com o texto organizado",
+      "instruction": "Escolha uma explicação breve de autoria própria, por exemplo, instruções para organizar materiais de leitura. Guarde um esboço de até três partes e depois descreva a ordem em que decidiu escrever. Pode omitir o texto completo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir ordem planejada, ordem produzida e ocasião de mudança.",
+        "completion": "Guardar esboço, sequência produzida e motivo declarado de mudança ou manutenção.",
+        "limitation": "Plano retrospectivo, versão intermediária e versão concluída têm procedência distinta. A ordem não pontua coerência discursiva.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Comparar um esboço com o texto organizado». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs144-ordem-planejada-e-ordem-expressa-de-segmentos",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrevista_sequencia, edição 1.0.0. Indicador hirs144-ordem-planejada-e-ordem-expressa-de-segmentos, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que partes você previu antes de escrever e em que ordem?",
+              "observable": "Esboço e ordem prevista"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que partes apareceram no texto organizado, e em que ordem?",
+              "observable": "Sequência produzida"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Se mudou alguma parte, por quê? Indique quando não for possível lembrar a ordem inicial.",
+              "observable": "Mudança declarada e lacuna"
             }
           ]
         }

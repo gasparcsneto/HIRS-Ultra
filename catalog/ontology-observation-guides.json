@@ -1,6 +1,6 @@
 {
-  "version": "1.49.0",
-  "ontology_release": "0.143.0",
+  "version": "1.50.0",
+  "ontology_release": "0.144.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7135,6 +7135,84 @@
       "context": "Ocasião de baixo risco com desfecho observável, como conclusão de uma tarefa simples.",
       "window": "Antes e depois da informação do desfecho ou lembrança retrospectiva rotulada.",
       "limitation": "Expectativa favorável pode refletir pistas disponíveis e objetivos. A comparação isolada não estima estilo disposicional ou calibração probabilística."
+    },
+    "hirs144-reconhecimento-de-alternativa-nao-exposta": {
+      "method": "Comparação planejada entre exposições originais e alternativas inéditas.",
+      "context": "Estímulos neutros com registro verificável de quais apareceram.",
+      "window": "Um conjunto original e sua etapa subsequente de reconhecimento.",
+      "limitation": "A resposta pode refletir critério de decisão, familiaridade ou erro de fonte. O desenho não testa lembranças autobiográficas."
+    },
+    "hirs144-intrusao-de-material-anterior-na-recordacao": {
+      "method": "Desenho candidato de memória com ordem especificada.",
+      "context": "Listas originais semanticamente controladas e instruções constantes.",
+      "window": "Exposição anterior, material-alvo recente e etapa de recuperação.",
+      "limitation": "Sem a condição de comparação, a intrusão não identifica interferência proativa. Ordem e familiaridade mudam a resposta."
+    },
+    "hirs144-recordacao-apos-material-posterior": {
+      "method": "Desenho candidato com intervalo pareado e ordem contrabalanceada.",
+      "context": "Materiais autorais de extensão e dificuldade comparáveis.",
+      "window": "Exposição inicial, intervalo declarado e recuperação do material inicial.",
+      "limitation": "Duração, fadiga e aprendizado durante o intervalo influenciam o resultado. A direção do contraste depende da ordem verificada."
+    },
+    "hirs144-transferencia-de-regularidade-e-regra-declarada": {
+      "method": "Desenho candidato de aprendizagem e verificação separada da explicitação.",
+      "context": "Padrões originais com controle de frequência, estratégias e exposição igualada.",
+      "window": "Da exposição à primeira transferência antes de explicações do pesquisador.",
+      "limitation": "Ausência de explicação verbal pode vir da pergunta ou da linguagem. Ganho de desempenho isolado não demonstra aprendizagem implícita."
+    },
+    "hirs144-classificacao-de-variante-e-exemplares": {
+      "method": "Desenho candidato de categorização com materiais originais.",
+      "context": "Exemplares e combinações controladas quanto a frequência e semelhança.",
+      "window": "Após exposição da categoria, antes de retorno corretivo.",
+      "limitation": "Classificação pode decorrer de exemplares lembrados, de regra explícita ou de tendência central. Os mecanismos exigem modelos comparativos."
+    },
+    "hirs144-ordem-de-exame-em-busca-com-limite": {
+      "method": "Descrição do percurso em problema autoral e delimitado.",
+      "context": "Problema fictício com vários caminhos e critério de suficiência claro.",
+      "window": "Uma busca desde a primeira alternativa até o encerramento.",
+      "limitation": "O relato pode reconstruir razões posteriormente. A ordem de busca não estima eficiência geral ou estilo fixo."
+    },
+    "hirs144-correspondencia-entre-relacoes-de-cenarios": {
+      "method": "Resposta construída a dois cenários fictícios.",
+      "context": "Cenários com estrutura indicada e semelhança superficial separada.",
+      "window": "Uma comparação entre pares autorais, com justificativa na mesma sessão.",
+      "limitation": "Conhecimento dos cenários e sua formulação influenciam a resposta. A observação não é uma medida de raciocínio geral."
+    },
+    "hirs144-propriedade-composta-e-elementos-de-origem": {
+      "method": "Descrição de produção autoral e de sua composição.",
+      "context": "Problema criativo breve com dois elementos iniciais declarados.",
+      "window": "Uma transformação entre os elementos iniciais e a proposta.",
+      "limitation": "O relato caracteriza a composição apresentada. Originalidade comparativa e reconhecimento social ficam fora do desenho."
+    },
+    "hirs144-resposta-a-rotacao-e-reflexao-de-padrao": {
+      "method": "Desenho candidato de comparação visual e geometrias autorais.",
+      "context": "Contornos com simetria e legibilidade verificadas, apresentados em condições iguais.",
+      "window": "Uma exposição e uma decisão por tentativa.",
+      "limitation": "Estratégias de contagem e reconhecimento de partes podem produzir a mesma resposta. Latência depende do dispositivo e da estratégia."
+    },
+    "hirs144-referente-atribuido-a-segunda-expressao": {
+      "method": "Roteiro de compreensão em português brasileiro com passagens autorais.",
+      "context": "Texto curto com referentes declarados e ambiguidade possível.",
+      "window": "Uma leitura e uma decisão por expressão.",
+      "limitation": "Mais de um referente pode ser gramaticalmente admissível. A justificativa permanece junto do resultado."
+    },
+    "hirs144-papel-expresso-em-frase-propria": {
+      "method": "Produção breve de texto e descrição da relação pretendida.",
+      "context": "Cena fictícia simples sem necessidade de registrar nomes reais.",
+      "window": "Uma frase ou revisão indicada pelo autor do relato.",
+      "limitation": "Há construções válidas com elementos implícitos. Revisões refletem escolha expressiva ou interpretação da instrução."
+    },
+    "hirs144-ordem-planejada-e-ordem-expressa-de-segmentos": {
+      "method": "Comparação descritiva de esquema e artefato de autoria própria.",
+      "context": "Texto curto ou esboço de apresentação que a pessoa escolhe descrever.",
+      "window": "Antes e depois de uma mesma produção, com momento declarado.",
+      "limitation": "Plano retrospectivo, versão intermediária e versão concluída têm procedência distinta. A ordem não pontua coerência discursiva."
+    },
+    "hirs144-relato-de-forma-verbal-do-pensamento": {
+      "method": "Autorrelato voluntário, com alternativa de abstenção.",
+      "context": "Ocasião cotidiana escolhida e concluída, sem solicitação de detalhes íntimos.",
+      "window": "Um momento lembrado, com data de registro separada da ocasião.",
+      "limitation": "A lembrança e o modo de perguntar influenciam o relato. A categoria não identifica frequência habitual de fala interna."
     }
   }
 }

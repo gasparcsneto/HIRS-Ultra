@@ -680,3 +680,21 @@ revisões e a procedência. Abrir um conceito vizinho mantém os
 registros individuais no nó ao qual foram vinculados. Relações
 conceituais ficam fora das contagens de operacionalização direta e
 das regras de reutilização de evidências. [Identidade narrativa](https://doi.org/10.1177/0963721413475622)
+
+### Atlas 0.144.0. Memória, aprendizagem e organização do discurso
+
+O segundo recorte do Cognitive Atlas incorpora 19 características
+candidatas, quatro agrupamentos locais e treze observáveis. A
+interferência proativa e a retroativa têm direções distintas na ordem
+das exposições. O reconhecimento de alternativas inéditas restringe
+a conclusão ao conjunto usado na tarefa. A comparação entre transferência
+e explicitação da regra conserva as duas observações. A escrita e a
+fala preservam etapas distintas de planejamento, produção e interpretação.
+[Proveniência](../catalog/sources/hio-cognitive-atlas-processos-fontes.json) · [Folha de curadoria](../catalog/sources/hio-cognitive-atlas-memoria-linguagem-e-aprendizagem.tsv)
+
+Três novos roteiros situam a busca por alternativas, a atribuição de
+referentes linguísticos e a comparação entre esboço e texto próprio.
+Os componentes de armazenamento fonológico, grafêmico e da leitura
+sublexical permanecem conceitos teóricos no catálogo. Estudos futuros
+requerem desenhos que distingam esses mecanismos de alternativas
+observacionalmente próximas.

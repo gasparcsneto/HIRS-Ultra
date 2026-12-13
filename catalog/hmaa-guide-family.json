@@ -11706,6 +11706,123 @@
           "observable": "Condições concomitantes e informação ausente"
         }
       ]
+    },
+    {
+      "id": "descrever_ordem_de_busca_com_limite",
+      "title": "Descrever a ordem de busca sob um limite",
+      "instruction": "Imagine que você quer localizar um livro entre quatro estantes. Pode examinar duas. Uma tem etiquetas por autor, duas têm etiquetas por assunto e uma não tem etiquetas. Você lembra o autor e o tema.",
+      "purpose": "Registrar quais opções seriam examinadas primeiro e que pista orienta a busca.",
+      "completion": "Guardar a ordem de exame, a regra declarada e o critério para parar.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-inferencia-e-solucao",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "O relato pode reconstruir razões posteriormente. A ordem de busca não estima eficiência geral ou estilo fixo.",
+      "template": {
+        "id": "testar_regra_com_caso_proprio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs144-ordem-de-exame-em-busca-com-limite",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0a4be",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Descrever a ordem de busca sob um limite». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que estante examinaria primeiro? Qual informação usaria?",
+          "observable": "Primeira opção e pista"
+        },
+        {
+          "prompt": "Que segunda opção escolheria se o livro não estivesse lá? O que orientou a escolha?",
+          "observable": "Segunda opção e condição"
+        },
+        {
+          "prompt": "Em que situação pararia? O que permaneceria em aberto?",
+          "observable": "Critério de parada e lacuna"
+        }
+      ]
+    },
+    {
+      "id": "considerar_referentes_de_expressao_original",
+      "title": "Examinar possíveis referentes de uma expressão",
+      "instruction": "Leia a passagem original. O mapa ficou ao lado do folheto. Ele tinha uma rota marcada. Considere o referente de ele com base somente nessas duas frases.",
+      "purpose": "Identificar referentes possíveis e a informação que resolveria a ambiguidade.",
+      "completion": "Guardar a interpretação proposta, uma alternativa e a pista relevante.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Mais de um referente pode ser gramaticalmente admissível. A justificativa permanece junto do resultado.",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs144-referente-atribuido-a-segunda-expressao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d09f1e",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Examinar possíveis referentes de uma expressão». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "A que pode se referir a palavra ele nesse trecho?",
+          "observable": "Referente considerado"
+        },
+        {
+          "prompt": "Há outro referente possível? Que parte do trecho permite ou limita essa leitura?",
+          "observable": "Outra opção e pista da passagem"
+        },
+        {
+          "prompt": "Que frase seguinte reduziria a dúvida? Você pode manter mais de uma leitura em aberto.",
+          "observable": "Contexto esclarecedor e indeterminação"
+        }
+      ]
+    },
+    {
+      "id": "comparar_ordem_de_esboco_e_texto_proprio",
+      "title": "Comparar um esboço com o texto organizado",
+      "instruction": "Escolha uma explicação breve de autoria própria, por exemplo, instruções para organizar materiais de leitura. Guarde um esboço de até três partes e depois descreva a ordem em que decidiu escrever. Pode omitir o texto completo.",
+      "purpose": "Distinguir ordem planejada, ordem produzida e ocasião de mudança.",
+      "completion": "Guardar esboço, sequência produzida e motivo declarado de mudança ou manutenção.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-referentes-e-forma-do-discurso",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Plano retrospectivo, versão intermediária e versão concluída têm procedência distinta. A ordem não pontua coerência discursiva.",
+      "template": {
+        "id": "entrevista_sequencia",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs144-ordem-planejada-e-ordem-expressa-de-segmentos",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0b6e9",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Comparar um esboço com o texto organizado». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que partes você previu antes de escrever e em que ordem?",
+          "observable": "Esboço e ordem prevista"
+        },
+        {
+          "prompt": "Que partes apareceram no texto organizado, e em que ordem?",
+          "observable": "Sequência produzida"
+        },
+        {
+          "prompt": "Se mudou alguma parte, por quê? Indique quando não for possível lembrar a ordem inicial.",
+          "observable": "Mudança declarada e lacuna"
+        }
+      ]
     }
   ]
 }
