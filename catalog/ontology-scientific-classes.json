@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.179.0",
+  "ontology_release": "0.180.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4193,6 +4193,24 @@
     "hirs179-registro-de-substituicao-de-entrada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs179-regra-comunicada-antes-de-responder": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs179-sequencia-de-retomada-de-dificuldade": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs179-transformacao-criativa-de-arranjo-comum": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs179-transformacao-criativa-de-arranjo-comum": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-acao-registrada-em-colaboracao-sem-remuneracao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-baixa-agitacao-declarada-em-momento": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-capacidade-atribuida-e-exigencia-de-tarefa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-contraste-de-reacao-afetiva-entre-fases": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-finalidade-de-regular-afeto-em-contato": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-forma-afavel-em-uma-coordenacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-forma-delicada-de-manifestar-afeto": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-intencao-de-variar-um-arranjo-proprio": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-interesse-social-com-expressao-positiva": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-meta-de-significado-diante-de-tempo-limitado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-meta-informativa-diante-de-tempo-limitado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-oportunidade-e-primeiro-passo-do-plano": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-partes-executadas-de-atividade-de-preparacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-preocupacao-expressa-com-situacao-de-outra-pessoa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-questao-de-raciocinio-escolhida-para-explorar": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-reconhecimento-por-relacao-de-significado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-resposta-apos-pareamento-e-controle": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs180-resposta-exploratoria-a-representacao-sensorial": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -1217,6 +1217,22 @@ continua em revisão e as duas fontes não contam como confirmações
 independentes. Os materiais resultantes são descritivos.
 [Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-papeis-tarefas-e-acoes.tsv)
 
+### Atlas 0.180.0. Preferências situadas, planos e aprendizagem
+
+Dezoito indicadores iniciam a operacionalização de facetas AB5C e BFAS,
+finalidades sociais, planos contingentes, participação ocupacional na CIF
+e contrastes de apresentação no Cognitive Atlas. Os registros distinguem
+capacidade atribuída, interesse declarado e desempenho observado. A
+oportunidade prevista e o primeiro passo formam um plano cuja execução
+requer registro próprio. Os possíveis experimentos de memória distinguem
+relações de significado e pareamento por exposição em desenhos candidatos.
+
+Cinco atividades descritivas reaproveitam a família guiada, cada uma com
+seus vínculos e consentimento. Os contrastes da memória permanecem como
+propostas de desenho com controles explícitos. As versões instrumentais
+continuam sujeitas às verificações de direitos, evidência e finalidade.
+[Folha de curadoria e referências](../catalog/sources/hio-observaveis-de-reconhecimento-e-preferencias.tsv)
+
 Cinco roteiros permitem omitir observações ou indicar informação
 insuficiente. Os exemplos de risco e repouso são fictícios e dispensam
 exposições, sensores, dados de saúde ou formulários PROMIS. As

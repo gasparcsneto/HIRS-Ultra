@@ -2953,6 +2953,15 @@ class OntologyExpansionTest(unittest.TestCase):
              "rose-corruminacao-2002", "turner-laird-cogpo-2012"},
         )
 
+    def test_situated_preferences_and_learning_keep_distinct_referents(self):
+        self.assert_new_direct_observations(
+            "ontology-situated-preferences-and-learning-batch.json",
+            "hio-observaveis-de-reconhecimento-e-preferencias.tsv", 18,
+            {"macro-01", "macro-09", "macro-17", "macro-46"},
+            {"cogatlas-concepts-2026-12-13", "gollwitzer-intencoes-implementacao-1999", "ipip-ab5c-preliminar",
+             "ipip-bfas", "lang-carstensen-horizonte-metas-2002", "oms-cif-capitulo-d8"},
+        )
+
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
         catalog = review.ROOT / "catalog"
         batch = review.load(catalog / "ontology-dpe-extractor-observables-batch.json")
