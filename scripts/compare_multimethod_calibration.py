@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import binomtest, chi2, f, mannwhitneyu, norm, t
+from scipy.stats import binomtest, chi2, f, fligner, mannwhitneyu, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -818,13 +818,19 @@ def target_quality_study(*, include_scale_bound=False, include_empirical=False):
     return result
 
 
-def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
+def paired_variance_shift_study(*, robustness=False, tail_degrees=None, estimate_centers=False):
     """Compare observable and reference-based gates under equal projected noise shifts."""
     if tail_degrees is not None and (not robustness or tail_degrees <= 2):
         raise ValueError("O ensaio de caudas requer variância finita e comparação robusta ativa.")
+    if estimate_centers and not robustness:
+        raise ValueError("A incerteza de centro requer comparação robusta ativa.")
     seeds = {"development": (33013, 33023), "validation": (34019, 34031, 34033, 34039)}
     if robustness:
         seeds = {"development": (37003, 37013), "validation": (38011, 38023, 38039, 38047)}
+    calibration_rows = 0
+    if estimate_centers:
+        seeds = {"development": (41011, 41017), "validation": (42013, 42017, 42019, 42023)}
+        calibration_rows = 32
     audit_sizes = (16, 64, 128)
     covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
     projection, variance = weights(LOADS, covariance)
@@ -837,7 +843,7 @@ def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
 
     def draw(seed):
         baseline, audit, target = [np.random.default_rng(stream) for stream in np.random.SeedSequence(seed).spawn(3)]
-        shape = (REPLICATES, max(audit_sizes))
+        shape = (REPLICATES, max(audit_sizes) + calibration_rows)
         baseline_noise = baseline.multivariate_normal(np.zeros(2), covariance, size=shape)
         reference_baseline = baseline.normal(0, SCALE_REFERENCE_SD, size=shape)
         audit_noise = audit.multivariate_normal(np.zeros(2), covariance, size=shape)
@@ -868,6 +874,25 @@ def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
                             alternative="greater", method="asymptotic")
         return test.pvalue < GATE_ALPHA / 2
 
+    def location_or_scale(candidate, baseline, scale_pvalue):
+        location_pvalue = mannwhitneyu(candidate, baseline, axis=1,
+                                     alternative="two-sided", method="asymptotic").pvalue
+        cutoff = GATE_ALPHA / 4
+        return (location_pvalue < cutoff) | (scale_pvalue < cutoff)
+
+    scenarios = [
+        ("compatible", np.zeros_like(LOADS), 0., False),
+        ("excess_method_specific_noise", differential, 0., False),
+        ("excess_shared_noise", LOADS, 0., False),
+        ("excess_shared_noise_also_in_reference", LOADS, 1., False),
+    ]
+    if estimate_centers:
+        scenarios.extend((
+            ("method_specific_location_shift", differential, 0., True),
+            ("shared_location_shift", LOADS, 0., True),
+            ("shared_location_shift_also_in_reference", LOADS, 1., True),
+        ))
+
     development_thresholds = {}
     results = []
     for phase, phase_seeds in seeds.items():
@@ -875,20 +900,22 @@ def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
             np.concatenate(column) for column in zip(*(draw(seed) for seed in phase_seeds))]
         baseline_difference = baseline @ contrast
         baseline_reference = baseline @ projection - ref_base
+        if estimate_centers:
+            method_center = np.median(baseline_difference[:, :calibration_rows], axis=1, keepdims=True)
+            reference_center = np.median(baseline_reference[:, :calibration_rows], axis=1, keepdims=True)
+            baseline_difference = baseline_difference[:, calibration_rows:]
+            baseline_reference = baseline_reference[:, calibration_rows:]
         target_error = target @ projection
         audit_projection = audit @ projection
         audit_difference = audit @ contrast
         radius = np.full(len(truth), critical * np.sqrt(variance))
-        for mode, direction, reference_shift in (
-            ("compatible", np.zeros_like(LOADS), 0.),
-            ("excess_method_specific_noise", differential, 0.),
-            ("excess_shared_noise", LOADS, 0.),
-            ("excess_shared_noise_also_in_reference", LOADS, 1.),
-        ):
-            delta_difference = shift_audit * (direction @ contrast)
-            delta_estimate = shift_target * (direction @ projection)
-            delta_reference = shift_audit * (direction @ projection - reference_shift)
-            if mode.startswith("excess_shared_noise"):
+        for mode, direction, reference_shift, location_only in scenarios:
+            audit_disturbance = shift_sd if location_only else shift_audit
+            target_disturbance = shift_sd if location_only else shift_target
+            delta_difference = audit_disturbance * (direction @ contrast)
+            delta_estimate = target_disturbance * (direction @ projection)
+            delta_reference = audit_disturbance * (direction @ projection - reference_shift)
+            if np.array_equal(direction, LOADS):
                 np.testing.assert_allclose(delta_difference, 0., atol=1e-12)
             if reference_shift:
                 np.testing.assert_allclose(delta_reference, 0., atol=1e-12)
@@ -915,6 +942,18 @@ def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
                         ("absolute_ranks_with_known_center", absolute_rank_rejection(method_audit, method_base),
                          absolute_rank_rejection(reference_audit, reference_base)),
                     ))
+                if estimate_centers:
+                    method_scale = fligner(method_audit, method_base, axis=1, center="median").pvalue
+                    reference_scale = fligner(reference_audit, reference_base, axis=1, center="median").pvalue
+                    criteria.extend((
+                        ("absolute_ranks_with_independently_estimated_center",
+                         absolute_rank_rejection(method_audit - method_center, method_base - method_center),
+                         absolute_rank_rejection(reference_audit - reference_center, reference_base - reference_center)),
+                        ("median_centered_fligner",
+                         method_scale < GATE_ALPHA / 2, reference_scale < GATE_ALPHA / 2),
+                        ("location_or_fligner_split_alpha", location_or_scale(method_audit, method_base, method_scale),
+                         location_or_scale(reference_audit, reference_base, reference_scale)),
+                    ))
                 for gate, contrast_failed, reference_failed in criteria:
                     rejected = contrast_failed | reference_failed
                     result = dict(
@@ -932,6 +971,8 @@ def paired_variance_shift_study(*, robustness=False, tail_degrees=None):
     if robustness:
         report.update(error_model="gaussian" if tail_degrees is None else "student_t",
                       tail_degrees=tail_degrees, development_thresholds=development_thresholds)
+    if estimate_centers:
+        report.update(independent_center_calibration_pairs=calibration_rows, projected_location_shift=shift_sd)
     return report
 
 
@@ -954,6 +995,8 @@ def main():
                              help="compara auditorias de variância com método e referência sintéticos")
     study_group.add_argument("--paired-variance-robustness", action="store_true",
                              help="compara rejeição e sensibilidade das auditorias sob caudas pesadas sintéticas")
+    study_group.add_argument("--paired-location-and-scale", action="store_true",
+                             help="compara dispersão e deslocamentos sob centros estimados independentemente")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
@@ -969,6 +1012,9 @@ def main():
     elif args.paired_variance_robustness:
         results = {"gaussian": paired_variance_shift_study(robustness=True),
                    "student_t3": paired_variance_shift_study(robustness=True, tail_degrees=3)}
+    elif args.paired_location_and_scale:
+        results = {"gaussian": paired_variance_shift_study(robustness=True, estimate_centers=True),
+                   "student_t3": paired_variance_shift_study(robustness=True, estimate_centers=True, tail_degrees=3)}
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:

@@ -579,3 +579,48 @@ estimados.
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-variance-robustness --output /tmp/hirs-contrastes-robustos.json
 ```
+
+### Localização e dispersão com centros estimados
+
+Cada réplica usa 32 pares separados para estimar, pela mediana, o centro
+dos dois contrastes. Os pares de calibração ficam fora da amostra de
+comparação. O ensaio usa seis sementes novas, duas de desenvolvimento e
+quatro de validação. Compara perturbação de dispersão e deslocamento fixo
+de 0,26 na projeção, com uma referência independente ou sujeita ao mesmo
+erro. As cargas e a largura nominal do intervalo do alvo permanecem as
+da simulação anterior.
+
+Além dos postos absolutos em torno do centro estimado, o ensaio usa
+Fligner–Killeen com centragem por mediana em cada grupo e uma regra
+conjunta. A regra conjunta combina postos dos valores brutos e
+Fligner–Killeen, com 1,25% de nível nominal por teste para os dois
+contrastes. A interpretação do teste de postos brutos como deslocamento
+é específica das condições simuladas com a mesma forma de distribuição.
+
+| Condição com 128 pares e caudas t, em 2.048 réplicas | Postos com centro estimado | Fligner–Killeen | Regra conjunta |
+| --- | ---: | ---: | ---: |
+| Compatível | 96 | 93 | 87 |
+| Aumento de dispersão comum aos métodos | 2.005 | 1.979 | 1.914 |
+| Deslocamento comum aos métodos | 2.000 | 93 | 2.048 |
+| Deslocamento comum também à referência | 96 | 93 | 87 |
+
+Os postos absolutos em torno de um centro comum responderam ao
+deslocamento mesmo com dispersão constante. A centragem por grupo
+preservou exatamente as rejeições do controle sob deslocamento puro.
+Na condição gaussiana com aumento de dispersão comum, Fligner–Killeen
+detectou 1.541 de 2.048 casos. A regra conjunta detectou 1.354, com nível
+por teste menor. A utilidade depende da forma do erro, do tamanho da
+auditoria e do tipo de falha.
+
+Quando a referência recebeu o mesmo deslocamento, a regra conjunta
+reteve 1.961 alvos sob caudas t, com cobertura marginal de 73,7%,
+cobertura de 67,0% na cauda inferior e viés de 0,264. A largura média
+ficou em 0,709. Sob erros gaussianos, a cobertura marginal retida nessa
+condição ficou em 66,3%. As rejeições dos contrastes foram iguais às do
+controle em todos os tamanhos de amostra. A abstenção continua necessária
+quando não houver informação independente sobre o viés compartilhado.
+[Implementação SciPy de Fligner–Killeen](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fligner.html)
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-location-and-scale --output /tmp/hirs-localizacao-dispersao.json
+```
