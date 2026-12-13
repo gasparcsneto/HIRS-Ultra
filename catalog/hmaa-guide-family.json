@@ -8664,6 +8664,279 @@
           "observable": "Experiência facultativa"
         }
       ]
+    },
+    {
+      "id": "registrar_afeto_positivo_em_ocasiao_escolhida",
+      "title": "Registrar afeto positivo em uma ocasião escolhida",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-bem-estar-psicologico",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-categoria-positiva-e-ocasiao-situada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-afeto-positivo",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Escolha uma ocasião cotidiana de baixo risco. Descreva o contexto e, se quiser, uma categoria afetiva positiva relacionada à ocasião.",
+      "purpose": "Situar a categoria declarada, a atividade e o momento do registro.",
+      "completion": "Guardar contexto, referência temporal e categoria ou ausência de informação.",
+      "limitation": "Uma experiência em uma ocasião não informa bem-estar global. O relato pode mudar conforme o momento de registro.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar afeto positivo em uma ocasião escolhida». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Em que ocasião ou atividade está pensando?",
+          "observable": "Ocasião e atividade"
+        },
+        {
+          "prompt": "Que categoria afetiva deseja relatar? Pode anotar ausência, incerteza ou recusa.",
+          "observable": "Categoria facultativa"
+        },
+        {
+          "prompt": "Anotou a experiência durante a ocasião ou depois? Indique o momento se souber.",
+          "observable": "Origem temporal"
+        }
+      ]
+    },
+    {
+      "id": "separar_demanda_e_recurso_em_situacao",
+      "title": "Separar demanda e recurso em uma situação",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-estresse-e-autoeficacia",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-demanda-percebida-e-recurso-disponivel-em-campos-proprios",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-estresse-percebido",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Escolha uma situação neutra que possa descrever sem identificar pessoas. Indique o que ela exigia e os recursos que considerava disponíveis, cada um separadamente.",
+      "purpose": "Distinguir demanda, recurso percebido e categoria facultativa de estresse.",
+      "completion": "Guardar os campos da situação ou indicar a informação ausente.",
+      "limitation": "Circunstâncias e momento do relato influenciam a descrição. A atividade preserva apenas um contexto declarado.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Separar demanda e recurso em uma situação». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que a situação parecia exigir de você?",
+          "observable": "Demanda percebida"
+        },
+        {
+          "prompt": "Que recursos considerava disponíveis naquela hora?",
+          "observable": "Recursos indicados e disponibilidade"
+        },
+        {
+          "prompt": "Deseja anotar como viveu a situação? Pode deixar qualquer campo sem informação.",
+          "observable": "Experiência facultativa ou recusa"
+        }
+      ]
+    },
+    {
+      "id": "contrastar_confianca_previa_e_acao_realizada",
+      "title": "Contrastar confiança prévia e ação realizada",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-estresse-e-autoeficacia",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-confianca-previa-acao-e-execucao-registrada",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-autoeficacia",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Escolha uma atividade cotidiana que já planejava realizar. Escreva antes o que acredita conseguir e em que condições. Complete depois com a execução, se houver.",
+      "purpose": "Separar a confiança declarada antes da tarefa e a execução observada depois.",
+      "completion": "Guardar os dois momentos com sua procedência ou ausência.",
+      "limitation": "A confiança pode mudar com a tarefa ou suas condições. Uma ocasião não informa autoeficácia geral.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Contrastar confiança prévia e ação realizada». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Antes da atividade, o que acreditava conseguir e em quais condições?",
+          "observable": "Confiança prévia e condições"
+        },
+        {
+          "prompt": "O que foi realizado ou ficou sem tentativa?",
+          "observable": "Execução observada ou ausência"
+        },
+        {
+          "prompt": "A informação inicial foi registrada antes ou lembrada depois? Que condições mudaram?",
+          "observable": "Origem, condição e limitação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_apoio_disponivel_e_apoio_recebido",
+      "title": "Registrar apoio disponível e apoio recebido",
+      "edition": "1.0.0",
+      "scope": "nih-tbe-relacoes-sociais",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_recurso_ambiente",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-apoio-percebido-solicitado-e-recebido",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbe-apoio-social",
+        "version": 1
+      },
+      "source": "nih-toolbox-emotion-domain-index-2026",
+      "instruction": "Considere uma ocasião cotidiana ou fictícia. Registre oferta percebida, pedido e ajuda recebida em campos separados, sem identificar pessoas.",
+      "purpose": "Distinguir o apoio percebido, a solicitação e a ajuda eventualmente recebida.",
+      "completion": "Guardar a situação e o estado de cada parte do registro.",
+      "limitation": "Apoio pode ser percebido sem pedido. O resultado de uma ocasião pode depender de fatores situacionais.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar apoio disponível e apoio recebido». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ajuda parecia disponível na situação?",
+          "observable": "Disponibilidade percebida"
+        },
+        {
+          "prompt": "Foi feito um pedido? Indique se a informação não apareceu.",
+          "observable": "Solicitação ou ausência"
+        },
+        {
+          "prompt": "A ajuda foi recebida, recusada ou ficou sem confirmação?",
+          "observable": "Recebimento ou incerteza"
+        }
+      ]
+    },
+    {
+      "id": "descrever_ajustes_em_manejo_de_objeto_habitual",
+      "title": "Descrever ajustes no manejo de um objeto habitual",
+      "edition": "1.0.0",
+      "scope": "nih-tbm-destreza",
+      "method": "reflexao",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-objeto-usual-manuseado-e-ajustes-observados",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbm-destreza",
+        "version": 1
+      },
+      "source": "nih-toolbox-motor-development-2013",
+      "instruction": "Pense em uma atividade cotidiana já realizada com um objeto comum. Descreva os ajustes de apoio ou posição que puder recordar. Evite refazer a ação para esta atividade.",
+      "purpose": "Situar um ajuste observável de manejo em relação ao objeto e às condições.",
+      "completion": "Guardar objeto em categoria geral, ajuste se disponível e condição da ocasião.",
+      "limitation": "O ajuste varia com o objeto e as ferramentas. O registro descreve a ocasião e não mede destreza clínica.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever ajustes no manejo de um objeto habitual». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de objeto e tarefa estavam envolvidos?",
+          "observable": "Objeto e tarefa"
+        },
+        {
+          "prompt": "Que ajuste de posição ou apoio você observou, se algum?",
+          "observable": "Ajuste ocorrido ou ausência"
+        },
+        {
+          "prompt": "Que característica do objeto ou da situação limita o cotejo com outra ocasião?",
+          "observable": "Condições e limitação"
+        }
+      ]
+    },
+    {
+      "id": "registrar_trajeto_habitual_sem_identificar_local",
+      "title": "Registrar um trajeto habitual sem indicar a localização",
+      "edition": "1.0.0",
+      "scope": "nih-tbm-locomocao",
+      "method": "reflexao",
+      "template": {
+        "id": "tempo_de_estudo",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbm-locomocao",
+        "version": 1
+      },
+      "source": "nih-toolbox-motor-development-2013",
+      "instruction": "Escolha um trajeto cotidiano já concluído. Use categorias gerais de terreno e deslocamento, sem endereço, coordenadas ou registros de terceiros.",
+      "purpose": "Guardar condição do trajeto, referência de duração ou distância, e pausas à parte.",
+      "completion": "Guardar tipo de trajeto e informações disponíveis, incluindo sua fonte.",
+      "limitation": "Terreno, destino e ritmo afetam a duração. O registro descreve somente a trajetória referida.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Registrar um trajeto habitual sem indicar a localização». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que modalidade de deslocamento e tipo de terreno estavam envolvidos?",
+          "observable": "Modo e condição do trajeto"
+        },
+        {
+          "prompt": "Havia duração ou distância já anotada? Indique a origem, se disponível.",
+          "observable": "Informação e fonte"
+        },
+        {
+          "prompt": "Houve pausas ou interrupções? Descreva em categorias gerais.",
+          "observable": "Pausas e interrupções"
+        }
+      ]
+    },
+    {
+      "id": "descrever_continuidade_de_atividade_habitual",
+      "title": "Descrever a continuidade de uma atividade habitual",
+      "edition": "1.0.0",
+      "scope": "nih-tbm-resistencia",
+      "method": "reflexao",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "nih-tbm-resistencia",
+        "version": 1
+      },
+      "source": "nih-toolbox-motor-development-2013",
+      "instruction": "Selecione uma atividade rotineira já concluída. Descreva sua duração, pausas e motivo declarado de término. Não estenda uma atividade para preencher o registro.",
+      "purpose": "Distinguir continuidade, pausas e circunstância de encerramento.",
+      "completion": "Guardar ocorrência, referência temporal e informações disponíveis sobre pausas e final.",
+      "limitation": "Uma pausa pode refletir meta, contexto ou cansaço. A descrição não mede resistência ou capacidade máxima.",
+      "consent": "Autorizo guardar no laboratório cifrado meu registro voluntário da atividade «Descrever a continuidade de uma atividade habitual». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade ocorreu e que duração já está disponível?",
+          "observable": "Atividade e duração referida"
+        },
+        {
+          "prompt": "Houve continuidade, pausa ou interrupção no trecho descrito?",
+          "observable": "Continuidade ou interrupção"
+        },
+        {
+          "prompt": "Por que a atividade terminou, se quiser informar? Pode anotar que não sabe.",
+          "observable": "Motivo declarado ou incerteza"
+        }
+      ]
     }
   ]
 }

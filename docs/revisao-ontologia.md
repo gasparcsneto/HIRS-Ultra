@@ -427,3 +427,23 @@ lacunas e não identificam o estado emocional. O lote passou pela
 revisão aditiva na base 0.125.0 com o digest
 `70e6da61c16952ba9193db59f784d996f9393c72de22b15fa9a618ef82c3adba`.
 [MF](https://purl.obolibrary.org/obo/mf.owl) · [MFOEM](https://purl.obolibrary.org/obo/mfoem.owl) · [Licença](https://creativecommons.org/licenses/by/3.0/)
+
+### Domínios afetivos e motores no NIH Toolbox
+
+A edição 0.127.0 preserva os quatro agrupamentos do domínio de emoções
+publicados por Salsman e colaboradores e os cinco agrupamentos motores
+descritos por Reuben e colaboradores. A curadoria conferiu os resumos
+primários e os índices oficiais de classificação. A folha registra
+o rótulo de origem. Os metadados dos artigos e índices sustentam a
+curadoria taxonômica. Direitos, aplicação de formas e validade de
+interpretações no HIRS permanecem como decisões por edição.
+[Salsman e colaboradores](https://doi.org/10.1212/WNL.0b013e3182872e11) · [Reuben e colaboradores](https://doi.org/10.1212/WNL.0b013e3182872e01) · [Índice de emoções](https://nihtoolbox.org/domain/emotion/) · [Índice motor](https://nihtoolbox.org/domain/motor/)
+
+O lote acrescenta nove subdomínios, 12 características candidatas e
+17 indicadores próprios. Cinco relações registram sobreposição
+candidata com classes já catalogadas da CIF ou de Ryff. Os indicadores
+motores usam registros de atividades cotidianas que já ocorreram.
+As relações não estabelecem equivalência de medidas. O digest do lote
+aditivo sobre a edição 0.126.0 é
+`35d99c835d304a97b7e8649a56b2aa8575c292efbb78c58e0d626f6e9739f256`.
+[Ficha com proveniência](../catalog/sources/hio-dominios-afetivo-e-motor-nih-toolbox.tsv)

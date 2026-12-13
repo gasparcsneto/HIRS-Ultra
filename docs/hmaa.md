@@ -1109,3 +1109,14 @@ seus próprios sinais sem captar áudio. Equipamento, volume, ruído e
 audibilidade podem influenciar as respostas. A latência da consulta é
 medida por software; precisão física e comparabilidade entre aparelhos
 continuam em aberto. [Percepção auditiva, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203)
+
+### Registros afetivos e motores no cotidiano
+
+O catálogo 1.42.0 acrescenta sete roteiros de coleta descritiva entre
+Standard e Deep. Eles organizam episódios de afeto positivo, demandas e
+recursos, confiança anterior à ação e apoio pedido ou recebido. Os
+roteiros motores documentam atividades habituais já realizadas, com
+ajustes de manuseio, condição de deslocamento, pausas e origem do
+registro. As atividades admitem recusa, preservam consentimento próprio
+e usam categorias gerais sem dados de terceiros.
+[Taxonomias e limites](revisao-ontologia.md#domínios-afetivos-e-motores-no-nih-toolbox)

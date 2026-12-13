@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 369)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 317)
+        self.assertEqual(len({row["id"] for row in protocols}), 376)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 324)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 166, 3: 112, 4: 43, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 172, 3: 112, 4: 44, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -205,7 +205,7 @@ class CatalogTest(unittest.TestCase):
         ontology = read("catalog/ontology.json")
         family = read("catalog/hmaa-guide-family.json")
         generated = list(materialize(catalogue, ontology, family))
-        guide_with_wrong_scope = {**family["variants"][-1], "scope": family["variants"][-1]["characteristic"]["id"]}
+        guide_with_wrong_scope = {**family["variants"][-1], "scope": "macro-42"}
         with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
             list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
@@ -332,6 +332,10 @@ class CatalogTest(unittest.TestCase):
             "hirs126-unidade-linguistica-sinalizada-com-contexto-referido", "hirs126-pista-precedente-e-previsibilidade-declarada",
             "hirs126-expectativa-previa-e-evento-registrado", "hirs126-prazo-e-urgencia-percebida-para-responder",
             "hirs126-prazer-em-dominio-e-etapa-da-atividade",
+            "hirs127-categoria-positiva-e-ocasiao-situada", "hirs127-demanda-percebida-e-recurso-disponivel-em-campos-proprios",
+            "hirs127-confianca-previa-acao-e-execucao-registrada", "hirs127-apoio-percebido-solicitado-e-recebido",
+            "hirs127-objeto-usual-manuseado-e-ajustes-observados", "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
+            "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {

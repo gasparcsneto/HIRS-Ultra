@@ -1,6 +1,6 @@
 {
   "version": "1.36.0",
-  "ontology_release": "0.126.0",
+  "ontology_release": "0.127.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6223,6 +6223,108 @@
       "context": "Condições, procedência e informação ausente descritas voluntariamente, sem registrar terceiros.",
       "window": "Após contato escolhido pela pessoa em uma ocasião delimitada.",
       "limitation": "As referências estéticas podem mudar com experiência, contexto ou modo de apresentação. O relato não indica gosto universal."
+    },
+    "hirs127-categoria-raiva-e-acao-referida-separadas": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Após um episódio voluntário ou leitura de uma cena autoral curta.",
+      "limitation": "Comportamento e experiência referida podem divergir. A descrição não estabelece hostilidade, motivo ou risco individual."
+    },
+    "hirs127-medo-referido-e-fonte-de-ameaca-percebida": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Logo após leitura do contexto autoral.",
+      "limitation": "Ameaça percebida não estabelece perigo real, intensidade ou quadro clínico. A categoria não deve ser atribuída a terceiros."
+    },
+    "hirs127-tristeza-referida-e-janelas-identificadas": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Ocasião de descrição delimitada com referência temporal opcional.",
+      "limitation": "Duração referida e falta de dados não permitem inferir condição clínica, frequência ou estabilidade."
+    },
+    "hirs127-categoria-positiva-e-ocasiao-situada": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Ao final de um episódio ou em relato posterior explicitamente identificado.",
+      "limitation": "O contexto e o momento da coleta podem influenciar o relato. Uma ocasião não mede bem-estar global."
+    },
+    "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Período escolhido e descrito pela pessoa, por condição.",
+      "limitation": "Apreciações sobre condições distintas podem não ser comparáveis. Esta reflexão localizada difere de medir satisfação global."
+    },
+    "hirs127-direcao-referida-e-episodio-situado": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Durante uma reflexão voluntária sobre uma etapa delimitada da vida.",
+      "limitation": "Relato de uma ocasião não demonstra uma direção persistente. Privacidade e preferências limitam a quantidade de detalhes."
+    },
+    "hirs127-demanda-percebida-e-recurso-disponivel-em-campos-proprios": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Em um momento voluntário da tarefa ou após uma ocasião de baixo risco.",
+      "limitation": "Demanda e recursos não determinam individualmente uma resposta de estresse. Registro retrospectivo pode incluir nova interpretação."
+    },
+    "hirs127-confianca-previa-acao-e-execucao-registrada": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Antes da tarefa e após tentativa ou interrupção.",
+      "limitation": "Confiança e realização podem divergir. Uma tarefa sob condições próprias não informa autoeficácia geral ou validade psicométrica."
+    },
+    "hirs127-apoio-percebido-solicitado-e-recebido": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Após uma situação facultativa em que se possa situar o apoio.",
+      "limitation": "Não receber ajuda não equivale a não ter apoio disponível. Pedir e receber são ocasiões contingentes."
+    },
+    "hirs127-preferencia-de-companhia-e-oportunidade-referida": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Em uma decisão cotidiana de contato ou em relato posterior identificado.",
+      "limitation": "Ausência de contato pode corresponder a escolha, circunstância ou falta de oportunidade. Não indica necessariamente solidão."
+    },
+    "hirs127-acao-de-considerar-outro-e-indicio-explicito": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Depois de ler a interação autoral.",
+      "limitation": "Uma ação descrita não identifica um estado empático interno, disposição ou perspectiva de outra pessoa."
+    },
+    "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Após a cena e antes de discutir outra leitura.",
+      "limitation": "Ausência de gesto social não confirma hostilidade. A distinção preserva interpretações alternativas e abstenção."
+    },
+    "hirs127-objeto-usual-manuseado-e-ajustes-observados": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Uma ocasião cotidiana, com tarefa, objeto e condições identificados.",
+      "limitation": "Tamanho do objeto, ferramentas e condições da situação afetam os ajustes. O registro não é uma medida clínica de destreza."
+    },
+    "hirs127-carga-usual-e-apoio-na-acao-registrada": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Uma atividade cotidiana previamente realizada sem medir esforço máximo.",
+      "limitation": "A descrição depende do objeto e do contexto. Ela não quantifica força muscular máxima ou a condição clínica da pessoa."
+    },
+    "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Um registro retrospectivo de uma atividade cotidiana segura.",
+      "limitation": "Condições ambientais e fadiga podem afetar apoio. A observação não envolve provocar desequilíbrio ou aplicar teste de equilíbrio."
+    },
+    "hirs127-deslocamento-fonte-do-trajeto-e-pausas": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Entre começo e fim que possam ser situados em um trajeto próprio anterior.",
+      "limitation": "Terreno, segurança do ambiente, ritmo e destino afetam o deslocamento. Ausência de medida não é ausência de locomoção."
+    },
+    "hirs127-continuidade-e-interrupcao-em-atividade-habitual": {
+      "method": "registro descritivo voluntário ou cena original delimitada",
+      "context": "Ocasião própria de baixo risco ou cenário fictício, com registro de condições e opção de omitir.",
+      "window": "Da duração habitual já ocorrida, sem prolongar a atividade para medir desempenho.",
+      "limitation": "Encerrar ou pausar pode refletir objetivo, contexto ou cansaço. O registro não mede resistência clínica ou capacidade máxima."
     }
   }
 }

@@ -350,6 +350,25 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(set(observations["obo-mfoem-000059"]), {"hirs126-pista-precedente-e-previsibilidade-declarada"})
         self.assertEqual(set(observations["obo-mfoem-000060"]), {"hirs126-expectativa-previa-e-evento-registrado"})
 
+    def test_nih_emotion_and_motor_groupings_keep_catalogue_and_observations_distinct(self):
+        catalog = review.ROOT / "catalog"
+        batch = review.load(catalog / "ontology-nih-emotion-and-motor-batch.json")
+        sheet = catalog / "sources/hio-dominios-afetivo-e-motor-nih-toolbox.tsv"
+        sources = review.load(catalog / "sources/hio-dominios-afetivo-e-motor-nih-toolbox-fontes.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        groups = {n["id"] for n in batch["nodes"] if n["kind"] == "subdominio"}
+        self.assertEqual(sum(identifier.startswith("nih-tbe-") for identifier in groups), 4)
+        self.assertEqual(sum(identifier.startswith("nih-tbm-") for identifier in groups), 5)
+        _, parents, observations = current_graph(release)
+        self.assertEqual(parents["nih-tbe-autoeficacia"], {"nih-tbe-estresse-e-autoeficacia"})
+        self.assertEqual(set(observations["nih-tbe-autoeficacia"]), {"hirs127-confianca-previa-acao-e-execucao-registrada"})
+        self.assertEqual(set(observations["nih-tbm-forca"]), {"hirs127-carga-usual-e-apoio-na-acao-registrada"})
+        self.assertTrue(all(edge["predicate"] in {"parte_de", "operacionaliza", "sobrepoe"} for edge in batch["relations"]))
+        self.assertEqual(sum(n["kind"] == "indicador" for n in batch["nodes"]), 17)
+
     def cognitive_base(self, catalog):
         return preceding(self.operational_base(catalog), review.load(catalog / "ontology-cognitive-operation-batch.json"))
 
@@ -1310,6 +1329,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-percepcao-visual-e-auditiva-rdoc-behavior.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-observaveis-situados-ab5c.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-operacoes-comunicacao-e-avaliacao-obo.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-dominios-afetivo-e-motor-nih-toolbox.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

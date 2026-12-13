@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.126.0",
+  "release": "0.127.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -39740,6 +39740,479 @@
         "obo-mfoem-2025-07-31"
       ],
       "operationalization": "Registrar prazer referido a um objeto ou situação estética neutra, com tipo de contato e contexto em termos gerais."
+    },
+    {
+      "id": "nih-tbe-afeto-negativo",
+      "kind": "subdominio",
+      "label": "Afeto negativo na organização do NIH Toolbox",
+      "definition": "Agrupamento de estados afetivos negativos, incluindo as linhas relacionadas à raiva, ao medo e à tristeza na organização documental selecionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbe-bem-estar-psicologico",
+      "kind": "subdominio",
+      "label": "Bem-estar psicológico na organização do NIH Toolbox",
+      "definition": "Agrupamento que reúne linhas de afeto positivo, satisfação com a vida e sentido ou propósito. As linhas permanecem distintas no catálogo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbe-estresse-e-autoeficacia",
+      "kind": "subdominio",
+      "label": "Estresse e autoeficácia na organização do NIH Toolbox",
+      "definition": "Agrupamento de apreciações sobre estresse e confiança de atuação. Reúne duas linhas mantidas separadas para curadoria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbe-relacoes-sociais",
+      "kind": "subdominio",
+      "label": "Relações sociais na organização do NIH Toolbox",
+      "definition": "Agrupamento de relações, apoio percebido, convivência e experiências de dificuldade social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbe-raiva",
+      "kind": "faceta",
+      "label": "Raiva referida em experiência delimitada no NIH Toolbox",
+      "definition": "Experiência afetiva referida como raiva, distinguível de ação observada e da atribuição de motivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-medo",
+      "kind": "faceta",
+      "label": "Medo referido diante de situação descrita no NIH Toolbox",
+      "definition": "Categoria de experiência de medo diante de uma situação percebida, com ocasião e referente a descrever.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-tristeza",
+      "kind": "faceta",
+      "label": "Tristeza referida em período delimitado no NIH Toolbox",
+      "definition": "Experiência afetiva referida como tristeza em um momento ou período descrito. A ficha não examina condição clínica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-afeto-positivo",
+      "kind": "faceta",
+      "label": "Afeto positivo referido a uma ocasião no NIH Toolbox",
+      "definition": "Experiência afetiva de valência positiva referida a um momento ou ocasião pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-satisfacao-vida",
+      "kind": "faceta",
+      "label": "Satisfação relatada com condições da vida no NIH Toolbox",
+      "definition": "Apreciação da pessoa sobre condições da própria vida e seu grau declarado de satisfação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-sentido-proposito",
+      "kind": "faceta",
+      "label": "Sentido e propósito referidos no NIH Toolbox",
+      "definition": "Apreciação de significado ou direção na própria vida, com referentes situados e períodos declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-estresse-percebido",
+      "kind": "faceta",
+      "label": "Estresse percebido em condições descritas no NIH Toolbox",
+      "definition": "Apreciação de demanda e de recursos disponíveis diante de circunstâncias descritas pela própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-autoeficacia",
+      "kind": "faceta",
+      "label": "Autoeficácia declarada para atuar no NIH Toolbox",
+      "definition": "Crença declarada sobre a própria possibilidade de realizar uma ação, situada conforme condições e finalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-apoio-social",
+      "kind": "faceta",
+      "label": "Apoio social percebido no NIH Toolbox",
+      "definition": "Percepção de que apoio interpessoal estaria disponível, distinguível de apoio solicitado ou recebido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-companhia",
+      "kind": "faceta",
+      "label": "Companhia percebida ou disponível no NIH Toolbox",
+      "definition": "Percepção de ter companhia ou oportunidades de contato em situações descritas. A frequência de contatos e a experiência subjetiva podem diferir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-desenvolvimento-social-positivo",
+      "kind": "faceta",
+      "label": "Condutas de participação social positiva no NIH Toolbox",
+      "definition": "Grupo de descrições de comportamentos de relação social, incluindo ações empáticas na organização documental consultada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbe-dificuldade-social",
+      "kind": "faceta",
+      "label": "Dificuldade social percebida no NIH Toolbox",
+      "definition": "Experiência relatada de relação social difícil. Preserva a distinção entre conduta explicitada e interpretação de rejeição ou hostilidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbm-destreza",
+      "kind": "subdominio",
+      "label": "Destreza no domínio motor NIH Toolbox",
+      "definition": "Agrupamento motor centrado no manejo preciso de objetos e condições das ações manuais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbm-forca",
+      "kind": "subdominio",
+      "label": "Força no domínio motor NIH Toolbox",
+      "definition": "Agrupamento de funções motoras relacionadas à produção de força. A classificação científica não depende da aplicação de uma forma instrumental.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbm-equilibrio",
+      "kind": "subdominio",
+      "label": "Equilíbrio no domínio motor NIH Toolbox",
+      "definition": "Agrupamento centrado na estabilidade postural nas condições em que foi observada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbm-locomocao",
+      "kind": "subdominio",
+      "label": "Locomoção no domínio motor NIH Toolbox",
+      "definition": "Agrupamento de processos de deslocamento corporal em condições especificadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "id": "nih-tbm-resistencia",
+      "kind": "subdominio",
+      "label": "Resistência no domínio motor NIH Toolbox",
+      "definition": "Agrupamento relativo à manutenção de atividade motora sob duração e condições descritas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "id": "hirs127-categoria-raiva-e-acao-referida-separadas",
+      "kind": "indicador",
+      "label": "Categoria de raiva e ação em campos separados",
+      "definition": "Registrar se a pessoa atribui a categoria raiva a uma ocasião neutra ou fictícia e qual ação foi descrita, mantendo categoria, ação e ausência de dados em campos independentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar se a pessoa atribui a categoria raiva a uma ocasião neutra ou fictícia e qual ação foi descrita, mantendo categoria, ação e ausência de dados em campos independentes."
+    },
+    {
+      "id": "hirs127-medo-referido-e-fonte-de-ameaca-percebida",
+      "kind": "indicador",
+      "label": "Medo referido e fonte de ameaça percebida",
+      "definition": "Indicar se a pessoa descreve medo em uma situação fictícia e qual condição lhe pareceu ameaçadora, com opção de registrar informação insuficiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Indicar se a pessoa descreve medo em uma situação fictícia e qual condição lhe pareceu ameaçadora, com opção de registrar informação insuficiente."
+    },
+    {
+      "id": "hirs127-tristeza-referida-e-janelas-identificadas",
+      "kind": "indicador",
+      "label": "Tristeza referida e período indicado",
+      "definition": "Registrar se a categoria tristeza foi declarada em um relato próprio opcional ou em narrativa fictícia, com ocasião, duração referida e dados ausentes separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar se a categoria tristeza foi declarada em um relato próprio opcional ou em narrativa fictícia, com ocasião, duração referida e dados ausentes separados."
+    },
+    {
+      "id": "hirs127-categoria-positiva-e-ocasiao-situada",
+      "kind": "indicador",
+      "label": "Categoria afetiva positiva e ocasião situada",
+      "definition": "Registrar qual categoria afetiva positiva a pessoa deseja relatar, se houver, e a atividade ou situação aproximada, sem atribuir causa ao acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar qual categoria afetiva positiva a pessoa deseja relatar, se houver, e a atividade ou situação aproximada, sem atribuir causa ao acontecimento."
+    },
+    {
+      "id": "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada",
+      "kind": "indicador",
+      "label": "Condição de vida em foco e apreciação declarada",
+      "definition": "Descrever a condição geral de vida que a pessoa escolheu refletir, a apreciação voluntária e o período considerado. Permitir que a apreciação fique em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Descrever a condição geral de vida que a pessoa escolheu refletir, a apreciação voluntária e o período considerado. Permitir que a apreciação fique em aberto."
+    },
+    {
+      "id": "hirs127-direcao-referida-e-episodio-situado",
+      "kind": "indicador",
+      "label": "Direção de vida referida e ocasião relacionada",
+      "definition": "Registrar um tipo de direção significativa e se uma ocasião voluntária foi associada a essa direção, mantendo avaliação e ação separadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar um tipo de direção significativa e se uma ocasião voluntária foi associada a essa direção, mantendo avaliação e ação separadas."
+    },
+    {
+      "id": "hirs127-demanda-percebida-e-recurso-disponivel-em-campos-proprios",
+      "kind": "indicador",
+      "label": "Demanda percebida e recursos descritos na ocasião",
+      "definition": "Registrar demandas percebidas, recursos que a pessoa reconheceu e categoria de estresse declarada facultativamente, preservando campos independentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar demandas percebidas, recursos que a pessoa reconheceu e categoria de estresse declarada facultativamente, preservando campos independentes."
+    },
+    {
+      "id": "hirs127-confianca-previa-acao-e-execucao-registrada",
+      "kind": "indicador",
+      "label": "Confiança anterior em ação e execução posterior",
+      "definition": "Registrar o que a pessoa julgava conseguir antes de uma tarefa voluntária, as condições em que esperava atuar e se a ação foi depois realizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar o que a pessoa julgava conseguir antes de uma tarefa voluntária, as condições em que esperava atuar e se a ação foi depois realizada."
+    },
+    {
+      "id": "hirs127-apoio-percebido-solicitado-e-recebido",
+      "kind": "indicador",
+      "label": "Apoio percebido, pedido e recebido em campos separados",
+      "definition": "Registrar tipo de apoio percebido como disponível e se houve solicitação ou recebimento em uma cena, sem nomes ou detalhes sobre outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar tipo de apoio percebido como disponível e se houve solicitação ou recebimento em uma cena, sem nomes ou detalhes sobre outras pessoas."
+    },
+    {
+      "id": "hirs127-preferencia-de-companhia-e-oportunidade-referida",
+      "kind": "indicador",
+      "label": "Companhia desejada e oportunidade de contato referida",
+      "definition": "Registrar se a pessoa buscava companhia em uma ocasião e se havia uma oportunidade identificada, separando eventual contato e sua experiência declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Registrar se a pessoa buscava companhia em uma ocasião e se havia uma oportunidade identificada, separando eventual contato e sua experiência declarada."
+    },
+    {
+      "id": "hirs127-acao-de-considerar-outro-e-indicio-explicito",
+      "kind": "indicador",
+      "label": "Ação de consideração e indício disponível em cena",
+      "definition": "Em cena ficcional, registrar a conduta de considerar o que outra pessoa disse, o indício explícito e a reação ou a ausência de informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Em cena ficcional, registrar a conduta de considerar o que outra pessoa disse, o indício explícito e a reação ou a ausência de informação."
+    },
+    {
+      "id": "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
+      "kind": "indicador",
+      "label": "Ato social explicitado e interpretação de rejeição em cena",
+      "definition": "Em cenário fictício com informação limitada, distinguir o ato social descrito, a interpretação de rejeição se indicada e o motivo que a cena deixa em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ],
+      "operationalization": "Em cenário fictício com informação limitada, distinguir o ato social descrito, a interpretação de rejeição se indicada e o motivo que a cena deixa em aberto."
+    },
+    {
+      "id": "hirs127-objeto-usual-manuseado-e-ajustes-observados",
+      "kind": "indicador",
+      "label": "Ajustes durante manuseio de objeto habitual",
+      "definition": "Descrever como foi manuseado um objeto habitual em uma tarefa cotidiana já realizada, anotando ajustes, apoio ou informação indisponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ],
+      "operationalization": "Descrever como foi manuseado um objeto habitual em uma tarefa cotidiana já realizada, anotando ajustes, apoio ou informação indisponível."
+    },
+    {
+      "id": "hirs127-carga-usual-e-apoio-na-acao-registrada",
+      "kind": "indicador",
+      "label": "Carga habitual e apoio durante uma ação já realizada",
+      "definition": "Registrar a categoria da carga habitual envolvida numa ação que já ocorreu e se houve apoio, interrupção ou impossibilidade de perceber a carga.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ],
+      "operationalization": "Registrar a categoria da carga habitual envolvida numa ação que já ocorreu e se houve apoio, interrupção ou impossibilidade de perceber a carga."
+    },
+    {
+      "id": "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+      "kind": "indicador",
+      "label": "Apoio usado e condições posturais referidas",
+      "definition": "Descrever o apoio utilizado em postura habitual durante atividade já realizada, incluindo superfície, mudança de posição e dado ausente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ],
+      "operationalization": "Descrever o apoio utilizado em postura habitual durante atividade já realizada, incluindo superfície, mudança de posição e dado ausente."
+    },
+    {
+      "id": "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
+      "kind": "indicador",
+      "label": "Trajeto cotidiano descrito e pausas observadas",
+      "definition": "Registrar tipo de deslocamento habitual já realizado, fonte da duração ou distância disponível e pausas, sem guardar endereço ou coordenadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ],
+      "operationalization": "Registrar tipo de deslocamento habitual já realizado, fonte da duração ou distância disponível e pausas, sem guardar endereço ou coordenadas."
+    },
+    {
+      "id": "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
+      "kind": "indicador",
+      "label": "Continuidade e interrupção de atividade habitual",
+      "definition": "Registrar continuidade, pausas e motivo declarado de encerramento de uma atividade rotineira já realizada, incluindo duração disponível ou desconhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ],
+      "operationalization": "Registrar continuidade, pausas e motivo declarado de encerramento de uma atividade rotineira já realizada, incluindo duração disponível ou desconhecida."
     }
   ],
   "relations": [
@@ -87985,6 +88458,613 @@
       "source_ids": [
         "obo-mfoem-2025-07-31"
       ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-afeto-negativo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-bem-estar-psicologico",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-45",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-estresse-e-autoeficacia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-44",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-relacoes-sociais",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-28",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-raiva",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-afeto-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-medo",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-afeto-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-tristeza",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-afeto-negativo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-afeto-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-bem-estar-psicologico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-satisfacao-vida",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-bem-estar-psicologico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-sentido-proposito",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-bem-estar-psicologico",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-sentido-proposito",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-proposito-vida",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026",
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-estresse-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-estresse-e-autoeficacia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-autoeficacia",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-estresse-e-autoeficacia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-apoio-social",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-relacoes-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-apoio-social",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e320",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026",
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-companhia",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-relacoes-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-desenvolvimento-social-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-relacoes-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbe-dificuldade-social",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-relacoes-sociais",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-destreza",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-destreza",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d440",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-forca",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-forca",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-b730",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-equilibrio",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-locomocao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-42",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-locomocao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d450",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-resistencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-42",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-categoria-raiva-e-acao-referida-separadas",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-raiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-medo-referido-e-fonte-de-ameaca-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-medo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-tristeza-referida-e-janelas-identificadas",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-tristeza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-categoria-positiva-e-ocasiao-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-afeto-positivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-satisfacao-vida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-direcao-referida-e-episodio-situado",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-sentido-proposito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-demanda-percebida-e-recurso-disponivel-em-campos-proprios",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-estresse-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-confianca-previa-acao-e-execucao-registrada",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-autoeficacia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-apoio-percebido-solicitado-e-recebido",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-apoio-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-preferencia-de-companhia-e-oportunidade-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-companhia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-acao-de-considerar-outro-e-indicio-explicito",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-desenvolvimento-social-positivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-dificuldade-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-emotion-domain-index-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-objeto-usual-manuseado-e-ajustes-observados",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-destreza",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-carga-usual-e-apoio-na-acao-registrada",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-forca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-equilibrio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-locomocao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-resistencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
     }
   ],
   "sources": [
@@ -88982,6 +90062,30 @@
       "id": "nimh-rdoc-auditory-perception-behavior-2026",
       "citation": "National Institute of Mental Health. RDoC Matrix, Auditory Perception, unidade Behavior. Operacionalizações autorais do HIRS a partir de exemplos. Captura SHA-256 36c99196f1af1943afd31b14a36ff1acca531457a8874fb6fbe34db7ccd9fb76.",
       "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nih-toolbox-emotion-development-2013",
+      "citation": "Salsman e colaboradores (2013). Emotion assessment using the NIH Toolbox. Quatro subdomínios confirmados no resumo indexado.",
+      "locator": "https://doi.org/10.1212/wnl.0b013e3182872e11",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nih-toolbox-motor-development-2013",
+      "citation": "Reuben e colaboradores (2013). Motor assessment using the NIH Toolbox. Cinco subdomínios confirmados no resumo indexado.",
+      "locator": "https://doi.org/10.1212/wnl.0b013e3182872e01",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nih-toolbox-emotion-domain-index-2026",
+      "citation": "NIH Toolbox. Emotion Assessments. Classificação exibida no índice oficial de três páginas, consultada em 13 de dezembro de 2026. SHA-256 das páginas em ordem: 5c22130c42d4b64b40d244fc4443fb1f198f5a740d55907bed884aedb039da51, 43d1d02de0a0a1365ef5e2b72c8ca6db99b33085a10a149951d1c7818d5214ec, 9cc7e1b2b0a0cd243f8c95a7084563aaa3103a71acef9f562f5bbd859881c456.",
+      "locator": "https://nihtoolbox.org/domain/emotion/",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "nih-toolbox-motor-domain-index-2026",
+      "citation": "NIH Toolbox. Motor Assessments. Classificação exibida no índice oficial, consultada em 13 de dezembro de 2026. SHA-256 das páginas em ordem: 25014a984aebd2c4a1611c4184b5b16ed499a623246355b428937dafd25a1715.",
+      "locator": "https://nihtoolbox.org/domain/motor/",
       "accessed_on": "2026-12-13"
     }
   ]

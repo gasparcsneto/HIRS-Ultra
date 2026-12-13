@@ -1,0 +1,26 @@
+[
+  {
+    "id": "nih-toolbox-emotion-development-2013",
+    "citation": "Salsman e colaboradores (2013). Emotion assessment using the NIH Toolbox. Quatro subdomínios confirmados no resumo indexado.",
+    "locator": "https://doi.org/10.1212/wnl.0b013e3182872e11",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "nih-toolbox-motor-development-2013",
+    "citation": "Reuben e colaboradores (2013). Motor assessment using the NIH Toolbox. Cinco subdomínios confirmados no resumo indexado.",
+    "locator": "https://doi.org/10.1212/wnl.0b013e3182872e01",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "nih-toolbox-emotion-domain-index-2026",
+    "citation": "NIH Toolbox. Emotion Assessments. Classificação exibida no índice oficial de três páginas, consultada em 13 de dezembro de 2026. SHA-256 das páginas em ordem: 5c22130c42d4b64b40d244fc4443fb1f198f5a740d55907bed884aedb039da51, 43d1d02de0a0a1365ef5e2b72c8ca6db99b33085a10a149951d1c7818d5214ec, 9cc7e1b2b0a0cd243f8c95a7084563aaa3103a71acef9f562f5bbd859881c456.",
+    "locator": "https://nihtoolbox.org/domain/emotion/",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "nih-toolbox-motor-domain-index-2026",
+    "citation": "NIH Toolbox. Motor Assessments. Classificação exibida no índice oficial, consultada em 13 de dezembro de 2026. SHA-256 das páginas em ordem: 25014a984aebd2c4a1611c4184b5b16ed499a623246355b428937dafd25a1715.",
+    "locator": "https://nihtoolbox.org/domain/motor/",
+    "accessed_on": "2026-12-13"
+  }
+]
