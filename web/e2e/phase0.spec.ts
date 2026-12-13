@@ -3132,3 +3132,33 @@ test('distingue lacunas investigáveis de conceitos sem indicador no Atlas', asy
   await page.getByRole('button', { name: 'Atualizar cobertura' }).click()
   await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(1)
 })
+
+test('visão geral distingue consulta em curso, indisponibilidade e ausência de vínculos', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  const endpoint = '**/api/personal/evidence/coverage'
+  let release = () => {}
+  const responseGate = new Promise<void>((resolve) => { release = resolve })
+  await page.route(endpoint, async (route) => {
+    await responseGate
+    await route.fulfill({ status: 503, json: { error: 'Consulta sintética indisponível.' } })
+  })
+  const recent = page.getByRole('heading', { name: 'Evidências recentes' }).locator('..')
+  const empty = recent.getByText('Ainda não há vínculos à revisão atual do Atlas.')
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(recent.getByRole('status')).toHaveText('Consultando vínculos no Atlas…')
+    await expect(empty).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expect(recent.getByRole('status')).toHaveText('A consulta aos vínculos de evidência está indisponível.')
+  await expect(empty).toHaveCount(0)
+  await page.unroute(endpoint)
+  await page.reload()
+  await expect(empty).toBeVisible()
+  await expect(recent.getByRole('status')).toHaveCount(0)
+})
