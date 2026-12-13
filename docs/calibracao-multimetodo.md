@@ -454,3 +454,44 @@ critério de abstenção na eventual transferência individual.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --reference-target-quality-with-scale-bound --output /tmp/hirs-limite-variancia.json
 ```
+
+### Intervalos empíricos após a transferência
+
+O ensaio fixa a ponte e estima o raio do intervalo a partir de erros
+absolutos num conjunto de calibração independente, com a referência
+conhecida pelo desenho sintético. O quantil é a estatística de ordem
+`ceil(0,90 × (n + 1))` dos erros do grupo, se esse posto existir e
+houver pelo menos 12 casos. Os braços empíricos usam todos os registros
+ou somente os que compartilham a condição conhecida do alvo. Sob
+permutabilidade, a garantia de posto vale marginalmente na população
+ou na condição selecionada. As caudas latentes são estratos de avaliação
+e ficam fora do cálculo do raio.
+
+As sementes de desenvolvimento e validação são novas e disjuntas.
+Os três cenários alteram a suficiência do rótulo ou a distribuição
+dos erros do alvo. No cenário com mudança, o desvio-padrão nas duas
+caudas aumenta 35% somente na etapa de previsão. A comparação mantém
+o ponto central e os alvos pareados.
+
+| Cenário com 256 registros de calibração | Intervalo | Cobertura marginal | Caudas inferior e superior | Largura média |
+| --- | --- | ---: | ---: | ---: |
+| Rótulo suficiente | Variância por condição | 92,9% | 94,1% e 93,0% | 0,725 |
+| Rótulo suficiente | Empírico por condição | 91,6% | 92,1% e 89,1% | 0,685 |
+| Rótulo incompleto | Variância por condição | 92,7% | 71,7% e 78,1% | 0,753 |
+| Rótulo incompleto | Empírico por condição | 91,1% | 68,4% e 76,6% | 0,701 |
+| Mudança nas caudas | Variância por condição | 91,3% | 64,5% e 64,8% | 0,753 |
+| Mudança nas caudas | Empírico por condição | 89,3% | 58,6% e 60,2% | 0,701 |
+
+Cada linha de 256 registros contém 2.045 alvos retidos, 152 na cauda
+inferior e 128 na superior. Com 32 registros, a estratégia empírica por
+condição retém 1.550 de 2.048 alvos e pode produzir cobertura abaixo de
+90% nas caudas mesmo no cenário de rótulo suficiente. A redução de
+largura no ensaio acompanha perdas de cobertura. A transportabilidade
+dos resíduos e a existência de suporte para a condição do alvo continuam
+requisitos para uma aplicação, com abstenção diante de incompatibilidade.
+O resultado do ensaio anterior com limite de variância permaneceu
+idêntico byte a byte.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --reference-target-quality-empirical --output /tmp/hirs-intervalos-empiricos.json
+```

@@ -658,9 +658,30 @@ def target_distribution_study():
     )
 
 
-def target_quality_study(*, include_scale_bound=False):
+def empirical_prediction_radius(scores, included, minimum):
+    """Select the finite split-conformal order statistic within each row."""
+    count = included.sum(axis=-1)
+    rank = np.ceil((count + 1) * NOMINAL).astype(int)
+    supported = (count >= minimum) & (rank <= count)
+    ordered = np.sort(np.where(included, scores, np.inf), axis=-1)
+    value = np.take_along_axis(ordered, np.where(supported, rank - 1, 0)[:, None], axis=-1)[:, 0]
+    return np.where(supported, value, 0.), supported
+
+
+def verify_empirical_prediction_radius():
+    sample = np.broadcast_to(np.arange(1, 13, dtype=float), (3, 12))
+    included = sample <= np.array([[8], [9], [12]])
+    radius, supported = empirical_prediction_radius(sample, included, minimum=1)
+    np.testing.assert_array_equal(radius, [0., 9., 12.])
+    np.testing.assert_array_equal(supported, [False, True, True])
+
+
+def target_quality_study(*, include_scale_bound=False, include_empirical=False):
     """Compare variance calibration with a label available at prediction time."""
     seeds_by_phase = {"development": (27011, 27031), "validation": (28001, 28019, 28031, 28051)}
+    if include_empirical:
+        seeds_by_phase = {"development": (31013, 31039), "validation": (32003, 32009, 32027, 32029)}
+        verify_empirical_prediction_radius()
     calibration_sizes = (32, 256)
     group_minimum = 12
     scale_bound_level = .90
@@ -703,14 +724,36 @@ def target_quality_study(*, include_scale_bound=False):
                                                    - anchor[:, None, :]), axis=-1)
         projected_ref_noise = np.sum(operator[:, None, :] * ref_noise, axis=-1)
         targets = truth[:, None] * LOADS + INTERCEPTS - anchor
-        for design, target_scale, ref_scale in (
+        designs = [
             ("variance_explained_by_observed_label", scale(target_high, probability_high, 1.50),
              scale(ref_high, probability_high, 1.50)),
             ("latent_tail_variance_with_incomplete_label", scale(target_tail, probability_tail, 1.80),
              scale(ref_tail, probability_tail, 1.80)),
-        ):
+        ]
+        if include_empirical:
+            designs.append(("target_tail_scale_shift", designs[1][1] * np.where(target_tail, 1.35, 1.), designs[1][2]))
+        for design, target_scale, ref_scale in designs:
             observed = np.sum(operator * (targets + target_scale[:, None] * gaussian), axis=-1)
             squared_error = (projected_ref_noise * ref_scale)**2
+            if include_empirical:
+                # The midpoint of the sensitivity envelope is affine in the new measurement.
+                # Freeze both bridge fits before using the independent residual sample.
+                bridge_covariance = bound * covariance_per_correlation
+                origin = np.zeros_like(observed)
+                first, _, first_slope, first_valid = affine_transfer(
+                    reference[:, :128], projected[:, :128], origin, variance,
+                    reference_variance, error_covariance=-bridge_covariance)
+                last, _, last_slope, last_valid = affine_transfer(
+                    reference[:, :128], projected[:, :128], origin, variance,
+                    reference_variance, error_covariance=bridge_covariance)
+                valid = first_valid & last_valid
+                inverse_slope = .5 * (1 / np.where(valid, first_slope, 1.) + 1 / np.where(valid, last_slope, 1.))
+                projected_calibration = np.sum(
+                    operator[:, None, :] * (ref_truth[..., None] * LOADS + INTERCEPTS - anchor[:, None, :]), axis=-1,
+                ) + projected_ref_noise * ref_scale
+                origin_center = (first + last) / 2
+                calibration_error = np.abs(origin_center[:, None] + projected_calibration
+                                           * inverse_slope[:, None] - ref_truth)
             for size in calibration_sizes:
                 same_label = ref_high[:, :size] == target_high[:, None]
                 count = same_label.sum(axis=-1)
@@ -748,12 +791,30 @@ def target_quality_study(*, include_scale_bound=False):
                 for point, _, estimable in model_results[1:]:
                     np.testing.assert_array_equal(point, first_point)
                     np.testing.assert_array_equal(estimable, first_supported)
+                if include_empirical:
+                    calibrated_center = origin_center + observed * inverse_slope
+                    np.testing.assert_allclose(calibrated_center[valid], first_point[valid], rtol=0, atol=1e-12)
+                    np.testing.assert_array_equal(valid, first_supported)
+                    for method, mask in (
+                        ("empirical_pooled_interval", np.ones_like(same_label, dtype=bool)),
+                        ("empirical_label_interval", same_label),
+                    ):
+                        radius, rank_supported = empirical_prediction_radius(calibration_error[:, :size], mask, group_minimum)
+                        estimable = valid & rank_supported
+                        results.append(dict(
+                            phase=phase, design=design, calibration_n=size, method=method,
+                            label_sample_supported=int(context_supported.sum()),
+                            native=statistics(truth, first_point, radius, audit_passes, estimable),
+                            matched=statistics(truth, first_point, radius, audit_passes & context_supported, estimable),
+                        ))
     result = dict(nominal=NOMINAL, tail=TAIL, seeds=seeds_by_phase, replicates_per_seed=REPLICATES,
                   pairs=128, correlation=correlation, correlation_bound=bound, calibration_sizes=calibration_sizes,
                   label_minimum=group_minimum, high_label_probability_under_tail=.75,
                   high_label_probability_under_center=.20, results=results)
     if include_scale_bound:
         result["scale_bound_level"] = scale_bound_level
+    if include_empirical:
+        result["target_tail_shift_factor"] = 1.35
     return result
 
 
@@ -770,6 +831,8 @@ def main():
     study_group.add_argument("--reference-target-quality", action="store_true", help="compara calibração sintética por informação conhecida na previsão")
     study_group.add_argument("--reference-target-quality-with-scale-bound", action="store_true",
                              help="investiga um limite para incerteza da variância de calibração")
+    study_group.add_argument("--reference-target-quality-empirical", action="store_true",
+                             help="compara intervalos empíricos com rótulo observado e mudança de escala na cauda")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
@@ -777,8 +840,9 @@ def main():
                                              include_polynomial_envelope=args.reference_bernstein)
     elif args.reference_target_variance:
         results = target_distribution_study()
-    elif args.reference_target_quality or args.reference_target_quality_with_scale_bound:
-        results = target_quality_study(include_scale_bound=args.reference_target_quality_with_scale_bound)
+    elif args.reference_target_quality or args.reference_target_quality_with_scale_bound or args.reference_target_quality_empirical:
+        results = target_quality_study(include_scale_bound=args.reference_target_quality_with_scale_bound,
+                                       include_empirical=args.reference_target_quality_empirical)
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:
