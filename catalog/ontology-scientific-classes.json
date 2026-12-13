@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.136.0",
+  "ontology_release": "0.137.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3410,6 +3410,8 @@
     "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs136-piaac-numeracia-maioria-em-conjunto-condicionado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs137-rdoc-ultimo-elemento-de-dois-grupos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

@@ -2942,6 +2942,18 @@ for (const experimental of [
     choice: 'Os avisos não entram em conflito', expected: false, preview: null,
     presented: 'Os dois avisos entram em conflito sobre o horário de abertura do mesmo dia?',
   },
+  {
+    scope: 'rdoc20-memoria-trabalho', kind: 'identificar_ultimo_simbolo_de_um_grupo',
+    title: 'Identificar o último símbolo de cada grupo', legend: 'Atualização original em dois grupos',
+    choice: 'Foi a última desse grupo', expected: true, preview: 'Grupo A · círculo', minimumPreview: 3300,
+    presented: 'Grupo A · quadrado',
+  },
+  {
+    scope: 'piaac-c2-leitura', kind: 'escolher_documento_que_contem_um_dado',
+    title: 'Escolher o documento que contém uma informação', legend: 'Localização original de informação em dois documentos',
+    choice: 'Documento A', expected: true, preview: null,
+    presented: 'Qual documento informa o campo “Data de revisão”?',
+  },
 ]) {
   test(`coleta uma tentativa do protocolo original ${experimental.kind} em 320 px`, async ({ page, request, baseURL }) => {
     const headers = { Origin: baseURL! }
@@ -2985,7 +2997,7 @@ for (const experimental of [
     expect(block.kind).toBe(experimental.kind)
     expect(block.trials).toHaveLength(1)
     expect(block.trials[0]).toMatchObject({ signal_present: experimental.expected, response: experimental.expected, confidence: null })
-    if (experimental.preview) expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(2100)
+    if (experimental.preview) expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(experimental.minimumPreview ?? 2100)
     await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
     await page.reload()
     await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()

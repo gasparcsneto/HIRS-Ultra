@@ -62,6 +62,13 @@ type ProspectiveCounts = { complete_marked: number; complete_unmarked: number; p
 type DirectionalCue = { right: boolean; symbolic: boolean }
 type Notice = { day: number; hour: number }
 type NoticeComparison = { first: Notice; second: Notice }
+type DocumentSearch = { target: number; first: number[]; second: number[] }
+const documentFields = [
+  { label: 'Data de revisão', value: '12 de maio' },
+  { label: 'Horário', value: 'das 9h às 13h' },
+  { label: 'Local', value: 'Sala azul, segundo andar' },
+  { label: 'Limite de lugares', value: '18 lugares' },
+]
 type BinaryDesign = {
   labels: string[]; indicator: string; prompt: string; yes: string; no: string
   limit_ms: number; legend?: string; preview_step_ms?: number; post_preview_ms?: number
@@ -70,7 +77,7 @@ type BinaryDesign = {
     object_key?: number; figures?: string[]; contour?: Segment[]; segments?: Segment[]; transform?: GridTransform
     trace?: RouteTrace; proportion?: ProportionCase; information_case?: InformationCase; prospective_case?: ProspectiveCase;
     length_case?: LengthCase; directional_cue?: DirectionalCue; conditional_counts?: number[][]
-    notice_comparison?: NoticeComparison }[]
+    notice_comparison?: NoticeComparison; document_search?: DocumentSearch }[]
 }
 const designs = binaryDesigns as Record<BinaryKind, BinaryDesign>
 
@@ -331,6 +338,19 @@ function NoticePair({ notices }: { notices: NoticeComparison }) {
     <dt>Aviso A</dt><dd>{statement(notices.first)}</dd>
     <dt>Aviso B</dt><dd>{statement(notices.second)}</dd>
   </dl>
+}
+
+function DocumentPair({ search, asFields }: { search: DocumentSearch; asFields: boolean }) {
+  const documents = [{ label: 'Documento A', fields: search.first }, { label: 'Documento B', fields: search.second }]
+  return <div className="digital-fields">{documents.map(({ label, fields }) => <section key={label} aria-label={label}>
+    <h5>{label}</h5>
+    {asFields ? <dl>{fields.map((index) => <div key={index}>
+      <dt>{documentFields[index].label}</dt><dd>{documentFields[index].value}</dd>
+    </div>)}</dl> : <p>{fields.map((index) => {
+      const field = documentFields[index]
+      return `${field.label} — ${field.value}.`
+    }).join(' ')}</p>}
+  </section>)}</div>
 }
 
 export function CognitiveActivity({ kind, saved, fixedContext, savedContext, consent, disabled, validDuration, finish, save }: {
@@ -787,6 +807,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const fixed = design?.trials[total]
   const frequencyPrompt = fixed?.condition === 0 ? 'Entre os círculos, a maioria das peças tem marca?'
     : 'Entre as peças com marca, a maioria é de círculos?'
+  const documentPrompt = fixed?.document_search && `Qual documento informa o campo “${documentFields[fixed.document_search.target].label}”?`
   const length = fixed?.length_case
   const information = fixed?.information_case
   const card = fixed?.prospective_case
@@ -860,9 +881,10 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       {screen.view === 'deteccao' && <>
         {fixed && design ? <>
           {kind === 'detectar_alvo_em_duas_series' && <p>{design.labels[fixed.condition]}</p>}
-          <p>{fixed.conditional_counts ? frequencyPrompt : design.prompt}</p>
+          <p>{fixed.conditional_counts ? frequencyPrompt : documentPrompt ?? design.prompt}</p>
           {fixed.conditional_counts && <ConditionalFrequencyTable counts={fixed.conditional_counts} />}
           {fixed.notice_comparison && <NoticePair notices={fixed.notice_comparison} />}
+          {fixed.document_search && <DocumentPair search={fixed.document_search} asFields={fixed.condition === 0} />}
           {card ? screen.ready && <div role="img"
             aria-label={cardSymbolNames[card.symbol] + ', moldura ' + (card.stroke === 'continua' ? 'contínua' : 'tracejada')}
             style={{ border: '3px ' + (card.stroke === 'continua' ? 'solid' : 'dashed'),

@@ -1,5 +1,5 @@
 {
-  "version": "1.52.0",
+  "version": "1.53.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -18265,6 +18265,66 @@
           "steps": [],
           "experiment": "detectar_conflito_entre_avisos",
           "reason": "Os avisos são originais. Horários diferentes entram em conflito apenas quando o dia é o mesmo."
+        }
+      }
+    },
+    {
+      "id": "identificar_ultimo_simbolo_de_um_grupo",
+      "title": "Identificar o último símbolo de cada grupo",
+      "scope": "rdoc20-memoria-trabalho",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Cada cartão apresenta um grupo e um símbolo escrito. Depois de quatro cartões, diga se a combinação mostrada foi a última daquele grupo.",
+      "protocol": {
+        "purpose": "Descrever a atualização do último símbolo por grupo quando os mesmos conteúdos são agrupados ou intercalados.",
+        "completion": "Guardar condições, respostas, omissões, confiança facultativa, interrupções e marcas do navegador em 12 tentativas.",
+        "limitation": "Ordem, memória verbal, familiaridade e leitura influenciam a resposta. A tarefa não estima capacidade individual de memória de trabalho.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas da tarefa original sobre o último símbolo de um grupo. Posso pausar ou encerrar.",
+        "atlas_node": "hirs137-rdoc-ultimo-elemento-de-dois-grupos",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "identificar_ultimo_simbolo_de_um_grupo",
+          "reason": "Sequências originais com conteúdo pareado. A unidade Flexible Updating situa o acompanhamento de informação relevante."
+        }
+      }
+    },
+    {
+      "id": "escolher_documento_que_contem_um_dado",
+      "title": "Escolher o documento que contém uma informação",
+      "scope": "piaac-c2-leitura",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 7,
+      "effort": 2,
+      "needs_observation": true,
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "eligibility": "experimento_original_descritivo",
+      "route": "#pesquisa-pessoal",
+      "instruction": "Leia a informação pedida e observe dois documentos fictícios. Escolha o documento que fornece aquela informação.",
+      "protocol": {
+        "purpose": "Descrever a escolha de fonte diante dos mesmos conteúdos apresentados como campos ou frases.",
+        "completion": "Guardar condições, respostas, omissões, confiança facultativa, interrupções e marcas do navegador em 12 tentativas.",
+        "limitation": "O resultado depende da apresentação e da familiaridade com os campos. A tarefa não estima proficiência em leitura nem valida a informação do documento.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas, omissões, confiança facultativa, interrupções e marcas da tarefa original de escolha de documento. Posso pausar ou encerrar.",
+        "atlas_node": "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "escolher_documento_que_contem_um_dado",
+          "reason": "Materiais originais e pareados nos dois formatos. A procedência conceitual é a seleção de texto pertinente no capítulo de letramento do PIAAC."
         }
       }
     }

@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 426)
+        self.assertEqual(len({row["id"] for row in protocols}), 428)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 367)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 132, 4: 49, 5: 15}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 36, 2: 194, 3: 134, 4: 49, 5: 15}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -922,7 +922,8 @@ class CatalogTest(unittest.TestCase):
                                     "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou",
                                     "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas",
                                     "comparar_medidas_de_regua", "julgar_rota_apos_aviso",
-                                    "comparar_frequencia_por_condicao", "detectar_conflito_entre_avisos"})
+                                    "comparar_frequencia_por_condicao", "detectar_conflito_entre_avisos",
+                                    "identificar_ultimo_simbolo_de_um_grupo", "escolher_documento_que_contem_um_dado"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1080,6 +1081,46 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "identificar_ultimo_simbolo_de_um_grupo":
+                conditions, queries = Counter(), Counter()
+                pairs = {}
+                for row in trials:
+                    cards = [tuple(frame.split(" · ")) for frame in row["preview"]]
+                    label, proposed = row["display"].split(" · ")
+                    groups = [group for group, _ in cards]
+                    if row["condition"] == 0:
+                        self.assertEqual(groups[0], groups[1])
+                        self.assertEqual(groups[2], groups[3])
+                    else:
+                        self.assertEqual(groups[0], groups[2])
+                        self.assertEqual(groups[1], groups[3])
+                    self.assertEqual(Counter(groups), {"Grupo A": 2, "Grupo B": 2})
+                    self.assertEqual({item for _, item in cards}, {"círculo", "quadrado", "estrela", "triângulo"})
+                    last = next(symbol for group, symbol in reversed(cards) if group == label)
+                    self.assertEqual(row["expected"], proposed == last)
+                    conditions[row["condition"], row["expected"]] += 1
+                    queries[row["condition"], label] += 1
+                    by_group = tuple(symbol for ref in ("Grupo A", "Grupo B")
+                                     for group, symbol in cards if group == ref)
+                    pairs.setdefault((label, proposed, by_group), set()).add(row["condition"])
+                self.assertEqual(conditions, {(mode, yes): 3 for mode in (0, 1) for yes in (False, True)})
+                self.assertEqual(queries, {(mode, label): 3 for mode in (0, 1) for label in ("Grupo A", "Grupo B")})
+                self.assertEqual(len(pairs), 6)
+                self.assertTrue(all(pair == {0, 1} for pair in pairs.values()))
+            elif name == "escolher_documento_que_contem_um_dado":
+                choices, pairs = Counter(), {}
+                for index, row in enumerate(trials, 1):
+                    search = row["document_search"]
+                    target, first, second = (search[key] for key in ("target", "first", "second"))
+                    self.assertEqual(sorted(first + second), [0, 1, 2, 3])
+                    self.assertIn(target, range(4))
+                    self.assertEqual(row["expected"], target in first)
+                    choices[row["condition"], row["expected"]] += 1
+                    pairs.setdefault((target, tuple(first), tuple(second)), {})[row["condition"]] = index
+                self.assertEqual(choices, {(mode, yes): 3 for mode in (0, 1) for yes in (False, True)})
+                self.assertEqual(len(pairs), 6)
+                self.assertTrue(all(len(order) == 2 and abs(order[0] - order[1]) >= 3
+                                    for order in pairs.values()))
             elif name == "comparar_frequencia_por_condicao":
                 groups = Counter()
                 tables = {}

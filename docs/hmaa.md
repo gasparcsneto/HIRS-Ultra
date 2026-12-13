@@ -1230,3 +1230,13 @@ O conflito exige que ambos os avisos descrevam o mesmo dia e deem
 horários diferentes. Os resultados preservam condição, resposta,
 omissão, confiança facultativa e marcas do software. A atividade não
 atribui nível de proficiência.
+
+#### Atualização por grupo e seleção de fonte
+
+Dois experimentos originais mantêm o conteúdo pareado entre as condições.
+O primeiro pergunta pelo último símbolo de um grupo após cartões em
+blocos ou intercalados. O segundo pede que a pessoa encontre o documento
+com uma informação, com conteúdo organizado em campos ou em frases.
+Respostas, omissões, confiança facultativa e marcas temporais descrevem
+a atividade. Apresentação, leitura e familiaridade podem afetar os
+registros. As tarefas não estimam capacidade cognitiva individual.

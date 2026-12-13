@@ -59,6 +59,7 @@ struct BinaryStimulus {
     route_update: Option<RouteUpdate>,
     conditional_counts: Option<[[u8; 2]; 2]>,
     notice_comparison: Option<NoticeComparison>,
+    document_search: Option<DocumentSearch>,
 }
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
@@ -108,6 +109,13 @@ struct Notice {
 struct NoticeComparison {
     first: Notice,
     second: Notice,
+}
+
+#[derive(Deserialize)]
+struct DocumentSearch {
+    target: u8,
+    first: [u8; 2],
+    second: [u8; 2],
 }
 
 #[derive(Deserialize)]
@@ -449,7 +457,61 @@ impl BinaryStimulus {
         (self.condition % 3 == change && self.expected == same_order).then_some(same_order)
     }
 
+    fn matches_last_group_item(&self) -> Option<bool> {
+        let [a, b, c, d] = self.preview.as_slice() else {
+            return None;
+        };
+        let (g1, s1) = a.split_once(" · ")?;
+        let (g2, s2) = b.split_once(" · ")?;
+        let (g3, s3) = c.split_once(" · ")?;
+        let (g4, s4) = d.split_once(" · ")?;
+        let (requested, proposed) = self.display.split_once(" · ")?;
+        let shapes = BTreeSet::from([s1, s2, s3, s4]);
+        let expected_shapes = BTreeSet::from(["círculo", "quadrado", "estrela", "triângulo"]);
+        if shapes != expected_shapes
+            || !shapes.contains(proposed)
+            || !matches!(requested, "Grupo A" | "Grupo B")
+            || [g1, g2, g3, g4]
+                .iter()
+                .any(|group| !matches!(*group, "Grupo A" | "Grupo B"))
+        {
+            return None;
+        }
+        let mode = match self.condition {
+            0 => g1 == g2 && g3 == g4 && g1 != g3,
+            1 => g1 == g3 && g2 == g4 && g1 != g2,
+            _ => false,
+        };
+        let last = [(g1, s1), (g2, s2), (g3, s3), (g4, s4)]
+            .into_iter()
+            .rev()
+            .find(|(group, _)| *group == requested)?
+            .1;
+        let answer = proposed == last;
+        (mode && self.expected == answer).then_some(answer)
+    }
+
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::IdentificarUltimoSimboloDeUmGrupo {
+            return self.matches_last_group_item();
+        }
+        if kind == Kind::EscolherDocumentoQueContemUmDado {
+            let search = self.document_search.as_ref()?;
+            let fields = BTreeSet::from([
+                search.first[0],
+                search.first[1],
+                search.second[0],
+                search.second[1],
+            ]);
+            let answer = search.first.contains(&search.target);
+            return (fields == BTreeSet::from([0, 1, 2, 3])
+                && search.target < 4
+                && self.condition < 2
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
         if kind == Kind::CompararFrequenciaPorCondicao {
             let counts = self.conditional_counts?;
             let [[marked_round, plain_round], [marked_square, _]] = counts;
@@ -819,6 +881,8 @@ pub enum Kind {
     JulgarRotaAposAviso,
     CompararFrequenciaPorCondicao,
     DetectarConflitoEntreAvisos,
+    IdentificarUltimoSimboloDeUmGrupo,
+    EscolherDocumentoQueContemUmDado,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -1128,6 +1192,8 @@ pub enum Block {
     JulgarRotaAposAviso { trials: Vec<Detection> },
     CompararFrequenciaPorCondicao { trials: Vec<Detection> },
     DetectarConflitoEntreAvisos { trials: Vec<Detection> },
+    IdentificarUltimoSimboloDeUmGrupo { trials: Vec<Detection> },
+    EscolherDocumentoQueContemUmDado { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1431,6 +1497,12 @@ impl Block {
             }
             Self::DetectarConflitoEntreAvisos { trials } => {
                 (trials, Kind::DetectarConflitoEntreAvisos)
+            }
+            Self::IdentificarUltimoSimboloDeUmGrupo { trials } => {
+                (trials, Kind::IdentificarUltimoSimboloDeUmGrupo)
+            }
+            Self::EscolherDocumentoQueContemUmDado { trials } => {
+                (trials, Kind::EscolherDocumentoQueContemUmDado)
             }
 
             _ => return None,
@@ -1864,7 +1936,9 @@ impl Submission {
             | Block::CompararMedidasDeRegua { .. }
             | Block::JulgarRotaAposAviso { .. }
             | Block::CompararFrequenciaPorCondicao { .. }
-            | Block::DetectarConflitoEntreAvisos { .. } => {
+            | Block::DetectarConflitoEntreAvisos { .. }
+            | Block::IdentificarUltimoSimboloDeUmGrupo { .. }
+            | Block::EscolherDocumentoQueContemUmDado { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels

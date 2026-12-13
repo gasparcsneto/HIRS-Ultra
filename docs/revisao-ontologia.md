@@ -567,3 +567,13 @@ campos de cada aviso. A mesma tabela pode sustentar respostas
 diferentes quando a pergunta muda. Uma incompatibilidade textual
 tampouco decide qual fonte está correta. As relações do Atlas
 continuam candidatas e circunscritas às operações descritas.
+
+### Atlas 0.137.0. Atualização por grupo e seleção de documento
+
+A unidade de atualização flexível do RDoC situa o acompanhamento do
+último conteúdo de cada grupo. A seleção de um documento que contém
+um dado situa-se no capítulo de letramento do PIAAC. Os dois novos
+indicadores têm operações, contraste e materiais originais, com
+procedência e consentimento próprios. O registro distingue organização
+dos estímulos, escolha do participante e condição de observação.
+[Unidade de atualização flexível do NIMH](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/flexible-updating#paradigm_313) · [Quadro da OCDE](https://doi.org/10.1787/4bc2342d-en)

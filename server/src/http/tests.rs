@@ -3066,6 +3066,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         ("piaac-c2-metacognicao", "julgar_rota_apos_aviso"),
         ("piaac-c2-numeracia", "comparar_frequencia_por_condicao"),
         ("piaac-c2-leitura", "detectar_conflito_entre_avisos"),
+        (
+            "rdoc20-memoria-trabalho",
+            "identificar_ultimo_simbolo_de_um_grupo",
+        ),
+        ("piaac-c2-leitura", "escolher_documento_que_contem_um_dado"),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3249,6 +3254,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "julgar_rota_apos_aviso"
                 | "comparar_frequencia_por_condicao"
                 | "detectar_conflito_entre_avisos"
+                | "identificar_ultimo_simbolo_de_um_grupo"
+                | "escolher_documento_que_contem_um_dado"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3394,6 +3401,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "julgar_rota_apos_aviso"
                 | "comparar_frequencia_por_condicao"
                 | "detectar_conflito_entre_avisos"
+                | "identificar_ultimo_simbolo_de_um_grupo"
+                | "escolher_documento_que_contem_um_dado"
         ) {
             assert_eq!(summary["trials"], 12);
             assert_eq!(summary["exact"], 11);

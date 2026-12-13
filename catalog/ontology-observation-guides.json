@@ -1,6 +1,6 @@
 {
-  "version": "1.42.0",
-  "ontology_release": "0.136.0",
+  "version": "1.43.0",
+  "ontology_release": "0.137.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -6727,6 +6727,18 @@
       "context": "Cenário fictício. Sem material de instrumentos e sem dados identificáveis.",
       "window": "Uma execução voluntária de 12 tentativas nas condições programadas.",
       "limitation": "Os avisos só informam dias e horários fictícios. Um conflito textual não identifica qual fonte é verdadeira nem mede letramento."
+    },
+    "hirs137-rdoc-ultimo-elemento-de-dois-grupos": {
+      "method": "Experimento original de escolha discreta com verificação do gabarito no servidor.",
+      "context": "Tarefa local voluntária com estímulos fictícios originais.",
+      "window": "Uma execução de 12 tentativas em duas condições programadas.",
+      "limitation": "Ordem, memória verbal, familiaridade e leitura influenciam a resposta. A tarefa não estima capacidade individual de memória de trabalho."
+    },
+    "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos": {
+      "method": "Experimento original de escolha discreta com verificação do gabarito no servidor.",
+      "context": "Tarefa local voluntária com estímulos fictícios originais.",
+      "window": "Uma execução de 12 tentativas em duas condições programadas.",
+      "limitation": "O resultado depende da apresentação e da familiaridade com os campos. A tarefa não estima proficiência em leitura nem valida a informação do documento."
     }
   }
 }

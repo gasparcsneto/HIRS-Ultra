@@ -6230,5 +6230,359 @@
         }
       }
     ]
+  },
+  "identificar_ultimo_simbolo_de_um_grupo": {
+    "labels": [
+      "Grupos em blocos",
+      "Grupos intercalados"
+    ],
+    "indicator": "hirs137-rdoc-ultimo-elemento-de-dois-grupos",
+    "legend": "Atualização original em dois grupos",
+    "prompt": "A combinação mostrada foi a última apresentação desse grupo?",
+    "yes": "Foi a última desse grupo",
+    "no": "Não foi a última desse grupo",
+    "limit_ms": 6500,
+    "preview_step_ms": 850,
+    "post_preview_ms": 400,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Grupo A · quadrado",
+        "expected": true,
+        "preview": [
+          "Grupo A · círculo",
+          "Grupo A · quadrado",
+          "Grupo B · triângulo",
+          "Grupo B · estrela"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo B · círculo",
+        "expected": false,
+        "preview": [
+          "Grupo B · círculo",
+          "Grupo B · quadrado",
+          "Grupo A · estrela",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo B · triângulo",
+        "expected": false,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo A · círculo",
+          "Grupo B · estrela",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo B · círculo",
+        "expected": true,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo A · triângulo",
+          "Grupo B · círculo",
+          "Grupo A · estrela"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo A · triângulo",
+        "expected": true,
+        "preview": [
+          "Grupo A · quadrado",
+          "Grupo B · estrela",
+          "Grupo A · triângulo",
+          "Grupo B · círculo"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo B · triângulo",
+        "expected": false,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo B · estrela",
+          "Grupo A · círculo",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo A · quadrado",
+        "expected": false,
+        "preview": [
+          "Grupo A · triângulo",
+          "Grupo B · estrela",
+          "Grupo A · círculo",
+          "Grupo B · quadrado"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo A · triângulo",
+        "expected": true,
+        "preview": [
+          "Grupo A · quadrado",
+          "Grupo A · triângulo",
+          "Grupo B · estrela",
+          "Grupo B · círculo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo B · círculo",
+        "expected": false,
+        "preview": [
+          "Grupo B · círculo",
+          "Grupo A · estrela",
+          "Grupo B · quadrado",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo A · quadrado",
+        "expected": true,
+        "preview": [
+          "Grupo A · círculo",
+          "Grupo B · triângulo",
+          "Grupo A · quadrado",
+          "Grupo B · estrela"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo B · círculo",
+        "expected": true,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo B · círculo",
+          "Grupo A · triângulo",
+          "Grupo A · estrela"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo A · quadrado",
+        "expected": false,
+        "preview": [
+          "Grupo A · triângulo",
+          "Grupo A · círculo",
+          "Grupo B · estrela",
+          "Grupo B · quadrado"
+        ]
+      }
+    ]
+  },
+  "escolher_documento_que_contem_um_dado": {
+    "labels": [
+      "Informação em lista de campos",
+      "Informação em frase"
+    ],
+    "indicator": "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos",
+    "legend": "Localização original de informação em dois documentos",
+    "prompt": "Que documento contém a informação pedida?",
+    "yes": "Documento A",
+    "no": "Documento B",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 0,
+          "first": [
+            0,
+            1
+          ],
+          "second": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            0
+          ],
+          "second": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            1
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 2,
+          "first": [
+            1,
+            3
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            0
+          ],
+          "second": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 0,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 3,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 0,
+          "first": [
+            0,
+            1
+          ],
+          "second": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 0,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 2,
+          "first": [
+            1,
+            3
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 3,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            1
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      }
+    ]
   }
 }
