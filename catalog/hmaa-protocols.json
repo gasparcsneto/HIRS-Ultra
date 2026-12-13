@@ -1,5 +1,5 @@
 {
-  "version": "1.66.0",
+  "version": "1.67.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -20948,6 +20948,141 @@
               "id": "qualificar",
               "prompt": "Na avaliação depois de terminar, gostou da mesma parte ou de outra? A resposta pode ficar em aberto.",
               "observable": "Avaliação posterior distinta"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_intencao_propria_e_experiencia_posterior",
+      "title": "Descrever uma tentativa cotidiana de se sentir melhor",
+      "instruction": "Escolha uma ação simples já realizada, como ouvir uma música ou reorganizar uma pausa. Use uma descrição geral. Não é preciso detalhar o motivo da escolha se preferir omiti-lo.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "eros-alvo-e-direcao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Guardar a mudança desejada, a ação e a experiência posterior de modo separado.",
+        "completion": "Guardar a sequência com as respostas disponíveis. Assinale elementos omitidos ou desconhecidos.",
+        "limitation": "A recordação pode reorganizar a ordem dos acontecimentos. A sequência não demonstra efeito causal.",
+        "consent": "Autorizo guardar as respostas voluntárias de «Descrever uma tentativa cotidiana de se sentir melhor» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs151-melhora-propria-pretendida-e-experiencia-depois",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs151-melhora-propria-pretendida-e-experiencia-depois, revisão 1. Fonte niven-et-al-eros-2011. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que mudança pretendia sentir naquela ocasião? Pode marcar que ficou indefinida.",
+              "observable": "Mudança desejada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que ação realizou e que outra condição estava presente?",
+              "observable": "Ação e contexto"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que diferença percebeu depois, se percebeu alguma?",
+              "observable": "Experiência posterior ou lacuna"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "observar_apoio_oferecido_e_retorno_recebido",
+      "title": "Distinguir oferta de apoio e retorno observado",
+      "instruction": "Considere uma situação comum em que já ofereceu apoio. Guarde somente o tipo geral de ação e de retorno, sem citar nomes, falas ou mensagens privadas.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "eros-alvo-e-direcao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Separar a intenção de apoiar, a ação e o que a outra pessoa informou.",
+        "completion": "Guardar a sequência com as respostas disponíveis. Assinale elementos omitidos ou desconhecidos.",
+        "limitation": "A resposta de outra pessoa só estabelece o que foi comunicado. Seu estado afetivo permanece desconhecido quando não declarado.",
+        "consent": "Autorizo guardar as respostas voluntárias de «Distinguir oferta de apoio e retorno observado» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs151-melhora-pretendida-e-retorno-de-outra-pessoa, revisão 1. Fonte niven-et-al-eros-2011. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual ação você observou ter realizado?",
+              "observable": "Ação própria observada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que mudança desejava para a outra pessoa?",
+              "observable": "Intenção declarada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve resposta observável? Que informação segue em aberto?",
+              "observable": "Resposta observada e limite de interpretação"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 10,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_busca_e_disponibilidade_de_conforto",
+      "title": "Descrever pedido de conforto e resposta disponível",
+      "instruction": "Use uma situação inventada ou uma ocasião simples em que procurou apoio. Se não quiser identificar o assunto, escreva apenas se o caso é lembrado ou fictício.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "ierq-finalidades-regulacao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir a procura de apoio, o retorno e eventual conforto relatado.",
+        "completion": "Guardar a sequência com as respostas disponíveis. Assinale elementos omitidos ou desconhecidos.",
+        "limitation": "Pedido, resposta e experiência de conforto dizem respeito a eventos distintos. Sem relato, as intenções de terceiros permanecem em aberto.",
+        "consent": "Autorizo guardar as respostas voluntárias de «Descrever pedido de conforto e resposta disponível» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs151-pedido-de-conforto-e-resposta-disponivel",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_colaboracao_perspectiva, edição 1.0.0. Indicador hirs151-pedido-de-conforto-e-resposta-disponivel, revisão 1. Fonte hofmann-ierq-2016. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de apoio foi solicitado? O caso é real ou inventado?",
+              "observable": "Solicitação e procedência"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Alguma resposta foi recebida? Pode registrar que não sabe ou que a resposta ainda falta.",
+              "observable": "Resposta disponível ou ausente"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Houve conforto indicado por quem pediu? Pode deixar esse campo em aberto.",
+              "observable": "Experiência declarada ou omissão"
             }
           ]
         }

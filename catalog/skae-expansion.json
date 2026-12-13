@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1537,6 +1537,38 @@
       "kind": "instrumento",
       "construct_ids": [
         "conflito-abordagens"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "eros-en-2011",
+      "title": "EROS, edição original de 2011",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "language": "en",
+      "publication_year": 2011,
+      "kind": "instrumento",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "eros-pt-pt-2023",
+      "title": "EROS, adaptação portuguesa de 2023",
+      "source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "language": "pt-PT",
+      "publication_year": 2023,
+      "kind": "versao",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

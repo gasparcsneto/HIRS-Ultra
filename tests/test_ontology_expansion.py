@@ -545,6 +545,29 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(matched["method"], "observacao")
         self.assertEqual(matched["prompts"][-1]["observable"], "Valência declarada ou omissão")
 
+    def test_eros_keeps_target_and_direction_separate_from_recorded_outcome(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-eros-alvo-e-direcao.tsv"
+        sources = review.load(catalog / "sources/hio-eros-alvo-e-direcao-fontes.json")
+        batch = review.load(catalog / "ontology-eros-target-and-direction-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        self.assertEqual({row["facet_key"] for row in rows if row["natureza"] == "dimensao_do_modelo"}, {
+            "intrinsic_affect_improving", "intrinsic_affect_worsening", "extrinsic_affect_improving", "extrinsic_affect_worsening",
+        })
+        guides = review.load(catalog / "hmaa-guide-family.json")["variants"]
+        active = {row["characteristic"]["id"] for row in guides if row["indicator"]["id"].startswith("hirs151-")}
+        self.assertEqual(active, {"eros-melhora-afetiva-propria", "eros-melhora-afetiva-alheia", "ierq-buscar-conforto"})
+        dossiers = review.load(catalog / "sire.json")["dossiers"]
+        eros = [row for row in dossiers if row["id"].startswith("eros-")]
+        self.assertEqual(len(eros), 2)
+        self.assertTrue(all(row["fields"]["application"]["status"] == "restrito" for row in eros))
+        self.assertTrue(all(row["fields"]["pt_br"]["status"] == "pendente" for row in eros))
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1700,6 +1723,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-mpq-bf-facetas-e-observaveis.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-inferencia-tempo-e-compromisso.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-mfoem-afetos-e-referentes.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-eros-alvo-e-direcao.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

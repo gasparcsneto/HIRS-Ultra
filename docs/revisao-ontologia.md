@@ -801,3 +801,16 @@ percebida, além de experiência agradável e avaliação posterior. O registro
 da diferença entre previsão e desfecho preserva a reação como declaração
 facultativa. As atividades mantêm o consentimento e evitam inferência
 automática de emoção a partir de comportamento ou expressão facial.
+
+### Atlas 0.151.0. Alvo, direção e resultado na regulação afetiva
+
+As quatro dimensões nomeadas no estudo original do EROS distinguem
+o alvo próprio ou alheio e a melhora ou piora pretendida. As relações
+com o modelo de regulação interpessoal de Zaki e Williams indicam
+sobreposição. As fichas de observação registram a procedência da
+intenção, a ação ocorrida e o resultado disponível em campos distintos.
+As dimensões de piora usam descrição ficcional, sem atividade de
+indução. O HMAA oferece três roteiros voluntários de autorreflexão
+e observação, incluindo um novo vínculo de conforto associado ao IERQ.
+[Niven et al., 2011](https://doi.org/10.1007/s12144-011-9099-9) ·
+[Folha de curadoria](../catalog/sources/hio-eros-alvo-e-direcao.tsv)

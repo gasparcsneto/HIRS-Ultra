@@ -1,6 +1,6 @@
 {
-  "version": "1.56.0",
-  "ontology_release": "0.150.0",
+  "version": "1.57.0",
+  "ontology_release": "0.151.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7543,6 +7543,36 @@
       "context": "Experiência de lazer voluntária, sem anexar material de terceiros.",
       "window": "Do trecho recordado à anotação da avaliação naquela etapa.",
       "limitation": "Uma experiência agradável não determina preferência geral nem benefício psicológico."
+    },
+    "hirs151-melhora-propria-pretendida-e-experiencia-depois": {
+      "method": "Autorreflexão breve com intenção e experiência posterior em campos separados.",
+      "context": "Ação comum já realizada, de baixo risco, sem necessidade de narrar sofrimento ou tratamento.",
+      "window": "Da intenção lembrada à primeira experiência posterior que a pessoa queira registrar.",
+      "limitation": "A recordação pode reorganizar a ordem dos acontecimentos. A sequência não demonstra efeito causal."
+    },
+    "hirs151-direcao-autodeclarada-em-cena-ficticia": {
+      "method": "Leitura de cena ficcional com classificação entre declaração, atribuição e falta de informação.",
+      "context": "Cena inventada e voluntária, sem solicitar que a pessoa piore seu estado afetivo.",
+      "window": "Uma leitura do trecho e registro da procedência da interpretação.",
+      "limitation": "O registro é uma interpretação da cena. Nenhuma tentativa de piora é induzida ou medida."
+    },
+    "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa": {
+      "method": "Observação de ação própria e de retorno recebido, com intenção declarada separadamente.",
+      "context": "Apoio cotidiano de baixo risco, ocorrido antes da atividade. Omitir mensagens e detalhes identificáveis.",
+      "window": "Da ação de apoio ao primeiro retorno disponível, inclusive ausência de retorno.",
+      "limitation": "A resposta de outra pessoa só estabelece o que foi comunicado. Seu estado afetivo permanece desconhecido quando não declarado."
+    },
+    "hirs151-direcao-alheia-atribuida-ou-expressa-em-cena": {
+      "method": "Leitura de cena ficcional com distinção entre objetivo expresso e atribuído.",
+      "context": "Cena descrita em termos genéricos, sem pedir execução de ações que afetem terceiros.",
+      "window": "Da leitura ao registro da base da interpretação.",
+      "limitation": "A classificação descreve uma inferência na cena. Não comprova intenção em uma relação real."
+    },
+    "hirs151-pedido-de-conforto-e-resposta-disponivel": {
+      "method": "Autorrelato situado voluntário, com opção de cena inventada e registro do tipo de fonte.",
+      "context": "Interação cotidiana de baixo risco. Guardar somente papéis genéricos.",
+      "window": "De uma solicitação relatada à resposta disponível, se houve.",
+      "limitation": "Pedido, resposta e experiência de conforto dizem respeito a eventos distintos. Sem relato, as intenções de terceiros permanecem em aberto."
     }
   }
 }

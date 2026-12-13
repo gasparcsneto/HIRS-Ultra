@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.150.0",
+  "release": "0.151.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -45864,6 +45864,131 @@
         "obo-mfoem-2025-07-31"
       ],
       "operationalization": "Registrar qual componente da atividade ficou agradável durante a execução e em que passo apareceu, distinguindo avaliação posterior quando disponível."
+    },
+    {
+      "id": "eros-alvo-e-direcao",
+      "kind": "subdominio",
+      "label": "Alvo e direção da regulação afetiva no EROS",
+      "definition": "Agrupamento editorial das quatro dimensões identificadas para o EROS de 2011. Distingue o alvo da regulação e a direção pretendida do afetivo sem presumir mudança efetiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "id": "eros-melhora-afetiva-propria",
+      "kind": "construto",
+      "label": "Regulação orientada a melhorar o próprio afeto",
+      "definition": "Forma proposta de regular o afeto tendo como alvo a própria experiência e como direção a melhora pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "id": "eros-piora-afetiva-propria",
+      "kind": "construto",
+      "label": "Regulação orientada a piorar o próprio afeto",
+      "definition": "Forma proposta de regular o afeto tendo como alvo a própria experiência e como direção a piora pretendida. A direção referida pertence ao objetivo, independentemente do efeito ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "id": "eros-melhora-afetiva-alheia",
+      "kind": "construto",
+      "label": "Regulação orientada a melhorar o afeto de outra pessoa",
+      "definition": "Forma proposta de regular o afeto em que se busca que outra pessoa se sinta melhor. A ajuda percebida e a mudança afetiva efetiva dependem da informação disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "id": "eros-piora-afetiva-alheia",
+      "kind": "construto",
+      "label": "Regulação orientada a piorar o afeto de outra pessoa",
+      "definition": "Forma proposta de regular o afeto em que se busca que outra pessoa se sinta pior. Para reconhecer essa direção no relato, é preciso distinguir intenção expressa de intenção atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "id": "hirs151-melhora-propria-pretendida-e-experiencia-depois",
+      "kind": "indicador",
+      "label": "Melhora própria pretendida e experiência posterior",
+      "definition": "Descrever uma ação cotidiana já feita com intenção declarada de se sentir melhor e guardar a experiência relatada antes e depois em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ],
+      "operationalization": "Descrever uma ação cotidiana já feita com intenção declarada de se sentir melhor e guardar a experiência relatada antes e depois em campos distintos."
+    },
+    {
+      "id": "hirs151-direcao-autodeclarada-em-cena-ficticia",
+      "kind": "indicador",
+      "label": "Direção afetiva própria enunciada em uma cena",
+      "definition": "Numa cena ficcional, registrar se o próprio personagem declara buscar piora da experiência afetiva, se a direção é apenas atribuída ou se permanece desconhecida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ],
+      "operationalization": "Numa cena ficcional, registrar se o próprio personagem declara buscar piora da experiência afetiva, se a direção é apenas atribuída ou se permanece desconhecida."
+    },
+    {
+      "id": "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa",
+      "kind": "indicador",
+      "label": "Melhora pretendida para outra pessoa e retorno disponível",
+      "definition": "Registrar a ação de apoio já ocorrida, o efeito pretendido e o que a resposta recebida de fato informa, mantendo em aberto sensações de terceiros sem declaração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ],
+      "operationalization": "Registrar a ação de apoio já ocorrida, o efeito pretendido e o que a resposta recebida de fato informa, mantendo em aberto sensações de terceiros sem declaração."
+    },
+    {
+      "id": "hirs151-direcao-alheia-atribuida-ou-expressa-em-cena",
+      "kind": "indicador",
+      "label": "Piora pretendida para outra pessoa na descrição ficcional",
+      "definition": "Classificar, em uma cena ficcional de baixa intensidade, se a direção de piora para outra pessoa está expressa, apenas inferida ou indisponível, guardando a informação que sustenta a classificação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ],
+      "operationalization": "Classificar, em uma cena ficcional de baixa intensidade, se a direção de piora para outra pessoa está expressa, apenas inferida ou indisponível, guardando a informação que sustenta a classificação."
+    },
+    {
+      "id": "hirs151-pedido-de-conforto-e-resposta-disponivel",
+      "kind": "indicador",
+      "label": "Pedido de conforto e resposta disponível",
+      "definition": "Registrar se a pessoa buscou conforto, qual forma geral de apoio pediu e se houve resposta, descrita separadamente do estado afetivo posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ],
+      "operationalization": "Registrar se a pessoa buscou conforto, qual forma geral de apoio pediu e se houve resposta, descrita separadamente do estado afetivo posterior."
     }
   ],
   "relations": [
@@ -101921,6 +102046,221 @@
       "source_ids": [
         "obo-mfoem-2025-07-31"
       ]
+    },
+    {
+      "from": {
+        "id": "eros-alvo-e-direcao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-alvo-e-direcao",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocional-interpessoal",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "niven-et-al-eros-2011",
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-melhora-afetiva-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-alvo-e-direcao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-melhora-afetiva-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "niven-et-al-eros-2011",
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-piora-afetiva-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-alvo-e-direcao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-piora-afetiva-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "niven-et-al-eros-2011",
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-melhora-afetiva-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-alvo-e-direcao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-melhora-afetiva-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocao-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "niven-et-al-eros-2011",
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-piora-afetiva-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-alvo-e-direcao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "eros-piora-afetiva-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocao-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "niven-et-al-eros-2011",
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs151-melhora-propria-pretendida-e-experiencia-depois",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-melhora-afetiva-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs151-direcao-autodeclarada-em-cena-ficticia",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-piora-afetiva-propria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-melhora-afetiva-alheia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs151-direcao-alheia-atribuida-ou-expressa-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "eros-piora-afetiva-alheia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "niven-et-al-eros-2011"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs151-pedido-de-conforto-e-resposta-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "ierq-buscar-conforto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hofmann-ierq-2016"
+      ]
     }
   ],
   "sources": [
@@ -103020,6 +103360,12 @@
       "id": "crocetti-rubini-meeus-identidade-2008",
       "citation": "Crocetti, Rubini e Meeus (2008). Capturing the dynamics of identity formation in various ethnic groups: Development and validation of a three-dimensional model. Journal of Adolescence 31(2), 207–222. DOI 10.1016/j.adolescence.2007.09.002. Publicado online em 2007. Três dimensões nomeadas no resumo primário depositado pelo editor no Crossref. Os participantes do estudo eram adolescentes.",
       "locator": "https://doi.org/10.1016/j.adolescence.2007.09.002",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "niven-et-al-eros-2011",
+      "citation": "Niven, Totterdell, Stride e Holman (2011). Emotion Regulation of Others and Self (EROS): The Development and Validation of a New Individual Difference Measure. Current Psychology 30, 53–73. DOI 10.1007/s12144-011-9099-9. Quatro fatores nomeados no resumo público do editor. SHA-256 da página pública consultada 0ffa7543fdf88d083c5627cf68dc5d97681090d1b062b48f5a90520155345a7f.",
+      "locator": "https://link.springer.com/article/10.1007/s12144-011-9099-9",
       "accessed_on": "2026-12-13"
     }
   ]

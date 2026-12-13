@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.150.0",
+  "ontology_release": "0.151.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3734,6 +3734,16 @@
     "obo-mfoem-000056": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "obo-mfoem-000085": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
     "obo-mfoem-000201": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
-    "obo-mfoem-000218": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"}
+    "obo-mfoem-000218": {"revision": 1, "class": "estado", "basis": "ficha_de_curadoria"},
+    "eros-alvo-e-direcao": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "eros-melhora-afetiva-alheia": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "eros-melhora-afetiva-propria": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "eros-piora-afetiva-alheia": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "eros-piora-afetiva-propria": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "hirs151-direcao-alheia-atribuida-ou-expressa-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs151-direcao-autodeclarada-em-cena-ficticia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs151-melhora-propria-pretendida-e-experiencia-depois": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs151-pedido-de-conforto-e-resposta-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

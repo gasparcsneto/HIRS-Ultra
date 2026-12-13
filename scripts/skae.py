@@ -154,6 +154,8 @@ def catalog():
                     or set(plan["construct_ids"]) != set(candidate["construct_ids"])):
                 raise ValueError("identificador candidato repetido com origem divergente")
             plan["kind"] = candidate["kind"]
+            if plan["language"] is None and candidate.get("language") != "pt-BR":
+                plan["language"] = candidate.get("language")
             continue
         query = candidate["title"] + " IPIP" if key.startswith("ipip-") else candidate["title"]
         plans[key] = {"edition": candidate["title"], "query": query,

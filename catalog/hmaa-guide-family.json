@@ -12837,6 +12837,123 @@
           "observable": "Avaliação posterior distinta"
         }
       ]
+    },
+    {
+      "id": "distinguir_intencao_propria_e_experiencia_posterior",
+      "title": "Descrever uma tentativa cotidiana de se sentir melhor",
+      "instruction": "Escolha uma ação simples já realizada, como ouvir uma música ou reorganizar uma pausa. Use uma descrição geral. Não é preciso detalhar o motivo da escolha se preferir omiti-lo.",
+      "purpose": "Guardar a mudança desejada, a ação e a experiência posterior de modo separado.",
+      "completion": "Guardar a sequência com as respostas disponíveis. Assinale elementos omitidos ou desconhecidos.",
+      "edition": "1.0.0",
+      "scope": "eros-alvo-e-direcao",
+      "method": "reflexao",
+      "source": "niven-et-al-eros-2011",
+      "limitation": "A recordação pode reorganizar a ordem dos acontecimentos. A sequência não demonstra efeito causal.",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs151-melhora-propria-pretendida-e-experiencia-depois",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "eros-melhora-afetiva-propria",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias de «Descrever uma tentativa cotidiana de se sentir melhor» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que mudança pretendia sentir naquela ocasião? Pode marcar que ficou indefinida.",
+          "observable": "Mudança desejada"
+        },
+        {
+          "prompt": "Que ação realizou e que outra condição estava presente?",
+          "observable": "Ação e contexto"
+        },
+        {
+          "prompt": "Que diferença percebeu depois, se percebeu alguma?",
+          "observable": "Experiência posterior ou lacuna"
+        }
+      ]
+    },
+    {
+      "id": "observar_apoio_oferecido_e_retorno_recebido",
+      "title": "Distinguir oferta de apoio e retorno observado",
+      "instruction": "Considere uma situação comum em que já ofereceu apoio. Guarde somente o tipo geral de ação e de retorno, sem citar nomes, falas ou mensagens privadas.",
+      "purpose": "Separar a intenção de apoiar, a ação e o que a outra pessoa informou.",
+      "completion": "Guardar a sequência com as respostas disponíveis. Assinale elementos omitidos ou desconhecidos.",
+      "edition": "1.0.0",
+      "scope": "eros-alvo-e-direcao",
+      "method": "observacao",
+      "source": "niven-et-al-eros-2011",
+      "limitation": "A resposta de outra pessoa só estabelece o que foi comunicado. Seu estado afetivo permanece desconhecido quando não declarado.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "eros-melhora-afetiva-alheia",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias de «Distinguir oferta de apoio e retorno observado» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ação você observou ter realizado?",
+          "observable": "Ação própria observada"
+        },
+        {
+          "prompt": "Que mudança desejava para a outra pessoa?",
+          "observable": "Intenção declarada"
+        },
+        {
+          "prompt": "Houve resposta observável? Que informação segue em aberto?",
+          "observable": "Resposta observada e limite de interpretação"
+        }
+      ]
+    },
+    {
+      "id": "situar_busca_e_disponibilidade_de_conforto",
+      "title": "Descrever pedido de conforto e resposta disponível",
+      "instruction": "Use uma situação inventada ou uma ocasião simples em que procurou apoio. Se não quiser identificar o assunto, escreva apenas se o caso é lembrado ou fictício.",
+      "purpose": "Distinguir a procura de apoio, o retorno e eventual conforto relatado.",
+      "completion": "Guardar a sequência com as respostas disponíveis. Assinale elementos omitidos ou desconhecidos.",
+      "edition": "1.0.0",
+      "scope": "ierq-finalidades-regulacao",
+      "method": "reflexao",
+      "source": "hofmann-ierq-2016",
+      "limitation": "Pedido, resposta e experiência de conforto dizem respeito a eventos distintos. Sem relato, as intenções de terceiros permanecem em aberto.",
+      "template": {
+        "id": "registro_colaboracao_perspectiva",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs151-pedido-de-conforto-e-resposta-disponivel",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "ierq-buscar-conforto",
+        "version": 1
+      },
+      "consent": "Autorizo guardar as respostas voluntárias de «Descrever pedido de conforto e resposta disponível» no laboratório local cifrado. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de apoio foi solicitado? O caso é real ou inventado?",
+          "observable": "Solicitação e procedência"
+        },
+        {
+          "prompt": "Alguma resposta foi recebida? Pode registrar que não sabe ou que a resposta ainda falta.",
+          "observable": "Resposta disponível ou ausente"
+        },
+        {
+          "prompt": "Houve conforto indicado por quem pediu? Pode deixar esse campo em aberto.",
+          "observable": "Experiência declarada ou omissão"
+        }
+      ]
     }
   ]
 }

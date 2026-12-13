@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -872,6 +872,10 @@
     "inst-delta-9": {
       "label": "Delta 9 Scale (DELTA)",
       "source": "https://www.psycharchives.org/en/item/e7278535-f821-4b5a-ac5c-b73abcf5d904"
+    },
+    "inst-eros-niven": {
+      "label": "Emotion Regulation of Others and Self (EROS)",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9"
     }
   },
   "records": {
@@ -2369,6 +2373,19 @@
       "relation": "edicao",
       "source": "https://www.psycharchives.org/en/item/e7278535-f821-4b5a-ac5c-b73abcf5d904",
       "note": "Depósito de Knežević, Savić, Kutlešić e Opačić com versões em inglês, alemão e sérvio. O depósito relaciona o estudo DOI 10.1016/j.jrp.2017.06.001. Identidade documentada, sem presumir equivalência das versões ou elegibilidade."
+    },
+    "eros-en-2011": {
+      "canonical_id": "inst-eros-niven",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "note": "Estudo primário identifica a escala original de quatro fatores. A identificação da edição não estabelece direitos de reprodução."
+    },
+    "eros-pt-pt-2023": {
+      "canonical_id": "inst-eros-niven",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "note": "A versão em português foi estudada em amostra clínica de Portugal. Preservar edição e evidências próprias na linhagem EROS.",
+      "parent": "eros-en-2011"
     }
   }
 }
