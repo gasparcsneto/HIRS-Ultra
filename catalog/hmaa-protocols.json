@@ -1,5 +1,5 @@
 {
-  "version": "1.67.0",
+  "version": "1.68.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -21083,6 +21083,141 @@
               "id": "qualificar",
               "prompt": "Houve conforto indicado por quem pediu? Pode deixar esse campo em aberto.",
               "observable": "Experiência declarada ou omissão"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_sensacao_espontanea_em_atividade_comum",
+      "title": "Descrever uma sensação espontânea durante uma atividade",
+      "instruction": "Recorde uma atividade cotidiana concluída, como digitar ou preparar materiais. Se notou espontaneamente alguma sensação, pode descrever onde a percebeu de forma aproximada. Não é necessário repetir a atividade.",
+      "edition": "1.0.0",
+      "method": "observacao",
+      "scope": "maia2-autorrelato-interoceptivo",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a ordem entre a etapa da atividade e a detecção relatada, preservando ausência e omissão.",
+        "completion": "Salvar as respostas disponíveis. A pessoa pode marcar informação insuficiente ou omitir campos.",
+        "limitation": "O relato depende de atenção e lembrança. Não estima acurácia fisiológica.",
+        "consent": "Autorizo o registro local cifrado das minhas respostas voluntárias a «Descrever uma sensação espontânea durante uma atividade». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs152-sensacao-notada-em-atividade-neutra",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de episodio_uma_acao, edição 1.0.0. Indicador hirs152-sensacao-notada-em-atividade-neutra, revisão 1. Fonte mehling-et-al-maia2-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que tipo de atividade realizava?",
+              "observable": "Atividade em termos gerais"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Notou espontaneamente alguma sensação naquela ocasião? Onde, se quiser informar?",
+              "observable": "Sensação percebida ou campo omitido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Em que etapa a notou, se consegue recordar?",
+              "observable": "Referência temporal e incerteza"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 8,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "distinguir_sensacao_emocao_e_ordem_lembrada",
+      "title": "Separar sensação e emoção lembradas",
+      "instruction": "Escolha um episódio comum e já encerrado. Use apenas uma descrição geral e registre separadamente a sensação e a emoção, caso queira falar sobre elas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "maia2-autorrelato-interoceptivo",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Preservar a experiência relatada, a ordem lembrada e a interpretação em campos diferentes.",
+        "completion": "Salvar as respostas disponíveis. A pessoa pode marcar informação insuficiente ou omitir campos.",
+        "limitation": "O relato conserva o sentido atribuído. A ordem lembrada não estabelece causalidade.",
+        "consent": "Autorizo o registro local cifrado das minhas respostas voluntárias a «Separar sensação e emoção lembradas». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs152-sensacao-e-emocao-em-campos-separados",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs152-sensacao-e-emocao-em-campos-separados, revisão 1. Fonte mehling-et-al-maia2-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que sensação recorda, se quiser informar?",
+              "observable": "Sensação corporal relatada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que emoção nomearia naquela ocasião, se alguma?",
+              "observable": "Emoção nomeada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Recorda a ordem? Deseja registrar alguma relação percebida ou deixar isso em aberto?",
+              "observable": "Sequência lembrada e atribuição"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 1,
+      "minutes": 6,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "situar_uma_pausa_ja_realizada",
+      "title": "Descrever o que foi considerado ao pausar ou continuar",
+      "instruction": "Escolha uma pausa ou continuação de atividade comum que já tenha acontecido. Não precisa relatar desconforto, sintomas ou continuar a atividade para concluir o roteiro.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "maia2-autorrelato-interoceptivo",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Distinguir sensação considerada, outros critérios e decisão realizada.",
+        "completion": "Salvar as respostas disponíveis. A pessoa pode marcar informação insuficiente ou omitir campos.",
+        "limitation": "A ação pode refletir ritmos, exigências externas ou outros sinais. O registro não prescreve conduta.",
+        "consent": "Autorizo o registro local cifrado das minhas respostas voluntárias a «Descrever o que foi considerado ao pausar ou continuar». Posso omitir, pausar ou excluir.",
+        "atlas_node": "hirs152-sensacao-referida-e-decisao-de-pausa",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador hirs152-sensacao-referida-e-decisao-de-pausa, revisão 1. Fonte mehling-et-al-maia2-2018. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que atividade estava realizando e que decisão tomou?",
+              "observable": "Atividade e ação tomada"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Alguma sensação foi considerada? Pode deixar em aberto.",
+              "observable": "Referente corporal percebido"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outro elemento ajudou a decidir, como tempo ou condições da tarefa?",
+              "observable": "Critérios adicionais"
             }
           ]
         }

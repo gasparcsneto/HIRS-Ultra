@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.11.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1569,6 +1569,26 @@
         "eros-piora-afetiva-propria",
         "eros-melhora-afetiva-alheia",
         "eros-piora-afetiva-alheia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "maia2-en-2018",
+      "title": "MAIA-2, edição original de 37 itens",
+      "source": "https://doi.org/10.1371/journal.pone.0208034",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "maia2-percepcao-de-sensacoes",
+        "maia2-resposta-de-distracao",
+        "maia2-preocupacao-com-desconforto",
+        "maia2-direcao-da-atencao-corporal",
+        "maia2-ligacao-corpo-e-emocao",
+        "maia2-autorregulacao-com-atencao-corporal",
+        "maia2-escuta-de-sensacao-para-obter-informacao",
+        "maia2-confianca-corporal"
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"

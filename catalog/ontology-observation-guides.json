@@ -1,6 +1,6 @@
 {
-  "version": "1.57.0",
-  "ontology_release": "0.151.0",
+  "version": "1.58.0",
+  "ontology_release": "0.152.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7573,6 +7573,54 @@
       "context": "Interação cotidiana de baixo risco. Guardar somente papéis genéricos.",
       "window": "De uma solicitação relatada à resposta disponível, se houve.",
       "limitation": "Pedido, resposta e experiência de conforto dizem respeito a eventos distintos. Sem relato, as intenções de terceiros permanecem em aberto."
+    },
+    "hirs152-sensacao-notada-em-atividade-neutra": {
+      "method": "Registro descritivo de sensação espontânea em atividade já realizada.",
+      "context": "Atividade neutra escolhida pela pessoa, sem instrução de provocar sensações.",
+      "window": "Da etapa em que a sensação foi notada à primeira anotação que a pessoa queira guardar.",
+      "limitation": "O relato depende de atenção e lembrança. Não estima acurácia fisiológica."
+    },
+    "hirs152-mudanca-de-foco-apos-incomodo-lembrado": {
+      "method": "Autorreflexão sobre sequência percebida entre sensação e foco da atenção.",
+      "context": "Lembrança facultativa de incômodo leve ou descrição fictícia. Omitir detalhes sensíveis.",
+      "window": "Do incômodo percebido à primeira mudança de foco lembrada.",
+      "limitation": "A mudança de foco pode decorrer da tarefa. Um relato não caracteriza estratégia habitual de distração."
+    },
+    "hirs152-preocupacao-e-interpretacao-em-cena": {
+      "method": "Leitura de cena fictícia com distinção entre sensação, preocupação e informação indisponível.",
+      "context": "Cena genérica, sem solicitação de relato de sintoma ou de interpretação clínica.",
+      "window": "Uma leitura e uma classificação da informação disponível.",
+      "limitation": "O registro descreve a cena. Não identifica ansiedade, precisão fisiológica ou condição clínica."
+    },
+    "hirs152-foco-corporal-e-retorno-apos-interrupcao": {
+      "method": "Relato circunstanciado de direção, interrupção e retorno percebido do foco.",
+      "context": "Atividade cotidiana já encerrada, sem exercício induzido de atenção corporal.",
+      "window": "Da primeira menção ao foco até o retorno declarado ou a informação insuficiente.",
+      "limitation": "A lembrança pode omitir mudanças breves. O registro não mede velocidade de retomada."
+    },
+    "hirs152-sensacao-e-emocao-em-campos-separados": {
+      "method": "Autorreflexão com sequência temporal e ligação atribuída em campos distintos.",
+      "context": "Acontecimento comum escolhido. Indicação de omissão disponível.",
+      "window": "Da primeira sensação ou emoção recordada à próxima observação disponível da ocasião.",
+      "limitation": "O relato conserva o sentido atribuído. A ordem lembrada não estabelece causalidade."
+    },
+    "hirs152-atencao-espontanea-e-mudanca-relatada": {
+      "method": "Registro retrospectivo de finalidade, atenção espontânea e mudança declarada.",
+      "context": "Ocasião cotidiana já ocorrida. Guardar dados mínimos e omitir experiências sensíveis.",
+      "window": "Da tentativa lembrada à percepção posterior naquela mesma ocasião.",
+      "limitation": "Outras condições podem explicar a mudança. A atividade não avalia eficácia terapêutica."
+    },
+    "hirs152-sensacao-referida-e-decisao-de-pausa": {
+      "method": "Observação autoral da ordem entre sensação notada, interpretação e ação.",
+      "context": "Pausa ou continuidade de atividade cotidiana, sem instrução de forçar a ação.",
+      "window": "De uma indicação percebida à ação já realizada ou à ausência de ação.",
+      "limitation": "A ação pode refletir ritmos, exigências externas ou outros sinais. O registro não prescreve conduta."
+    },
+    "hirs152-confianca-atribuida-a-sinal-e-incerteza": {
+      "method": "Declaração situada de confiança, incerteza e fonte de confirmação quando disponível.",
+      "context": "Situação comum passada, com possibilidade de usar cena fictícia.",
+      "window": "Da interpretação inicial ao retorno externo disponível, se houver.",
+      "limitation": "Um relato de confiança não demonstra que a interpretação é fisiologicamente precisa."
     }
   }
 }

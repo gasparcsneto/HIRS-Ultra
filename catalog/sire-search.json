@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.4.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -169,6 +169,12 @@
       "query": "\"The portuguese version of the Emotion Regulation of Others and Self (EROS) in a clinical sample: psychometric properties and measurement invariance across sex\"",
       "doi": [
         "10.1007/s12144-022-04021-x"
+      ]
+    },
+    "maia2-en-2018": {
+      "query": "\"The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)\"",
+      "doi": [
+        "10.1371/journal.pone.0208034"
       ]
     }
   }

@@ -814,3 +814,14 @@ indução. O HMAA oferece três roteiros voluntários de autorreflexão
 e observação, incluindo um novo vínculo de conforto associado ao IERQ.
 [Niven et al., 2011](https://doi.org/10.1007/s12144-011-9099-9) ·
 [Folha de curadoria](../catalog/sources/hio-eros-alvo-e-direcao.tsv)
+
+### Atlas 0.152.0. Aspectos interoceptivos autorrelatados
+
+O Atlas documenta as oito dimensões da MAIA-2 e oito propostas de
+observação descritiva. Os campos distinguem sensação percebida,
+direção da atenção, preocupação, intenção de regular e consequência
+atribuída. Três roteiros registram ocorrências cotidianas já vividas.
+O relato e a precisão de um sinal fisiológico exigem métodos
+distintos. Os roteiros preservam recusa, omissão e limitações.
+[Mehling et al., 2018](https://doi.org/10.1371/journal.pone.0208034) ·
+[Folha de curadoria](../catalog/sources/hio-maia2-dimensoes-e-observaveis.tsv)

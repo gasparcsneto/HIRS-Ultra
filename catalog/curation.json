@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -488,6 +488,28 @@
         "eros-piora-afetiva-propria",
         "eros-melhora-afetiva-alheia",
         "eros-piora-afetiva-alheia"
+      ]
+    },
+    {
+      "id": "maia2-en-2018",
+      "name": "MAIA-2, edição original de 37 itens",
+      "source": "https://doi.org/10.1371/journal.pone.0208034",
+      "rights_source": "https://doi.org/10.1371/journal.pone.0208034",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Declaração de domínio público para a edição original. O estudo apresenta evidência estrutural mista e a aplicação no HIRS permanece bloqueada.",
+      "construct_ids": [
+        "maia2-percepcao-de-sensacoes",
+        "maia2-resposta-de-distracao",
+        "maia2-preocupacao-com-desconforto",
+        "maia2-direcao-da-atencao-corporal",
+        "maia2-ligacao-corpo-e-emocao",
+        "maia2-autorregulacao-com-atencao-corporal",
+        "maia2-escuta-de-sensacao-para-obter-informacao",
+        "maia2-confianca-corporal"
       ]
     }
   ]

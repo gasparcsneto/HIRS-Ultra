@@ -12954,6 +12954,123 @@
           "observable": "Experiência declarada ou omissão"
         }
       ]
+    },
+    {
+      "id": "registrar_sensacao_espontanea_em_atividade_comum",
+      "title": "Descrever uma sensação espontânea durante uma atividade",
+      "instruction": "Recorde uma atividade cotidiana concluída, como digitar ou preparar materiais. Se notou espontaneamente alguma sensação, pode descrever onde a percebeu de forma aproximada. Não é necessário repetir a atividade.",
+      "purpose": "Registrar a ordem entre a etapa da atividade e a detecção relatada, preservando ausência e omissão.",
+      "completion": "Salvar as respostas disponíveis. A pessoa pode marcar informação insuficiente ou omitir campos.",
+      "edition": "1.0.0",
+      "scope": "maia2-autorrelato-interoceptivo",
+      "method": "observacao",
+      "source": "mehling-et-al-maia2-2018",
+      "limitation": "O relato depende de atenção e lembrança. Não estima acurácia fisiológica.",
+      "template": {
+        "id": "episodio_uma_acao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs152-sensacao-notada-em-atividade-neutra",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "maia2-percepcao-de-sensacoes",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das minhas respostas voluntárias a «Descrever uma sensação espontânea durante uma atividade». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que tipo de atividade realizava?",
+          "observable": "Atividade em termos gerais"
+        },
+        {
+          "prompt": "Notou espontaneamente alguma sensação naquela ocasião? Onde, se quiser informar?",
+          "observable": "Sensação percebida ou campo omitido"
+        },
+        {
+          "prompt": "Em que etapa a notou, se consegue recordar?",
+          "observable": "Referência temporal e incerteza"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_sensacao_emocao_e_ordem_lembrada",
+      "title": "Separar sensação e emoção lembradas",
+      "instruction": "Escolha um episódio comum e já encerrado. Use apenas uma descrição geral e registre separadamente a sensação e a emoção, caso queira falar sobre elas.",
+      "purpose": "Preservar a experiência relatada, a ordem lembrada e a interpretação em campos diferentes.",
+      "completion": "Salvar as respostas disponíveis. A pessoa pode marcar informação insuficiente ou omitir campos.",
+      "edition": "1.0.0",
+      "scope": "maia2-autorrelato-interoceptivo",
+      "method": "reflexao",
+      "source": "mehling-et-al-maia2-2018",
+      "limitation": "O relato conserva o sentido atribuído. A ordem lembrada não estabelece causalidade.",
+      "template": {
+        "id": "registro_humor_episodio",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs152-sensacao-e-emocao-em-campos-separados",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "maia2-ligacao-corpo-e-emocao",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das minhas respostas voluntárias a «Separar sensação e emoção lembradas». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que sensação recorda, se quiser informar?",
+          "observable": "Sensação corporal relatada"
+        },
+        {
+          "prompt": "Que emoção nomearia naquela ocasião, se alguma?",
+          "observable": "Emoção nomeada"
+        },
+        {
+          "prompt": "Recorda a ordem? Deseja registrar alguma relação percebida ou deixar isso em aberto?",
+          "observable": "Sequência lembrada e atribuição"
+        }
+      ]
+    },
+    {
+      "id": "situar_uma_pausa_ja_realizada",
+      "title": "Descrever o que foi considerado ao pausar ou continuar",
+      "instruction": "Escolha uma pausa ou continuação de atividade comum que já tenha acontecido. Não precisa relatar desconforto, sintomas ou continuar a atividade para concluir o roteiro.",
+      "purpose": "Distinguir sensação considerada, outros critérios e decisão realizada.",
+      "completion": "Salvar as respostas disponíveis. A pessoa pode marcar informação insuficiente ou omitir campos.",
+      "edition": "1.0.0",
+      "scope": "maia2-autorrelato-interoceptivo",
+      "method": "reflexao",
+      "source": "mehling-et-al-maia2-2018",
+      "limitation": "A ação pode refletir ritmos, exigências externas ou outros sinais. O registro não prescreve conduta.",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs152-sensacao-referida-e-decisao-de-pausa",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "maia2-escuta-de-sensacao-para-obter-informacao",
+        "version": 1
+      },
+      "consent": "Autorizo o registro local cifrado das minhas respostas voluntárias a «Descrever o que foi considerado ao pausar ou continuar». Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade estava realizando e que decisão tomou?",
+          "observable": "Atividade e ação tomada"
+        },
+        {
+          "prompt": "Alguma sensação foi considerada? Pode deixar em aberto.",
+          "observable": "Referente corporal percebido"
+        },
+        {
+          "prompt": "Que outro elemento ajudou a decidir, como tempo ou condições da tarefa?",
+          "observable": "Critérios adicionais"
+        }
+      ]
     }
   ]
 }

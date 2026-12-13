@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "1.12.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -876,6 +876,10 @@
     "inst-eros-niven": {
       "label": "Emotion Regulation of Others and Self (EROS)",
       "source": "https://doi.org/10.1007/s12144-011-9099-9"
+    },
+    "inst-maia": {
+      "label": "Multidimensional Assessment of Interoceptive Awareness (MAIA)",
+      "source": "https://doi.org/10.1371/journal.pone.0208034"
     }
   },
   "records": {
@@ -2386,6 +2390,12 @@
       "source": "https://doi.org/10.1007/s12144-022-04021-x",
       "note": "A versão em português foi estudada em amostra clínica de Portugal. Preservar edição e evidências próprias na linhagem EROS.",
       "parent": "eros-en-2011"
+    },
+    "maia2-en-2018": {
+      "canonical_id": "inst-maia",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1371/journal.pone.0208034",
+      "note": "Os autores identificam a revisão de 37 itens de 2018. A edição, as condições de aplicação e a declaração institucional são rastreadas independentemente."
     }
   }
 }

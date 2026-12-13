@@ -238,3 +238,15 @@ o enquadramento profissional ficam pendentes. A aplicação segue
 bloqueada para as duas versões.
 [Edição original](https://doi.org/10.1007/s12144-011-9099-9) ·
 [Edição portuguesa](https://doi.org/10.1007/s12144-022-04021-x)
+
+## MAIA-2, direitos e limites da edição original
+
+Os autores declaram domínio público para a forma original de 37 itens.
+O SIRE registra a declaração e preserva a distinção entre direitos dessa
+edição, condições de traduções e elegibilidade no HIRS. O CFA da metade
+confirmatória da amostra de visitantes de museu teve índices RMSEA e
+SRMR aceitáveis segundo o estudo. CFI e TLI ficaram aquém dos critérios
+de ajuste. A edição brasileira, a equivalência digital, a pontuação e
+o enquadramento da finalidade ainda exigem revisão. A consulta ao portal
+institucional retornou HTTP 403. A aplicação segue bloqueada.
+[Artigo primário e resultados confirmatórios](https://doi.org/10.1371/journal.pone.0208034)

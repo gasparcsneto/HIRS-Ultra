@@ -568,6 +568,28 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(row["fields"]["application"]["status"] == "restrito" for row in eros))
         self.assertTrue(all(row["fields"]["pt_br"]["status"] == "pendente" for row in eros))
 
+    def test_maia2_separates_rights_and_interoceptive_records_from_application(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-maia2-dimensoes-e-observaveis.tsv"
+        sources = review.load(catalog / "sources/hio-maia2-dimensoes-fontes.json")
+        batch = review.load(catalog / "ontology-maia2-interoceptive-experience-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, sources, batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter="\t"))
+        self.assertEqual({row["facet_key"] for row in rows if row["natureza"] == "dimensao_do_modelo"}, {
+            "Noticing", "Not-Distracting", "Not-Worrying", "Attention Regulation",
+            "Emotional Awareness", "Self-Regulation", "Body Listening", "Trusting",
+        })
+        self.assertEqual(sum(edge["predicate"] == "operacionaliza" for edge in batch["relations"]), 8)
+        dossiers = review.load(catalog / "sire.json")["dossiers"]
+        fields = next(row["fields"] for row in dossiers if row["id"] == "maia2-en-2018")
+        self.assertEqual(fields["reproduction"]["status"], "confirmado")
+        self.assertEqual(fields["application"]["status"], "restrito")
+        self.assertEqual(fields["pt_br"]["status"], "pendente")
+
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-observacoes-cognitivas-rdoc-behavior.tsv"
@@ -1724,6 +1746,7 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping.update(classes.overrides(catalog / "sources/hio-inferencia-tempo-e-compromisso.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-mfoem-afetos-e-referentes.tsv"))
         mapping.update(classes.overrides(catalog / "sources/hio-eros-alvo-e-direcao.tsv"))
+        mapping.update(classes.overrides(catalog / "sources/hio-maia2-dimensoes-e-observaveis.tsv"))
         classified = classes.manifest(review.load(catalog / "ontology.json"), mapping)
         self.assertEqual(classified, review.load(catalog / "ontology-scientific-classes.json"))
         expected = {"atus24-010101":"atividade", "atus24-010101-min":"indicador",

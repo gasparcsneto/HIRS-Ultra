@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.151.0",
+  "ontology_release": "0.152.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -3744,6 +3744,23 @@
     "hirs151-direcao-autodeclarada-em-cena-ficticia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs151-melhora-propria-pretendida-e-experiencia-depois": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs151-pedido-de-conforto-e-resposta-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs151-pedido-de-conforto-e-resposta-disponivel": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-atencao-espontanea-e-mudanca-relatada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-confianca-atribuida-a-sinal-e-incerteza": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-foco-corporal-e-retorno-apos-interrupcao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-mudanca-de-foco-apos-incomodo-lembrado": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-preocupacao-e-interpretacao-em-cena": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-sensacao-e-emocao-em-campos-separados": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-sensacao-notada-em-atividade-neutra": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs152-sensacao-referida-e-decisao-de-pausa": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "maia2-autorregulacao-com-atencao-corporal": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-autorrelato-interoceptivo": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "maia2-confianca-corporal": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-direcao-da-atencao-corporal": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-escuta-de-sensacao-para-obter-informacao": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-ligacao-corpo-e-emocao": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-percepcao-de-sensacoes": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-preocupacao-com-desconforto": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"},
+    "maia2-resposta-de-distracao": {"revision": 1, "class": "faceta", "basis": "ficha_de_curadoria"}
   }
 }

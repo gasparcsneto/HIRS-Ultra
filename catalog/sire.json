@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.5.0",
   "reviewed_on": "2026-12-13",
   "dossiers": [
     {
@@ -1764,6 +1764,69 @@
           "title": "The portuguese version of the Emotion Regulation of Others and Self (EROS) in a clinical sample: psychometric properties and measurement invariance across sex",
           "url": "https://doi.org/10.1007/s12144-022-04021-x",
           "doi": "10.1007/s12144-022-04021-x"
+        }
+      ]
+    },
+    {
+      "id": "maia2-en-2018",
+      "edition": "MAIA-2, edição original de 37 itens",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca exploratória não confirmou uma versão estudada e autorizada para o Brasil. O portal institucional indicado no artigo retornou HTTP 403 nesta consulta.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "Os autores declaram a MAIA-2 de 37 itens em domínio público no artigo primário. A declaração se refere à edição original e não comprova direitos de traduções de terceiros.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O artigo distingue oito subescalas e menciona itens invertidos. A incorporação requer conferir a chave da edição exata, tratamento de respostas ausentes e regras de interpretação.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "CFA na metade confirmatória de 545 visitantes do Science Museum de Londres. RMSEA 0,055 e SRMR 0,064 atenderam aos critérios declarados. CFI 0,860 e TLI 0,845 ficaram abaixo dos limiares usados. A análise não demonstra validade no contexto brasileiro individual.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Os autores relatam melhora de consistência em não distração e melhora mais limitada em não preocupação. A precisão por dimensão na finalidade do HIRS permanece pendente.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Amostra de visitantes de museu. Nenhuma referência normativa é incorporada e sua necessidade depende da finalidade proposta.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto identificação operacional, validade para brasileiros, modalidade digital e enquadramento profissional estiverem pendentes.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar situação da edição e as restrições de aplicação conforme a finalidade brasileira.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Revisar a coleta eletrônica do estudo e comparar apresentação, instruções, idioma e contexto com o fluxo pretendido.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A decisão sobre finalidade, elegibilidade e interpretação individual requer revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)",
+          "url": "https://doi.org/10.1371/journal.pone.0208034",
+          "doi": "10.1371/journal.pone.0208034"
         }
       ]
     }
