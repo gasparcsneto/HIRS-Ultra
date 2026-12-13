@@ -161,3 +161,16 @@ servidor, na inspeção de backups e nas fixtures de migração. O teste
 em diretórios privados distintos e exige um cabeçalho cifrado em cada
 banco. A matriz de permissões continua exercitando as migrações em
 processos novos sob `0000`, `0022` e `0077`.
+
+### Dossiê e perspectiva durante navegação no Atlas
+
+O preflight local de `8d65912` executou 153 de 156 casos de navegador
+com sucesso. Dois casos ainda procuravam a redação anterior do planejador
+sobre registros contrários, embora o painel já distinguisse o total de
+vínculos do total de registros distintos. A jornada Deep no Chromium
+também selecionou uma perspectiva antes que o dossiê de destino abrisse.
+As reproduções foram preservadas como falhas locais.
+
+O Atlas usa a rota recebida do aplicativo para abrir o dossiê e escolher a
+perspectiva inicial. O teste espera a característica de destino e continua
+verificando os totais, o contexto, a perspectiva e a volta ao relatório.

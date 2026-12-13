@@ -121,14 +121,12 @@ export const normalizeAtlasSearch = (value: string) =>
 
 const atlasSearchPageSize = 30
 
-export function EvidenceIntegration({ nodes, relations, initialNode, classLabels }: {
-  nodes: Node[]; relations: Foundation['ontology']['relations']; initialNode: string; classLabels: Record<string, string>
+export function EvidenceIntegration({ nodes, relations, initialNode, initialPerspective, requestedReport, classLabels }: {
+  nodes: Node[]; relations: Foundation['ontology']['relations']; initialNode: string
+  initialPerspective: string | null; requestedReport: string | null; classLabels: Record<string, string>
 }) {
-  const requestedReport = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
-  const [perspective, setPerspective] = useState<Perspective>(() => {
-    const requested = new URLSearchParams(location.hash.split('?')[1]).get('perspectiva')
-    return requested && Object.hasOwn(perspectives, requested) ? requested as Perspective : 'integrativa'
-  })
+  const [perspective, setPerspective] = useState<Perspective>(() =>
+    initialPerspective && Object.hasOwn(perspectives, initialPerspective) ? initialPerspective as Perspective : 'integrativa')
   const [query, setQuery] = useState(initialNode)
   const [node, setNode] = useState(initialNode)
   const [dossier, setDossier] = useState<Dossier>()

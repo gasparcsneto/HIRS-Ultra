@@ -126,7 +126,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
               </DeferredView>}
               {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
-              {page === 'atlas' && <Atlas foundation={foundation} />}
+              {page === 'atlas' && <Atlas foundation={foundation} route={route} />}
               {page === 'academy' && <Academy foundation={foundation} />}
               {page === 'privacidade' && <Privacy session={session} busy={busy}
                 updateConsent={updateConsent} eraseData={eraseData} />}
@@ -325,16 +325,10 @@ function Registry({ foundation }: { foundation: Foundation }) {
   )
 }
 
-function Atlas({ foundation }: { foundation: Foundation }) {
+function Atlas({ foundation, route }: { foundation: Foundation; route: string }) {
   const [query, setQuery] = useState('')
   const [coverageScope, setCoverageScope] = useState('')
   const [catalogOpen, setCatalogOpen] = useState(false)
-  const [atlasHash, setAtlasHash] = useState(() => location.hash)
-  useEffect(() => {
-    const refresh = () => setAtlasHash(location.hash)
-    window.addEventListener('hashchange', refresh)
-    return () => window.removeEventListener('hashchange', refresh)
-  }, [])
   const { macros, candidateNodes } = useMemo(() => {
     const current = [...latestOntologyNodes(foundation.ontology.nodes).values()]
       .filter(({ status }) => status !== 'descontinuado')
@@ -354,12 +348,13 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   const methodCounts = coverageScope ? coverage.method_coverage.macros[coverageScope] : coverage.method_coverage.all
   const multiMethodTargets = coverage.method_coverage.multi_method_targets
   const descriptivePairs = coverageScope ? multiMethodTargets?.macros[coverageScope] : multiMethodTargets?.all
-  const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
+  const navigation = new URLSearchParams(route.split('?')[1])
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
-      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
-        initialNode={initialNode} classLabels={coverage.labels} />
+      <EvidenceIntegration key={route} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
+        initialNode={navigation.get('caracteristica') ?? ''} initialPerspective={navigation.get('perspectiva')}
+        requestedReport={navigation.get('relatorio')} classLabels={coverage.labels} />
       <DemonstrationReports foundation={foundation} />
       <label className="search">
         <Search size={20} aria-hidden="true" />
