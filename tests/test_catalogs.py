@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 351)
+        self.assertEqual(len({row["id"] for row in protocols}), 352)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 301)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 154, 3: 109, 4: 40, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 34, 2: 154, 3: 110, 4: 40, 5: 14}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -873,7 +873,7 @@ class CatalogTest(unittest.TestCase):
         activities = read("catalog/hmaa-protocols.json")["activities"]
         self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao",
                                     "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series",
-                                    "reconhecer_arranjo_apos_exposicoes"})
+                                    "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -1031,6 +1031,23 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual([len(p) for p in positions], [3, 3])
                 self.assertEqual(list(map(sum, positions)), [15, 15])
                 self.assertNotEqual(positions[0], positions[1])
+            elif name == "localizar_alvo_em_duas_linhas":
+                cells, positions, columns = Counter(), Counter(), {}
+                for position, row in enumerate(trials, start=1):
+                    upper, lower = (line.split() for line in row["display"].split(" │ "))
+                    condition = row["condition"]
+                    self.assertEqual((len(upper), len(lower)), (2 + condition,) * 2)
+                    self.assertEqual((upper + lower).count("△"), 1)
+                    self.assertTrue(set(upper + lower) <= set("△○◇□"))
+                    self.assertEqual(row["expected"], "△" in upper)
+                    cell = (condition, row["expected"])
+                    cells[cell] += 1
+                    positions[cell] += position
+                    target_row = upper if row["expected"] else lower
+                    columns.setdefault(cell, set()).add(target_row.index("△"))
+                self.assertEqual(cells, {(c, expected): 2 for c in (0, 1) for expected in (True, False)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+                self.assertTrue(all(values == {0, 1 + cell[0]} for cell, values in columns.items()))
             elif name == "reconhecer_arranjo_apos_exposicoes":
                 self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (900, 700))
                 cells, positions, omissions = Counter(), Counter(), Counter()

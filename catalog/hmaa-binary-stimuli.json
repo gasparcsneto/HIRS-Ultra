@@ -4923,5 +4923,59 @@
         "expected": true
       }
     ]
+  },
+  "localizar_alvo_em_duas_linhas": {
+    "labels": [
+      "Duas figuras em cada linha",
+      "Três figuras em cada linha"
+    ],
+    "indicator": "hirs124-localizacao-visual-resposta",
+    "legend": "Localização original em duas linhas",
+    "prompt": "Em que linha está o triângulo?",
+    "yes": "Linha de cima",
+    "no": "Linha de baixo",
+    "limit_ms": 4000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "△ ○ │ ◇ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "○ ◇ □ │ △ □ ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "△ □ ○ │ ◇ ○ □",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "□ ○ │ △ ◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇ □ │ ○ △",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "◇ ○ △ │ □ ○ ◇",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇ □ ○ │ □ ◇ △",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "○ △ │ □ ◇",
+        "expected": true
+      }
+    ]
   }
 }

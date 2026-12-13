@@ -3051,6 +3051,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             "rdoc20-memoria-declarativa",
             "reconhecer_arranjo_apos_exposicoes",
         ),
+        (
+            "rdoc-percepcao-modalidades",
+            "localizar_alvo_em_duas_linhas",
+        ),
         ("atencao-redes", "pista_espacial"),
         ("atencao-redes", "aviso_temporal"),
         ("chc21-gv", "integracao_regioes_visuais"),
@@ -3214,6 +3218,7 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 | "detectar_alvo_com_distrator"
                 | "detectar_alvo_em_duas_series"
                 | "reconhecer_arranjo_apos_exposicoes"
+                | "localizar_alvo_em_duas_linhas"
         ) {
             let mut forged = save.clone();
             let trial = &mut forged["observation"]["block"]["trials"][0];
@@ -3336,6 +3341,12 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);
             assert_eq!(summary["conditions"][0]["recognition"]["misses"], 0);
             assert_eq!(summary["conditions"][1]["recognition"]["hits"], 2);
+        }
+        if kind == "localizar_alvo_em_duas_linhas" {
+            assert_eq!(summary["trials"], 8);
+            assert_eq!(summary["exact"], 7);
+            assert_eq!(summary["conditions"][0]["counts"]["omissions"], 1);
+            assert_eq!(summary["conditions"][1]["counts"]["correct"], 4);
         }
         if length_comparison {
             assert_eq!(summary["trials"], 12);

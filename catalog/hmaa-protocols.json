@@ -1,5 +1,5 @@
 {
-  "version": "1.37.0",
+  "version": "1.38.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -15025,6 +15025,36 @@
               "observable": "Tipo de referente ou incerteza"
             }
           ]
+        }
+      }
+    },
+    {
+      "id": "localizar_alvo_em_duas_linhas",
+      "title": "Localizar um triângulo em duas linhas",
+      "scope": "rdoc-percepcao-modalidades",
+      "level": 3,
+      "method": "observacao",
+      "minutes": 6,
+      "effort": 2,
+      "needs_observation": true,
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 7,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Inicie cada tentativa quando quiser. Haverá um triângulo em uma das duas linhas. Indique a linha e declare confiança apenas se desejar.",
+      "protocol": {
+        "purpose": "Registrar a linha selecionada para localizar um alvo, em quadros com duas ou três figuras em cada linha.",
+        "completion": "Guardar escolhas, omissões, confiança facultativa, tempo de software e interrupções em oito apresentações.",
+        "limitation": "Ordem, escala, contrastes, entrada e tamanho do conjunto podem afetar a resposta. As escolhas não estimam acuidade visual ou capacidade individual.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas escolhas, omissões, confiança facultativa, interrupções e marcas de software nesta tarefa original de localização.",
+        "atlas_node": "hirs124-localizacao-visual-resposta",
+        "require_diary": true,
+        "execution": {
+          "mode": "experimento",
+          "version": "1.0.0",
+          "steps": [],
+          "experiment": "localizar_alvo_em_duas_linhas",
+          "reason": "Arranjos visuais autorais e consulta de região. A unidade Behavior da percepção visual no RDoC orienta o registro separado da posição e da resposta."
         }
       }
     }

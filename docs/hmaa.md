@@ -1054,3 +1054,18 @@ Cada roteiro recolhe apenas seu próprio registro consentido e o vincula
 à revisão correspondente no Atlas. As cenas são autorais e os roteiros
 sustentam descrições situadas.
 [Abele e colaboradores](https://doi.org/10.3389/fpsyg.2016.01810) · [Wiggins](https://doi.org/10.5749/9780816683567-006) · [Pekrun](https://doi.org/10.1007/s10648-024-09909-7)
+
+### Localização visual em duas linhas
+
+O catálogo 1.38.0 acrescenta oito apresentações, cada uma com um
+triângulo em uma das linhas. As condições usam duas ou três figuras
+por linha. Em ambas, a localização em cima ou embaixo tem a mesma
+frequência e o triângulo ocupa posições laterais equivalentes. A pessoa
+escolhe a linha, com confiança facultativa. O servidor confere a chave
+a partir da posição do triângulo no estímulo. O relatório separa
+resposta, omissão, tempo de software e interrupções por execução.
+
+O tamanho do conjunto, a ordem fixa, a visualização e o modo de entrada
+condicionam o resultado. A calibração física e a comparabilidade entre
+maneiras de apresentar os símbolos permanecem em aberto.
+[Percepção visual, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202)

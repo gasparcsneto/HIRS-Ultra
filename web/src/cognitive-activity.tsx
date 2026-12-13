@@ -794,7 +794,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
             ? <div role="img" aria-label="Conjunto para busca visual" className="cognitive-grid search-stimulus">
               {fixed.display.split(' ').map((symbol, index) => <span key={index} aria-hidden="true">{symbol}</span>)}
             </div>
-            : kind === 'comparar_padroes_pareados' ? <div aria-label="Dois padrões simultâneos" role="group">
+            : kind === 'comparar_padroes_pareados' || kind === 'localizar_alvo_em_duas_linhas'
+            ? <div aria-label={kind === 'localizar_alvo_em_duas_linhas' ? 'Linhas de localização' : 'Dois padrões simultâneos'} role="group">
               {fixed.display.split(' │ ').map((pattern, index) =>
                 <p className="cognitive-cue numerical-stimulus" key={index}>{pattern}</p>)}
             </div>

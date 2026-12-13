@@ -335,6 +335,25 @@ impl GridTransform {
 
 impl BinaryStimulus {
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::LocalizarAlvoEmDuasLinhas {
+            let (upper, lower) = self.display.split_once(" │ ")?;
+            let width = match self.condition {
+                0 => 2,
+                1 => 3,
+                _ => return None,
+            };
+            let target_above = upper.split_whitespace().any(|symbol| symbol == "△");
+            let count = upper
+                .split_whitespace()
+                .chain(lower.split_whitespace())
+                .filter(|symbol| *symbol == "△")
+                .count();
+            return (upper.split_whitespace().count() == width
+                && lower.split_whitespace().count() == width
+                && count == 1
+                && self.expected == target_above)
+                .then_some(target_above);
+        }
         if kind == Kind::ReconhecerArranjoAposExposicoes {
             let [first, blank, target] = self.preview.as_slice() else {
                 return None;
@@ -572,6 +591,7 @@ pub enum Kind {
     DetectarAlvoComDistrator,
     DetectarAlvoEmDuasSeries,
     ReconhecerArranjoAposExposicoes,
+    LocalizarAlvoEmDuasLinhas,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -872,6 +892,7 @@ pub enum Block {
     DetectarAlvoComDistrator { trials: Vec<Detection> },
     DetectarAlvoEmDuasSeries { trials: Vec<Detection> },
     ReconhecerArranjoAposExposicoes { trials: Vec<Detection> },
+    LocalizarAlvoEmDuasLinhas { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -1159,6 +1180,7 @@ impl Block {
             Self::ReconhecerArranjoAposExposicoes { trials } => {
                 (trials, Kind::ReconhecerArranjoAposExposicoes)
             }
+            Self::LocalizarAlvoEmDuasLinhas { trials } => (trials, Kind::LocalizarAlvoEmDuasLinhas),
 
             _ => return None,
         };
@@ -1581,7 +1603,8 @@ impl Submission {
             | Block::CompararPadroesPareados { .. }
             | Block::DetectarAlvoComDistrator { .. }
             | Block::DetectarAlvoEmDuasSeries { .. }
-            | Block::ReconhecerArranjoAposExposicoes { .. } => {
+            | Block::ReconhecerArranjoAposExposicoes { .. }
+            | Block::LocalizarAlvoEmDuasLinhas { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels
