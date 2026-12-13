@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import binomtest, chi2, norm, t
+from scipy.stats import binomtest, chi2, f, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -818,6 +818,74 @@ def target_quality_study(*, include_scale_bound=False, include_empirical=False):
     return result
 
 
+def paired_variance_shift_study():
+    """Compare observable and reference-based gates under equal projected noise shifts."""
+    seeds = {"development": (33013, 33023), "validation": (34019, 34031, 34033, 34039)}
+    audit_sizes = (16, 64, 128)
+    covariance = np.outer(METHOD_SD, METHOD_SD) * [[1., SCALE_CORRELATION], [SCALE_CORRELATION, 1.]]
+    projection, variance = weights(LOADS, covariance)
+    contrast = np.array([1., -1.]) / LOADS
+    differential = np.array([1. / projection[0], 0.])
+    shift_sd = .26
+    critical = norm.ppf((1 + NOMINAL) / 2)
+    np.testing.assert_allclose(LOADS @ contrast, 0., atol=1e-12)
+    np.testing.assert_allclose((differential - LOADS) @ projection, 0., atol=1e-12)
+
+    def draw(seed):
+        baseline, audit, target = [np.random.default_rng(stream) for stream in np.random.SeedSequence(seed).spawn(3)]
+        shape = (REPLICATES, max(audit_sizes))
+        baseline_noise = baseline.multivariate_normal(np.zeros(2), covariance, size=shape)
+        reference_baseline = baseline.normal(0, SCALE_REFERENCE_SD, size=shape)
+        audit_noise = audit.multivariate_normal(np.zeros(2), covariance, size=shape)
+        reference_audit = audit.normal(0, SCALE_REFERENCE_SD, size=shape)
+        perturb_audit = audit.normal(0, shift_sd, size=shape)
+        truth = target.normal(size=REPLICATES)
+        target_noise = target.multivariate_normal(np.zeros(2), covariance, size=REPLICATES)
+        perturb_target = target.normal(0, shift_sd, size=REPLICATES)
+        return baseline_noise, reference_baseline, audit_noise, reference_audit, perturb_audit, truth, target_noise, perturb_target
+
+    def variance_ratio(candidate, baseline, size):
+        return np.var(candidate[:, :size], axis=1, ddof=1) / np.var(baseline[:, :size], axis=1, ddof=1)
+
+    results = []
+    for phase, phase_seeds in seeds.items():
+        baseline, ref_base, audit, ref_audit, shift_audit, truth, target, shift_target = [
+            np.concatenate(column) for column in zip(*(draw(seed) for seed in phase_seeds))]
+        baseline_difference = baseline @ contrast
+        baseline_reference = baseline @ projection - ref_base
+        target_error = target @ projection
+        audit_projection = audit @ projection
+        audit_difference = audit @ contrast
+        radius = np.full(len(truth), critical * np.sqrt(variance))
+        for mode, direction, reference_shift in (
+            ("compatible", np.zeros_like(LOADS), 0.),
+            ("excess_method_specific_noise", differential, 0.),
+            ("excess_shared_noise", LOADS, 0.),
+            ("excess_shared_noise_also_in_reference", LOADS, 1.),
+        ):
+            delta_difference = shift_audit * (direction @ contrast)
+            delta_estimate = shift_target * (direction @ projection)
+            delta_reference = shift_audit * (direction @ projection - reference_shift)
+            if mode.startswith("excess_shared_noise"):
+                np.testing.assert_allclose(delta_difference, 0., atol=1e-12)
+            if reference_shift:
+                np.testing.assert_allclose(delta_reference, 0., atol=1e-12)
+            point = truth + target_error + delta_estimate
+            for size in audit_sizes:
+                threshold = f.ppf(1 - GATE_ALPHA / 2, size - 1, size - 1)
+                contrast_failed = variance_ratio(audit_difference + delta_difference, baseline_difference, size) > threshold
+                reference_failed = variance_ratio(audit_projection - ref_audit + delta_reference, baseline_reference, size) > threshold
+                results.append(dict(
+                    phase=phase, mode=mode, paired_audit_n=size,
+                    method_contrast_rejections=int(contrast_failed.sum()), reference_rejections=int(reference_failed.sum()),
+                    joint_rejections=int((contrast_failed | reference_failed).sum()),
+                    predictive=statistics(truth, point, radius, ~(contrast_failed | reference_failed)),
+                ))
+    return dict(nominal=NOMINAL, tail=TAIL, family_gate_alpha=GATE_ALPHA,
+                paired_audit_sizes=audit_sizes, seeds=seeds, replicates_per_seed=REPLICATES,
+                projected_shift_sd=shift_sd, results=results)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -833,6 +901,8 @@ def main():
                              help="investiga um limite para incerteza da variância de calibração")
     study_group.add_argument("--reference-target-quality-empirical", action="store_true",
                              help="compara intervalos empíricos com rótulo observado e mudança de escala na cauda")
+    study_group.add_argument("--paired-variance-shifts", action="store_true",
+                             help="compara auditorias de variância com método e referência sintéticos")
     args = parser.parse_args()
     start = perf_counter()
     if args.reference_dependence or args.reference_bounds or args.reference_bernstein:
@@ -843,6 +913,8 @@ def main():
     elif args.reference_target_quality or args.reference_target_quality_with_scale_bound or args.reference_target_quality_empirical:
         results = target_quality_study(include_scale_bound=args.reference_target_quality_with_scale_bound,
                                        include_empirical=args.reference_target_quality_empirical)
+    elif args.paired_variance_shifts:
+        results = paired_variance_shift_study()
     elif args.curvature_study:
         results = curvature_study()
     elif args.scale_study:

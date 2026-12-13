@@ -495,3 +495,44 @@ idêntico byte a byte.
 ```bash
 OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --reference-target-quality-empirical --output /tmp/hirs-intervalos-empiricos.json
 ```
+
+### Auditoria pareada de mudança na variância dos erros
+
+Com duas cargas conhecidas, o contraste entre os métodos divididos
+por suas cargas elimina o fator comum. Um segundo contraste compara a
+estimativa linear com uma referência externa pareada. O ensaio usa
+calibração, auditoria e alvo em fluxos independentes, repetidos em
+sementes de desenvolvimento e validação disjuntas. Cada contraste tem
+teste F unilateral de aumento de variância a 2,5%. A regra conjunta
+se abstém se algum teste ultrapassar o limite. O controle familiar de
+5% usa Bonferroni sob as hipóteses gaussianas do ensaio.
+
+Os braços perturbados recebem o mesmo acréscimo no erro da estimativa.
+A perturbação afeta um método, acompanha as cargas nos dois métodos ou
+acompanha também a referência. Na direção das cargas, o erro é invisível
+no contraste entre métodos porque se cancela. Quando também atinge a
+referência, o segundo contraste igualmente perde capacidade de detecção.
+As igualdades algébricas foram verificadas no código.
+
+| Condição na validação com 128 pares | Rejeições entre métodos | Rejeições pela referência | Rejeições conjuntas em 2.048 |
+| --- | ---: | ---: | ---: |
+| Compatível | 42 | 59 | 99 |
+| Aumento em um método | 2.025 | 1.848 | 2.043 |
+| Aumento compartilhado | 42 | 1.848 | 1.853 |
+| Aumento compartilhado com a referência | 42 | 59 | 99 |
+
+Antes da seleção, a cobertura caiu de 90,1% no controle a 70,9% nos
+três braços perturbados, com a mesma largura média de 0,709. A RMSE
+subiu de 0,213 a 0,327. O aumento compartilhado inclusive pela referência
+preservou o padrão de rejeição do controle e a cobertura dos 1.949
+alvos retidos ficou em 71,0%. Na condição específica de um método,
+restaram cinco alvos, quantidade insuficiente para interpretar cobertura
+pós-seleção. O ensaio usa cargas e variâncias conhecidas pelo desenho
+e deixa em aberto o comportamento sob cargas incertas ou erros não
+gaussianos. Concordância e aceitação da auditoria não demonstram
+independência da referência. A aplicação individual segue sujeita a
+abstenção quando faltar suporte independente.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 scripts/compare_multimethod_calibration.py --paired-variance-shifts --output /tmp/hirs-contrastes-variancia.json
+```
