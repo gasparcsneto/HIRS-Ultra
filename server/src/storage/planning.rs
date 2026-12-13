@@ -163,8 +163,8 @@ impl Store {
                 "SELECT count(*) FILTER (WHERE status='encerrada'),
                 count(*) FILTER (WHERE status='planejada' AND stopped IS NULL),
                 count(*) FILTER (WHERE stopped IS NOT NULL)
-                FROM research_sessions WHERE profile_id=1 AND kind=?",
-                params![kind.as_str()],
+                FROM research_sessions WHERE profile_id=1 AND kind=?1 AND consent_version=?2 AND consent_accepted_at=?3",
+                params![kind.as_str(), profile.consent_version, profile.accepted_at],
                 |row| {
                     Ok((
                         row.get::<_, u32>(0)?,
@@ -212,7 +212,7 @@ impl Store {
         }
         tx.commit()?;
         Ok(Report {
-            version: "1.4.0",
+            version: "1.5.0",
             planning_basis: if focus.is_some() {
                 "cobertura_operacional_e_lacunas_declaradas"
             } else {

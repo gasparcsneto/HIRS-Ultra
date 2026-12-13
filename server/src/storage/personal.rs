@@ -328,7 +328,7 @@ impl Store {
         let tx = self
             .conn
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        profile(&tx)?
+        let active = profile(&tx)?
             .filter(|entry| entry.active)
             .ok_or(StoreError::ConsentRequired)?;
         if let Some(date) = request.planned_for.as_deref() {
@@ -348,9 +348,9 @@ impl Store {
         let kind = request.kind.as_str();
         let id = request.id.to_string();
         tx.execute(
-            "INSERT INTO research_sessions(id,profile_id,kind,title,planned_for,status)
-             VALUES (?,1,?,?,?,?) ON CONFLICT(id) DO NOTHING",
-            params![id, kind, title, request.planned_for, status],
+            "INSERT INTO research_sessions(id,profile_id,kind,title,planned_for,status,consent_version,consent_accepted_at)
+             VALUES (?,1,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
+            params![id, kind, title, request.planned_for, status, active.consent_version, active.accepted_at],
         )?;
         let plan = tx.query_row(&format!("{PLAN_SELECT} WHERE id=?"), [id], read_plan)?;
         if plan.kind != kind || plan.title != title || plan.planned_for != request.planned_for {

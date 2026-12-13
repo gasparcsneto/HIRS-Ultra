@@ -797,7 +797,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(store.session().unwrap().consent_active);
     assert!(Store::check(&source, &key()).is_err(), "banco em uso");
     drop(store);
-    assert_eq!(Store::check(&source, &key()).unwrap(), 11);
+    assert_eq!(Store::check(&source, &key()).unwrap(), 12);
     assert!(Store::check(&source, &"f1".repeat(32)).is_err());
     let backup = copies.join("verified.sqlite3");
     Store::backup(&source, &key(), &backup).unwrap();
@@ -805,7 +805,7 @@ fn restore_preserves_existing_destination_and_rejects_wrong_key() {
     assert!(!target.join("hirs.sqlite3").exists());
     Store::restore(&target, &key(), &backup).unwrap();
     assert!(Store::restore(&target, &key(), &backup).is_err());
-    assert_eq!(Store::check(&target, &key()).unwrap(), 11);
+    assert_eq!(Store::check(&target, &key()).unwrap(), 12);
     let store = Store::open(&target, &key()).unwrap();
     assert!(store.session().unwrap().consent_active);
 }
@@ -1198,7 +1198,7 @@ fn recovery_rotates_only_the_access_secret_with_database_lock() {
     Store::recover_access(&dir, &key(), &access).unwrap();
     let current = crate::auth::load_access(&access, &key()).unwrap();
     assert_ne!(*current, *previous);
-    assert_eq!(Store::check(&dir, &key()).unwrap(), 11);
+    assert_eq!(Store::check(&dir, &key()).unwrap(), 12);
 }
 
 #[tokio::test]
@@ -3140,7 +3140,102 @@ fn database_upgrade_preserves_original_consent_from_schema_ten_and_adds_empty_dr
     let exported = serde_json::to_value(store.export().unwrap()).unwrap();
     assert_eq!(exported["assessment"]["drafts"], json!([]));
     drop(store);
+    assert_eq!(Store::check(&directory, &key()).unwrap(), 12);
+}
+
+#[tokio::test]
+async fn database_upgrade_preserves_legacy_sessions_without_reusing_consent() {
+    use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
+
+    let root = private_test_root();
+    let directory = root.path().join("v11");
+    create_private_directory(&directory).unwrap();
+    let path = directory.join("hirs.sqlite3");
+    OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&path)
+        .unwrap();
+    let old = open_keyed_connection(&path, &key(), rusqlite::OpenFlags::default()).unwrap();
+    for migration in &crate::storage::MIGRATIONS[..11] {
+        old.execute_batch(migration).unwrap();
+    }
+    old.execute_batch("INSERT INTO personal_profile(id,alias,consent_version,accepted_at)
+         VALUES (1,'Sintético','1.0.0','2026-01-01T12:00:00Z');
+         INSERT INTO research_sessions(id,profile_id,kind,title,status)
+         VALUES ('3dab7391-9f30-4a1a-a928-ff521189149b',1,'observacao','Sessão sintética anterior','planejada');")
+        .unwrap();
+    old.pragma_update(None, "user_version", 11).unwrap();
+    drop(old);
     assert_eq!(Store::check(&directory, &key()).unwrap(), 11);
+
+    let router = app(Store::open(&directory, &key()).unwrap(), &root);
+    let profile = json!({"alias":"Sintético","accepted":true,"consent_version":"1.0.0"});
+    let endpoint = "/api/personal/planning";
+    let preferences = json!({"priority":"observacao","minutes":12,"effort":3});
+    let (_, report) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_eq!(report["coverage"][1]["planned"], 0);
+    assert_eq!(report["proposal"]["kind"], "observacao");
+    let current = json!({"id":"e7d44701-bdb7-488d-b263-8c98c23e81bd","kind":"observacao",
+        "title":"Sessão sintética posterior","planned_for":null});
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/sessions", current)
+            .await
+            .0,
+        StatusCode::OK
+    );
+    let (_, report) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_eq!(report["coverage"][1]["planned"], 1);
+    assert_ne!(report["proposal"]["kind"], "observacao");
+
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::POST, endpoint, preferences.clone())
+            .await
+            .0,
+        StatusCode::FORBIDDEN
+    );
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/profile", profile)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, report) = local(&router, Method::POST, endpoint, preferences.clone()).await;
+    assert_eq!(report["coverage"][1]["planned"], 0);
+    assert_eq!(report["proposal"]["kind"], "observacao");
+    let (_, exported) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let sessions = exported["personal_research"]["sessions"]
+        .as_array()
+        .unwrap();
+    assert_eq!(sessions.len(), 2);
+    assert!(
+        sessions
+            .iter()
+            .all(|session| session["status"] == "planejada")
+    );
+    drop(router);
+
+    let restored = root.path().join("restore");
+    create_private_directory(&restored).unwrap();
+    let backup = root.path().join("sintetico.sqlite3");
+    Store::backup(&directory, &key(), &backup).unwrap();
+    Store::restore(&restored, &key(), &backup).unwrap();
+    assert_eq!(Store::check(&restored, &key()).unwrap(), 12);
+    let restored = app(Store::open(&restored, &key()).unwrap(), &root);
+    let (_, report) = local(&restored, Method::POST, endpoint, preferences).await;
+    assert_eq!(report["coverage"][1]["planned"], 0);
+    let (_, exported_copy) = local(&restored, Method::GET, "/api/export", Value::Null).await;
+    assert_eq!(
+        exported_copy["personal_research"]["sessions"],
+        json!(sessions)
+    );
 }
 
 #[tokio::test]

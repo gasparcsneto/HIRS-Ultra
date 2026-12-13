@@ -48,8 +48,11 @@ duram apenas durante a demonstração.
 Com sessão autenticada e consentimento pessoal ativo, o participante
 pode propor uma etapa de autorreflexão, observação ou experimento.
 O planejador consulta contagens de sessões e de registros do caderno
-por tipo. Para o caderno, restringe a consulta ao consentimento vigente
-e classifica pelo identificador, pela edição e pela versão do roteiro.
+por tipo, vinculadas à aceitação vigente. Desde o esquema 12, cada
+sessão nova registra a versão e o instante da aceitação. Sessões
+legadas com consentimento de origem desconhecido ficam no histórico
+e fora das contagens. O caderno usa identificador, edição e versão
+do roteiro para classificar seus registros.
 Os registros sem correspondência nessa classificação ficam em uma
 contagem separada. A consulta usa só metadados e o histórico pode
 continuar disponível para controle local e exportação.
