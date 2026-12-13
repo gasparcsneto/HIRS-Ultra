@@ -385,3 +385,13 @@ de incerteza incompatível com a finalidade.
 ```bash
 python3 scripts/compare_multimethod_calibration.py --reference-target-variance --output /tmp/hirs-variancia-alvo.json
 ```
+
+A reanálise preservou os 48 braços e acrescentou contagens pareadas e
+intervalos binomiais exatos de 95% por estrato. Na cauda superior do
+cenário heterogêneo com desvio 1,0 e 128 pares, 31 dos 141 alvos
+passaram de descobertos a cobertos na comparação oracular e nenhum
+mudou na direção oposta. O intervalo da proporção de cobertura nominal
+foi de 61,2% a 77,0%. Para a cobertura oracular, ficou entre 85,6%
+e 95,5%, ainda abrangendo valores abaixo de 90%. A incerteza refere-se
+às réplicas retidas de cada cenário. As estimativas preservam o
+pareamento e não agregam cenários que reutilizam as mesmas sementes.

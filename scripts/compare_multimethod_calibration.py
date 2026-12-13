@@ -9,7 +9,7 @@ from time import perf_counter
 import numpy as np
 from scipy.linalg import lstsq
 from scipy.optimize import root
-from scipy.stats import norm, t
+from scipy.stats import binomtest, norm, t
 
 LOADS = np.array([1., .8])
 INTERCEPTS = np.array([.12, -.08])
@@ -540,6 +540,40 @@ def reference_dependence_study(*, include_covariance_bounds=False, include_polyn
 
 
 
+def paired_target_coverage(truth, before, after, eligible):
+    """Summarize matched reference and oracle intervals on the same retained draws."""
+    confidence_level = .95
+
+    def exact_interval(hits, total):
+        if total == 0:
+            return None
+        interval = binomtest(hits, total).proportion_ci(confidence_level=confidence_level, method="exact")
+        return [float(interval.low), float(interval.high)]
+
+    strata = {
+        "marginal": np.ones(len(truth), dtype=bool),
+        "lower_tail": truth < -TAIL,
+        "upper_tail": truth > TAIL,
+    }
+    intervals = {}
+    for stratum, condition in strata.items():
+        keep = condition & eligible
+        reference, oracle = before[keep], after[keep]
+        n = len(reference)
+        reference_only = int((reference & ~oracle).sum())
+        oracle_only = int((oracle & ~reference).sum())
+        both = int((reference & oracle).sum())
+        neither = n - both - reference_only - oracle_only
+        intervals[stratum] = dict(
+            n=n, both=both, neither=neither, nominal_only=reference_only, oracle_only=oracle_only,
+            coverage_gain=(oracle_only - reference_only) / n if n else None,
+            nominal_coverage_interval=exact_interval(both + reference_only, n),
+            oracle_coverage_interval=exact_interval(both + oracle_only, n),
+            oracle_fraction_of_discordance_interval=exact_interval(oracle_only, oracle_only + reference_only),
+        )
+    return dict(confidence_level=confidence_level, strata=intervals)
+
+
 def target_distribution_study():
     """Paired target-only variance shifts with untouched bridge and audit samples."""
     seeds_by_phase = {"development": (25013, 25031), "validation": (26003, 26017, 26029, 26041)}
@@ -560,6 +594,7 @@ def target_distribution_study():
     spreads = (.6, 1.)
     verify_reference_covariance_envelope(polynomial=True)
     results = []
+    paired_uncertainty = []
     for phase, seeds in seeds_by_phase.items():
         (anchor, operator, variance, paired, method_noise, independent_noise,
          truth, gaussian, audit_truth, audit_noise) = [
@@ -588,6 +623,7 @@ def target_distribution_study():
             for n in sizes:
                 for distribution, scale in noise_scales:
                     observed = np.sum(operator * (targets + scale[:, None] * gaussian), axis=-1)
+                    arm_data = []
                     for model, target_variance in (
                         ("nominal_variance", variance),
                         ("oracle_target_variance", variance * scale**2),
@@ -596,17 +632,29 @@ def target_distribution_study():
                             reference[:, :n], projected[:, :n], observed, target_variance, reference_variance,
                             bound * covariance_per_correlation, critical, polynomial=True,
                         )
+                        arm_data.append((midpoint, radius, estimable))
                         results.append(dict(
                             phase=phase, bridge_spread=spread, pairs=n, target_noise=distribution, model=model,
                             marginal_audit_passes=int(audit_passes.sum()),
                             interval_statistics=statistics(truth, midpoint, radius, audit_passes, estimable),
                         ))
+                    (baseline, baseline_radius, baseline_supported), (oracle, oracle_radius, oracle_supported) = arm_data
+                    np.testing.assert_array_equal(baseline_supported, oracle_supported)
+                    np.testing.assert_array_equal(baseline, oracle)
+                    paired_uncertainty.append(dict(
+                        phase=phase, bridge_spread=spread, pairs=n, target_noise=distribution,
+                        **paired_target_coverage(
+                            truth, np.abs(baseline - truth) <= baseline_radius,
+                            np.abs(oracle - truth) <= oracle_radius, audit_passes & baseline_supported,
+                        ),
+                    ))
     return dict(
         nominal=NOMINAL, tail=TAIL, calibration_n=CALIBRATION_N, replicates_per_seed=REPLICATES,
         seeds=seeds_by_phase, paired_sizes=sizes, bridge_spreads=spreads,
         true_reference_error_rho=correlation, assumed_abs_rho_max=bound,
         student_t_degrees_of_freedom=degrees_of_freedom,
         extreme_noise_scale=tail_scale, central_noise_scale=np.sqrt(center_variance), results=results,
+        paired_coverage_uncertainty=paired_uncertainty,
     )
 
 def main():
