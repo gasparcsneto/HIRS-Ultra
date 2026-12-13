@@ -1,0 +1,941 @@
+{
+  "base_release": "0.141.0",
+  "release": "0.142.0",
+  "nodes": [
+    {
+      "id": "cogatlas-inferencia-e-solucao",
+      "kind": "subdominio",
+      "label": "Inferência explicativa e busca de premissas",
+      "definition": "Agrupamento HIRS para distinguir a construção de uma explicação da busca regressiva de condições para uma conclusão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-atencao-em-sequencias-e-cenas",
+      "kind": "subdominio",
+      "label": "Atenção em sequências e cenas",
+      "definition": "Agrupamento HIRS de fenômenos investigados sob exposição temporizada e condições de orientação distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-organizacao-de-informacao-sensorial",
+      "kind": "subdominio",
+      "label": "Organização perceptiva e integração de atributos",
+      "definition": "Agrupamento HIRS de organização de elementos visuais ou sonoros e efeitos perceptivos dependentes de condições de exposição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-estrutura-linguistica",
+      "kind": "subdominio",
+      "label": "Estruturas sonoras, morfológicas e sintáticas",
+      "definition": "Agrupamento HIRS que distingue unidades sonoras explícitas, estrutura de palavras e relações gramaticais entre componentes de um enunciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-alteracao-de-memoria-apos-exposicao",
+      "kind": "subdominio",
+      "label": "Memória após reativação e efeitos entre estímulos",
+      "definition": "Agrupamento HIRS de fenômenos relacionados à reativação de uma memória e à influência de um estímulo precedente sobre o processamento subsequente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-restricoes-e-intervalos-criativos",
+      "kind": "subdominio",
+      "label": "Restrições e intervalos na solução criativa",
+      "definition": "Agrupamento HIRS sobre a interpretação das funções de um material e a organização temporal das tentativas de solução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d096be",
+      "kind": "faceta",
+      "label": "Raciocínio abdutivo",
+      "definition": "Proposição de explicações compatíveis com uma observação quando permanece possível mais de uma causa para o que foi observado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d09b62",
+      "kind": "faceta",
+      "label": "Encadeamento regressivo de inferências",
+      "definition": "Rastreio de premissas que poderiam sustentar uma conclusão ou satisfazer uma meta definida, seguindo a direção inversa à dedução a partir de premissas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4fea1aeaa7b17",
+      "kind": "faceta",
+      "label": "Lacuna atencional entre alvos sucessivos",
+      "definition": "Redução condicional da identificação do segundo alvo em uma sequência de apresentação breve, conforme a separação temporal entre os dois alvos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4fea238758d33",
+      "kind": "faceta",
+      "label": "Falha de detecção de mudança em cena",
+      "definition": "Omissão de uma alteração entre versões de uma cena quando a própria troca, a posição ou a interrupção da apresentação modificam as condições de detecção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a61f",
+      "kind": "faceta",
+      "label": "Inibição de retorno após orientação",
+      "definition": "Desvantagem de resposta que pode ocorrer quando um alvo aparece em local antes sinalizado, em função do intervalo, da modalidade de resposta e da condição de comparação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0ab88",
+      "kind": "faceta",
+      "label": "Ligação perceptiva de atributos",
+      "definition": "Organização em que características como textura e forma são atribuídas ao mesmo objeto ou elemento perceptivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-500d8626d0770",
+      "kind": "faceta",
+      "label": "Alternância de percepção na rivalidade binocular",
+      "definition": "Alternância no conteúdo visual relatado durante apresentação simultânea de sinais incompatíveis aos dois olhos em condições controladas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4fea25630ffb5",
+      "kind": "faceta",
+      "label": "Pós-efeito perceptivo de movimento",
+      "definition": "Mudança no movimento percebido de um estímulo subsequente após exposição precedente a uma direção de movimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d09aca",
+      "kind": "faceta",
+      "label": "Organização da cena auditiva",
+      "definition": "Agrupamento e separação de componentes sonoros simultâneos em correntes ou objetos percebidos, usando pistas como frequência, repetição e temporalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b340",
+      "kind": "faceta",
+      "label": "Análise da estrutura sintática",
+      "definition": "Identificação ou revisão de relações gramaticais entre os componentes de uma frase ou enunciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b832",
+      "kind": "faceta",
+      "label": "Processamento da estrutura morfológica",
+      "definition": "Reconhecimento de unidades de formação de palavras e de como flexão, composição ou derivação alteram elementos pertinentes do enunciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-5240fddc2e43e",
+      "kind": "faceta",
+      "label": "Consciência fonológica",
+      "definition": "Identificação deliberada ou manipulação de unidades sonoras como sílabas e fonemas em palavras pronunciadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b972",
+      "kind": "faceta",
+      "label": "Reconsolidação após reativação de memória",
+      "definition": "Hipótese de alteração e restabilização de uma representação previamente adquirida em uma condição que inclui sua reativação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-5521a5f310604",
+      "kind": "faceta",
+      "label": "Facilitação por associação entre estímulos",
+      "definition": "Diferença de processamento do alvo após uma pista frequentemente associada a ele, com necessidade de controlar outras relações entre os estímulos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-5521a51034353",
+      "kind": "faceta",
+      "label": "Facilitação por relação de significado",
+      "definition": "Diferença de processamento do alvo após uma pista relacionada em significado, avaliada diante de pistas de comparação e de relações associativas controladas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a3a4",
+      "kind": "faceta",
+      "label": "Fixação funcional na solução de problemas",
+      "definition": "Restrição de alternativas percebidas quando o uso habitual de um material domina a interpretação das funções que ele pode exercer em um problema.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a562",
+      "kind": "faceta",
+      "label": "Incubação como intervalo entre tentativas",
+      "definition": "Condição de retomada de um problema depois de um intervalo empregado em outra atividade ou em repouso, cuja associação ao desempenho depende do desenho comparativo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "hirs142-explicacoes-com-verificacao-distinta",
+      "kind": "indicador",
+      "label": "Explicações candidatas com verificação diferente",
+      "definition": "Registrar duas explicações compatíveis com um fato de uma vinheta e que observação poderia diferenciá-las.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar duas explicações compatíveis com um fato de uma vinheta e que observação poderia diferenciá-las."
+    },
+    {
+      "id": "hirs142-premissas-rastreadas-a-partir-da-conclusao",
+      "kind": "indicador",
+      "label": "Premissas buscadas a partir da conclusão",
+      "definition": "Identificar uma condição suficiente proposta para uma conclusão fictícia e a informação que falta para saber se essa condição se verifica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Identificar uma condição suficiente proposta para uma conclusão fictícia e a informação que falta para saber se essa condição se verifica."
+    },
+    {
+      "id": "hirs142-alvo-seguinte-por-intervalo-e-alvo-inicial",
+      "kind": "indicador",
+      "label": "Identificação do segundo alvo condicionada ao primeiro",
+      "definition": "Planejar o registro de identificação do primeiro alvo e, entre as respostas corretas nesse alvo, do segundo, por separação temporal e posição dos alvos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Planejar o registro de identificação do primeiro alvo e, entre as respostas corretas nesse alvo, do segundo, por separação temporal e posição dos alvos."
+    },
+    {
+      "id": "hirs142-local-alterado-com-cenas-sem-alteracao",
+      "kind": "indicador",
+      "label": "Local indicado em cenas com e sem alteração",
+      "definition": "Registrar resposta sobre localização de uma alteração e registrar indicações falsas nas condições sem alteração, mantendo ausentes separadamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar resposta sobre localização de uma alteração e registrar indicações falsas nas condições sem alteração, mantendo ausentes separadamente."
+    },
+    {
+      "id": "hirs142-resposta-por-local-avisado-e-intervalo",
+      "kind": "indicador",
+      "label": "Resposta por local antes assinalado e intervalo",
+      "definition": "Em desenho controlado, comparar respostas a um alvo em local sinalizado e em local de controle conforme o intervalo observado, registrando acerto, omissão e latência de software.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Em desenho controlado, comparar respostas a um alvo em local sinalizado e em local de controle conforme o intervalo observado, registrando acerto, omissão e latência de software."
+    },
+    {
+      "id": "hirs142-atribuicao-de-textura-a-contorno",
+      "kind": "indicador",
+      "label": "Atribuição da textura ao contorno apresentado",
+      "definition": "Apresentar elementos originais com contornos e texturas distintos. Registrar quais atributos a pessoa associa e separar troca de atributos de erro na identificação de um atributo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Apresentar elementos originais com contornos e texturas distintos. Registrar quais atributos a pessoa associa e separar troca de atributos de erro na identificação de um atributo."
+    },
+    {
+      "id": "hirs142-reanalise-de-frase-apos-trecho-desambiguador",
+      "kind": "indicador",
+      "label": "Reanálise relatada após trecho esclarecedor",
+      "definition": "Guardar a interpretação gramatical inicial, a pista introduzida na continuação e a interpretação revisada quando o contexto exige ajuste.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Guardar a interpretação gramatical inicial, a pista introduzida na continuação e a interpretação revisada quando o contexto exige ajuste."
+    },
+    {
+      "id": "hirs142-elemento-morfologico-e-efeito-no-enunciado",
+      "kind": "indicador",
+      "label": "Elemento morfológico marcado e efeito descrito",
+      "definition": "Pedir que a pessoa destaque um elemento que muda entre duas palavras em frases próprias da atividade e descreva a diferença que ele faz no contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Pedir que a pessoa destaque um elemento que muda entre duas palavras em frases próprias da atividade e descreva a diferença que ele faz no contexto."
+    },
+    {
+      "id": "hirs142-segmentacao-de-palavra-por-unidade-sonora",
+      "kind": "indicador",
+      "label": "Segmentação declarada de palavra ouvida",
+      "definition": "Registrar como uma palavra escolhida foi dividida em sílabas faladas ou em unidades menores, mencionando pronúncia e instrução usadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar como uma palavra escolhida foi dividida em sílabas faladas ou em unidades menores, mencionando pronúncia e instrução usadas."
+    },
+    {
+      "id": "hirs142-funcao-usual-e-funcao-na-solucao",
+      "kind": "indicador",
+      "label": "Função usual e função usada na solução",
+      "definition": "Registrar a função usual atribuída pela pessoa a um material, a função alternativa proposta para cumprir uma restrição e a ordem em que as ideias foram declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar a função usual atribuída pela pessoa a um material, a função alternativa proposta para cumprir uma restrição e a ordem em que as ideias foram declaradas."
+    },
+    {
+      "id": "hirs142-tentativas-antes-e-depois-de-intervalo",
+      "kind": "indicador",
+      "label": "Tentativas antes e depois de um intervalo declarado",
+      "definition": "Registrar tentativas e requisitos satisfeitos antes e após uma pausa de duração e atividade anotadas. Identificar se houve condição comparável sem pausa para futura interpretação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar tentativas e requisitos satisfeitos antes e após uma pausa de duração e atividade anotadas. Identificar se houve condição comparável sem pausa para futura interpretação."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "cogatlas-inferencia-e-solucao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-atencao-em-sequencias-e-cenas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-estrutura-linguistica",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-alteracao-de-memoria-apos-exposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-restricoes-e-intervalos-criativos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-33",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d096be",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-inferencia-e-solucao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09b62",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-inferencia-e-solucao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4fea1aeaa7b17",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-atencao-em-sequencias-e-cenas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4fea238758d33",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-atencao-em-sequencias-e-cenas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a61f",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-atencao-em-sequencias-e-cenas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0ab88",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-500d8626d0770",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4fea25630ffb5",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09aca",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b340",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-estrutura-linguistica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b832",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-estrutura-linguistica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-5240fddc2e43e",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-estrutura-linguistica",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-5240fddc2e43e",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-pc",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b972",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-alteracao-de-memoria-apos-exposicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-5521a5f310604",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-alteracao-de-memoria-apos-exposicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-5521a51034353",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-alteracao-de-memoria-apos-exposicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a3a4",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-restricoes-e-intervalos-criativos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a3a4",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-saida-de-roteiro-perceptivo-habitual",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a562",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-restricoes-e-intervalos-criativos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-explicacoes-com-verificacao-distinta",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d096be",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-premissas-rastreadas-a-partir-da-conclusao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d09b62",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-alvo-seguinte-por-intervalo-e-alvo-inicial",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4fea1aeaa7b17",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-local-alterado-com-cenas-sem-alteracao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4fea238758d33",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-resposta-por-local-avisado-e-intervalo",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a61f",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-atribuicao-de-textura-a-contorno",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0ab88",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-reanalise-de-frase-apos-trecho-desambiguador",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0b340",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-elemento-morfologico-e-efeito-no-enunciado",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0b832",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-segmentacao-de-palavra-por-unidade-sonora",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-5240fddc2e43e",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-funcao-usual-e-funcao-na-solucao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a3a4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs142-tentativas-antes-e-depois-de-intervalo",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a562",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cogatlas-concepts-2026-12-13",
+      "citation": "Cognitive Atlas, registros conceituais da API v-alpha consultados em 2026-12-13. Identidade por term ID. Poldrack et al. (2011), DOI 10.3389/fninf.2011.00017. SHA-256 da resposta pública ea67a5797f23853f0e8e754858d5c278d0496d9911ed54b123fe0d5ebfa0c799. A documentação da API apresenta CC BY-SA 3.0 US. As definições e as operações do recorte HIRS têm redação própria.",
+      "locator": "https://www.cognitiveatlas.org/api/v-alpha/concept",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

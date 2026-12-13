@@ -1,6 +1,6 @@
 {
-  "version": "1.47.0",
-  "ontology_release": "0.141.0",
+  "version": "1.48.0",
+  "ontology_release": "0.142.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -7021,6 +7021,72 @@
       "context": "Produção criativa autorrelatada, como escrita ou música de autoria própria.",
       "window": "Uma versão identificada de uma produção.",
       "limitation": "O meio por si só não estabelece a finalidade. Produção concluída e produção valorizada por terceiros são observações distintas."
+    },
+    "hirs142-explicacoes-com-verificacao-distinta": {
+      "method": "Roteiro de raciocínio em cenário fictício com resposta construída.",
+      "context": "Um acontecimento simples com informação incompleta e nenhuma consequência pessoal.",
+      "window": "Uma leitura e uma lista de explicações construída na mesma ocasião.",
+      "limitation": "Conhecimento prévio e formulação da vinheta afetam as hipóteses propostas. A lista não estabelece a causa verdadeira."
+    },
+    "hirs142-premissas-rastreadas-a-partir-da-conclusao": {
+      "method": "Análise de resposta a um exemplo autoral.",
+      "context": "Vinheta com regras explícitas e conclusão dada.",
+      "window": "Uma passagem retrospectiva da conclusão para as condições candidatas.",
+      "limitation": "Uma condição suficiente pode ter alternativas. A resposta descreve o percurso usado no exemplo."
+    },
+    "hirs142-alvo-seguinte-por-intervalo-e-alvo-inicial": {
+      "method": "Desenho candidato de apresentação controlada com auditoria de temporização.",
+      "context": "Sequências originais de laboratório com visibilidade, estímulos e intervalos verificados.",
+      "window": "Uma sequência com intervalos registrados e replicação por condição.",
+      "limitation": "Erros, omissões e incerteza da apresentação devem acompanhar as taxas. O tempo de software não estabelece atraso fisiológico."
+    },
+    "hirs142-local-alterado-com-cenas-sem-alteracao": {
+      "method": "Desenho candidato com cenas de autoria própria e ordem contrabalanceada.",
+      "context": "Mudanças equivalentes em saliência, com condições de controle da transição.",
+      "window": "Uma série de decisões com tempo de observação conhecido.",
+      "limitation": "Omissão pode decorrer de saliência, instrução ou atenção. A resposta isolada não permite discriminar essas explicações."
+    },
+    "hirs142-resposta-por-local-avisado-e-intervalo": {
+      "method": "Desenho candidato de orientação espacial, sem aplicação nesta edição.",
+      "context": "Pistas sem associação preditiva ao local do alvo e condições de apresentação equilibradas.",
+      "window": "Da pista ao alvo e à resposta, por tentativa.",
+      "limitation": "Uma diferença de latência depende do dispositivo, do movimento e das expectativas. A direção do efeito requer análise por intervalo."
+    },
+    "hirs142-atribuicao-de-textura-a-contorno": {
+      "method": "Desenho candidato de apresentação visual com alternativas contrabalanceadas.",
+      "context": "Figuras originais com texturas discrimináveis, sem depender somente de cor.",
+      "window": "Após uma apresentação de duração declarada e verificada.",
+      "limitation": "Visibilidade e memória dos atributos influenciam a resposta. Uma troca não demonstra mecanismo neural específico."
+    },
+    "hirs142-reanalise-de-frase-apos-trecho-desambiguador": {
+      "method": "Roteiro de leitura com frases originais em português brasileiro.",
+      "context": "Frase breve com ambiguidade inicial e cada continuação identificada.",
+      "window": "Primeira interpretação antes da continuação e segunda depois dela.",
+      "limitation": "Leituras igualmente plausíveis no primeiro trecho permanecem registradas. A resposta não estima proficiência geral."
+    },
+    "hirs142-elemento-morfologico-e-efeito-no-enunciado": {
+      "method": "Leitura e explicação elaborada pelo participante.",
+      "context": "Par de enunciados originais com uma mudança de palavra delimitada.",
+      "window": "Uma comparação entre duas formas em uma sessão.",
+      "limitation": "Uso regional e familiaridade com o vocabulário podem influenciar a explicação. Terminologia escolar fica facultativa."
+    },
+    "hirs142-segmentacao-de-palavra-por-unidade-sonora": {
+      "method": "Atividade descritiva com palavra original apresentada voluntariamente na fala.",
+      "context": "Ambiente com áudio acessível e variante de português declarada.",
+      "window": "Uma palavra e uma instrução sobre o tipo de unidade.",
+      "limitation": "Convenções ortográficas e variação de pronúncia são fontes distintas de diferença. A observação não serve para diagnóstico de linguagem."
+    },
+    "hirs142-funcao-usual-e-funcao-na-solucao": {
+      "method": "Observação descritiva de solução construída em problema original.",
+      "context": "Cenário simples e fictício que admite mais de um caminho.",
+      "window": "Uma passagem por ordem de proposta, antes e depois de rever o requisito.",
+      "limitation": "A pergunta sobre a função usual pode induzir fixação. A ordem integra o registro e as alternativas adequadas permanecem aceitas."
+    },
+    "hirs142-tentativas-antes-e-depois-de-intervalo": {
+      "method": "Observação descritiva ou comparação experimental com ordem planejada.",
+      "context": "Dois problemas originais comparáveis, com pausa escolhida ou programada.",
+      "window": "Uma primeira tentativa, intervalo e tentativa posterior.",
+      "limitation": "Prática, descanso e mudança de estratégia explicam diferenças possíveis. O protocolo não identifica processamento inconsciente."
     }
   }
 }

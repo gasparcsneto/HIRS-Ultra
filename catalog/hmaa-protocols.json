@@ -1,5 +1,5 @@
 {
-  "version": "1.57.0",
+  "version": "1.58.0",
   "activities": [
     {
       "id": "diario_episodio_relevante",
@@ -19328,6 +19328,141 @@
               "id": "qualificar",
               "prompt": "Houve esboço, execução ou só uma ideia? Que outra finalidade estava presente?",
               "observable": "Estágio e finalidades coexistentes"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 3,
+      "minutes": 8,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "formular_explicacoes_distintas_para_mudanca",
+      "title": "Propor explicações diferentes para o mesmo fato",
+      "instruction": "Imagine uma sala de leitura que costuma abrir pela manhã. Em um dia útil, você chega depois do horário usual e encontra a porta fechada. O cenário termina aí.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-inferencia-e-solucao",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever explicações possíveis e que observação ajudaria a diferenciá-las.",
+        "completion": "Guardar o fato descrito, duas explicações possíveis e uma verificação útil.",
+        "limitation": "Conhecimento prévio e formulação da vinheta afetam as hipóteses propostas. A lista não estabelece a causa verdadeira.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Propor explicações diferentes para o mesmo fato». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs142-explicacoes-com-verificacao-distinta",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de comparar_fonte_com_explicacao, edição 1.0.0. Indicador hirs142-explicacoes-com-verificacao-distinta, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Que fato é dado pela cena? O que ainda está em aberto?",
+              "observable": "Fato e informação ausente"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que duas explicações poderiam produzir esse mesmo fato?",
+              "observable": "Hipóteses formuladas"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que informação separaria as hipóteses? O que cada uma faria esperar?",
+              "observable": "Observação informativa e expectativa"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 2,
+      "minutes": 9,
+      "effort": 1,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "comparar_formas_de_palavra_em_enunciado",
+      "title": "Comparar duas formas de uma palavra em contexto",
+      "instruction": "Leia duas frases originais. João descreveu o caminho possível. João descreveu os caminhos possíveis. Observe o que muda entre as duas versões.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-estrutura-linguistica",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Descrever o elemento alterado na formação da palavra e a diferença interpretada no enunciado.",
+        "completion": "Guardar os elementos marcados, o efeito proposto e o ponto que ficou incerto.",
+        "limitation": "Uso regional e familiaridade com o vocabulário podem influenciar a explicação. Terminologia escolar fica facultativa.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Comparar duas formas de uma palavra em contexto». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs142-elemento-morfologico-e-efeito-no-enunciado",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_palavra_contexto, edição 1.0.0. Indicador hirs142-elemento-morfologico-e-efeito-no-enunciado, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "O que precisa ser lido junto para entender o que mudou?",
+              "observable": "Trecho de comparação"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Que parte de uma palavra foi alterada? Use sua forma preferida de marcar.",
+              "observable": "Elemento da palavra"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que diferença percebe no que a segunda frase afirma? Algo ficou duvidoso?",
+              "observable": "Interpretação e dúvida declaradas"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "level": 5,
+      "minutes": 13,
+      "effort": 3,
+      "route": "#pesquisa-pessoal",
+      "reuse_days": 7,
+      "id": "registrar_funcao_usual_e_uso_alternativo",
+      "title": "Distinguir o uso habitual e outro uso de um material",
+      "instruction": "Imagine duas folhas de papel que precisam ficar em pé durante uma leitura. Você tem somente um envelope aberto e uma mesa. Explore uma função para o envelope sem colar as folhas.",
+      "edition": "1.0.0",
+      "method": "reflexao",
+      "scope": "cogatlas-restricoes-e-intervalos-criativos",
+      "eligibility": "protocolo_descritivo_original",
+      "needs_observation": true,
+      "protocol": {
+        "purpose": "Registrar a função usual, a alternativa construída e a ordem em que cada ideia apareceu.",
+        "completion": "Guardar requisito, função usual ou alternativa e o que restaria testar.",
+        "limitation": "A pergunta sobre a função usual pode induzir fixação. A ordem integra o registro e as alternativas adequadas permanecem aceitas.",
+        "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir o uso habitual e outro uso de um material». Posso omitir detalhes, pausar ou excluir.",
+        "atlas_node": "hirs142-funcao-usual-e-funcao-na-solucao",
+        "require_diary": true,
+        "execution": {
+          "mode": "orientado",
+          "version": "1.0.0",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de explorar_restricao_criativa, edição 1.0.0. Indicador hirs142-funcao-usual-e-funcao-na-solucao, revisão 1. Fonte cogatlas-concepts-2026-12-13. Coleta própria.",
+          "steps": [
+            {
+              "id": "contextualizar",
+              "prompt": "Qual requisito da situação você considera indispensável?",
+              "observable": "Restrição percebida"
+            },
+            {
+              "id": "justificar",
+              "prompt": "Para que usaria normalmente o envelope? Essa foi a primeira ideia ou veio depois?",
+              "observable": "Função usual e ordem relatada"
+            },
+            {
+              "id": "qualificar",
+              "prompt": "Que outra função imaginou para a situação? O que exigiria uma tentativa para confirmar que funciona?",
+              "observable": "Função alternativa e condição pendente"
             }
           ]
         }

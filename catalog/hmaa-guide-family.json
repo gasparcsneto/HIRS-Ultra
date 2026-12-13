@@ -11433,6 +11433,123 @@
           "observable": "Estágio e finalidades coexistentes"
         }
       ]
+    },
+    {
+      "id": "formular_explicacoes_distintas_para_mudanca",
+      "title": "Propor explicações diferentes para o mesmo fato",
+      "instruction": "Imagine uma sala de leitura que costuma abrir pela manhã. Em um dia útil, você chega depois do horário usual e encontra a porta fechada. O cenário termina aí.",
+      "purpose": "Descrever explicações possíveis e que observação ajudaria a diferenciá-las.",
+      "completion": "Guardar o fato descrito, duas explicações possíveis e uma verificação útil.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-inferencia-e-solucao",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Conhecimento prévio e formulação da vinheta afetam as hipóteses propostas. A lista não estabelece a causa verdadeira.",
+      "template": {
+        "id": "comparar_fonte_com_explicacao",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs142-explicacoes-com-verificacao-distinta",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d096be",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Propor explicações diferentes para o mesmo fato». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que fato é dado pela cena? O que ainda está em aberto?",
+          "observable": "Fato e informação ausente"
+        },
+        {
+          "prompt": "Que duas explicações poderiam produzir esse mesmo fato?",
+          "observable": "Hipóteses formuladas"
+        },
+        {
+          "prompt": "Que informação separaria as hipóteses? O que cada uma faria esperar?",
+          "observable": "Observação informativa e expectativa"
+        }
+      ]
+    },
+    {
+      "id": "comparar_formas_de_palavra_em_enunciado",
+      "title": "Comparar duas formas de uma palavra em contexto",
+      "instruction": "Leia duas frases originais. João descreveu o caminho possível. João descreveu os caminhos possíveis. Observe o que muda entre as duas versões.",
+      "purpose": "Descrever o elemento alterado na formação da palavra e a diferença interpretada no enunciado.",
+      "completion": "Guardar os elementos marcados, o efeito proposto e o ponto que ficou incerto.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-estrutura-linguistica",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "Uso regional e familiaridade com o vocabulário podem influenciar a explicação. Terminologia escolar fica facultativa.",
+      "template": {
+        "id": "registro_palavra_contexto",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs142-elemento-morfologico-e-efeito-no-enunciado",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0b832",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Comparar duas formas de uma palavra em contexto». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "O que precisa ser lido junto para entender o que mudou?",
+          "observable": "Trecho de comparação"
+        },
+        {
+          "prompt": "Que parte de uma palavra foi alterada? Use sua forma preferida de marcar.",
+          "observable": "Elemento da palavra"
+        },
+        {
+          "prompt": "Que diferença percebe no que a segunda frase afirma? Algo ficou duvidoso?",
+          "observable": "Interpretação e dúvida declaradas"
+        }
+      ]
+    },
+    {
+      "id": "registrar_funcao_usual_e_uso_alternativo",
+      "title": "Distinguir o uso habitual e outro uso de um material",
+      "instruction": "Imagine duas folhas de papel que precisam ficar em pé durante uma leitura. Você tem somente um envelope aberto e uma mesa. Explore uma função para o envelope sem colar as folhas.",
+      "purpose": "Registrar a função usual, a alternativa construída e a ordem em que cada ideia apareceu.",
+      "completion": "Guardar requisito, função usual ou alternativa e o que restaria testar.",
+      "edition": "1.0.0",
+      "scope": "cogatlas-restricoes-e-intervalos-criativos",
+      "method": "reflexao",
+      "source": "cogatlas-concepts-2026-12-13",
+      "limitation": "A pergunta sobre a função usual pode induzir fixação. A ordem integra o registro e as alternativas adequadas permanecem aceitas.",
+      "template": {
+        "id": "explorar_restricao_criativa",
+        "edition": "1.0.0"
+      },
+      "indicator": {
+        "id": "hirs142-funcao-usual-e-funcao-na-solucao",
+        "version": 1
+      },
+      "characteristic": {
+        "id": "cogatlas-trm-4a3fd79d0a3a4",
+        "version": 1
+      },
+      "consent": "Autorizo guardar no laboratório cifrado minhas respostas voluntárias da atividade «Distinguir o uso habitual e outro uso de um material». Posso omitir detalhes, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual requisito da situação você considera indispensável?",
+          "observable": "Restrição percebida"
+        },
+        {
+          "prompt": "Para que usaria normalmente o envelope? Essa foi a primeira ideia ou veio depois?",
+          "observable": "Função usual e ordem relatada"
+        },
+        {
+          "prompt": "Que outra função imaginou para a situação? O que exigiria uma tentativa para confirmar que funciona?",
+          "observable": "Função alternativa e condição pendente"
+        }
+      ]
     }
   ]
 }

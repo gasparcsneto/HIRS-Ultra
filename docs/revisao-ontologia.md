@@ -638,3 +638,26 @@ e a valência têm campos distintos. Seis roteiros descritivos reaproveitam
 famílias existentes e têm consentimentos próprios. Preservamos o vínculo
 entre energização e o indicador já catalogado, pois as duas descrições de
 vitalidade exigem cotejo conceitual antes de uma nova operação. [Folha de curadoria](../catalog/sources/hio-sinais-situados-de-atencao-criatividade-e-afeto.tsv) · [ATQ](https://doi.org/10.1016/j.jrp.2006.11.002) · [Amabile](https://www.hbs.edu/ris/Publication%20Files/12-096.pdf) · [Kaufman](https://doi.org/10.1037/a0029751) · [Schindler et al.](https://doi.org/10.1371/journal.pone.0178899)
+
+### Atlas 0.142.0. Processos cognitivos com identidade documental
+
+A API pública do Cognitive Atlas retornou 918 identidades e 914
+rótulos distintos após normalização de caixa e espaços. Foram curados
+17 termos, com identificador de origem em cada linha. Os seis
+agrupamentos seguem a estrutura local do HIRS. A seleção preserva
+as diferenças entre análise sonora, morfológica e sintática, entre
+facilitação por associação e por significado, e entre orientação
+espacial e identificação de alvos sucessivos. [Procedência](../catalog/sources/hio-cognitive-atlas-processos-fontes.json) · [Folha de curadoria](../catalog/sources/hio-cognitive-atlas-processos.tsv) · [Cognitive Atlas](https://doi.org/10.3389/fninf.2011.00017)
+
+A documentação oficial da API exibe licença CC BY-SA 3.0 US.
+Este recorte usa identificadores e referências. As descrições em
+português e as operações têm redação própria. O arquivo bruto,
+as definições textuais de origem e os campos de colaboradores
+ficaram no ambiente privado de curadoria. [Documentação da API](https://www.cognitiveatlas.org/api/) · [Licença exibida](https://creativecommons.org/licenses/by-sa/3.0/us/)
+
+Onze observáveis candidatos detalham condições e limitações. Três
+roteiros originais cobrem explicações alternativas, morfologia e
+função de um material. Os observáveis temporizados são propostas de
+desenho sujeitas a verificação de temporização e apresentação. A
+reconsolidação, a rivalidade binocular e o pós-efeito de movimento
+permanecem no catálogo conceitual. [Lacuna atencional](https://doi.org/10.1037/0096-1523.18.3.849) · [Detecção de mudança](https://doi.org/10.1111/j.1467-9280.1997.tb00427.x) · [Análise sintática](https://doi.org/10.1016/0010-0285(82)90008-1) · [Incubação](https://doi.org/10.1037/a0014212)
