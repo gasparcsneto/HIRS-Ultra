@@ -211,19 +211,24 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           <option value="lacunas">Sem vínculo na edição atual</option>
         </select></label>
         {filter !== 'lacunas' && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
-        <ul>{rows?.map((row) => <li key={row.node_id + ':' + row.revision}>
-          <button type="button" disabled={busy || !candidates.some((item) => item.id === row.node_id)}
-            onClick={() => void run(async () => {
-              if (!isCurrent(row)) setPerspective('integrativa')
-              setNode(row.node_id)
-              await refresh(row.node_id)
-            })}>
-            {!isCurrent(row) && 'Abrir dossiê com histórico de '}
-            {byRevision.get(`${row.node_id}:${row.revision}`)?.label ?? latest.get(row.node_id)?.label ?? row.node_id}</button>
-          <p>Revisão {row.revision}{isCurrent(row) ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
-          <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
-            {' · '}Datas disponíveis das fontes de {row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
-        </li>)}</ul>
+        <ul>{rows?.map((row) => {
+          const current = latest.get(row.node_id)
+          const canOpen = current !== undefined && current.status !== 'descontinuado'
+          const historical = !isCurrent(row)
+          return <li key={row.node_id + ':' + row.revision}>
+            <button type="button" disabled={busy || !canOpen}
+              onClick={() => void run(async () => {
+                if (historical) setPerspective('integrativa')
+                setNode(row.node_id)
+                await refresh(row.node_id)
+              })}>
+              {historical && canOpen && 'Abrir dossiê com histórico de '}
+              {byRevision.get(`${row.node_id}:${row.revision}`)?.label ?? current?.label ?? row.node_id}</button>
+            <p>Revisão {row.revision}{historical ? ' · histórica' : ''} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
+            <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
+              {' · '}Datas disponíveis das fontes de {row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
+          </li>
+        })}</ul>
       </div>}
       <fieldset className="digital-fields" disabled={busy}>
         <legend>Escolha uma característica para consultar</legend>
