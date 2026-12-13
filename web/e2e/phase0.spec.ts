@@ -3095,3 +3095,40 @@ test('carrega os estímulos ao abrir a atividade e isola falha sem interromper o
   await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
   await expect(failure).toHaveCount(0)
 })
+
+test('distingue lacunas investigáveis de conceitos sem indicador no Atlas', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#atlas')
+  const filter = page.getByLabel('Filtrar cobertura')
+  const search = page.getByLabel('Buscar característica ou identificador')
+  const results = page.getByRole('combobox', { name: 'Característica', exact: true })
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  await filter.selectOption('lacunas-indicadores')
+  await search.fill('obo-mf-0000055')
+  await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(1)
+  await search.fill('obo-mf-0000069')
+  await expect(results.locator('option[value="obo-mf-0000069"]')).toHaveCount(0)
+  await filter.selectOption('lacunas')
+  await expect(results.locator('option[value="obo-mf-0000069"]')).toHaveCount(1)
+  const source = 'd0dd1ab3-5bf8-4f87-a486-1b02db401685'
+  expect((await request.post('/api/dpe/import', { headers, data: {
+    id: source, channel: 'texto_colado', context: 'cotidiano', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação fictícia de odor leve em uma atividade habitual.' },
+  } })).status()).toBe(201)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'hirs140-odor-percebido-e-fonte-na-rotina', node_version: 1, source_id: source,
+    method: 'dpe', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+  await page.getByRole('button', { name: 'Atualizar cobertura' }).click()
+  await filter.selectOption('lacunas-indicadores')
+  await search.fill('obo-mf-0000055')
+  await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(0)
+  await expect(page.getByText('Nenhum resultado no catálogo.')).toBeVisible()
+  expect((await request.delete('/api/dpe/sources/' + source, { headers })).status()).toBe(204)
+  await page.getByRole('button', { name: 'Atualizar cobertura' }).click()
+  await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(1)
+})

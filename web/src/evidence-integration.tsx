@@ -112,7 +112,9 @@ export const normalizeAtlasSearch = (value: string) =>
 
 const atlasSearchPageSize = 30
 
-export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes: Node[]; initialNode: string; classLabels: Record<string, string> }) {
+export function EvidenceIntegration({ nodes, relations, initialNode, classLabels }: {
+  nodes: Node[]; relations: Foundation['ontology']['relations']; initialNode: string; classLabels: Record<string, string>
+}) {
   const requestedReport = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
   const [perspective, setPerspective] = useState<Perspective>(() => {
     const requested = new URLSearchParams(location.hash.split('?')[1]).get('perspectiva')
@@ -126,20 +128,41 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
   const [resultLimit, setResultLimit] = useState(atlasSearchPageSize)
-  const { latest, candidates, investigable, searchKeys, byRevision } = useMemo(() => {
+  const { latest, candidates, investigable, searchKeys, byRevision, indicatorsByTarget } = useMemo(() => {
     const latest = latestOntologyNodes(nodes)
     const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
     const investigable = new Map(candidates.filter((item) => item.kind !== 'macrodominio')
       .map((item) => [item.id, item.version]))
     const searchKeys = new Map([...latest].map(([id, item]) => [id, normalizeAtlasSearch(item.label + ' ' + id)]))
     const byRevision = new Map(nodes.map((item) => [`${item.id}:${item.version}`, item]))
-    return { latest, candidates, investigable, searchKeys, byRevision }
-  }, [nodes])
-  const isCurrent = (row: Coverage) => row.active_revision && investigable.get(row.node_id) === row.revision
-  const covered = new Set(coverage?.filter(isCurrent).map((row) => row.node_id))
+    const indicatorsByTarget = new Map<string, Set<string>>()
+    for (const edge of relations) {
+      if (edge.predicate !== 'operacionaliza' || latest.get(edge.from.id)?.kind !== 'indicador'
+          || investigable.get(edge.from.id) !== edge.from.version || investigable.get(edge.to.id) !== edge.to.version) continue
+      const indicators = indicatorsByTarget.get(edge.to.id) ?? new Set<string>()
+      indicators.add(edge.from.id)
+      indicatorsByTarget.set(edge.to.id, indicators)
+    }
+    return { latest, candidates, investigable, searchKeys, byRevision, indicatorsByTarget }
+  }, [nodes, relations])
+  const { covered, indicatorGaps } = useMemo(() => {
+    const current = coverage?.filter((row) => row.active_revision && investigable.get(row.node_id) === row.revision)
+    const covered = new Set(current?.map((row) => row.node_id))
+    const indicatorGaps = new Set<string>()
+    if (coverage) {
+      for (const [target, indicators] of indicatorsByTarget) {
+        if (!covered.has(target) && ![...indicators].some((indicator) => covered.has(indicator))) {
+          indicatorGaps.add(target)
+        }
+      }
+    }
+    return { covered, indicatorGaps }
+  }, [coverage, investigable, indicatorsByTarget])
+  const gapFilter = filter === 'lacunas' || filter === 'lacunas-indicadores'
   const term = normalizeAtlasSearch(query.trim())
   const matches = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
-    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id))))
+    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))
+    && (filter !== 'lacunas-indicadores' || indicatorGaps.has(item.id)))
   const visibleResults = matches.slice(0, resultLimit)
   const selected = candidates.find((item) => item.id === node)
   const options = selected && !visibleResults.some((item) => item.id === node)
@@ -148,7 +171,7 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
     .filter((row) => {
       const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
-      return filter !== 'lacunas' && ((searchKeys.get(row.node_id) ?? normalizeAtlasSearch(row.node_id)).includes(term)
+      return !gapFilter && ((searchKeys.get(row.node_id) ?? normalizeAtlasSearch(row.node_id)).includes(term)
         || (recorded && normalizeAtlasSearch(recorded.label).includes(term)))
     })
   const olderRevisions = dossier ? [...new Set(dossier.links.map((link) => link.node_version))]
@@ -214,18 +237,20 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
       {coverage && <div>
         <h3>Cobertura da investigação</h3>
         <p>{covered.size} {covered.size === 1 ? 'elemento' : 'elementos'} com vínculos na edição atual · {investigable.size - covered.size} lacunas de registro</p>
+        <p>{indicatorGaps.size} elementos com indicador direto e sem vínculo vigente no elemento ou nos seus indicadores.</p>
         <label>Filtrar cobertura<select value={filter} onChange={(event) => {
           setFilter(event.target.value); setResultLimit(atlasSearchPageSize); setNode(''); setDossier(undefined)
         }}>
           <option value="todas">Todas as características</option>
           <option value="discordancias">Histórico com discordância</option>
           <option value="lacunas">Sem vínculo na edição atual</option>
+          <option value="lacunas-indicadores">Com indicador direto e sem registro vinculado</option>
         </select></label>
-        {filter !== 'lacunas' && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
+        {!gapFilter && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
         <ul>{rows?.map((row) => {
           const current = latest.get(row.node_id)
           const canOpen = current !== undefined && current.status !== 'descontinuado'
-          const historical = !isCurrent(row)
+          const historical = !row.active_revision || investigable.get(row.node_id) !== row.revision
           const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
           const displayLabel = (canOpen ? recorded?.label : current?.label)
             ?? current?.label ?? recorded?.label ?? row.node_id

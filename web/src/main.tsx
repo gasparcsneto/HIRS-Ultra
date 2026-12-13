@@ -356,7 +356,8 @@ function Atlas({ foundation }: { foundation: Foundation }) {
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
-      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
+      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
+        initialNode={initialNode} classLabels={coverage.labels} />
       <DemonstrationReports foundation={foundation} />
       <label className="search">
         <Search size={20} aria-hidden="true" />
