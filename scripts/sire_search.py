@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[1]
 LIMIT = 8
 BODY_LIMIT = 2_000_000
 DOI_PATTERN = re.compile(r"10\.\d{4,9}/[^\s<>\x00-\x1f\x7f]+", re.ASCII)
+LEGACY_WILEY_DOI = re.compile(
+    r"10\.1002/\d{4}-[0-9x]{4}\(\d{4,8}\)\d+:\d+<\d+::aid-[a-z0-9-]+>\d+(?:\.\d+)*\.co;\d+-[a-z0-9]",
+    re.ASCII,
+)
 API = {
     "crossref": "https://api.crossref.org/works",
     "europe_pmc": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
@@ -45,7 +49,9 @@ def clean_doi(value):
         if value.startswith(prefix):
             value = value.removeprefix(prefix).strip()
             break
-    return value if len(value) <= 256 and DOI_PATTERN.fullmatch(value) else None
+    if len(value) <= 256 and (DOI_PATTERN.fullmatch(value) or LEGACY_WILEY_DOI.fullmatch(value)):
+        return value
+    return None
 
 
 def fetch(url, method="GET"):

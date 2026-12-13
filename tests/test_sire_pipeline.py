@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from scripts.sire_review import assess, store_batch, template
-from scripts.sire_search import API, ROOT, clean_doi, discover, group_records, load, record
+from scripts.sire_search import API, ROOT, clean_doi, discover, group_records, load, record, resolve
 
 
 class BibliographyPipeline(TestCase):
@@ -46,6 +46,25 @@ class BibliographyPipeline(TestCase):
         known = {item["id"] for item in load(ROOT / "catalog/sire.json")["dossiers"]}
         self.assertEqual(set(plans["plans"]), known)
         self.assertTrue(all(clean_doi(doi) for plan in plans["plans"].values() for doi in plan["doi"]))
+
+    def test_legacy_wiley_doi_resolves_with_path_encoding(self):
+        public_doi = "10.1002/1097-4679(199511)51:6<768::AID-JCLP2270510607>3.0.CO;2-1"
+        doi = clean_doi(public_doi)
+        self.assertEqual(doi, public_doi.lower())
+        self.assertIsNone(clean_doi("10.1002/registro<sem-formato-wiley>"))
+        seen = []
+
+        def lookup(url, method="GET"):
+            self.assertNotIn("<", url)
+            self.assertNotIn(">", url)
+            self.assertIn("%3C768%3A%3Aaid-", url)
+            seen.append(method)
+            return (302, None) if method == "HEAD" else (200, {"message": {"DOI": public_doi}})
+
+        resolved, _ = resolve(doi, lookup)
+        self.assertEqual(seen, ["HEAD", "GET"])
+        self.assertTrue(resolved["doi_correspondente_no_crossref"])
+        self.assertEqual(resolved["conteudo"], "pendente")
 
     def test_discovery_merges_doi_with_provenance_and_keeps_content_pending(self):
         entry = self.snapshot()["entries"][0]
