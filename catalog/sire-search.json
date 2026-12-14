@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "2.2.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -157,18 +157,6 @@
       "query": "\"Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese\"",
       "doi": [
         "10.1590/2237-6089-2017-0062"
-      ]
-    },
-    "eros-en-2011": {
-      "query": "\"Emotion Regulation of Others and Self (EROS): The Development and Validation of a New Individual Difference Measure\"",
-      "doi": [
-        "10.1007/s12144-011-9099-9"
-      ]
-    },
-    "eros-pt-pt-2023": {
-      "query": "\"The portuguese version of the Emotion Regulation of Others and Self (EROS) in a clinical sample: psychometric properties and measurement invariance across sex\"",
-      "doi": [
-        "10.1007/s12144-022-04021-x"
       ]
     }
   }

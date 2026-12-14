@@ -231,10 +231,12 @@ estudada em Portugal a uma identidade canônica. Os dois resumos primários
 estão disponíveis no editor. O original relata quatro fatores e registra
 convergência entre autorrelato e relatos de outras pessoas em 50 díades.
 A versão portuguesa foi estudada em 390 adultos em psicoterapia e
-relata invariância entre os sexos avaliados. A consulta bibliográfica
-teve correspondência com a versão portuguesa. A edição brasileira,
-a autorização do formulário, a pontuação, a equivalência digital e
-o enquadramento profissional ficam pendentes. A aplicação segue
-bloqueada para as duas versões.
+relata invariância entre os sexos avaliados. A descoberta bibliográfica
+permanece no SKAE com os dois estudos primários. O ingresso na revisão
+instrumental do SIRE aguarda a verificação da correspondência entre
+manifesto e resposta do serviço. A edição brasileira, a autorização do
+formulário, a pontuação, a equivalência digital e o enquadramento
+profissional ficam pendentes. A aplicação segue bloqueada para as duas
+versões.
 [Edição original](https://doi.org/10.1007/s12144-011-9099-9) ·
 [Edição portuguesa](https://doi.org/10.1007/s12144-022-04021-x)
