@@ -562,11 +562,17 @@ class OntologyExpansionTest(unittest.TestCase):
         guides = review.load(catalog / "hmaa-guide-family.json")["variants"]
         active = {row["characteristic"]["id"] for row in guides if row["indicator"]["id"].startswith("hirs151-")}
         self.assertEqual(active, {"eros-melhora-afetiva-propria", "eros-melhora-afetiva-alheia", "ierq-buscar-conforto"})
+        discovery = review.load(catalog / "skae-expansion.json")["candidates"]
+        eros = {row["id"]: row for row in discovery if row["id"].startswith("eros-")}
+        self.assertEqual(set(eros), {"eros-en-2011", "eros-pt-pt-2023"})
+        self.assertEqual(eros["eros-en-2011"]["language"], "en")
+        self.assertEqual(eros["eros-pt-pt-2023"]["language"], "pt-PT")
+        self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in eros.values()))
+        self.assertTrue(all(row["evidence"] == "estudo_primario" for row in eros.values()))
+        curation = review.load(catalog / "curation.json")["candidates"]
         dossiers = review.load(catalog / "sire.json")["dossiers"]
-        eros = [row for row in dossiers if row["id"].startswith("eros-")]
-        self.assertEqual(len(eros), 2)
-        self.assertTrue(all(row["fields"]["application"]["status"] == "restrito" for row in eros))
-        self.assertTrue(all(row["fields"]["pt_br"]["status"] == "pendente" for row in eros))
+        self.assertTrue(set(eros).isdisjoint(row["id"] for row in curation))
+        self.assertTrue(set(eros).isdisjoint(row["id"] for row in dossiers))
 
     def test_rdoc_cognitive_behavior_keeps_episode_reports_and_responses_distinct(self):
         catalog = review.ROOT / "catalog"
