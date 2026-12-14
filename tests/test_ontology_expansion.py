@@ -1,4 +1,5 @@
 import csv
+from concurrent.futures import ProcessPoolExecutor
 from copy import deepcopy
 from functools import cache
 from hashlib import sha256
@@ -1126,6 +1127,16 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertTrue(all(nodes[node]["source_ids"] == [atus.ATUS["id"]] for node in indicators))
 
     def test_scientific_classification_and_balanced_batch_are_reproducible(self):
+        # The schema and provenance checks for distinct historical pairs are independent.
+        workers = ProcessPoolExecutor(max_workers=2)
+        self.addCleanup(workers.shutdown)
+        reviews = []
+
+        def verify_pair(before, after):
+            if len(reviews) == 2:
+                reviews.pop(0).result()
+            reviews.append(workers.submit(review.assess, before, after))
+
         catalog = review.ROOT / "catalog"
         release = self.process_base(catalog)
         batch = review.load(catalog / "ontology-balanced-batch.json")
@@ -1134,20 +1145,20 @@ class OntologyExpansionTest(unittest.TestCase):
         sources = review.load(catalog / "sources/hio-equilibrio-fontes.json")
         self.assertEqual(classes.batch(prior, curated, sources, release["release"]), batch)
         self.assertEqual(review.expand_batch(prior, batch), release)
-        review.assess(prior, release)
+        verify_pair(prior, release)
         current = self.integration_base(catalog)
         sheet = catalog / "sources/hio-processos.tsv"
         extension = review.load(catalog / "ontology-processes-batch.json")
         self.assertEqual(classes.batch(release, sheet, review.load(catalog / "sources/hio-processos-fontes.json"), current["release"]), extension)
         self.assertEqual(review.expand_batch(release, extension), current)
-        review.assess(release, current)
+        verify_pair(release, current)
         latest = self.regulation_base(catalog)
         integrated = review.load(catalog / "ontology-integrated-batch.json")
         integrated_sheet = catalog / "sources/hio-integrado.tsv"
         self.assertEqual(classes.batch(current, integrated_sheet,
                          review.load(catalog / "sources/hio-integrado-fontes.json"), latest["release"]), integrated)
         self.assertEqual(review.expand_batch(current, integrated), latest)
-        review.assess(current, latest)
+        verify_pair(current, latest)
         self.assertEqual(sum(node["kind"] == "subdominio" for node in latest["nodes"]), 200)
         regulation = review.load(catalog / "ontology-regulation-batch.json")
         regulation_sheet = catalog / "sources/hio-regulacao.tsv"
@@ -1155,7 +1166,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(latest, regulation_sheet,
                          review.load(catalog / "sources/hio-regulacao-fontes.json"), published["release"]), regulation)
         self.assertEqual(review.expand_batch(latest, regulation), published)
-        review.assess(latest, published)
+        verify_pair(latest, published)
         guides = review.load(catalog / "ontology-observation-guides.json")
         self.assertTrue({node["id"] for node in regulation["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         latest = self.situated_base(catalog)
@@ -1164,7 +1175,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(published, learning_sheet,
                          review.load(catalog / "sources/hio-aprendizagem-confianca-fontes.json"), latest["release"]), learning)
         self.assertEqual(review.expand_batch(published, learning), latest)
-        review.assess(published, latest)
+        verify_pair(published, latest)
         self.assertTrue({node["id"] for node in learning["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         batch = review.load(catalog / "ontology-situated-observation-batch.json")
         sheet = catalog / "sources/hio-observacoes-situadas.tsv"
@@ -1172,7 +1183,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(latest, sheet,
                          review.load(catalog / "sources/hio-observacoes-situadas-fontes.json"), current["release"]), batch)
         self.assertEqual(review.expand_batch(latest, batch), current)
-        review.assess(latest, current)
+        verify_pair(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         latest = self.operational_base(catalog)
         batch = review.load(catalog / "ontology-cognitive-operation-batch.json")
@@ -1180,7 +1191,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(current, sheet,
                          review.load(catalog / "sources/hio-operacao-cognitiva-fontes.json"), latest["release"]), batch)
         self.assertEqual(review.expand_batch(current, batch), latest)
-        review.assess(current, latest)
+        verify_pair(current, latest)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         current = self.multimethod_base(catalog)
         batch = review.load(catalog / "ontology-operational-coverage-batch.json")
@@ -1188,7 +1199,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(latest, sheet,
                          review.load(catalog / "sources/hio-cobertura-operacional-fontes.json"), current["release"]), batch)
         self.assertEqual(review.expand_batch(latest, batch), current)
-        review.assess(latest, current)
+        verify_pair(latest, current)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         batch = review.load(catalog / "ontology-multimethod-batch.json")
         published = self.atlas_release(catalog, batch["release"])
@@ -1196,7 +1207,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(current, sheet,
                          review.load(catalog / "sources/hio-multimetodo-fontes.json"), published["release"]), batch)
         self.assertEqual(review.expand_batch(current, batch), published)
-        review.assess(current, published)
+        verify_pair(current, published)
         self.assertTrue({node["id"] for node in batch["nodes"] if node["kind"] == "indicador"} <= guides["indicators"].keys())
         taxonomy = review.load(catalog / "ontology-documented-taxonomies-batch.json")
         taxonomy_release = self.atlas_release(catalog, taxonomy["release"])
@@ -1206,7 +1217,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(taxonomy_base, taxonomy_sheet, taxonomy_sources, taxonomy_release["release"]),
                          taxonomy)
         self.assertEqual(review.expand_batch(taxonomy_base, taxonomy), taxonomy_release)
-        review.assess(taxonomy_base, taxonomy_release)
+        verify_pair(taxonomy_base, taxonomy_release)
         self.assertEqual(sum(n["kind"] == "subdominio" for n in taxonomy["nodes"]), 5)
         self.assertTrue(all(n["status"] == "candidato" and n["kind"] != "indicador" for n in taxonomy["nodes"]))
         self.assertEqual(len([edge for edge in taxonomy["relations"] if edge["predicate"] == "sobrepoe"]), 3)
@@ -1217,7 +1228,7 @@ class OntologyExpansionTest(unittest.TestCase):
         focused_sources = review.load(catalog / "sources/hio-taxonomia-cognitiva-curada-fontes.json")
         self.assertEqual(classes.batch(focused_base, focused_sheet, focused_sources, focused_release["release"]), focused)
         self.assertEqual(review.expand_batch(focused_base, focused), focused_release)
-        review.assess(focused_base, focused_release)
+        verify_pair(focused_base, focused_release)
         self.assertTrue(all(node["status"] == "candidato" and node["kind"] != "indicador"
                             for node in focused["nodes"]))
         self.assertNotIn("hexaco-faceta-modestia", {node["id"] for node in focused["nodes"]})
@@ -1234,7 +1245,7 @@ class OntologyExpansionTest(unittest.TestCase):
         primary_sources = review.load(catalog / "sources/hio-taxonomias-principais-fontes.json")
         self.assertEqual(classes.batch(primary_base, primary_sheet, primary_sources, primary_release["release"]), primary)
         self.assertEqual(review.expand_batch(primary_base, primary), primary_release)
-        review.assess(primary_base, primary_release)
+        verify_pair(primary_base, primary_release)
         self.assertTrue(all(node["status"] == "candidato" and node["kind"] != "indicador"
                             for node in primary["nodes"]))
         fcbti = [n["kind"] for n in primary["nodes"] if n["id"].startswith("fcbti-")]
@@ -1250,7 +1261,7 @@ class OntologyExpansionTest(unittest.TestCase):
         social_sources = review.load(catalog / "sources/hio-taxonomias-tracos-motivacao-fontes.json")
         self.assertEqual(classes.batch(social_base, social_sheet, social_sources, social_release["release"]), social)
         self.assertEqual(review.expand_batch(social_base, social), social_release)
-        review.assess(social_base, social_release)
+        verify_pair(social_base, social_release)
         self.assertEqual(sum(n["kind"] == "subdominio" for n in social["nodes"]), 7)
         self.assertEqual(sum(n["kind"] == "faceta" for n in social["nodes"]), 21)
         self.assertTrue(all(node["status"] == "candidato" for node in social["nodes"]))
@@ -1261,7 +1272,7 @@ class OntologyExpansionTest(unittest.TestCase):
         chc_sheet = catalog / "sources/hio-chc-2014-complemento.tsv"
         self.assertEqual(classes.batch(chc_base, chc_sheet, [], chc_release["release"]), chc)
         self.assertEqual(review.expand_batch(chc_base, chc), chc_release)
-        review.assess(chc_base, chc_release)
+        verify_pair(chc_base, chc_release)
         codes = {n["id"] for n in chc["nodes"]}
         self.assertEqual(len(codes), 10)
         self.assertTrue(all(n["kind"] == "construto" and n["status"] == "candidato" for n in chc["nodes"]))
@@ -1270,7 +1281,7 @@ class OntologyExpansionTest(unittest.TestCase):
         revision = review.load(catalog / "ontology-chc-2014-revision-batch.json")
         revised_release = self.atlas_release(catalog, revision["release"])
         self.assertEqual(review.expand_batch(chc_release, revision), revised_release)
-        review.assess(chc_release, revised_release)
+        verify_pair(chc_release, revised_release)
         self.assertEqual({node["id"] for node in revised_release["nodes"]},
                          {node["id"] for node in chc_release["nodes"]})
         um_versions = [node for node in revised_release["nodes"] if node["id"] == "chc21-ga-um"]
@@ -1286,7 +1297,7 @@ class OntologyExpansionTest(unittest.TestCase):
         social_sources = review.load(catalog / "sources/hio-taxonomias-sociais-aprendizagem-fontes.json")
         self.assertEqual(classes.batch(social_base, social_sheet, social_sources, social_release["release"]), social)
         self.assertEqual(review.expand_batch(social_base, social), social_release)
-        review.assess(social_base, social_release)
+        verify_pair(social_base, social_release)
         self.assertEqual(sum(n["kind"] == "subdominio" for n in social["nodes"]), 8)
         self.assertEqual(sum(n["kind"] in {"construto", "faceta"} for n in social["nodes"]), 26)
         self.assertTrue(all(n["status"] == "candidato" for n in social["nodes"]))
@@ -1299,7 +1310,7 @@ class OntologyExpansionTest(unittest.TestCase):
         affect_sources = review.load(catalog / "sources/hio-personalidade-motivacao-afeto-fontes.json")
         self.assertEqual(classes.batch(affect_base, affect_sheet, affect_sources, affect_release["release"]), affect)
         self.assertEqual(review.expand_batch(affect_base, affect), affect_release)
-        review.assess(affect_base, affect_release)
+        verify_pair(affect_base, affect_release)
         self.assertEqual(sum(n["kind"] == "subdominio" for n in affect["nodes"]), 6)
         self.assertEqual(sum(n["kind"] == "faceta" for n in affect["nodes"]), 32)
         self.assertTrue(all(node["status"] == "candidato" for node in affect["nodes"]))
@@ -1320,7 +1331,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(context_base, context_sheet, context_sources,
                                        context_release["release"]), context)
         self.assertEqual(review.expand_batch(context_base, context), context_release)
-        review.assess(context_base, context_release)
+        verify_pair(context_base, context_release)
         context_overrides = classes.overrides(context_sheet)
         self.assertEqual({name for _, name in context_overrides.values()},
                          {"agrupamento", "contexto", "crenca", "faceta", "indicador"})
@@ -1344,7 +1355,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(epistemic["sources"], [])
         self.assertEqual(classes.batch(epistemic_base, epistemic_sheet, [], epistemic_release["release"]), epistemic)
         self.assertEqual(review.expand_batch(epistemic_base, epistemic), epistemic_release)
-        review.assess(epistemic_base, epistemic_release)
+        verify_pair(epistemic_base, epistemic_release)
         epistemic_classes = classes.overrides(epistemic_sheet)
         self.assertEqual(epistemic_classes["pekrun-emocoes-epistemicas"], (1, "agrupamento"))
         expected_states = {"pekrun-epistemica-surpresa", "pekrun-epistemica-curiosidade", "pekrun-epistemica-confusao"}
@@ -1367,7 +1378,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(regulation_base, regulation_sheet, [], regulation_release["release"]),
                          regulation)
         self.assertEqual(review.expand_batch(regulation_base, regulation), regulation_release)
-        review.assess(regulation_base, regulation_release)
+        verify_pair(regulation_base, regulation_release)
         regulation_classes = classes.overrides(regulation_sheet)
         self.assertEqual(regulation_classes["schraw-moshman-regulacao-cognicao"], (1, "agrupamento"))
         operations = {"schraw-moshman-regulacao-planejamento", "schraw-moshman-regulacao-avaliacao"}
@@ -1392,7 +1403,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(transverse_base, transverse_sheet, [], transverse_release["release"]),
                          transverse)
         self.assertEqual(review.expand_batch(transverse_base, transverse), transverse_release)
-        review.assess(transverse_base, transverse_release)
+        verify_pair(transverse_base, transverse_release)
         transverse_classes = classes.overrides(transverse_sheet)
         self.assertEqual(set(transverse_classes.values()), {(1, "indicador")})
         expected_sources = {
@@ -1423,7 +1434,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(pekrun["sources"], [])
         self.assertEqual(classes.batch(pekrun_base, pekrun_sheet, [], pekrun_release["release"]), pekrun)
         self.assertEqual(review.expand_batch(pekrun_base, pekrun), pekrun_release)
-        review.assess(pekrun_base, pekrun_release)
+        verify_pair(pekrun_base, pekrun_release)
         pekrun_classes = classes.overrides(pekrun_sheet)
         groups = {"pekrun-emocoes-sociais-sobre-si", "pekrun-emocoes-sociais-sobre-outras-pessoas"}
         self.assertEqual({key for key, value in pekrun_classes.items() if value == (1, "agrupamento")}, groups)
@@ -1458,7 +1469,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(balanced["sources"], [])
         self.assertEqual(classes.batch(balanced_base, balanced_sheet, [], balanced_release["release"]), balanced)
         self.assertEqual(review.expand_batch(balanced_base, balanced), balanced_release)
-        review.assess(balanced_base, balanced_release)
+        verify_pair(balanced_base, balanced_release)
         balanced_classes = classes.overrides(balanced_sheet)
         self.assertEqual(set(balanced_classes.values()), {(1, "indicador")})
         expected_targets = {
@@ -1492,7 +1503,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(motor["nodes"][:-1], initial["nodes"])
         self.assertEqual(motor["relations"][:-1], initial["relations"])
         self.assertEqual(review.expand_batch(motor_base, motor), motor_release)
-        review.assess(motor_base, motor_release)
+        verify_pair(motor_base, motor_release)
         classifications = classes.overrides(motor_sheet)
         self.assertEqual(classifications, {
             "rdoc-acao-motora-iniciacao": (1, "faceta"),
@@ -1528,7 +1539,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(perceived_base, perceived_sheet, [], perceived_release["release"]),
                          perceived)
         self.assertEqual(review.expand_batch(perceived_base, perceived), perceived_release)
-        review.assess(perceived_base, perceived_release)
+        verify_pair(perceived_base, perceived_release)
         perceived_classes = classes.overrides(perceived_sheet)
         group_contexts = {
             "promis-cognicao-percebida-funcoes": "macro-14",
@@ -1556,7 +1567,7 @@ class OntologyExpansionTest(unittest.TestCase):
         source_release = self.atlas_release(catalog, source_task["release"])
         source_base = preceding(source_release, source_task)
         self.assertEqual(review.expand_batch(source_base, source_task), source_release)
-        review.assess(source_base, source_release)
+        verify_pair(source_base, source_release)
         self.assertEqual(source_task["sources"], [])
         experiment_node, = source_task["nodes"]
         relation, = source_task["relations"]
@@ -1576,7 +1587,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(sapa["sources"], [])
         self.assertEqual(classes.batch(sapa_base, sapa_sheet, [], sapa_release["release"]), sapa)
         self.assertEqual(review.expand_batch(sapa_base, sapa), sapa_release)
-        review.assess(sapa_base, sapa_release)
+        verify_pair(sapa_base, sapa_release)
         sapa_classes = classes.overrides(sapa_sheet)
         self.assertEqual(sapa_classes, {
             "sapa-preferencia-por-imagem-comum": (1, "preferencia"),
@@ -1600,7 +1611,7 @@ class OntologyExpansionTest(unittest.TestCase):
         contour_release = self.atlas_release(catalog, contour["release"])
         contour_base = preceding(contour_release, contour)
         self.assertEqual(review.expand_batch(contour_base, contour), contour_release)
-        review.assess(contour_base, contour_release)
+        verify_pair(contour_base, contour_release)
         node, = contour["nodes"]
         edge, = contour["relations"]
         self.assertEqual(node["status"], "candidato")
@@ -1614,7 +1625,7 @@ class OntologyExpansionTest(unittest.TestCase):
         chc_sheet = catalog / "sources/hio-observaveis-chc-percepcao-memoria-fluencia.tsv"
         self.assertEqual(classes.batch(chc_base, chc_sheet, [], chc_release["release"]), chc)
         self.assertEqual(review.expand_batch(chc_base, chc), chc_release)
-        review.assess(chc_base, chc_release)
+        verify_pair(chc_base, chc_release)
         targets = {
             "hirs54-unidades-de-sentido-lembradas-apos-narrativa": "chc21-glr-aprender-mm",
             "hirs54-associacoes-distintas-para-conceito": "chc21-glr-recuperar-fa",
@@ -1650,7 +1661,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(existential_base, existential_sheet, [],
                                        existential_release["release"]), existential)
         self.assertEqual(review.expand_batch(existential_base, existential), existential_release)
-        review.assess(existential_base, existential_release)
+        verify_pair(existential_base, existential_release)
         domain = "pekrun-emocoes-existenciais-saude"
         states = {
             "pekrun-existencial-felicidade-ligada-a-saude",
@@ -1683,7 +1694,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(attribution_base, attribution_sheet, [],
                                        attribution_release["release"]), attribution)
         self.assertEqual(review.expand_batch(attribution_base, attribution), attribution_release)
-        review.assess(attribution_base, attribution_release)
+        verify_pair(attribution_base, attribution_release)
         group = "fiske-antecedentes-relacionais-percebidos"
         beliefs = {"fiske-posicao-relativa-atribuida", "fiske-competicao-intergrupal-percebida"}
         attribution_targets = {
@@ -1736,7 +1747,7 @@ class OntologyExpansionTest(unittest.TestCase):
         values_sheet = catalog / "sources/hio-personalidade-e-valores-situados.tsv"
         self.assertEqual(classes.batch(values_base, values_sheet, [], values_release["release"]), values)
         self.assertEqual(review.expand_batch(values_base, values), values_release)
-        review.assess(values_base, values_release)
+        verify_pair(values_base, values_release)
         value_targets = {
             "hirs57-franqueza-ante-vantagem-interpessoal": "hexaco-faceta-sinceridade",
             "hirs57-ganho-proprio-ante-registro-incorreto": "hexaco-faceta-justica",
@@ -1778,7 +1789,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(interests_base, interests_sheet, interests_sources,
                                        interests_release["release"]), interests)
         self.assertEqual(review.expand_batch(interests_base, interests), interests_release)
-        review.assess(interests_base, interests_release)
+        verify_pair(interests_base, interests_release)
         interest_group = "renninger-interesse-situacional-inicial"
         interest_states = {"renninger-interesse-situacional-disparado", "renninger-interesse-situacional-mantido"}
         interest_contexts = {
@@ -1852,7 +1863,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(classes.batch(cognitive_social_base, cognitive_social_sheet, [],
                                        cognitive_social_release["release"]), cognitive_social)
         self.assertEqual(review.expand_batch(cognitive_social_base, cognitive_social), cognitive_social_release)
-        review.assess(cognitive_social_base, cognitive_social_release)
+        verify_pair(cognitive_social_base, cognitive_social_release)
         chc = "mcgrew-chc-codebook-2014"
         rdoc = "nimh-rdoc-matriz-definicoes"
         cognitive_social_targets = {
@@ -1910,6 +1921,8 @@ class OntologyExpansionTest(unittest.TestCase):
         mapping["tci-dano"] = (1234, "traco_latente")
         with self.assertRaisesRegex(ValueError, "revisão"):
             classes.manifest(published, mapping)
+        for result in reviews:
+            result.result()
 
     def test_aesthetic_response_groups_preserve_conceptual_scope_and_provenance(self):
         catalog = review.ROOT / "catalog"
