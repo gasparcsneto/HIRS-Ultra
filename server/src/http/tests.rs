@@ -3515,9 +3515,21 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
             .collect::<BTreeSet<_>>(),
         expected
     );
+    // Read the common defaults once without rebuilding the full Atlas coverage
+    // report before each protocol. The cases still use separate encrypted stores.
+    let defaults = {
+        let root = private_test_root();
+        let router = app(
+            Store::open(&root.path().join("data"), &key()).unwrap(),
+            &root,
+        );
+        hmaa_profile(&router).await;
+        hmaa_get(&router).await["settings"].clone()
+    };
     let mut groups = tokio::task::JoinSet::new();
     for group in guided.chunks(guided.len().div_ceil(2)) {
         let group = group.to_vec();
+        let defaults = defaults.clone();
         groups.spawn(async move {
             for (activity, protocol) in group {
                 let root = private_test_root();
@@ -3528,7 +3540,7 @@ async fn guided_library_runs_every_protocol_at_its_minimum_level() {
                 let scope = activity.scope.unwrap();
                 let status = |request| async { local(&router, Method::POST, HMAA_ACTION, request).await.0 };
                 hmaa_profile(&router).await;
-                let mut settings = hmaa_get(&router).await["settings"].clone();
+                let mut settings = defaults.clone();
                 settings["level"] = json!(activity.level);
                 settings["focus"] = json!(scope);
                 settings["minutes"] = json!(95);
