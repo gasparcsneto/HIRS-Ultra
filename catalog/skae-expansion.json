@@ -1555,7 +1555,7 @@
         "eros-piora-afetiva-alheia"
       ],
       "status": "triagem_bibliografica",
-      "evidence": "estudo_primario"
+      "evidence": "dossie_com_doi"
     },
     {
       "id": "eros-pt-pt-2023",
@@ -1571,7 +1571,7 @@
         "eros-piora-afetiva-alheia"
       ],
       "status": "triagem_bibliografica",
-      "evidence": "estudo_primario"
+      "evidence": "dossie_com_doi"
     }
   ]
 }

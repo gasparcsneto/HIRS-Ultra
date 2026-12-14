@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -452,6 +452,42 @@
         "mdmq-hipervigilancia",
         "mdmq-procrastinacao",
         "mdmq-transferencia"
+      ]
+    },
+    {
+      "id": "eros-en-2011",
+      "name": "EROS, edição original de 2011",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "rights_source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição original em inglês identificada por título e DOI. O resumo público descreve quatro fatores. A forma e sua incorporação dependem de documentação e revisão.",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
+      ]
+    },
+    {
+      "id": "eros-pt-pt-2023",
+      "name": "EROS, adaptação portuguesa de 2023",
+      "source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "rights_source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Adaptação estudada em Portugal com adultos em psicoterapia. A edição, finalidade e resultados permanecem separados de uma adaptação brasileira.",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
       ]
     }
   ]
