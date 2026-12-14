@@ -1274,9 +1274,29 @@ for (const [index, journey] of participantJourneys.entries()) {
     await expect(page.getByLabel('Foco do planejamento')).not.toHaveValue('')
     await page.getByLabel('Tempo diário em minutos').fill('95')
     await page.getByLabel('Orçamento diário de esforço').fill('10')
-    await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+    const saveConfiguration = page.getByRole('button', { name: 'Salvar configuração', exact: true })
     if (index === 0) {
-      await openPage(page, 'Visão geral')
+      const endpoint = baseURL + '/api/personal/hmaa'
+      let releaseSave = () => {}
+      const pendingSave = new Promise<void>((resolve) => { releaseSave = resolve })
+      await page.route(endpoint, async (route) => {
+        if (route.request().method() === 'POST') await pendingSave
+        await route.continue()
+      })
+      const saveStarted = page.waitForRequest((request) => request.url() === endpoint && request.method() === 'POST')
+      const dashboardPlan = page.waitForResponse((response) => response.url() === endpoint && response.request().method() === 'GET')
+      try {
+        await saveConfiguration.click()
+        await saveStarted
+        await openPage(page, 'Visão geral')
+        await expect(page.getByRole('status').filter({ hasText: 'Carregando a investigação…' })).toBeVisible()
+      } finally {
+        releaseSave()
+      }
+      const response = await dashboardPlan
+      expect(response.ok()).toBeTruthy()
+      expect(await response.json()).toMatchObject({ revision: 1 })
+      await page.unroute(endpoint)
       const suggestion = page.getByRole('region', { name: 'Próxima atividade sugerida' })
       await suggestion.getByText('Por que esta atividade foi sugerida', { exact: true }).click()
       await expect(suggestion.getByText('Cabe no orçamento', { exact: true })).toBeVisible()
@@ -1284,6 +1304,9 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(suggestion.getByText('O ganho de informação individual permanece indeterminado.', { exact: false })).toBeVisible()
       await page.getByRole('link', { name: 'Ver atividade no plano' }).click()
       await expect(page.getByRole('heading', { name: 'Plano de atividades' })).toBeFocused()
+    } else {
+      await saveConfiguration.click()
+      await expect(page.getByRole('status').filter({ hasText: 'Configuração salva.' })).toBeVisible()
     }
     await page.getByRole('button', { name: new RegExp('Iniciar ' + journey.protocol) }).click()
     const guide = page.getByRole('group', { name: 'Roteiro guiado' })

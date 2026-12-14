@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, type Foundation } from './api'
-import { planningReasons, stopReasons, type Snapshot } from './assessment'
+import { planningReasons, readDashboardPlan, stopReasons, type Snapshot } from './assessment'
 import { atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
 
 export function ParticipantDashboard({ foundation }: { foundation: Foundation }) {
@@ -12,7 +12,7 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
   useEffect(() => {
     const controller = new AbortController()
     const options = { signal: controller.signal }
-    void api<Snapshot>('/personal/hmaa', options).then((plan) => {
+    void readDashboardPlan(options).then((plan) => {
       if (controller.signal.aborted) return
       setSnapshot(plan)
       void api<Coverage[]>('/personal/evidence/coverage', options).then(setEvidence, () => {

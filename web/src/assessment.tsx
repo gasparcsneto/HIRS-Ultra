@@ -129,6 +129,12 @@ const reportDirections: Record<string, string> = {
   relacionada: 'Relação registrada', contraria: 'Discordância registrada', inconclusiva: 'Registro inconclusivo',
 }
 const planningMethodList = Object.keys(planningMethods) as Method[]
+const pendingSettingsWrites = new Set<Promise<void>>()
+
+export async function readDashboardPlan(options: RequestInit) {
+  await Promise.all(pendingSettingsWrites)
+  return api<Snapshot>('/personal/hmaa', options)
+}
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
 
 const ianaZones = ['America/Sao_Paulo', 'America/Manaus', 'America/Rio_Branco', 'America/Cuiaba',
@@ -232,7 +238,14 @@ export function ModularAssessment() {
     event.preventDefault()
     if (!snapshot || !draft) return
     void perform(async () => {
-      await send('/personal/hmaa', { revision: snapshot.revision, settings: draft })
+      const saveRequest = send('/personal/hmaa', { revision: snapshot.revision, settings: draft })
+      const settled = saveRequest.then(() => undefined, () => undefined)
+      pendingSettingsWrites.add(settled)
+      try {
+        await saveRequest
+      } finally {
+        pendingSettingsWrites.delete(settled)
+      }
       await reload(draft.focus ?? reportScope, true)
       setNotice('Configuração salva.')
     })
