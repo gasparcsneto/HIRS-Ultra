@@ -20052,6 +20052,162 @@
           "observable": "Alternativa confirmada ou lacuna"
         }
       ]
+    },
+    {
+      "id": "comparar_acordo_em_dois_dialogos",
+      "title": "Distinguir acordo sobre o procedimento em dois diálogos",
+      "edition": "1.0.0",
+      "scope": "bcto-007050",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "bcto-007051",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs198-acordo-explicito-sobre-execucao",
+        "version": 1
+      },
+      "instruction": "Leia dois diálogos inventados sobre fechar um envelope de papel. No caso A, quem monta propõe dobrar a aba curta antes de prender a longa. Quem revisa confirma esse mesmo procedimento. No caso B, as duas pessoas concordam que o envelope precisa ficar fechado. Uma propõe começar pela aba curta e a outra prefere prender a longa primeiro.",
+      "purpose": "Examinar quando duas pessoas manifestam acordo sobre como executar a mesma ação.",
+      "completion": "Registrar o procedimento em pauta e justificar o que os turnos mostram em cada caso, indicando lacunas quando houver.",
+      "limitation": "Os turnos descrevem a negociação no artefato. Persistência da decisão, execução posterior e adesão exigiriam observações próprias.",
+      "consent": "Autorizo guardar no laboratório cifrado minha descrição voluntária do procedimento e dos turnos dos dois diálogos fictícios. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quem fala em cada turno e qual é a ação que as duas pessoas têm em pauta?",
+          "observable": "Papéis e ação focal"
+        },
+        {
+          "prompt": "Que procedimento foi proposto em A e onde aparece o assentimento ao mesmo modo de agir? Em B, a concordância abrange a meta ou o procedimento?",
+          "observable": "Proposta, assentimento e caso de contraste"
+        },
+        {
+          "prompt": "Registre o trecho observado e a parte que fica incerta. Se houver omissão ou recusa, identifique-as como situações próprias.",
+          "observable": "Evidência da ocasião e lacuna declarada"
+        }
+      ]
+    },
+    {
+      "id": "comparar_demonstracao_e_enunciado_de_passos",
+      "title": "Distinguir uma demonstração de uma lista de passos",
+      "edition": "1.0.0",
+      "scope": "bcto-007050",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "bcto-007055",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs198-amostra-observavel-da-execucao",
+        "version": 1
+      },
+      "instruction": "Observe dois materiais inventados de uma oficina. No cartão A, o primeiro quadro mostra a pessoa modelo aproximando duas peças de papelão e o segundo mostra a mesma pessoa encaixando uma lingueta na fenda. No cartão B, aparecem o texto Aproximar as peças e encaixar a lingueta e uma fotografia descrita do objeto já pronto, sem mostrar o encaixe.",
+      "purpose": "Identificar se o artefato apresenta uma amostra observável da execução por um modelo.",
+      "completion": "Concluir ao localizar os atos no material e comparar a amostra com o caso de instrução e produto pronto.",
+      "limitation": "Os quadros situam ações num material autoral fictício. Observar um modelo deixa em aberto a imitação, a compreensão e o desempenho do destinatário.",
+      "consent": "Autorizo guardar no laboratório cifrado minha nota voluntária sobre a sequência mostrada nos quadros e o cartão de instrução fictício. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual operação os dois cartões tratam e quem aparece como modelo no caso A?",
+          "observable": "Operação de encaixe e papel do modelo"
+        },
+        {
+          "prompt": "Que ato aparece em cada quadro de A? Indique o que está disponível em B para reconhecer o modo de execução.",
+          "observable": "Quadros de execução e evidência no cartão de contraste"
+        },
+        {
+          "prompt": "Qual parte da execução foi possível identificar no material? Separe incerteza, omissão ou recusa quando forem pertinentes.",
+          "observable": "Ato mostrado e limite do registro"
+        }
+      ]
+    },
+    {
+      "id": "comparar_recomendacao_em_contexto_semelhante",
+      "title": "Cotejar uma recomendação entre duas bancadas",
+      "edition": "1.0.0",
+      "scope": "bcto-007168",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "bcto-007099",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs198-conduta-recomendada-em-contexto-semelhante",
+        "version": 1
+      },
+      "instruction": "Leia duas notas inventadas de uma oficina. No caso A, a primeira nota relata que a pessoa separou fichas pelo contorno na mesa sul. Um recado posterior sugere repetir essa separação na mesa norte, que tem divisórias iguais. No caso B, a nota descreve duas mesas com divisórias iguais e recomenda separar fichas na mesa norte, sem relatar uma tentativa anterior.",
+      "purpose": "Verificar se a recomendação de repetir uma ação em outro cenário se apoia numa execução anterior descrita.",
+      "completion": "Identificar a ação, os dois contextos e o elemento que sustenta a semelhança, com registro da ausência no caso de contraste.",
+      "limitation": "A passagem entre contextos é apresentada como recomendação. Comprovar transferência exigiria observação da segunda execução sob condições compatíveis.",
+      "consent": "Autorizo guardar no laboratório cifrado minha análise voluntária das notas fictícias das duas bancadas e dos referentes de semelhança. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Localize as mesas mencionadas e diga que ação está em pauta em cada caso.",
+          "observable": "Contexto anterior, contexto posterior e ação"
+        },
+        {
+          "prompt": "Que trecho de A informa uma execução anterior e qual detalhe sustenta a semelhança das mesas? Repare se o mesmo respaldo aparece em B.",
+          "observable": "Proveniência da execução e semelhança de contexto"
+        },
+        {
+          "prompt": "Registre o que é recomendação, o que está descrito como execução e o que ficou indecidível, omitido ou recusado.",
+          "observable": "Separação entre recomendação, observação e lacuna"
+        }
+      ]
+    },
+    {
+      "id": "localizar_intencao_anterior_ao_lembrete",
+      "title": "Localizar a intenção anterior a um lembrete",
+      "edition": "1.0.0",
+      "scope": "bcto-007079",
+      "method": "observacao",
+      "source": "bcto-hbcp-2026-11-10",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "bcto-007080",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs199-lembrete-apos-intencao-ja-documentada",
+        "version": 1
+      },
+      "instruction": "Compare dois pares de registros fictícios sobre recolocar uma régua no armário. No caso A, um plano escrito às 14h registra a intenção de guardar a régua às 15h. Um bilhete às 14h40 lembra essa ação. No caso B, o bilhete aparece às 14h40 e a pessoa escreve às 14h50 que decidiu guardar a régua depois de ler o aviso.",
+      "purpose": "Examinar se a intenção de agir aparece no artefato antes da introdução do lembrete para a mesma ação.",
+      "completion": "Registrar ação, ordem e fontes em cada caso e situar o que o lembrete permite descrever.",
+      "limitation": "As marcas de hora no cenário estabelecem uma ordem documental. Memória, execução e efeito do lembrete exigem outros registros.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação voluntária das horas e da ação citada no plano e no bilhete fictícios. Posso omitir, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais marcas de hora e qual ação aparecem nos dois pares de artefatos?",
+          "observable": "Fonte temporal e ação referida"
+        },
+        {
+          "prompt": "Em que trecho se pode localizar a intenção antes do lembrete em A? Como a ordem muda em B?",
+          "observable": "Ordem da intenção e do estímulo"
+        },
+        {
+          "prompt": "Indique o que os registros ainda deixam em aberto. Diferencie falta de um trecho, incerteza da ordem, omissão e recusa.",
+          "observable": "Limite documental e qualidade da ordem"
+        }
+      ]
     }
   ]
 }

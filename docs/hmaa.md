@@ -1383,3 +1383,19 @@ correspondência da atividade, edição, versão do roteiro e material de
 estímulos. Com edição desconhecida, conserve o registro descritivo e
 abstenha-se de reconstruir o pareamento. Marcas de software descrevem o
 navegador durante a execução e deixam em aberto a latência física.
+
+#### Guias autorais de observação documental da BCTO
+
+No Standard, quatro roteiros apresentam artefatos fictícios pareados com
+casos de contraste. Os guias distinguem o assentimento ao procedimento
+do acordo sobre a meta, a demonstração de um ato de uma lista de passos,
+a recomendação em contexto semelhante com e sem execução prévia e o
+lembrete que vem antes ou depois da formação declarada da intenção.
+
+As fichas usam a família `observacao_justificada`, com indicador, edição e
+consentimento próprios. O participante identifica o referente, justifica
+sua leitura e registra lacunas, omissão ou recusa. A ficha preserva a
+proveniência da ocasião no Atlas. Trechos do mesmo artefato têm origem
+comum. A análise descreve a relação documentada e deixa em aberto a
+execução futura, a eficácia e as características da pessoa.
+[Família de roteiros](../catalog/hmaa-guide-family.json) · [Fonte BCTO](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)

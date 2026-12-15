@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 674)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 609)
+        self.assertEqual(len({row["id"] for row in protocols}), 678)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 613)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 341, 3: 183, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 345, 3: 183, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -416,6 +416,10 @@ class CatalogTest(unittest.TestCase):
             "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
             "hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal",
             "hirs196-rota-de-participacao-alternativa-apos-barreira",
+            "hirs198-acordo-explicito-sobre-execucao",
+            "hirs198-amostra-observavel-da-execucao",
+            "hirs198-conduta-recomendada-em-contexto-semelhante",
+            "hirs199-lembrete-apos-intencao-ja-documentada",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",
@@ -894,6 +898,19 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(obstacle["scope"], "cope-breve-estrategias")
         self.assertIn("Retomada", by_id["identificar_retomada_depois_de_obstaculo_ficticio"]
                       ["protocol"]["execution"]["steps"][1]["observable"])
+        for id_, scope, indicator, contrast in (
+            ("comparar_acordo_em_dois_dialogos", "bcto-007050", "hirs198-acordo-explicito-sobre-execucao", "envelope precisa ficar fechado"),
+            ("comparar_demonstracao_e_enunciado_de_passos", "bcto-007050", "hirs198-amostra-observavel-da-execucao", "sem mostrar o encaixe"),
+            ("comparar_recomendacao_em_contexto_semelhante", "bcto-007168", "hirs198-conduta-recomendada-em-contexto-semelhante", "sem relatar uma tentativa anterior"),
+            ("localizar_intencao_anterior_ao_lembrete", "bcto-007079", "hirs199-lembrete-apos-intencao-ja-documentada", "decidiu guardar a régua depois de ler o aviso"),
+        ):
+            guide = by_id[id_]
+            protocol = guide["protocol"]
+            self.assertEqual((guide["scope"], guide["level"], guide["method"], protocol["atlas_node"]),
+                             (scope, 2, "observacao", indicator))
+            self.assertIn(contrast, guide["instruction"])
+            self.assertIn("bcto-hbcp-2026-11-10", protocol["execution"]["reason"])
+            self.assertIn("recus", protocol["execution"]["steps"][2]["prompt"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:
