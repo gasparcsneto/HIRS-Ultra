@@ -1485,3 +1485,27 @@ formato, ordem e contexto. Vários campos de uma tarefa compartilham
 origem. Referenciá-los no catálogo não cria vínculos de evidência
 individual nem pontua uma característica psicológica.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-saidas-experimentais-compativeis.tsv)
+
+### Atlas 0.198.0. Orientação da execução e prática
+
+A edição da BCTO de 10 de novembro de 2026 fornece três agrupamentos e sete
+procedimentos candidatos. A classificação transversal mantém os procedimentos
+como classes de atividade. A hierarquia da fonte e a posição dos agrupamentos
+nos macrodomínios do Atlas aparecem em colunas distintas. A folha conserva os
+IRIs e a edição, e o manifesto da fonte conserva o digest do OWL e a licença.
+
+Quatro operações do HIRS distinguem o acordo sobre um procedimento, a demonstração
+de uma execução, a recomendação de prática e a recomendação para um contexto
+semelhante. Outras duas separam o convite a imaginar a própria execução do
+convite a lembrar um episódio de execução bem-sucedida. Em cada operação,
+artefatos fictícios situam o agente, o referente, a janela e as condições de
+observação. O registro separa ausência, indeterminação, omissão e recusa. A
+operação documenta o que aparece no material e deixa em aberto seu efeito.
+
+A classe BCTO de instrução da execução foi incluída com sua origem original.
+Uma ficha que só retirasse a checagem de compreensão do indicador existente
+`hirs110-instrucao-fornecida-com-checagem-de-entendimento` foi descartada por
+sobreposição operacional. Os seis vínculos novos são candidatos. A edição
+acrescenta três subdomínios, sete características e seis indicadores, com seis
+primeiros vínculos diretos de natureza documental.
+[Folha de curadoria](../catalog/sources/hio-procedimentos-de-orientacao-e-pratica-bcto.tsv) · [Fonte e edição](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)

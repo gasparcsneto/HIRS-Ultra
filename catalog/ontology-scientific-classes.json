@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.197.0",
+  "ontology_release": "0.198.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4519,6 +4519,22 @@
     "hirs197-rejeicao-explicita-de-par-recombinado-na-consulta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs197-trocas-cujas-regras-preveem-a-mesma-resposta": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs197-trocas-sem-resposta-quando-regras-divergem": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "bcto-007050": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "bcto-007051": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007055": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007058": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007094": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007099": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007138": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007139": {"revision": 1, "class": "atividade", "basis": "ficha_de_curadoria"},
+    "bcto-007168": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "bcto-007239": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "hirs198-acordo-explicito-sobre-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs198-amostra-observavel-da-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs198-conduta-recomendada-em-contexto-semelhante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs198-convite-a-relembrar-execucao-anterior": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs198-convite-ao-ensaio-imaginado-de-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs198-repeticao-recomendada-para-execucao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
   }
 }

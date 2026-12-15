@@ -1,6 +1,6 @@
 {
-  "version": "1.103.0",
-  "ontology_release": "0.197.0",
+  "version": "1.104.0",
+  "ontology_release": "0.198.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -11431,6 +11431,42 @@
       "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
       "window": "Duas condições de limite de etapas na tarefa original.",
       "limitation": "Uma janela sem julgamento não demonstra incapacidade de planejar. O resultado pertence às cenas e ao procedimento. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs198-acordo-explicito-sobre-execucao": {
+      "method": "Identificar a ação, a proposta de procedimento e a concordância de cada ator quanto ao mesmo procedimento.",
+      "context": "Codificar turnos de dois atores em diálogo fictício sobre a montagem de um envelope de papel.",
+      "window": "Entre a proposta do passo de montagem e o desfecho declarado do diálogo.",
+      "limitation": "Uma instrução unilateral ou o acordo exclusivo sobre a meta ficam fora. A ausência exige diálogo completo. Marcas ambíguas, omissão do diálogo e recusa de examinar o artefato têm registros distintos. O acordo documentado deixa em aberto adesão, eficácia e traços."
+    },
+    "hirs198-amostra-observavel-da-execucao": {
+      "method": "Localizar os quadros que exibem a ação do demonstrador e conferir sua correspondência com a operação focal.",
+      "context": "Codificar quadros fictícios de um facilitador que demonstra encaixar duas peças de cartão a um aprendiz.",
+      "window": "Durante a apresentação da amostra, antes de qualquer tentativa do aprendiz.",
+      "limitation": "Uma lista de passos ou a imagem do produto pronto ficam fora. Só marque ausência em amostra completa. Referente incerto, ausência de quadros e recusa de examinar o artefato ficam separados. Os quadros documentam a demonstração. Imitação, eficácia e habilidade exigem outras observações."
+    },
+    "hirs198-repeticao-recomendada-para-execucao": {
+      "method": "Localizar a recomendação, identificar a ação a repetir e registrar a finalidade de prática explicitada.",
+      "context": "Codificar uma ficha fictícia de orientação para dobrar um marcador de papel.",
+      "window": "Entre a introdução da ação e a primeira tentativa prevista de prática.",
+      "limitation": "A repetição de fato ou a exposição ao mesmo material ficam fora da unidade. Uma ficha completa sustenta ausência. Finalidade ambígua, trecho omitido e recusa recebem registros distintos. A recomendação não informa se houve prática, melhora ou transferência."
+    },
+    "hirs198-conduta-recomendada-em-contexto-semelhante": {
+      "method": "Identificar a ação já realizada, os dois contextos e a característica de semelhança invocada na orientação.",
+      "context": "Codificar a nota fictícia de um orientador sobre separar peças por forma em duas mesas de oficina.",
+      "window": "Do relato de execução no primeiro cenário ao enunciado que recomenda a ação no segundo.",
+      "limitation": "A repetição no mesmo cenário e a simples oferta de um segundo cenário ficam fora. Uma nota completa sustenta ausência. Se a semelhança for ambígua, o trecho faltar ou houver recusa, registre cada condição separadamente. A orientação não comprova transferência nem eficácia."
+    },
+    "hirs198-convite-ao-ensaio-imaginado-de-execucao": {
+      "method": "Localizar o convite, verificar o papel do destinatário e identificar ação e cenário de execução.",
+      "context": "Codificar o cartão fictício de um orientador que propõe imaginar a organização de três cartões em uma bancada.",
+      "window": "Na instrução prospectiva, antes da ocasião de execução descrita no cartão.",
+      "limitation": "Prever o resultado ou declarar confiança ficam fora. Um cartão integral permite indicar ausência. Referente incerto, trecho omitido e recusa são condições diferentes. O convite deixa em aberto se houve imaginação, mudança pessoal ou melhora de execução."
+    },
+    "hirs198-convite-a-relembrar-execucao-anterior": {
+      "method": "Localizar o convite, a ação e a ocasião. Registrar o critério de sucesso descrito no material.",
+      "context": "Codificar diálogo fictício sobre uma ocasião prévia em que foram ordenados cartões segundo uma regra declarada.",
+      "window": "Do episódio anterior descrito ao turno que solicita a sua lembrança.",
+      "limitation": "Elogio genérico, crença atual de capacidade e previsão futura ficam fora. Um diálogo completo sustenta ausência. Referente incerto, episódio omitido e recusa são condições separadas. O convite registra um ato do material e não uma lembrança confirmada ou efeito psicológico."
     }
   }
 }
