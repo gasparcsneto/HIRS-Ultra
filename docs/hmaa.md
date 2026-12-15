@@ -1365,3 +1365,21 @@ marca em janela parcial tem campo próprio. A evocação serial separa a
 palavra-alvo fora de posição das demais correspondências. Cada campo
 mantém o protocolo e a fonte de origem.
 [Folha dos campos experimentais](../catalog/sources/hio-campos-experimentais-diferenciados.tsv)
+
+#### Reconstrução descritiva dos pares na exportação
+
+A prova HTTP com dados sintéticos verifica seis pares na comparação de
+medidas e seis na escolha de documento. A chave das medidas usa os dois
+comprimentos convertidos a centímetros. A chave do documento usa o campo
+pedido e a sequência de campos em cada um dos dois documentos. Cada chave
+corresponde a uma apresentação por condição na fixture desta revisão.
+
+A análise da fixture recupera o índice de apresentação e confere, nessa
+ordem, respostas, omissões, confiança facultativa e marcas de software no
+registro exportado. A omissão deixa um membro da comparação incompleto e
+conserva os dados da outra condição. O procedimento de teste não publica
+chaves novas no esquema de exportação. Uma análise histórica exige a
+correspondência da atividade, edição, versão do roteiro e material de
+estímulos. Com edição desconhecida, conserve o registro descritivo e
+abstenha-se de reconstruir o pareamento. Marcas de software descrevem o
+navegador durante a execução e deixam em aberto a latência física.
