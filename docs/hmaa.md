@@ -138,6 +138,21 @@ servem de referência cronológica enquanto continuarem autorizados.
 Essa comparação é descritiva. A equivalência psicométrica de
 avaliações requer um modelo validado para a edição e o uso.
 
+A partir do contrato 1.10.0, o relatório do escopo selecionado distingue
+quatro estados de **Revisar observação contextual** no longitudinal e no
+multimétodo. Ele indica falta de referência admissível, espera pelo intervalo
+no longitudinal, falta de contraparte admissível ou vínculo elegível para
+comparação. No modo longitudinal, `follow_up_wait_days` continua informando
+o prazo desde a conclusão compatível. Zero significa intervalo cumprido.
+O campo `contextual_follow_up` usa as mesmas regras das opções de conclusão e
+expõe somente o estado e, durante a espera, os dias restantes. A exibição
+exige configuração sob consentimento vigente, método de observação selecionado
+e atividade habilitada no foco do plano a partir do Standard. A disponibilidade
+para iniciar continua sujeita ao estado do plano, à atividade em curso e ao
+orçamento. Métodos distintos podem compartilhar ocasião, origem ou viés.
+O vínculo elegível permite comparação descritiva e mantém a incerteza
+psicométrica indeterminada.
+
 A cronologia do Atlas distingue a fonte do registro e o método previsto
 no roteiro. O título e o método do catálogo são exibidos quando a edição
 e a versão do roteiro coincidem com as salvas naquela observação. Quando
@@ -1350,3 +1365,113 @@ marca em janela parcial tem campo próprio. A evocação serial separa a
 palavra-alvo fora de posição das demais correspondências. Cada campo
 mantém o protocolo e a fonte de origem.
 [Folha dos campos experimentais](../catalog/sources/hio-campos-experimentais-diferenciados.tsv)
+
+#### Reconstrução descritiva dos pares na exportação
+
+A prova HTTP com dados sintéticos verifica seis pares na comparação de
+medidas e seis na escolha de documento. A chave das medidas usa os dois
+comprimentos convertidos a centímetros. A chave do documento usa o campo
+pedido e a sequência de campos em cada um dos dois documentos. Cada chave
+corresponde a uma apresentação por condição na fixture desta revisão.
+
+A análise da fixture recupera o índice de apresentação e confere, nessa
+ordem, respostas, omissões, confiança facultativa e marcas de software no
+registro exportado. A omissão deixa um membro da comparação incompleto e
+conserva os dados da outra condição. O procedimento de teste não publica
+chaves novas no esquema de exportação. Uma análise histórica exige a
+correspondência da atividade, edição, versão do roteiro e material de
+estímulos. Com edição desconhecida, conserve o registro descritivo e
+abstenha-se de reconstruir o pareamento. Marcas de software descrevem o
+navegador durante a execução e deixam em aberto a latência física.
+
+#### Guias autorais de observação documental da BCTO
+
+No Standard, quatro roteiros apresentam artefatos fictícios pareados com
+casos de contraste. Os guias distinguem o assentimento ao procedimento
+do acordo sobre a meta, a demonstração de um ato de uma lista de passos,
+a recomendação em contexto semelhante com e sem execução prévia e o
+lembrete que vem antes ou depois da formação declarada da intenção.
+
+As fichas usam a família `observacao_justificada`, com indicador, edição e
+consentimento próprios. O participante identifica o referente, justifica
+sua leitura e registra lacunas, omissão ou recusa. A ficha preserva a
+proveniência da ocasião no Atlas. Trechos do mesmo artefato têm origem
+comum. A análise descreve a relação documentada e deixa em aberto a
+execução futura, a eficácia e as características da pessoa.
+[Família de roteiros](../catalog/hmaa-guide-family.json) · [Fonte BCTO](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)
+
+#### Reconstrução da lista mais recente
+
+No Advanced, duas listas de três pseudopalavras autorais antecedem uma grade
+com nove opções. A pessoa tenta reconstruir a lista mais recente por ordem e
+pode deixar posições vazias. A escolha de um código exibido apenas na lista
+anterior é o observável principal. A escolha de item inédito e a seleção de
+item recente em outra posição têm registros próprios. O HMAA vincula o
+resultado ao indicador `hirs144-intrusao-de-material-anterior-na-recordacao`
+como evidência experimental inconclusiva.
+
+Doze bancos disjuntos permitem seis tentativas por condição. A lista recente
+fica fixa para cada contraste teórico. Alternativas com distância mínima de
+uma ou duas letras à lista recente trocam de papel entre a lista anterior e o
+conjunto inédito. A grade e a lista recente permanecem iguais quando se troca
+somente a condição de uma forma. Cada execução usa uma das 648 formas.
+As rotações controlam as posições seriais e da grade no desenho. A amostra
+pode apresentar desequilíbrio. Os bancos aparecem em ordem fixa e a lista
+anterior precede a recente por definição da operação.
+
+A edição `1.0.0` usa a fixture `1`, com marca nominal de 650 ms por item,
+pausa nominal de 650 ms e janela de resposta de 8 s. O rascunho guarda
+códigos de escolha, forma, revisão da fixture, marcas de software, estado da
+janela e modalidade de entrada. O servidor preserva a forma e as tentativas
+já registradas ao estender o rascunho. O histórico mostra as condições da
+fixture conhecida. A contagem de escolhas da lista anterior usa todas as
+posições de janelas válidas, incluindo posições vazias. Recusas e interrupções
+ficam fora desse denominador. Uma janela encerrada por tempo conserva as
+escolhas disponíveis e as omissões. Se uma das condições não tiver janela
+válida, a comparação fica indisponível.
+
+A reconstrução assistida tem alcance distinto da evocação livre. Leitura,
+familiaridade, busca visual, ordem, dispositivo e estratégias podem afetar
+as escolhas. As marcas do navegador deixam em aberto a latência física. As
+tentativas compartilham pessoa e ocasião e os resultados permanecem
+descritivos. Uma nova fixture exige uma edição distinta do protocolo.
+[Estímulos autorais](../catalog/hmaa-prior-list-intrusion.json) · [Fonte científica indexada](../catalog/sources/hio-cognitive-atlas-processos-fontes.json)
+
+#### Roteiros de aprendizagem e planejamento
+
+Dezoito roteiros ativam os primeiros vínculos executáveis de indicadores
+vigentes de interesse situado, metacognição, planejamento contingente e
+realização. O formato compartilhado conserva um referente, uma ocasião e
+três campos próprios de observação por atividade. Há quinze roteiros no
+Standard, dois no Deep e um no Essential. Cada um possui consentimento e
+edição próprios. A evidência fica vinculada ao indicador e ao alvo do Atlas.
+
+Os cenários distinguem contribuições usadas juntas de uma regra que define
+êxito coletivo, oferta de orientação de uma demonstração, expectativa
+prospectiva de compreensão de um resultado posterior, e correspondência entre
+sinal planejado e ocorrência documentada da condição. A execução da ação
+permanece em campo separado. Para recordação de
+uma ocasião, o roteiro pede uma anotação anterior independente da elicitação,
+um relato antes de abri-la e conferência posterior facultativa. A ordem e a
+exposição são declaradas pelo participante. A atividade de adequação de um
+registro deixa a hipótese fora do roteiro. O conjunto deixa em aberto a
+independência das evidências, a eficácia do plano e a generalização a outras
+ocasiões. Os registros da mesma fonte podem compartilhar erro.
+[Materializador](../scripts/materialize_hmaa_guides.py) · [Catálogo de roteiros](../catalog/hmaa-guide-family.json)
+
+#### Roteiros sobre condições documentais de problemas adaptativos
+
+Quatro atividades Standard usam materiais autorais para observar propriedades
+configuradas de uma tarefa. O primeiro roteiro mantém os elementos iguais e
+compara se o efeito da ação depende do segundo objeto. Outro coteja mudanças
+de atributos em relação à mesma meta sem reconstruir um plano. O terceiro
+verifica a viabilidade de uma via já explicitada antes e depois da mudança e
+declara a alternativa à parte. O quarto registra canais e origens de avisos
+antes da escolha, reconhecendo cópias de uma fonte comum e origem desconhecida.
+
+As fichas podem ser preenchidas mesmo quando ninguém executou a tarefa
+representada. Cada roteiro guarda o indicador vigente e a resposta voluntária
+com o consentimento próprio. A capacidade de solucionar problemas, dificuldade
+psicométrica, dependência entre erros e efeito sobre o participante permanecem
+fora da interpretação desta atividade.
+[Ficha de curadoria](../catalog/sources/hio-condicoes-documentais-piaac-c2.tsv) · [Capítulo do PIAAC C2](https://doi.org/10.1787/4bc2342d-en)

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "indicator": "hirs144-intrusao-de-material-anterior-na-recordacao",
+  "step_ms": 650,
+  "startup_ms": 450,
+  "gap_ms": 650,
+  "answer_limit_ms": 8000,
+  "banks": [
+    ["befati", "demavi", "gepani", "befoti", "demovi", "geponi", "bufati", "dumavi", "gupani", "bufoti", "dumovi", "guponi"],
+    ["netafa", "vedapa", "mebaga", "netofa", "vedopa", "meboga", "nutafa", "vudapa", "mubaga", "nutofa", "vudopa", "muboga"],
+    ["pegadu", "fetamu", "nebavu", "pegodu", "fetomu", "nebovu", "pugadu", "futamu", "nubavu", "pugodu", "futomu", "nubovu"],
+    ["vebami", "genati", "fedapi", "vebomi", "genoti", "fedopi", "vubami", "gunati", "fudapi", "vubomi", "gunoti", "fudopi"],
+    ["devana", "bepaga", "metafa", "devona", "bepoga", "metofa", "duvana", "bupaga", "mutafa", "duvona", "bupoga", "mutofa"],
+    ["pemadu", "negavu", "tebafu", "pemodu", "negovu", "tebofu", "pumadu", "nugavu", "tubafu", "pumodu", "nugovu", "tubofu"],
+    ["genabi", "femadi", "pevati", "genobi", "femodi", "pevoti", "gunabi", "fumadi", "puvati", "gunobi", "fumodi", "puvoti"],
+    ["mefaga", "tenava", "debapa", "mefoga", "tenova", "debopa", "mufaga", "tunava", "dubapa", "mufoga", "tunova", "dubopa"],
+    ["begamu", "nepatu", "vefadu", "begomu", "nepotu", "vefodu", "bugamu", "nupatu", "vufadu", "bugomu", "nupotu", "vufodu"],
+    ["tedagi", "mebani", "fepavi", "tedogi", "meboni", "fepovi", "tudagi", "mubani", "fupavi", "tudogi", "muboni", "fupovi"],
+    ["nevafa", "gedapa", "betama", "nevofa", "gedopa", "betoma", "nuvafa", "gudapa", "butama", "nuvofa", "gudopa", "butoma"],
+    ["venagu", "pedabu", "mefatu", "venogu", "pedobu", "mefotu", "vunagu", "pudabu", "mufatu", "vunogu", "pudobu", "mufotu"]
+  ]
+}

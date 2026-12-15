@@ -2559,8 +2559,12 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
     );
     settings["temporality"]["interval_days"] = json!(7);
     assert_eq!(
-        hmaa_config(&router, 0, settings).await,
+        hmaa_config(&router, 0, settings.clone()).await,
         StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_get(&router).await["report"]["contextual_follow_up"],
+        json!({"state":"sem_referencia"})
     );
     let initial = "15a9e737-fd14-43fb-b1aa-2ff924bd70cb";
     let baseline = hmaa_link_digital(&router, initial, "estudo").await;
@@ -2580,15 +2584,35 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
         .0,
         StatusCode::NO_CONTENT
     );
-    let next = hmaa_link_digital(&router, "930cb800-b85e-4317-9cfb-aab1548b36d4", "estudo").await;
     let wrong =
         hmaa_link_digital(&router, "21c2cd03-8f6e-4366-ab22-b6ef06f42f97", "trabalho").await;
     let pending = hmaa_get(&router).await;
     assert_eq!(pending["report"]["follow_up_wait_days"], 7);
+    assert_eq!(
+        pending["report"]["contextual_follow_up"],
+        json!({"state":"aguardando_intervalo","days":7})
+    );
     assert_eq!(pending["candidates"], json!([]));
     db.lock().unwrap().set_completed_assessment_age(7);
+    let no_counterpart = hmaa_get(&router).await;
+    assert_eq!(no_counterpart["report"]["follow_up_wait_days"], 0);
+    assert_eq!(no_counterpart["candidates"], json!([]));
+    assert_eq!(
+        no_counterpart["report"]["contextual_follow_up"],
+        json!({"state":"sem_contraparte"})
+    );
+    let next = hmaa_link_digital(&router, "930cb800-b85e-4317-9cfb-aab1548b36d4", "estudo").await;
     let ready = hmaa_get(&router).await;
     assert_eq!(ready["report"]["follow_up_wait_days"], 0);
+    assert_eq!(
+        ready["report"]["contextual_follow_up"],
+        json!({"state":"contraparte_disponivel"})
+    );
+    assert!(ready["eligibility"]["expected_information_gain"].is_null());
+    assert_eq!(
+        ready["eligibility"]["psychometric_stopping"],
+        "indisponivel_sem_banco_calibrado_e_autorizado"
+    );
     let reasons = ready["candidates"][0]["reasons"].as_array().unwrap();
     assert!(reasons.contains(&json!("retorno_longitudinal")));
     assert!(reasons.contains(&json!("observacao_contextual_disponivel")));
@@ -2623,6 +2647,36 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
         StatusCode::NO_CONTENT
     );
     assert_eq!(hmaa_get(&router).await["report"]["follow_up_wait_days"], 7);
+    settings["methods"] = json!(["reflexao"]);
+    assert_eq!(
+        hmaa_config(&router, 5, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
+    settings["methods"] = json!(["observacao"]);
+    settings["focus"] = json!("baddeley-manutencao-verbal");
+    assert_eq!(
+        hmaa_config(&router, 6, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
+    settings["focus"] = Value::Null;
+    settings["overrides"][HMAA_SCOPE] = json!(0);
+    assert_eq!(
+        hmaa_config(&router, 7, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, HMAA, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
 }
 
 #[tokio::test]
@@ -2819,23 +2873,6 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
     assert_eq!(local(&router, Method::POST, "/api/personal/entries",
         json!({"id":diary_id,"activity_id":"trajetoria","activity_version":"1.0.0","context":"trabalho",
                "narrative":"Contexto de trabalho inteiramente sintético."})).await.0, StatusCode::OK);
-    assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
-        json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"caderno","source_id":diary_id,
-               "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
-    let (_, dossier) = local(
-        &router,
-        Method::GET,
-        "/api/personal/evidence/rdoc-inibicao-resposta",
-        Value::Null,
-    )
-    .await;
-    let diary = dossier["links"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|link| link["observation"]["id"] == diary_id)
-        .unwrap()["id"]
-        .clone();
     let mut settings = hmaa_get(&router).await["settings"].clone();
     settings["level"] = json!(4);
     settings["methods"] = json!(["observacao"]);
@@ -2853,6 +2890,7 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
         hmaa_config(&router, 0, settings.clone()).await,
         StatusCode::NO_CONTENT
     );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
     assert_eq!(
         hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
         StatusCode::NO_CONTENT
@@ -2893,6 +2931,43 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
         hmaa_config(&router, 5, settings).await,
         StatusCode::NO_CONTENT
     );
+    assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
+        json!({"node_id":"rdoc-operacoes-de-controle-da-meta","node_version":1,"method":"caderno","source_id":diary_id,
+               "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
+    let wrong_context_id = "bf7ac035-bacd-4339-8bb2-5427136ed378";
+    assert_eq!(local(&router, Method::POST, "/api/personal/entries",
+        json!({"id":wrong_context_id,"activity_id":"trajetoria","activity_version":"1.0.0","context":"estudo",
+               "narrative":"Contexto de estudo inteiramente sintético."})).await.0, StatusCode::OK);
+    for source in [wrong_context_id, diary_id] {
+        assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
+            json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"caderno","source_id":source,
+                   "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
+        let plan = hmaa_get(&router).await;
+        let expected_state = if source == wrong_context_id {
+            "sem_contraparte"
+        } else {
+            "contraparte_disponivel"
+        };
+        assert_eq!(
+            plan["report"]["contextual_follow_up"],
+            json!({"state":expected_state})
+        );
+        assert!(plan["report"]["follow_up_wait_days"].is_null());
+    }
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/rdoc-inibicao-resposta",
+        Value::Null,
+    )
+    .await;
+    let diary = dossier["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] == diary_id)
+        .unwrap()["id"]
+        .clone();
     assert_eq!(
         hmaa_action(&router, 6, "iniciar", Some("registrar_contexto")).await,
         StatusCode::NO_CONTENT
@@ -2912,7 +2987,12 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
         StatusCode::NO_CONTENT
     );
     let report = hmaa_get(&router).await["report"].clone();
-    assert_eq!(report["provenance"].as_array().unwrap().len(), 3);
+    assert_eq!(report["provenance"].as_array().unwrap().len(), 5);
+    assert_eq!(
+        report["contextual_follow_up"],
+        json!({"state":"sem_contraparte"})
+    );
+    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
     assert_eq!(report["timing"]["methods"], json!(["caderno", "dpe"]));
     assert_eq!(report["timing"]["contexts"], json!(["estudo", "trabalho"]));
     for row in report["provenance"].as_array().unwrap() {
@@ -3744,6 +3824,103 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
             .is_some_and(|field| contains_report_path(field, rest))
     }
 
+    fn paired_trial_key(kind: &str, stimulus: &Value) -> Vec<u64> {
+        if kind == "comparar_medidas_de_regua" {
+            return ["ruler", "space"]
+                .map(|name| {
+                    let measure = &stimulus["length_fit"][name];
+                    let factor = match measure["unit"].as_str().unwrap() {
+                        "cm" => 1,
+                        "m" => 100,
+                        unit => panic!("unidade sem conversão na fixture pareada: {unit}"),
+                    };
+                    factor * measure["value"].as_u64().unwrap()
+                })
+                .to_vec();
+        }
+        let search = &stimulus["document_search"];
+        std::iter::once(&search["target"])
+            .chain(search["first"].as_array().unwrap())
+            .chain(search["second"].as_array().unwrap())
+            .map(|field| field.as_u64().unwrap())
+            .collect()
+    }
+
+    fn assert_exported_pairs(
+        activity: &crate::research::hmaa::Activity,
+        fixture: &Value,
+        submitted: &Value,
+        entry: &Value,
+    ) {
+        let stimuli = fixture["trials"].as_array().unwrap();
+        let block = &entry["experiment"]["draft"]["block"];
+        let exported = block["trials"].as_array().unwrap();
+        let submitted = submitted.as_array().unwrap();
+        assert_eq!(entry["activity_id"], activity.id);
+        assert_eq!(entry["activity_version"], activity.edition);
+        assert_eq!(
+            entry["protocol_guide_version"],
+            activity.protocol.as_ref().unwrap().execution.version
+        );
+        assert_eq!(block["kind"], activity.id);
+        assert_eq!(
+            (stimuli.len(), submitted.len(), exported.len()),
+            (12, 12, 12)
+        );
+
+        let mut pairs = std::collections::BTreeMap::<Vec<u64>, [Option<usize>; 2]>::new();
+        for (index, ((stimulus, expected), actual)) in
+            stimuli.iter().zip(submitted).zip(exported).enumerate()
+        {
+            let positions = pairs
+                .entry(paired_trial_key(activity.id, stimulus))
+                .or_default();
+            let condition = usize::try_from(stimulus["condition"].as_u64().unwrap()).unwrap();
+            assert!(
+                positions[condition].replace(index).is_none(),
+                "membro repetido na condição"
+            );
+            assert_eq!(actual["signal_present"], stimulus["expected"]);
+            for key in [
+                "response",
+                "confidence",
+                "onset_ms",
+                "response_ms",
+                "frame_ms",
+                "input",
+            ] {
+                assert_eq!(
+                    actual.get(key),
+                    expected.get(key),
+                    "ordem ou campo {key} alterado no membro {index}"
+                );
+            }
+        }
+
+        assert_eq!(pairs.len(), 6);
+        let mut incomplete_pairs = 0;
+        for positions in pairs.values() {
+            let [first, second] =
+                positions.map(|index| index.expect("condição ausente na fixture"));
+            if exported[first]["response"].is_null() {
+                assert_eq!(first, 0);
+                assert!(exported[first]["confidence"].is_null());
+                assert!(exported[first]["response_ms"].is_null());
+                assert!(exported[second]["response"].is_boolean());
+                assert!(exported[second]["response_ms"].is_u64());
+                incomplete_pairs += 1;
+            } else {
+                assert!(exported[second]["response"].is_boolean());
+                assert_ne!(
+                    exported[first]["response_ms"],
+                    exported[second]["response_ms"]
+                );
+            }
+        }
+        assert_eq!(incomplete_pairs, 1);
+        assert!(exported[1]["response"].is_boolean() && exported[1]["confidence"].is_null());
+    }
+
     let fixtures: Value =
         serde_json::from_str(include_str!("../../../catalog/hmaa-binary-stimuli.json")).unwrap();
     for (scope, kind) in [
@@ -3840,6 +4017,10 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         let deferred = kind == "classificacao_com_acao_adiada";
         let length_comparison = kind == "comparacao_segmentos_em_contexto";
         let shape_order = kind == "conferir_ordem_de_formas";
+        let paired_export = matches!(
+            kind,
+            "comparar_medidas_de_regua" | "escolher_documento_que_contem_um_dado"
+        );
         let trials: Vec<_> = fixtures[kind]["trials"]
             .as_array()
             .unwrap()
@@ -3866,6 +4047,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 let mut trial = json!({"signal_present":expected,"response":answered.then_some(response),
                     "onset_ms":onset,"response_ms":answered.then_some(onset+400),"frame_ms":16,
                     "input":answered.then_some("toque"),"confidence":(index>1).then_some(2)});
+                if paired_export && answered {
+                    // Use distinguishable marks even when both paired responses have the same key.
+                    trial["response_ms"] = json!(onset + 400 + 17 * index as u64);
+                    trial["confidence"] = json!((index > 1).then_some(index % 3 + 1));
+                }
                 if deferred {
                     let classified = ![0, 4, 5].contains(&index);
                     let end = match index {
@@ -4091,6 +4277,8 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
                 StatusCode::UNPROCESSABLE_ENTITY
             );
         }
+        let paired_submission =
+            paired_export.then(|| save["observation"]["block"]["trials"].clone());
         assert_eq!(post(save).await, StatusCode::NO_CONTENT);
         assert_eq!(
             post(json!({"revision":3,"action":"pausar"})).await,
@@ -4114,11 +4302,11 @@ async fn new_cognitive_tasks_preserve_consent_supporting_records_and_exports() {
         assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
         let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
         let entry = &export["personal_research"]["entries"][0];
-        let protocol = crate::research::hmaa::activity(activity_id)
-            .unwrap()
-            .protocol
-            .as_ref()
-            .unwrap();
+        let activity = crate::research::hmaa::activity(activity_id).unwrap();
+        let protocol = activity.protocol.as_ref().unwrap();
+        if let Some(submitted) = &paired_submission {
+            assert_exported_pairs(activity, &fixtures[kind], submitted, entry);
+        }
         for output in protocol.current_outputs() {
             assert!(
                 contains_report_path(
@@ -4595,6 +4783,165 @@ async fn spatial_reordering_preserves_rule_prefix_and_missing_opportunities() {
     );
     let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
     assert_eq!(dossier["atlas_evidence"]["source_groups"], json!([]));
+}
+
+#[tokio::test]
+async fn prior_list_reconstruction_preserves_origin_and_consent_in_exports() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "cogatlas-origem-e-interferencia-na-memoria";
+    let kind = "reconstrucao_lista_recente";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
+        StatusCode::NO_CONTENT
+    );
+
+    // In form zero, the earlier group is 9–11 in trial 0 and 0–2 in trial 1.
+    let mut trials = vec![
+        json!({"earlier_ms":1950,"gap_ms":650,"recent_ms":1950,
+        "recall_ms":8000,"choice":[null,null,null],"input":null,"end":"tempo"});
+        12
+    ];
+    trials[0] = json!({"earlier_ms":1950,"gap_ms":650,"recent_ms":1950,"recall_ms":400,
+        "choice":[9,0,3],"input":"teclado","end":"completa"});
+    trials[1] = json!({"earlier_ms":1950,"gap_ms":650,"recent_ms":1950,"recall_ms":300,
+        "choice":[3,null,6],"input":"toque","end":"completa"});
+    trials[2]["end"] = json!("recusa");
+    trials[2]["recall_ms"] = json!(500);
+    trials[3] = json!({"earlier_ms":1950,"gap_ms":null,"recent_ms":null,"recall_ms":null,
+        "choice":[null,null,null],"input":null,"end":"interrompida"});
+    let events: Vec<_> = (140_000..140_012)
+        .map(|elapsed| json!({"reason":"perda_de_foco","elapsed_ms":elapsed}))
+        .collect();
+    let mut save = json!({"revision":2,"action":"salvar_experimento","accepted":false,"context":"estudo",
+        "observation":{"device":"celular","duration_ms":145000,"interruptions":12,"interruption_events":events,
+            "block":{"kind":kind,"form":0,"fixture_version":1,"trials":trials}}});
+    assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
+    save["accepted"] = json!(true);
+    for (field, value) in [("form", json!(648)), ("fixture_version", json!(2))] {
+        let mut invalid = save.clone();
+        invalid["observation"]["block"][field] = value;
+        assert_eq!(post(invalid).await, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+    for (field, value) in [
+        ("choice", json!([6, 0, 3])),
+        ("choice", json!([9, 9, 3])),
+        ("recall_ms", json!(8000)),
+        ("recent_ms", Value::Null),
+    ] {
+        let mut invalid = save.clone();
+        invalid["observation"]["block"]["trials"][0][field] = value;
+        assert_eq!(post(invalid).await, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+
+    let mut prefix = save.clone();
+    prefix["observation"]["block"]["trials"] = json!(trials[..1]);
+    assert_eq!(post(prefix.clone()).await, StatusCode::NO_CONTENT);
+    let plan_route = format!("{HMAA}?scope={scope}");
+    let current_plan = || async {
+        local(&router, Method::GET, &plan_route, Value::Null)
+            .await
+            .1
+    };
+    let snapshot = current_plan().await;
+    assert_eq!(snapshot["revision"], 3);
+    assert!(snapshot["running"]["draft"]["answers"].is_object());
+    assert_eq!(
+        post(json!({"revision":3,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        current_plan().await["running"]["draft"],
+        snapshot["running"]["draft"]
+    );
+    save["revision"] = json!(3);
+    let mut change_form = save.clone();
+    // The alternate orientation preserves the response options across these synthetic rows.
+    change_form["observation"]["block"]["form"] = json!(4);
+    let mut rewrite = save.clone();
+    rewrite["observation"]["block"]["trials"][0]["choice"] = json!([9, 1, 3]);
+    let mut truncate = save.clone();
+    truncate["observation"]["block"]["trials"] = json!([]);
+    for invalid in [change_form, rewrite, truncate] {
+        assert_eq!(post(invalid).await, StatusCode::UNPROCESSABLE_ENTITY);
+        let current = current_plan().await;
+        assert_eq!(current["revision"], 3);
+        assert_eq!(current["running"]["draft"], snapshot["running"]["draft"]);
+    }
+    prefix["revision"] = json!(3);
+    assert_eq!(post(prefix).await, StatusCode::NO_CONTENT);
+    save["revision"] = json!(4);
+    assert_eq!(post(save.clone()).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(json!({"revision":5,"action":"pausar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":6,"action":"retomar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":7,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::NO_CONTENT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let entry = &export["personal_research"]["entries"][0];
+    let experiment = &entry["experiment"];
+    assert_eq!(entry["activity_id"], kind);
+    assert_eq!(entry["activity_version"], "1.0.0");
+    assert_eq!(entry["protocol_guide_version"], "1.0.0");
+    assert_eq!(experiment["draft"]["block"], save["observation"]["block"]);
+    let serialized = serde_json::to_vec(experiment).unwrap();
+    assert!(serialized.len() <= 4096);
+    assert!(!String::from_utf8(serialized).unwrap().contains("befati"));
+    let expected = |refused, interrupted, exact, misplaced, earlier_choices, omissions| {
+        json!({
+            "planned":6,"valid":5,"timed_out":4,"refused":refused,"interrupted":interrupted,"positions":15,
+            "exact":exact,"misplaced":misplaced,"earlier_choices":earlier_choices,"unseen_choices":1,"omissions":omissions
+        })
+    };
+    assert_eq!(
+        experiment["summary"]["prior_list"],
+        json!([expected(0, 1, 0, 1, 1, 12), expected(1, 0, 1, 0, 0, 13)])
+    );
+    let route = "/api/personal/evidence/hirs144-intrusao-de-material-anterior-na-recordacao";
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "experimento_original"
+    );
+    let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
+    assert_eq!(
+        local(&router, Method::DELETE, &entry_route, Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, cleared) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(cleared["atlas_evidence"]["observations"], json!([]));
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, route, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
 }
 
 #[tokio::test]

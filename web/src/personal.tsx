@@ -5,7 +5,8 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { lengthOptions, spatialOrderDesign, binaryDesign, confidenceLabels, verbalWords, type ExperimentReport } from './cognitive-activity'
+import priorListDesign from '../../catalog/hmaa-prior-list-intrusion.json'
+import { lengthOptions, spatialOrderDesign, binaryDesign, confidenceLabels, priorListStimulus, verbalWords, type ExperimentReport } from './cognitive-activity'
 
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
 interface Notebook {
@@ -187,12 +188,23 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
   const serial = draft.block.kind === 'evocacao_interferencia_verbal'
   const previewLabel = draft.block.kind === 'aviso_temporal' ? 'Janela anterior' : 'Exposição anterior'
   const recognizedFormat = draft.block.kind === 'pares_figura_palavra' ? 'pares' : 'padrões'
-  const node = design?.indicator ?? (summary.spatial_order ? spatialOrderDesign.indicator : serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : simpleReaction ? simpleCue.indicator : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
+  const node = design?.indicator ?? (summary.prior_list ? priorListDesign.indicator
+    : summary.spatial_order ? spatialOrderDesign.indicator : serial ? verbalInterference.indicator : structure ? 'hirs28-visual-global' : simpleReaction ? simpleCue.indicator : reaction ? 'hirs23-reacao-latencia' : detection ? 'hirs24-deteccao-resposta' : verbal ? 'hirs25-palavras-ordem' : 'hirs23-memoria-ordem')
   const ms = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
   const inputs: Record<string, string> = { teclado: 'Teclado', mouse: 'Mouse', toque: 'Toque', outro: 'Outro ou misto' }
   return <div className="cognitive-task">
     <p>{summary.trials} tentativas · {draft.interruptions} {draft.interruptions === 1 ? 'interrupção' : 'interrupções'} · {ms.format(draft.duration_ms / 1000)} s registrados · Dispositivo {({ computador: 'Computador', celular: 'Celular', tablet: 'Tablet', indefinido: 'Não informado' })[draft.device]}</p>
-    {summary.spatial_order ? <dl>{(['direta', 'inversa'] as const).map((condition, index) => {
+    {summary.prior_list ? <>
+      <dl>{summary.prior_list.map((row, index) => <div key={index}>
+        <dt>{index === 0 ? 'Menor semelhança ortográfica' : 'Maior semelhança ortográfica'}</dt>
+        <dd>{row.valid} de {row.planned} janelas válidas · {row.timed_out} encerradas por tempo
+          {' · '}{row.refused} recusas · {row.interrupted} interrupções</dd>
+        {row.positions > 0 ? <dd>{row.earlier_choices} de {row.positions} posições com escolha da lista anterior
+          {' · '}{row.unseen_choices} inéditas · {row.exact} em ordem · {row.misplaced} fora de ordem · {row.omissions} omitidas</dd>
+          : <dd>Sem posições válidas nesta condição.</dd>}
+      </div>)}</dl>
+      {summary.prior_list.some((row) => row.valid === 0) && <p>Comparação indisponível. É preciso registrar ao menos uma janela válida em cada condição.</p>}
+    </> : summary.spatial_order ? <dl>{(['direta', 'inversa'] as const).map((condition, index) => {
       const row = summary.spatial_order?.[index]
       return row && <div key={condition}>
         <dt>{spatialOrderDesign.labels[condition]}</dt>
@@ -249,6 +261,21 @@ function ExperimentResult({ report }: { report: ExperimentReport }) {
               ? `Resposta em ${ms.format(trial.end_ms - trial.onset_ms)} ms` : 'Sem resposta na janela'}`}
             {trial.frame_ms !== null && ` · Quadro ${ms.format(trial.frame_ms)} ms`}
             {trial.input && ` · ${inputs[trial.input]}`}
+          </li>
+        }
+        if ('earlier_ms' in trial) {
+          const end = { completa: 'Completa', tempo: 'Encerrada por tempo', recusa: 'Recusa voluntária', interrompida: 'Interrompida' }[trial.end]
+          const knownFixture = draft.block.kind === 'reconstrucao_lista_recente'
+            && draft.block.fixture_version === priorListDesign.version && index < priorListDesign.banks.length
+          const condition = knownFixture && draft.block.kind === 'reconstrucao_lista_recente'
+            ? (priorListStimulus(draft.block.form, index).close ? 'Maior semelhança ortográfica' : 'Menor semelhança ortográfica')
+            : 'Condição da fixture indisponível'
+          return <li key={index}>{condition} · {end}
+            {trial.earlier_ms !== null && ' · Lista anterior ' + ms.format(trial.earlier_ms) + ' ms'}
+            {trial.gap_ms !== null && ' · Pausa ' + ms.format(trial.gap_ms) + ' ms'}
+            {trial.recent_ms !== null && ' · Lista recente ' + ms.format(trial.recent_ms) + ' ms'}
+            {trial.recall_ms !== null && ' · Janela observada ' + ms.format(trial.recall_ms) + ' ms'}
+            {trial.input && ' · ' + inputs[trial.input]}
           </li>
         }
         if ('shown_cells' in trial) {

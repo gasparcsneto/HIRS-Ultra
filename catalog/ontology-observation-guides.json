@@ -1,6 +1,6 @@
 {
-  "version": "1.103.0",
-  "ontology_release": "0.197.0",
+  "version": "1.105.0",
+  "ontology_release": "0.200.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -11431,6 +11431,150 @@
       "context": "Condições, ordem e regra conforme o protocolo. Resultados gerados na execução autorizada com dados locais.",
       "window": "Duas condições de limite de etapas na tarefa original.",
       "limitation": "Uma janela sem julgamento não demonstra incapacidade de planejar. O resultado pertence às cenas e ao procedimento. A recusa fica disponível como condição de encerramento quando prevista. Vários campos da tarefa podem compartilhar origem."
+    },
+    "hirs198-acordo-explicito-sobre-execucao": {
+      "method": "Identificar a ação, a proposta de procedimento e a concordância de cada ator quanto ao mesmo procedimento.",
+      "context": "Codificar turnos de dois atores em diálogo fictício sobre a montagem de um envelope de papel.",
+      "window": "Entre a proposta do passo de montagem e o desfecho declarado do diálogo.",
+      "limitation": "Uma instrução unilateral ou o acordo exclusivo sobre a meta ficam fora. A ausência exige diálogo completo. Marcas ambíguas, omissão do diálogo e recusa de examinar o artefato têm registros distintos. O acordo documentado deixa em aberto adesão, eficácia e traços."
+    },
+    "hirs198-amostra-observavel-da-execucao": {
+      "method": "Localizar os quadros que exibem a ação do demonstrador e conferir sua correspondência com a operação focal.",
+      "context": "Codificar quadros fictícios de um facilitador que demonstra encaixar duas peças de cartão a um aprendiz.",
+      "window": "Durante a apresentação da amostra, antes de qualquer tentativa do aprendiz.",
+      "limitation": "Uma lista de passos ou a imagem do produto pronto ficam fora. Só marque ausência em amostra completa. Referente incerto, ausência de quadros e recusa de examinar o artefato ficam separados. Os quadros documentam a demonstração. Imitação, eficácia e habilidade exigem outras observações."
+    },
+    "hirs198-repeticao-recomendada-para-execucao": {
+      "method": "Localizar a recomendação, identificar a ação a repetir e registrar a finalidade de prática explicitada.",
+      "context": "Codificar uma ficha fictícia de orientação para dobrar um marcador de papel.",
+      "window": "Entre a introdução da ação e a primeira tentativa prevista de prática.",
+      "limitation": "A repetição de fato ou a exposição ao mesmo material ficam fora da unidade. Uma ficha completa sustenta ausência. Finalidade ambígua, trecho omitido e recusa recebem registros distintos. A recomendação não informa se houve prática, melhora ou transferência."
+    },
+    "hirs198-conduta-recomendada-em-contexto-semelhante": {
+      "method": "Identificar a ação já realizada, os dois contextos e a característica de semelhança invocada na orientação.",
+      "context": "Codificar a nota fictícia de um orientador sobre separar peças por forma em duas mesas de oficina.",
+      "window": "Do relato de execução no primeiro cenário ao enunciado que recomenda a ação no segundo.",
+      "limitation": "A repetição no mesmo cenário e a simples oferta de um segundo cenário ficam fora. Uma nota completa sustenta ausência. Se a semelhança for ambígua, o trecho faltar ou houver recusa, registre cada condição separadamente. A orientação não comprova transferência nem eficácia."
+    },
+    "hirs198-convite-ao-ensaio-imaginado-de-execucao": {
+      "method": "Localizar o convite, verificar o papel do destinatário e identificar ação e cenário de execução.",
+      "context": "Codificar o cartão fictício de um orientador que propõe imaginar a organização de três cartões em uma bancada.",
+      "window": "Na instrução prospectiva, antes da ocasião de execução descrita no cartão.",
+      "limitation": "Prever o resultado ou declarar confiança ficam fora. Um cartão integral permite indicar ausência. Referente incerto, trecho omitido e recusa são condições diferentes. O convite deixa em aberto se houve imaginação, mudança pessoal ou melhora de execução."
+    },
+    "hirs198-convite-a-relembrar-execucao-anterior": {
+      "method": "Localizar o convite, a ação e a ocasião. Registrar o critério de sucesso descrito no material.",
+      "context": "Codificar diálogo fictício sobre uma ocasião prévia em que foram ordenados cartões segundo uma regra declarada.",
+      "window": "Do episódio anterior descrito ao turno que solicita a sua lembrança.",
+      "limitation": "Elogio genérico, crença atual de capacidade e previsão futura ficam fora. Um diálogo completo sustenta ausência. Referente incerto, episódio omitido e recusa são condições separadas. O convite registra um ato do material e não uma lembrança confirmada ou efeito psicológico."
+    },
+    "hirs199-matriz-de-consequencias-de-realizar-ou-nao-realizar": {
+      "method": "Localizar no material uma instrução para comparar vantagens e inconvenientes das duas escolhas quanto à mesma ação.",
+      "context": "Ficha fictícia de planejamento sobre organizar cartões por cor antes de uma atividade, com escolhas e critérios descritos.",
+      "window": "Do enunciado de orientação ao quadro comparativo previsto no artefato.",
+      "limitation": "Uma consequência isolada ou uma tabela sem vínculo com a ação focal fica fora. Um artefato completo pode registrar ausência. Direção incerta, omissão e recusa são situações distintas. O contraste documental deixa em aberto a decisão e seus efeitos."
+    },
+    "hirs199-instrucao-pareada-de-imaginacao-de-desfechos": {
+      "method": "Identificar os dois convites explícitos para imaginar desfechos futuros, um com a ação e outro sem ela, e a orientação para cotejá-los.",
+      "context": "Áudio descrito como roteiro fictício em texto para a preparação de uma mesa de oficina, com as demais condições declaradas iguais.",
+      "window": "Do primeiro convite à comparação prevista das imagens mentais.",
+      "limitation": "Uma lista externa de prós e contras ou a imaginação de somente um desfecho fica fora do contraste. Num roteiro completo é possível marcar ausência. Cenário incerto, omissão e recusa recebem categorias próprias. O convite não demonstra que a pessoa imaginou ou que o desfecho ocorreu."
+    },
+    "hirs199-convite-a-comparar-condutas-com-referente-comum": {
+      "method": "Encontrar o enunciado que apresenta a ação alheia e pede comparação com a ação do destinatário, conservando a dimensão focal.",
+      "context": "Trecho fictício entre um facilitador e um participante sobre devolver peças ao mesmo compartimento.",
+      "window": "Da apresentação da ação alheia ao turno que solicita a comparação.",
+      "limitation": "Mencionar a frequência de uma ação alheia ou comparar competências genéricas fica fora. Um diálogo completo permite marcar ausência. Referente incerto, omissão e recusa são registrados separadamente. A solicitação não informa como a pessoa se compara ou se mudou."
+    },
+    "hirs199-avaliacao-alheia-comunicada-com-fonte-e-ato": {
+      "method": "Identificar quem expressou aprovação ou desaprovação, sobre qual ação e em que trecho a informação chegou ao destinatário.",
+      "context": "Dois bilhetes fictícios sobre redistribuir materiais compartilhados com papéis de origem e destinatário explícitos.",
+      "window": "Do bilhete de origem à comunicação documentada da avaliação da mesma ação.",
+      "limitation": "A previsão do participante ou a aprovação genérica de sua pessoa fica fora. Artefatos completos permitem marcar ausência de comunicação. Origem incerta, omissão e recusa têm registros próprios. A mensagem atribuída não confirma uma opinião privada nem o efeito no destinatário."
+    },
+    "hirs199-regra-social-explicita-transmitida-em-situacao": {
+      "method": "Localizar o trecho que comunica ao ator uma regra do grupo e situar o ato e a ocasião em que a regra se aplica.",
+      "context": "Regulamento e recado fictícios sobre a devolução de instrumentos de desenho numa oficina.",
+      "window": "Da regra disponível no cenário ao recado dirigido ao ator na ocasião descrita.",
+      "limitation": "Uma regra apenas disponível no arquivo, uma opinião e a frequência de uma prática ficam fora. Num conjunto completo pode-se marcar ausência de comunicação. Regra incerta, omissão e recusa são diferentes. O recado não comprova adesão da pessoa ou aplicação da regra."
+    },
+    "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo": {
+      "method": "Localizar a mensagem sobre mudança e verificar o mesmo grupo, a mesma conduta e a reação registrada em cada ocasião.",
+      "context": "Dois recortes fictícios de reuniões de uma equipe sobre um procedimento de guarda de cartões, com data relativa e destinatário.",
+      "window": "Da primeira reação descrita até a comunicação sobre a segunda ocasião.",
+      "limitation": "Comparar grupos distintos, apresentar duas opiniões sem data ou omitir a informação da mudança fica fora. Registros completos permitem marcar ausência. Identidade incerta, omissão e recusa recebem rótulos distintos. A mensagem não estima tendência social nem mudança pessoal."
+    },
+    "hirs199-lembrete-apos-intencao-ja-documentada": {
+      "method": "Conferir a ordem de dois artefatos, um com intenção anterior do ator e outro com lembrete relativo à mesma ação.",
+      "context": "Plano e bilhete fictícios sobre recolocar uma régua no armário depois de desenhar.",
+      "window": "Da formação explicitada da intenção ao surgimento do lembrete, antes da execução.",
+      "limitation": "Um bilhete que apresenta uma ação pensada só depois dele fica fora. Dois artefatos completos podem mostrar ausência de intenção prévia. Ordem indeterminada, omissão e recusa recebem registros distintos. A ordem documentada não confirma lembrança ou execução."
+    },
+    "hirs199-pista-reapresentada-com-associacao-documentada": {
+      "method": "Identificar a reapresentação do mesmo sinal e a ocorrência anterior em que o material estabeleceu sua associação à ação.",
+      "context": "Sequência fictícia em papel com orientação anterior sobre um cartão listrado e repetição do cartão mais tarde para a mesma ação.",
+      "window": "Da apresentação inicial que associa sinal e ação até a reapresentação do sinal.",
+      "limitation": "Um sinal aleatório ou lembrete novo sem ligação anterior fica fora. Uma sequência completa sustenta ausência. Ligação incerta, omissão e recusa ficam separadas. A correspondência documental não mede aquisição associativa, memória ou alteração comportamental."
+    },
+    "hirs199-mensagem-que-destaca-conduta-nova-no-cenario": {
+      "method": "Localizar a mensagem, o destinatário e o detalhe do contexto que sustenta a novidade da ação proposta.",
+      "context": "Inventário e aviso fictícios de uma tarefa de acondicionar folhas, com alternativas anteriores e uma alternativa que acaba de ser apresentada.",
+      "window": "Do inventário anterior ao aviso que põe a possibilidade nova em pauta.",
+      "limitation": "Uma alternativa conhecida, a simples disponibilidade de material e a escolha efetiva ficam fora. Um conjunto completo admite ausência. Novidade incerta, omissão e recusa são registros separados. A mensagem não confirma exploração, motivação ou mudança de repertório."
+    },
+    "hirs200-piaac-alteracao-e-relevancia": {
+      "method": "Enumerar atributos uma vez e cotejar valores nos dois estados. Marcar a alteração que modifica uma condição de conclusão e separar o detalhe sem efeito na regra.",
+      "context": "Especificação ficcional que inclui mudanças que preservam e mudam condições da tarefa.",
+      "window": "Duas marcas de revisão, com a mesma meta antes e depois.",
+      "limitation": "Um anúncio de mudança ou a saliência visual do detalhe não prova a pertinência. Esta ficha independe de uma rota de solução anterior. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-elementos-relacoes-operacoes": {
+      "method": "Inventariar entidades únicas, pares com relação especificada e operações declaradas em três campos. Marcar pertinência depois de contar, quando a meta permitir.",
+      "context": "Artefato autoral que representa composição e possibilidades de uma tarefa fictícia.",
+      "window": "Revisão da configuração inicial antes de qualquer resposta.",
+      "limitation": "Uma legenda repetida, uma ação já executada ou uma relação inferida sem apoio escrito não aumenta o inventário. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-fontes-disponiveis": {
+      "method": "Localizar os canais disponíveis antes da escolha e conferir origem pelos emissores, registros ou referências explícitas. Agrupar cópias conhecidas e manter origens desconhecidas distintas de origens próprias documentadas.",
+      "context": "Material fictício com dois ou mais canais e rastreio explícito da origem de parte da informação.",
+      "window": "Configuração em que as informações estavam acessíveis, antes de selecionar uma fonte.",
+      "limitation": "Dois canais podem retransmitir a mesma fonte. Origem documental distinta não demonstra independência, concordância, credibilidade ou acesso real pelo participante. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-frequencia-de-alteracoes": {
+      "method": "Definir atributo e janela iguais. Reconstruir a sequência de estados e contar transições de valor. Preservar lacunas e repetições de mensagens sobre um estado já contado.",
+      "context": "Registro fictício que marca estados e avisos com horários comparáveis.",
+      "window": "Janelas de duração explícita e com registro suficiente dos estados.",
+      "limitation": "Repetir aviso não conta como transição. Sem observação em parte da janela, a taxa para a janela fica indeterminada. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-impasse-de-plano": {
+      "method": "Fixar meta e passos da via. Conferir se cada passo era permitido no primeiro estado e localizar o passo incompatível após a alteração. Se houver alternativa, registrá-la à parte.",
+      "context": "Duas configurações de uma tarefa autoral com um plano prévio explícito e alternativas enumeradas.",
+      "window": "Da condição que tornava o plano possível à primeira configuração após a alteração.",
+      "limitation": "Uma meta alterada, rota apenas mais longa ou incômodo declarado não prova o bloqueio de uma via antes viável. Um impasse só da via deixa a resolução global em aberto. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-interdependencia-de-elementos": {
+      "method": "Manter os elementos e a ação focal fixos. Verificar se o estado de outro elemento muda o efeito da ação e localizar a regra que fundamenta a relação.",
+      "context": "Par autoral de especificações com o mesmo conjunto de objetos e duas regras de funcionamento.",
+      "window": "Antes de resolver o problema, em duas configurações declaradas.",
+      "limitation": "Mostrar elementos próximos ou executar duas ações em sequência não estabelece interação. Sem regra, o resultado fica indeterminado. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-metas-paralelas": {
+      "method": "Extrair condições de fechamento e verificar se as metas podem ficar pendentes ao mesmo tempo. Classificar passos seriados da mesma meta em campo diferente.",
+      "context": "Enunciado original com mais de uma condição de conclusão ou com uma sequência de etapas.",
+      "window": "Da apresentação dos requisitos até a primeira conclusão permitida pela estrutura do caso.",
+      "limitation": "Uma sequência de subtarefas ou uma lista repetida não basta para contar metas paralelas. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-operadores-acessiveis": {
+      "method": "Cotejar inventário e configuração inicial. Registrar se o operador já aparece, se precisa ser revelado, quantos passos são prescritos e se alguma condição falta.",
+      "context": "Tela, folha ou roteiro original de uma tarefa fictícia em duas configurações de acesso.",
+      "window": "Do primeiro estado acessível até o momento que antecede a escolha.",
+      "limitation": "Ocultação visual, indisponibilidade funcional e falta de informação sobre o controle são estados distintos. A disponibilidade não demonstra que alguém viu o operador. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
+    },
+    "hirs200-piaac-proporcao-informacao-irrelevante": {
+      "method": "Enumerar unidades comparáveis em um formato comum. Simular a retirada de cada candidato sem alterar a meta. Registrar dispensáveis e total, e deixar em aberto unidades ambíguas.",
+      "context": "Fichas autorais com o mesmo número e formato de unidades, variando os detalhes pertinentes.",
+      "window": "Configuração do material antes da resposta do participante.",
+      "limitation": "Volume do texto, desconforto percebido e duplicação sem critério explícito não definem a proporção. Se a unidade de contagem faltar, reporte apenas as fichas observadas. Mantenha falta de documentação, omissão e recusa separadas. A codificação pertence à tarefa e não estima dificuldade individual."
     }
   }
 }

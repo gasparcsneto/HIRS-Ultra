@@ -1485,3 +1485,74 @@ formato, ordem e contexto. Vários campos de uma tarefa compartilham
 origem. Referenciá-los no catálogo não cria vínculos de evidência
 individual nem pontua uma característica psicológica.
 [Folha de curadoria e fontes por indicador](../catalog/sources/hio-saidas-experimentais-compativeis.tsv)
+
+### Atlas 0.198.0. Orientação da execução e prática
+
+A edição da BCTO de 10 de novembro de 2026 fornece três agrupamentos e sete
+procedimentos candidatos. A classificação transversal mantém os procedimentos
+como classes de atividade. A hierarquia da fonte e a posição dos agrupamentos
+nos macrodomínios do Atlas aparecem em colunas distintas. A folha conserva os
+IRIs e a edição, e o manifesto da fonte conserva o digest do OWL e a licença.
+
+Quatro operações do HIRS distinguem o acordo sobre um procedimento, a demonstração
+de uma execução, a recomendação de prática e a recomendação para um contexto
+semelhante. Outras duas separam o convite a imaginar a própria execução do
+convite a lembrar um episódio de execução bem-sucedida. Em cada operação,
+artefatos fictícios situam o agente, o referente, a janela e as condições de
+observação. O registro separa ausência, indeterminação, omissão e recusa. A
+operação documenta o que aparece no material e deixa em aberto seu efeito.
+
+A classe BCTO de instrução da execução foi incluída com sua origem original.
+Uma ficha que só retirasse a checagem de compreensão do indicador existente
+`hirs110-instrucao-fornecida-com-checagem-de-entendimento` foi descartada por
+sobreposição operacional. Os seis vínculos novos são candidatos. A edição
+acrescenta três subdomínios, sete características e seis indicadores, com seis
+primeiros vínculos diretos de natureza documental.
+[Folha de curadoria](../catalog/sources/hio-procedimentos-de-orientacao-e-pratica-bcto.tsv) · [Fonte e edição](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)
+
+### Atlas 0.199.0. Referentes e pistas em procedimentos documentados
+
+A mesma edição da BCTO sustenta quatro agrupamentos e nove procedimentos
+candidatos ligados a consequências, referências sociais, estímulos externos e
+atenção à conduta. A indicação de ancestralidade no arquivo de origem é distinta
+da localização num macrodomínio do Atlas. A operação proposta em cada nova ficha
+é a leitura de uma situação fictícia com referente, ocasião e contraste definidos.
+
+Uma matriz de consequências e um roteiro pareado de imaginação registram ações
+diferentes. Na referência social, o expediente distingue o convite à comparação,
+a avaliação atribuída e comunicada, a regra transmitida e a comunicação de mudança
+de reação do mesmo grupo. Na atenção à conduta, distingue uma ação recém-apresentada
+de uma opção já conhecida. Uma intenção que precede um lembrete deixa um registro
+temporal diferente da associação anterior exigida para reconhecer a reapresentação
+de uma pista. As operações não aferem efeito, memória ou propensão individual.
+
+Os candidatos `007023` e `007027` foram excluídos neste recorte. O primeiro se
+sobrepõe ao indicador de conteúdo e momento de devolutiva da execução. O segundo
+descreve devolutiva de desfecho, cuja inclusão dependeria de revisão da distinção
+entre execução e resultado no pai vigente. A ficha de opção oferecida `051020`
+também ficou fora por sobreposição com alternativas já presentes no Atlas. O
+lote acrescenta nove primeiros vínculos candidatos a procedimentos documentais.
+[Folha de curadoria](../catalog/sources/hio-referentes-e-pistas-bcto.tsv) · [Fonte e edição](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)
+
+### Atlas 0.200.0 e condições documentais no PIAAC C2
+
+Três agrupamentos e nove condições documentais descrevem a configuração da
+tarefa, as alterações da situação e o ambiente informacional no capítulo 4
+sobre resolução adaptativa. A folha versionada aponta para os descritores
+1a–1d, 2a, 2c, 2d, 3b e 3d. O arquivo arquivado do capítulo foi conferido pelo
+SHA-256 já registrado na fonte `ocde-piaac-c2-2021-problema`. Os conceitos são
+paráfrases da curadoria e os cenários são autorais. Itens, exemplos e escalas
+do PIAAC ficam fora do lote.
+
+Cada condição tem classe transversal `contexto` e um indicador de metadados
+próprio. Os agrupamentos não recebem indicadores diretos. O cotejo preserva
+as operações cognitivas vigentes de modelar situações, selecionar informação,
+monitorar mudanças e deliberar sobre rotas. A nova transcrição documental
+verifica estados, atributos, requisitos explícitos, disponibilidade e origem
+antes de interpretar qualquer resposta. Alteração pertinente e impasse são
+questões distintas. A segunda requer uma via antes viável que se torna
+incompatível, enquanto a primeira pode ser observada sem plano prévio. O
+contador de fontes distingue canais de apresentação e origens documentadas.
+As condições e indicadores continuam candidatos. A cobertura documental deixa
+em aberto dificuldade pessoal e parâmetros psicométricos.
+[Lote reproduzível](../catalog/ontology-piaac-adaptive-task-contexts-batch.json) · [Ficha de curadoria](../catalog/sources/hio-condicoes-documentais-piaac-c2.tsv) · [Edição científica](https://doi.org/10.1787/4bc2342d-en)

@@ -205,6 +205,171 @@ pub static REPORT: LazyLock<Report> = LazyLock::new(|| {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use nalgebra::{Matrix2, Vector2};
+
+    const TEST_PRIOR: [f64; 2] = [1.0, 1.0];
+    const TEST_PRIORITIES: [f64; 2] = [1.0, 0.0];
+    const PAIRS: [(usize, usize, &str); 3] = [(0, 1, "ab"), (0, 2, "ac"), (1, 2, "bc")];
+
+    #[derive(Clone, Copy)]
+    struct KnownNoise {
+        variances: [f64; 3],
+        covariances: [f64; 3],
+    }
+
+    const INDEPENDENT: KnownNoise = KnownNoise {
+        variances: [0.25, 0.25, 0.5],
+        covariances: [0.0; 3],
+    };
+    const SHARED_ERROR: KnownNoise = KnownNoise {
+        covariances: [0.2, 0.0, 0.0],
+        ..INDEPENDENT
+    };
+    const LATER_OCCASION: KnownNoise = KnownNoise {
+        variances: [0.25, 0.75, 0.5],
+        ..INDEPENDENT
+    };
+
+    fn small_design_bank() -> [Activity; 3] {
+        std::array::from_fn(|index| Activity {
+            id: ["a", "b", "c"][index],
+            category: "observacao",
+            minutes: 5,
+            effort: 1,
+            precision: [INDEPENDENT.variances[index].recip(), 0.0],
+            quality: 1.0,
+            available: true,
+            authorized: true,
+        })
+    }
+
+    fn pair_precision(noise: KnownNoise, pair: usize) -> Option<f64> {
+        let (left, right, _) = PAIRS[pair];
+        let covariance = noise.covariances[pair];
+        let matrix = Matrix2::new(
+            noise.variances[left],
+            covariance,
+            covariance,
+            noise.variances[right],
+        );
+        if !matrix.iter().all(|value| value.is_finite()) {
+            return None;
+        }
+        let ones = Vector2::repeat(1.0);
+        let precision = ones.dot(&matrix.cholesky()?.solve(&ones));
+        (precision.is_finite() && precision > 0.0).then_some(precision)
+    }
+
+    fn best_known_design(
+        candidates: [Activity; 3],
+        noise: Option<KnownNoise>,
+        minutes: u16,
+        effort: u16,
+    ) -> Option<Scenario> {
+        let noise = noise?;
+        let evaluate = |design| {
+            plan(
+                "ruido_conhecido",
+                minutes,
+                effort,
+                TEST_PRIORITIES,
+                TEST_PRIOR,
+                design,
+            )
+        };
+        let mut alternatives = Vec::from(candidates);
+        for (candidate, variance) in alternatives.iter_mut().zip(noise.variances) {
+            if !variance.is_finite() || variance <= 0.0 {
+                return None;
+            }
+            candidate.precision[0] = variance.recip();
+        }
+        for (index, (left, right, id)) in PAIRS.into_iter().enumerate() {
+            let a = candidates[left];
+            let b = candidates[right];
+            alternatives.push(Activity {
+                id,
+                minutes: a.minutes + b.minutes,
+                effort: a.effort + b.effort,
+                precision: [pair_precision(noise, index)?, 0.0],
+                available: a.available && b.available,
+                authorized: a.authorized && b.authorized,
+                ..a
+            });
+        }
+        // Each aggregate is one entire design. Reuse the ASIE utility and constraints
+        // without offering combinations of already enumerated alternatives.
+        let mut best = evaluate(&[]);
+        for design in &alternatives {
+            let proposed = evaluate(std::slice::from_ref(design));
+            if proposed.utility > best.utility {
+                best = proposed;
+            }
+        }
+        Some(best)
+    }
+
+    #[test]
+    fn joint_noise_and_occasion_change_the_synthetic_choice() {
+        let bank = small_design_bank();
+        let baseline = plan("independente", 10, 2, TEST_PRIORITIES, TEST_PRIOR, &bank);
+        assert_eq!(baseline.selected, ["a", "b"]);
+        for (noise, choice, expected_posteriors) in [
+            (INDEPENDENT, "ab", [1.0 / 9.0, 1.0 / 7.0, 1.0 / 7.0]),
+            (SHARED_ERROR, "ac", [9.0 / 49.0, 1.0 / 7.0, 1.0 / 7.0]),
+            (LATER_OCCASION, "ac", [3.0 / 19.0, 1.0 / 7.0, 3.0 / 13.0]),
+        ] {
+            for (index, expected) in expected_posteriors.into_iter().enumerate() {
+                // Fractions are from the closed-form inverse of each 2x2 noise matrix.
+                let posterior = (1.0 + pair_precision(noise, index).unwrap()).recip();
+                assert!((posterior - expected).abs() < 1e-12);
+            }
+            let design = best_known_design(bank, Some(noise), 10, 2).unwrap();
+            let choice_index = PAIRS.iter().position(|&(_, _, id)| id == choice).unwrap();
+            assert_eq!(design.selected, [choice]);
+            assert_eq!((design.minutes, design.effort), (10, 2));
+            assert!(
+                (design.posterior_variance[0] - expected_posteriors[choice_index]).abs() < 1e-12
+            );
+            assert_eq!(design.posterior_variance[1], TEST_PRIOR[1]);
+            assert!(
+                (design.expected_gain_nats - 0.5 * (1.0 / expected_posteriors[choice_index]).ln())
+                    .abs()
+                    < 1e-12
+            );
+            if choice == "ab" {
+                assert!((baseline.utility - design.utility).abs() < 1e-12);
+                assert!(
+                    (baseline.posterior_variance[0] - design.posterior_variance[0]).abs() < 1e-12
+                );
+            } else {
+                assert!(design.posterior_variance[0] < expected_posteriors[0]);
+            }
+        }
+    }
+
+    #[test]
+    fn unknown_noise_abstains_and_known_noise_preserves_design_constraints() {
+        let mut bank = small_design_bank();
+        let empty = best_known_design(bank, Some(INDEPENDENT), 4, 2).unwrap();
+        assert!(empty.selected.is_empty());
+        assert_eq!(empty.posterior_variance, TEST_PRIOR);
+        assert!(best_known_design(bank, None, 10, 2).is_none());
+        let singular = KnownNoise {
+            covariances: [0.25, 0.0, 0.0],
+            ..INDEPENDENT
+        };
+        assert!(best_known_design(bank, Some(singular), 10, 2).is_none());
+
+        bank[1].authorized = false;
+        bank[2].available = false;
+        let eligible = best_known_design(bank, Some(SHARED_ERROR), 10, 2).unwrap();
+        assert_eq!(eligible.selected, ["a"]);
+        assert_eq!((eligible.minutes, eligible.effort), (5, 1));
+        let effort_limited =
+            best_known_design(small_design_bank(), Some(SHARED_ERROR), 10, 1).unwrap();
+        assert_eq!(effort_limited.selected, ["a"]);
+    }
 
     #[test]
     fn preferences_change_design_and_constraints_precede_utility() {

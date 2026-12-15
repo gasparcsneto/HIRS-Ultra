@@ -43,6 +43,46 @@ expõe os limites de tempo, esforço e elegibilidade como critérios de
 interrupção. As decisões desta tela
 duram apenas durante a demonstração.
 
+## Ensaio de dependência entre observações
+
+A bancada de testes compara o seletor vigente, que soma precisões,
+com o uso de uma covariância de erro conhecida. O alvo é um sinal
+gaussiano latente de variância 1 na ocasião de referência. A, B e C
+observam esse sinal com carga 1. O segundo eixo do ASIE fica sem
+informação e sem peso. Cada atividade custa 5 minutos e 1 ponto de
+esforço. O limite permite duas atividades. O ensaio usa a mesma
+utilidade e as mesmas restrições de elegibilidade do seletor vigente.
+
+No cenário independente as variâncias residuais de A, B e C são
+1/4, 1/4 e 1/2. O cenário de erro compartilhado conserva essas
+marginais e acrescenta covariância de 1/5 entre A e B. No cenário de
+deriva, B observa um estado posterior com inovação independente de
+variância 1/2. Integrar essa inovação aumenta a variância do erro de B
+para 3/4 ao prever o estado de referência. A e C continuam medindo na
+ocasião de referência. Os dois últimos cenários descrevem mecanismos
+separados de perda de informação.
+
+Para um par com matriz de erros Σ positiva definida, a informação
+conjunta é `1ᵀΣ⁻¹1`. A variância posterior é o inverso de 1 mais essa
+informação. A bancada resolve o sistema por Cholesky. Os valores na
+tabela foram obtidos pela inversão algébrica da matriz 2 × 2.
+
+| Condição conhecida | Posterior AB | Posterior AC | Posterior BC | Escolha |
+| --- | ---: | ---: | ---: | --- |
+| Independência | 1/9 | 1/7 | 1/7 | AB |
+| Erro compartilhado em A e B | 9/49 | 1/7 | 1/7 | AC ou BC |
+| Aumento da variância de B na ocasião posterior | 3/19 | 1/7 | 3/13 | AC |
+
+O seletor com as precisões originalmente declaradas escolhe AB nas
+três condições. No braço de erro compartilhado, AC e BC empatam e a
+ordem de enumeração escolhe AC. Quando o orçamento fica abaixo de
+5 minutos, o plano vazio conserva a distribuição inicial. A bancada
+se abstém quando a estrutura do erro é desconhecida ou singular.
+Uma diferença de método ou ocasião, por si só, deixa em aberto
+covariância, deriva e comparabilidade. O ensaio usa parâmetros
+sintéticos conhecidos e não alimenta a API demonstrativa ou a seleção
+de atividades do participante.
+
 ## Planejamento pelo histórico local
 
 Com sessão autenticada e consentimento pessoal ativo, o participante

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.197.0",
+  "release": "0.200.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -55932,6 +55932,738 @@
         "ocde-piaac-c2-2021-problema"
       ],
       "operationalization": "Conservar janelas apresentadas e sem resposta por limite de etapas. Usar o contexto e as interrupções quando informados para descrever lacunas."
+    },
+    {
+      "id": "bcto-007050",
+      "kind": "subdominio",
+      "label": "Orientação sobre como executar uma conduta na BCTO",
+      "definition": "Classe de procedimentos que oferecem orientação a respeito de como realizar uma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007168",
+      "kind": "subdominio",
+      "label": "Orientação de maneiras específicas de agir na BCTO",
+      "definition": "Classe de procedimentos que recomendam maneiras específicas de agir com a finalidade de alterar uma conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007239",
+      "kind": "subdominio",
+      "label": "Orientação do pensamento sobre execução bem-sucedida na BCTO",
+      "definition": "Classe de procedimentos que dirigem o pensamento à execução bem-sucedida da conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007051",
+      "kind": "faceta",
+      "label": "Acordar como executar a conduta",
+      "definition": "Chegar a um acordo entre os atores sobre como a conduta será executada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007055",
+      "kind": "faceta",
+      "label": "Demonstrar a execução da conduta",
+      "definition": "Oferecer uma amostra observável da execução da conduta como exemplo para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007058",
+      "kind": "faceta",
+      "label": "Instruir como executar a conduta",
+      "definition": "Informar à pessoa como executar a conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007094",
+      "kind": "faceta",
+      "label": "Recomendar prática para desenvolver a execução",
+      "definition": "Recomendar a repetição da conduta com a finalidade de desenvolver habilidade para realizá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007099",
+      "kind": "faceta",
+      "label": "Orientar a conduta para um contexto semelhante",
+      "definition": "Recomendar que a pessoa execute em outro contexto semelhante uma conduta que ela já realiza em determinado contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007138",
+      "kind": "faceta",
+      "label": "Orientar o ensaio mental de uma execução bem-sucedida",
+      "definition": "Convidar a pessoa a praticar a imaginação de sua própria execução bem-sucedida da conduta em um contexto relevante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007139",
+      "kind": "faceta",
+      "label": "Orientar a lembrança de uma execução bem-sucedida",
+      "definition": "Convidar a pessoa a pensar em uma ocasião anterior em que realizou bem a conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs198-acordo-explicito-sobre-execucao",
+      "kind": "indicador",
+      "label": "Assentimento dos atores ao mesmo procedimento de execução",
+      "definition": "No diálogo fictício, cada ator manifesta assentimento ao mesmo modo de executar a ação focal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar a ação, a proposta de procedimento e a concordância de cada ator quanto ao mesmo procedimento."
+    },
+    {
+      "id": "hirs198-amostra-observavel-da-execucao",
+      "kind": "indicador",
+      "label": "Amostra de execução apresentada por um modelo",
+      "definition": "O artefato fictício contém ações observáveis do demonstrador na operação focal, como referência para outro ator.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar os quadros que exibem a ação do demonstrador e conferir sua correspondência com a operação focal."
+    },
+    {
+      "id": "hirs198-repeticao-recomendada-para-execucao",
+      "kind": "indicador",
+      "label": "Recomendação de repetir uma ação para desenvolvê-la",
+      "definition": "No material fictício, um orientador recomenda repetir uma ação identificada e associa a repetição ao desenvolvimento de sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar a recomendação, identificar a ação a repetir e registrar a finalidade de prática explicitada."
+    },
+    {
+      "id": "hirs198-conduta-recomendada-em-contexto-semelhante",
+      "kind": "indicador",
+      "label": "Recomendação de conduta já executada para outro contexto semelhante",
+      "definition": "O artefato fictício documenta execução prévia e recomendação para realizar a mesma ação em outro contexto cuja semelhança foi descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar a ação já realizada, os dois contextos e a característica de semelhança invocada na orientação."
+    },
+    {
+      "id": "hirs198-convite-ao-ensaio-imaginado-de-execucao",
+      "kind": "indicador",
+      "label": "Convite a imaginar a própria execução em contexto definido",
+      "definition": "A instrução fictícia convida o destinatário a imaginar a própria execução bem-sucedida, identificando a ação e um cenário em que ela seria realizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar o convite, verificar o papel do destinatário e identificar ação e cenário de execução."
+    },
+    {
+      "id": "hirs198-convite-a-relembrar-execucao-anterior",
+      "kind": "indicador",
+      "label": "Convite a relembrar uma execução anterior descrita como bem-sucedida",
+      "definition": "O material fictício pede que a pessoa reflita sobre execução passada identificável e descrita como bem-sucedida no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar o convite, a ação e a ocasião. Registrar o critério de sucesso descrito no material."
+    },
+    {
+      "id": "bcto-007062",
+      "kind": "subdominio",
+      "label": "Orientação da atenção a consequências de uma conduta na BCTO",
+      "definition": "Procedimentos que direcionam a atenção a consequências esperadas da conduta no curso comum dos acontecimentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007072",
+      "kind": "subdominio",
+      "label": "Orientação da atenção a pensamentos, sentimentos e ações alheias na BCTO",
+      "definition": "Procedimentos que tornam identificável o que outras pessoas pensam, fazem ou sentem em relação a uma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007079",
+      "kind": "subdominio",
+      "label": "Alteração de estímulo externo associado à conduta na BCTO",
+      "definition": "Procedimentos que criam, fortalecem ou reduzem uma associação entre uma conduta e um estímulo ambiental.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007173",
+      "kind": "subdominio",
+      "label": "Orientação da atenção à conduta na BCTO",
+      "definition": "Procedimentos que direcionam a atenção a uma conduta, incluindo a existência de uma alternativa nova.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007069",
+      "kind": "faceta",
+      "label": "Comparar consequências favoráveis e desfavoráveis",
+      "definition": "Orientar a identificação e a comparação explícita de consequências favoráveis e desfavoráveis de realizar ou deixar de realizar a conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007070",
+      "kind": "faceta",
+      "label": "Convidar à imaginação comparativa de desfechos futuros",
+      "definition": "Guiar a imaginação e a comparação de consequências futuras de realizar ou deixar de realizar a mesma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007073",
+      "kind": "faceta",
+      "label": "Convidar à comparação social de uma conduta",
+      "definition": "Dirigir a atenção da pessoa à conduta de outra e relacioná-la com sua própria conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007074",
+      "kind": "faceta",
+      "label": "Informar a avaliação alheia de uma conduta",
+      "definition": "Dar atenção à possibilidade de aprovação ou desaprovação de outras pessoas quanto à conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050990",
+      "kind": "faceta",
+      "label": "Informar uma regra social sobre a conduta",
+      "definition": "Comunicar uma regra social que se aplique à conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-051019",
+      "kind": "faceta",
+      "label": "Mostrar mudança em pensamentos, sentimentos ou ações alheias",
+      "definition": "Dar atenção a uma mudança no que outras pessoas pensam, sentem ou fazem a respeito de uma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007080",
+      "kind": "faceta",
+      "label": "Introduzir um lembrete para uma intenção anterior",
+      "definition": "Introduzir um estímulo externo para facilitar uma conduta para a qual já havia intenção formada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007081",
+      "kind": "faceta",
+      "label": "Apresentar uma pista já associada à conduta",
+      "definition": "Introduzir um sinal externo cuja associação à conduta já existe, com a finalidade de evocá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007174",
+      "kind": "faceta",
+      "label": "Dar atenção à possibilidade de uma conduta nova",
+      "definition": "Dirigir a atenção à possibilidade de realizar uma conduta nova para a pessoa no contexto em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs199-matriz-de-consequencias-de-realizar-ou-nao-realizar",
+      "kind": "indicador",
+      "label": "Orientação para comparar consequências de executar ou omitir uma ação",
+      "definition": "Orientação registrada para pesar vantagens e inconvenientes de realizar ou omitir uma mesma ação no cenário apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar no material uma instrução para comparar vantagens e inconvenientes das duas escolhas quanto à mesma ação."
+    },
+    {
+      "id": "hirs199-instrucao-pareada-de-imaginacao-de-desfechos",
+      "kind": "indicador",
+      "label": "Instrução para imaginar dois desfechos em cenários comparáveis",
+      "definition": "Orientação para a imaginação de dois cenários futuros comparáveis que diferem quanto à realização da ação focal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar os dois convites explícitos para imaginar desfechos futuros, um com a ação e outro sem ela, e a orientação para cotejá-los."
+    },
+    {
+      "id": "hirs199-convite-a-comparar-condutas-com-referente-comum",
+      "kind": "indicador",
+      "label": "Convite documentado para comparar a própria conduta com a de outra pessoa",
+      "definition": "Enunciado em que um interlocutor apresenta a conduta alheia e solicita cotejo com a conduta do destinatário sob uma dimensão comum.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Encontrar o enunciado que apresenta a ação alheia e pede comparação com a ação do destinatário, conservando a dimensão focal."
+    },
+    {
+      "id": "hirs199-avaliacao-alheia-comunicada-com-fonte-e-ato",
+      "kind": "indicador",
+      "label": "Avaliação de uma ação atribuída a outra fonte e comunicada ao ator",
+      "definition": "Aprovação ou desaprovação de uma ação identificada cuja autoria é atribuída e cuja transmissão ao destinatário está registrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar quem expressou aprovação ou desaprovação, sobre qual ação e em que trecho a informação chegou ao destinatário."
+    },
+    {
+      "id": "hirs199-regra-social-explicita-transmitida-em-situacao",
+      "kind": "indicador",
+      "label": "Comunicação de regra social vigente para uma ação no cenário",
+      "definition": "Enunciado que transmite ao ator uma regra vigente no grupo para a ação e ocasião representadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar o trecho que comunica ao ator uma regra do grupo e situar o ato e a ocasião em que a regra se aplica."
+    },
+    {
+      "id": "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo",
+      "kind": "indicador",
+      "label": "Comunicação de mudança de reação do mesmo grupo entre duas ocasiões",
+      "definition": "Mensagem sobre reação modificada do mesmo grupo à mesma conduta entre duas ocasiões explicitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar a mensagem sobre mudança e verificar o mesmo grupo, a mesma conduta e a reação registrada em cada ocasião."
+    },
+    {
+      "id": "hirs199-lembrete-apos-intencao-ja-documentada",
+      "kind": "indicador",
+      "label": "Lembrete vinculado a uma intenção registrada anteriormente",
+      "definition": "Ocasião de lembrete relativo a uma intenção de agir que já constava de outro artefato da mesma sequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Conferir a ordem de dois artefatos, um com intenção anterior do ator e outro com lembrete relativo à mesma ação."
+    },
+    {
+      "id": "hirs199-pista-reapresentada-com-associacao-documentada",
+      "kind": "indicador",
+      "label": "Pista reapresentada cuja ligação anterior à ação está documentada",
+      "definition": "Reapresentação de um sinal cuja ligação anterior à mesma ação foi explicitada no material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar a reapresentação do mesmo sinal e a ocorrência anterior em que o material estabeleceu sua associação à ação."
+    },
+    {
+      "id": "hirs199-mensagem-que-destaca-conduta-nova-no-cenario",
+      "kind": "indicador",
+      "label": "Mensagem que chama a atenção para uma conduta nova no cenário",
+      "definition": "Comunicação que destaca uma possibilidade de ação cuja novidade para o destinatário consta do cenário de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar a mensagem, o destinatário e o detalhe do contexto que sustenta a novidade da ação proposta."
+    },
+    {
+      "id": "piaac-c2-configuracao-documental",
+      "kind": "subdominio",
+      "label": "Configuração documental de um problema adaptativo",
+      "definition": "Estrutura da tarefa antes da solução, incluindo elementos, operações e metas que o material permite localizar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-dinamica-documental",
+      "kind": "subdominio",
+      "label": "Mudanças documentadas num problema adaptativo",
+      "definition": "Alterações entre estados de uma tarefa, sua frequência e seus efeitos sobre possibilidades previamente descritas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-ambiente-informacional-documental",
+      "kind": "subdominio",
+      "label": "Ambiente informacional documentado da tarefa",
+      "definition": "Origem e pertinência das informações oferecidas no cenário de resolução, segundo a meta e o momento de acesso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-tarefa-elementos-relacoes-operacoes",
+      "kind": "faceta",
+      "label": "Elementos, relações e operações na especificação do problema",
+      "definition": "Composição do problema em elementos identificáveis, relações entre eles e operações permitidas, incluindo partes sem pertinência à meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-elementos-relacoes-operacoes",
+      "kind": "indicador",
+      "label": "Inventário separado de elementos, relações e operações permitidas",
+      "definition": "Três contagens com unidades identificadas e critérios de inclusão reproduzíveis na edição da tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Inventariar entidades únicas, pares com relação especificada e operações declaradas em três campos. Marcar pertinência depois de contar, quando a meta permitir."
+    },
+    {
+      "id": "piaac-c2-tarefa-operadores-acessiveis",
+      "kind": "faceta",
+      "label": "Disponibilidade e visibilidade inicial de operadores",
+      "definition": "Condições em que um operador identificável aparece ou fica acessível ao iniciar a tarefa, inclusive quando exige ações intermediárias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-operadores-acessiveis",
+      "kind": "indicador",
+      "label": "Operador visível, acessível por passo adicional ou indisponível no início",
+      "definition": "Estado de visibilidade e percurso necessário para ativar um operador antes da ação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Cotejar inventário e configuração inicial. Registrar se o operador já aparece, se precisa ser revelado, quantos passos são prescritos e se alguma condição falta."
+    },
+    {
+      "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+      "kind": "faceta",
+      "label": "Interação entre elementos manipuláveis do problema",
+      "definition": "Consequência de manipular um elemento que depende da presença, do estado ou da manipulação de outro elemento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-interdependencia-de-elementos",
+      "kind": "indicador",
+      "label": "Efeito de um elemento dependente do estado de outro",
+      "definition": "Contraste entre configurações comparáveis que exibe consequência conjunta especificada e consequência independente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Manter os elementos e a ação focal fixos. Verificar se o estado de outro elemento muda o efeito da ação e localizar a regra que fundamenta a relação."
+    },
+    {
+      "id": "piaac-c2-tarefa-metas-paralelas",
+      "kind": "faceta",
+      "label": "Metas que permanecem abertas em paralelo",
+      "definition": "Requisitos de conclusão simultâneos que precisam permanecer no escopo de trabalho antes de fechar a tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-metas-paralelas",
+      "kind": "indicador",
+      "label": "Requisitos paralelos com condições de conclusão distintas",
+      "definition": "Inventário de metas que continuam abertas na mesma janela e têm critérios de conclusão próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Extrair condições de fechamento e verificar se as metas podem ficar pendentes ao mesmo tempo. Classificar passos seriados da mesma meta em campo diferente."
+    },
+    {
+      "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+      "kind": "faceta",
+      "label": "Alterações pertinentes ou periféricas entre estados",
+      "definition": "Mudanças nos atributos de um problema que podem alterar requisitos, ações disponíveis ou resultados compatíveis com a meta, assim como detalhes periféricos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-alteracao-e-relevancia",
+      "kind": "indicador",
+      "label": "Atributos alterados com pertinência explícita à meta",
+      "definition": "Comparação de dois estados com referência à mesma meta e indicação do papel de cada atributo alterado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Enumerar atributos uma vez e cotejar valores nos dois estados. Marcar a alteração que modifica uma condição de conclusão e separar o detalhe sem efeito na regra."
+    },
+    {
+      "id": "piaac-c2-tarefa-frequencia-de-alteracoes",
+      "kind": "faceta",
+      "label": "Frequência de alterações no intervalo da tarefa",
+      "definition": "Número de transições observáveis de uma propriedade do problema em janelas de duração comparável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-frequencia-de-alteracoes",
+      "kind": "indicador",
+      "label": "Transições distintas por janela com tempo de observação explícito",
+      "definition": "Contagem de mudanças de valor identificáveis em janelas comparáveis, indicando o atributo e a cobertura temporal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Definir atributo e janela iguais. Reconstruir a sequência de estados e contar transições de valor. Preservar lacunas e repetições de mensagens sobre um estado já contado."
+    },
+    {
+      "id": "piaac-c2-tarefa-impasse-de-plano",
+      "kind": "faceta",
+      "label": "Via previamente viável afetada por uma alteração",
+      "definition": "Impedimento que uma configuração posterior impõe a uma via específica que era compatível com o mesmo objetivo no estado anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-impasse-de-plano",
+      "kind": "indicador",
+      "label": "Via identificada que perde viabilidade sob a configuração seguinte",
+      "definition": "Traço documental que situa a mesma meta, uma via antes viável, a regra alterada e a possibilidade de via alternativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Fixar meta e passos da via. Conferir se cada passo era permitido no primeiro estado e localizar o passo incompatível após a alteração. Se houver alternativa, registrá-la à parte."
+    },
+    {
+      "id": "piaac-c2-tarefa-proporcao-informacao-irrelevante",
+      "kind": "faceta",
+      "label": "Proporção de unidades de informação sem pertinência à meta",
+      "definition": "Fração de unidades que podem ser retiradas do material sem mudar requisitos, verificação ou possibilidades relacionadas à meta indicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-proporcao-informacao-irrelevante",
+      "kind": "indicador",
+      "label": "Unidades dispensáveis e total de unidades comparáveis",
+      "definition": "Inventário com numerador e denominador explícitos e justificativa de pertinência à mesma meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Enumerar unidades comparáveis em um formato comum. Simular a retirada de cada candidato sem alterar a meta. Registrar dispensáveis e total, e deixar em aberto unidades ambíguas."
+    },
+    {
+      "id": "piaac-c2-tarefa-fontes-disponiveis",
+      "kind": "faceta",
+      "label": "Fontes e canais de informação disponíveis no problema",
+      "definition": "Origem da informação que a especificação oferece durante a tarefa, com distinção entre canal de apresentação e fonte documentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-fontes-disponiveis",
+      "kind": "indicador",
+      "label": "Origens informacionais e canais por ocasião de disponibilidade",
+      "definition": "Referência de cada canal ao emissor quando conhecido, com contagens separadas e lacunas de procedência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Localizar os canais disponíveis antes da escolha e conferir origem pelos emissores, registros ou referências explícitas. Agrupar cópias conhecidas e manter origens desconhecidas distintas de origens próprias documentadas."
     }
   ],
   "relations": [
@@ -123670,6 +124402,832 @@
       },
       "to": {
         "id": "piaac-c2-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007168",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007239",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007051",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007055",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007058",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007094",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007168",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007099",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007168",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007138",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007239",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007139",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007239",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-acordo-explicito-sobre-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007051",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-amostra-observavel-da-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007055",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-repeticao-recomendada-para-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007094",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-conduta-recomendada-em-contexto-semelhante",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007099",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-convite-ao-ensaio-imaginado-de-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007138",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-convite-a-relembrar-execucao-anterior",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007139",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007062",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007079",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007173",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007069",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007062",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007070",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007062",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007073",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007074",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050990",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-051019",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007080",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007079",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007081",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007079",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007174",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007173",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-matriz-de-consequencias-de-realizar-ou-nao-realizar",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007069",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-instrucao-pareada-de-imaginacao-de-desfechos",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007070",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-convite-a-comparar-condutas-com-referente-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007073",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-avaliacao-alheia-comunicada-com-fonte-e-ato",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007074",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-regra-social-explicita-transmitida-em-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050990",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-051019",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-lembrete-apos-intencao-ja-documentada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007080",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-pista-reapresentada-com-associacao-documentada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007081",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-mensagem-que-destaca-conduta-nova-no-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007174",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-ambiente-informacional-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-elementos-relacoes-operacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-elementos-relacoes-operacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-elementos-relacoes-operacoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-operadores-acessiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-operadores-acessiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-operadores-acessiveis",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-interdependencia-de-elementos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-metas-paralelas",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-metas-paralelas",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-metas-paralelas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-alteracao-e-relevancia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-frequencia-de-alteracoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-frequencia-de-alteracoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-frequencia-de-alteracoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-impasse-de-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-impasse-de-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-impasse-de-plano",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-proporcao-informacao-irrelevante",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-ambiente-informacional-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-proporcao-informacao-irrelevante",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-proporcao-informacao-irrelevante",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-fontes-disponiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-ambiente-informacional-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-fontes-disponiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-fontes-disponiveis",
         "version": 1
       },
       "predicate": "operacionaliza",

@@ -17,7 +17,7 @@ use crate::research::hmaa::{
 
 use crate::research::hmaa::cognitive;
 
-const VERSION: &str = "1.9.2";
+const VERSION: &str = "1.10.0";
 const EXPERIMENT_KEY: &str = "observacao_experimental";
 const MAX_ANSWER_BYTES: usize = 640;
 
@@ -600,13 +600,31 @@ impl Context {
 
     fn options(&self, scope: &str, task: &Activity, settings: &Settings) -> Vec<EvidenceOption> {
         let anchor = self.comparison_anchor(scope, task, settings);
+        self.eligible_links(scope, task, settings, anchor)
+            .map(|link| EvidenceOption {
+                id: link.id.clone(),
+                node: link.node_id.clone(),
+                method: link.observation.method.clone(),
+                context: link.observation.context.clone().unwrap_or_default(),
+                observed_at: link.observation.observed_at.clone(),
+            })
+            .collect()
+    }
+
+    fn eligible_links<'a>(
+        &'a self,
+        scope: &'a str,
+        task: &'a Activity,
+        settings: &'a Settings,
+        anchor: Option<(&'a evidence::Link, u16)>,
+    ) -> impl Iterator<Item = &'a evidence::Link> {
         self.descriptive(scope, settings)
-            .filter(|link| {
+            .filter(move |link| {
                 Self::protocol_observation(task, link, settings)
                     && self.contextual_observation(link, settings)
                     && self.recent(link)
             })
-            .filter(|link| {
+            .filter(move |link| {
                 anchor.is_none_or(|(prior, remaining)| {
                     if remaining > 0
                         || link.node_id != prior.node_id
@@ -633,14 +651,6 @@ impl Context {
                     }
                 })
             })
-            .map(|link| EvidenceOption {
-                id: link.id.clone(),
-                node: link.node_id.clone(),
-                method: link.observation.method.clone(),
-                context: link.observation.context.clone().unwrap_or_default(),
-                observed_at: link.observation.observed_at.clone(),
-            })
-            .collect()
     }
 
     fn refused(&self, scope: &str, task: &Activity, settings: &Settings) -> bool {
@@ -782,6 +792,16 @@ struct ReportDetail<'a> {
     characteristics: Vec<Characteristic<'a>>,
     provenance: Vec<Source<'a>>,
     follow_up_wait_days: Option<u16>,
+    contextual_follow_up: Option<ContextualFollowUp>,
+}
+
+#[derive(Serialize)]
+#[serde(tag = "state", rename_all = "snake_case")]
+enum ContextualFollowUp {
+    SemReferencia,
+    AguardandoIntervalo { days: u16 },
+    SemContraparte,
+    ContraparteDisponivel,
 }
 
 #[derive(Serialize)]
@@ -1002,8 +1022,11 @@ fn propose(
             {
                 continue;
             }
-            let has_observation =
-                task.needs_observation && !ctx.options(scope.id, task, settings).is_empty();
+            let has_observation = task.needs_observation
+                && ctx
+                    .eligible_links(scope.id, task, settings, anchor)
+                    .next()
+                    .is_some();
             let can_collect_follow_up = Context::longitudinal_guide(task, settings).is_some()
                 && anchor.is_some_and(|(previous, remaining)| {
                     remaining == 0
@@ -1192,6 +1215,37 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
             .filter(|link| link.direction == "inconclusiva")
             .count(),
     });
+    let longitudinal = matches!(settings.temporality, Temporality::Longitudinal { .. });
+    let contextual_task = activity("registrar_contexto").filter(|task| {
+        level >= task.level
+            && settings.methods.contains(&task.method)
+            && (longitudinal || settings.temporality == Temporality::Multimetodo)
+    });
+    let anchor = contextual_task.and_then(|task| ctx.comparison_anchor(selected, task, settings));
+    let contextual_follow_up = contextual_task
+        .filter(|task| {
+            ctx.plan
+                .as_ref()
+                .is_some_and(|plan| plan.is_current(&ctx.profile))
+                && settings
+                    .focus
+                    .as_deref()
+                    .is_none_or(|focus| focus == selected)
+                && !ctx.refused(selected, task, settings)
+        })
+        .map(|task| match anchor {
+            None => ContextualFollowUp::SemReferencia,
+            Some((_, days)) if days > 0 => ContextualFollowUp::AguardandoIntervalo { days },
+            Some(_)
+                if ctx
+                    .eligible_links(selected, task, settings, anchor)
+                    .next()
+                    .is_some() =>
+            {
+                ContextualFollowUp::ContraparteDisponivel
+            }
+            Some(_) => ContextualFollowUp::SemContraparte,
+        });
     ReportDetail {
         scope: selected,
         level,
@@ -1232,13 +1286,8 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
         } else {
             vec![]
         },
-        follow_up_wait_days: (level >= 2
-            && settings.methods.contains(&Method::Observacao)
-            && matches!(settings.temporality, Temporality::Longitudinal { .. }))
-        .then(|| activity("registrar_contexto"))
-        .flatten()
-        .and_then(|task| ctx.comparison_anchor(selected, task, settings))
-        .map(|(_, remaining)| remaining),
+        follow_up_wait_days: anchor.filter(|_| longitudinal).map(|(_, days)| days),
+        contextual_follow_up,
     }
 }
 
@@ -1644,6 +1693,22 @@ impl Store {
                     .ok_or(StoreError::InvalidSubmission)?;
                 if !check_context(context) || !observation.valid(kind, false) {
                     return Err(StoreError::InvalidSubmission);
+                }
+                if kind == cognitive::Kind::ReconstrucaoListaRecente
+                    && let Some(previous) =
+                        ctx.drafts.iter().find(|draft| draft.start_id == start.id)
+                {
+                    if previous.guide_version != protocol.execution.version {
+                        return Err(StoreError::InvalidSubmission);
+                    }
+                    let previous = previous
+                        .answers
+                        .get(EXPERIMENT_KEY)
+                        .and_then(|data| serde_json::from_str::<cognitive::Submission>(data).ok())
+                        .ok_or(StoreError::InvalidSubmission)?;
+                    if !observation.preserves_prior_list(&previous) {
+                        return Err(StoreError::InvalidSubmission);
+                    }
                 }
                 let payload =
                     serde_json::to_string(&observation).map_err(|_| StoreError::Database)?;
