@@ -387,6 +387,55 @@ class OntologyExpansionTest(unittest.TestCase):
             operations.add(guide["method"])
         self.assertEqual(len(operations), len(procedure_parents))
 
+    def test_piaac_task_conditions_replay_as_context_and_documentary_observables(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-condicoes-documentais-piaac-c2.tsv"
+        batch = review.load(catalog / "ontology-piaac-adaptive-task-contexts-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], release["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        self.assertEqual(base["sources"], release["sources"])
+        source = "ocde-piaac-c2-2021-problema"
+        self.assertIn("851a0285923d56548516bdbf6ab4ba16d44ec6a0d04593a2c4b697a0f1e291a5",
+                      next(row["citation"] for row in base["sources"] if row["id"] == source))
+        old_nodes, _, old_operational = current_graph(base)
+        nodes, parents, operational = current_graph(release)
+        self.assertEqual({key: nodes[key] for key in old_nodes}, old_nodes)
+        self.assertEqual(len(operational) - len(old_operational), 9)
+        self.assertEqual({edge["predicate"] for edge in batch["relations"]}, {"parte_de", "operacionaliza"})
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        classes_by_node = classes.overrides(sheet)
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = {row["id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+        groups = {"1": "configuracao-documental", "2": "dinamica-documental", "3": "ambiente-informacional-documental"}
+        for name in groups.values():
+            identifier = f"piaac-c2-{name}"
+            self.assertEqual(parents[identifier], {"macro-21"})
+            self.assertFalse(operational.get(identifier))
+            self.assertEqual(classes_by_node[identifier], (1, "agrupamento"))
+        pairs = {
+            "1a": "elementos-relacoes-operacoes", "1b": "operadores-acessiveis", "1c": "interdependencia-de-elementos",
+            "1d": "metas-paralelas", "2a": "alteracao-e-relevancia", "2c": "frequencia-de-alteracoes",
+            "2d": "impasse-de-plano", "3b": "proporcao-informacao-irrelevante", "3d": "fontes-disponiveis",
+        }
+        self.assertEqual(len(rows), 21)
+        methods = set()
+        for code, suffix in pairs.items():
+            target, indicator = f"piaac-c2-tarefa-{suffix}", f"hirs200-piaac-{suffix}"
+            self.assertEqual(parents[target], {"piaac-c2-" + groups[code[0]]})
+            self.assertEqual(operational[target], {indicator: {source}})
+            self.assertEqual(classes_by_node[target], (1, "contexto"))
+            self.assertEqual(classes_by_node[indicator], (1, "indicador"))
+            self.assertEqual(rows[target]["source_descriptor"], code)
+            self.assertEqual(rows[indicator]["source_descriptor"], code)
+            negative = rows[indicator]["case_negative"]
+            self.assertIn(negative, guides[indicator]["limitation"])
+            self.assertIn("omissão e recusa", guides[indicator]["limitation"])
+            self.assertEqual(guides[indicator]["method"], rows[indicator]["operationalization"])
+            methods.add(guides[indicator]["method"])
+        self.assertEqual(len(methods), 9)
+
     def test_bcio_moa_referents_keep_goals_motives_and_contexts_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"

@@ -1533,3 +1533,26 @@ entre execução e resultado no pai vigente. A ficha de opção oferecida `05102
 também ficou fora por sobreposição com alternativas já presentes no Atlas. O
 lote acrescenta nove primeiros vínculos candidatos a procedimentos documentais.
 [Folha de curadoria](../catalog/sources/hio-referentes-e-pistas-bcto.tsv) · [Fonte e edição](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)
+
+### Atlas 0.200.0 e condições documentais no PIAAC C2
+
+Três agrupamentos e nove condições documentais descrevem a configuração da
+tarefa, as alterações da situação e o ambiente informacional no capítulo 4
+sobre resolução adaptativa. A folha versionada aponta para os descritores
+1a–1d, 2a, 2c, 2d, 3b e 3d. O arquivo arquivado do capítulo foi conferido pelo
+SHA-256 já registrado na fonte `ocde-piaac-c2-2021-problema`. Os conceitos são
+paráfrases da curadoria e os cenários são autorais. Itens, exemplos e escalas
+do PIAAC ficam fora do lote.
+
+Cada condição tem classe transversal `contexto` e um indicador de metadados
+próprio. Os agrupamentos não recebem indicadores diretos. O cotejo preserva
+as operações cognitivas vigentes de modelar situações, selecionar informação,
+monitorar mudanças e deliberar sobre rotas. A nova transcrição documental
+verifica estados, atributos, requisitos explícitos, disponibilidade e origem
+antes de interpretar qualquer resposta. Alteração pertinente e impasse são
+questões distintas. A segunda requer uma via antes viável que se torna
+incompatível, enquanto a primeira pode ser observada sem plano prévio. O
+contador de fontes distingue canais de apresentação e origens documentadas.
+As condições e indicadores continuam candidatos. A cobertura documental deixa
+em aberto dificuldade pessoal e parâmetros psicométricos.
+[Lote reproduzível](../catalog/ontology-piaac-adaptive-task-contexts-batch.json) · [Ficha de curadoria](../catalog/sources/hio-condicoes-documentais-piaac-c2.tsv) · [Edição científica](https://doi.org/10.1787/4bc2342d-en)

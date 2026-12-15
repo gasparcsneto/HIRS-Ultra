@@ -146,11 +146,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 697)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 631)
+        self.assertEqual(len({row["id"] for row in protocols}), 701)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 635)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 77, 2: 360, 3: 184, 4: 54, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 77, 2: 364, 3: 184, 4: 54, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -439,6 +439,10 @@ class CatalogTest(unittest.TestCase):
             "hirs101-criterio-comum-de-exito-por-contribuicoes",
             "hirs77-condicao-citada-em-explicacao-de-desfecho",
             "hirs85-valor-do-fazer-devido-a-consequencia",
+            "hirs200-piaac-interdependencia-de-elementos",
+            "hirs200-piaac-alteracao-e-relevancia",
+            "hirs200-piaac-impasse-de-plano",
+            "hirs200-piaac-fontes-disponiveis",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",
@@ -978,6 +982,31 @@ class CatalogTest(unittest.TestCase):
         value = variants["separar_consequencia_esperada_e_razao_para_valorizar"]
         self.assertIn("apenas prevista", value["prompts"][0]["prompt"])
         self.assertIn("como razão", value["prompts"][1]["prompt"])
+
+    def test_piaac_conditions_have_distinct_guides_for_metadata_and_origin(self):
+        catalogue = {row["id"]: row for row in read("catalog/hmaa-protocols.json")["activities"]}
+        for identifier, suffix, category, criterion in (
+            ("comparar_efeito_conjunto_de_dois_elementos", "interdependencia-de-elementos",
+             "configuracao-documental", "Estado do segundo elemento e efeito da ação"),
+            ("separar_detalhe_alterado_de_mudanca_pertinente_a_meta", "alteracao-e-relevancia",
+             "dinamica-documental", "Pertinência à condição da meta"),
+            ("verificar_bloqueio_de_uma_via_apos_mudanca", "impasse-de-plano",
+             "dinamica-documental", "Bloqueio documentado e alternativa admissível"),
+            ("mapear_origens_e_canais_de_avisos_disponiveis", "fontes-disponiveis",
+             "ambiente-informacional-documental", "Origens documentadas e canal de transmissão"),
+        ):
+            activity = catalogue[identifier]
+            protocol = activity["protocol"]
+            self.assertEqual((activity["scope"], activity["level"], activity["method"]),
+                             (f"piaac-c2-{category}", 2, "observacao"))
+            self.assertEqual(protocol["atlas_node"], f"hirs200-piaac-{suffix}")
+            self.assertEqual(protocol["execution"]["steps"][1]["observable"], criterion)
+            self.assertIn("ocde-piaac-c2-2021-problema", protocol["execution"]["reason"])
+            self.assertNotIn("experiment", protocol["execution"])
+        sources = catalogue["mapear_origens_e_canais_de_avisos_disponiveis"]["protocol"]
+        self.assertIn("não estabelecem independência", sources["limitation"])
+        impasse = catalogue["verificar_bloqueio_de_uma_via_apos_mudanca"]["protocol"]
+        self.assertIn("mesma meta", impasse["execution"]["steps"][1]["prompt"])
 
     def test_guided_adaptations_have_real_indicator_links_and_distinct_collections(self):
         activities = {row["id"]: row for row in read("catalog/hmaa-protocols.json")["activities"]}

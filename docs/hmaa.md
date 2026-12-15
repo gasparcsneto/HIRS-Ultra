@@ -1458,3 +1458,20 @@ registro deixa a hipótese fora do roteiro. O conjunto deixa em aberto a
 independência das evidências, a eficácia do plano e a generalização a outras
 ocasiões. Os registros da mesma fonte podem compartilhar erro.
 [Materializador](../scripts/materialize_hmaa_guides.py) · [Catálogo de roteiros](../catalog/hmaa-guide-family.json)
+
+#### Roteiros sobre condições documentais de problemas adaptativos
+
+Quatro atividades Standard usam materiais autorais para observar propriedades
+configuradas de uma tarefa. O primeiro roteiro mantém os elementos iguais e
+compara se o efeito da ação depende do segundo objeto. Outro coteja mudanças
+de atributos em relação à mesma meta sem reconstruir um plano. O terceiro
+verifica a viabilidade de uma via já explicitada antes e depois da mudança e
+declara a alternativa à parte. O quarto registra canais e origens de avisos
+antes da escolha, reconhecendo cópias de uma fonte comum e origem desconhecida.
+
+As fichas podem ser preenchidas mesmo quando ninguém executou a tarefa
+representada. Cada roteiro guarda o indicador vigente e a resposta voluntária
+com o consentimento próprio. A capacidade de solucionar problemas, dificuldade
+psicométrica, dependência entre erros e efeito sobre o participante permanecem
+fora da interpretação desta atividade.
+[Ficha de curadoria](../catalog/sources/hio-condicoes-documentais-piaac-c2.tsv) · [Capítulo do PIAAC C2](https://doi.org/10.1787/4bc2342d-en)

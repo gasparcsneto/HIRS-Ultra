@@ -20910,6 +20910,162 @@
           "observable": "Razões do fazer e limite temporal"
         }
       ]
+    },
+    {
+      "id": "comparar_efeito_conjunto_de_dois_elementos",
+      "title": "Comparar o efeito conjunto de dois elementos",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-configuracao-documental",
+      "method": "observacao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs200-piaac-interdependencia-de-elementos",
+        "version": 1
+      },
+      "instruction": "Duas regras fictícias usam a mesma peça numerada e a mesma aba de cor. Pela regra A, pressionar a peça sempre revela seu número. Pela regra B, pressioná-la revela seu número quando a aba está aberta e mostra um traço quando está fechada. Compare a mesma ação sobre a peça.",
+      "purpose": "Localizar como o efeito de uma ação sobre um elemento pode depender do estado de outro elemento.",
+      "completion": "Registrar a ação fixa, estados da aba, efeitos declarados e a regra que apoia o contraste.",
+      "limitation": "Os efeitos são propriedades do material fictício. Duas peças próximas ou duas ações sucessivas não estabelecem interação. O registro não avalia solução pelo participante.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação das regras sobre a peça e a aba no material fictício. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que elementos e que ação ficam iguais nas duas regras?",
+          "observable": "Elementos e ação de referência"
+        },
+        {
+          "prompt": "Qual efeito resulta com a aba aberta e com ela fechada, por regra? Localize onde a consequência depende do estado da aba.",
+          "observable": "Estado do segundo elemento e efeito da ação"
+        },
+        {
+          "prompt": "Se o efeito com aba fechada não estivesse descrito, o que ficaria em aberto? Diferencie ausência no artefato e omissão da resposta.",
+          "observable": "Contraste negativo e lacuna da especificação"
+        }
+      ]
+    },
+    {
+      "id": "separar_detalhe_alterado_de_mudanca_pertinente_a_meta",
+      "title": "Separar detalhe alterado de mudança pertinente à meta",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-dinamica-documental",
+      "method": "observacao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs200-piaac-alteracao-e-relevancia",
+        "version": 1
+      },
+      "instruction": "A meta fictícia é identificar uma caixa pela referência R4. No quadro das 9h, há uma caixa R4 com marca de abertura permitida e título de página em cinza. No quadro das 10h, a marca de abertura continua, a referência vira R7 e o título da página passa a verde. A regra usa a referência no rótulo da caixa.",
+      "purpose": "Verificar, antes da escolha de uma via, quais mudanças do material repercutem sobre um requisito da mesma meta.",
+      "completion": "Registrar a meta, as alterações únicas e o vínculo de cada uma com a condição declarada.",
+      "limitation": "A regra autoral define a pertinência. A cor do título pode chamar atenção, mas o material não atribui a ela efeito sobre a meta.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura das alterações nos dois quadros fictícios de identificação. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual meta e qual regra permanecem iguais nos dois quadros? Liste o que mudou uma vez por atributo.",
+          "observable": "Meta fixa e conjunto de alterações"
+        },
+        {
+          "prompt": "Qual atributo alterado modifica o atendimento da regra? Use o trecho documentado para separar a mudança periférica.",
+          "observable": "Pertinência à condição da meta"
+        },
+        {
+          "prompt": "Se a regra omitisse o papel da referência, que parte de sua comparação deixaria em aberto?",
+          "observable": "Abstenção diante de pertinência não documentada"
+        }
+      ]
+    },
+    {
+      "id": "verificar_bloqueio_de_uma_via_apos_mudanca",
+      "title": "Verificar se uma mudança bloqueia uma via anterior",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-dinamica-documental",
+      "method": "observacao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "piaac-c2-tarefa-impasse-de-plano",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs200-piaac-impasse-de-plano",
+        "version": 1
+      },
+      "instruction": "A meta fictícia é entregar uma pasta na mesa C. O plano inicial segue pelo corredor azul, permitido no mapa da manhã. No mapa seguinte, o corredor azul termina em porta fechada sem passagem. O corredor amarelo permanece permitido e chega à mesma mesa. Num terceiro mapa, o corredor azul muda de nome e a passagem continua permitida.",
+      "purpose": "Distinguir bloqueio de uma via previamente permitida de uma alteração que conserva sua viabilidade.",
+      "completion": "Registrar o plano anterior, regra que invalida seu passo e possibilidade documental da alternativa.",
+      "limitation": "O impasse é relativo à via. O bloqueio não prova que entregar a pasta tornou-se impossível, nem que alguém mudou de estratégia.",
+      "consent": "Autorizo guardar no laboratório cifrado minha verificação das vias nos mapas fictícios de entrega. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual via o plano escolhe no primeiro mapa e qual regra permitia seu uso?",
+          "observable": "Plano anterior e condição de viabilidade"
+        },
+        {
+          "prompt": "Em qual configuração esse passo perde a passagem? A alternativa chega à mesma meta segundo o mapa?",
+          "observable": "Bloqueio documentado e alternativa admissível"
+        },
+        {
+          "prompt": "Por que a mudança de nome no terceiro caso é diferente? Separe via inviável de caminho ainda permitido.",
+          "observable": "Contraste com alteração sem impasse da via"
+        }
+      ]
+    },
+    {
+      "id": "mapear_origens_e_canais_de_avisos_disponiveis",
+      "title": "Mapear origens e canais de avisos disponíveis",
+      "edition": "1.0.0",
+      "scope": "piaac-c2-ambiente-informacional-documental",
+      "method": "observacao",
+      "source": "ocde-piaac-c2-2021-problema",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "piaac-c2-tarefa-fontes-disponiveis",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs200-piaac-fontes-disponiveis",
+        "version": 1
+      },
+      "instruction": "Antes da escolha fictícia de uma sala, o quadro exibe o aviso R2 da equipe de agenda. A ficha de balcão informa que reproduz o mesmo R2. Um caderno local contém um registro O1 feito por observação direta da abertura. Um bilhete sem autoria aparece mais tarde e só se torna disponível após a escolha.",
+      "purpose": "Separar canais disponíveis, origens documentadas e informação posterior ao momento da escolha.",
+      "completion": "Registrar os canais, as origens explícitas e os casos em que procede manter a origem desconhecida.",
+      "limitation": "Uma cópia não cria fonte adicional. Origens distintas no material não estabelecem independência de erros nem confirmam a sala disponível.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura da origem e da janela dos avisos fictícios de uma sala. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais canais estavam disponíveis antes da escolha? Que informação deve ficar na janela posterior?",
+          "observable": "Canais na janela pertinente"
+        },
+        {
+          "prompt": "Quais canais apontam para o mesmo R2 e qual registra outra origem explícita? Conte as duas unidades separadamente.",
+          "observable": "Origens documentadas e canal de transmissão"
+        },
+        {
+          "prompt": "Que diferença há entre origem desconhecida e fonte documentada? Diga o que ainda faltaria para avaliar independência.",
+          "observable": "Lacuna de proveniência e limite de independência"
+        }
+      ]
     }
   ]
 }

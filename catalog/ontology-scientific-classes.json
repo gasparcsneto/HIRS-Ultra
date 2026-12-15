@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "ontology_release": "0.199.0",
+  "ontology_release": "0.200.0",
   "labels": {
     "agrupamento": "Agrupamentos taxonômicos",
     "traco_latente": "Traços latentes candidatos",
@@ -4557,6 +4557,27 @@
     "hirs199-mensagem-que-destaca-conduta-nova-no-cenario": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
     "hirs199-pista-reapresentada-com-associacao-documentada": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
-    "hirs199-regra-social-explicita-transmitida-em-situacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"}
+    "hirs199-regra-social-explicita-transmitida-em-situacao": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-alteracao-e-relevancia": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-elementos-relacoes-operacoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-fontes-disponiveis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-frequencia-de-alteracoes": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-impasse-de-plano": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-interdependencia-de-elementos": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-metas-paralelas": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-operadores-acessiveis": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "hirs200-piaac-proporcao-informacao-irrelevante": {"revision": 1, "class": "indicador", "basis": "ficha_de_curadoria"},
+    "piaac-c2-ambiente-informacional-documental": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "piaac-c2-configuracao-documental": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "piaac-c2-dinamica-documental": {"revision": 1, "class": "agrupamento", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-alteracao-e-relevancia": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-elementos-relacoes-operacoes": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-fontes-disponiveis": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-frequencia-de-alteracoes": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-impasse-de-plano": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-interdependencia-de-elementos": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-metas-paralelas": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-operadores-acessiveis": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"},
+    "piaac-c2-tarefa-proporcao-informacao-irrelevante": {"revision": 1, "class": "contexto", "basis": "ficha_de_curadoria"}
   }
 }
