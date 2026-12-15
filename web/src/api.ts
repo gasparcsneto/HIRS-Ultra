@@ -1,5 +1,8 @@
 import type { Activity, Level } from './assessment'
 
+export const planningMethods = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
+export type PlanningMethod = keyof typeof planningMethods
+
 type CoverageCounts = { catalogued: number; operationalized: number; with_activity: number; with_experiment: number; with_automated_experiment: number; documented_psychometrics: number }
 
 export interface Foundation {
@@ -23,13 +26,18 @@ export interface Foundation {
   }
   scientific_coverage: {
     version: string; ontology_release: string; labels: Record<string, string>
-    method_coverage: { all: Record<string, number>; macros: Record<string, Record<string, number>> }
+    method_coverage: {
+      all: Record<string, number>
+      macros: Record<string, Record<string, number>>
+      multi_method_targets?: { all: number; macros: Record<string, number> }
+    }
     all: Record<string, CoverageCounts>
     macros: Record<string, Record<string, CoverageCounts>>
   }
   ontology: {
     release: string
-    nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string }[]
+    nodes: { id: string; version: number; kind: string; label: string; status: string; definition?: string; operationalization?: string }[]
+    relations: { predicate: string; from: { id: string; version: number }; to: { id: string; version: number } }[]
   }
   skae: {
     version: string

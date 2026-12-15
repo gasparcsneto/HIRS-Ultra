@@ -272,6 +272,10 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
   await expect(catalogLinks).toHaveCount(investigable.length)
   expect(await catalogLinks.evaluateAll((links) => links.map((link) => [link.textContent, link.getAttribute('href')])))
     .toEqual(investigable.map((item) => [item.label, '#atlas?caracteristica=' + encodeURIComponent(item.id)]))
+  await page.getByRole('searchbox', { name: 'Buscar macrodomínios' }).fill('  ATENCAO  ')
+  await expect(page.getByText('1 de 50 macrodomínios', { exact: false })).toBeVisible()
+  await expect(catalogLinks).toHaveCount(investigable.length)
+  await summary.focus()
   await summary.press('Space')
   await expect(catalogLinks).toHaveCount(0)
   await summary.press('Enter')
@@ -347,8 +351,10 @@ test('registra, revisa e exclui uma investigação pessoal sintética', async ({
   await expect(page.getByText('1 vínculo(s) · 1 discordância(s)', { exact: false })).toBeVisible()
   await page.getByText('Planejar pelo dossiê', { exact: true }).click()
   await page.getByRole('button', { name: 'Propor etapa' }).click()
-  await expect(page.getByText('1 registro(s) marcado(s) como contrário(s)', { exact: false })).toBeVisible()
+  await expect(page.getByText('Vínculos contrários 1 · Vínculos inconclusivos 0.', { exact: false })).toBeVisible()
   await expect(page.getByText('Há registros contrários ou inconclusivos', { exact: false })).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: /^Autorreflexão.*1 registro de caderno$/ })).toBeVisible()
+  await expect(page.getByRole('listitem').filter({ hasText: /^Experimento.*0 registros de caderno$/ })).toBeVisible()
   await visit(page, 'Pesquisa pessoal')
 
   page.once('dialog', (dialog) => dialog.accept())
@@ -464,6 +470,40 @@ test('importa JSON e exibe recorrência declarada sem guardar texto', async ({ p
   expect(data.digital_sources[0].punctuation_marks).toBe(1)
   expect(data.digital_sources[0].paragraph_blocks).toBe(1)
   expect(JSON.stringify(data)).not.toContain('Marca sintética isolada')
+  const textId = crypto.randomUUID()
+  for (const [id, text] of [[textId, 'Uma fonte sem marcas'], [crypto.randomUUID(), '!!!']]) {
+    const imported = await request.post('/api/dpe/import', {
+      headers: { Origin: baseURL! },
+      data: {
+        id, channel: 'texto_colado', accepted: true,
+        consent_version: data.digital_sources[0].consent_version,
+        content: { kind: 'texto', text },
+      },
+    })
+    expect(imported.ok()).toBe(true)
+  }
+  await page.reload()
+  const dayRows = page.getByRole('heading', { name: 'Histórico diário por contexto' }).locator('..').getByRole('listitem')
+  await expect(dayRows).toHaveCount(2)
+  await expect(dayRows.filter({ hasText: 'Arquivo JSON' })).toContainText('25 sinais por 100 palavras (em 4 palavras)')
+  const pasted = dayRows.filter({ hasText: 'Texto colado' })
+  await expect(pasted).toContainText('3 sinais de pontuação em 2 fonte(s)')
+  await expect(pasted).toContainText('0 sinais por 100 palavras (em 4 palavras)')
+  const revoked = await request.post('/api/dpe/sources/' + textId + '/revoke', {
+    headers: { Origin: baseURL! }, data: {},
+  })
+  expect(revoked.ok()).toBe(true)
+  await page.reload()
+  await expect(pasted).toContainText('3 sinais de pontuação em 1 fonte(s)')
+  await expect(pasted).not.toContainText('por 100 palavras')
+  const jsonWords = page.locator('article.card').filter({ has: page.getByRole('heading', { name: 'Arquivo JSON' }) }).getByRole('link', { name: 'Palavras', exact: true })
+  await expect(jsonWords).toHaveAttribute('href', '#atlas?caracteristica=hirs169-tokens-alfanumericos&perspectiva=processual')
+  await expect(page.getByRole('link', { name: 'Diversidade lexical em janelas de 20 palavras' })).toHaveCount(0)
+  await jsonWords.click()
+  await expect(page.getByText(/Contar os elementos após a segmentação por caracteres/)).toBeVisible()
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('alert')).toHaveText('É necessário consentimento ativo.')
+  await expect(page.getByRole('region', { name: 'Processual', exact: true })).toHaveCount(0)
 })
 
 test('compara escolhas de planejamento e abstenção na calibração', async ({ page }) => {
@@ -545,7 +585,19 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   expect((await request.post('/api/personal/evidence', { headers, data: {
     node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: source, method: 'dpe', direction: 'relacionada', accepted: true,
   } })).status()).toBe(204)
-  await page.getByLabel('Foco do planejamento').selectOption(scope)
+  const focusSearch = page.getByLabel('Buscar área do plano')
+  const planningFocus = page.getByLabel('Foco do planejamento')
+  const initialRevision = (await (await request.get('/api/personal/hmaa')).json()).revision
+  await focusSearch.fill('CONTROLE COGNITIVO')
+  await expect(planningFocus.locator(`option[value="${scope}"]`)).toHaveCount(1)
+  await expect(planningFocus.locator('option[value="baddeley-manutencao-verbal"]')).toHaveCount(0)
+  await focusSearch.press('Enter')
+  expect((await (await request.get('/api/personal/hmaa')).json()).revision).toBe(initialRevision)
+  await planningFocus.selectOption(scope)
+  await focusSearch.fill('área sintética sem correspondência')
+  await expect(page.getByText('Nenhuma área corresponde à busca.', { exact: true })).toBeVisible()
+  await expect(planningFocus).toHaveValue(scope)
+  await focusSearch.clear()
   await page.getByLabel('Objetivo da investigação').fill('Pergunta sintética de seguimento')
   await page.getByLabel('Tempo por sessão em minutos').fill('12')
   await page.getByLabel('Fuso do orçamento diário').selectOption('-180')
@@ -553,7 +605,10 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   await page.getByLabel('Meta futura de erro-padrão').fill('0.4')
   await page.getByLabel('Limite futuro de questões').fill('24')
   await page.getByRole('checkbox', { name: 'Observação descritiva' }).uncheck()
-  await page.getByLabel('Temporalidade').selectOption('longitudinal')
+  const temporality = page.getByRole('combobox', { name: 'Temporalidade', exact: true })
+  await temporality.selectOption('multimetodo')
+  await expect(temporality).toHaveAccessibleDescription(/Revisar observação contextual.*diário e fonte digital autorizados/)
+  await temporality.selectOption('longitudinal')
   await page.getByLabel('Intervalo mínimo em dias').fill('14')
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Relatório HIRS Essential' })).toBeVisible()
@@ -760,8 +815,10 @@ async function openSavedMemoryWithControlledClock(page: Page) {
   const resumed = await page.context().newPage()
   const now = Date.now()
   await resumed.clock.install({ time: now - 60_000 })
-  await resumed.clock.pauseAt(now)
   await resumed.goto(page.url())
+  // Let the deferred view finish rendering before freezing stimulus timers.
+  await expect(resumed.getByRole('button', { name: 'Iniciar tentativa', exact: true })).toBeVisible()
+  await resumed.clock.pauseAt(now)
   return resumed
 }
 
@@ -847,6 +904,7 @@ test('retoma experimento de memória e abre suas evidências no Atlas', async ({
   await controlled.getByLabel('Macrodomínio da cobertura').selectOption('macro-17')
   await verifyWidths(controlled, async () => {
     await expect(controlled.getByText('Capacidades cognitivas', { exact: true })).toBeVisible()
+    await expect(controlled.getByText(/^\d+ elementos? com atividades de observação e autorreflexão/)).toBeVisible()
   })
 })
 
@@ -864,7 +922,9 @@ test('registra latência do navegador, omissão e revogação do rascunho', asyn
   await page.getByRole('button', { name: /Iniciar Responder ao sinal visual/ }).click()
   const experiment = page.getByRole('group', { name: 'Tarefa visual original' })
   await experiment.getByLabel('Contexto da tarefa').selectOption('cotidiano')
-  await experiment.getByRole('checkbox').check()
+  const consent = experiment.getByRole('checkbox')
+  await expect(consent).not.toHaveAccessibleDescription(/declaração de confiança/)
+  await consent.check()
   await experiment.getByRole('button', { name: 'Iniciar tentativa' }).click()
   const stimulus = experiment.locator('.cognitive-cue')
   await expect(stimulus).toBeVisible()
@@ -919,7 +979,8 @@ test('registra detecção visual com marcas de software, consentimento e exclus�
   await verifyWidths(page, async () => { await expect(experiment).toBeVisible() })
   for (let index = 0; index < 8; index++) {
     await start.click()
-    const response = experiment.getByRole('button', { name: index < 4 ? 'Vi um triângulo' : 'Não vi um triângulo', exact: true })
+    const affirmative = index < 4 ? index !== 1 : index === 5
+    const response = experiment.getByRole('button', { name: affirmative ? 'Vi um triângulo' : 'Não vi um triângulo', exact: true })
     await response.waitFor()
     if (index === 7) {
       await expect(experiment.getByText(/8 de 8 tentativas/)).toBeVisible({ timeout: 6500 })
@@ -949,18 +1010,52 @@ test('registra detecção visual com marcas de software, consentimento e exclus�
   const entry = exported.personal_research.entries[0]
   const { draft, summary } = entry.experiment
   expect(summary.omissions).toBe(1)
-  expect(summary.detection).toMatchObject({ hits: 4, correct_rejections: 3, confidence_responses: 1 })
+  expect(summary.detection).toMatchObject({ hits: 3, correct_rejections: 2, misses: 1, false_alarms: 1, confidence_responses: 1 })
   expect(draft.interruption_events[0].reason).toBe('pagina_oculta')
   expect(draft.block.trials[0].response_ms).toBeGreaterThan(draft.block.trials[0].onset_ms)
   await visit(page, 'Pesquisa pessoal')
   await page.getByText(/Identificar um triângulo entre formas · /).click()
-  await expect(page.getByText(/4 detecções/)).toBeVisible()
+  await expect(page.getByText(/3 detecções/)).toBeVisible()
   await page.getByRole('link', { name: 'Consultar indicador no Atlas' }).click()
   await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
   await page.getByText('Grafo científico da característica', { exact: true }).click()
   await expect(page.getByText(/Com observação vinculada/)).toBeVisible()
+  await page.goto('/#atlas?caracteristica=hirs166-resposta-negativa-com-sinal&perspectiva=processual')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const process = page.getByRole('region', { name: 'Processual', exact: true })
+  await expect(process.getByRole('link', { name: 'Identificar um triângulo entre formas' })).toBeVisible()
+  await expect(process.getByText(/Campos descritivos da mesma atividade.*Respostas negativas/)).toBeVisible()
+  await page.goto('/#atlas?caracteristica=hirs166-resposta-negativa-com-sinal&perspectiva=comportamental')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(page.getByRole('region', { name: 'Comportamental', exact: true })
+    .getByText(/Sem vínculos vigentes/)).toBeVisible()
+  const target = 'hirs24-deteccao-resposta'
+  const diary = crypto.randomUUID()
+  const privateText = 'Anotação sintética reservada para a cronologia.'
+  expect((await request.post('/api/personal/entries', { headers, data: {
+    id: diary, activity_id: 'trajetoria', activity_version: '1.0.0', context: 'estudo', narrative: privateText,
+  } })).status()).toBe(200)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: target, node_version: 1, source_id: diary, method: 'caderno', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+  await page.goto('/#atlas?caracteristica=' + target + '&perspectiva=temporal')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const chronology = page.getByRole('region', { name: 'Temporal', exact: true })
+  const records = chronology.locator('ol.timeline')
+  await expect(records.getByRole('listitem')).toHaveCount(2)
+  await chronology.getByLabel('Método do registro').selectOption('caderno')
+  await chronology.getByLabel('Tipo de resultado').selectOption('experimento_original')
+  await expect(records).toContainText('Experimento original')
+  await expect(records).not.toContainText('Registro descritivo')
+  await expect(chronology.getByRole('status')).toHaveText('1 de 2 vínculos exibidos.')
+  await chronology.getByLabel('Tipo de resultado').selectOption('observacao_descritiva')
+  await expect(records).toContainText('Registro descritivo')
+  await expect(records).not.toContainText('Experimento original')
+  await expect(chronology.getByText(privateText, { exact: true })).toHaveCount(0)
+
   expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
-  const evidence = await (await request.get('/api/personal/evidence/hirs24-deteccao-resposta')).json()
+  expect((await request.delete('/api/personal/entries/' + diary, { headers })).status()).toBe(204)
+  const evidence = await (await request.get('/api/personal/evidence/' + target)).json()
   expect(evidence.links).toEqual([])
 })
 
@@ -976,11 +1071,21 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   })
   await page.goto('/#atlas?caracteristica=verbal-serie&perspectiva=processual')
   await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  await page.getByRole('link', { name: 'Recuperar três palavras em ordem' }).click()
+  const initialPlan = await (await request.get('/api/personal/hmaa')).json()
+  const protocolLink = page.getByRole('link', { name: 'Recuperar três palavras em ordem' })
+  const preparedLink = '#avaliacoes-modulares?escopo=baddeley-manutencao-verbal&protocolo=reconstituir_ordem_palavras&preparar=1'
+  await expect(protocolLink).toHaveAttribute('href', preparedLink)
+  await page.getByLabel('Perspectiva científica').selectOption('integrativa')
+  await page.getByText('Operacionalização da característica', { exact: true }).click()
+  await expect(protocolLink).toHaveAttribute('href', preparedLink)
+  await protocolLink.click()
   const protocol = page.locator('details.panel').filter({ has: page.locator('summary', { hasText: 'Recuperar três palavras em ordem' }) })
   await expect(protocol.getByText('Critério de conclusão')).toBeVisible()
   await page.getByLabel('Perfil de profundidade').selectOption('3')
-  await page.getByLabel('Foco do planejamento').selectOption('baddeley-manutencao-verbal')
+  await expect(page.getByLabel('Foco do planejamento')).toHaveValue('baddeley-manutencao-verbal')
+  expect(await (await request.get('/api/personal/hmaa')).json()).toMatchObject({
+    revision: initialPlan.revision, settings: initialPlan.settings, running: null,
+  })
   await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
   await page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ }).click()
   let experiment = page.getByRole('group', { name: 'Tarefa original de palavras' })
@@ -1025,6 +1130,31 @@ test('integra a tarefa original de palavras às seis perspectivas do Atlas', asy
   expect(timings[0].presentation_ms).toBeGreaterThanOrEqual(1_850)
   expect(timings.slice(1).map((row) => [row.presentation_ms, row.recall_ms]))
     .toEqual([[1_950, 120], [1_950, 120], [1_950, 120]])
+  const note = crypto.randomUUID()
+  expect((await request.post('/api/personal/entries', { headers, data: {
+    id: note, activity_id: 'trajetoria', activity_version: '1.0.0', context: 'estudo',
+    narrative: 'Anotação sintética independente para conferir a proveniência.',
+  } })).status()).toBe(200)
+  const target = await (await request.get('/api/personal/evidence/verbal-serie')).json()
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'verbal-serie', node_version: target.node.version, source_id: note,
+    method: 'caderno', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+  const { report: wordReport } = await (await request.get('/api/personal/hmaa?scope=baddeley-manutencao-verbal')).json()
+  expect(wordReport.provenance.map(({ result_kind }: { result_kind: string }) => result_kind).sort())
+    .toEqual(['experimento_original', 'observacao_descritiva'])
+  await resultsPage.goto('/#avaliacoes-modulares?escopo=baddeley-manutencao-verbal&ir=relatorio')
+  await resultsPage.reload()
+  const provenance = resultsPage.getByRole('region', { name: 'Proveniência dos registros' })
+  const filter = provenance.getByLabel('Filtrar tipo de resultado')
+  await expect(provenance.getByRole('status')).toHaveText('2 de 2 vínculos no escopo.')
+  await filter.selectOption('experimento_original')
+  await expect(provenance.getByRole('status')).toHaveText('1 de 2 vínculos no escopo.')
+  await expect(provenance.getByRole('listitem')).toContainText('Experimento original')
+  await expect(provenance.getByRole('listitem')).not.toContainText('Registro descritivo')
+  await filter.selectOption('observacao_descritiva')
+  await expect(provenance.getByRole('listitem')).toContainText('Registro descritivo')
+  expect((await request.delete('/api/personal/entries/' + note, { headers })).status()).toBe(204)
   await resultsPage.goto('/#atlas?caracteristica=verbal-serie')
   await resultsPage.getByRole('button', { name: 'Consultar evidências locais' }).click()
   const view = resultsPage.getByLabel('Perspectiva científica')
@@ -1140,11 +1270,7 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
     if (index === 1) {
       // Keep the initial pair on the browser's real clock. The remaining
       // frames use the same production timers in a fresh page and saved draft.
-      controlledPage = await page.context().newPage()
-      const now = Date.now()
-      await controlledPage.clock.install({ time: now - 60_000 })
-      await controlledPage.clock.pauseAt(now)
-      await controlledPage.goto(page.url())
+      controlledPage = await openSavedMemoryWithControlledClock(page)
       task = controlledPage.getByRole('group', { name: legend })
       start = task.getByRole('button', { name: 'Iniciar tentativa' })
       await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
@@ -1191,6 +1317,80 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
 })
 
+test('preserva a revisão de origem ao abrir um vínculo histórico no Atlas', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Participante sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  const source = 'd0dd1ab3-5bf8-4f87-a486-1b02db401685'
+  const narrative = 'Registro fictício reservado ao teste da revisão histórica.'
+  expect((await request.post('/api/dpe/import', { headers, data: {
+    id: source, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: narrative },
+  } })).status()).toBe(201)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'bffm-extroversao', node_version: 1, source_id: source,
+    method: 'dpe', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+
+  await page.goto('/#atlas?caracteristica=bffm-extroversao&perspectiva=temporal')
+  const perspective = page.getByLabel('Perspectiva científica')
+  await expect(perspective).toHaveValue('temporal')
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  await page.getByRole('button', { name: 'Abrir dossiê com histórico de Extroversão', exact: true }).click()
+  await expect(perspective).toHaveValue('integrativa')
+  await expect(page.getByText('Revisão 2 · bffm-extroversao', { exact: true })).toBeVisible()
+  await expect(page.getByText('0 vínculos relacionados · 0 contrários · 0 inconclusivos.', { exact: true })).toBeVisible()
+  await page.getByText('Definição na revisão histórica 1', { exact: true }).click()
+  await expect(page.getByText('Definição histórica indisponível.', { exact: true })).toBeVisible()
+  await expect(page.getByText(narrative, { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Remover vínculo', exact: true }).click()
+  await expect(page.getByText('Definição na revisão histórica 1', { exact: true })).toHaveCount(0)
+})
+
+test('agrupa vínculos visíveis por mês na cronologia sem revelar valores de origem', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  const target = 'reese21-tempo-e-lugar'
+  for (const assessed_on of ['2026-02-05', '2026-02-19', '2026-03-08']) {
+    const id = crypto.randomUUID()
+    expect((await request.post('/api/personal/assessments', { headers, data: {
+      id, accepted: true, consent_version: '1.0.0', result: {
+        instrument: 'Instrumento sintético reservado', edition: 'teste', measure: 'Contagem',
+        reported_value: 123.45, unit: 'unidades', assessed_on, professional_reference: 'Referência sintética',
+      },
+    } })).status()).toBe(200)
+    expect((await request.post('/api/personal/evidence', { headers, data: {
+      node_id: target, node_version: 1, source_id: id, method: 'avaliacao_externa',
+      direction: 'inconclusiva', accepted: true,
+    } })).status()).toBe(204)
+  }
+  await page.goto('/#atlas?caracteristica=' + target + '&perspectiva=temporal')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const chronology = page.getByRole('region', { name: 'Temporal', exact: true })
+  const overview = chronology.getByText('Vínculos exibidos por mês', { exact: true })
+  await overview.click()
+  const counts = chronology.locator('.timeline-months')
+  const rows = counts.getByRole('listitem')
+  await expect(rows).toHaveCount(2)
+  await expect(rows.nth(0)).toContainText('02/2026')
+  await expect(rows.nth(0)).toContainText('2 vínculos')
+  await expect(rows.nth(1)).toContainText('03/2026')
+  await expect(rows.nth(1)).toContainText('1 vínculo')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  await expect(chronology.getByText('Instrumento sintético reservado')).toHaveCount(0)
+  await expect(chronology.getByText(/123[.,]45/)).toHaveCount(0)
+  await chronology.getByLabel('Data inicial').fill('2026-03-01')
+  await expect(chronology.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
+  await expect(overview).toHaveCount(0)
+})
+
 const participantJourneys = [
   { name: 'Essential', protocol: 'Registrar uma atividade habitual', node: 'atus-episodio-categoria' },
   { name: 'Standard', protocol: 'Cronometrar um bloco de estudo', node: 'atus-episodio-duracao' },
@@ -1224,9 +1424,29 @@ for (const [index, journey] of participantJourneys.entries()) {
     await expect(page.getByLabel('Foco do planejamento')).not.toHaveValue('')
     await page.getByLabel('Tempo diário em minutos').fill('95')
     await page.getByLabel('Orçamento diário de esforço').fill('10')
-    await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+    const saveConfiguration = page.getByRole('button', { name: 'Salvar configuração', exact: true })
     if (index === 0) {
-      await openPage(page, 'Visão geral')
+      const endpoint = baseURL + '/api/personal/hmaa'
+      let releaseSave = () => {}
+      const pendingSave = new Promise<void>((resolve) => { releaseSave = resolve })
+      await page.route(endpoint, async (route) => {
+        if (route.request().method() === 'POST') await pendingSave
+        await route.continue()
+      })
+      const saveStarted = page.waitForRequest((request) => request.url() === endpoint && request.method() === 'POST')
+      const dashboardPlan = page.waitForResponse((response) => response.url() === endpoint && response.request().method() === 'GET')
+      try {
+        await saveConfiguration.click()
+        await saveStarted
+        await openPage(page, 'Visão geral')
+        await expect(page.getByRole('status').filter({ hasText: 'Carregando a investigação…' })).toBeVisible()
+      } finally {
+        releaseSave()
+      }
+      const response = await dashboardPlan
+      expect(response.ok()).toBeTruthy()
+      expect(await response.json()).toMatchObject({ revision: 1 })
+      await page.unroute(endpoint)
       const suggestion = page.getByRole('region', { name: 'Próxima atividade sugerida' })
       await suggestion.getByText('Por que esta atividade foi sugerida', { exact: true }).click()
       await expect(suggestion.getByText('Cabe no orçamento', { exact: true })).toBeVisible()
@@ -1234,9 +1454,13 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(suggestion.getByText('O ganho de informação individual permanece indeterminado.', { exact: false })).toBeVisible()
       await page.getByRole('link', { name: 'Ver atividade no plano' }).click()
       await expect(page.getByRole('heading', { name: 'Plano de atividades' })).toBeFocused()
+    } else {
+      await saveConfiguration.click()
+      await expect(page.getByRole('status').filter({ hasText: 'Configuração salva.' })).toBeVisible()
     }
     await page.getByRole('button', { name: new RegExp('Iniciar ' + journey.protocol) }).click()
     const guide = page.getByRole('group', { name: 'Roteiro guiado' })
+    await expect(guide.getByText('prefiro não responder', { exact: false }).first()).toBeVisible()
     await guide.getByLabel('Contexto do roteiro').selectOption('estudo')
     const observation = 'Observação sintética de usabilidade.'
     for (const textbox of await guide.getByRole('textbox').all()) await textbox.fill(observation)
@@ -1283,7 +1507,8 @@ for (const [index, journey] of participantJourneys.entries()) {
       }
       const scopedReport = '/api/personal/hmaa?scope=' + encodeURIComponent(report.scope)
       const latest = (await (await request.get(scopedReport)).json()).report.provenance
-      const observations = (await (await request.get(dossierPath)).json()).atlas_evidence.observations
+      const dossier = await (await request.get(dossierPath)).json()
+      const observations = dossier.atlas_evidence.observations
       expect(latest).toHaveLength(3)
       expect(observations).toHaveLength(3)
       for (const rows of [latest, observations]) {
@@ -1321,8 +1546,10 @@ for (const [index, journey] of participantJourneys.entries()) {
       await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
       const integrated = page.getByRole('region', { name: 'Integrativa', exact: true })
       await expect(integrated.getByText(new RegExp(`2 registros distintos com relação declarada na revisão ${target.node_version}.*2 tipos`))).toBeVisible()
+      await expect(integrated.getByText('Contextos declarados · Estudo, Trabalho', { exact: true })).toBeVisible()
       await integrated.getByText('Métodos e possível origem comum', { exact: true }).click()
       await expect(integrated.getByText('Caderno ou entrevista · 2 registros distintos', { exact: true })).toBeVisible()
+      await expect(integrated.getByText('Registro descritivo · 2', { exact: true })).toBeVisible()
       await expect(integrated.getByText('Independência das fontes ainda não estabelecida.', { exact: false })).toBeVisible()
       await expect(page.getByText('Segunda observação sintética de estudo.', { exact: true })).toHaveCount(0)
       const returnToReport = page.getByRole('link', { name: 'Voltar ao relatório da área' })
@@ -1330,6 +1557,28 @@ for (const [index, journey] of participantJourneys.entries()) {
       const atlasPath = (node: string, view: string) => '/#atlas?' + new URLSearchParams({
         caracteristica: node, perspectiva: view, relatorio: report.scope,
       })
+      const setDigitalDirection = async (direction: 'contraria' | 'relacionada') => {
+        expect((await request.post('/api/personal/evidence', { headers, data: {
+          node_id: journey.node, node_version: target.node_version, source_id: source,
+          method: 'dpe', direction, accepted: true,
+        } })).status()).toBe(204)
+      }
+      await setDigitalDirection('contraria')
+      await page.reload()
+      const discord = integrated.locator('details').filter({
+        has: page.getByText('Registros com direções opostas', { exact: true }),
+      })
+      await discord.getByText('Registros com direções opostas', { exact: true }).click()
+      await expect(discord.getByText('Relação declarada · 1 registro · Caderno ou entrevista · Estudo', { exact: true })).toBeVisible()
+      await expect(discord.getByText('Contrária na opinião do participante · 1 registro · Observação digital · Trabalho', { exact: true })).toBeVisible()
+      await discord.getByRole('link', { name: characteristic.label, exact: true }).click()
+      await expect(page).toHaveURL(atlasPath(journey.node, 'contextual'))
+      await expect(returnToReport).toBeVisible()
+      await setDigitalDirection('relacionada')
+      await page.reload()
+      await perspective.selectOption('integrativa')
+      await expect(integrated.getByText('2 registros distintos com relação declarada', { exact: false }).first()).toBeVisible()
+      await expect(discord).toHaveCount(0)
       await perspective.selectOption('estrutural')
       const operation = 'meta-ajuste-calibracao'
       const structuralLink = page.getByRole('region', { name: 'Estrutural', exact: true })
@@ -1339,12 +1588,51 @@ for (const [index, journey] of participantJourneys.entries()) {
       await expect(returnToReport).toBeVisible()
       await page.reload()
       await expect(perspective).toHaveValue('estrutural')
+      const operationPath = '/api/personal/evidence/' + operation
+      const operationDossier = await (await request.get(operationPath)).json()
+      const operationNode = operationDossier.node
+      expect((await request.post('/api/personal/evidence', { headers, data: {
+        node_id: operation, node_version: operationNode.version, source_id: source, method: 'dpe',
+        direction: 'relacionada', accepted: true,
+      } })).status()).toBe(204)
+      await page.reload()
+      await perspective.selectOption('integrativa')
+      await expect(integrated.getByText('4 vínculos em 3 registros distintos.', { exact: true })).toBeVisible()
+      const planner = page.locator('details').filter({ has: page.getByText('Planejar pelo dossiê', { exact: true }) })
+      await planner.getByText('Planejar pelo dossiê', { exact: true }).click()
+      await planner.getByRole('button', { name: 'Propor etapa' }).click()
+      await expect(planner.getByText('Vínculos vigentes 4 · Registros distintos 3 · Métodos 2 · Contextos informados 2')).toBeVisible()
+      await expect(planner.getByText('O ganho de informação individual permanece indeterminado.')).toBeVisible()
+      const operationLinks = (await (await request.get(operationPath)).json()).links
+      const sharedLink = operationLinks.find(({ node_id, observation }: {
+        node_id: string, observation: { method: string, id: string }
+      }) => node_id === operation && observation.method === 'dpe' && observation.id === source)
+      expect(sharedLink).toBeTruthy()
+      expect((await request.delete('/api/personal/evidence/links/' + sharedLink.id, { headers })).status()).toBe(204)
       await perspective.selectOption('processual')
-      const indicatorLink = page.getByRole('region', { name: 'Processual', exact: true })
-        .getByRole('link', { name: characteristic.label, exact: true })
+      const process = page.getByRole('region', { name: 'Processual', exact: true })
+      const indicatorLink = process.getByRole('link', { name: characteristic.label, exact: true })
+      const indicator = process.getByRole('listitem').filter({
+        has: page.getByRole('link', { name: characteristic.label, exact: true }),
+      })
+      const guide = operationDossier.study.indicators.find(({ id }: { id: string }) => id === journey.node).guide
+      for (const field of ['method', 'context', 'window', 'limitation']) expect(guide[field]).toBeTruthy()
+      const conditions = indicator.getByText('Condições de observação', { exact: true })
+      await expect(indicator.getByText(guide.window, { exact: true })).toBeHidden()
+      await conditions.focus()
+      await conditions.press('Enter')
+      for (const field of ['method', 'context', 'window', 'limitation']) {
+        await expect(indicator.getByText(guide[field], { exact: true })).toBeVisible()
+      }
       await indicatorLink.click()
       await expect(page).toHaveURL(atlasPath(journey.node, 'processual'))
+      await expect(page.getByRole('heading', { level: 3, name: characteristic.label, exact: true })).toBeVisible()
       await expect(perspective).toHaveValue('processual')
+      await perspective.selectOption('estrutural')
+      const structural = page.getByRole('region', { name: 'Estrutural', exact: true })
+      await expect(structural.getByText('Como observar', { exact: true })).toBeVisible()
+      expect(dossier.node.operationalization).toBeTruthy()
+      await expect(structural.getByText(dossier.node.operationalization, { exact: true })).toBeVisible()
       await returnToReport.click()
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
@@ -1380,15 +1668,42 @@ for (const [index, journey] of participantJourneys.entries()) {
       await page.getByRole('link', { name: `Cronologia de ${characteristic.label}`, exact: true }).click()
       const temporal = page.getByRole('region', { name: 'Temporal', exact: true })
       await expect(temporal.getByRole('status')).toHaveText('3 de 3 vínculos exibidos.')
+      await expect(temporal.getByText('Uma entrada salva hoje pode descrever um episódio anterior.', { exact: false })).toBeVisible()
       await expect(temporal.getByText(recordedEdition, { exact: true })).toBeVisible()
+      const protocolOrigin = temporal.getByText(`${journey.protocol} · Método previsto no roteiro Autorreflexão`, { exact: true })
+      await expect(protocolOrigin).toHaveCount(1)
+      const protocol = temporal.getByLabel('Protocolo e edição')
+      await protocol.selectOption({ label: `${journey.protocol} · ${recordedEdition}` })
+      await expect(temporal.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
+      await expect(temporal.getByText('Importação registrada (UTC)', { exact: false })).toHaveCount(0)
+      await protocol.selectOption('ausente')
+      await expect(temporal.getByRole('status')).toHaveText('2 de 3 vínculos exibidos.')
+      await expect(protocolOrigin).toHaveCount(0)
+      await protocol.selectOption('')
       await temporal.getByLabel('Método do registro').selectOption('dpe')
       await expect(temporal.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
+      await expect(temporal.getByText('Importação registrada (UTC)', { exact: false })).toHaveCount(1)
+      await expect(temporal.getByText('Entrada salva (UTC)', { exact: false })).toHaveCount(0)
       await expect(temporal.getByText('Edições registradas indisponíveis', { exact: true })).toBeVisible()
+      await expect(protocolOrigin).toHaveCount(0)
       await temporal.getByLabel('Contexto do registro').selectOption('estudo')
       await expect(temporal.getByText('Sem vínculos para a combinação de filtros.')).toBeVisible()
       await temporal.getByLabel('Método do registro').selectOption('caderno')
       await expect(temporal.getByRole('status')).toHaveText('2 de 3 vínculos exibidos.')
+      await expect(temporal.getByText('Entrada salva (UTC)', { exact: false })).toHaveCount(2)
       await expect(temporal.getByText('Segunda observação sintética de estudo.', { exact: true })).toHaveCount(0)
+      const recordedDay = await temporal.locator('time').first().getAttribute('datetime')
+      expect(recordedDay).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      await temporal.getByLabel('Data final').fill('1900-01-01')
+      await expect(temporal.getByRole('status')).toHaveText('0 de 3 vínculos exibidos.')
+      await temporal.getByLabel('Data inicial').fill(recordedDay!)
+      await expect(temporal.getByRole('alert')).toHaveText('A data inicial deve ser anterior ou igual à data final.')
+      await temporal.getByLabel('Data final').fill(recordedDay!)
+      await expect(temporal.getByRole('alert')).toHaveCount(0)
+      await expect(temporal.locator(`time[datetime="${recordedDay}"]`).first()).toBeVisible()
+      await temporal.getByLabel('Data inicial').fill('')
+      await temporal.getByLabel('Data final').fill('')
+      await expect(temporal.getByRole('status')).toHaveText('2 de 3 vínculos exibidos.')
       expect((await request.delete(entryPath, { headers })).status()).toBe(204)
       await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
       await expect(temporal.getByRole('status')).toHaveText('1 de 2 vínculos exibidos.')
@@ -1397,6 +1712,8 @@ for (const [index, journey] of participantJourneys.entries()) {
       await page.getByRole('link', { name: 'Voltar ao relatório da área' }).click()
       await expect(page.getByRole('heading', { name: 'Relatório HIRS Deep', exact: true })).toBeFocused()
       await expect(page.getByLabel('Área do relatório')).toHaveValue(report.scope)
+      await expect(page.getByText('Entrada salva (UTC)', { exact: false })).toHaveCount(1)
+      await expect(page.getByText('Datas disponíveis nas fontes de', { exact: false })).toBeVisible()
       const after = await request.get('/api/personal/hmaa')
       expect(await after.json()).toMatchObject({ revision, settings })
       expect((await (await request.get(scopedReport)).json()).report.provenance).toHaveLength(2)
@@ -1427,7 +1744,9 @@ for (const [index, journey] of participantJourneys.entries()) {
     await expect(entry.getByText(observation, { exact: false })).toBeVisible()
     await openPage(page, 'Visão geral')
     await expect(page.getByRole('heading', { name: `HIRS ${journey.name}`, exact: true })).toBeVisible()
-    await page.getByRole('heading', { name: 'Evidências recentes' }).locator('..').getByRole('link').first().click()
+    const recentEvidence = page.getByRole('heading', { name: 'Evidências recentes' }).locator('..')
+    await expect(recentEvidence.getByText('Entrada salva (UTC)', { exact: false })).toBeVisible()
+    await recentEvidence.getByRole('link').first().click()
     await expect(page.getByRole('combobox', { name: 'Característica', exact: true })).toHaveValue(journey.node)
     await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
     await expect(page.getByText('Grafo científico da característica', { exact: true })).toBeVisible()
@@ -1542,6 +1861,62 @@ test('mantém o painel à vista e oferece navegação compacta com teclado', asy
   await visit(page, 'Human Identity Atlas')
   await page.getByRole('button', { name: 'Expandir menu lateral' }).click()
   await expect(page.getByRole('button', { name: 'Recolher menu lateral' })).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('sinal visual único distingue acionamento precoce, resposta e omissão no Atlas', async ({ page, request, baseURL }) => {
+  test.setTimeout(45_000)
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#avaliacoes-modulares')
+  await page.getByLabel('Perfil de profundidade').selectOption('2')
+  await page.getByLabel('Foco do planejamento').selectOption('chc21-gt')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: 'Iniciar Responder a um sinal visual único' }).click()
+  const first = page.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await first.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await first.getByRole('checkbox').check()
+  await first.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await first.getByRole('button', { name: 'Interromper tentativa' }).click()
+  await first.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  const resumed = await openSavedMemoryWithControlledClock(page)
+  const experiment = resumed.getByRole('group', { name: 'Tarefa visual original', exact: true })
+  await expect(experiment.getByText(/0 de 8 tentativas.*1 interrupção/)).toBeVisible()
+  await experiment.getByRole('checkbox').check()
+  const start = experiment.getByRole('button', { name: 'Iniciar tentativa' })
+  const respond = experiment.getByRole('button', { name: 'Responder ao sinal' })
+  await start.click()
+  await respond.click()
+  await expect(experiment.getByText(/1 de 8 tentativas/)).toBeVisible()
+  await start.click()
+  await resumed.clock.runFor(3_700)
+  await expect(experiment.getByText(/2 de 8 tentativas/)).toBeVisible()
+  for (let index = 2; index < 8; index += 1) {
+    await start.click()
+    await resumed.clock.runFor(1_650)
+    await expect(experiment.getByText('Sinal', { exact: true })).toBeVisible()
+    await respond.click()
+  }
+  await resumed.clock.resume()
+  await experiment.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await experiment.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(experiment).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  expect(entry.experiment.summary).toMatchObject({ trials: 8, exact: 6, early: 1, omissions: 1 })
+  expect(entry.experiment.draft.interruptions).toBe(1)
+  expect(entry.experiment.draft.block.trials[0]).toMatchObject({ onset_ms: null, frame_ms: null })
+  expect(entry.experiment.draft.block.trials[1]).toMatchObject({ input: null })
+  await resumed.goto('/#atlas?caracteristica=hirs162-sinal-unico-acionamento-e-tempo&perspectiva=comportamental')
+  await resumed.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  await expect(resumed.getByRole('region', { name: 'Comportamental' }).getByText(/Experimento original/)).toBeVisible()
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
 })
 
 test('salva, retoma e vincula ao Atlas a classificação da figura composta', async ({ page, request, baseURL }) => {
@@ -1842,9 +2217,28 @@ test('pista espacial precede o alvo e o rascunho mantém a escolha original', as
   await page.getByRole('button', { name: /Iniciar Localizar um alvo após uma pista espacial/ }).click()
   const task = page.getByRole('group', { name: 'Orientação original por pista espacial' })
   await task.getByLabel('Contexto da tarefa').selectOption('estudo')
-  await expect(task.getByRole('button', { name: 'Iniciar tentativa' })).toBeDisabled()
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await expect(start).toBeDisabled()
   await task.getByRole('checkbox').check()
-  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await page.evaluate((step) => {
+    const original = window.setTimeout.bind(window)
+    Object.defineProperty(window, 'setTimeout', {
+      configurable: true,
+      writable: true,
+      value: (callback: TimerHandler, delay?: number, ...args: unknown[]) => {
+        if (delay === step) {
+          window.setTimeout = original
+          return original(callback, step + 1000, ...args)
+        }
+        return original(callback, delay, ...args)
+      },
+    })
+  }, stimuli.pista_espacial.preview_step_ms as number)
+  await start.click()
+  await expect(task.getByText('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')).toBeVisible()
+  await expect(task.getByText(/0 de 16 tentativas/)).toBeVisible()
+  await expect(task.getByRole('button', { name: 'Sim, à esquerda' })).toHaveCount(0)
+  await start.click()
   await expect(task.locator('.cognitive-cue[role=status]')).toHaveText(cue)
   await expect(task.getByRole('button', { name: 'Sim, à esquerda' })).toHaveCount(0)
   await expect(task.locator('.cognitive-cue')).toHaveText(display)
@@ -1857,7 +2251,11 @@ test('pista espacial precede o alvo e o rascunho mantém a escolha original', as
   expect(lines).toBe(1)
   await task.getByRole('button', { name: 'Sim, à esquerda' }).click()
   await task.getByRole('button', { name: 'Média', exact: true }).click()
+  const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
   await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  expect((await saved).postDataJSON().observation.interruption_events)
+    .toEqual([expect.objectContaining({ reason: 'temporizacao_irregular' })])
   await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
   await page.getByRole('button', { name: 'Pausar investigação' }).click()
   await page.reload()
@@ -1957,6 +2355,52 @@ test('integração visual apresenta os quadros antes da resposta e retoma o rasc
   await page.reload()
   await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
   await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
+test('relata quando a resposta distingue duas regras na pesquisa sintética', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  const endpoint = '/api/personal/hmaa'
+  const scope = 'miyake-funcoes'
+  const { revision, settings } = await (await request.get(endpoint)).json()
+  expect((await request.post(endpoint, {
+    headers, data: { revision, settings: { ...settings, level: 4, focus: scope, minutes: 60 } },
+  })).status()).toBe(204)
+  const operate = async (data: object) => {
+    expect((await request.post(endpoint + '/operate', { headers, data })).status()).toBe(204)
+  }
+  await operate({ revision: revision + 1, action: 'iniciar', scope, activity: 'responder_com_regra_variavel' })
+  const expectedAnswers = [true, false, true, false, false, true, false, true, true, false, true, false]
+  const trials = expectedAnswers.map((expected, index) => {
+    const response = index === 10 ? null : index === 4 ? !expected : expected
+    return { signal_present: expected, response, onset_ms: 650, frame_ms: 16,
+      response_ms: response === null ? null : 900, input: response === null ? null : 'toque', confidence: null }
+  })
+  await operate({ revision: revision + 2, action: 'salvar_experimento', context: 'estudo', accepted: true,
+    observation: { device: 'celular', duration_ms: 18000, interruptions: 0, block: { kind: 'troca_regra', trials } } })
+  await operate({ revision: revision + 3, action: 'concluir_roteiro', accepted: true })
+  await page.goto('/#historico')
+  await page.getByText(/^Responder com regras numéricas que mudam · /).click()
+  await expect(page.getByText('Trocas em que as duas regras dariam a mesma resposta 2.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Apenas regra atual 1 · Apenas regra anterior 1 · Omissões 1.', { exact: false })).toBeVisible()
+  const exported = await (await request.get('/api/export')).json()
+  expect(exported.personal_research.entries[0].experiment.summary.rule_switch).toEqual({
+    same_expected_answer: 2, current_only: 1, prior_only: 1, omitted_when_distinct: 1,
+  })
+  const dossier = await (await request.get('/api/personal/evidence/hirs173-compatibilidade-com-regra-depois-da-troca')).json()
+  expect(dossier.atlas_evidence.observations).toEqual([])
+  for (const [indicator, field] of [
+    ['hirs189-resposta-de-acordo-apenas-com-regra-atual', 'summary.rule_switch.current_only'],
+    ['hirs189-resposta-de-acordo-apenas-com-regra-anterior', 'summary.rule_switch.prior_only'],
+  ]) {
+    const secondary = await (await request.get('/api/personal/evidence/' + indicator)).json()
+    const protocol = secondary.study.protocols.find(({ id }: { id: string }) => id === 'responder_com_regra_variavel')
+    expect(protocol?.matched_outputs).toEqual([expect.objectContaining({ indicator, field, revision: 1 })])
+    expect(secondary.atlas_evidence.observations).toEqual([])
+  }
 })
 
 test('atribuição de fonte oculta a origem antes da escolha e preserva o rascunho', async ({ page, request, baseURL }) => {
@@ -2327,11 +2771,33 @@ test('revela a regra depois da sequência espacial e conserva seleções parciai
   await task.getByLabel('Contexto da tarefa').selectOption('estudo')
   await expect(start).toBeDisabled()
   await task.getByRole('checkbox').check()
+  const capture = await task.evaluateHandle((element) => {
+    const phases: string[] = []
+    const observer = new MutationObserver(() => {
+      const grid = element.querySelector('.cognitive-grid')
+      const instruction = grid?.previousElementSibling?.textContent?.trim()
+      if (!instruction) return
+      const position = grid?.querySelector('[aria-label^="Posição apresentada "]')?.getAttribute('aria-label')
+      const phase = position ? `${instruction} ${position}` : instruction
+      if (phases.at(-1) !== phase) phases.push(phase)
+    })
+    observer.observe(element, { childList: true, subtree: true, attributes: true, characterData: true })
+    return { phases, observer }
+  })
   await start.click()
-  await expect(task.locator('[aria-label="Posição apresentada 1"]')).toBeVisible()
-  await expect(direct).toHaveCount(0)
-  await expect(task.getByText('Aguarde a regra.', { exact: true })).toBeVisible()
   await expect(direct).toBeVisible()
+  const phases = await capture.evaluate(({ phases, observer }) => {
+    observer.disconnect()
+    return phases
+  })
+  await capture.dispose()
+  expect(phases).toEqual([
+    'Observe as posições. Posição apresentada 1',
+    'Observe as posições. Posição apresentada 6',
+    'Observe as posições. Posição apresentada 5',
+    'Aguarde a regra.',
+    'Na ordem em que apareceram.',
+  ])
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   await task.getByRole('button', { name: 'Posição 1', exact: true }).click()
   await expect(task.getByRole('button', { name: 'Posição 1', exact: true })).toBeDisabled()
@@ -2387,4 +2853,699 @@ test('a previsão guarda a escolha antes de exibir o retorno da caixa', async ({
   await page.reload()
   await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
   await expect(task.getByText('Na tentativa anterior apareceu um círculo.')).toBeVisible()
+})
+
+test('um julgamento condicional guarda resposta e condição em 320 px', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=wason-condicional&protocolo=contraexemplo_condicional&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Julgar contraexemplos em regras fictícias/ }).click()
+  const task = page.getByRole('group', { name: 'Julgue cada caso com base na regra e nos dois fatos exibidos.' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText(/Esta pasta não tem selo de revisão/)).toBeVisible()
+  const widths = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }))
+  expect(widths.page).toBeLessThanOrEqual(widths.viewport)
+  await task.getByRole('button', { name: 'Não contradiz', exact: true }).click()
+  await task.getByRole('button', { name: 'Alta', exact: true }).click()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText(/Este cartão tem marca de verificação e não está na caixa laranja/)).toBeVisible()
+  await task.getByRole('button', { name: 'Contradiz', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const save = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/api/personal/hmaa/operate')
+    && request.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await save).postDataJSON().observation.block
+  expect(block.kind).toBe('contraexemplo_condicional')
+  expect(block.trials).toHaveLength(2)
+  expect(block.trials[0]).toMatchObject({ signal_present: false, response: false, confidence: 3 })
+  expect(block.trials[1]).toMatchObject({ signal_present: true, response: true, confidence: null })
+  expect(block.trials[0].response_ms).toBeGreaterThan(block.trials[0].onset_ms)
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
+  const persisted = await request.get('/api/personal/hmaa?scope=wason-condicional')
+  expect(persisted.status()).toBe(200)
+  const assessment = await persisted.json()
+  expect(JSON.parse(assessment.running.draft.answers.observacao_experimental).block).toEqual(block)
+})
+
+test('pistas de direção conservam o formato e a escolha no rascunho', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc-processos-sociais&protocolo=direcao_olhar_esquematico&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Indicar o lado sugerido por uma pista visual/ }).click()
+  const task = page.getByRole('group', { name: 'Escolha o lado indicado na sua tela.', exact: false })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  const consent = task.getByRole('checkbox')
+  await expect(consent).toHaveAccessibleDescription(/declaração de confiança é facultativa/)
+  await expect(consent).toHaveAccessibleDescription(/método de entrada quando disponível e interrupções/)
+  await consent.check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  const cue = task.getByRole('img', { name: 'Pista visual de direção' })
+  await expect(cue).toHaveAttribute('data-cue', 'olhar')
+  await expect(cue).toHaveAttribute('data-side', 'esquerda')
+  await expect(cue.locator('.direction-eye')).toHaveCount(2)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await task.getByRole('button', { name: 'À esquerda', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(cue).toHaveAttribute('data-cue', 'marcador')
+  await expect(cue).toHaveAttribute('data-side', 'direita')
+  await expect(cue.getByText('→', { exact: true })).toBeVisible()
+  await task.getByRole('button', { name: 'À direita', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
+  const stored = await request.get('/api/personal/hmaa?scope=rdoc-processos-sociais')
+  expect(stored.status()).toBe(200)
+  const assessment = await stored.json()
+  const block = JSON.parse(assessment.running.draft.answers.observacao_experimental).block
+  expect(block.kind).toBe('direcao_olhar_esquematico')
+  expect(block.trials).toHaveLength(2)
+  expect(block.trials[0]).toMatchObject({ signal_present: false, response: false, confidence: null })
+  expect(block.trials[1]).toMatchObject({ signal_present: true, response: true, confidence: null })
+})
+
+test('separa registro e explicação e retoma a tarefa em 320 px', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=schraw-moshman-formas-teoria&protocolo=classificacao_dado_e_explicacao&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Distinguir um registro de uma explicação proposta/ }).click()
+  const task = page.getByRole('group', { name: /Registro descreve algo anotado na situação/ })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText(/o resumo inicial tinha três tópicos/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
+  await task.getByRole('button', { name: 'Registro da situação', exact: true }).click()
+  await task.getByRole('button', { name: 'Alta', exact: true }).click()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText(/os nomes parecidos competirem entre si/)).toBeVisible()
+  await task.getByRole('button', { name: 'Explicação proposta', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const save = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/api/personal/hmaa/operate')
+    && request.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await save).postDataJSON().observation.block
+  expect(block.kind).toBe('classificacao_dado_e_explicacao')
+  expect(block.trials).toHaveLength(2)
+  expect(block.trials[0]).toMatchObject({ response: false, confidence: 3 })
+  expect(block.trials[1]).toMatchObject({ response: true, confidence: null })
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
+})
+
+for (const design of [
+  {
+    id: 'comparar_padroes_pareados',
+    scope: 'chc21-gs',
+    title: 'Comparar dois padrões visuais apresentados juntos',
+    legend: 'Compare os dois padrões ao mesmo tempo.',
+    option: 'Iguais',
+  },
+  {
+    id: 'detectar_alvo_com_distrator',
+    scope: 'chc21-gwm',
+    title: 'Identificar um alvo com e sem um elemento irrelevante',
+    legend: 'Indique se encontrou o triângulo.',
+    option: 'Triângulo presente',
+  },
+]) {
+  test(`apresenta e retoma o contraste visual ${design.id} em 320 px`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    expect((await request.post('/api/personal/profile', {
+      headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+    })).status()).toBe(204)
+    await page.setViewportSize({ width: 320, height: 740 })
+    const path = new URLSearchParams({ escopo: design.scope, protocolo: design.id, preparar: '1' })
+    await page.goto('/#avaliacoes-modulares?' + path)
+    await page.getByLabel('Perfil de profundidade').selectOption('3')
+    await page.getByLabel('Tempo diário em minutos').fill('60')
+    await page.getByRole('button', { name: /Salvar configuração/ }).click()
+    await page.getByRole('button', { name: `Iniciar ${design.title} em `, exact: false }).click()
+    const task = page.getByRole('group', { name: design.legend, exact: true })
+    await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+    await task.getByRole('checkbox').check()
+    await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+    if (design.id === 'comparar_padroes_pareados') {
+      await expect(task.getByRole('group', { name: 'Dois padrões simultâneos' }).locator('p')).toHaveText(['○ △ □', '○ △ □'])
+    } else {
+      await expect(task.getByRole('img', { name: 'Conjunto para busca visual' }).locator('span')).toHaveText(['△', '○', '○', '○', '○', '○'])
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy()
+    await task.getByRole('button', { name: design.option, exact: true }).click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+    const saving = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/api/personal/hmaa/operate')
+      && request.postDataJSON().action === 'salvar_experimento')
+    await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+    const block = (await saving).postDataJSON().observation.block
+    expect(block.kind).toBe(design.id)
+    expect(block.trials).toHaveLength(1)
+    expect(block.trials[0]).toMatchObject({ response: true, confidence: null })
+    await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+    await page.reload()
+    await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+  })
+}
+
+test('a primeira série de detecção guarda tentativa e mantém o total na retomada', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc21-atencao&protocolo=detectar_alvo_em_duas_series&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Detectar um alvo em duas séries curtas/ }).click()
+  const task = page.getByRole('group', { name: 'Detecção de alvo em duas séries curtas', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  await expect(task.getByText('Primeira série', { exact: true })).toBeVisible()
+  await expect(task.getByText('○', { exact: true })).toBeVisible()
+  await task.getByRole('button', { name: 'Alvo presente', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saving = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/api/personal/hmaa/operate')
+    && request.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('detectar_alvo_em_duas_series')
+  expect(block.trials).toHaveLength(1)
+  expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 16 tentativas/)).toBeVisible()
+})
+
+test('reconhecimento com duas exposições separa intervalos e retoma o rascunho', async ({ page, request, baseURL }) => {
+  const { reconhecer_arranjo_apos_exposicoes: fixture } = JSON.parse(await readFile(
+    new URL('../../catalog/hmaa-binary-stimuli.json', import.meta.url), 'utf8'))
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc20-memoria-declarativa&protocolo=reconhecer_arranjo_apos_exposicoes&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Reconhecer arranjos após exposições breves/ }).click()
+  const task = page.getByRole('group', { name: fixture.legend, exact: true })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const preview = task.locator('.cognitive-cue[role=status]')
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  for (const trial of fixture.trials.slice(0, 2)) {
+    await start.click()
+    for (const screen of trial.preview) await expect(preview).toHaveText(screen)
+    await expect(task.locator('.cognitive-cue:not([role=status])')).toHaveText(trial.display)
+    await task.getByRole('button', { name: trial.expected ? 'Apareceu' : 'Não apareceu', exact: true }).click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  }
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('reconhecer_arranjo_apos_exposicoes')
+  expect(block.trials.map((trial: { response: boolean }) => trial.response)).toEqual([true, false])
+  for (const trial of block.trials) {
+    expect(trial.preview_ms).toBeGreaterThanOrEqual(2600)
+    expect(trial.onset_ms - trial.preview_ms).toBeGreaterThanOrEqual(700)
+  }
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await expect(task.getByText(/2 de 8 tentativas/)).toBeVisible()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  await expect(task.getByRole('button', { name: 'Concluir experimento salvo' })).toBeDisabled()
+})
+
+test('localização visual conserva duas linhas e salva a escolha em tela estreita', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc-percepcao-modalidades&protocolo=localizar_alvo_em_duas_linhas&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Localizar um triângulo em duas linhas/ }).click()
+  const task = page.getByRole('group', { name: 'Localização original em duas linhas', exact: true })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  const lines = task.getByRole('group', { name: 'Linhas de localização' }).locator('.cognitive-cue')
+  await expect(lines).toHaveText(['△ ○', '◇ □'])
+  const boxes = await lines.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().toJSON()))
+  expect(boxes[0].bottom).toBeLessThanOrEqual(boxes[1].top)
+  expect(boxes.every((box) => box.left >= 0 && box.right <= 320)).toBe(true)
+  await task.getByRole('button', { name: 'Linha de cima', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('localizar_alvo_em_duas_linhas')
+  expect(block.trials).toHaveLength(1)
+  expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 8 tentativas/)).toBeVisible()
+})
+
+for (const audio of [
+  { protocol: 'classificar_contorno_sonoro', title: 'Comparar a altura de dois tons',
+    legend: 'Classificação original de dois tons', answer: 'Mais agudo', expected: true },
+  { protocol: 'comparar_se_a_altura_sonora_mudou', title: 'Distinguir tons de altura igual ou diferente',
+    legend: 'Comparação original de igualdade de altura', answer: 'Mesma altura', expected: false },
+  { protocol: 'comparar_direcao_com_final_pareado', title: 'Comparar se o segundo tom subiu ou desceu',
+    legend: 'Direção de altura com tons finais pareados', answer: 'Mais agudo', expected: true, trials: 16 },
+]) {
+  test(`comparação sonora ${audio.protocol} mantém rascunho e interrupção`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    expect((await request.post('/api/personal/profile', {
+      headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+    })).status()).toBe(204)
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.goto(`/#avaliacoes-modulares?escopo=rdoc-percepcao-modalidades&protocolo=${audio.protocol}&preparar=1`)
+    await page.getByLabel('Perfil de profundidade').selectOption('3')
+    await page.getByLabel('Tempo diário em minutos').fill('60')
+    await page.getByRole('button', { name: /Salvar configuração/ }).click()
+    await page.getByRole('button', { name: `Iniciar ${audio.title}` }).click()
+    const task = page.getByRole('group', { name: audio.legend, exact: true })
+    const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+    const answer = task.getByRole('button', { name: audio.answer, exact: true })
+    await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+    await expect(start).toBeDisabled()
+    await task.getByRole('checkbox').check()
+    await start.click()
+    await expect(answer).not.toBeVisible()
+    await answer.click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+    const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+      && call.postDataJSON().action === 'salvar_experimento')
+    await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+    const block = (await saving).postDataJSON().observation.block
+    expect(block.kind).toBe(audio.protocol)
+    expect(block.trials).toHaveLength(1)
+    const trial = block.trials[0]
+    expect(trial).toMatchObject({ signal_present: audio.expected, response: audio.expected, confidence: null })
+    expect(trial.preview_ms).toBeGreaterThanOrEqual(600)
+    expect(trial.onset_ms - trial.preview_ms).toBeGreaterThanOrEqual(500)
+    await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+    await page.evaluate(() => {
+      Object.defineProperty(window, 'AudioContext', {
+        configurable: true,
+        value: class UnavailableAudioContext {
+          constructor() { throw new Error('Áudio sintético indisponível') }
+        },
+      })
+    })
+    await start.click()
+    await expect(task.getByRole('status')).toContainText('Áudio indisponível para esta tentativa.')
+    const savedTrials = `1 de ${audio.trials ?? 8} tentativas`
+    await expect(task.getByText(`${savedTrials} registradas`, { exact: false })).toBeVisible()
+    await page.reload()
+    await expect(task.getByText(savedTrials, { exact: false })).toBeVisible()
+  })
+}
+
+test('previsão em três trechos revela o resultado depois da escolha', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc-valencia-positiva&protocolo=prever_simbolos_em_tres_trechos&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Prever símbolos ao longo de três trechos/ }).click()
+  const task = page.getByRole('group', { name: 'Previsão original em três trechos' })
+  const feedback = task.getByText('Na tentativa anterior apareceu um círculo.', { exact: true })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(feedback).toHaveCount(0)
+  await task.getByRole('button', { name: 'Quadrado', exact: true }).click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  await expect(feedback).toBeVisible()
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('prever_simbolos_em_tres_trechos')
+  expect(block.trials).toHaveLength(1)
+  expect(block.trials[0]).toMatchObject({ signal_present: true, response: false, confidence: null })
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 24 tentativas/)).toBeVisible()
+  await expect(feedback).toBeVisible()
+})
+
+test('comparação de formas só abre resposta após a sequência e retoma o registro', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=rdoc20-memoria-trabalho&protocolo=conferir_ordem_de_formas&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Comparar ordem de formas/ }).click()
+  const task = page.getByRole('group', { name: 'Comparação original da ordem de formas' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const affirm = task.getByRole('button', { name: 'Mesmas formas e ordem', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await start.click()
+  await expect(affirm).toHaveCount(0)
+  await affirm.click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const block = (await saving).postDataJSON().observation.block
+  expect(block.kind).toBe('conferir_ordem_de_formas')
+  expect(block.trials).toHaveLength(1)
+  expect(block.trials[0]).toMatchObject({ signal_present: true, response: true, confidence: null })
+  expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(1400)
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
+})
+
+test('busca no Atlas amplia resultados do catálogo sem consultar registros pessoais', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  const dossierCalls: string[] = []
+  page.on('request', (call) => {
+    const path = new URL(call.url()).pathname
+    if (path.startsWith('/api/personal/evidence/')) dossierCalls.push(path)
+  })
+  await page.goto('/#atlas')
+  const select = page.getByRole('combobox', { name: 'Característica', exact: true })
+  const search = page.getByLabel('Buscar característica ou identificador')
+  const more = page.getByRole('button', { name: 'Mostrar mais resultados da busca' })
+  await expect(select.locator('option')).toHaveCount(31)
+  await expect(page.getByText(/^30 de \d+ resultados da busca no catálogo\.$/)).toBeVisible()
+  await more.click()
+  await expect(select.locator('option')).toHaveCount(61)
+  await expect(page.getByText(/^60 de \d+ resultados da busca no catálogo\.$/)).toBeVisible()
+  await search.fill('hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes')
+  await expect(select.locator('option')).toHaveCount(2)
+  await expect(more).toHaveCount(0)
+  await search.fill('nenhuma correspondência xj19zz')
+  await expect(page.getByText('Nenhum resultado no catálogo.')).toBeVisible()
+  await expect(select.locator('option')).toHaveCount(1)
+  expect(dossierCalls).toEqual([])
+})
+
+for (const experimental of [
+  {
+    scope: 'piaac-c2-numeracia', kind: 'comparar_medidas_de_regua',
+    title: 'Comparar o comprimento de uma régua', legend: 'Comparação original de medidas',
+    choice: 'Cabe no espaço', expected: true, preview: null, presented: 'Régua 129 cm · espaço 200 cm',
+  },
+  {
+    scope: 'piaac-c2-metacognicao', kind: 'julgar_rota_apos_aviso',
+    title: 'Julgar se a rota do plano', legend: 'Julgamento original após aviso de rota',
+    choice: 'A rota do plano está aberta', expected: true, preview: 'Plano pela rota A · inicialmente aberta',
+    presented: 'Aviso · rota B fechada',
+  },
+  {
+    scope: 'piaac-c2-numeracia', kind: 'comparar_frequencia_por_condicao',
+    title: 'Comparar maiorias quando muda', legend: 'Comparação original de maiorias condicionais',
+    choice: 'Sim, há maioria', expected: true, preview: null,
+    presented: 'Entre os círculos, a maioria das peças tem marca?',
+  },
+  {
+    scope: 'piaac-c2-leitura', kind: 'detectar_conflito_entre_avisos',
+    title: 'Verificar conflito de horário', legend: 'Comparação original de dois avisos',
+    choice: 'Os avisos não entram em conflito', expected: false, preview: null,
+    presented: 'Os dois avisos entram em conflito sobre o horário de abertura do mesmo dia?',
+  },
+  {
+    scope: 'rdoc20-memoria-trabalho', kind: 'identificar_ultimo_simbolo_de_um_grupo',
+    title: 'Identificar o último símbolo de cada grupo', legend: 'Atualização original em dois grupos',
+    choice: 'Foi a última desse grupo', expected: true, preview: 'Grupo A · círculo', minimumPreview: 3300,
+    presented: 'Grupo A · quadrado',
+  },
+  {
+    scope: 'piaac-c2-leitura', kind: 'escolher_documento_que_contem_um_dado',
+    title: 'Escolher o documento que contém uma informação', legend: 'Localização original de informação em dois documentos',
+    choice: 'Documento A', expected: true, preview: null,
+    presented: 'Qual documento informa o campo “Data de revisão”?',
+  },
+  {
+    scope: 'piaac-c2-problema', kind: 'verificar_meta_com_acoes_limitadas',
+    title: 'Verificar se uma meta pode ser alcançada', legend: 'Planejamento original com ações limitadas',
+    choice: 'A meta é possível', expected: true, preview: null,
+    presented: 'É possível atingir exatamente as duas metas com esse limite?',
+  },
+]) {
+  test(`coleta uma tentativa do protocolo original ${experimental.kind} em 320 px`, async ({ page, request, baseURL }) => {
+    const headers = { Origin: baseURL! }
+    expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+    expect((await request.post('/api/personal/profile', {
+      headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+    })).status()).toBe(204)
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.goto('/#avaliacoes-modulares?' + new URLSearchParams({
+      escopo: experimental.scope, protocolo: experimental.kind, preparar: '1',
+    }))
+    await page.getByLabel('Perfil de profundidade').selectOption('3')
+    await page.getByLabel('Tempo diário em minutos').fill('60')
+    await page.getByRole('button', { name: /Salvar configuração/ }).click()
+    await page.getByRole('button', { name: new RegExp('Iniciar ' + experimental.title) }).click()
+    const task = page.getByRole('group', { name: experimental.legend })
+    const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+    const answer = task.getByRole('button', { name: experimental.choice, exact: true })
+    await task.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+    await expect(start).toBeDisabled()
+    await task.getByRole('checkbox').check()
+    await start.click()
+    if (experimental.preview) {
+      await expect(task.getByText(experimental.preview, { exact: true })).toBeVisible()
+      await expect(answer).toHaveCount(0)
+    }
+    await expect(task.getByText(experimental.presented, { exact: true })).toBeVisible()
+    if (experimental.kind === 'comparar_frequencia_por_condicao') {
+      await expect(task.getByRole('table', { name: 'Contagem de peças' })).toBeVisible()
+    }
+    if (experimental.kind === 'detectar_conflito_entre_avisos') {
+      await expect(task.getByText('Abertura na segunda-feira às 9h.', { exact: true })).toHaveCount(2)
+    }
+    expect(await page.locator('body').evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(320)
+    await answer.click()
+    await task.getByRole('button', { name: 'Prefiro pular' }).click()
+    const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+      && call.postDataJSON().action === 'salvar_experimento')
+    await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+    const block = (await saved).postDataJSON().observation.block
+    expect(block.kind).toBe(experimental.kind)
+    expect(block.trials).toHaveLength(1)
+    expect(block.trials[0]).toMatchObject({ signal_present: experimental.expected, response: experimental.expected, confidence: null })
+    if (experimental.preview) expect(block.trials[0].preview_ms).toBeGreaterThanOrEqual(experimental.minimumPreview ?? 2100)
+    await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+    await page.reload()
+    await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
+  })
+}
+
+test('compara janelas do navegador e registra desvios como interrupção', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/#avaliacoes-modulares?escopo=grondin2010-percepcao-temporal&protocolo=comparar_duracao_de_formas&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  await page.getByRole('button', { name: /Iniciar Comparar a duração de duas formas/ }).click()
+  const task = page.getByRole('group', { name: 'Comparação original de duração visual' })
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  const first = task.getByRole('button', { name: 'A primeira forma', exact: true })
+  await task.getByLabel('Contexto da tarefa').selectOption('cotidiano')
+  await expect(start).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await page.evaluate(() => {
+    const original = window.setTimeout.bind(window)
+    Object.defineProperty(window, 'setTimeout', {
+      configurable: true,
+      writable: true,
+      value: (callback: TimerHandler, delay?: number, ...args: unknown[]) => {
+        if (delay === 800) {
+          window.setTimeout = original
+          return original(callback, 1100, ...args)
+        }
+        return original(callback, delay, ...args)
+      },
+    })
+  })
+  await start.click()
+  await expect(task.getByText('O intervalo do navegador saiu da faixa desta tarefa. Você pode tentar novamente.')).toBeVisible()
+  await expect(first).toHaveCount(0)
+  await expect(task.getByText(/0 de 12 tentativas registradas/)).toBeVisible()
+  await start.click()
+  await first.click()
+  await task.getByRole('button', { name: 'Prefiro pular' }).click()
+  const saved = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
+    && call.postDataJSON().action === 'salvar_experimento')
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  const observation = (await saved).postDataJSON().observation
+  expect(observation.interruption_events).toEqual([expect.objectContaining({ reason: 'temporizacao_irregular' })])
+  expect(observation.block.trials).toHaveLength(1)
+  const record = observation.block.trials[0]
+  expect(record).toMatchObject({ signal_present: true, response: true, confidence: null })
+  expect(record.preview_slots_ms).toHaveLength(2)
+  expect(Math.abs(record.preview_slots_ms[0] - 800)).toBeLessThanOrEqual(120)
+  expect(Math.abs(record.preview_slots_ms[1] - 520)).toBeLessThanOrEqual(120)
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  await page.reload()
+  await expect(task.getByText(/1 de 12 tentativas registradas/)).toBeVisible()
+})
+
+test('carrega os estímulos ao abrir a atividade e isola falha sem interromper o plano', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  let attempts = 0
+  await page.route('**/assets/cognitive-activity-*.js', (route) => {
+    attempts += 1
+    return route.abort()
+  })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  expect(attempts).toBe(0)
+  await page.goto('/#avaliacoes-modulares?escopo=baddeley-manutencao-verbal&protocolo=reconstituir_ordem_palavras&preparar=1')
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Tempo diário em minutos').fill('60')
+  await page.getByRole('button', { name: /Salvar configuração/ }).click()
+  const start = page.getByRole('button', { name: /Iniciar Recuperar três palavras em ordem/ })
+  await expect(start).toBeVisible()
+  expect(attempts).toBe(0)
+  await start.click()
+  const failure = page.getByRole('alert').filter({ hasText: 'Não foi possível carregar o experimento.' })
+  await expect(failure).toBeVisible()
+  expect(attempts).toBeGreaterThan(0)
+  await expect(page.getByRole('heading', { name: /Em andamento · Recuperar três palavras/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await expect(page.getByRole('button', { name: 'Retomar investigação' })).toBeVisible()
+  await openPage(page, 'Visão geral')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  await expect(failure).toHaveCount(0)
+})
+
+test('distingue lacunas investigáveis de conceitos sem indicador no Atlas', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  await page.goto('/#atlas')
+  const filter = page.getByLabel('Filtrar cobertura')
+  const search = page.getByLabel('Buscar característica ou identificador')
+  const results = page.getByRole('combobox', { name: 'Característica', exact: true })
+  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
+  await filter.selectOption('lacunas-indicadores')
+  await search.fill('obo-mf-0000055')
+  await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(1)
+  await search.fill('obo-mf-0000069')
+  await expect(results.locator('option[value="obo-mf-0000069"]')).toHaveCount(0)
+  await filter.selectOption('lacunas')
+  await expect(results.locator('option[value="obo-mf-0000069"]')).toHaveCount(1)
+  const source = 'd0dd1ab3-5bf8-4f87-a486-1b02db401685'
+  expect((await request.post('/api/dpe/import', { headers, data: {
+    id: source, channel: 'texto_colado', context: 'cotidiano', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação fictícia de odor leve em uma atividade habitual.' },
+  } })).status()).toBe(201)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'hirs140-odor-percebido-e-fonte-na-rotina', node_version: 1, source_id: source,
+    method: 'dpe', direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+  await page.getByRole('button', { name: 'Atualizar cobertura' }).click()
+  await filter.selectOption('lacunas-indicadores')
+  await search.fill('obo-mf-0000055')
+  await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(0)
+  await expect(page.getByText('Nenhum resultado no catálogo.')).toBeVisible()
+  expect((await request.delete('/api/dpe/sources/' + source, { headers })).status()).toBe(204)
+  await page.getByRole('button', { name: 'Atualizar cobertura' }).click()
+  await expect(results.locator('option[value="obo-mf-0000055"]')).toHaveCount(1)
+})
+
+test('visão geral distingue consulta em curso, indisponibilidade e ausência de vínculos', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', {
+    headers, data: { alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0' },
+  })).status()).toBe(204)
+  const endpoint = '**/api/personal/evidence/coverage'
+  let release = () => {}
+  const responseGate = new Promise<void>((resolve) => { release = resolve })
+  await page.route(endpoint, async (route) => {
+    await responseGate
+    await route.fulfill({ status: 503, json: { error: 'Consulta sintética indisponível.' } })
+  })
+  const recent = page.getByRole('heading', { name: 'Evidências recentes' }).locator('..')
+  const empty = recent.getByText('Ainda não há vínculos à revisão atual do Atlas.')
+  try {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    await expect(recent.getByRole('status')).toHaveText('Consultando vínculos no Atlas…')
+    await expect(empty).toHaveCount(0)
+  } finally {
+    release()
+  }
+  await expect(recent.getByRole('status')).toHaveText('A consulta aos vínculos de evidência está indisponível.')
+  await expect(empty).toHaveCount(0)
+  await page.unroute(endpoint)
+  await page.reload()
+  await expect(empty).toBeVisible()
+  await expect(recent.getByRole('status')).toHaveCount(0)
 })

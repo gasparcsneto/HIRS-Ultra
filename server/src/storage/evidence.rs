@@ -71,6 +71,8 @@ pub(super) struct Observation {
     evidence: String,
     #[serde(skip)]
     pub(super) saved_versions: SavedProtocolVersions,
+    #[serde(skip)]
+    saved_experiment: bool,
 }
 
 #[derive(Clone, Default, Serialize)]
@@ -80,6 +82,31 @@ pub(super) struct SavedProtocolVersions {
 }
 
 impl Observation {
+    pub(super) fn result_kind(&self) -> &'static str {
+        match self.method.as_str() {
+            "avaliacao_externa" => "resultado_externo_declarado",
+            "caderno"
+                if self.saved_experiment
+                    || self.recorded_activity().is_some_and(|activity| {
+                        activity.eligibility == "experimento_original_descritivo"
+                    }) =>
+            {
+                "experimento_original"
+            }
+            _ => "observacao_descritiva",
+        }
+    }
+
+    fn recorded_activity(&self) -> Option<&'static crate::research::hmaa::Activity> {
+        if self.method != "caderno" {
+            return None;
+        }
+        let activity = crate::research::hmaa::activity(&self.evidence)?;
+        let guide = &activity.protocol.as_ref()?.execution;
+        self.matches_recorded_protocol(activity.id, activity.edition, guide.version)
+            .then_some(activity)
+    }
+
     pub(super) fn matches_recorded_protocol(
         &self,
         activity: &str,
@@ -151,6 +178,14 @@ struct StudyRelation {
 }
 
 #[derive(Serialize)]
+struct ProtocolOutputReference {
+    indicator: &'static str,
+    revision: i64,
+    field: &'static str,
+    label: &'static Value,
+}
+
+#[derive(Serialize)]
 struct ProtocolReference {
     id: &'static str,
     title: &'static str,
@@ -161,6 +196,8 @@ struct ProtocolReference {
     method: crate::research::hmaa::Method,
     result_kind: &'static str,
     atlas_node: &'static str,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    matched_outputs: Vec<ProtocolOutputReference>,
 }
 
 #[derive(Serialize)]
@@ -213,22 +250,37 @@ fn study(selected: &'static Value) -> Study {
         .iter()
         .filter_map(|item| {
             let protocol = item.protocol.as_ref()?;
-            (protocol.atlas_node == selected["id"]
-                || indicators.iter().any(|node| node.id == protocol.atlas_node))
-            .then(|| ProtocolReference {
-                id: item.id,
-                title: item.title,
-                level: item.level,
-                minutes: item.minutes,
-                scope: item.scope.expect("área de protocolo"),
-                edition: item.edition,
-                method: item.method,
-                result_kind: if item.eligibility == "experimento_original_descritivo" {
-                    "experimento_original"
-                } else {
-                    "observacao_descritiva"
-                },
-                atlas_node: protocol.atlas_node,
+            let contains = |id| id == selected["id"] || indicators.iter().any(|node| node.id == id);
+            let matched_outputs = protocol
+                .current_outputs()
+                .filter(|output| contains(output.indicator))
+                .filter_map(|output| {
+                    let node = latest_node(output.indicator, Some(output.revision))?;
+                    Some(ProtocolOutputReference {
+                        indicator: output.indicator,
+                        revision: output.revision,
+                        field: output.field,
+                        label: &node["label"],
+                    })
+                })
+                .collect::<Vec<_>>();
+            (contains(protocol.atlas_node) || !matched_outputs.is_empty()).then(|| {
+                ProtocolReference {
+                    id: item.id,
+                    title: item.title,
+                    level: item.level,
+                    minutes: item.minutes,
+                    scope: item.scope.expect("área de protocolo"),
+                    edition: item.edition,
+                    method: item.method,
+                    result_kind: if item.eligibility == "experimento_original_descritivo" {
+                        "experimento_original"
+                    } else {
+                        "observacao_descritiva"
+                    },
+                    atlas_node: protocol.atlas_node,
+                    matched_outputs,
+                }
             })
         })
         .collect();
@@ -379,6 +431,13 @@ fn current_links<'a>(
 }
 
 #[derive(Serialize)]
+struct RecordedProtocol {
+    id: &'static str,
+    title: &'static str,
+    method: crate::research::hmaa::Method,
+}
+
+#[derive(Serialize)]
 struct AtlasObservation {
     link_id: String,
     node: String,
@@ -388,6 +447,8 @@ struct AtlasObservation {
     context: Option<String>,
     observed_at: String,
     result_kind: &'static str,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    recorded_protocol: Option<RecordedProtocol>,
     #[serde(flatten)]
     saved_versions: SavedProtocolVersions,
 }
@@ -398,18 +459,58 @@ struct AtlasConvergence {
     revision: i64,
     distinct_sources: usize,
     methods: usize,
+    contexts: BTreeSet<String>,
+    missing_context: usize,
+}
+
+#[derive(Serialize)]
+struct AtlasDisagreement {
+    node: String,
+    revision: i64,
+    related: DirectionSummary,
+    contrary: DirectionSummary,
+}
+
+#[derive(Serialize)]
+struct DirectionSummary {
+    records: usize,
+    methods: BTreeSet<String>,
+    contexts: BTreeSet<String>,
+    missing_context: usize,
+}
+
+type DirectionRecords<'a> = BTreeMap<(&'a str, &'a str), Option<&'a str>>;
+
+#[derive(Default)]
+struct EvidenceDirections<'a> {
+    related: DirectionRecords<'a>,
+    contrary: DirectionRecords<'a>,
+}
+
+fn summarize_direction(records: &DirectionRecords<'_>) -> DirectionSummary {
+    DirectionSummary {
+        records: records.len(),
+        methods: records.keys().map(|(method, _)| (*method).into()).collect(),
+        contexts: records
+            .values()
+            .filter_map(|context| context.map(str::to_owned))
+            .collect(),
+        missing_context: records.values().filter(|context| context.is_none()).count(),
+    }
 }
 
 #[derive(Serialize)]
 struct AtlasMethodGroup {
     method: String,
     records: usize,
+    result_kinds: BTreeMap<&'static str, usize>,
 }
 
 #[derive(Serialize)]
 struct AtlasEvidence {
     observations: Vec<AtlasObservation>,
     declared_agreement: Vec<AtlasConvergence>,
+    declared_disagreement: Vec<AtlasDisagreement>,
     supporting: usize,
     contrary: usize,
     inconclusive: usize,
@@ -425,33 +526,41 @@ fn atlas_evidence(
     links: &[Link],
 ) -> AtlasEvidence {
     let current: Vec<_> = current_links(selected, study, consent, links).collect();
-    let mut related_by_node = BTreeMap::<_, BTreeSet<_>>::new();
-    let mut records_by_method = BTreeMap::<String, BTreeSet<&str>>::new();
+    let mut directions_by_node = BTreeMap::<_, EvidenceDirections<'_>>::new();
+    let mut records_by_method = BTreeMap::<&str, BTreeMap<&'static str, BTreeSet<&str>>>::new();
     let observations: Vec<_> = current
         .iter()
         .map(|link| {
             let observation = &link.observation;
+            if matches!(link.direction.as_str(), "relacionada" | "contraria") {
+                let directions = directions_by_node
+                    .entry((link.node_id.as_str(), link.node_version))
+                    .or_default();
+                let records = if link.direction == "relacionada" {
+                    &mut directions.related
+                } else {
+                    &mut directions.contrary
+                };
+                records.insert(
+                    (observation.method.as_str(), observation.id.as_str()),
+                    observation.context.as_deref(),
+                );
+            }
+            let result_kind = observation.result_kind();
             records_by_method
-                .entry(observation.method.clone())
+                .entry(&observation.method)
+                .or_default()
+                .entry(result_kind)
                 .or_default()
                 .insert(&observation.id);
-            if link.direction == "relacionada" {
-                related_by_node
-                    .entry((link.node_id.as_str(), link.node_version))
-                    .or_default()
-                    .insert((observation.method.as_str(), observation.id.as_str()));
-            }
-            let result_kind = match observation.method.as_str() {
-                "avaliacao_externa" => "resultado_externo_declarado",
-                "caderno"
-                    if crate::research::hmaa::activity(&observation.evidence).is_some_and(
-                        |activity| activity.eligibility == "experimento_original_descritivo",
-                    ) =>
-                {
-                    "experimento_original"
-                }
-                _ => "observacao_descritiva",
-            };
+            let recorded_protocol =
+                observation
+                    .recorded_activity()
+                    .map(|activity| RecordedProtocol {
+                        id: activity.id,
+                        title: activity.title,
+                        method: activity.method,
+                    });
             AtlasObservation {
                 link_id: link.id.clone(),
                 node: link.node_id.clone(),
@@ -461,31 +570,46 @@ fn atlas_evidence(
                 context: observation.context.clone(),
                 observed_at: observation.observed_at.clone(),
                 result_kind,
+                recorded_protocol,
                 saved_versions: observation.saved_versions.clone(),
             }
         })
         .collect();
-    let declared_agreement = related_by_node
-        .into_iter()
-        .filter(|(_, sources)| sources.len() >= 2)
-        .map(|((node, revision), sources)| AtlasConvergence {
-            node: node.into(),
-            revision,
-            distinct_sources: sources.len(),
-            methods: sources
-                .into_iter()
-                .map(|(method, _)| method)
-                .collect::<BTreeSet<_>>()
-                .len(),
-        })
-        .collect();
+    let mut declared_agreement = Vec::new();
+    let mut declared_disagreement = Vec::new();
+    for ((node, revision), directions) in directions_by_node {
+        let related = &directions.related;
+        if related.len() >= 2 {
+            let summary = summarize_direction(related);
+            declared_agreement.push(AtlasConvergence {
+                node: node.into(),
+                revision,
+                distinct_sources: summary.records,
+                methods: summary.methods.len(),
+                contexts: summary.contexts,
+                missing_context: summary.missing_context,
+            });
+        }
+        if !related.is_empty() && !directions.contrary.is_empty() {
+            declared_disagreement.push(AtlasDisagreement {
+                node: node.into(),
+                revision,
+                related: summarize_direction(related),
+                contrary: summarize_direction(&directions.contrary),
+            });
+        }
+    }
     AtlasEvidence {
         independence: "nao_estabelecida_pela_proveniencia",
         source_groups: records_by_method
             .into_iter()
-            .map(|(method, ids)| AtlasMethodGroup {
-                method,
-                records: ids.len(),
+            .map(|(method, by_kind)| AtlasMethodGroup {
+                method: method.into(),
+                records: by_kind.values().map(BTreeSet::len).sum(),
+                result_kinds: by_kind
+                    .into_iter()
+                    .map(|(kind, ids)| (kind, ids.len()))
+                    .collect(),
             })
             .collect(),
         supporting: observations
@@ -506,6 +630,7 @@ fn atlas_evidence(
             .count(),
         observations,
         declared_agreement,
+        declared_disagreement,
     }
 }
 
@@ -515,9 +640,10 @@ fn scientific_graph(
     instruments: &[Instrument<'_>],
     consent: &personal::Profile,
     links: &[Link],
+    atlas_evidence: &AtlasEvidence,
 ) -> Graph {
     let mut graph = Graph {
-        version: "1.1.0",
+        version: "1.1.1",
         evaluated_psychometrically: false,
         ontology_release: &ONTOLOGY["release"],
         root: String::new(),
@@ -666,6 +792,19 @@ fn scientific_graph(
             vec![item.id.into()],
             "protocolo_original",
         );
+        for output in &item.matched_outputs {
+            let Some(node) = latest_node(output.indicator, Some(output.revision)) else {
+                continue;
+            };
+            let target = graph.ontology_node(node);
+            graph.attach(
+                &vertex,
+                &target,
+                "protocolo_campo_descritivo",
+                vec![item.id.into(), output.field.into()],
+                "catalogo",
+            );
+        }
         graph.attach(
             &vertex,
             &method,
@@ -675,15 +814,11 @@ fn scientific_graph(
         );
     }
     let mut observed = false;
-    let mut contrary = false;
-    let mut related = false;
     for link in current_links(selected, study, consent, links) {
         let Some(target) = latest_node(&link.node_id, Some(link.node_version)) else {
             continue;
         };
         observed = true;
-        contrary |= link.direction == "contraria";
-        related |= link.direction == "relacionada";
         let observation = &link.observation;
         let label = format!(
             "Registro local · {}",
@@ -762,7 +897,7 @@ fn scientific_graph(
     if observed {
         graph.coverage.push("observada");
     }
-    if contrary && related {
+    if !atlas_evidence.declared_disagreement.is_empty() {
         graph.coverage.push("evidencias_contraditorias");
     }
     graph
@@ -839,25 +974,41 @@ fn observation(row: &rusqlite::Row<'_>, first: usize) -> rusqlite::Result<Observ
         observed_at: row.get(first + 3)?,
         evidence: row.get(first + 4)?,
         saved_versions: SavedProtocolVersions::default(),
+        saved_experiment: false,
     })
 }
 
-pub fn links(conn: &Connection, id: Option<&str>) -> rusqlite::Result<Vec<Link>> {
-    conn.prepare(
+pub fn links(conn: &Connection, node_ids: Option<&[&str]>) -> rusqlite::Result<Vec<Link>> {
+    let bind = node_ids
+        .map(serde_json::to_string)
+        .transpose()
+        .map_err(|error| rusqlite::Error::ToSqlConversionFailure(Box::new(error)))?;
+    let filter = if bind.is_some() {
+        "WHERE e.node_id IN (SELECT value FROM json_each(?1))"
+    } else {
+        ""
+    };
+    let sql = format!(
         "SELECT e.id, e.node_id, e.node_version, e.direction, e.linked_at, e.consent_version,
                 e.consent_accepted_at, s.method, s.id, s.context, s.observed_at, s.evidence,
-                p.activity_version, p.protocol_guide_version
+                p.activity_version, p.protocol_guide_version,
+                CASE WHEN json_valid(p.narrative) THEN
+                    COALESCE(json_type(p.narrative,'$.draft.block.kind')='text'
+                        AND json_type(p.narrative,'$.summary.trials')='integer',0)
+                ELSE 0 END
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
          LEFT JOIN personal_entries p ON s.method='caderno' AND s.id=p.id AND p.profile_id=e.profile_id
             AND p.protocol_guide_version IS NOT NULL
-         WHERE ?1 IS NULL OR e.node_id=?1 ORDER BY s.observed_at DESC, e.id",
-    )?
-    .query_map([id], |row| {
+         {filter} ORDER BY s.observed_at DESC, e.id",
+    );
+    let mut statement = conn.prepare(&sql)?;
+    let rows = statement.query_map(rusqlite::params_from_iter(bind), |row| {
         let mut observation = observation(row, 7)?;
         observation.saved_versions = SavedProtocolVersions {
             activity_version: row.get(12)?,
             protocol_guide_version: row.get(13)?,
         };
+        observation.saved_experiment = row.get(14)?;
         Ok(Link {
             id: row.get(0)?,
             node_id: row.get(1)?,
@@ -868,14 +1019,15 @@ pub fn links(conn: &Connection, id: Option<&str>) -> rusqlite::Result<Vec<Link>>
             consent_accepted_at: row.get(6)?,
             observation,
         })
-    })?
-    .collect()
+    })?;
+    rows.collect()
 }
 
 #[derive(Serialize)]
 pub struct Focus {
     pub node_id: String,
     pub links: u32,
+    pub distinct_records: u32,
     pub methods: u32,
     pub contexts: u32,
     pub contrary: u32,
@@ -896,7 +1048,8 @@ pub(super) fn focus(
     Ok(conn.query_row(
         "SELECT count(*), count(DISTINCT s.method), count(DISTINCT s.context),
                 count(*) FILTER (WHERE e.direction='contraria'),
-                count(*) FILTER (WHERE e.direction='inconclusiva')
+                count(*) FILTER (WHERE e.direction='inconclusiva'),
+                count(DISTINCT json_array(s.method, s.id))
          FROM evidence_links e JOIN hiie_sources s ON e.method=s.method AND e.source_id=s.id
          WHERE e.consent_version=?1 AND e.consent_accepted_at=?2
          AND EXISTS (SELECT 1 FROM json_each(?3) AS pointer
@@ -906,6 +1059,7 @@ pub(super) fn focus(
             Ok(Focus {
                 node_id: id.clone(),
                 links: row.get(0)?,
+                distinct_records: row.get(5)?,
                 methods: row.get(1)?,
                 contexts: row.get(2)?,
                 contrary: row.get(3)?,
@@ -992,7 +1146,12 @@ impl Store {
         let consent = personal::profile(&self.conn)?
             .filter(|p| p.active)
             .ok_or(StoreError::ConsentRequired)?;
-        let all_links = links(&self.conn, None)?;
+        let study = study(node);
+        // Keep all revisions of the requested node in the dossier history.
+        let nodes: Vec<_> = std::iter::once(id.as_str())
+            .chain(study.indicators.iter().map(|indicator| indicator.id))
+            .collect();
+        let dossier_links = links(&self.conn, Some(&nodes))?;
         let available = self
             .conn
             .prepare(
@@ -1013,27 +1172,31 @@ impl Store {
             .iter()
             .filter(|entry| evidence_sources.contains(&entry["id"]))
             .collect();
-        let study = study(node);
         let instruments = instrument_matches(&node["id"]);
-        let graph = scientific_graph(node, &study, &instruments, &consent, &all_links);
-        let atlas_evidence = atlas_evidence(node, &study, &consent, &all_links);
-        let linked: Vec<_> = all_links
+        let atlas_evidence = atlas_evidence(node, &study, &consent, &dossier_links);
+        let graph = scientific_graph(
+            node,
+            &study,
+            &instruments,
+            &consent,
+            &dossier_links,
+            &atlas_evidence,
+        );
+        let linked: Vec<_> = dossier_links
             .into_iter()
             .filter(|link| link.node_id == id)
             .collect();
-        let next_activity = if graph
-            .edges
-            .iter()
-            .any(|edge| edge.assertion == "declaracao_local" && edge.relation == "contraria")
-        {
-            "Descreva as diferenças de contexto e método. Se desejar, faça uma nova observação antes de interpretar a divergência."
+        let next_activity = if graph.coverage.contains(&"evidencias_contraditorias") {
+            "Descreva as diferenças de contexto e método dos registros com direções opostas no mesmo nó e revisão. Se desejar, faça uma nova observação."
+        } else if atlas_evidence.contrary > 0 {
+            "Há uma observação declarada contrária. Confira a qual nó ela se refere e em que contexto e método foi registrada."
         } else if !graph.coverage.contains(&"observada") {
             "Se desejar, planeje uma observação com contexto declarado ou vincule um registro existente que considere pertinente."
         } else {
             "Confira a redundância. Uma observação em outra ocasião ou por outro método pode ampliar a cobertura."
         };
         Ok(Dossier {
-            version: "1.3.0",
+            version: "1.3.2",
             node,
             sources,
             instruments,

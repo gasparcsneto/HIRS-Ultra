@@ -1,0 +1,878 @@
+{
+  "base_release": "0.145.0",
+  "release": "0.146.0",
+  "nodes": [
+    {
+      "id": "bcio-moa-006005",
+      "kind": "subdominio",
+      "label": "Capacidades de autorregulação no BCIO",
+      "definition": "Recorte das condições disposicionais que permitem modular uma resposta por iniciativa da própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006006",
+      "kind": "faceta",
+      "label": "Capacidade de autorregulação comportamental",
+      "definition": "Capacidade proposta de alterar a própria conduta em função de uma condição ou objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006007",
+      "kind": "faceta",
+      "label": "Capacidade de autorregulação cognitiva",
+      "definition": "Capacidade proposta de intervir em processos próprios como o foco, a estratégia ou a forma de interpretar uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006008",
+      "kind": "faceta",
+      "label": "Capacidade de autorregulação emocional",
+      "definition": "Capacidade proposta de modular a resposta emocional em relação a uma situação, com diferentes modos possíveis de realização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050268",
+      "kind": "subdominio",
+      "label": "Processos realizados de autorregulação no BCIO",
+      "definition": "Agrupamento de processos iniciados pela pessoa que alteram a extensão, a ocorrência ou a duração de uma resposta em determinada condição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006103",
+      "kind": "faceta",
+      "label": "Autorregulação situada de uma conduta",
+      "definition": "Processo em que a pessoa modifica algum aspecto do modo ou da frequência de executar uma ação própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006104",
+      "kind": "faceta",
+      "label": "Autorregulação por uma ação diferente",
+      "definition": "Realização de uma ação adicional ou alternativa para modificar a execução da conduta que a pessoa pretende manejar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006105",
+      "kind": "faceta",
+      "label": "Autorregulação orientada por obrigação percebida",
+      "definition": "Modulação de conduta associada, na formulação do BCIO, à tentativa de lidar com uma obrigação, culpa ou outra preocupação atribuída pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006106",
+      "kind": "faceta",
+      "label": "Autorregulação com retorno escolhido pela própria pessoa",
+      "definition": "Ajuste de uma conduta por um retorno que a própria pessoa administra em função da execução da ação pretendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006107",
+      "kind": "faceta",
+      "label": "Autorregulação por consonância com um valor",
+      "definition": "Ajuste da conduta visando aproximá-la de um valor que a própria pessoa declara relevante no contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050217",
+      "kind": "subdominio",
+      "label": "Crenças sobre consequências de ocorrências no BCIO",
+      "definition": "Agrupamento de proposições sobre desfechos esperados de um acontecimento, separando meta alcançada, reação antecipada e resultado observado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006021",
+      "kind": "faceta",
+      "label": "Consequência atribuída ao alcance de uma meta",
+      "definition": "Crença sobre qual desfecho poderia resultar de alcançar determinada meta, independentemente da crença de que a meta será alcançada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006140",
+      "kind": "faceta",
+      "label": "Emoção antecipada se um acontecimento ocorrer",
+      "definition": "Crença sobre uma emoção que poderia ser sentida depois de determinado acontecimento, distinguível da reação efetivamente relatada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-juizos-satisfacao-de-necessidades",
+      "kind": "subdominio",
+      "label": "Juízos sobre satisfação de necessidades",
+      "definition": "Agrupamento HIRS de julgamentos sobre atender necessidades próprias, com espaço para incerteza e limites do contexto declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006144",
+      "kind": "faceta",
+      "label": "Juízo de necessidade atendida ou ainda pendente",
+      "definition": "Crença sobre se uma necessidade própria foi atendida em circunstância declarada, incluindo a possibilidade de avaliação parcial ou indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-formacao-e-busca-de-metas",
+      "kind": "subdominio",
+      "label": "Formação e busca de metas no BCIO",
+      "definition": "Agrupamento HIRS que distingue formular um desfecho desejado das ações posteriores de tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006114",
+      "kind": "faceta",
+      "label": "Formulação de uma meta como condição desejada",
+      "definition": "Processo de estabelecer a representação de uma condição final desejada em determinada ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006096",
+      "kind": "faceta",
+      "label": "Tentativa realizada em busca de uma meta",
+      "definition": "Ação ou sequência de ações executadas em direção a uma condição final desejada, com distinção de seu eventual alcance.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006081",
+      "kind": "subdominio",
+      "label": "Papéis da pessoa em contextos de interação",
+      "definition": "Recorte de papéis decorrentes de relações sociais ou institucionais, modificáveis conforme a ocasião e a responsabilidade assumida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006082",
+      "kind": "faceta",
+      "label": "Papel desempenhado numa interação social",
+      "definition": "Papel que se realiza em um processo de interação e cuja descrição depende das circunstâncias da relação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-015077",
+      "kind": "faceta",
+      "label": "Responsabilidade de cuidado numa ocasião",
+      "definition": "Papel associado a assumir responsabilidades de cuidado de alguém cuja atividade cotidiana requer apoio, descrito conforme a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006134",
+      "kind": "faceta",
+      "label": "Motivação comportamental automática proposta",
+      "definition": "Fonte motivacional proposta em que impulsos ou reações afetivas podem orientar a ação sem deliberação explícita preponderante na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs146-acao-usada-para-alterar-outra-conduta",
+      "kind": "indicador",
+      "label": "Ação usada para alterar outra conduta",
+      "definition": "Registrar a ação-alvo, a ação adicional ou alternativa que a pessoa realizou e qual mudança ocorreu depois, separando ausência de mudança percebida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar a ação-alvo, a ação adicional ou alternativa que a pessoa realizou e qual mudança ocorreu depois, separando ausência de mudança percebida."
+    },
+    {
+      "id": "hirs146-obrigacao-atribuida-e-ajuste-de-conduta",
+      "kind": "indicador",
+      "label": "Obrigação percebida junto de um ajuste de conduta",
+      "definition": "Descrever um ajuste efetivo ou fictício e se houve razão atribuída à obrigação percebida, separando-a de um requisito externo conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever um ajuste efetivo ou fictício e se houve razão atribuída à obrigação percebida, separando-a de um requisito externo conhecido."
+    },
+    {
+      "id": "hirs146-retorno-proprio-admin-e-condicao",
+      "kind": "indicador",
+      "label": "Retorno próprio em função de uma ação executada",
+      "definition": "Registrar o retorno que havia sido escolhido, o critério de realização e se o retorno foi efetivamente administrado pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar o retorno que havia sido escolhido, o critério de realização e se o retorno foi efetivamente administrado pela pessoa."
+    },
+    {
+      "id": "hirs146-valor-nomeado-e-etapa-de-conduta-alterada",
+      "kind": "indicador",
+      "label": "Valor declarado e etapa de conduta alterada",
+      "definition": "Registrar um valor que a pessoa nomeia no contexto e a etapa da conduta que ela relata ter alterado para aproximá-la daquele valor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar um valor que a pessoa nomeia no contexto e a etapa da conduta que ela relata ter alterado para aproximá-la daquele valor."
+    },
+    {
+      "id": "hirs146-consequencia-condicional-a-meta-alcancada",
+      "kind": "indicador",
+      "label": "Consequência esperada se uma meta for alcançada",
+      "definition": "Guardar a meta, a consequência que a pessoa espera na condição de alcançá-la e se a consequência já foi observada ou continua como expectativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Guardar a meta, a consequência que a pessoa espera na condição de alcançá-la e se a consequência já foi observada ou continua como expectativa."
+    },
+    {
+      "id": "hirs146-emocao-prevista-em-condicao-declarada",
+      "kind": "indicador",
+      "label": "Emoção prevista para um acontecimento com condição declarada",
+      "definition": "Registrar qual emoção a pessoa imaginou que poderia sentir após um acontecimento, com marca de previsão anterior ou lembrada e, se houver, reação relatada separadamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar qual emoção a pessoa imaginou que poderia sentir após um acontecimento, com marca de previsão anterior ou lembrada e, se houver, reação relatada separadamente."
+    },
+    {
+      "id": "hirs146-necessidade-declarada-e-satisfacao-situada",
+      "kind": "indicador",
+      "label": "Necessidade declarada e satisfação no contexto",
+      "definition": "Registrar o que a pessoa considerou uma necessidade naquele contexto e se relata que ela foi atendida, ficou parcial ou permanece indeterminada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar o que a pessoa considerou uma necessidade naquele contexto e se relata que ela foi atendida, ficou parcial ou permanece indeterminada."
+    },
+    {
+      "id": "hirs146-meta-formulada-e-criterio-antes-do-passo",
+      "kind": "indicador",
+      "label": "Meta formulada antes da primeira tentativa",
+      "definition": "Registrar uma condição final que a pessoa escolheu e o que indicaria sua satisfação antes de iniciar uma tentativa, quando a ordem for documentável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar uma condição final que a pessoa escolheu e o que indicaria sua satisfação antes de iniciar uma tentativa, quando a ordem for documentável."
+    },
+    {
+      "id": "hirs146-tentativa-executada-e-situacao-da-meta",
+      "kind": "indicador",
+      "label": "Tentativa executada e situação da meta",
+      "definition": "Registrar o passo efetivamente tentado, a condição final desejada e se a pessoa relata conclusão, curso ou interrupção da tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar o passo efetivamente tentado, a condição final desejada e se a pessoa relata conclusão, curso ou interrupção da tentativa."
+    },
+    {
+      "id": "hirs146-papel-exercido-e-expectativa-expressa",
+      "kind": "indicador",
+      "label": "Papel exercido e expectativa declarada",
+      "definition": "Descrever um papel assumido em interação e se a expectativa de ação foi expressa, negociada ou apenas atribuída por quem registra.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever um papel assumido em interação e se a expectativa de ação foi expressa, negociada ou apenas atribuída por quem registra."
+    },
+    {
+      "id": "hirs146-responsabilidade-de-cuidado-na-ocasiao",
+      "kind": "indicador",
+      "label": "Responsabilidade de cuidado relatada na ocasião",
+      "definition": "Registrar o tipo geral de apoio assumido, a ocasião e se a responsabilidade foi momentânea ou recorrente segundo a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar o tipo geral de apoio assumido, a ocasião e se a responsabilidade foi momentânea ou recorrente segundo a pessoa."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "bcio-moa-006005",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006006",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006007",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006008",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050268",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-19",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050268",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006104",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006105",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006106",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006107",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050217",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006021",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050217",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006140",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050217",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-juizos-satisfacao-de-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006144",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-juizos-satisfacao-de-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-formacao-e-busca-de-metas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006114",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-formacao-e-busca-de-metas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006096",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-formacao-e-busca-de-metas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006081",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006082",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006081",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-015077",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006081",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006134",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006133",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-acao-usada-para-alterar-outra-conduta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006104",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-obrigacao-atribuida-e-ajuste-de-conduta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006105",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-retorno-proprio-admin-e-condicao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006106",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-valor-nomeado-e-etapa-de-conduta-alterada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006107",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-consequencia-condicional-a-meta-alcancada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006021",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-emocao-prevista-em-condicao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006140",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-necessidade-declarada-e-satisfacao-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006144",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-meta-formulada-e-criterio-antes-do-passo",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006114",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-tentativa-executada-e-situacao-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006096",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-papel-exercido-e-expectativa-expressa",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006082",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs146-responsabilidade-de-cuidado-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-015077",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    }
+  ],
+  "sources": []
+}

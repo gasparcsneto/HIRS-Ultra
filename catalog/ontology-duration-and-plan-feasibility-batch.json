@@ -1,0 +1,122 @@
+{
+  "base_release": "0.137.0",
+  "release": "0.138.0",
+  "nodes": [
+    {
+      "id": "grondin2010-percepcao-temporal",
+      "kind": "subdominio",
+      "label": "Percepção de duração de eventos",
+      "definition": "Comparação de propriedades temporais de eventos segundo procedimentos comportamentais delimitados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "grondin-timing-review-2010"
+      ]
+    },
+    {
+      "id": "grondin2010-comparacao-de-duracoes",
+      "kind": "faceta",
+      "label": "Comparação de durações percebidas",
+      "definition": "Julgamento de qual evento teve maior duração sob condições de apresentação definidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "grondin-timing-review-2010"
+      ]
+    },
+    {
+      "id": "hirs138-julgamento-de-duracao-em-duas-janelas",
+      "kind": "indicador",
+      "label": "Escolha de maior duração com janelas de software registradas",
+      "definition": "Registrar escolha da primeira ou segunda forma após exposição consecutiva, janelas planejadas e estimativas de software, omissões, confiança facultativa e interrupções.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "grondin-timing-review-2010"
+      ],
+      "operationalization": "Registrar escolha da primeira ou segunda forma após exposição consecutiva, janelas planejadas e estimativas de software, omissões, confiança facultativa e interrupções."
+    },
+    {
+      "id": "hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas",
+      "kind": "indicador",
+      "label": "Julgamento de viabilidade de uma meta com limite de ações",
+      "definition": "Registrar se o objetivo é considerado alcançável com o limite de etapas e os incrementos inteiros dados. Guardar condição, resposta, omissão, confiança facultativa e marcas do software.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar se o objetivo é considerado alcançável com o limite de etapas e os incrementos inteiros dados. Guardar condição, resposta, omissão, confiança facultativa e marcas do software."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "grondin2010-percepcao-temporal",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "grondin-timing-review-2010"
+      ]
+    },
+    {
+      "from": {
+        "id": "grondin2010-comparacao-de-duracoes",
+        "version": 1
+      },
+      "to": {
+        "id": "grondin2010-percepcao-temporal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "grondin-timing-review-2010"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs138-julgamento-de-duracao-em-duas-janelas",
+        "version": 1
+      },
+      "to": {
+        "id": "grondin2010-comparacao-de-duracoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "grondin-timing-review-2010"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "grondin-timing-review-2010",
+      "citation": "Grondin, S. (2010). Timing and time perception: A review of recent behavioral and neuroscience findings and theoretical directions. Attention, Perception, & Psychophysics 72, 561–582. DOI 10.3758/APP.72.3.561. Resumo editorial consultado. SHA-256 40dc75c8d1e01b939a44f5b28ae8d6538e37d147998eb92d95423c406ec46c86.",
+      "locator": "https://link.springer.com/article/10.3758/APP.72.3.561",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

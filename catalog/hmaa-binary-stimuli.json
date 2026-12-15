@@ -4381,5 +4381,2818 @@
         }
       }
     ]
+  },
+  "contraexemplo_condicional": {
+    "indicator": "hirs115-refutacao-condicional-em-caso-completo",
+    "labels": [
+      "Condição ausente, consequência ausente",
+      "Condição ausente, consequência presente",
+      "Condição presente, consequência ausente",
+      "Condição presente, consequência presente"
+    ],
+    "prompt": "Este caso contradiz a regra apresentada?",
+    "legend": "Julgue cada caso com base na regra e nos dois fatos exibidos.",
+    "limit_ms": 12000,
+    "yes": "Contradiz",
+    "no": "Não contradiz",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta não tem selo de revisão e não está na prateleira azul.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": false
+        }
+      },
+      {
+        "condition": 2,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão tem marca de verificação e não está na caixa laranja.",
+        "expected": true,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": false
+        }
+      },
+      {
+        "condition": 3,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta tem selo de revisão e está na prateleira azul.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão não tem marca de verificação e está na caixa laranja.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta não tem selo de revisão e está na prateleira azul.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 3,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão tem marca de verificação e está na caixa laranja.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": true
+        }
+      },
+      {
+        "condition": 2,
+        "display": "Toda pasta com selo de revisão fica na prateleira azul. Esta pasta tem selo de revisão e não está na prateleira azul.",
+        "expected": true,
+        "conditional_case": {
+          "antecedent": true,
+          "consequent": false
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Todo cartão com marca de verificação fica na caixa laranja. Este cartão não tem marca de verificação e não está na caixa laranja.",
+        "expected": false,
+        "conditional_case": {
+          "antecedent": false,
+          "consequent": false
+        }
+      }
+    ]
+  },
+  "direcao_olhar_esquematico": {
+    "indicator": "hirs118-regiao-indicada-por-olhar-esquematico",
+    "labels": [
+      "Olhar esquemático",
+      "Marcador direcional"
+    ],
+    "prompt": "Qual lado da tela a pista indica?",
+    "yes": "À direita",
+    "no": "À esquerda",
+    "limit_ms": 12000,
+    "legend": "Escolha o lado indicado na sua tela. A pista pode aparecer como dois olhos desenhados ou como uma seta. A tarefa guarda escolhas e tempos do navegador.",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Marcador direcional",
+        "expected": true,
+        "directional_cue": {
+          "right": true,
+          "symbolic": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Olhar esquemático",
+        "expected": false,
+        "directional_cue": {
+          "right": false,
+          "symbolic": false
+        }
+      }
+    ]
+  },
+  "classificacao_dado_e_explicacao": {
+    "indicator": "hirs109-postulado-e-dado-classificados-separadamente",
+    "labels": [
+      "Leitura e resumo",
+      "Lembrança e ordem"
+    ],
+    "prompt": "Qual é a função principal da frase?",
+    "legend": "Registro descreve algo anotado na situação. Explicação propõe por que algo ocorreu. Classifique a frase fictícia.",
+    "limit_ms": 22000,
+    "yes": "Explicação proposta",
+    "no": "Registro da situação",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "No caderno de leitura, o resumo inicial tinha três tópicos e o segundo, quatro.",
+        "expected": false,
+        "statement_role": "registro"
+      },
+      {
+        "condition": 1,
+        "display": "O espaço vazio decorreu de os nomes parecidos competirem entre si na lembrança.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 0,
+        "display": "O resumo ganhou um tópico porque a segunda leitura dirigiu a atenção ao fim.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 1,
+        "display": "Na rodada de lembrança, a folha de Eva ficou com quatro nomes e um espaço vazio.",
+        "expected": false,
+        "statement_role": "registro"
+      },
+      {
+        "condition": 1,
+        "display": "A ficha registra uma troca de ordem na primeira rodada e nenhuma na segunda.",
+        "expected": false,
+        "statement_role": "registro"
+      },
+      {
+        "condition": 0,
+        "display": "A marca no fim indicaria que o título deixou de orientar a leitura de Rui.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 1,
+        "display": "A ordem ficou mais estável na segunda rodada porque Eva agrupou mentalmente os nomes.",
+        "expected": true,
+        "statement_role": "explicacao"
+      },
+      {
+        "condition": 0,
+        "display": "Na primeira leitura, Rui marcou o título. Na segunda, marcou a conclusão.",
+        "expected": false,
+        "statement_role": "registro"
+      }
+    ]
+  },
+  "comparar_padroes_pareados": {
+    "indicator": "hirs80-comparacao-pareada-de-padroes-simples",
+    "labels": [
+      "Três símbolos por linha",
+      "Quatro símbolos por linha"
+    ],
+    "prompt": "As duas linhas têm os mesmos símbolos, na mesma ordem?",
+    "legend": "Compare os dois padrões ao mesmo tempo.",
+    "limit_ms": 10000,
+    "yes": "Iguais",
+    "no": "Diferentes",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "○ △ □ │ ○ △ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇ ○ △ ○ │ ◇ □ △ ○",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "□ ◇ ○ │ □ △ ○",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "△ ○ ◇ □ │ △ ○ ◇ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "○ ◇ □ △ │ ○ ◇ □ △",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "△ □ ○ │ △ □ ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○ △ ○ □ │ ◇ △ ○ □",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇ ○ △ │ ◇ ○ △",
+        "expected": true
+      }
+    ]
+  },
+  "detectar_alvo_com_distrator": {
+    "indicator": "hirs80-alvo-presente-com-distrator-e-sem",
+    "labels": [
+      "Conjunto sem estrela",
+      "Conjunto com estrela"
+    ],
+    "prompt": "Há um triângulo no conjunto de seis símbolos?",
+    "legend": "Indique se encontrou o triângulo.",
+    "limit_ms": 8000,
+    "yes": "Triângulo presente",
+    "no": "Triângulo ausente",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "△ ○ ○ ○ ○ ○",
+        "expected": true,
+        "pair": "a"
+      },
+      {
+        "condition": 1,
+        "display": "○ ○ ✦ ○ ○ ○",
+        "expected": false,
+        "pair": "c"
+      },
+      {
+        "condition": 1,
+        "display": "○ ✦ ○ ○ △ ○",
+        "expected": true,
+        "pair": "b"
+      },
+      {
+        "condition": 0,
+        "display": "○ ○ ○ ○ ○ ○",
+        "expected": false,
+        "pair": "d"
+      },
+      {
+        "condition": 0,
+        "display": "○ ○ ○ ○ ○ ○",
+        "expected": false,
+        "pair": "c"
+      },
+      {
+        "condition": 1,
+        "display": "△ ○ ○ ○ ✦ ○",
+        "expected": true,
+        "pair": "a"
+      },
+      {
+        "condition": 1,
+        "display": "○ ○ ○ ○ ○ ✦",
+        "expected": false,
+        "pair": "d"
+      },
+      {
+        "condition": 0,
+        "display": "○ ○ ○ ○ △ ○",
+        "expected": true,
+        "pair": "b"
+      }
+    ]
+  },
+  "detectar_alvo_em_duas_series": {
+    "indicator": "hirs122-respostas-a-alvos-e-ausencias-em-blocos",
+    "labels": [
+      "Primeira série",
+      "Segunda série"
+    ],
+    "prompt": "O símbolo é um círculo?",
+    "legend": "Detecção de alvo em duas séries curtas",
+    "limit_ms": 3000,
+    "yes": "Alvo presente",
+    "no": "Alvo ausente",
+    "trials": [
+      {
+        "condition": 0,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "○",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇",
+        "expected": false
+      }
+    ]
+  },
+  "reconhecer_arranjo_apos_exposicoes": {
+    "indicator": "hirs122-recuperacao-com-exposicoes-e-janelas-definidas",
+    "labels": [
+      "Uma exposição",
+      "Duas exposições"
+    ],
+    "prompt": "Este arranjo apareceu nesta tentativa?",
+    "legend": "Reconhecimento após uma ou duas exposições",
+    "limit_ms": 4000,
+    "yes": "Apareceu",
+    "no": "Não apareceu",
+    "preview_step_ms": 900,
+    "post_preview_ms": 700,
+    "trials": [
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "○ △ □"
+        ],
+        "display": "○ △ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "□ ◇ △",
+          "·",
+          "□ ◇ △"
+        ],
+        "display": "△ ◇ □",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "◇ ○ □",
+          "·",
+          "◇ ○ □"
+        ],
+        "display": "◇ ○ □",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "△ ◇ ○"
+        ],
+        "display": "△ ○ ◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "◇ □ △"
+        ],
+        "display": "□ ◇ △",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "○ □ △",
+          "·",
+          "○ □ △"
+        ],
+        "display": "○ □ △",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "preview": [
+          "△ ○ ◇",
+          "·",
+          "△ ○ ◇"
+        ],
+        "display": "◇ ○ △",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "preview": [
+          "·",
+          "·",
+          "□ ○ ◇"
+        ],
+        "display": "□ ○ ◇",
+        "expected": true
+      }
+    ]
+  },
+  "localizar_alvo_em_duas_linhas": {
+    "labels": [
+      "Duas figuras em cada linha",
+      "Três figuras em cada linha"
+    ],
+    "indicator": "hirs124-localizacao-visual-resposta",
+    "legend": "Localização original em duas linhas",
+    "prompt": "Em que linha está o triângulo?",
+    "yes": "Linha de cima",
+    "no": "Linha de baixo",
+    "limit_ms": 4000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "△ ○ │ ◇ □",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "○ ◇ □ │ △ □ ◇",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "△ □ ○ │ ◇ ○ □",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "□ ○ │ △ ◇",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "◇ □ │ ○ △",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "◇ ○ △ │ □ ○ ◇",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "◇ □ ○ │ □ ◇ △",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "○ △ │ □ ◇",
+        "expected": true
+      }
+    ]
+  },
+  "classificar_contorno_sonoro": {
+    "indicator": "hirs124-identificacao-auditiva-classe",
+    "labels": [
+      "Par de 330 e 495 Hz",
+      "Par de 440 e 660 Hz"
+    ],
+    "legend": "Classificação original de dois tons",
+    "prompt": "O segundo tom foi mais agudo ou mais grave?",
+    "yes": "Mais agudo",
+    "no": "Mais grave",
+    "limit_ms": 5000,
+    "preview_step_ms": 350,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          495
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          440
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          660
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          330
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          330
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          660
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          440
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          495
+        ],
+        "expected": true
+      }
+    ]
+  },
+  "comparar_se_a_altura_sonora_mudou": {
+    "indicator": "hirs128-resposta-a-repeticao-ou-mudanca-de-altura",
+    "labels": [
+      "Faixa de 330 a 495 Hz",
+      "Faixa de 440 a 660 Hz"
+    ],
+    "legend": "Comparação original de igualdade de altura",
+    "prompt": "Os dois tons tiveram a mesma altura ou alturas diferentes?",
+    "yes": "Alturas diferentes",
+    "no": "Mesma altura",
+    "limit_ms": 5000,
+    "preview_step_ms": 350,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          330
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          660
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          660
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          330,
+          495
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          330
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          440,
+          440
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          660,
+          440
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          495,
+          495
+        ],
+        "expected": false
+      }
+    ]
+  },
+  "prever_simbolos_em_tres_trechos": {
+    "indicator": "hirs130-previsao-de-simbolos-em-trechos-recorrentes",
+    "labels": [
+      "Primeiro trecho",
+      "Segundo trecho",
+      "Terceiro trecho"
+    ],
+    "legend": "Previsão original em três trechos",
+    "prompt": "Qual figura você espera que apareça?",
+    "yes": "Círculo",
+    "no": "Quadrado",
+    "limit_ms": 6000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "quadrado",
+        "expected": false
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      },
+      {
+        "condition": 2,
+        "display": "",
+        "outcome_shape": "circulo",
+        "expected": true
+      }
+    ]
+  },
+  "conferir_ordem_de_formas": {
+    "labels": [
+      "Três formas · ordem repetida",
+      "Três formas · troca de posições vizinhas",
+      "Três formas · substituição de uma forma",
+      "Cinco formas · ordem repetida",
+      "Cinco formas · troca de posições vizinhas",
+      "Cinco formas · substituição de uma forma"
+    ],
+    "indicator": "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes",
+    "legend": "Comparação original da ordem de formas",
+    "prompt": "A sequência repetiu as mesmas formas na mesma ordem?",
+    "yes": "Mesmas formas e ordem",
+    "no": "Mudou alguma forma ou a ordem",
+    "limit_ms": 6000,
+    "preview_step_ms": 500,
+    "post_preview_ms": 400,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "☆ ▽ ○",
+        "expected": true,
+        "preview": [
+          "☆",
+          "▽",
+          "○"
+        ]
+      },
+      {
+        "condition": 4,
+        "display": "▽ ☆ △ □ ◇",
+        "expected": false,
+        "preview": [
+          "☆",
+          "▽",
+          "△",
+          "□",
+          "◇"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "☆ ▽ □",
+        "expected": false,
+        "preview": [
+          "◇",
+          "▽",
+          "□"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "☆ ◇ △ □ ○",
+        "expected": true,
+        "preview": [
+          "☆",
+          "◇",
+          "△",
+          "□",
+          "○"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "◇ □ ○",
+        "expected": false,
+        "preview": [
+          "□",
+          "◇",
+          "○"
+        ]
+      },
+      {
+        "condition": 5,
+        "display": "▽ □ ☆ △ ◇",
+        "expected": false,
+        "preview": [
+          "○",
+          "□",
+          "☆",
+          "△",
+          "◇"
+        ]
+      },
+      {
+        "condition": 5,
+        "display": "▽ △ ○ ☆ ◇",
+        "expected": false,
+        "preview": [
+          "▽",
+          "□",
+          "○",
+          "☆",
+          "◇"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "○ ◇ ▽",
+        "expected": false,
+        "preview": [
+          "○",
+          "▽",
+          "◇"
+        ]
+      },
+      {
+        "condition": 3,
+        "display": "☆ ○ ◇ □ ▽",
+        "expected": true,
+        "preview": [
+          "☆",
+          "○",
+          "◇",
+          "□",
+          "▽"
+        ]
+      },
+      {
+        "condition": 2,
+        "display": "○ □ ☆",
+        "expected": false,
+        "preview": [
+          "○",
+          "△",
+          "☆"
+        ]
+      },
+      {
+        "condition": 4,
+        "display": "□ ○ ☆ △ ◇",
+        "expected": false,
+        "preview": [
+          "□",
+          "☆",
+          "○",
+          "△",
+          "◇"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "◇ ○ ☆",
+        "expected": true,
+        "preview": [
+          "◇",
+          "○",
+          "☆"
+        ]
+      }
+    ]
+  },
+  "comparar_medidas_de_regua": {
+    "labels": [
+      "Medidas na mesma unidade",
+      "Medidas em unidades diferentes"
+    ],
+    "indicator": "hirs135-piaac-numeracia-julgamento-de-medidas-compativeis",
+    "legend": "Comparação original de medidas",
+    "prompt": "A régua cabe neste espaço, sem exigir folga extra?",
+    "yes": "Cabe no espaço",
+    "no": "Não cabe no espaço",
+    "limit_ms": 8000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Régua 129 cm · espaço 200 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 129,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 200,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 3 m · espaço 353 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 3,
+            "unit": "m"
+          },
+          "space": {
+            "value": 353,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 300 cm · espaço 242 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 300,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 242,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 401 cm · espaço 4 m",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 401,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 4,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 170 cm · espaço 1 m",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 170,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 1,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 129 cm · espaço 2 m",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 129,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 2,
+            "unit": "m"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 100 cm · espaço 100 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 100,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 100,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 401 cm · espaço 400 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 401,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 400,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 300 cm · espaço 353 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 300,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 353,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 1 m · espaço 100 cm",
+        "expected": true,
+        "length_fit": {
+          "ruler": {
+            "value": 1,
+            "unit": "m"
+          },
+          "space": {
+            "value": 100,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Régua 170 cm · espaço 100 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 170,
+            "unit": "cm"
+          },
+          "space": {
+            "value": 100,
+            "unit": "cm"
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Régua 3 m · espaço 242 cm",
+        "expected": false,
+        "length_fit": {
+          "ruler": {
+            "value": 3,
+            "unit": "m"
+          },
+          "space": {
+            "value": 242,
+            "unit": "cm"
+          }
+        }
+      }
+    ]
+  },
+  "julgar_rota_apos_aviso": {
+    "labels": [
+      "Aviso sobre outra rota",
+      "Aviso sobre a rota planejada"
+    ],
+    "indicator": "hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota",
+    "legend": "Julgamento original após aviso de rota",
+    "prompt": "A rota escolhida no plano está aberta agora?",
+    "yes": "A rota do plano está aberta",
+    "no": "A rota do plano está fechada",
+    "limit_ms": 6000,
+    "preview_step_ms": 2200,
+    "post_preview_ms": 450,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Aviso · rota B fechada",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota B fechada",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota A aberta",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota B aberta",
+        "expected": false,
+        "preview": [
+          "Plano pela rota A · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": false,
+          "updated": 1,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota A aberta",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota B aberta",
+        "expected": true,
+        "preview": [
+          "Plano pela rota B · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": false,
+          "updated": 1,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota A fechada",
+        "expected": true,
+        "preview": [
+          "Plano pela rota B · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": true,
+          "updated": 0,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota A fechada",
+        "expected": false,
+        "preview": [
+          "Plano pela rota A · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": true,
+          "updated": 0,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota A aberta",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota A aberta",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente fechada"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": false,
+          "updated": 0,
+          "updated_open": true
+        }
+      },
+      {
+        "condition": 0,
+        "display": "Aviso · rota B fechada",
+        "expected": true,
+        "preview": [
+          "Plano pela rota A · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 0,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      },
+      {
+        "condition": 1,
+        "display": "Aviso · rota B fechada",
+        "expected": false,
+        "preview": [
+          "Plano pela rota B · inicialmente aberta"
+        ],
+        "route_update": {
+          "plan": 1,
+          "initial_open": true,
+          "updated": 1,
+          "updated_open": false
+        }
+      }
+    ]
+  },
+  "comparar_frequencia_por_condicao": {
+    "labels": [
+      "Condicionamento pela forma",
+      "Condicionamento pela marca"
+    ],
+    "indicator": "hirs136-piaac-numeracia-maioria-em-conjunto-condicionado",
+    "legend": "Comparação original de maiorias condicionais",
+    "prompt": "Há uma maioria no conjunto perguntado?",
+    "yes": "Sim, há maioria",
+    "no": "Não há maioria",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            3,
+            7
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            4,
+            6
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "conditional_counts": [
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            2
+          ]
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "conditional_counts": [
+          [
+            3,
+            7
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      }
+    ]
+  },
+  "detectar_conflito_entre_avisos": {
+    "labels": [
+      "Avisos sobre o mesmo dia",
+      "Avisos sobre dias diferentes"
+    ],
+    "indicator": "hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos",
+    "legend": "Comparação original de dois avisos",
+    "prompt": "Os dois avisos entram em conflito sobre o horário de abertura do mesmo dia?",
+    "yes": "Os avisos entram em conflito",
+    "no": "Os avisos não entram em conflito",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 9
+          },
+          "second": {
+            "day": 0,
+            "hour": 9
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 11
+          },
+          "second": {
+            "day": 1,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 14
+          },
+          "second": {
+            "day": 1,
+            "hour": 15
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 10
+          },
+          "second": {
+            "day": 0,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 12
+          },
+          "second": {
+            "day": 1,
+            "hour": 12
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 16
+          },
+          "second": {
+            "day": 0,
+            "hour": 15
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 9
+          },
+          "second": {
+            "day": 1,
+            "hour": 9
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 11
+          },
+          "second": {
+            "day": 0,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 14
+          },
+          "second": {
+            "day": 0,
+            "hour": 14
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 0,
+            "hour": 10
+          },
+          "second": {
+            "day": 1,
+            "hour": 10
+          }
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 12
+          },
+          "second": {
+            "day": 1,
+            "hour": 13
+          }
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "notice_comparison": {
+          "first": {
+            "day": 1,
+            "hour": 16
+          },
+          "second": {
+            "day": 0,
+            "hour": 15
+          }
+        }
+      }
+    ]
+  },
+  "identificar_ultimo_simbolo_de_um_grupo": {
+    "labels": [
+      "Grupos em blocos",
+      "Grupos intercalados"
+    ],
+    "indicator": "hirs137-rdoc-ultimo-elemento-de-dois-grupos",
+    "legend": "Atualização original em dois grupos",
+    "prompt": "A combinação mostrada foi a última apresentação desse grupo?",
+    "yes": "Foi a última desse grupo",
+    "no": "Não foi a última desse grupo",
+    "limit_ms": 6500,
+    "preview_step_ms": 850,
+    "post_preview_ms": 400,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "Grupo A · quadrado",
+        "expected": true,
+        "preview": [
+          "Grupo A · círculo",
+          "Grupo A · quadrado",
+          "Grupo B · triângulo",
+          "Grupo B · estrela"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo B · círculo",
+        "expected": false,
+        "preview": [
+          "Grupo B · círculo",
+          "Grupo B · quadrado",
+          "Grupo A · estrela",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo B · triângulo",
+        "expected": false,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo A · círculo",
+          "Grupo B · estrela",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo B · círculo",
+        "expected": true,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo A · triângulo",
+          "Grupo B · círculo",
+          "Grupo A · estrela"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo A · triângulo",
+        "expected": true,
+        "preview": [
+          "Grupo A · quadrado",
+          "Grupo B · estrela",
+          "Grupo A · triângulo",
+          "Grupo B · círculo"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo B · triângulo",
+        "expected": false,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo B · estrela",
+          "Grupo A · círculo",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo A · quadrado",
+        "expected": false,
+        "preview": [
+          "Grupo A · triângulo",
+          "Grupo B · estrela",
+          "Grupo A · círculo",
+          "Grupo B · quadrado"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo A · triângulo",
+        "expected": true,
+        "preview": [
+          "Grupo A · quadrado",
+          "Grupo A · triângulo",
+          "Grupo B · estrela",
+          "Grupo B · círculo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo B · círculo",
+        "expected": false,
+        "preview": [
+          "Grupo B · círculo",
+          "Grupo A · estrela",
+          "Grupo B · quadrado",
+          "Grupo A · triângulo"
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "Grupo A · quadrado",
+        "expected": true,
+        "preview": [
+          "Grupo A · círculo",
+          "Grupo B · triângulo",
+          "Grupo A · quadrado",
+          "Grupo B · estrela"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo B · círculo",
+        "expected": true,
+        "preview": [
+          "Grupo B · quadrado",
+          "Grupo B · círculo",
+          "Grupo A · triângulo",
+          "Grupo A · estrela"
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "Grupo A · quadrado",
+        "expected": false,
+        "preview": [
+          "Grupo A · triângulo",
+          "Grupo A · círculo",
+          "Grupo B · estrela",
+          "Grupo B · quadrado"
+        ]
+      }
+    ]
+  },
+  "escolher_documento_que_contem_um_dado": {
+    "labels": [
+      "Informação em lista de campos",
+      "Informação em frase"
+    ],
+    "indicator": "hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos",
+    "legend": "Localização original de informação em dois documentos",
+    "prompt": "Que documento contém a informação pedida?",
+    "yes": "Documento A",
+    "no": "Documento B",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 0,
+          "first": [
+            0,
+            1
+          ],
+          "second": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            0
+          ],
+          "second": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            1
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 2,
+          "first": [
+            1,
+            3
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            0
+          ],
+          "second": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 0,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 3,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 0,
+          "first": [
+            0,
+            1
+          ],
+          "second": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 0,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "document_search": {
+          "target": 2,
+          "first": [
+            1,
+            3
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 3,
+          "first": [
+            2,
+            3
+          ],
+          "second": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "document_search": {
+          "target": 1,
+          "first": [
+            3,
+            1
+          ],
+          "second": [
+            2,
+            0
+          ]
+        }
+      }
+    ]
+  },
+  "comparar_duracao_de_formas": {
+    "labels": [
+      "Diferença programada de 280 ms",
+      "Diferença programada de 520 ms"
+    ],
+    "indicator": "hirs138-julgamento-de-duracao-em-duas-janelas",
+    "legend": "Comparação original de duração visual",
+    "prompt": "Qual forma permaneceu por mais tempo?",
+    "yes": "A primeira forma",
+    "no": "A segunda forma",
+    "limit_ms": 6500,
+    "post_preview_ms": 400,
+    "max_slot_deviation_ms": 120,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          800,
+          520
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          480,
+          1000
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          1000,
+          480
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          520,
+          800
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          520,
+          800
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          1000,
+          480
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          800,
+          520
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          480,
+          1000
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          1000,
+          480
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          520,
+          800
+        ]
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          800,
+          520
+        ]
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "preview": [
+          "Forma A",
+          "Forma B"
+        ],
+        "planned_slots_ms": [
+          480,
+          1000
+        ]
+      }
+    ]
+  },
+  "verificar_meta_com_acoes_limitadas": {
+    "labels": [
+      "Até uma etapa",
+      "Até duas etapas"
+    ],
+    "indicator": "hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas",
+    "legend": "Planejamento original com ações limitadas",
+    "prompt": "É possível atingir exatamente as duas metas com esse limite?",
+    "yes": "A meta é possível",
+    "no": "A meta não é possível",
+    "limit_ms": 9000,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "finite_plan": {
+          "budget": 1,
+          "goal": [
+            1,
+            1
+          ],
+          "deltas": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "finite_plan": {
+          "budget": 2,
+          "goal": [
+            4,
+            4
+          ],
+          "deltas": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "finite_plan": {
+          "budget": 1,
+          "goal": [
+            0,
+            3
+          ],
+          "deltas": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "finite_plan": {
+          "budget": 2,
+          "goal": [
+            3,
+            3
+          ],
+          "deltas": [
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "finite_plan": {
+          "budget": 1,
+          "goal": [
+            3,
+            1
+          ],
+          "deltas": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "finite_plan": {
+          "budget": 2,
+          "goal": [
+            2,
+            2
+          ],
+          "deltas": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "finite_plan": {
+          "budget": 1,
+          "goal": [
+            2,
+            2
+          ],
+          "deltas": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "finite_plan": {
+          "budget": 2,
+          "goal": [
+            4,
+            0
+          ],
+          "deltas": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": true,
+        "finite_plan": {
+          "budget": 1,
+          "goal": [
+            2,
+            1
+          ],
+          "deltas": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": false,
+        "finite_plan": {
+          "budget": 2,
+          "goal": [
+            5,
+            1
+          ],
+          "deltas": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "expected": false,
+        "finite_plan": {
+          "budget": 1,
+          "goal": [
+            1,
+            4
+          ],
+          "deltas": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "expected": true,
+        "finite_plan": {
+          "budget": 2,
+          "goal": [
+            2,
+            4
+          ],
+          "deltas": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "comparar_direcao_com_final_pareado": {
+    "indicator": "hirs193-direcao-auditiva-com-tonalidade-final-pareada",
+    "labels": [
+      "Faixa final de 292 a 413 Hz",
+      "Faixa final de 463 a 655 Hz"
+    ],
+    "legend": "Direção de altura com tons finais pareados",
+    "prompt": "Comparado ao primeiro, como pareceu o segundo tom?",
+    "yes": "Mais agudo",
+    "no": "Mais grave",
+    "limit_ms": 5000,
+    "preview_step_ms": 350,
+    "post_preview_ms": 500,
+    "trials": [
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          260,
+          292
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          655,
+          584
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          368,
+          328
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          463,
+          520
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          463,
+          413
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          584,
+          655
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          328,
+          368
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          520,
+          463
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          584,
+          520
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          368,
+          413
+        ],
+        "expected": true
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          413,
+          463
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          413,
+          368
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          520,
+          584
+        ],
+        "expected": true
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          328,
+          292
+        ],
+        "expected": false
+      },
+      {
+        "condition": 1,
+        "display": "",
+        "audio_frequencies": [
+          735,
+          655
+        ],
+        "expected": false
+      },
+      {
+        "condition": 0,
+        "display": "",
+        "audio_frequencies": [
+          292,
+          328
+        ],
+        "expected": true
+      }
+    ]
   }
 }

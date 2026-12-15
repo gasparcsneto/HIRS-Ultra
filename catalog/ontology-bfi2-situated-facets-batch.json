@@ -1,0 +1,333 @@
+{
+  "base_release": "0.185.0",
+  "release": "0.186.0",
+  "nodes": [
+    {
+      "id": "hirs186-posicao-expressa-e-mudanca-proposta",
+      "kind": "indicador",
+      "label": "Posição própria expressa em decisão compartilhada",
+      "definition": "Posição apresentada pela pessoa e mudança concreta sugerida em conversa sobre escolha conjunta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Em decisão de baixo impacto, descrever a posição formulada, a mudança proposta e se houve resposta, sem identificar interlocutores."
+    },
+    {
+      "id": "hirs186-momento-de-engajamento-com-vigor-relatado",
+      "kind": "indicador",
+      "label": "Vigor descrito em trecho de uma atividade",
+      "definition": "Vigor que a pessoa relata em uma parte identificável de atividade que realizou ou acompanhou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Indicar o trecho, o tipo de participação e a descrição voluntária de vigor. Registrar duração separadamente quando conhecida."
+    },
+    {
+      "id": "hirs186-necessidade-alheia-percebida-e-considerada",
+      "kind": "indicador",
+      "label": "Necessidade alheia considerada em uma escolha",
+      "definition": "Necessidade percebida de outra pessoa que entra explicitamente na decisão sobre o que fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Em cena comum fictícia ou voluntária, separar o que sugeriu a necessidade, a escolha de considerar essa necessidade e qualquer ação descrita."
+    },
+    {
+      "id": "hirs186-reformulacao-de-frase-apos-objecao",
+      "kind": "indicador",
+      "label": "Reformulação da fala depois de uma objeção",
+      "definition": "Mudança declarada no modo de se dirigir a alguém ao receber uma objeção preservando o ponto em discussão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Num desacordo leve e fictício, indicar o ponto mantido, a forma de tratativa antes e depois e a razão declarada da mudança, sem reter fala de terceiro."
+    },
+    {
+      "id": "hirs186-expectativa-de-boa-intencao-e-fonte",
+      "kind": "indicador",
+      "label": "Expectativa sobre boa intenção antes de cooperação",
+      "definition": "Expectativa declarada de que uma pessoa agirá de boa-fé e base indicada para essa expectativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Com vinheta fictícia, registrar a expectativa antes de mostrar o desfecho, quais informações a sustentam e se a resposta ficou indeterminada."
+    },
+    {
+      "id": "hirs186-trechos-concluidos-de-tarefa-planejada",
+      "kind": "indicador",
+      "label": "Trechos planejados e concluídos em uma tarefa delimitada",
+      "definition": "Unidades de trabalho definidas pela própria pessoa com indicação dos trechos concluídos e dos que ficaram pendentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Escolher tarefa cotidiana de baixo impacto, anotar partes antes da execução e, depois, identificar partes concluídas e motivos informados para pendências."
+    },
+    {
+      "id": "hirs186-objeto-da-apreensao-antes-de-escolha-incerta",
+      "kind": "indicador",
+      "label": "Apreensão declarada e objeto antes de escolha incerta",
+      "definition": "Apreensão voluntariamente relatada e respectivo desfecho possível antes de uma escolha cotidiana ainda aberta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Em uma cena neutra, distinguir a informação ainda incerta, o resultado temido quando mencionado e a referência temporal do relato."
+    },
+    {
+      "id": "hirs186-descricao-de-desanimo-em-momentos-delimitados",
+      "kind": "indicador",
+      "label": "Desânimo descrito em momentos delimitados de uma atividade",
+      "definition": "Descrição própria de desânimo ou ausência declarada dele em ocasiões identificadas de uma mesma atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Para uma cena fictícia ou episódio leve voluntário, registrar palavras escolhidas para cada ocasião e possíveis mudanças nas condições."
+    },
+    {
+      "id": "hirs186-transicao-afetiva-e-referencia-temporal",
+      "kind": "indicador",
+      "label": "Transição entre descrições afetivas com referência temporal",
+      "definition": "Mudança entre duas descrições afetivas no mesmo episódio e ordem declarada das descrições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Numa cena de baixa intensidade, preservar as duas descrições, registrar a ordem e distinguir evento mencionado de causa presumida."
+    },
+    {
+      "id": "hirs186-fonte-escolhida-para-explorar-questao-nova",
+      "kind": "indicador",
+      "label": "Fonte escolhida para explorar uma questão nova",
+      "definition": "Ato declarado de escolher uma fonte específica para responder a dúvida identificada em tema desconhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Apontar uma dúvida voluntária, a fonte buscada e o que foi ou não consultado. Identificar busca espontânea ou solicitada."
+    },
+    {
+      "id": "hirs186-propriedade-sensorial-espontaneamente-destacada",
+      "kind": "indicador",
+      "label": "Propriedade sensorial destacada e apreciação declarada",
+      "definition": "Aspecto de cor, som, forma ou textura destacado pela pessoa e apreciação que ela própria declara.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Usar estímulo simples próprio ou de uso autorizado. Separar o detalhe percebido da apreciação e admitir descrição sem preferência."
+    },
+    {
+      "id": "hirs186-duas-possibilidades-para-cenario-com-criterio",
+      "kind": "indicador",
+      "label": "Possibilidades distintas propostas para cenário com restrição",
+      "definition": "Representações alternativas que a pessoa descreve para o mesmo cenário e condição do cenário mantida em cada proposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ],
+      "operationalization": "Criar cena fictícia breve com restrição explícita e anotar alternativas que a pessoa decidir propor e como cada uma respeita a restrição."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs186-posicao-expressa-e-mudanca-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-assertividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-momento-de-engajamento-com-vigor-relatado",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-energia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-necessidade-alheia-percebida-e-considerada",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-compaixao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-reformulacao-de-frase-apos-objecao",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-respeito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-expectativa-de-boa-intencao-e-fonte",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-trechos-concluidos-de-tarefa-planejada",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-produtividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-objeto-da-apreensao-antes-de-escolha-incerta",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-ansiedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-descricao-de-desanimo-em-momentos-delimitados",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-desanimo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-transicao-afetiva-e-referencia-temporal",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-volatilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-fonte-escolhida-para-explorar-questao-nova",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-curiosidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-propriedade-sensorial-espontaneamente-destacada",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-estetica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs186-duas-possibilidades-para-cenario-com-criterio",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-imaginacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    }
+  ],
+  "sources": []
+}

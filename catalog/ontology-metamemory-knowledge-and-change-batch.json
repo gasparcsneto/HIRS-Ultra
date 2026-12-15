@@ -1,0 +1,581 @@
+{
+  "base_release": "0.184.0",
+  "release": "0.185.0",
+  "nodes": [
+    {
+      "id": "mia185-mudanca-percebida-da-memoria",
+      "kind": "construto",
+      "label": "Mudança percebida da memória ao longo do tempo",
+      "definition": "Avaliação que a pessoa faz sobre diferenças percebidas no próprio funcionamento de memória ao comparar períodos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "id": "mia185-controle-percebido-da-memoria",
+      "kind": "construto",
+      "label": "Controle percebido sobre as condições para lembrar",
+      "definition": "Julgamento sobre a possibilidade de influenciar o próprio funcionamento de memória e sobre as condições que a pessoa considera ajustáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "id": "mia185-importancia-de-meta-da-memoria",
+      "kind": "construto",
+      "label": "Importância declarada de desempenhar bem uma tarefa de memória",
+      "definition": "Importância que a pessoa atribui a resultados de memória em uma atividade escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "id": "mia185-preocupacao-em-situacao-de-memoria",
+      "kind": "construto",
+      "label": "Preocupação situada em uma demanda de memória",
+      "definition": "Afeto ou preocupação descritos diante da exigência de lembrar em determinada situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "id": "mia185-conhecimento-de-exigencias-da-memoria",
+      "kind": "construto",
+      "label": "Conhecimento declarado de exigências de uma tarefa de memória",
+      "definition": "Explicação que a pessoa oferece a respeito das exigências e recursos relevantes para lembrar em uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "id": "hirs185-periodos-comparados-na-mudanca-percebida",
+      "kind": "indicador",
+      "label": "Períodos comparados na descrição de mudança de memória",
+      "definition": "Referências temporais que a pessoa informa ao comparar como lembrava em dois períodos ou ocasiões.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Anotar as janelas comparadas e distinguir relato contemporâneo, lembrança retrospectiva e período indisponível."
+    },
+    {
+      "id": "hirs185-tarefa-comparada-e-condicoes-alteradas",
+      "kind": "indicador",
+      "label": "Tarefa comparada e condições relatadas em cada período",
+      "definition": "Descrição da tarefa de memória considerada e de apoios, tempo disponível ou oportunidades que mudaram entre os períodos narrados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Registrar em campos separados a tarefa, a diferença percebida e as condições disponíveis em cada ocasião."
+    },
+    {
+      "id": "hirs185-direcao-de-mudanca-e-base-declarada",
+      "kind": "indicador",
+      "label": "Direção percebida da mudança e base declarada",
+      "definition": "Avaliação de melhora, piora, semelhança ou incerteza baseada no indício que a pessoa declara.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Guardar a direção percebida e o motivo da comparação sem inferir tendência quando houver somente relato de uma ocasião."
+    },
+    {
+      "id": "hirs185-condicao-ajustavel-antes-de-lembrar",
+      "kind": "indicador",
+      "label": "Condição declarada ajustável antes de uma tarefa de memória",
+      "definition": "Fator de contexto que a pessoa identifica como passível de modificação antes de precisar lembrar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Registrar a condição identificada, o ajuste considerado e a fonte de informação sobre sua disponibilidade."
+    },
+    {
+      "id": "hirs185-limite-de-controle-em-demanda-de-memoria",
+      "kind": "indicador",
+      "label": "Limite declarado de controle em uma demanda de memória",
+      "definition": "Fator ou resultado que a pessoa identifica como fora de seu controle naquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Registrar a parte considerada fora de controle e se essa avaliação é certeza declarada, impressão ou informação insuficiente."
+    },
+    {
+      "id": "hirs185-previsao-de-controle-e-verificacao-posterior",
+      "kind": "indicador",
+      "label": "Previsão de controle e verificação posterior de uma condição",
+      "definition": "Registro prospectivo de uma condição que a pessoa acredita conseguir modificar e relato posterior sobre o que pôde verificar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Preservar a previsão e a verificação como registros distintos, incluindo ocasião que não ocorreu e dúvida sem verificação."
+    },
+    {
+      "id": "hirs185-criterio-de-bom-desempenho-em-memoria",
+      "kind": "indicador",
+      "label": "Critério declarado para bom desempenho em uma tarefa de memória",
+      "definition": "Critério qualitativo ou quantitativo que a pessoa expressa antes para considerar satisfatório lembrar algo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Guardar a meta declarada em uma tarefa original e o critério de adequação, sem solicitar escalas padronizadas."
+    },
+    {
+      "id": "hirs185-consequencia-relevante-da-meta-de-memoria",
+      "kind": "indicador",
+      "label": "Consequência declarada como relevante ao lembrar",
+      "definition": "Consequência prática ou pessoal que a pessoa indica como razão para se importar com uma meta de memória particular.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Descrever a meta e a consequência que a pessoa considera relevante, distinguindo consequência esperada e consequência observada."
+    },
+    {
+      "id": "hirs185-meta-de-memoria-priorizada-em-conflito",
+      "kind": "indicador",
+      "label": "Meta de memória priorizada diante de outra demanda",
+      "definition": "Escolha registrada de uma meta de memória quando outra demanda concorre no mesmo cenário e o motivo da prioridade é explicitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Em cena original, anotar as duas demandas e se a pessoa escolheria uma delas, registrando razões e ausência de decisão."
+    },
+    {
+      "id": "hirs185-preocupacao-antes-da-demanda-de-memoria",
+      "kind": "indicador",
+      "label": "Preocupação declarada antes de precisar lembrar",
+      "definition": "Preocupação que a pessoa ou personagem explicitam antes de uma tarefa cotidiana de memória, com a demanda identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Usar uma cena leve inventada ou própria opcional e indicar demanda prevista, preocupação declarada e informação que permanece ausente."
+    },
+    {
+      "id": "hirs185-objeto-da-preocupacao-em-tarefa-de-memoria",
+      "kind": "indicador",
+      "label": "Objeto específico da preocupação diante de uma tarefa de memória",
+      "definition": "Referente que a pessoa identifica para sua preocupação, como esquecer uma etapa ou perder uma oportunidade determinada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Separar a preocupação explicitada de seu referente e registrar se o referente é declarado ou ficou indeterminado."
+    },
+    {
+      "id": "hirs185-experiencia-afetiva-antes-e-depois-de-lembrar",
+      "kind": "indicador",
+      "label": "Experiência afetiva declarada antes e depois da oportunidade de lembrar",
+      "definition": "Duas descrições em momentos diferentes, relacionadas à mesma oportunidade de memória e ordenadas pelo evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Em relato fictício breve, registrar descrição anterior e posterior, preservando as duas ocasiões e a ausência de estado informado."
+    },
+    {
+      "id": "hirs185-exigencia-de-informacao-na-tarefa-de-memoria",
+      "kind": "indicador",
+      "label": "Exigência de informação nomeada em tarefa de memória",
+      "definition": "Informação que precisa ser mantida ou recuperada segundo a explicação da própria pessoa antes de uma tentativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Anotar o requisito de informação indicado e comparar com as instruções de um cenário original autorizado, quando houver."
+    },
+    {
+      "id": "hirs185-recurso-adequado-justificado-para-tarefa",
+      "kind": "indicador",
+      "label": "Recurso de memória justificado perante uma exigência",
+      "definition": "Escolha declarada de um recurso acompanhada de uma explicação de como ele atende à demanda identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Registrar recurso, demanda e justificativa sem guardar o conteúdo de anotações ou material de terceiros."
+    },
+    {
+      "id": "hirs185-conhecimento-de-uma-restricao-de-recurso",
+      "kind": "indicador",
+      "label": "Restrição reconhecida de um recurso de memória",
+      "definition": "Condição em que a pessoa acha que o recurso escolhido pode estar indisponível ou deixar de atender à demanda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ],
+      "operationalization": "Anotar a condição que a pessoa identifica como limitação do recurso e o que ainda precisaria verificar."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "mia185-mudanca-percebida-da-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "mia185-mudanca-percebida-da-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mia-yassuda-et-al-2005",
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "mia185-controle-percebido-da-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "mia185-importancia-de-meta-da-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "mia185-preocupacao-em-situacao-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "mia185-conhecimento-de-exigencias-da-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "mia185-conhecimento-de-exigencias-da-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mia-yassuda-et-al-2005",
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-periodos-comparados-na-mudanca-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-mudanca-percebida-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-tarefa-comparada-e-condicoes-alteradas",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-mudanca-percebida-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-direcao-de-mudanca-e-base-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-mudanca-percebida-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-condicao-ajustavel-antes-de-lembrar",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-controle-percebido-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-limite-de-controle-em-demanda-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-controle-percebido-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-previsao-de-controle-e-verificacao-posterior",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-controle-percebido-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-criterio-de-bom-desempenho-em-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-importancia-de-meta-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-consequencia-relevante-da-meta-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-importancia-de-meta-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-meta-de-memoria-priorizada-em-conflito",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-importancia-de-meta-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-preocupacao-antes-da-demanda-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-preocupacao-em-situacao-de-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-objeto-da-preocupacao-em-tarefa-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-preocupacao-em-situacao-de-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-experiencia-afetiva-antes-e-depois-de-lembrar",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-preocupacao-em-situacao-de-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-exigencia-de-informacao-na-tarefa-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-conhecimento-de-exigencias-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-recurso-adequado-justificado-para-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-conhecimento-de-exigencias-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs185-conhecimento-de-uma-restricao-de-recurso",
+        "version": 1
+      },
+      "to": {
+        "id": "mia185-conhecimento-de-exigencias-da-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mia-yassuda-et-al-2005"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mia-yassuda-et-al-2005",
+      "citation": "Yassuda, Lasca e Neri (2005). Meta-memória e auto-eficácia: um estudo de validação de instrumentos de pesquisa sobre memória e envelhecimento.",
+      "locator": "https://doi.org/10.1590/S0102-79722005000100011",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

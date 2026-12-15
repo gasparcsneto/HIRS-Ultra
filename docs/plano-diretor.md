@@ -69,6 +69,27 @@ A ingestão de dados reais e a habilitação de itens dependem dos critérios de
 revisão documentados. As fases descrevem dependências técnicas e científicas, sem
 fixar datas de liberação.
 
+### Consolidação científica e arquitetural
+
+A etapa inicia no SHA `50dc1c621e80892e6f7cbe4df4f34c46577d457e`.
+A auditoria inclui a cadeia do PR #33 e os fluxos individuais,
+multimétodo e longitudinais. A expansão prioriza ligações entre
+referentes, métodos, atividades e evidências já rastreáveis.
+
+| Elemento | Próximo marco candidato |
+| --- | ---: |
+| Subdomínios | 350 |
+| Características | 2.000 |
+| Indicadores | 2.000 |
+| Elementos com indicador direto | 1.500 |
+| Elementos com atividade associada | 750 |
+| Protocolos originais | 300 |
+| Experimentos automatizados | 50 |
+
+As contagens descrevem o catálogo e a capacidade de investigação.
+A evidência de validade de cada uso depende de desenho, método e
+revisão próprios.
+
 ## Candidata 0.2.0-alpha
 
 A revisão acumula o histórico até o PR #19 e a expansão atual.
@@ -1040,6 +1061,69 @@ indicador direto, 461 com atividade, 231 protocolos originais e
 30 experimentos automatizados. O inventário é estrutural. A prontidão
 operacional exige a verificação da revisão exata e revisão humana.
 [Lote, definições e fontes](../catalog/ontology-allocation-and-situated-action-observables-batch.json)
+
+O Atlas 0.112.0 registra três sobreposições candidatas entre fichas RDoC
+de classes diferentes. O cotejo do glossário e da matriz do NIMH
+reconhece os referentes compartilhados de atribuição de estados mentais,
+percepção de animacidade e diferença entre recompensa prevista e obtida.
+As duas páginas têm a mesma origem institucional. As classes e definições
+das fichas permitem conservar diferenças de escopo. A resposta inicial à
+recompensa segue em revisão porque a primeira apresentação de um reforçador
+e a obtenção de um resultado correspondem a condições distintas. O lote
+é apenas relacional. As declarações do participante continuam ligadas a
+seu nó e revisão. [Glossário do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs) · [Matriz do RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/rdoc-matrix) · [Lote](../catalog/ontology-rdoc-referent-overlap-batch.json)
+
+O Atlas 0.113.0 acrescenta descrições autorais ao agrupamento e a
+cinco construtos ligados à amostra inglesa de 50 itens do IPIP.
+A página oficial identifica os fatores e vincula os conjuntos de
+marcadores ao estudo de Goldberg. O Crossref confirma a referência
+bibliográfica. As descrições delimitam os marcadores desta edição.
+Intelecto e imaginação se referem ao interesse por ideias e à
+atividade imaginativa. Estabilidade emocional descreve o polo de
+menor reatividade afetiva negativa nesse conjunto. O Atlas conserva
+as fichas v1 e seus vínculos no histórico. As seis fichas v2 recebem
+as 28 relações que continuam aplicáveis. Aplicação e interpretação
+psicométrica seguem as decisões de elegibilidade por edição.
+[Amostra oficial do IPIP](https://ipip.ori.org/new_ipip-50-item-scale.htm) · [Goldberg, 1992](https://doi.org/10.1037/1040-3590.4.1.26) · [Lote](../catalog/ontology-bffm-definitions-revision-batch.json)
+
+O Atlas 0.114.0 organiza a aprendizagem autorregulada de Zimmerman
+em antecipação, realização e autorreflexão, conforme a síntese
+secundária consultada de Panadero. Análise da tarefa, meta, estratégia
+prevista, progresso, regulação, juízo, atribuição e reação mantêm
+referentes próprios. As relações com Schraw e Moshman e com Nelson
+indicam sobreposição candidata. As três fichas de observação
+distinguem registro prospectivo, anotação durante a tarefa e
+julgamento posterior. A ordem declarada e a origem comum ficam
+explícitas. A elegibilidade instrumental e a equivalência entre
+métodos seguem seus critérios próprios de avaliação.
+[Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422) · [Lote](../catalog/ontology-zimmerman-self-regulation-phases-batch.json)
+
+O Atlas 0.116.0 distingue duas áreas da aprendizagem autorregulada
+de Pintrich, comportamento e contexto, descritas na síntese de
+Panadero. A curadoria usa rótulos e definições próprios para sete
+aspectos da Figura 10. As três sobreposições candidatas delimitam
+referentes em relação ao progresso e ao envolvimento em Zimmerman
+e à busca de apoio instrumental no Brief COPE.
+
+Cinco indicadores candidatos separam a mudança da dedicação, o
+pedido efetivo de auxílio, o acompanhamento de condições durante
+a tarefa, a tentativa de renegociação e o juízo posterior do
+ambiente. Cada ficha preserva a janela, a fonte comum quando
+conhecida e a diferença entre condição, ação, desfecho e julgamento.
+Os indicadores descrevem episódios. Sua relação com medidas de
+aprendizagem e eventual eficácia permanece uma questão empírica.
+[Panadero, 2017, Figura 10](https://doi.org/10.3389/fpsyg.2017.00422) ·
+[Lote](../catalog/ontology-pintrich-context-behavior-batch.json)
+
+O Atlas 0.119.0 acrescenta a área de motivação e afeto de Pintrich.
+A curadoria relaciona nove aspectos às quatro fases da Figura 10
+de Panadero. Mantém juízos prévios, relatos durante o estudo e
+interpretações posteriores em suas janelas de observação. Há nove
+indicadores candidatos e nove roteiros originais do Standard.
+O grafo registra sobreposições com Zimmerman, Pekrun e outros
+referentes sem estabelecer equivalência ou independência entre relatos.
+[Panadero, 2017, Figura 10](https://doi.org/10.3389/fpsyg.2017.00422) ·
+[Lote](../catalog/ontology-pintrich-motivation-affect-batch.json)
 
 O Atlas 0.93.0 vincula dezesseis indicadores candidatos em sete
 macrodomínios. A recepção gestual mantém a forma do gesto em

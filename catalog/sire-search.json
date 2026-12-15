@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.12.0",
   "plans": {
     "ipip-bffm-50-en": {
       "query": "International Personality Item Pool Big Five Factor Markers Goldberg",
@@ -143,7 +143,8 @@
     "tci-r-ptbr-2010": {
       "query": "\"Validation and normative studies of the Brazilian Portuguese and American versions of the Temperament and Character Inventory – Revised\"",
       "doi": [
-        "10.1016/j.jad.2009.11.007"
+        "10.1016/j.jad.2009.11.007",
+        "10.7717/peerj.1481"
       ]
     },
     "imi-teq-ptbr-2024": {
@@ -156,6 +157,135 @@
       "query": "\"Adaptation and validation of the Melbourne Decision Making Questionnaire to Brazilian Portuguese\"",
       "doi": [
         "10.1590/2237-6089-2017-0062"
+      ]
+    },
+    "eros-en-2011": {
+      "query": "\"Emotion Regulation of Others and Self (EROS): The Development and Validation of a New Individual Difference Measure\"",
+      "doi": [
+        "10.1007/s12144-011-9099-9"
+      ]
+    },
+    "eros-pt-pt-2023": {
+      "query": "\"The portuguese version of the Emotion Regulation of Others and Self (EROS) in a clinical sample: psychometric properties and measurement invariance across sex\"",
+      "doi": [
+        "10.1007/s12144-022-04021-x"
+      ]
+    },
+    "maia2-en-2018": {
+      "query": "\"The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)\"",
+      "doi": [
+        "10.1371/journal.pone.0208034"
+      ]
+    },
+    "csip-en-2018": {
+      "query": "\"Development and validation of the Circumplex Scales of Interpersonal Problems\"",
+      "doi": [
+        "10.1037/pas0000505"
+      ]
+    },
+    "csip-ptbr-2023": {
+      "query": "\"Psychometric Properties of the Brazilian Portuguese Version of the Circumplex Scales of Interpersonal Problems (CSIP)\"",
+      "doi": [
+        "10.1027/2698-1866/a000050"
+      ]
+    },
+    "bis11-en-1995": {
+      "query": "\"Factor structure of the Barratt impulsiveness scale\"",
+      "doi": [
+        "10.1002/1097-4679(199511)51:6<768::AID-JCLP2270510607>3.0.CO;2-1",
+        "10.1186/s12888-022-03870-x"
+      ]
+    },
+    "bis11-ptbr-adultos-2015": {
+      "query": "\"Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults\"",
+      "doi": [
+        "10.1590/1516-4446-2014-1599",
+        "10.1590/1678-7153.201528111",
+        "10.1590/1516-4446-2019-0002"
+      ]
+    },
+    "cse-en-1992": {
+      "query": "\"A Collective Self-Esteem Scale\" \"Luhtanen\" \"Crocker\"",
+      "doi": [
+        "10.1177/0146167292183006"
+      ]
+    },
+    "ders-36-en-gratz-2004": {
+      "query": "\"Multidimensional Assessment of Emotion Regulation and Dysregulation: Development, Factor Structure, and Initial Validation of the Difficulties in Emotion Regulation Scale\"",
+      "doi": [
+        "10.1023/B:JOBA.0000007455.08539.94",
+        "10.1007/s10862-015-9514-x"
+      ]
+    },
+    "ders-16-bjureberg-2016": {
+      "query": "\"Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16\"",
+      "doi": [
+        "10.1007/s10862-015-9514-x"
+      ]
+    },
+    "ders-36-ptbr-miguel-2017": {
+      "query": "\"A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales\"",
+      "doi": [
+        "10.1002/jclp.22404",
+        "10.1023/B:JOBA.0000007455.08539.94"
+      ]
+    },
+    "ders-16-ptbr-miguel-2017": {
+      "query": "\"A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales\"",
+      "doi": [
+        "10.1002/jclp.22404",
+        "10.1007/s10862-015-9514-x"
+      ]
+    },
+    "ders-ptbr-cancian-2019": {
+      "query": "\"Psychometric properties of the Brazilian version of the Difficulties in Emotion Regulation Scale (DERS)\"",
+      "doi": [
+        "10.1590/2237-6089-2017-0128",
+        "10.1023/B:JOBA.0000007455.08539.94",
+        "10.1002/jclp.22404"
+      ]
+    },
+    "gcos-en-deci-ryan-1985": {
+      "query": "\"The general causality orientations scale: Self-determination in personality\"",
+      "doi": [
+        "10.1016/0092-6566(85)90023-6"
+      ]
+    },
+    "ptq-de-ehring-2011": {
+      "query": "\"The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking\"",
+      "doi": [
+        "10.1016/j.jbtep.2010.12.003"
+      ]
+    },
+    "ptq-en-ehring-2011": {
+      "query": "\"The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking\"",
+      "doi": [
+        "10.1016/j.jbtep.2010.12.003"
+      ]
+    },
+    "mmq-ptbr-simon-2016": {
+      "query": "\"Metamemory and aging: Psychometric properties of the Brazilian version of the Multifactorial Memory Questionnaire for elderly\"",
+      "doi": [
+        "10.1590/s1980-5764-2016dn1002007",
+        "10.1093/geronb/57.1.P19"
+      ]
+    },
+    "mia-ptbr-yassuda-2005": {
+      "query": "\"Meta-memória e auto-eficácia\" \"Yassuda\" \"Lasca\" \"Neri\"",
+      "doi": [
+        "10.1590/s0102-79722005000100011"
+      ]
+    },
+    "pss10-ptbr-reis-2010": {
+      "query": "\"Perceived Stress Scale\" \"Reis\" \"Hino\" \"Añez\"",
+      "doi": [
+        "10.1177/1359105309346343"
+      ]
+    },
+    "pss10-ptbr-luft-2007": {
+      "query": "\"Versão brasileira da Escala de Estresse Percebido\" \"Luft\"",
+      "doi": [
+        "10.1590/s0034-89102007000400015"
       ]
     }
   }

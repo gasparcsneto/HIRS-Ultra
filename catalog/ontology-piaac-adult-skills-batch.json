@@ -1,0 +1,1239 @@
+{
+  "base_release": "0.133.0",
+  "release": "0.134.0",
+  "nodes": [
+    {
+      "id": "piaac-c2-leitura",
+      "kind": "subdominio",
+      "label": "Operações de letramento no PIAAC 2021",
+      "definition": "Seleção, compreensão e avaliação de textos segundo as demandas da edição adulta OCDE.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "piaac-c2-numeracia",
+      "kind": "subdominio",
+      "label": "Operações de numeracia no PIAAC 2021",
+      "definition": "Identificação, aplicação e avaliação de informação quantitativa em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "id": "piaac-c2-problema",
+      "kind": "subdominio",
+      "label": "Operações cognitivas de resolução adaptativa no PIAAC 2021",
+      "definition": "Representação, busca e aplicação de ações diante de problemas que podem sofrer mudanças.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-metacognicao",
+      "kind": "subdominio",
+      "label": "Operações metacognitivas de resolução adaptativa no PIAAC 2021",
+      "definition": "Formulação de objetivos e monitoramento ou regulação do entendimento e das ações em problemas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-leitura-selecao-de-texto",
+      "kind": "faceta",
+      "label": "Seleção de um texto pertinente",
+      "definition": "Escolha de um documento entre textos disponíveis conforme a informação procurada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-leitura-selecao-de-texto",
+      "kind": "indicador",
+      "label": "Documento selecionado para uma pergunta delimitada",
+      "definition": "Apresentar títulos e descrições originais com uma pergunta. Registrar qual documento foi selecionado, qual pista justificou a escolha e se a pertinência foi confirmada pela leitura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Apresentar títulos e descrições originais com uma pergunta. Registrar qual documento foi selecionado, qual pista justificou a escolha e se a pertinência foi confirmada pela leitura."
+    },
+    {
+      "id": "piaac-c2-leitura-localizacao-no-texto",
+      "kind": "faceta",
+      "label": "Localização de passagem relevante",
+      "definition": "Busca de informação localizada em um documento, com uso de pistas da estrutura textual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-leitura-localizacao-no-texto",
+      "kind": "indicador",
+      "label": "Seção consultada para localizar informação",
+      "definition": "Registrar a seção escolhida, a passagem original encontrada e o recurso de navegação usado quando houver. Distinguir localização confirmada de indicação de memória.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Registrar a seção escolhida, a passagem original encontrada e o recurso de navegação usado quando houver. Distinguir localização confirmada de indicação de memória."
+    },
+    {
+      "id": "piaac-c2-leitura-sentido-literal",
+      "kind": "faceta",
+      "label": "Compreensão de informação explícita",
+      "definition": "Construção de uma leitura do conteúdo informado diretamente pela passagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-leitura-sentido-literal",
+      "kind": "indicador",
+      "label": "Paráfrase de informação explícita com referência",
+      "definition": "Registrar paráfrase própria de informação explícita no texto original e o trecho de apoio, sem pedir inferência de sentido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Registrar paráfrase própria de informação explícita no texto original e o trecho de apoio, sem pedir inferência de sentido."
+    },
+    {
+      "id": "piaac-c2-leitura-integracao-de-inferencias",
+      "kind": "faceta",
+      "label": "Integração de informações e inferências",
+      "definition": "Construção de uma interpretação que articula pistas separadas dentro de um texto ou entre textos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-leitura-integracao-de-inferencias",
+      "kind": "indicador",
+      "label": "Interpretação que combina duas pistas textuais",
+      "definition": "Registrar uma conclusão, as duas pistas que ela combina e o passo inferencial que não veio dito por nenhuma delas. Indicar outras interpretações plausíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Registrar uma conclusão, as duas pistas que ela combina e o passo inferencial que não veio dito por nenhuma delas. Indicar outras interpretações plausíveis."
+    },
+    {
+      "id": "piaac-c2-leitura-criterio-de-credibilidade",
+      "kind": "faceta",
+      "label": "Avaliação da qualidade e credibilidade textual",
+      "definition": "Juízo sobre adequação e credibilidade da informação com base em autoria, propósito ou sustentação disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-leitura-criterio-de-credibilidade",
+      "kind": "indicador",
+      "label": "Critério declarado de credibilidade de uma fonte",
+      "definition": "Registrar qual evidência de autoria, data, propósito ou suporte a pessoa usou, o que faltou verificar e qual alegação depende desse critério.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Registrar qual evidência de autoria, data, propósito ou suporte a pessoa usou, o que faltou verificar e qual alegação depende desse critério."
+    },
+    {
+      "id": "piaac-c2-leitura-conflito-entre-textos",
+      "kind": "faceta",
+      "label": "Exame de informação conflitante entre textos",
+      "definition": "Atribuição de afirmações discordantes às fontes correspondentes e avaliação do conflito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-leitura-conflito-entre-textos",
+      "kind": "indicador",
+      "label": "Atribuição de afirmações divergentes a fontes distintas",
+      "definition": "Registrar duas afirmações incompatíveis e suas fontes, uma explicação possível para a diferença e quando seria apropriado suspender a conclusão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Registrar duas afirmações incompatíveis e suas fontes, uma explicação possível para a diferença e quando seria apropriado suspender a conclusão."
+    },
+    {
+      "id": "piaac-c2-numeracia-formulacao-quantitativa",
+      "kind": "faceta",
+      "label": "Formulação quantitativa da situação",
+      "definition": "Reconhecimento da informação matemática necessária e de uma representação que permita tratar a situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-numeracia-formulacao-quantitativa",
+      "kind": "indicador",
+      "label": "Grandezas e relações escolhidas para uma situação",
+      "definition": "Registrar grandezas, unidades e relação escolhida para formular um problema cotidiano original. Explicitar uma suposição necessária à representação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ],
+      "operationalization": "Registrar grandezas, unidades e relação escolhida para formular um problema cotidiano original. Explicitar uma suposição necessária à representação."
+    },
+    {
+      "id": "piaac-c2-numeracia-procedimento-matematico",
+      "kind": "faceta",
+      "label": "Aplicação de procedimento matemático",
+      "definition": "Ação que utiliza relações, operações ou representações matemáticas para obter uma resposta situada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-numeracia-procedimento-matematico",
+      "kind": "indicador",
+      "label": "Rastreio de procedimento com unidades preservadas",
+      "definition": "Registrar a operação ou medição escolhida, a sequência de passos, unidades e resultado obtido ou lacuna de procedimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ],
+      "operationalization": "Registrar a operação ou medição escolhida, a sequência de passos, unidades e resultado obtido ou lacuna de procedimento."
+    },
+    {
+      "id": "piaac-c2-numeracia-apreciacao-de-resultado",
+      "kind": "faceta",
+      "label": "Avaliação de um resultado quantitativo",
+      "definition": "Julgamento sobre quão razoável é um resultado matemático e se permanece adequado no contexto em que será usado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-numeracia-apreciacao-de-resultado",
+      "kind": "indicador",
+      "label": "Verificação de plausibilidade e contexto do resultado",
+      "definition": "Registrar resultado, estimativa de ordem de grandeza ou unidade de referência e condição em que o resultado deixaria de ser aplicável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ],
+      "operationalization": "Registrar resultado, estimativa de ordem de grandeza ou unidade de referência e condição em que o resultado deixaria de ser aplicável."
+    },
+    {
+      "id": "piaac-c2-problema-modelo-da-situacao",
+      "kind": "faceta",
+      "label": "Construção de representação do problema",
+      "definition": "Integração do estado inicial, do objetivo e das transformações permitidas em uma descrição do espaço do problema.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-problema-modelo-da-situacao",
+      "kind": "indicador",
+      "label": "Estados e condições representados antes da execução",
+      "definition": "Registrar estado inicial, meta e ações permitidas conforme enunciado original. Distinguir condição informada de suposição acrescentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar estado inicial, meta e ações permitidas conforme enunciado original. Distinguir condição informada de suposição acrescentada."
+    },
+    {
+      "id": "piaac-c2-problema-recuperacao-de-conhecimento",
+      "kind": "faceta",
+      "label": "Recuperação de conhecimento de fundo",
+      "definition": "Acesso a conhecimento anterior que ajuda a representar a situação a ser resolvida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-problema-representacao-externa",
+      "kind": "faceta",
+      "label": "Externalização de representação do problema",
+      "definition": "Produção de quadro, esquema ou outra representação externa de elementos da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-problema-representacao-externa",
+      "kind": "indicador",
+      "label": "Quadro externo de estados, ações e restrições",
+      "definition": "Registrar esquema próprio de relações no problema e que parte dele está diretamente informada. Permitir uma descrição verbal equivalente ao quadro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar esquema próprio de relações no problema e que parte dele está diretamente informada. Permitir uma descrição verbal equivalente ao quadro."
+    },
+    {
+      "id": "piaac-c2-problema-busca-de-acao",
+      "kind": "faceta",
+      "label": "Busca de ações pertinentes",
+      "definition": "Procura de meios executáveis na memória ou no ambiente para progredir em direção à meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-problema-busca-de-acao",
+      "kind": "indicador",
+      "label": "Origem e descrição de opção encontrada",
+      "definition": "Registrar quais meios foram considerados, onde foram encontrados e qual informação continua ausente sobre cada meio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar quais meios foram considerados, onde foram encontrados e qual informação continua ausente sobre cada meio."
+    },
+    {
+      "id": "piaac-c2-problema-opcoes-e-restricoes",
+      "kind": "faceta",
+      "label": "Comparação de opções sob restrições",
+      "definition": "Apreciação da adequação de ações candidatas aos limites explícitos do problema.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-problema-opcoes-e-restricoes",
+      "kind": "indicador",
+      "label": "Comparação de ações pelo atendimento de restrições",
+      "definition": "Registrar duas opções plausíveis e quais restrições cada uma atende, deixa de atender ou não permite verificar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar duas opções plausíveis e quais restrições cada uma atende, deixa de atender ou não permite verificar."
+    },
+    {
+      "id": "piaac-c2-problema-aplicacao-de-acao",
+      "kind": "faceta",
+      "label": "Aplicação de ação escolhida",
+      "definition": "Execução de operações selecionadas para alterar o estado inicial em direção à meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-problema-aplicacao-de-acao",
+      "kind": "indicador",
+      "label": "Etapa executada e estado obtido",
+      "definition": "Registrar uma etapa prevista, a primeira ação que foi de fato executada ou simulada e qual mudança observável se seguiu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar uma etapa prevista, a primeira ação que foi de fato executada ou simulada e qual mudança observável se seguiu."
+    },
+    {
+      "id": "piaac-c2-metacognicao-meta-delimitada",
+      "kind": "faceta",
+      "label": "Definição da meta do problema",
+      "definition": "Especificação do estado ou do critério a atingir em uma situação que admite resultados diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-metacognicao-suficiencia-da-representacao",
+      "kind": "faceta",
+      "label": "Monitoramento da compreensão do problema",
+      "definition": "Verificação de que o entendimento atual é suficiente perante o estado e os requisitos disponíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-metacognicao-suficiencia-da-representacao",
+      "kind": "indicador",
+      "label": "Lacuna identificada antes da solução",
+      "definition": "Registrar se a pessoa considerou suficiente a informação atual, que dado concreto faltava e qual parte do entendimento depende dele.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar se a pessoa considerou suficiente a informação atual, que dado concreto faltava e qual parte do entendimento depende dele."
+    },
+    {
+      "id": "piaac-c2-metacognicao-executabilidade-das-acoes",
+      "kind": "faceta",
+      "label": "Avaliação de executabilidade pessoal das opções",
+      "definition": "Juízo sobre se a pessoa dispõe de meios e condições para realizar a opção, além da adequação dessa opção ao problema.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-metacognicao-executabilidade-das-acoes",
+      "kind": "indicador",
+      "label": "Condição de execução que falta ou está disponível",
+      "definition": "Registrar um meio, requisito pessoal ou recurso necessário para executar uma opção já avaliada e se essa condição foi conferida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar um meio, requisito pessoal ou recurso necessário para executar uma opção já avaliada e se essa condição foi conferida."
+    },
+    {
+      "id": "piaac-c2-metacognicao-progresso-ante-a-meta",
+      "kind": "faceta",
+      "label": "Monitoramento do progresso do problema",
+      "definition": "Comparação do estado atual com critérios já estabelecidos de aproximação à meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-metacognicao-progresso-ante-a-meta",
+      "kind": "indicador",
+      "label": "Estado alcançado comparado ao critério prévio",
+      "definition": "Registrar o critério anterior de progresso, o estado mais recente observável e a diferença restante, quando determinável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar o critério anterior de progresso, o estado mais recente observável e a diferença restante, quando determinável."
+    },
+    {
+      "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+      "kind": "faceta",
+      "label": "Regulação das ações após mudança",
+      "definition": "Reconsideração das ações disponíveis quando o problema muda ou a execução entra em impasse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca",
+      "kind": "indicador",
+      "label": "Troca ou manutenção explicada após mudança explícita",
+      "definition": "Registrar restrição alterada em cenário original, ação inicialmente escolhida e decisão posterior de manter, trocar ou suspender, com justificativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar restrição alterada em cenário original, ação inicialmente escolhida e decisão posterior de manter, trocar ou suspender, com justificativa."
+    },
+    {
+      "id": "piaac-c2-metacognicao-reflexao-entre-instancias",
+      "kind": "faceta",
+      "label": "Reflexão sobre estratégia entre problemas",
+      "definition": "Elaboração de uma lição a partir de experiências que pode orientar a escolha de estratégias em problema posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-numeracia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-selecao-de-texto",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-leitura-selecao-de-texto",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-selecao-de-texto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-localizacao-no-texto",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-leitura-localizacao-no-texto",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-localizacao-no-texto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-sentido-literal",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-sentido-literal",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-grw-rc",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura",
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-leitura-sentido-literal",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-sentido-literal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-integracao-de-inferencias",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-integracao-de-inferencias",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-grw-rc",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura",
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-leitura-integracao-de-inferencias",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-integracao-de-inferencias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-criterio-de-credibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-leitura-criterio-de-credibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-criterio-de-credibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-numeracia-formulacao-quantitativa",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-numeracia-formulacao-quantitativa",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gf-rq",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia",
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-numeracia-formulacao-quantitativa",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia-formulacao-quantitativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-numeracia-procedimento-matematico",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-numeracia-procedimento-matematico",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia-procedimento-matematico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-numeracia-apreciacao-de-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-numeracia-apreciacao-de-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia-apreciacao-de-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema-modelo-da-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-problema-modelo-da-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-modelo-da-situacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema-recuperacao-de-conhecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema-representacao-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-problema-representacao-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-representacao-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema-busca-de-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-problema-busca-de-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-busca-de-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-problema-aplicacao-de-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-problema-aplicacao-de-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-aplicacao-de-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-meta-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-suficiencia-da-representacao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-suficiencia-da-representacao",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-monitoramento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema",
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-metacognicao-suficiencia-da-representacao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-suficiencia-da-representacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-executabilidade-das-acoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-metacognicao-executabilidade-das-acoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-executabilidade-das-acoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-progresso-ante-a-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-progresso-ante-a-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "nelson-monitoramento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema",
+        "nelson-narens-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-metacognicao-progresso-ante-a-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-progresso-ante-a-meta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-metacognicao-reflexao-entre-instancias",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "ocde-piaac-c2-2021-leitura",
+      "citation": "OCDE (2021). The Assessment Frameworks for Cycle 2 of PIAAC. Letramento, capítulo 2. DOI 10.1787/4bc2342d-en. Descrição em português da curadoria HIRS. SHA-256 5a5d5c9307f9b1b77e1e587474b0b61c6f8e4d4c8a6a993fa1e7479f08d9e0c6.",
+      "locator": "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-5.html#section-d1e5474",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "ocde-piaac-c2-2021-numeracia",
+      "citation": "OCDE (2021). The Assessment Frameworks for Cycle 2 of PIAAC. Numeracia, capítulo 3. DOI 10.1787/4bc2342d-en. Descrição em português da curadoria HIRS. SHA-256 023fe8b646cde5399f2150189f53d50332d38f330f0cd4a25018a3f437c8989b.",
+      "locator": "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-6.html#section-d1e11731",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "ocde-piaac-c2-2021-problema",
+      "citation": "OCDE (2021). The Assessment Frameworks for Cycle 2 of PIAAC. Resolução adaptativa de problemas, capítulo 4. DOI 10.1787/4bc2342d-en. Descrição em português da curadoria HIRS. SHA-256 851a0285923d56548516bdbf6ab4ba16d44ec6a0d04593a2c4b697a0f1e291a5.",
+      "locator": "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-7.html#chapter-d1e20777",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "base_release": "0.183.0",
+  "release": "0.184.0",
+  "nodes": [
+    {
+      "id": "hirs184-alivio-atribuido-a-melhora-ja-percebida",
+      "kind": "indicador",
+      "label": "Alívio atribuído a melhora já percebida em vinheta",
+      "definition": "Relato de alívio situado depois de uma melhora descrita na cena, separado do estado anterior e de uma melhora apenas esperada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em vinheta neutra inteiramente fictícia, anotar se a personagem diz perceber melhora e em que momento descreve alívio."
+    },
+    {
+      "id": "hirs184-preocupacao-e-incerteza-antes-do-desfecho",
+      "kind": "indicador",
+      "label": "Preocupação declarada antes de um desfecho de saúde incerto",
+      "definition": "Coocorrência em uma vinheta de uma preocupação explicitada e de uma incerteza sobre resultado futuro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Separar o que ainda está indeterminado no cenário e como a personagem descreve sua preocupação antes do resultado."
+    },
+    {
+      "id": "hirs184-adversidade-e-falta-de-alternativa-percebida",
+      "kind": "indicador",
+      "label": "Desfecho adverso tratado como inevitável em relato fictício",
+      "definition": "Desfecho adverso futuro descrito conjuntamente com a percepção explícita da personagem de que não resta alternativa de melhora.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "No texto original de uma vinheta, anotar o desfecho esperado e a declaração sobre alternativas em campos distintos."
+    },
+    {
+      "id": "hirs184-melhora-possivel-e-esperanca-atribuida",
+      "kind": "indicador",
+      "label": "Possibilidade de melhora e esperança atribuída em vinheta",
+      "definition": "Alternativa de melhora identificada na narrativa e esperança expressamente atribuída pela personagem antes do resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Registrar separadamente qual melhora é considerada possível e quanta informação há sobre a esperança referida na vinheta."
+    },
+    {
+      "id": "hirs184-bem-estar-percebido-e-satisfacao-presente",
+      "kind": "indicador",
+      "label": "Satisfação ligada à saúde percebida na ocasião",
+      "definition": "Satisfação que a personagem vincula à sua avaliação de um estado presente de saúde.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Em vinheta fictícia, anotar a avaliação presente e a emoção que a personagem associa a ela, distinguindo expectativas sobre o futuro."
+    },
+    {
+      "id": "hirs184-tristeza-atribuida-a-alteracao-ja-relatada",
+      "kind": "indicador",
+      "label": "Tristeza atribuída a uma alteração relatada na condição",
+      "definition": "Emoção explicitada em vinheta como relacionada a uma alteração de saúde narrada como ocorrida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Indicar a alteração mencionada e a relação que a personagem declara com a tristeza, com omissão possível."
+    },
+    {
+      "id": "hirs184-detalhe-corporal-como-origem-de-sinal",
+      "kind": "indicador",
+      "label": "Detalhe corporal apresentado como pista em uma vinheta",
+      "definition": "Indício corporal que a personagem associa a um perigo imediato descrito em uma situação fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Anotar qual sinal corporal aparece no cenário e se a relação com o perigo é narrada, inferida de outras pistas ou indeterminada."
+    },
+    {
+      "id": "hirs184-detalhe-do-ambiente-como-origem-de-sinal",
+      "kind": "indicador",
+      "label": "Detalhe ambiental apresentado como sinal externo imediato",
+      "definition": "Indício de ambiente descrito como relevante para um perigo imediato observado ou presumido na vinheta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar o indício externo, quem o observou e o que ficou desconhecido, separando a presença da pista da confirmação do perigo."
+    },
+    {
+      "id": "hirs184-horizonte-de-acontecimento-aversivo-hipotetico",
+      "kind": "indicador",
+      "label": "Horizonte até um possível acontecimento adverso",
+      "definition": "Intervalo explícito ou desconhecido até um possível evento adverso no cenário, com registro independente da certeza.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Identificar o momento em que a possibilidade é mencionada e a estimativa de quando ocorreria, se a vinheta a informar."
+    },
+    {
+      "id": "hirs184-interpretacoes-rivais-da-mesma-pista",
+      "kind": "indicador",
+      "label": "Pista potencialmente adversa com mais de uma interpretação",
+      "definition": "Descrição de um indício que admite uma explicação adversa e uma explicação alternativa no cenário apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Em vinheta original, registrar a pista e duas interpretações coerentes ou indicar falta de informação para priorizá-las."
+    },
+    {
+      "id": "hirs184-duracao-adversa-esperada-antes-de-exposicao",
+      "kind": "indicador",
+      "label": "Duração esperada de condição adversa prolongada",
+      "definition": "Tempo que a personagem supõe que uma condição durará, declarado antes de ela ter ocorrido na narrativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Anotar a expectativa de duração da condição e a informação que a sustenta, mantendo tempo observado em outro campo se aparecer na narrativa."
+    },
+    {
+      "id": "hirs184-janelas-registradas-de-condicao-aversiva",
+      "kind": "indicador",
+      "label": "Duração documentada de condição adversa em cenário",
+      "definition": "Intervalos de exposição explicitamente descritos como já ocorridos no cenário, incluindo interrupções conhecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar começo, pausas e fim apenas se a descrição os fornecer, mantendo expectativas anteriores e duração ocorrida separadas."
+    },
+    {
+      "id": "hirs184-modalidade-oral-na-coordenacao",
+      "kind": "indicador",
+      "label": "Informação transmitida oralmente em coordenação descrita",
+      "definition": "Comunicação linguística oral identificada em uma troca situada, com referência ao que se pretendia comunicar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em cena fictícia original, anotar trecho por descrição e indicar interlocução, modalidade oral e se houve resposta observável."
+    },
+    {
+      "id": "hirs184-limites-de-enunciado-oral-breve",
+      "kind": "indicador",
+      "label": "Enunciado oral breve com limites declarados",
+      "definition": "Demarcação de uma emissão oral curta por começo, fim e informação de duração quando disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em registro simulado ou autorizado, anotar os limites do enunciado sem transcrevê-lo e indicar se duração ou referência ficaram ausentes."
+    },
+    {
+      "id": "hirs184-volume-vocal-menor-que-referencia-situada",
+      "kind": "indicador",
+      "label": "Volume vocal descrito abaixo de referência comparável",
+      "definition": "Comparação declarada de volume percebido de um trecho de fala com referência escolhida da mesma pessoa e condição semelhante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Anotar a unidade de comparação, a direção percebida da diferença e se posição, ambiente ou entrada mudaram."
+    },
+    {
+      "id": "hirs184-taxa-de-fala-maior-com-mesma-unidade",
+      "kind": "indicador",
+      "label": "Taxa de fala maior com unidade de contagem informada",
+      "definition": "Comparação de taxa de fala entre dois trechos em que a unidade e a regra de duração são declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em material experimental autorizado ou fictício, contar unidades e duração separadamente e registrar aumento apenas se a mesma regra produzir taxa maior."
+    },
+    {
+      "id": "hirs184-taxa-de-fala-menor-com-mesma-unidade",
+      "kind": "indicador",
+      "label": "Taxa de fala menor com unidade de contagem informada",
+      "definition": "Comparação com redução da taxa de fala em relação ao trecho de referência, com regra de contagem e tempo descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Conservar contagem e duração de ambos os trechos e distinguir redução, ausência de diferença e comparabilidade insuficiente."
+    },
+    {
+      "id": "hirs184-retorno-esperado-antes-de-sua-exibicao",
+      "kind": "indicador",
+      "label": "Retorno simbólico esperado antes da sua apresentação",
+      "definition": "Previsão registrada antes de revelar o resultado em uma tarefa original com retornos simbólicos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Registrar a previsão antes de devolver o resultado e indicar se a regra do retorno era descrita, aprendida ou desconhecida."
+    },
+    {
+      "id": "hirs184-acao-no-primeiro-momento-apos-retorno",
+      "kind": "indicador",
+      "label": "Ação observada na primeira oportunidade após retorno",
+      "definition": "Primeira escolha ou relato disponível depois de um retorno simbólico real ou simulado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Indicar se houve ação na primeira oportunidade posterior, com identificação do retorno e da janela prevista."
+    },
+    {
+      "id": "hirs184-escolhas-por-bloco-e-retorno-observado",
+      "kind": "indicador",
+      "label": "Escolhas por bloco e histórico de retornos incertos",
+      "definition": "Sequência de escolhas e retornos discretos sob condições com probabilidades explícitas no desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Em tarefa original com retornos simbólicos, agrupar as escolhas por bloco e distinguir retorno observado, não observado e mudança de condição."
+    },
+    {
+      "id": "hirs184-acertos-por-tempo-de-exposicao-controlado",
+      "kind": "indicador",
+      "label": "Acertos por intervalo declarado de exposição visual",
+      "definition": "Contagem de acertos sob intervalos de apresentação distintos em um desenho que permite resposta após o estímulo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em desenho original de discriminação visual, separar acertos por exposição programada e registrar omissões e desvios do navegador."
+    },
+    {
+      "id": "hirs184-decisao-por-significado-e-tempo-em-software",
+      "kind": "indicador",
+      "label": "Escolhas por significado e tempo de resposta de software",
+      "definition": "Resposta a uma decisão baseada no significado sob condições explícitas com marca de apresentação e evento de entrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em tarefa original, registrar acerto, omissão e tempo de software por classe semântica e condição de comparação, guardando idioma e dispositivo declarados."
+    },
+    {
+      "id": "hirs184-criterio-de-reparticao-com-beneficiarios-explicitos",
+      "kind": "indicador",
+      "label": "Critério de partilha com beneficiários explicitados",
+      "definition": "Justificativa voluntária de uma decisão de repartir recursos simbólicos entre si e outra pessoa fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ],
+      "operationalization": "Em situação inventada e sem incentivo monetário, registrar a opção de partilha, os beneficiários e o critério que a pessoa menciona."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs184-alivio-atribuido-a-melhora-ja-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-existencial-alivio-apos-recuperacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-preocupacao-e-incerteza-antes-do-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-existencial-ansiedade-por-desfecho-incerto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-adversidade-e-falta-de-alternativa-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-existencial-desesperanca-ante-desfecho-adverso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-melhora-possivel-e-esperanca-atribuida",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-existencial-esperanca-ante-melhora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-bem-estar-percebido-e-satisfacao-presente",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-existencial-felicidade-ligada-a-saude",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-tristeza-atribuida-a-alteracao-ja-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-existencial-tristeza-por-alteracao-de-saude",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-detalhe-corporal-como-origem-de-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-imediata-sinal-corporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-detalhe-do-ambiente-como-origem-de-sinal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-imediata-sinal-externo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-horizonte-de-acontecimento-aversivo-hipotetico",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial-distancia-temporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-interpretacoes-rivais-da-mesma-pista",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial-sinal-ambiguo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-duracao-adversa-esperada-antes-de-exposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-sustentada-exposicao-prolongada-antecipada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-janelas-registradas-de-condicao-aversiva",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-sustentada-exposicao-prolongada-ocorrida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-modalidade-oral-na-coordenacao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000084",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-limites-de-enunciado-oral-breve",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000158",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-volume-vocal-menor-que-referencia-situada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000154",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-taxa-de-fala-maior-com-mesma-unidade",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000162",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-taxa-de-fala-menor-com-mesma-unidade",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000163",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-retorno-esperado-antes-de-sua-exibicao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-antecipacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-acao-no-primeiro-momento-apos-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-resposta-inicial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-escolhas-por-bloco-e-retorno-observado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-probabilistica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-acertos-por-tempo-de-exposicao-controlado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gt-it",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-decisao-por-significado-e-tempo-em-software",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gt-r4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs184-criterio-de-reparticao-com-beneficiarios-explicitos",
+        "version": 1
+      },
+      "to": {
+        "id": "svo-orientacao-de-valor-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "murphy-ackermann-handgraaf-2011-svo"
+      ]
+    }
+  ],
+  "sources": []
+}

@@ -55,3 +55,12 @@ por domínio. A edição de 120 itens de Johnson é candidata à investigação
 por facetas. Mini-IPIP e IPIP-NEO-300 continuam em curadoria. Os
 impedimentos e as responsabilidades para as quatro formas e os demais
 candidatos estão documentados por edição. [Prontidão instrumental](prontidao-instrumental.md)
+## DOI em formato histórico da Wiley
+
+O SIRE aceita o formato histórico da Wiley com o identificador editorial
+entre sinais de menor e maior. A consulta codifica o caminho antes de
+chamar o resolvedor ou o Crossref. Para o DOI do estudo original da
+BIS-11, o resolvedor devolveu HTTP 302 e o Crossref confirmou o
+identificador com HTTP 200. A disponibilidade e a revisão do conteúdo
+do estudo continuam registradas separadamente.
+[Registro PubMed da BIS-11 original](https://pubmed.ncbi.nlm.nih.gov/8778124/)

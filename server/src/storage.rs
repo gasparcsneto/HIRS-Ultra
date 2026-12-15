@@ -97,6 +97,7 @@ pub enum StoreError {
     Database,
     InvalidSubmission,
     ConsentRequired,
+    ConsentTimeUnavailable,
     Conflict,
 }
 
@@ -349,7 +350,7 @@ impl Store {
     }
 }
 
-pub(crate) const MIGRATIONS: [&str; 11] = [
+pub(crate) const MIGRATIONS: [&str; 12] = [
     include_str!("../migrations/0001_foundation.sql"),
     include_str!("../migrations/0002_digital_sources.sql"),
     include_str!("../migrations/0003_personal_research.sql"),
@@ -361,6 +362,7 @@ pub(crate) const MIGRATIONS: [&str; 11] = [
     include_str!("../migrations/0009_assessment_sessions.sql"),
     include_str!("../migrations/0010_assessment_time.sql"),
     include_str!("../migrations/0011_guided_assessment.sql"),
+    include_str!("../migrations/0012_research_session_consent.sql"),
 ];
 const SCHEMA_VERSION: i64 = MIGRATIONS.len() as i64;
 

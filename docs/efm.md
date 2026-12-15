@@ -39,6 +39,16 @@ portabilidade da criação privada. A verificação Gitleaks compara
 diretamente o SHA256 dos bytes ao digest fixado. A etapa de varredura
 continua obrigatória em ambos os eventos.
 
+## Limite de tamanho do nome do lote HAES
+
+Uma fila sintética em diretório próximo ao limite POSIX de nome de
+arquivo reproduziu `ENAMETOOLONG` ao acrescentar `.proximo` na rotação.
+Esse limite depende do sistema de arquivos. No caso reproduzido, a
+fila ainda continha um SHA em verificação. O teste de regressão usa
+duas chamadas concorrentes e verifica que ambas retornam o mesmo
+diretório privado, com o SHA, a fase e o predecessor preservados.
+Essa verificação preventiva foi realizada sem alterar o estado ativo.
+
 ## Verificação local da migração 0008
 
 O primeiro preflight do HMAA detectou uma asserção desatualizada na
@@ -151,3 +161,35 @@ servidor, na inspeção de backups e nas fixtures de migração. O teste
 em diretórios privados distintos e exige um cabeçalho cifrado em cada
 banco. A matriz de permissões continua exercitando as migrações em
 processos novos sob `0000`, `0022` e `0077`.
+
+## Verificação de janelas breves no navegador
+
+No preflight do SHA `5a69dc2`, o Chromium chegou à fase de resposta
+do experimento de reordenação espacial, e a consulta do teste perdeu
+a janela intermediária de 500 ms. O contexto da falha registrou a regra
+e as opções de resposta visíveis. A verificação preventiva observa
+as transições do DOM desde o início da tentativa e exige a sequência
+completa de posições, o intervalo e a regra na ordem prevista pelo
+protocolo.
+
+## Edição compartilhada entre Atlas e guias
+
+O preflight local de `6939134` encontrou guias com o marcador de edição
+0.190.0 depois de o Atlas passar para 0.191.0. A prova do erro foi mantida.
+O materializador de roteiros confere as edições dos guias e da
+classificação científica antes de escrever o catálogo HMAA. Um teste
+sintético com cada manifesto divergente confirmou a rejeição no início
+da operação. A verificação integral do Atlas continua no preflight.
+
+### Dossiê e perspectiva durante navegação no Atlas
+
+O preflight local de `8d65912` executou 153 de 156 casos de navegador
+com sucesso. Dois casos ainda procuravam a redação anterior do planejador
+sobre registros contrários, embora o painel já distinguisse o total de
+vínculos do total de registros distintos. A jornada Deep no Chromium
+também selecionou uma perspectiva antes que o dossiê de destino abrisse.
+As reproduções foram preservadas como falhas locais.
+
+O Atlas usa a rota recebida do aplicativo para abrir o dossiê e escolher a
+perspectiva inicial. O teste espera a característica de destino e continua
+verificando os totais, o contexto, a perspectiva e a volta ao relatório.

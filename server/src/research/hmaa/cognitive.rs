@@ -1,5 +1,8 @@
 //! Original descriptive browser tasks. Timings are client observations.
-use std::{collections::BTreeMap, sync::LazyLock};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    sync::LazyLock,
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -9,6 +12,21 @@ pub const MEMORY_TRIALS: usize = 4;
 pub const DETECTION_TRIALS: usize = 8;
 const STRUCTURE_LIMIT_MS: u32 = 4_000;
 const STRUCTURE_TRIALS: usize = 8;
+
+#[derive(Deserialize)]
+struct SimpleCueDesign {
+    trials: usize,
+    waits_ms: Vec<u32>,
+    answer_limit_ms: u32,
+    scheduler_slack_ms: u32,
+    early_ms: u32,
+    long_frame_ms: u16,
+}
+
+static SIMPLE_CUE: LazyLock<SimpleCueDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!("../../../../catalog/hmaa-simple-cue.json"))
+        .expect("configuração original de sinal único inválida")
+});
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -39,6 +57,7 @@ struct BinaryStimulus {
     object_key: Option<u8>,
     #[serde(default)]
     preview: Vec<String>,
+    audio_frequencies: Option<[u16; 2]>,
     contour: Option<[[u8; 4]; 5]>,
     segments: Option<Vec<[u8; 4]>>,
     transform: Option<GridTransform>,
@@ -47,6 +66,153 @@ struct BinaryStimulus {
     information_case: Option<InformationCase>,
     prospective_case: Option<ProspectiveCase>,
     length_case: Option<LengthCase>,
+    conditional_case: Option<ConditionalCase>,
+    directional_cue: Option<DirectionalCue>,
+    statement_role: Option<StatementRole>,
+    outcome_shape: Option<OutcomeShape>,
+    length_fit: Option<LengthFit>,
+    route_update: Option<RouteUpdate>,
+    conditional_counts: Option<[[u8; 2]; 2]>,
+    notice_comparison: Option<NoticeComparison>,
+    document_search: Option<DocumentSearch>,
+    planned_slots_ms: Option<[u32; 2]>,
+    finite_plan: Option<FinitePlan>,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum NumberRule {
+    Parity,
+    DivisibleByThree,
+}
+
+impl NumberRule {
+    fn matches(self, value: u8) -> bool {
+        let divisor = match self {
+            Self::Parity => 2,
+            Self::DivisibleByThree => 3,
+        };
+        value.is_multiple_of(divisor)
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum LengthUnit {
+    Cm,
+    M,
+}
+
+#[derive(Deserialize)]
+struct LengthMeasure {
+    value: u16,
+    unit: LengthUnit,
+}
+
+impl LengthMeasure {
+    fn centimetres(&self) -> u32 {
+        u32::from(self.value)
+            * match self.unit {
+                LengthUnit::Cm => 1,
+                LengthUnit::M => 100,
+            }
+    }
+
+    fn label(&self) -> String {
+        let unit = match self.unit {
+            LengthUnit::Cm => "cm",
+            LengthUnit::M => "m",
+        };
+        format!("{} {unit}", self.value)
+    }
+}
+
+#[derive(Deserialize)]
+struct LengthFit {
+    ruler: LengthMeasure,
+    space: LengthMeasure,
+}
+
+#[derive(Deserialize)]
+struct Notice {
+    day: u8,
+    hour: u8,
+}
+
+#[derive(Deserialize)]
+struct NoticeComparison {
+    first: Notice,
+    second: Notice,
+}
+
+#[derive(Deserialize)]
+struct DocumentSearch {
+    target: u8,
+    first: [u8; 2],
+    second: [u8; 2],
+}
+
+#[derive(Deserialize)]
+struct FinitePlan {
+    budget: u8,
+    goal: [u8; 2],
+    deltas: [[u8; 2]; 2],
+}
+
+impl FinitePlan {
+    fn reachable(&self) -> Option<bool> {
+        if !(1..=2).contains(&self.budget)
+            || self.goal == [0, 0]
+            || self.goal.iter().any(|value| *value > 6)
+            || self
+                .deltas
+                .iter()
+                .any(|delta| *delta == [0, 0] || delta.iter().any(|value| *value > 3))
+        {
+            return None;
+        }
+        Some((0..=self.budget).any(|a| {
+            (0..=self.budget - a).any(|b| {
+                [
+                    a * self.deltas[0][0] + b * self.deltas[1][0],
+                    a * self.deltas[0][1] + b * self.deltas[1][1],
+                ] == self.goal
+            })
+        }))
+    }
+}
+
+#[derive(Deserialize)]
+struct RouteUpdate {
+    plan: usize,
+    initial_open: bool,
+    updated: usize,
+    updated_open: bool,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum OutcomeShape {
+    Circulo,
+    Quadrado,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum StatementRole {
+    Registro,
+    Explicacao,
+}
+
+#[derive(Deserialize)]
+struct ConditionalCase {
+    antecedent: bool,
+    consequent: bool,
+}
+
+#[derive(Deserialize)]
+struct DirectionalCue {
+    right: bool,
+    symbolic: bool,
 }
 
 #[derive(Clone, Copy, Deserialize, PartialEq)]
@@ -312,7 +478,340 @@ impl GridTransform {
 }
 
 impl BinaryStimulus {
+    fn number_rule(&self) -> Option<(NumberRule, u8)> {
+        let (question, value) = self.display.split_once("? ")?;
+        let rule = match question {
+            "O número é par" => NumberRule::Parity,
+            "O número é múltiplo de 3" => NumberRule::DivisibleByThree,
+            _ => return None,
+        };
+        Some((rule, value.parse().ok()?))
+    }
+
+    fn preview_frames(&self) -> usize {
+        self.audio_frequencies
+            .as_ref()
+            .map_or(self.preview.len(), |tones| tones.len())
+    }
+
+    fn shape_order_matches(&self) -> Option<bool> {
+        let length = match self.condition / 3 {
+            0 => 3,
+            1 => 5,
+            _ => return None,
+        };
+        let observed: Vec<_> = self.preview.iter().map(String::as_str).collect();
+        let compared: Vec<_> = self.display.split_whitespace().collect();
+        let original: BTreeSet<_> = observed.iter().copied().collect();
+        let proposed: BTreeSet<_> = compared.iter().copied().collect();
+        if observed.len() != length
+            || compared.len() != length
+            || original.len() != length
+            || proposed.len() != length
+            || original
+                .union(&proposed)
+                .any(|shape| !matches!(*shape, "○" | "△" | "□" | "◇" | "☆" | "▽"))
+        {
+            return None;
+        }
+        let positions: Vec<_> = observed
+            .iter()
+            .zip(&compared)
+            .enumerate()
+            .filter_map(|(index, (before, after))| (before != after).then_some(index))
+            .collect();
+        let change = match positions.as_slice() {
+            [] => 0,
+            [left, right] if right - left == 1 && original == proposed => 1,
+            [_] if original != proposed => 2,
+            _ => return None,
+        };
+        let same_order = change == 0;
+        (self.condition % 3 == change && self.expected == same_order).then_some(same_order)
+    }
+
+    fn matches_last_group_item(&self) -> Option<bool> {
+        let [a, b, c, d] = self.preview.as_slice() else {
+            return None;
+        };
+        let (g1, s1) = a.split_once(" · ")?;
+        let (g2, s2) = b.split_once(" · ")?;
+        let (g3, s3) = c.split_once(" · ")?;
+        let (g4, s4) = d.split_once(" · ")?;
+        let (requested, proposed) = self.display.split_once(" · ")?;
+        let shapes = BTreeSet::from([s1, s2, s3, s4]);
+        let expected_shapes = BTreeSet::from(["círculo", "quadrado", "estrela", "triângulo"]);
+        if shapes != expected_shapes
+            || !shapes.contains(proposed)
+            || !matches!(requested, "Grupo A" | "Grupo B")
+            || [g1, g2, g3, g4]
+                .iter()
+                .any(|group| !matches!(*group, "Grupo A" | "Grupo B"))
+        {
+            return None;
+        }
+        let mode = match self.condition {
+            0 => g1 == g2 && g3 == g4 && g1 != g3,
+            1 => g1 == g3 && g2 == g4 && g1 != g2,
+            _ => false,
+        };
+        let last = [(g1, s1), (g2, s2), (g3, s3), (g4, s4)]
+            .into_iter()
+            .rev()
+            .find(|(group, _)| *group == requested)?
+            .1;
+        let answer = proposed == last;
+        (mode && self.expected == answer).then_some(answer)
+    }
+
     fn expected_response(&self, kind: Kind) -> Option<bool> {
+        if kind == Kind::TrocaRegra {
+            let (rule, value) = self.number_rule()?;
+            let answer = rule.matches(value);
+            return (self.expected == answer).then_some(answer);
+        }
+        if kind == Kind::CompararDuracaoDeFormas {
+            let [a, b] = self.planned_slots_ms?;
+            let contrast = match self.condition {
+                0 => (520, 800),
+                1 => (480, 1000),
+                _ => return None,
+            };
+            let answer = a > b;
+            return ((a.min(b), a.max(b)) == contrast
+                && self.preview == ["Forma A", "Forma B"]
+                && self.display.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::VerificarMetaComAcoesLimitadas {
+            let plan = self.finite_plan.as_ref()?;
+            let answer = plan.reachable()?;
+            return (self.condition + 1 == usize::from(plan.budget)
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::IdentificarUltimoSimboloDeUmGrupo {
+            return self.matches_last_group_item();
+        }
+        if kind == Kind::EscolherDocumentoQueContemUmDado {
+            let search = self.document_search.as_ref()?;
+            let fields = BTreeSet::from([
+                search.first[0],
+                search.first[1],
+                search.second[0],
+                search.second[1],
+            ]);
+            let answer = search.first.contains(&search.target);
+            return (fields == BTreeSet::from([0, 1, 2, 3])
+                && search.target < 4
+                && self.condition < 2
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::CompararFrequenciaPorCondicao {
+            let counts = self.conditional_counts?;
+            let [[marked_round, plain_round], [marked_square, _]] = counts;
+            let other = match self.condition {
+                0 => plain_round,
+                1 => marked_square,
+                _ => return None,
+            };
+            let answer = marked_round > other;
+            return (counts
+                .iter()
+                .flatten()
+                .all(|count| (1..=12).contains(count))
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::DetectarConflitoEntreAvisos {
+            let notices = self.notice_comparison.as_ref()?;
+            let same_day = notices.first.day == notices.second.day;
+            let answer = same_day && notices.first.hour != notices.second.hour;
+            return ([&notices.first, &notices.second]
+                .iter()
+                .all(|notice| notice.day <= 1 && (8..=18).contains(&notice.hour))
+                && self.condition == usize::from(!same_day)
+                && self.display.is_empty()
+                && self.preview.is_empty()
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::CompararMedidasDeRegua {
+            let fit = self.length_fit.as_ref()?;
+            let ruler = fit.ruler.centimetres();
+            let space = fit.space.centimetres();
+            let answer = ruler <= space;
+            return (self.condition == usize::from(fit.ruler.unit != fit.space.unit)
+                && (20..=500).contains(&ruler)
+                && (20..=500).contains(&space)
+                && self.preview.is_empty()
+                && self.display
+                    == format!("Régua {} · espaço {}", fit.ruler.label(), fit.space.label())
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::JulgarRotaAposAviso {
+            let update = self.route_update.as_ref()?;
+            let routes = ['A', 'B'];
+            let (planned, mentioned) = (routes.get(update.plan)?, routes.get(update.updated)?);
+            let [preview] = self.preview.as_slice() else {
+                return None;
+            };
+            let state = |open| if open { "aberta" } else { "fechada" };
+            let applies = update.plan == update.updated;
+            let answer = if applies {
+                update.updated_open
+            } else {
+                update.initial_open
+            };
+            return (self.condition == usize::from(applies)
+                && update.updated_open != update.initial_open
+                && *preview
+                    == format!(
+                        "Plano pela rota {planned} · inicialmente {}",
+                        state(update.initial_open)
+                    )
+                && self.display
+                    == format!("Aviso · rota {mentioned} {}", state(update.updated_open))
+                && self.expected == answer)
+                .then_some(answer);
+        }
+        if kind == Kind::ConferirOrdemDeFormas {
+            return self.shape_order_matches();
+        }
+        if kind == Kind::PreverSimbolosEmTresTrechos {
+            let circle = matches!(self.outcome_shape.as_ref()?, OutcomeShape::Circulo);
+            return (self.condition < 3 && self.expected == circle && self.display.is_empty())
+                .then_some(circle);
+        }
+        if kind == Kind::CompararDirecaoComFinalPareado {
+            let tones = [260, 292, 328, 368, 413, 463, 520, 584, 655, 735];
+            let [first, second] = self.audio_frequencies?;
+            let pair = tones.windows(3).position(|window| {
+                second == window[1] && (first == window[0] || first == window[2])
+            })?;
+            let choice = first < second;
+            return (self.condition == pair / 4
+                && self.expected == choice
+                && self.display.is_empty()
+                && self.preview.is_empty())
+            .then_some(choice);
+        }
+        if matches!(
+            kind,
+            Kind::ClassificarContornoSonoro | Kind::CompararSeAAlturaSonoraMudou
+        ) {
+            let pair = match self.condition {
+                0 => [330, 495],
+                1 => [440, 660],
+                _ => return None,
+            };
+            let [first, second] = self.audio_frequencies?;
+            let different = first != second;
+            let choice = if kind == Kind::CompararSeAAlturaSonoraMudou {
+                different
+            } else if different {
+                first < second
+            } else {
+                return None;
+            };
+            return (pair.contains(&first)
+                && pair.contains(&second)
+                && self.expected == choice
+                && self.display.is_empty()
+                && self.preview.is_empty())
+            .then_some(choice);
+        }
+        if kind == Kind::LocalizarAlvoEmDuasLinhas {
+            let (upper, lower) = self.display.split_once(" │ ")?;
+            let width = match self.condition {
+                0 => 2,
+                1 => 3,
+                _ => return None,
+            };
+            let target_above = upper.split_whitespace().any(|symbol| symbol == "△");
+            let count = upper
+                .split_whitespace()
+                .chain(lower.split_whitespace())
+                .filter(|symbol| *symbol == "△")
+                .count();
+            return (upper.split_whitespace().count() == width
+                && lower.split_whitespace().count() == width
+                && count == 1
+                && self.expected == target_above)
+                .then_some(target_above);
+        }
+        if kind == Kind::ReconhecerArranjoAposExposicoes {
+            let [first, blank, target] = self.preview.as_slice() else {
+                return None;
+            };
+            let expected_first = match self.condition {
+                0 => "·",
+                1 => target,
+                _ => return None,
+            };
+            let recognized = self.display == *target;
+            return (first == expected_first
+                && blank == "·"
+                && target != "·"
+                && self.expected == recognized)
+                .then_some(recognized);
+        }
+        if kind == Kind::DetectarAlvoEmDuasSeries {
+            let target = match self.display.as_str() {
+                "○" => true,
+                "◇" => false,
+                _ => return None,
+            };
+            return (self.condition < 2 && self.expected == target).then_some(target);
+        }
+        if kind == Kind::CompararPadroesPareados {
+            let (first, second) = self.display.split_once(" │ ")?;
+            let size = match self.condition {
+                0 => 3,
+                1 => 4,
+                _ => return None,
+            };
+            let equal = first == second;
+            return (first.split_whitespace().count() == size
+                && second.split_whitespace().count() == size
+                && self.expected == equal)
+                .then_some(equal);
+        }
+        if kind == Kind::DetectarAlvoComDistrator {
+            let symbols = self.display.split_whitespace();
+            let stars = symbols.clone().filter(|symbol| *symbol == "✦").count();
+            let targets = symbols.clone().filter(|symbol| *symbol == "△").count();
+            return (self.condition < 2
+                && symbols.count() == 6
+                && stars == self.condition
+                && targets <= 1
+                && self.expected == (targets == 1))
+                .then_some(targets == 1);
+        }
+        if kind == Kind::ClassificacaoDadoEExplicacao {
+            let explanation = matches!(self.statement_role.as_ref()?, StatementRole::Explicacao);
+            return (self.expected == explanation).then_some(explanation);
+        }
+        if kind == Kind::DirecaoOlharEsquematico {
+            let cue = self.directional_cue.as_ref()?;
+            return (self.condition == usize::from(cue.symbolic) && self.expected == cue.right)
+                .then_some(cue.right);
+        }
+        if kind == Kind::ContraexemploCondicional {
+            let case = self.conditional_case.as_ref()?;
+            let condition = 2 * usize::from(case.antecedent) + usize::from(case.consequent);
+            let response = case.antecedent && !case.consequent;
+            return (self.condition == condition && self.expected == response).then_some(response);
+        }
         if kind == Kind::ComparacaoSegmentosEmContexto {
             let derived = self.length_case.as_ref()?.key(self.condition)?;
             return (self.object_key == Some(derived) && self.expected).then_some(true);
@@ -371,6 +870,7 @@ impl BinaryStimulus {
 struct BinaryDesign {
     labels: Vec<String>,
     preview_step_ms: Option<u32>,
+    max_slot_deviation_ms: Option<u32>,
     post_preview_ms: Option<u32>,
     limit_ms: u32,
     trials: Vec<BinaryStimulus>,
@@ -451,6 +951,7 @@ static SPATIAL_ORDER: LazyLock<SpatialOrderDesign> = LazyLock::new(|| {
 #[serde(rename_all = "snake_case")]
 pub enum Kind {
     EscolhaVisual,
+    SinalVisualUnico,
     MemoriaEspacial,
     ReordenacaoEspacial,
     MemoriaVerbal,
@@ -480,6 +981,27 @@ pub enum Kind {
     ConflitoSimbolico,
     PrevisaoComRetorno,
     ConfiancaLogica,
+    ContraexemploCondicional,
+    DirecaoOlharEsquematico,
+    ClassificacaoDadoEExplicacao,
+    CompararPadroesPareados,
+    DetectarAlvoComDistrator,
+    DetectarAlvoEmDuasSeries,
+    ReconhecerArranjoAposExposicoes,
+    LocalizarAlvoEmDuasLinhas,
+    ClassificarContornoSonoro,
+    CompararSeAAlturaSonoraMudou,
+    CompararDirecaoComFinalPareado,
+    PreverSimbolosEmTresTrechos,
+    ConferirOrdemDeFormas,
+    CompararMedidasDeRegua,
+    JulgarRotaAposAviso,
+    CompararFrequenciaPorCondicao,
+    DetectarConflitoEntreAvisos,
+    IdentificarUltimoSimboloDeUmGrupo,
+    EscolherDocumentoQueContemUmDado,
+    CompararDuracaoDeFormas,
+    VerificarMetaComAcoesLimitadas,
 }
 
 #[derive(Clone, Copy, Deserialize, Serialize)]
@@ -508,6 +1030,61 @@ pub struct Reaction {
     latency_ms: Option<u32>,
     frame_ms: u16,
     input: Option<Input>,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct SimpleCueTrial {
+    planned_wait_ms: u32,
+    onset_ms: Option<u32>,
+    end_ms: u32,
+    frame_ms: Option<u16>,
+    input: Option<Input>,
+}
+
+impl SimpleCueTrial {
+    fn valid(&self) -> bool {
+        let design = &*SIMPLE_CUE;
+        if !design.waits_ms.contains(&self.planned_wait_ms) {
+            return false;
+        }
+        match (self.onset_ms, self.frame_ms) {
+            (Some(onset), Some(frame)) => {
+                let Some(window) = self.end_ms.checked_sub(onset) else {
+                    return false;
+                };
+                (self.planned_wait_ms..=self.planned_wait_ms + design.scheduler_slack_ms)
+                    .contains(&onset)
+                    && (1..=design.scheduler_slack_ms as u16).contains(&frame)
+                    && if self.input.is_some() {
+                        window <= design.answer_limit_ms
+                    } else {
+                        (design.answer_limit_ms
+                            ..=design.answer_limit_ms + design.scheduler_slack_ms)
+                            .contains(&window)
+                    }
+            }
+            (None, None) => {
+                self.input.is_some()
+                    && self.end_ms <= self.planned_wait_ms + design.scheduler_slack_ms
+            }
+            _ => false,
+        }
+    }
+
+    fn response_latency(&self) -> Option<u32> {
+        self.input?;
+        self.end_ms.checked_sub(self.onset_ms?)
+    }
+}
+
+fn recorded_median(mut latencies: Vec<u32>) -> Option<f64> {
+    if latencies.is_empty() {
+        return None;
+    }
+    latencies.sort_unstable();
+    let count = latencies.len();
+    Some((f64::from(latencies[(count - 1) / 2]) + f64::from(latencies[count / 2])) / 2.0)
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -638,6 +1215,7 @@ enum InterruptionReason {
     PaginaOculta,
     PerdaDeFoco,
     Manual,
+    TemporizacaoIrregular,
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -661,6 +1239,8 @@ pub struct Detection {
     object_choice: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     preview_ms: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    preview_slots_ms: Option<[u32; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedure>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -744,6 +1324,7 @@ impl ProportionProcedure {
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Block {
     EscolhaVisual { trials: Vec<Reaction> },
+    SinalVisualUnico { trials: Vec<SimpleCueTrial> },
     MemoriaEspacial { trials: Vec<Memory> },
     ReordenacaoEspacial { trials: Vec<SpatialOrderTrial> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
@@ -773,6 +1354,27 @@ pub enum Block {
     ConflitoSimbolico { trials: Vec<Detection> },
     PrevisaoComRetorno { trials: Vec<Detection> },
     ConfiancaLogica { trials: Vec<Detection> },
+    ContraexemploCondicional { trials: Vec<Detection> },
+    DirecaoOlharEsquematico { trials: Vec<Detection> },
+    ClassificacaoDadoEExplicacao { trials: Vec<Detection> },
+    CompararPadroesPareados { trials: Vec<Detection> },
+    DetectarAlvoComDistrator { trials: Vec<Detection> },
+    DetectarAlvoEmDuasSeries { trials: Vec<Detection> },
+    ReconhecerArranjoAposExposicoes { trials: Vec<Detection> },
+    LocalizarAlvoEmDuasLinhas { trials: Vec<Detection> },
+    ClassificarContornoSonoro { trials: Vec<Detection> },
+    CompararSeAAlturaSonoraMudou { trials: Vec<Detection> },
+    CompararDirecaoComFinalPareado { trials: Vec<Detection> },
+    PreverSimbolosEmTresTrechos { trials: Vec<Detection> },
+    ConferirOrdemDeFormas { trials: Vec<Detection> },
+    CompararMedidasDeRegua { trials: Vec<Detection> },
+    JulgarRotaAposAviso { trials: Vec<Detection> },
+    CompararFrequenciaPorCondicao { trials: Vec<Detection> },
+    DetectarConflitoEntreAvisos { trials: Vec<Detection> },
+    IdentificarUltimoSimboloDeUmGrupo { trials: Vec<Detection> },
+    EscolherDocumentoQueContemUmDado { trials: Vec<Detection> },
+    CompararDuracaoDeFormas { trials: Vec<Detection> },
+    VerificarMetaComAcoesLimitadas { trials: Vec<Detection> },
 }
 
 #[derive(Clone, Deserialize, Serialize)]
@@ -816,6 +1418,42 @@ struct Summary {
     spatial_order: Option<[SpatialOrderCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedureCounts>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    rule_switch: Option<RuleSwitchCounts>,
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct RuleSwitchCounts {
+    same_expected_answer: usize,
+    current_only: usize,
+    prior_only: usize,
+    omitted_when_distinct: usize,
+}
+
+fn rule_switch_counts(trials: &[Detection], design: &BinaryDesign) -> Option<RuleSwitchCounts> {
+    let mut counts = RuleSwitchCounts::default();
+    let mut previous: Option<NumberRule> = None;
+    for (trial, stimulus) in trials.iter().zip(&design.trials) {
+        let (current, value) = stimulus.number_rule()?;
+        let condition = previous.map_or(0, |rule| 1 + usize::from(rule != current));
+        if condition != stimulus.condition {
+            return None;
+        }
+        if let Some(prior) = previous.filter(|rule| *rule != current) {
+            let current_answer = current.matches(value);
+            if current_answer == prior.matches(value) {
+                counts.same_expected_answer += 1;
+            } else {
+                match trial.response {
+                    Some(answer) if answer == current_answer => counts.current_only += 1,
+                    Some(_) => counts.prior_only += 1,
+                    None => counts.omitted_when_distinct += 1,
+                }
+            }
+        }
+        previous = Some(current);
+    }
+    Some(counts)
 }
 
 #[derive(Default, Deserialize, Serialize)]
@@ -1049,6 +1687,47 @@ impl Block {
             Self::ConflitoSimbolico { trials } => (trials, Kind::ConflitoSimbolico),
             Self::PrevisaoComRetorno { trials } => (trials, Kind::PrevisaoComRetorno),
             Self::ConfiancaLogica { trials } => (trials, Kind::ConfiancaLogica),
+            Self::ContraexemploCondicional { trials } => (trials, Kind::ContraexemploCondicional),
+            Self::DirecaoOlharEsquematico { trials } => (trials, Kind::DirecaoOlharEsquematico),
+            Self::ClassificacaoDadoEExplicacao { trials } => {
+                (trials, Kind::ClassificacaoDadoEExplicacao)
+            }
+            Self::CompararPadroesPareados { trials } => (trials, Kind::CompararPadroesPareados),
+            Self::DetectarAlvoComDistrator { trials } => (trials, Kind::DetectarAlvoComDistrator),
+            Self::DetectarAlvoEmDuasSeries { trials } => (trials, Kind::DetectarAlvoEmDuasSeries),
+            Self::ReconhecerArranjoAposExposicoes { trials } => {
+                (trials, Kind::ReconhecerArranjoAposExposicoes)
+            }
+            Self::LocalizarAlvoEmDuasLinhas { trials } => (trials, Kind::LocalizarAlvoEmDuasLinhas),
+            Self::ClassificarContornoSonoro { trials } => (trials, Kind::ClassificarContornoSonoro),
+            Self::CompararSeAAlturaSonoraMudou { trials } => {
+                (trials, Kind::CompararSeAAlturaSonoraMudou)
+            }
+            Self::CompararDirecaoComFinalPareado { trials } => {
+                (trials, Kind::CompararDirecaoComFinalPareado)
+            }
+            Self::PreverSimbolosEmTresTrechos { trials } => {
+                (trials, Kind::PreverSimbolosEmTresTrechos)
+            }
+            Self::ConferirOrdemDeFormas { trials } => (trials, Kind::ConferirOrdemDeFormas),
+            Self::CompararMedidasDeRegua { trials } => (trials, Kind::CompararMedidasDeRegua),
+            Self::JulgarRotaAposAviso { trials } => (trials, Kind::JulgarRotaAposAviso),
+            Self::CompararFrequenciaPorCondicao { trials } => {
+                (trials, Kind::CompararFrequenciaPorCondicao)
+            }
+            Self::DetectarConflitoEntreAvisos { trials } => {
+                (trials, Kind::DetectarConflitoEntreAvisos)
+            }
+            Self::IdentificarUltimoSimboloDeUmGrupo { trials } => {
+                (trials, Kind::IdentificarUltimoSimboloDeUmGrupo)
+            }
+            Self::EscolherDocumentoQueContemUmDado { trials } => {
+                (trials, Kind::EscolherDocumentoQueContemUmDado)
+            }
+            Self::CompararDuracaoDeFormas { trials } => (trials, Kind::CompararDuracaoDeFormas),
+            Self::VerificarMetaComAcoesLimitadas { trials } => {
+                (trials, Kind::VerificarMetaComAcoesLimitadas)
+            }
 
             _ => return None,
         };
@@ -1153,12 +1832,43 @@ impl Detection {
     }
 
     fn preview_matches(&self, design: &BinaryDesign, stimulus: &BinaryStimulus) -> bool {
-        match (design.preview_step_ms, self.preview_ms) {
-            (None, None) => stimulus.preview.is_empty(),
-            (Some(step), Some(ms)) => {
-                let nominal = step * stimulus.preview.len() as u32;
-                !stimulus.preview.is_empty()
-                    && (nominal.saturating_sub(100)..=nominal + 800).contains(&ms)
+        let frames = stimulus.preview_frames();
+        let nominal = if let Some(planned) = stimulus.planned_slots_ms {
+            let (Some(observed), Some(elapsed), Some(tolerance)) = (
+                self.preview_slots_ms,
+                self.preview_ms,
+                design.max_slot_deviation_ms,
+            ) else {
+                return false;
+            };
+            let total = u64::from(observed[0]) + u64::from(observed[1]);
+            if !(1..=120).contains(&tolerance)
+                || observed
+                    .iter()
+                    .zip(planned)
+                    .any(|(actual, plan)| actual.abs_diff(plan) > tolerance)
+                || (observed[0] > observed[1]) != stimulus.expected
+                || !(total.saturating_sub(3)..=total + 100).contains(&u64::from(elapsed))
+            {
+                return false;
+            }
+            Some(planned.iter().sum::<u32>())
+        } else {
+            if self.preview_slots_ms.is_some() {
+                return false;
+            }
+            design.preview_step_ms.map(|step| step * frames as u32)
+        };
+        match (nominal, self.preview_ms) {
+            (None, None) => frames == 0,
+            (Some(expected), Some(ms)) => {
+                frames > 0
+                    && (expected.saturating_sub(if stimulus.planned_slots_ms.is_some() {
+                        240
+                    } else {
+                        100
+                    })..=expected + 800)
+                        .contains(&ms)
                     && ms < self.onset_ms
                     && design
                         .post_preview_ms
@@ -1240,6 +1950,12 @@ impl Submission {
                 });
         }
         match &self.block {
+            Block::SinalVisualUnico { trials } if kind == Kind::SinalVisualUnico => {
+                length(trials.len(), SIMPLE_CUE.trials)
+                    && trials.iter().all(SimpleCueTrial::valid)
+                    && trials.iter().map(|row| u64::from(row.end_ms)).sum::<u64>()
+                        <= u64::from(self.duration_ms)
+            }
             Block::EscolhaVisual { trials } if kind == Kind::EscolhaVisual => {
                 length(trials.len(), REACTION_TRIALS)
                     && trials.iter().all(|trial| {
@@ -1347,9 +2063,33 @@ impl Submission {
             confidence_accuracy: None,
             serial_recall: None, spatial_order: None,
             proportion_procedure: None,
+            rule_switch: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
         };
         match &self.block {
+            Block::SinalVisualUnico { trials } => {
+                let mut latencies = Vec::new();
+                summary.trials = trials.len();
+                for trial in trials {
+                    let long = trial
+                        .frame_ms
+                        .is_some_and(|frame| frame > SIMPLE_CUE.long_frame_ms);
+                    summary.long_frames += usize::from(long);
+                    match trial.response_latency() {
+                        None if trial.input.is_none() => summary.omissions += 1,
+                        None => summary.early += 1,
+                        Some(latency) if latency < SIMPLE_CUE.early_ms => summary.early += 1,
+                        Some(latency) => {
+                            summary.exact += 1;
+                            if !long {
+                                latencies.push(latency);
+                            }
+                        }
+                    }
+                }
+                summary.median_correct_latency_ms = recorded_median(latencies);
+                summary.interpretation = "Intervalos do relógio do navegador entre a marca de apresentação e o acionamento. Os limites de antecipação e quadro demorado são operacionais. A resolução do relógio, a renderização e o dispositivo afetam o registro. Uma execução isolada não estima velocidade cognitiva nem fornece latência física.".into();
+            }
             Block::EscolhaVisual { trials } => {
                 let mut latencies = Vec::new();
                 summary.trials = trials.len();
@@ -1368,14 +2108,7 @@ impl Submission {
                         }
                     }
                 }
-                latencies.sort_unstable();
-                let count = latencies.len();
-                if count > 0 {
-                    summary.median_correct_latency_ms = Some(
-                        (f64::from(latencies[(count - 1) / 2]) + f64::from(latencies[count / 2]))
-                            / 2.0,
-                    );
-                }
+                summary.median_correct_latency_ms = recorded_median(latencies);
             }
             Block::ReordenacaoEspacial { trials } => {
                 let mut counts = [SpatialOrderCounts::default(), SpatialOrderCounts::default()];
@@ -1464,7 +2197,28 @@ impl Submission {
             | Block::MonitoramentoSequencial { .. }
             | Block::ConflitoSimbolico { .. }
             | Block::PrevisaoComRetorno { .. }
-            | Block::ConfiancaLogica { .. } => {
+            | Block::ConfiancaLogica { .. }
+            | Block::ContraexemploCondicional { .. }
+            | Block::DirecaoOlharEsquematico { .. }
+            | Block::ClassificacaoDadoEExplicacao { .. }
+            | Block::CompararPadroesPareados { .. }
+            | Block::DetectarAlvoComDistrator { .. }
+            | Block::DetectarAlvoEmDuasSeries { .. }
+            | Block::ReconhecerArranjoAposExposicoes { .. }
+            | Block::LocalizarAlvoEmDuasLinhas { .. }
+            | Block::ClassificarContornoSonoro { .. }
+            | Block::CompararSeAAlturaSonoraMudou { .. }
+            | Block::CompararDirecaoComFinalPareado { .. }
+            | Block::PreverSimbolosEmTresTrechos { .. }
+            | Block::ConferirOrdemDeFormas { .. }
+            | Block::CompararMedidasDeRegua { .. }
+            | Block::JulgarRotaAposAviso { .. }
+            | Block::CompararFrequenciaPorCondicao { .. }
+            | Block::DetectarConflitoEntreAvisos { .. }
+            | Block::IdentificarUltimoSimboloDeUmGrupo { .. }
+            | Block::EscolherDocumentoQueContemUmDado { .. }
+            | Block::CompararDuracaoDeFormas { .. }
+            | Block::VerificarMetaComAcoesLimitadas { .. } => {
                 let (trials, design, kind) = self.block.binary().expect("protocolo binário");
                 let mut conditions: Vec<_> = design
                     .labels
@@ -1474,7 +2228,9 @@ impl Submission {
                         counts: VisualCounts::default(),
                         recognition: matches!(
                             kind,
-                            Kind::ReconhecimentoArranjos | Kind::ParesFiguraPalavra
+                            Kind::ReconhecimentoArranjos
+                                | Kind::ParesFiguraPalavra
+                                | Kind::ReconhecerArranjoAposExposicoes
                         )
                         .then(DetectionCounts::default),
                         information: (kind == Kind::AcessoInformacaoPersonagem)
@@ -1539,6 +2295,9 @@ impl Submission {
                 if kind == Kind::ConfiancaLogica {
                     summary.confidence_accuracy = Some(confidence_accuracy(trials));
                 }
+                if kind == Kind::TrocaRegra {
+                    summary.rule_switch = rule_switch_counts(trials, design);
+                }
             }
         }
         Report {
@@ -1552,6 +2311,41 @@ impl Submission {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn single_visual_cue_preserves_anticipations_and_checks_the_recorded_window() {
+        let mut payload = json!({"device":"celular","interruptions":1,"duration_ms":7500,
+        "block":{"kind":"sinal_visual_unico","trials":[
+            {"planned_wait_ms":700,"onset_ms":null,"end_ms":650,"frame_ms":null,"input":"toque"},
+            {"planned_wait_ms":950,"onset_ms":980,"end_ms":1020,"frame_ms":16,"input":"toque"},
+            {"planned_wait_ms":700,"onset_ms":730,"end_ms":920,"frame_ms":16,"input":"toque"},
+            {"planned_wait_ms":700,"onset_ms":780,"end_ms":1020,"frame_ms":80,"input":"toque"},
+            {"planned_wait_ms":1200,"onset_ms":1240,"end_ms":3242,"frame_ms":16,"input":null}
+        ]}});
+        let submission: Submission = serde_json::from_value(payload.clone()).unwrap();
+        assert!(submission.valid(Kind::SinalVisualUnico, false));
+        assert!(!submission.valid(Kind::SinalVisualUnico, true));
+        assert!(!submission.valid(Kind::EscolhaVisual, false));
+        let summary = submission.report().summary;
+        assert_eq!((summary.trials, summary.exact, summary.early), (5, 2, 2));
+        assert_eq!((summary.omissions, summary.long_frames), (1, 1));
+        assert_eq!(summary.median_correct_latency_ms, Some(190.0));
+        for (index, field, value) in [
+            (0, "input", json!(null)),
+            (1, "planned_wait_ms", json!(999)),
+            (2, "end_ms", json!(729)),
+            (3, "frame_ms", json!(null)),
+            (4, "end_ms", json!(3239)),
+        ] {
+            let mut tampered = payload.clone();
+            tampered["block"]["trials"][index][field] = value;
+            let tampered: Submission = serde_json::from_value(tampered).unwrap();
+            assert!(!tampered.valid(Kind::SinalVisualUnico, false), "{field}");
+        }
+        payload["duration_ms"] = json!(6800);
+        let inconsistent: Submission = serde_json::from_value(payload).unwrap();
+        assert!(!inconsistent.valid(Kind::SinalVisualUnico, false));
+    }
 
     #[test]
     fn describes_omissions_early_replies_and_frame_quality_separately() {
@@ -1673,9 +2467,25 @@ mod tests {
     #[test]
     fn experimental_previews_require_exposure_and_preserve_earlier_serialization() {
         for (kind, code) in [
+            (
+                Kind::ClassificarContornoSonoro,
+                "classificar_contorno_sonoro",
+            ),
+            (
+                Kind::CompararSeAAlturaSonoraMudou,
+                "comparar_se_a_altura_sonora_mudou",
+            ),
+            (
+                Kind::CompararDirecaoComFinalPareado,
+                "comparar_direcao_com_final_pareado",
+            ),
             (Kind::ReconhecimentoVerbal, "reconhecimento_verbal"),
             (Kind::ReconhecimentoArranjos, "reconhecimento_arranjos"),
             (Kind::ParesFiguraPalavra, "pares_figura_palavra"),
+            (
+                Kind::ReconhecerArranjoAposExposicoes,
+                "reconhecer_arranjo_apos_exposicoes",
+            ),
             (Kind::AtribuicaoFonteExterna, "atribuicao_fonte_externa"),
             (Kind::PistaEspacial, "pista_espacial"),
             (Kind::AvisoTemporal, "aviso_temporal"),
@@ -1685,7 +2495,7 @@ mod tests {
         ] {
             let d = &BINARY_DESIGNS[&kind];
             let trial = &d.trials[0];
-            let nominal = d.preview_step_ms.unwrap() * trial.preview.len() as u32;
+            let nominal = d.preview_step_ms.unwrap() * trial.preview_frames() as u32;
             let record = json!({"device":"celular","interruptions":0,"duration_ms":7000,
                 "block":{"kind":code,"trials":[{"signal_present":trial.expected,"response":null,
                     "onset_ms":nominal+700,"response_ms":null,"frame_ms":16,"input":null,"confidence":null}]}});

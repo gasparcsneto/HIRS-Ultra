@@ -12,7 +12,30 @@ O evento de apresentação do software é a segunda marca de `requestAnimationFr
 
 Ocultar a página, perder foco ou interromper manualmente cancela a tentativa ativa. O rascunho registra o total de interrupções e até 12 eventos com razão e tempo acumulado. Eventos disparados depois da conclusão, repetição de tecla e chamadas atrasadas de uma tentativa cancelada não geram respostas. O dispositivo é declarado pelo participante, sem identificação automática de hardware. O contexto e o método de entrada são conservados por suas unidades de observação.
 
+Quando o navegador sai dos limites já definidos para apresentação,
+intervalo ou resposta, o histórico registra desvio de temporização de
+software. A interface explica a interrupção e permite outra tentativa.
+As medições físicas do dispositivo dependem de instrumentação própria.
+
 O intervalo observado inclui espera de agendamento e atrasos desconhecidos de vídeo, teclado, mouse ou toque. A marca de quadro do navegador não indica a chegada da luz à tela. A rotina de entrada não indica o instante físico de acionamento. Nenhuma dessas medidas separa, por si só, o processo cognitivo dos atrasos do dispositivo. O ensaio automatizado exercita mudanças de visibilidade, expiração, eventos fora de ordem, consistência dos intervalos e persistência com relógios de software. [W3C High Resolution Time Level 3](https://www.w3.org/TR/hr-time-3/)
+
+### Comparação de altura com tom final pareado
+
+O protocolo original acrescenta 16 tentativas. Cada uma das oito
+frequências finais nominais aparece uma vez depois de um tom mais
+grave e uma vez depois de um tom mais agudo. As direções e faixas
+finais têm a mesma distribuição em duas seções com ordem definida.
+Nessa programação, uma regra que use apenas o tom final acerta no
+máximo 8 de 16 chaves. Uma regra que use apenas o inicial alcança
+10 de 16, pois alguns valores iniciais são exclusivos de uma direção.
+
+A tarefa registra classificação, omissão, confiança facultativa,
+interrupção e marcas de software. Altera a distribuição dos estímulos
+em relação ao primeiro protocolo, cuja edição continua disponível
+no histórico. As respostas descrevem o desempenho no material usado.
+A estratégia de escuta e a precisão física ficam em aberto. A
+interpretação de resultados em escuta exige avaliação específica.
+[Ficha de operacionalização](../catalog/sources/hio-tons-finais-pareados.tsv)
 
 ### Procedimento de calibração física
 
@@ -30,6 +53,72 @@ O intervalo observado inclui espera de agendamento e atrasos desconhecidos de v�
 - **Identificação no HC3LM.** A análise de informação no bloco gaussiano avalia 28 combinações de suporte de métodos e amostra externa, com 0 a 100 observações pareadas e 0 a 24 medidas externas. Sem calibração externa, o posto fica abaixo de três mesmo com 100 pares. Um segundo método raro pode restabelecer o posto com calibração, enquanto a curvatura mantém a abstenção. O erro-padrão para a localização usa a variância da primeira média e da calibração externa independente. Esse desenho mantém cargas e ruídos conhecidos. Ele não resolve a identificação de múltiplos estados ou métodos com cargas desconhecidas.
 
 LBA, modelos de corrida, IRT de tempo de resposta, HMM e modelos velocidade–acurácia permanecem em investigação. A comparação independente dos métodos desta etapa usa `scripts/compare_cognitive_processes.py` sobre a exportação sintética de `/api/research/hpcl-demo`.
+
+### Sensibilidade da difusão a atrasos de registro
+
+O ensaio soma aos momentos do tempo de treino a média e a variância
+de um atraso sintético independente do tempo de decisão. As escolhas
+e as sementes são as mesmas. Na estimação por momentos, um atraso
+constante e o aumento do tempo não decisório geram os mesmos momentos
+e probabilidades de escolha. Um atraso variável aumenta a variância.
+A fronteira estimada cresce com a quarta raiz da razão de variâncias,
+e a deriva é reescalada para preservar a probabilidade de escolha.
+A integração numérica da sobrevivência confirmou a expressão analítica
+nos seis ajustes com suporte. Os três casos com poucas respostas em
+uma das opções preservaram a abstenção em todos os cenários.
+
+O atraso constante hipotético de 80 ms mudou apenas o tempo não
+decisório, pelo mesmo valor a menos de erro numérico. A condição
+equiprovável de 40 e 120 ms tinha a mesma média. Nela, a fronteira
+aumentou de 0,0007 a 0,0017 e o tempo não decisório aumentou de
+77,6 a 78,7 ms. A mistura de estresse de 20 e 480 ms aumentou a
+fronteira de 0,0231 a 0,0497 e o tempo não decisório de 177 a 207 ms.
+Os ajustes densos permaneceram dentro dos limites do estimador. A
+admissibilidade numérica deixa indeterminada a origem do atraso.
+
+Esses atrasos são valores de sensibilidade. A análise usa momentos
+e assume independência entre atraso e decisão. Para interpretar
+tempos de navegador como medida de processo, é preciso calibrar a
+latência de registro e avaliar dependência da tarefa, dispositivo e
+modalidade de resposta. A investigação individual usa os intervalos
+observáveis do software e mantém essa incerteza. A saída sintética
+reproduziu o SHA-256 `1b3f4ad9127fbbcfe10d05b9e5454999eafca6463db8c3ace9808f88bfb557cd`.
+
+```bash
+python3 scripts/compare_cognitive_processes.py /tmp/hirs-hpcl-demo.json --latency-sensitivity /tmp/hirs-sensibilidade-atraso.json
+```
+
+### Curvas de prática com as mesmas tentativas futuras
+
+Comparamos uma média estacionária, um decaimento exponencial e um
+decaimento de potência. As duas curvas estimam uma assíntota e um
+excesso inicial não negativos, com taxa desconhecida em uma grade.
+O ajuste usa as primeiras 12 ou 40 repetições. A comparação usa, nos
+dois casos, as mesmas tentativas 41 a 64, com seis sementes e ruído
+compartilhado entre os desenhos. A faixa de taxas próximas usa uma
+tolerância de 1% no resíduo do treino. Ela descreve sensibilidade do
+ajuste. Os casos de amplitude nula ou taxa na borda são sinalizados
+para abstenção na interpretação da taxa.
+[Newell e Rosenbloom, 1981](https://iiif.library.cmu.edu/file/Newell_box00089_fld06179_doc0001/Newell_box00089_fld06179_doc0001.pdf) · [Heathcote, Brown e Mewhort, 2000](https://doi.org/10.3758/BF03212979)
+
+Quando o gerador era exponencial, esse modelo teve o menor RMSE em
+uma das seis sementes com 12 repetições e em quatro com 40. Quando
+o gerador era de potência, a potência teve menor RMSE em cinco de
+seis nos dois cortes. A potência também foi melhor em todas as
+sementes no corte de 40 quando a curva simulada era a média de duas
+exponenciais. No controle estacionário, a média venceu ou empatou
+em cinco de seis nos dois cortes. O modelo com menor erro futuro
+deixa em aberto a forma do processo gerador.
+
+Uma otimização contínua multivariada conferiu os 96 ajustes. A
+diferença máxima de RMSE de treino foi de 0,057 ms. O JSON repetido
+teve SHA-256 `9151399d6677b1d701554f47cceb99b2d9967511a1520f2a68712b04b9177fc5`.
+O exercício usa tempos simulados e mantém a classificação das
+observações pessoais como descritiva.
+
+```bash
+python3 scripts/compare_cognitive_processes.py --practice-curves /tmp/hirs-curvas-pratica.json
+```
 
 ## Viabilidade de CAT e MCAT
 

@@ -58,6 +58,12 @@ integridade no destino de restauração antes de alterar a pasta usada no
 dia a dia. Versões antigas continuam na pasta de artefatos. Para voltar,
 use uma cópia anterior compatível e um destino separado.
 
+O esquema 12 acrescenta a procedência de consentimento às novas sessões.
+As sessões legadas continuam visíveis para consulta e exportação. A
+reutilização automática exige uma aceitação de origem verificável. Para
+reverter a um binário com esquema 11, use uma cópia cifrada anterior à
+atualização. O banco migrado permanece na versão 12.
+
 ## Acesso privado pelo iPhone
 
 O servidor HIRS permanece em `127.0.0.1`. Para usar Safari no iPhone,

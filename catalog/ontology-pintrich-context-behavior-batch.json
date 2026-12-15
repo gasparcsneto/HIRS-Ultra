@@ -1,0 +1,430 @@
+{
+  "base_release": "0.115.0",
+  "release": "0.116.0",
+  "nodes": [
+    {
+      "id": "pintrich-srl-regulacao-do-comportamento",
+      "kind": "subdominio",
+      "label": "Área comportamental da aprendizagem autorregulada em Pintrich",
+      "definition": "Área que reúne a observação e o controle de ações na atividade de aprendizagem, como ajustar o esforço e pedir ajuda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-regulacao-do-contexto",
+      "kind": "subdominio",
+      "label": "Área contextual da aprendizagem autorregulada em Pintrich",
+      "definition": "Área que reúne a percepção, o acompanhamento, a mudança e a avaliação das condições da tarefa e de seu contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-monitorar-comportamento-proprio",
+      "kind": "faceta",
+      "label": "Acompanhamento das próprias ações durante o estudo",
+      "definition": "Observação da ação da própria pessoa em execução, incluindo atenção ao uso de tempo, ao esforço e à necessidade de auxílio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-ajustar-esforco-durante-tarefa",
+      "kind": "faceta",
+      "label": "Ajuste do esforço durante uma tarefa de aprendizagem",
+      "definition": "Aumento ou redução da dedicação durante a tarefa, na área de controle do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-buscar-auxilio-em-tarefa",
+      "kind": "faceta",
+      "label": "Busca de auxílio durante uma tarefa de aprendizagem",
+      "definition": "Ação de recorrer a ajuda na execução da tarefa, como estratégia de regulação do comportamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-monitorar-mudancas-nas-condicoes",
+      "kind": "faceta",
+      "label": "Acompanhamento de condições que mudam durante o estudo",
+      "definition": "Atenção a alterações nas exigências da tarefa ou no ambiente que ocorrem enquanto a pessoa aprende.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-mudar-ou-renegociar-tarefa",
+      "kind": "faceta",
+      "label": "Alteração ou renegociação da tarefa em andamento",
+      "definition": "Ação para modificar condições da própria tarefa de aprendizagem, inclusive uma tentativa de renegociar sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-mudar-ou-deixar-contexto",
+      "kind": "faceta",
+      "label": "Mudança ou saída do ambiente de aprendizagem",
+      "definition": "Ação para alterar o contexto em que a tarefa se realiza ou sair desse contexto durante sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "pintrich-srl-avaliar-condicoes-do-contexto",
+      "kind": "faceta",
+      "label": "Avaliação posterior do contexto de aprendizagem",
+      "definition": "Juízo posterior sobre as condições do ambiente em que a atividade foi realizada. O referente é o contexto da execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "id": "hirs116-esforco-alterado-entre-etapas-de-estudo",
+      "kind": "indicador",
+      "label": "Ação de aumentar ou reduzir dedicação entre etapas",
+      "definition": "Registro de uma alteração na dedicação durante a mesma atividade de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Em atividade breve já escolhida, anotar a ação executada em duas etapas comparáveis, como aumentar ou reduzir a quantidade de tentativas. Guardar o que mudou e a razão declarada em campos separados. Registrar e distinguir ausência, indeterminação e recusa. Uma alteração de comportamento pode ter várias explicações e pode ter a mesma origem de outros registros."
+    },
+    {
+      "id": "hirs116-pedido-de-auxilio-executado-em-tarefa",
+      "kind": "indicador",
+      "label": "Registro de um pedido de auxílio durante uma tarefa",
+      "definition": "Relato de uma ação executada para obter auxílio em ponto identificado de uma tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Em tarefa delimitada, anotar se houve pedido, de que recurso precisava e o que ocorreu na sequência. Se houver terceiros, usar papéis genéricos. Separar necessidade, ação e resposta recebida. Registrar e distinguir ausência, indeterminação e recusa. Um episódio tem alcance contextual e pode compartilhar origem com outros registros."
+    },
+    {
+      "id": "hirs116-condicoes-antes-e-depois-de-alteracao-percebida",
+      "kind": "indicador",
+      "label": "Comparação das condições da tarefa quando algo muda",
+      "definition": "Registro de uma condição observada em dois pontos da execução da tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Anotar a condição anterior e a posterior em torno de uma alteração percebida. Separar materiais, regras ou condições externas do progresso pessoal e distinguir anotações da ocasião de reconstruções. Registrar e distinguir ausência, indeterminação e recusa. A localização temporal de um relato retrospectivo pode permanecer incerta."
+    },
+    {
+      "id": "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho",
+      "kind": "indicador",
+      "label": "Tentativa de alterar uma condição da tarefa e seu desfecho",
+      "definition": "Registro de uma solicitação executada sobre uma regra, prazo ou procedimento da tarefa durante a sua realização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Em uma situação de aprendizagem já ocorrida, anotar a condição inicial e a tentativa de alteração com o desfecho conhecido. Distinguir sugestão, pedido executado e condição que realmente mudou. Registrar separadamente ausência, indeterminação e recusa. Identificar fonte comum quando o episódio também foi usado em outro roteiro."
+    },
+    {
+      "id": "hirs116-juizo-do-ambiente-com-criterio-depois",
+      "kind": "indicador",
+      "label": "Julgamento do ambiente com um critério após o estudo",
+      "definition": "Registro da avaliação posterior de uma condição contextual com critério identificado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ],
+      "operationalization": "Após atividade breve voluntária, identificar condição externa, critério de julgamento e quando o critério foi escolhido. Separar a apreciação do ambiente do desempenho obtido. Registrar e distinguir ausência, indeterminação e recusa. O julgamento situa um episódio e não demonstra efeitos causais do ambiente."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "pintrich-srl-regulacao-do-comportamento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-regulacao-do-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-monitorar-comportamento-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-comportamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-monitorar-comportamento-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-monitorar-progresso",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-ajustar-esforco-durante-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-comportamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-ajustar-esforco-durante-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "zimmerman-srl-regular-envolvimento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-buscar-auxilio-em-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-comportamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-buscar-auxilio-em-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "cope21-instrumental",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "carver-brief-cope-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-monitorar-mudancas-nas-condicoes",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-contexto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-mudar-ou-renegociar-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-contexto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-mudar-ou-deixar-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-contexto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "pintrich-srl-avaliar-condicoes-do-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-regulacao-do-contexto",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs116-esforco-alterado-entre-etapas-de-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-ajustar-esforco-durante-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs116-pedido-de-auxilio-executado-em-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-buscar-auxilio-em-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs116-condicoes-antes-e-depois-de-alteracao-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-monitorar-mudancas-nas-condicoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-mudar-ou-renegociar-tarefa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs116-juizo-do-ambiente-com-criterio-depois",
+        "version": 1
+      },
+      "to": {
+        "id": "pintrich-srl-avaliar-condicoes-do-contexto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "panadero-revisao-srl-2017-pintrich",
+      "citation": "Panadero E. A Review of Self-regulated Learning: Six Models and Four Directions for Research. Frontiers in Psychology, 2017, 8:422. Síntese secundária, seção Pintrich’s SRL Model e Figura 10 adaptada de Pintrich (2000). CC BY na publicação.",
+      "locator": "https://doi.org/10.3389/fpsyg.2017.00422",
+      "accessed_on": "2026-12-12"
+    }
+  ]
+}

@@ -227,11 +227,24 @@ fn review(manifest: Manifest, evidence: sire::Catalog) -> Report {
 
 #[cfg(test)]
 mod tests {
+    use std::collections::BTreeSet;
+
     use super::*;
 
     #[test]
     fn every_public_candidate_requires_review_and_no_agent_enables_application() {
-        assert_eq!(REVIEW.records.len(), 25);
+        let manifest: Manifest =
+            serde_json::from_str(include_str!("../../../catalog/curation.json")).unwrap();
+        let expected: BTreeSet<_> = manifest.candidates.iter().map(|item| &item.id).collect();
+        let actual: BTreeSet<_> = REVIEW
+            .records
+            .iter()
+            .map(|item| &item.candidate.id)
+            .collect();
+        assert!(!expected.is_empty());
+        assert_eq!(expected.len(), manifest.candidates.len());
+        assert_eq!(actual.len(), REVIEW.records.len());
+        assert_eq!(actual, expected);
         assert!(REVIEW.records.iter().all(|item| item.dossier.is_some()));
         assert!(
             REVIEW

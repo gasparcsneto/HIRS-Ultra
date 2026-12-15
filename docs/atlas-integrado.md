@@ -44,6 +44,10 @@ vigentes do HMAA para consentimento, protocolo, revisão, contexto e intervalo.
 
 A perspectiva processual abre a ficha do protocolo no HMAA sem alterar o plano. O participante pode selecionar o escopo na configuração se desejar executá-lo. Os relatórios HMAA vinculam o escopo às perspectivas estrutural e temporal. Valores instrumentais externos continuam sob as regras de proveniência existentes. A integração de resultados heterogêneos se abstém de produzir um escore psicológico.
 
+A perspectiva estrutural conserva a regra de observação do indicador
+quando o dossiê é aberto. A regra vem da mesma revisão da definição
+exibida.
+
 ## Margem da jornada Deep em WebKit
 
 Na revisão `4b097d9`, quatro execuções locais sintéticas repetiram a
@@ -172,10 +176,41 @@ passe a outra edição. Registros sem edição de roteiro têm ausência
 explícita. A apresentação exclui os textos associados a esses vínculos e
 as condições de consentimento e exclusão continuam aplicáveis.
 
+Quando há grupos diferentes na cronologia, o filtro de protocolo e
+edição restringe os vínculos pelo identificador público do protocolo,
+a edição da atividade e a versão do roteiro. Registros sem
+correspondência no catálogo formam a opção de protocolo indisponível,
+com as versões guardadas ainda visíveis em cada linha. O filtro pode ser
+combinado com contexto, método e datas. A demonstração de equivalência
+entre medições exige evidência própria.
+
+Na auditoria estática, `scripts/audit_scientific_coverage.py --sobreposicoes`
+preserva as repetições textuais e apresenta separadamente rótulos que,
+após normalizar caixa, acentos e pontuação, coincidem entre indicadores
+ligados ao mesmo alvo e revisão vigentes. Na edição 0.181.0 foram
+examinados 1.727 indicadores. A triagem encontrou dez grupos com
+definição repetida e cinco com operação repetida, sem rótulos repetidos
+nessa vizinhança. Os grupos são candidatos à revisão conceitual, com
+fontes, vínculos, versões e atividades preservados.
+
 Uma convergência declarada conta registros distintos vinculados à mesma
 revisão. Eles podem compartilhar pessoa, ocasião, método ou outra origem.
 A comparabilidade longitudinal e a independência dependem de evidências
 próprias.
+
+O grafo sinaliza direções declaradas opostas quando há vínculos
+vigentes relacionados e contrários para o mesmo nó e revisão. Vínculos
+em alvos diferentes, mesmo dentro do mesmo dossiê, mantêm suas direções
+separadas. O contexto e o método continuam disponíveis para examinar
+a comparabilidade. O marcador expressa declarações do participante.
+
+A perspectiva integrativa mostra os registros com direções opostas por
+alvo e revisão. Para cada direção, lista os tipos de registro, os contextos
+declarados e a quantidade de registros sem contexto. O vínculo abre a
+perspectiva contextual no mesmo escopo do relatório. Revogação e exclusão
+atualizam o agrupamento a partir dos registros vigentes. As diferenças de
+contexto orientam a leitura e a investigação complementar. A comparabilidade
+entre esses registros e a independência das fontes permanecem indeterminadas.
 
 No modo longitudinal dos roteiros descritivos originais, o
 planejamento verifica a atividade e as duas edições gravadas antes
@@ -183,3 +218,87 @@ de selecionar uma referência ou um retorno. A cronologia ainda mostra
 as evidências históricas associadas. Cada edição pode ter sua própria
 linha de base. Uma edição compatível é uma condição operacional para a
 comparação, cujos limites incluem a janela, o contexto e o método.
+
+## Escopo da consulta de evidências
+
+A consulta ao dossiê carrega vínculos do nó solicitado e dos seus
+indicadores diretos. Preserva o histórico do nó e a ordem cronológica.
+Consentimento e revisão vigente continuam determinando a inclusão de
+registros no grafo. O HMAA e a exportação mantêm a leitura integral
+necessária aos seus fluxos.
+
+Dois ensaios sintéticos mantiveram fixas 1.201 fontes e variaram apenas
+a quantidade de vínculos a um alvo alheio. Cada ensaio alternou os
+binários em quatro blocos, com 24 solicitações autenticadas por bloco.
+O JSON completo permaneceu idêntico nos dois binários e volumes.
+O plano SQL comparativo usou o índice existente por identificador de nó.
+
+| Ensaio | Vínculos alheios | Faixa de p50 na base | Faixa de p50 com filtro |
+| --- | ---: | ---: | ---: |
+| Com outra suíte em execução | 60 | 14,14–14,71 ms | 15,61–17,26 ms |
+| Com outra suíte em execução | 1.200 | 21,14–23,63 ms | 14,58–17,03 ms |
+| Sem a outra suíte, ordem invertida | 60 | 13,65–13,69 ms | 13,23–13,95 ms |
+| Sem a outra suíte, ordem invertida | 1.200 | 21,06–21,18 ms | 13,44–13,61 ms |
+
+Os tempos correspondem à rota HTTP em loopback na instância Cloud.
+O cenário maior apresentou ganho nas duas ordens. No cenário menor,
+a primeira execução teve p50 superior e a réplica apresentou faixas
+próximas. O maior p95 com filtro na réplica menor foi 20,09 ms,
+ante 15,62 ms na base. A dispersão entre blocos limita a estimativa
+de latência de cauda para outros ambientes e cargas.
+
+## Carregamento do catálogo da edição
+
+O servidor serializa uma vez o catálogo fixado na compilação e
+reutiliza os bytes após verificar a sessão de cada solicitação.
+Consultas a registros individuais seguem pelas rotas autenticadas.
+A política HTTP `Cache-Control: no-store` permanece aplicada.
+
+Em dois processos de depuração com Atlas 0.141.0, bancos isolados e
+sessões sintéticas, 24 pares alternados de solicitações em loopback
+após três aquecimentos tiveram medianas de 134,29 ms na base e 1,57 ms
+com a reutilização. Os 3.182.169 bytes da resposta coincidiram em
+todas as solicitações. O teste também confirmou HTTP 401 após
+aquecimento quando a sessão foi omitida. O ensaio mede o servidor
+Cloud aquecido. Rede, primeira solicitação, distribuição de cauda e
+dispositivos físicos exigem medidas próprias.
+
+O catálogo estático aceita gzip após autenticação. O servidor negocia
+o formato com `Accept-Encoding` e mantém `Cache-Control: no-store`.
+A compressão está restrita à rota `GET /api/foundation`. As rotas de
+registros pessoais e exportação usam respostas sem essa compressão.
+
+Em oito pares alternados no loopback Linux, com o Atlas 0.160.0
+e o servidor em perfil de depuração, as representações coincidiram
+byte a byte depois de descomprimir. A transferência caiu de 3.600.129
+para 883.026 bytes com a configuração rápida, redução de 75,5%.
+O tempo total mediano subiu de 4,7 para 137,6 ms nesse ensaio local.
+A configuração padrão obteve 570.935 bytes em 304,1 ms. A opção rápida
+foi escolhida para limitar o trabalho a cada requisição. A latência
+nos dispositivos físicos ainda exige medição.
+
+No Atlas 0.178.0, o servidor passou a reutilizar em memória a resposta
+gzip completa do catálogo estático. A negociação continua a cargo da
+mesma camada HTTP. A primeira consulta gzip autorizada materializa a
+representação do processo. Autenticação, `Vary: accept-encoding` e
+`Cache-Control: no-store` continuam aplicados. O catálogo em memória
+não contém dados de participantes.
+
+Em 24 pares alternados por versão, com processos de depuração no
+loopback Cloud, a mediana gzip aquecida caiu de 157,7 para 1,5 ms.
+O percentil empírico de 95% passou de 180,4 para 2,3 ms. Os 993.865
+bytes gzip reproduziram os 3.994.334 bytes da representação sem
+compressão. A primeira consulta gzip após materializar o JSON levou
+152,8 ms na versão nova. Esses tempos medem o servidor local e sua
+resposta, sem caracterizar renderização, conexão externa ou aparelho
+físico.
+
+## Atividades descritivas de métodos distintos
+
+A cobertura por macrodomínio apresenta quantos elementos têm
+indicadores vigentes associados a atividades de observação e de
+autorreflexão. O total global deduplica os alvos de operacionalização.
+Aulas continuam na contagem de estudo. A disponibilidade das duas
+formas de investigação no catálogo não estabelece comparabilidade
+dos registros produzidos, independência entre fontes ou validade
+de medida. [Classificação e cobertura](cobertura-operacional.md)

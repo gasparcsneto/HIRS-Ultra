@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "reviewed_on": "2026-12-06",
+  "version": "2.13.0",
+  "reviewed_on": "2026-12-13",
   "dossiers": [
     {
       "id": "ipip-bffm-50-en",
@@ -585,10 +585,10 @@
     },
     {
       "id": "scs-sf-ptbr",
-      "edition": "SCS-SF de 12 itens, versão brasileira do estudo de 2022",
+      "edition": "SCS-SF de 12 itens derivados das respostas à SCS brasileira de 26 itens no estudo de 2022",
       "references": [
         {
-          "title": "Estudo primário da versão brasileira",
+          "title": "Estudo brasileiro com as 12 respostas selecionadas da forma longa",
           "doi": "10.34019/1982-1247.2022.v16.31549",
           "url": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
@@ -596,32 +596,40 @@
           "title": "Publicação da versão original",
           "doi": "10.1002/cpp.702",
           "url": "https://doi.org/10.1002/cpp.702"
+        },
+        {
+          "title": "Permissões e chave da SCS-SF original publicadas pela autora",
+          "url": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf"
+        },
+        {
+          "title": "Forma longa brasileira de Souza e Hutz de 2016, hospedada pela autora da escala original",
+          "url": "https://self-compassion.org/wp-content/uploads/2018/05/BrazilianPortugueseSCS.pdf"
         }
       ],
       "fields": {
         "pt_br": {
           "status": "confirmado",
-          "detail": "A referência primária identifica uma versão brasileira.",
+          "detail": "A publicação identifica a forma longa brasileira de 26 itens e enumera as 12 posições extraídas. O cotejo das chaves publicadas confirmou a correspondência dos seis pares por domínio. O estudo não administrou um formulário curto autônomo.",
           "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "reproduction": {
           "status": "pendente",
-          "detail": "Direitos para tradução, redistribuição e reprodução no HIRS dependem de confirmação por edição e finalidade.",
-          "source": "https://self-compassion.org/self-compassion-scales-for-researchers/"
+          "detail": "A autora permite uso da forma curta original e tradução sob as condições publicadas. A autorização específica para reproduzir a redação brasileira derivada no software e distribuí-la continua pendente.",
+          "source": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf"
         },
         "scoring": {
           "status": "pendente",
-          "detail": "A versão curta exige conferir a chave de pontuação e o uso do total ou das subescalas com o estudo brasileiro e o manual.",
-          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
+          "detail": "A documentação da autora indica seis inversões em categorias de 1 a 5 e média das seis médias para um total. O artigo original somava respostas e o estudo brasileiro recomenda uso do total. Permanecem pendentes a regra de faltantes e a revisão da interpretação para a edição pretendida.",
+          "source": "https://self-compassion.org/wp-content/uploads/2021/03/SCS-SF-information.pdf"
         },
         "validity": {
           "status": "pendente",
-          "detail": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+          "detail": "A análise de 334 universitários brasileiros extraiu 12 respostas da forma longa. A EFA favoreceu um fator e a CFA favoreceu o bifator entre os modelos testados. A correlação de 0,97 entre os totais compartilha respostas e não estabelece equivalência de administrações independentes.",
           "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Conferir precisão, população e restrições para acompanhamento individual.",
+          "detail": "O estudo brasileiro relatou alfa 0,87 para o total e 0,56 a 0,75 para os fatores específicos. Os autores recomendam somente o total da forma breve. A precisão para acompanhar mudanças individuais permanece indeterminada.",
           "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "population_norms": {
@@ -641,8 +649,8 @@
         },
         "digital_equivalence": {
           "status": "pendente",
-          "detail": "Verificar equivalência para os dispositivos e a administração implementada.",
-          "source": null
+          "detail": "A coleta via questionário on-line foi da forma de 26 itens. A equivalência da apresentação digital em 12 itens, inclusive ordem, contexto e dispositivos, ainda exige evidência.",
+          "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549"
         },
         "psychologist": {
           "status": "pendente",
@@ -1473,7 +1481,7 @@
         },
         "reliability": {
           "status": "pendente",
-          "detail": "Os coeficientes alfa foram superiores a 0,70 nas dimensões relatadas. Revisar incerteza, facetas e precisão para o uso individual pretendido.",
+          "detail": "O estudo brasileiro informa alfa superior a 0,70 nas dimensões relatadas. No estudo espanhol, algumas facetas tiveram alfa insuficiente e o TCI-140 abreviado teve resultados próprios. A precisão individual permanece em revisão por edição e nível de análise.",
           "source": "https://doi.org/10.1016/j.jad.2009.11.007"
         },
         "population_norms": {
@@ -1507,6 +1515,11 @@
           "title": "Validation and normative studies of the Brazilian Portuguese and American versions of the Temperament and Character Inventory – Revised",
           "url": "https://pubmed.ncbi.nlm.nih.gov/19942293/",
           "doi": "10.1016/j.jad.2009.11.007"
+        },
+        {
+          "title": "The revised Temperament and Character Inventory: normative data by sex and age from a Spanish normal randomized sample",
+          "url": "https://doi.org/10.7717/peerj.1481",
+          "doi": "10.7717/peerj.1481"
         }
       ]
     },
@@ -1635,6 +1648,1341 @@
           "doi": "10.1590/2237-6089-2017-0062"
         }
       ]
+    },
+    {
+      "id": "eros-en-2011",
+      "edition": "EROS, edição original de 2011",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "O estudo em português localizado na busca corresponde à edição estudada em Portugal. A versão brasileira permanece sem correspondência documental demonstrada.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O editor disponibiliza o resumo do estudo. A reprodução de itens, tradução, aplicação digital e distribuição depende de confirmação separada dos direitos do formulário.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Confirmar formulário da edição exata, regras por fator, itens invertidos e tratamento de dados ausentes em material autorizado.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O resumo original relata estrutura de quatro fatores em amostras de 551 e 227 e convergência entre relatos próprios e alheios em 50 díades. Falta revisar método, comparabilidade e aplicabilidade à finalidade brasileira.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Estimar adequação para uso individual após confirmar o documento integral e as condições de medida por dimensão.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e limiares permanecem ausentes do catálogo. A necessidade de referência populacional depende da finalidade revisada.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada até confirmar edição, direitos, evidências, modalidade digital e enquadramento profissional.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Confirmar a situação da edição e o enquadramento profissional para a finalidade declarada no Brasil.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar modo de administração estudado, apresentação digital, instruções e comparabilidade para a versão pretendida.",
+          "source": "https://doi.org/10.1007/s12144-011-9099-9"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão científica e profissional deve estabelecer finalidade permitida e condições de interpretação e aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Emotion Regulation of Others and Self (EROS): The Development and Validation of a New Individual Difference Measure",
+          "url": "https://doi.org/10.1007/s12144-011-9099-9",
+          "doi": "10.1007/s12144-011-9099-9"
+        }
+      ]
+    },
+    {
+      "id": "eros-pt-pt-2023",
+      "edition": "EROS, adaptação portuguesa de 2023",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "O estudo em português localizado na busca corresponde à edição estudada em Portugal. A versão brasileira permanece sem correspondência documental demonstrada.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O editor disponibiliza o resumo do estudo. A reprodução de itens, tradução, aplicação digital e distribuição depende de confirmação separada dos direitos do formulário.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Confirmar formulário da edição exata, regras por fator, itens invertidos e tratamento de dados ausentes em material autorizado.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O resumo relata ajuste de quatro fatores e invariância entre os sexos examinados em 390 adultos em psicoterapia. Amostra clínica portuguesa; a finalidade e população brasileiras requerem investigação separada.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O resumo descreve confiabilidade adequada para as dimensões na amostra clínica. É preciso revisar estimativas, incerteza e população de uso.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e limiares permanecem ausentes do catálogo. A necessidade de referência populacional depende da finalidade revisada.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada até confirmar edição, direitos, evidências, modalidade digital e enquadramento profissional.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Confirmar a situação da edição e o enquadramento profissional para a finalidade declarada no Brasil.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar modo de administração estudado, apresentação digital, instruções e comparabilidade para a versão pretendida.",
+          "source": "https://doi.org/10.1007/s12144-022-04021-x"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão científica e profissional deve estabelecer finalidade permitida e condições de interpretação e aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The portuguese version of the Emotion Regulation of Others and Self (EROS) in a clinical sample: psychometric properties and measurement invariance across sex",
+          "url": "https://doi.org/10.1007/s12144-022-04021-x",
+          "doi": "10.1007/s12144-022-04021-x"
+        }
+      ]
+    },
+    {
+      "id": "maia2-en-2018",
+      "edition": "MAIA-2, edição original de 37 itens",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca exploratória não confirmou uma versão estudada e autorizada para o Brasil. O portal institucional indicado no artigo retornou HTTP 403 nesta consulta.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "reproduction": {
+          "status": "confirmado",
+          "detail": "Os autores declaram a MAIA-2 de 37 itens em domínio público no artigo primário. A declaração se refere à edição original e não comprova direitos de traduções de terceiros.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O suplemento S1 da edição original confirma seis categorias de 0 a 5, médias separadas para oito subescalas e nove inversões conforme a chave publicada. O suplemento consultado não estabelece regra para respostas ausentes. Permanecem pendentes a interpretação para uso individual, a correspondência com eventual formulário brasileiro e a regra operacional de faltantes.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034.s001"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "CFA na metade confirmatória de 545 visitantes do Science Museum de Londres. RMSEA 0,055 e SRMR 0,064 atenderam aos critérios declarados. CFI 0,860 e TLI 0,845 ficaram abaixo dos limiares usados. A análise não demonstra validade no contexto brasileiro individual.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Os autores relatam melhora de consistência em não distração e melhora mais limitada em não preocupação. A precisão por dimensão na finalidade do HIRS permanece pendente.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Amostra de visitantes de museu. Nenhuma referência normativa é incorporada e sua necessidade depende da finalidade proposta.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto identificação operacional, validade para brasileiros, modalidade digital e enquadramento profissional estiverem pendentes.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar situação da edição e as restrições de aplicação conforme a finalidade brasileira.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O estudo original descreve questionários respondidos em tablets por visitantes do museu capazes de compreender inglês. A modalidade observada não estabelece equivalência da interface HIRS nem transferência à redação brasileira ou à finalidade descritiva individual.",
+          "source": "https://doi.org/10.1371/journal.pone.0208034"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A decisão sobre finalidade, elegibilidade e interpretação individual requer revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2)",
+          "url": "https://doi.org/10.1371/journal.pone.0208034",
+          "doi": "10.1371/journal.pone.0208034"
+        },
+        {
+          "title": "S1 Questionnaire. MAIA-2 questionnaire",
+          "url": "https://doi.org/10.1371/journal.pone.0208034.s001",
+          "doi": "10.1371/journal.pone.0208034.s001"
+        }
+      ]
+    },
+    {
+      "id": "csip-en-2018",
+      "edition": "CSIP, edição original de 64 itens",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Koehler, Boudreaux e Tokumaru descrevem uma tradução em português brasileiro em estudo primário próprio.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O manuscrito descreve o CSIP como alternativa disponível à pesquisa. A autorização do formulário, da incorporação ao software e da modalidade de uso deve ser rastreada na edição exata.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo usa oito setores. Confirmar a chave da edição, seu tratamento de dados ausentes e a interpretação compatível antes de permitir aplicação.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Desenvolvimento (1.197) e avaliação (757) em amostras universitárias. O modelo aproximou um circunplexo. O artigo relata correspondências imperfeitas com os setores teoricamente equivalentes do IAS-R e do IIP-C.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Consistência interna descrita por setor no artigo original. Examinar precisão e estabilidade para a finalidade descritiva individual.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O catálogo não incorpora normas. Avaliar a interpretação pretendida e a pertinência de referência populacional.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação no HIRS bloqueada enquanto direitos, chave, condições de medida e uso profissional estiverem pendentes.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar a situação da edição e as condições aplicáveis ao uso proposto no Brasil.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar apresentação do formulário, modalidade, comparabilidade e condições de registro da edição estudada em relação ao fluxo pretendido.",
+          "source": "https://doi.org/10.1037/pas0000505"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão científica e profissional é necessária para determinar finalidade, elegibilidade e limites de interpretação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Development and validation of the Circumplex Scales of Interpersonal Problems",
+          "url": "https://doi.org/10.1037/pas0000505",
+          "doi": "10.1037/pas0000505"
+        }
+      ]
+    },
+    {
+      "id": "csip-ptbr-2023",
+      "edition": "CSIP, adaptação em português brasileiro de 2023",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Koehler, Boudreaux e Tokumaru descrevem uma tradução em português brasileiro em estudo primário próprio.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O Crossref registra CC BY-NC 4.0 para o artigo brasileiro. A reprodução do formulário no software, sua origem e as condições aplicáveis ao instrumento exigem confirmação.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo usa oito setores. Confirmar a chave da edição, seu tratamento de dados ausentes e a interpretação compatível antes de permitir aplicação.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O resumo primário descreve representação circunplexa em duas amostras brasileiras adultas e convergência com a Checklist of Interpersonal Transactions – Revised. A revisão metodológica para a finalidade do HIRS permanece pendente.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O resumo relata estabilidade teste–reteste num intervalo de oito meses. Estimativas por setor e adequação para interpretação individual requerem revisão.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O catálogo não incorpora normas. Avaliar a interpretação pretendida e a pertinência de referência populacional.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação no HIRS bloqueada enquanto direitos, chave, condições de medida e uso profissional estiverem pendentes.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar a situação da edição e as condições aplicáveis ao uso proposto no Brasil.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar apresentação do formulário, modalidade, comparabilidade e condições de registro da edição estudada em relação ao fluxo pretendido.",
+          "source": "https://doi.org/10.1027/2698-1866/a000050"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão científica e profissional é necessária para determinar finalidade, elegibilidade e limites de interpretação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Psychometric Properties of the Brazilian Portuguese Version of the Circumplex Scales of Interpersonal Problems (CSIP)",
+          "url": "https://doi.org/10.1027/2698-1866/a000050",
+          "doi": "10.1027/2698-1866/a000050"
+        },
+        {
+          "title": "Development and validation of the Circumplex Scales of Interpersonal Problems",
+          "url": "https://doi.org/10.1037/pas0000505",
+          "doi": "10.1037/pas0000505"
+        }
+      ]
+    },
+    {
+      "id": "bis11-en-1995",
+      "edition": "BIS-11, edição original de 1995",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "Estudo com 3.053 adultos em oito estados descreve a forma em português brasileiro. A correspondência entre formulários e regras para o HIRS deve ser verificada.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A identidade bibliográfica ou a disponibilidade do artigo não comprovam licença para incorporar integralmente formulário e regras no software.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo de 1995 propõe três fatores de segunda ordem. Confirmar a chave original da versão, inversões e tratamento de respostas ausentes.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A análise de 1995 propôs seis fatores primários e três de segunda ordem. A estrutura não se repetiu em todas as amostras de aplicação posteriores.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "A consistência interna total foi examinada no estudo original. A interpretação individual por faceta requer revisão científica.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma norma da amostra original é incorporada ao HIRS.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada. Finalidade, direitos, edição, chave, condições de aplicação e enquadramento devem ser revisados.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "A situação da edição e as restrições do uso proposto exigem revisão conforme o enquadramento aplicável.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Examinar modo de administração primário e equivalência da apresentação, instruções e regra de pontuação na aplicação digital.",
+          "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A interpretação em finalidade individual deve passar por revisão científica e profissional da edição e modalidade adequadas.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Factor structure of the Barratt impulsiveness scale",
+          "url": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+          "doi": "10.1002/1097-4679(199511)51:6<768::AID-JCLP2270510607>3.0.CO;2-1"
+        },
+        {
+          "title": "The factor structure of the Barratt Impulsiveness Scale (BIS-11) and correlates of impulsivity among outpatients with schizophrenia and other psychotic disorders in Singapore",
+          "url": "https://doi.org/10.1186/s12888-022-03870-x",
+          "doi": "10.1186/s12888-022-03870-x"
+        }
+      ]
+    },
+    {
+      "id": "bis11-ptbr-adultos-2015",
+      "edition": "BIS-11, edição adulta em português brasileiro estudada em 2015",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Estudo com 3.053 adultos em oito estados descreve a forma em português brasileiro. A correspondência entre formulários e regras para o HIRS deve ser verificada.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A identidade bibliográfica ou a disponibilidade do artigo não comprovam licença para incorporar integralmente formulário e regras no software.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Os estudos brasileiros distinguem a regra original e a alternativa de dois fatores. As regras não podem ser combinadas em um mesmo resultado sem modelo apropriado.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A análise de 897 estudantes em amostra de conveniência encontrou dificuldade de planejamento e controle inibitório. O resultado difere da decomposição original de três fatores e precisa ser revisto para o uso pretendido.",
+          "source": "https://doi.org/10.1590/1678-7153.201528111"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "No estudo adulto, apenas a regra de dois fatores atingiu o critério de consistência interna declarado pelos autores. Revisar precisão e finalidade por escore.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "O estudo adulto brasileiro e o corrigendum publicado são registrados. Nenhum percentil, limiar ou interpretação normativa foi incorporado.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada. Finalidade, direitos, edição, chave, condições de aplicação e enquadramento devem ser revisados.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "A situação da edição e as restrições do uso proposto exigem revisão conforme o enquadramento aplicável.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Examinar modo de administração primário e equivalência da apresentação, instruções e regra de pontuação na aplicação digital.",
+          "source": "https://doi.org/10.1590/1516-4446-2014-1599"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A interpretação em finalidade individual deve passar por revisão científica e profissional da edição e modalidade adequadas.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults",
+          "url": "https://doi.org/10.1590/1516-4446-2014-1599",
+          "doi": "10.1590/1516-4446-2014-1599"
+        },
+        {
+          "title": "Impulsivity components measured by the Brazilian version of the Barratt Impulsiveness Scale (BIS-11)",
+          "url": "https://doi.org/10.1590/1678-7153.201528111",
+          "doi": "10.1590/1678-7153.201528111"
+        },
+        {
+          "title": "Corrigendum: Normative data of the Barratt Impulsiveness Scale 11 (BIS-11) for Brazilian adults",
+          "url": "https://doi.org/10.1590/1516-4446-2019-0002",
+          "doi": "10.1590/1516-4446-2019-0002"
+        }
+      ]
+    },
+    {
+      "id": "cse-en-1992",
+      "edition": "Collective Self-Esteem Scale, edição original em inglês (1992)",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "O resumo original em inglês não identifica uma edição em português brasileiro. Investigar a procedência e os estudos de cada eventual versão.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A identificação bibliográfica e a disponibilidade do resumo não conferem autorização de reprodução, tradução ou distribuição do formulário.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O resumo nomeia quatro subescalas. Critérios de pontuação, formulário exato e interpretação permanecem em análise.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Os autores relatam evidências em três estudos. Métodos, amostras, estrutura e adequação à finalidade individual no HIRS exigem extração e revisão.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O resumo menciona evidência de confiabilidade sem fornecer estimativas por escore. A extração do estudo integral permanece pendente.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Não foram extraídas normas, pontos de corte ou condições de generalização do estudo.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS. A publicação identifica o instrumento e sua finalidade original; os requisitos de liberação seguem pendentes.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "A modalidade proposta requer análise profissional e regulatória por edição e finalidade.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Obter evidência da equivalência de instruções, respostas, aplicação e pontuação se for considerada uma edição digital.",
+          "source": "https://doi.org/10.1177/0146167292183006"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A eventual utilização individual depende de revisão profissional do escopo e das condições de aplicação.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "A Collective Self-Esteem Scale: Self-Evaluation of One's Social Identity",
+          "url": "https://doi.org/10.1177/0146167292183006",
+          "doi": "10.1177/0146167292183006"
+        }
+      ]
+    },
+    {
+      "id": "ders-36-en-gratz-2004",
+      "edition": "DERS-36, publicação original em inglês (2004)",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A forma original e as traduções devem manter dossiês próprios.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Verificar titular, termos de tradução e reprodução da forma exata. A publicação do estudo não comprova licença de uso do formulário.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Verificar chave e regras de pontuação desta forma sem transferir itens ou escore entre as edições.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A publicação descreve o desenvolvimento e a avaliação inicial. O artigo da DERS-16 documenta os seis domínios da forma longa.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Em revisão, com correspondência entre formulário, regra e resultados a confirmar para o uso pretendido.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma interpretação normativa ou ponto de corte foi incorporado.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto forem pendentes forma, direitos, achados de medida e revisão profissional.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "O enquadramento depende da forma, da finalidade, da modalidade e da atuação profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência da apresentação, resposta e pontuação digitais permanece em revisão.",
+          "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A utilização individual deve passar por revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Multidimensional Assessment of Emotion Regulation and Dysregulation: Development, Factor Structure, and Initial Validation of the Difficulties in Emotion Regulation Scale",
+          "url": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+          "doi": "10.1023/B:JOBA.0000007455.08539.94"
+        },
+        {
+          "title": "Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16",
+          "url": "https://doi.org/10.1007/s10862-015-9514-x",
+          "doi": "10.1007/s10862-015-9514-x"
+        }
+      ]
+    },
+    {
+      "id": "ders-16-bjureberg-2016",
+      "edition": "DERS-16, forma breve em inglês publicada por Bjureberg et al. (2016)",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A forma original e as traduções devem manter dossiês próprios.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Verificar titular, termos de tradução e reprodução da forma exata. A publicação do estudo não comprova licença de uso do formulário.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Verificar chave e regras de pontuação desta forma sem transferir itens ou escore entre as edições.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo utilizou uma amostra clínica na Suécia e duas comunitárias nos Estados Unidos e reteve conteúdo de cinco domínios. Consciência emocional ficou fora da forma curta.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo documenta consistência e teste-reteste em suas amostras. Preservar os limites da generalização por escore e edição.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma interpretação normativa ou ponto de corte foi incorporado.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto forem pendentes forma, direitos, achados de medida e revisão profissional.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "O enquadramento depende da forma, da finalidade, da modalidade e da atuação profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência da apresentação, resposta e pontuação digitais permanece em revisão.",
+          "source": "https://doi.org/10.1007/s10862-015-9514-x"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A utilização individual deve passar por revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16",
+          "url": "https://doi.org/10.1007/s10862-015-9514-x",
+          "doi": "10.1007/s10862-015-9514-x"
+        }
+      ]
+    },
+    {
+      "id": "ders-36-ptbr-miguel-2017",
+      "edition": "DERS-36 em português brasileiro, estudo de Miguel et al. (2017)",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O artigo identifica a forma estudada em português brasileiro. A edição e a correspondência entre formulários ainda precisam ser cotejadas.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Verificar titular, termos de tradução e reprodução da forma exata. A publicação do estudo não comprova licença de uso do formulário.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Verificar chave e regras de pontuação desta forma sem transferir itens ou escore entre as edições.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A comparação brasileira incluiu 725 adultos voluntários, 82,3% mulheres. Os índices de validade do fator consciência emocional ficaram aquém dos esperados.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Os autores relataram resultados favoráveis para a escala e limitação nos índices do fator consciência emocional da forma longa.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma interpretação normativa ou ponto de corte foi incorporado.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto forem pendentes forma, direitos, achados de medida e revisão profissional.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "O enquadramento depende da forma, da finalidade, da modalidade e da atuação profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência da apresentação, resposta e pontuação digitais permanece em revisão.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A utilização individual deve passar por revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales",
+          "url": "https://doi.org/10.1002/jclp.22404",
+          "doi": "10.1002/jclp.22404"
+        },
+        {
+          "title": "Multidimensional Assessment of Emotion Regulation and Dysregulation: Development, Factor Structure, and Initial Validation of the Difficulties in Emotion Regulation Scale",
+          "url": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+          "doi": "10.1023/B:JOBA.0000007455.08539.94"
+        }
+      ]
+    },
+    {
+      "id": "ders-16-ptbr-miguel-2017",
+      "edition": "DERS-16 em português brasileiro, estudo de Miguel et al. (2017)",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O artigo identifica a forma estudada em português brasileiro. A edição e a correspondência entre formulários ainda precisam ser cotejadas.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Verificar titular, termos de tradução e reprodução da forma exata. A publicação do estudo não comprova licença de uso do formulário.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Verificar chave e regras de pontuação desta forma sem transferir itens ou escore entre as edições.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A análise brasileira avaliou a forma de 16 itens na amostra adulta voluntária. Os autores observam associações com psicopatologia e ausência de associações significativas com as medidas cognitivas estudadas.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "A publicação descreve a análise de consistência interna das duas formas. A precisão por escore e a aplicação individual no HIRS ainda exigem revisão.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma interpretação normativa ou ponto de corte foi incorporado.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto forem pendentes forma, direitos, achados de medida e revisão profissional.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "O enquadramento depende da forma, da finalidade, da modalidade e da atuação profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência da apresentação, resposta e pontuação digitais permanece em revisão.",
+          "source": "https://doi.org/10.1002/jclp.22404"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A utilização individual deve passar por revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales",
+          "url": "https://doi.org/10.1002/jclp.22404",
+          "doi": "10.1002/jclp.22404"
+        },
+        {
+          "title": "Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16",
+          "url": "https://doi.org/10.1007/s10862-015-9514-x",
+          "doi": "10.1007/s10862-015-9514-x"
+        }
+      ]
+    },
+    {
+      "id": "ders-ptbr-cancian-2019",
+      "edition": "Adaptação brasileira da DERS, estudo de Cancian et al. (2019)",
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O artigo identifica a forma estudada em português brasileiro. A edição e a correspondência entre formulários ainda precisam ser cotejadas.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "Verificar titular, termos de tradução e reprodução da forma exata. A publicação do estudo não comprova licença de uso do formulário.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Verificar chave e regras de pontuação desta forma sem transferir itens ou escore entre as edições.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo relata replicação da estrutura de seis fatores e adequação de um modelo hierárquico em 377 participantes de conveniência. A correspondência do formulário com o estudo de Miguel permanece pendente.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo relata consistência interna para a aplicação investigada. Qualquer cotejo de estimativas com a forma estudada por Miguel depende da edição e das condições.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Nenhuma interpretação normativa ou ponto de corte foi incorporado.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "Aplicação bloqueada no HIRS enquanto forem pendentes forma, direitos, achados de medida e revisão profissional.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "O enquadramento depende da forma, da finalidade, da modalidade e da atuação profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A equivalência da apresentação, resposta e pontuação digitais permanece em revisão.",
+          "source": "https://doi.org/10.1590/2237-6089-2017-0128"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A utilização individual deve passar por revisão científica e profissional.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "Psychometric properties of the Brazilian version of the Difficulties in Emotion Regulation Scale (DERS)",
+          "url": "https://doi.org/10.1590/2237-6089-2017-0128",
+          "doi": "10.1590/2237-6089-2017-0128"
+        },
+        {
+          "title": "Multidimensional Assessment of Emotion Regulation and Dysregulation: Development, Factor Structure, and Initial Validation of the Difficulties in Emotion Regulation Scale",
+          "url": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+          "doi": "10.1023/B:JOBA.0000007455.08539.94"
+        },
+        {
+          "title": "A Brazilian Investigation of the 36- and 16-Item Difficulties in Emotion Regulation Scales",
+          "url": "https://doi.org/10.1002/jclp.22404",
+          "doi": "10.1002/jclp.22404"
+        }
+      ]
+    },
+    {
+      "id": "gcos-en-deci-ryan-1985",
+      "edition": "General Causality Orientations Scale, edição original em inglês de 1985",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca bibliográfica inicial não localizou forma brasileira confirmada. Verificar versões e estudos adicionais antes de adaptar.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O acesso ao material no diretório institucional não confirma os termos de tradução, incorporação ou redistribuição no HIRS.",
+          "source": "https://selfdeterminationtheory.org/general-causality-orientations-scale/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir chave, categorias e regra de cálculo da edição antes de qualquer reprodução de resultados.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "A publicação original descreve construção e evidências da forma de 12 vinhetas. O diretório institucional distingue três orientações; falta avaliar a adequação ao uso individual pretendido.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Conferir as amostras e estimativas da publicação original por subescala, edição e contexto.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e interpretação normativa para a finalidade pretendida permanecem em revisão.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação permanece bloqueada enquanto edição, direitos e adequação ao uso pretendido estiverem pendentes.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento no Brasil por edição, finalidade e modalidade pretendida.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar a equivalência das vinhetas, instruções e categorias de resposta na interface proposta.",
+          "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão profissional é necessária antes de definir eventual uso individual.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The general causality orientations scale: Self-determination in personality",
+          "url": "https://doi.org/10.1016/0092-6566(85)90023-6",
+          "doi": "10.1016/0092-6566(85)90023-6"
+        }
+      ]
+    },
+    {
+      "id": "ptq-de-ehring-2011",
+      "edition": "Perseverative Thinking Questionnaire, forma alemã estudada em 2011",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca bibliográfica inicial não localizou forma brasileira confirmada. Verificar versões e estudos adicionais antes de adaptar.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo em acesso aberto informa CC BY 3.0. A versão alemã exata e os termos aplicáveis ao formulário precisam de confirmação.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir chave, categorias e regra de cálculo da edição antes de qualquer reprodução de resultados.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Os autores comparam modelos fatoriais e relatam invariância parcial entre amostras. Essa evidência não estabelece invariância integral nem parâmetros para tradução brasileira.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo 1 informa resultados de consistência interna e reteste no contexto investigado.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e interpretação normativa para a finalidade pretendida permanecem em revisão.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação permanece bloqueada enquanto edição, direitos e adequação ao uso pretendido estiverem pendentes.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento no Brasil por edição, finalidade e modalidade pretendida.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "Verificar a forma alemã exata e evidência de equivalência para a aplicação digital pretendida.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão profissional é necessária antes de definir eventual uso individual.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking",
+          "url": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+          "doi": "10.1016/j.jbtep.2010.12.003"
+        }
+      ]
+    },
+    {
+      "id": "ptq-en-ehring-2011",
+      "edition": "Perseverative Thinking Questionnaire, forma inglesa estudada em 2011",
+      "fields": {
+        "pt_br": {
+          "status": "pendente",
+          "detail": "A busca bibliográfica inicial não localizou forma brasileira confirmada. Verificar versões e estudos adicionais antes de adaptar.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo em acesso aberto informa CC BY 3.0 e contém apêndice do PTQ. Verificar a abrangência da licença por artefato, edição e finalidade antes de incorporar o formulário.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Conferir chave, categorias e regra de cálculo da edição antes de qualquer reprodução de resultados.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Os autores comparam modelos fatoriais e relatam invariância parcial entre amostras. Essa evidência não estabelece invariância integral nem parâmetros para tradução brasileira.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "O estudo 2 relata consistência interna em 494 participantes. A precisão por escore e a finalidade individual no HIRS permanecem em análise.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "Normas e interpretação normativa para a finalidade pretendida permanecem em revisão.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação permanece bloqueada enquanto edição, direitos e adequação ao uso pretendido estiverem pendentes.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisar o enquadramento no Brasil por edição, finalidade e modalidade pretendida.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A forma em inglês foi utilizada em coleta web cifrada no estudo 2. Esse desenho não demonstra equivalência ao papel ou à apresentação no HIRS.",
+          "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão profissional é necessária antes de definir eventual uso individual.",
+          "source": "https://site.cfp.org.br/nova-resolucao-do-cfp-destaca-diretrizes-para-a-avaliacao-psicologica/"
+        }
+      },
+      "references": [
+        {
+          "title": "The Perseverative Thinking Questionnaire (PTQ): Validation of a content-independent measure of repetitive negative thinking",
+          "url": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+          "doi": "10.1016/j.jbtep.2010.12.003"
+        }
+      ]
+    },
+    {
+      "id": "mmq-ptbr-simon-2016",
+      "edition": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
+      "references": [
+        {
+          "title": "Estudo brasileiro e formas anexas",
+          "doi": "10.1590/s1980-5764-2016dn1002007",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        {
+          "title": "Estudo primário da edição original em adultos mais velhos",
+          "doi": "10.1093/geronb/57.1.P19",
+          "url": "https://doi.org/10.1093/geronb/57.1.P19"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O estudo descreve duas traduções independentes, consenso e retrotradução. O apêndice identifica as três formas em português usadas na pesquisa.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "O artigo disponibiliza os apêndices e informa que a autora da edição original forneceu os formulários. A autorização específica da redação brasileira para reprodução, adaptação e distribuição no HIRS permanece pendente.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "Três resultados separados, com 18 itens de satisfação, 20 de habilidade percebida e 19 de estratégia. Cada subescala usa cinco categorias e as instruções se referem às últimas duas semanas. A chave operacional de inversões, faltantes e apresentação digital exige conferência da edição e da documentação autorizada.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "O estudo incluiu 30 participantes de 60 a 96 anos, sem comprometimento cognitivo segundo a triagem do estudo. Relatou associações convergentes com dimensões do MIA e ausência de correlação com os testes cognitivos aplicados. A interpretação é de metamemória autorrelatada e permanece restrita ao desenho e à população investigada.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Para satisfação, habilidade percebida e estratégia, os alfas foram 0,89, 0,87 e 0,75 e as correlações de Pearson após três meses foram 0,80, 0,74 e 0,75. A estabilidade foi avaliada como associação entre medidas. A precisão para acompanhar mudança na mesma pessoa permanece pendente.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A amostra é pequena e de conveniência. As médias publicadas e as comparações entre estudos não são normas populacionais. Uma eventual dispensa de normas depende da finalidade revisada.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A aplicação no HIRS está bloqueada durante a curadoria. O protocolo do estudo foi individual, em ordem fixa das subescalas e com entrevistador disponível para observar dificuldades.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Revisão profissional do enquadramento da edição para a finalidade pretendida e conferência regulatória pendentes.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O estudo descreve aplicação individual com entrevistador e ordem fixa. Forma autônoma em navegador, instruções de suporte, ordem e comparabilidade digital ainda exigem verificação.",
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "A finalidade descritiva e os limites profissionais precisam ser examinados para adultos brasileiros, inclusive quanto ao recorte etário do estudo.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "mia-ptbr-yassuda-2005",
+      "edition": "MIA de 108 questões · adaptação de Yassuda, Lasca e Neri publicada em 2005",
+      "references": [
+        {
+          "title": "Estudo brasileiro de metamemória e autoeficácia",
+          "doi": "10.1590/S0102-79722005000100011",
+          "url": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        {
+          "title": "Publicação de Dixon, Hultsch e Hertzog (1988) · PMID 3249770",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3249770/"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "Os autores documentam a tradução para português e uma retrotradução independente do instrumento original. O artigo apresenta a primeira página e informa que a forma completa não foi publicada no artigo.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A página SciELO apresenta CC BY-NC 4.0 para o artigo. A autorização e os termos do formulário completo brasileiro, da chave e de sua incorporação em software precisam de confirmação própria.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O estudo descreve 108 questões, sete subescalas e os agrupamentos Conhecimento e Autoeficácia, com Ansiedade analisada em separado. A chave completa, reversões, faltantes e regras de interpretação ainda precisam de verificação.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Estudo preliminar com 33 universitários jovens e 27 pessoas idosas de organizações comunitárias. Houve diferenças entre grupos em algumas subescalas. As associações entre MIA e MSEQ não foram significativas nessa amostra, e o texto destaca o poder estatístico limitado e diferenças de operacionalização.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Alfa total de 0,79, com menor consistência na subescala Controle. No seguimento de três meses, seis subescalas tiveram correlações de Spearman significativas, algumas modestas. Associação temporal e precisão individual exigem interpretações distintas.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A amostra de conveniência com diferenças de escolaridade entre grupos apoia uma investigação preliminar. A finalidade descritiva e a necessidade de referência populacional precisam de revisão.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A edição está bloqueada no HIRS. O formulário completo, a chave, as permissões e a finalidade precisam de confirmação.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Enquadramento da edição e da finalidade, e eventual condição de uso profissional, pendentes de revisão.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O artigo não estabelece equivalência da apresentação autônoma em navegador com a modalidade estudada. A ordem, o suporte e o tratamento de faltantes precisam ser examinados.",
+          "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Revisão qualificada requerida para definir a finalidade, a interpretação de subescalas e as condições profissionais da aplicação.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "pss10-ptbr-reis-2010",
+      "edition": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+      "references": [
+        {
+          "title": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+          "doi": "10.1177/1359105309346343",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        {
+          "title": "Cohen e Williamson (1988), fonte da forma reduzida",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf"
+        },
+        {
+          "title": "Procedimento de solicitação de permissões da PSS e das traduções",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "O artigo relata tradução, retrotradução, reconciliação semântica e revisão por comitê para português brasileiro. As figuras do apêndice mostram modelos fatoriais. A vinculação do formulário integral à aplicação depende da versão fornecida pelos responsáveis.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O método descreve quatro reversões e soma, mas relata categorias codificadas de 1 a 5 e total de 0 a 40. A codificação, a chave autorizada e o procedimento para dados faltantes exigem confirmação.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Em 793 docentes do sul do Brasil, as duas metades da amostra foram usadas para componentes principais com rotação varimax e confirmação. CFI de 0,88 no primeiro modelo e 0,92 no de segunda ordem. A transferência para outros adultos e finalidades exige evidência própria.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Alfas de 0,83 e 0,77 por fator e 0,87 para o total. Reteste em 24 participantes após sete dias, com coeficientes intraclasse reportados de 0,83, 0,68 e 0,86, respectivamente. A precisão para uma investigação descritiva individual deve ser examinada.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "O método descreve questionários enviados por correio e reteste em subamostra. A equivalência com a autoaplicação privada no navegador requer documentação e comparação próprias.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A página do laboratório remete a pedidos da escala original pelo ePROVIDE e aos tradutores para permissões das traduções. A finalidade privada, a reprodução de itens no navegador e a distribuição do software exigem autorização com escopo definido.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A finalidade candidata é descritiva e privada. Comparações normativas, limiares e classificação individual exigem justificativa de uso e evidência específica para a edição e população.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A eventual aplicação autônoma continua condicionada à identificação da forma, aos direitos de uso e reprodução, à verificação da pontuação, ao parecer sobre a finalidade e à modalidade digital.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Documentar avaliação profissional da edição, da finalidade e da modalidade conforme as regras aplicáveis no Brasil.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Solicitar parecer de profissional habilitado sobre a modalidade, as restrições e o papel profissional aplicável ao uso pretendido.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
+    },
+    {
+      "id": "pss10-ptbr-luft-2007",
+      "edition": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+      "references": [
+        {
+          "title": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+          "doi": "10.1590/S0034-89102007000400015",
+          "url": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        {
+          "title": "Cohen e Williamson (1988), fonte da forma reduzida",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf"
+        },
+        {
+          "title": "Procedimento de solicitação de permissões da PSS e das traduções",
+          "url": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        }
+      ],
+      "fields": {
+        "pt_br": {
+          "status": "confirmado",
+          "detail": "A versão brasileira foi produzida por tradução, retrotradução e revisão em comitê. O artigo descreve as formas de 14 e 10 questões em idosos. A comparação com outras edições brasileiras deve vincular artefatos autorizados.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "scoring": {
+          "status": "pendente",
+          "detail": "O artigo descreve cinco categorias codificadas de 0 a 4, recodificação e soma na forma completa. Verificar a chave da seleção exata de dez questões e as regras para faltantes antes de propor uma aplicação.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "validity": {
+          "status": "pendente",
+          "detail": "Foram entrevistados 76 idosos de 60 a 84 anos. A análise exploratória relatou um fator para a forma reduzida e dois para a completa. A amostra e a modalidade delimitam a evidência para outros adultos e outros usos.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "reliability": {
+          "status": "pendente",
+          "detail": "Consistência interna relatada de 0,83 para dez questões e 0,82 para quatorze. Buscar estabilidade e precisão individual para a modalidade e população pretendidas.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "digital_equivalence": {
+          "status": "pendente",
+          "detail": "A coleta foi conduzida por entrevista. O artigo orienta confirmação da compreensão do período, repetição das categorias e conferência da resposta. Avaliar equivalência antes da autoaplicação digital.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "reproduction": {
+          "status": "pendente",
+          "detail": "A página do laboratório remete a pedidos da escala original pelo ePROVIDE e aos tradutores para permissões das traduções. A finalidade privada, a reprodução de itens no navegador e a distribuição do software exigem autorização com escopo definido.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "population_norms": {
+          "status": "pendente",
+          "detail": "A finalidade candidata é descritiva e privada. Comparações normativas, limiares e classificação individual exigem justificativa de uso e evidência específica para a edição e população.",
+          "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt"
+        },
+        "application": {
+          "status": "restrito",
+          "detail": "A eventual aplicação autônoma continua condicionada à identificação da forma, aos direitos de uso e reprodução, à verificação da pontuação, ao parecer sobre a finalidade e à modalidade digital.",
+          "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html"
+        },
+        "brazilian_regulation": {
+          "status": "pendente",
+          "detail": "Documentar avaliação profissional da edição, da finalidade e da modalidade conforme as regras aplicáveis no Brasil.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        },
+        "psychologist": {
+          "status": "pendente",
+          "detail": "Solicitar parecer de profissional habilitado sobre a modalidade, as restrições e o papel profissional aplicável ao uso pretendido.",
+          "source": "https://satepsi.cfp.org.br/faq.cfm"
+        }
+      }
     }
   ]
 }

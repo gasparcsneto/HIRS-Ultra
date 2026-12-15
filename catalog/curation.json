@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.13.0",
   "candidates": [
     {
       "id": "ipip-bffm-50-en",
@@ -143,7 +143,7 @@
     },
     {
       "id": "scs-sf-ptbr",
-      "name": "Self-Compassion Scale – Short Form · versão brasileira",
+      "name": "Self-Compassion Scale – Short Form · recorte brasileiro da forma longa",
       "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
       "rights_source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
       "rights": "pendente",
@@ -151,7 +151,7 @@
       "scoring": "pendente",
       "validation": "pendente",
       "regulatory": "pendente",
-      "note": "O estudo primário investigou a versão curta em 334 participantes brasileiros. A adaptação exige correspondência de formulário e adequação ao uso individual.",
+      "note": "O estudo brasileiro analisou 12 respostas extraídas da forma longa on-line. A correspondência das posições e da chave por domínio está documentada. Aplicação autônoma, direitos da redação brasileira e uso individual permanecem pendentes.",
       "construct_ids": [
         "scs-autocompaixao"
       ]
@@ -453,6 +453,374 @@
         "mdmq-procrastinacao",
         "mdmq-transferencia"
       ]
+    },
+    {
+      "id": "eros-en-2011",
+      "name": "EROS, edição original de 2011",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "rights_source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição original em inglês identificada por título e DOI. O resumo público descreve quatro fatores. A forma e sua incorporação dependem de documentação e revisão.",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
+      ]
+    },
+    {
+      "id": "eros-pt-pt-2023",
+      "name": "EROS, adaptação portuguesa de 2023",
+      "source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "rights_source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Adaptação estudada em Portugal com adultos em psicoterapia. A edição, finalidade e resultados permanecem separados de uma adaptação brasileira.",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
+      ]
+    },
+    {
+      "id": "maia2-en-2018",
+      "name": "MAIA-2, edição original de 37 itens",
+      "source": "https://doi.org/10.1371/journal.pone.0208034",
+      "rights_source": "https://doi.org/10.1371/journal.pone.0208034",
+      "rights": "confirmado",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Declaração de domínio público para a edição original. O estudo apresenta evidência estrutural mista e a aplicação no HIRS permanece bloqueada.",
+      "construct_ids": [
+        "maia2-percepcao-de-sensacoes",
+        "maia2-resposta-de-distracao",
+        "maia2-preocupacao-com-desconforto",
+        "maia2-direcao-da-atencao-corporal",
+        "maia2-ligacao-corpo-e-emocao",
+        "maia2-autorregulacao-com-atencao-corporal",
+        "maia2-escuta-de-sensacao-para-obter-informacao",
+        "maia2-confianca-corporal"
+      ]
+    },
+    {
+      "id": "csip-en-2018",
+      "name": "CSIP, edição original de 64 itens",
+      "source": "https://doi.org/10.1037/pas0000505",
+      "rights_source": "https://doi.org/10.1037/pas0000505",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Edição original e oito setores confirmados no manuscrito dos autores. Uso no HIRS sujeito à revisão.",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
+      ]
+    },
+    {
+      "id": "csip-ptbr-2023",
+      "name": "CSIP, adaptação em português brasileiro de 2023",
+      "source": "https://doi.org/10.1027/2698-1866/a000050",
+      "rights_source": "https://doi.org/10.1027/2698-1866/a000050",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A adaptação brasileira tem dois estudos adultos reportados. A revisão da edição e da finalidade não clínicas permanece pendente.",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
+      ]
+    },
+    {
+      "id": "bis11-en-1995",
+      "name": "BIS-11, edição original de 1995",
+      "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "rights_source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "bis11-original-atencional",
+        "bis11-original-motora",
+        "bis11-original-nao-planejamento"
+      ],
+      "note": "A estrutura de 1995 tem três fatores de segunda ordem. O Atlas distingue a análise brasileira com dois fatores."
+    },
+    {
+      "id": "bis11-ptbr-adultos-2015",
+      "name": "BIS-11, edição adulta em português brasileiro estudada em 2015",
+      "source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "rights_source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "bis11-br-dificuldade-planejamento",
+        "bis11-br-controle-inibitorio"
+      ],
+      "note": "Forma brasileira identificada em estudos adultos. Aplicação e interpretação no HIRS dependem da edição, chave, direitos e revisão profissional."
+    },
+    {
+      "id": "cse-en-1992",
+      "name": "Collective Self-Esteem Scale, edição original em inglês (1992)",
+      "source": "https://doi.org/10.1177/0146167292183006",
+      "rights_source": "https://doi.org/10.1177/0146167292183006",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "cse-autoestima-coletiva"
+      ],
+      "note": "O resumo publicado documenta quatro subescalas. Formulário, autorização, pontuação e evidências de uso no HIRS permanecem em investigação."
+    },
+    {
+      "id": "ders-36-en-gratz-2004",
+      "name": "DERS-36, publicação original em inglês (2004)",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "rights_source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-16-bjureberg-2016",
+      "name": "DERS-16, forma breve em inglês publicada por Bjureberg et al. (2016)",
+      "source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "rights_source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-36-ptbr-miguel-2017",
+      "name": "DERS-36 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "rights_source": "https://doi.org/10.1002/jclp.22404",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-16-ptbr-miguel-2017",
+      "name": "DERS-16 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "rights_source": "https://doi.org/10.1002/jclp.22404",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "ders-ptbr-cancian-2019",
+      "name": "Adaptação brasileira da DERS, estudo de Cancian et al. (2019)",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "rights_source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "note": "Edição candidata; correspondência, regras e condições de aplicação ainda em revisão."
+    },
+    {
+      "id": "gcos-en-deci-ryan-1985",
+      "name": "General Causality Orientations Scale, edição original em inglês de 1985",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6",
+      "rights_source": "https://selfdeterminationtheory.org/general-causality-orientations-scale/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "gcos-orientacao-autonoma",
+        "gcos-orientacao-controlada",
+        "gcos-orientacao-impessoal"
+      ],
+      "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
+    },
+    {
+      "id": "ptq-de-ehring-2011",
+      "name": "Perseverative Thinking Questionnaire, forma alemã estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
+    },
+    {
+      "id": "ptq-en-ehring-2011",
+      "name": "Perseverative Thinking Questionnaire, forma inglesa estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042595/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "note": "Instrumento rastreado documentalmente. A aplicação depende da revisão por edição."
+    },
+    {
+      "id": "mmq-ptbr-simon-2016",
+      "name": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "rights_source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "A forma brasileira de 57 itens foi aplicada individualmente, com acompanhamento de entrevistador, em 30 adultos mais velhos. A liberação depende de autorização de reprodução, chave, finalidade, comparabilidade digital e revisão profissional.",
+      "construct_ids": [
+        "mmq183-satisfacao-com-memoria",
+        "mmq183-habilidade-memoria-percebida",
+        "mmq183-estrategias-memoria-declaradas"
+      ]
+    },
+    {
+      "id": "mia-ptbr-yassuda-2005",
+      "name": "MIA de 108 questões · adaptação de Yassuda, Lasca e Neri publicada em 2005",
+      "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "rights_source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Adaptação brasileira estudada em 60 pessoas, com sete subescalas. O formulário completo, os direitos específicos e a comparação de modalidades continuam pendentes.",
+      "construct_ids": [
+        "mia185-mudanca-percebida-da-memoria",
+        "mia185-controle-percebido-da-memoria",
+        "mia185-importancia-de-meta-da-memoria",
+        "mia185-preocupacao-em-situacao-de-memoria",
+        "mia185-conhecimento-de-exigencias-da-memoria"
+      ]
+    },
+    {
+      "id": "pss10-ptbr-reis-2010",
+      "name": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf",
+      "rights_source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Identidade documental vinculada à PSS-10. A autorização de reprodução e da tradução, a forma exata, a chave, a modalidade digital e a avaliação profissional permanecem em revisão.",
+      "construct_ids": []
+    },
+    {
+      "id": "pss10-ptbr-luft-2007",
+      "name": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+      "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt",
+      "rights_source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/index.html",
+      "rights": "pendente",
+      "edition_match": "pendente",
+      "scoring": "pendente",
+      "validation": "pendente",
+      "regulatory": "pendente",
+      "note": "Identidade documental vinculada à PSS-10. A autorização de reprodução e da tradução, a forma exata, a chave, a modalidade digital e a avaliação profissional permanecem em revisão.",
+      "construct_ids": []
     }
   ]
 }

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "obo-mfoem-2025-07-31",
+    "citation": "Janna Hastings e colaboradores. Emotion Ontology, edição 2025-07-31, CC BY 3.0. Seleção e adaptação descritiva em português do HIRS. SHA-256 b3b5f3a74be326350df3fffd24992dee9b990af3da0690a9d302cc1de2940894.",
+    "locator": "https://purl.obolibrary.org/obo/mfoem.owl",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "obo-mf-2025-07-08",
+    "citation": "Janna Hastings e colaboradores. Mental Functioning Ontology, edição 2025-07-08, CC BY 3.0. Seleção e adaptação descritiva em português do HIRS. SHA-256 1c0166102ddfc57a5415b541b86a4894116e00a36f66d49fd2bafb647f67b587.",
+    "locator": "https://purl.obolibrary.org/obo/mf.owl",
+    "accessed_on": "2026-12-13"
+  }
+]

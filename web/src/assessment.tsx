@@ -1,12 +1,15 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import { api, send } from './api'
+import { lazy, useEffect, useMemo, useState, type FormEvent } from 'react'
+import { api, planningMethods, send, type PlanningMethod as Method } from './api'
 import {
-  assessmentReportHref, atlasHref, observationContext, observationVersions, type RecordedProtocolVersions,
+  assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch, observationContext, observationDateOrigin, observationVersions, resultKinds,
+  type RecordedProtocolVersions,
 } from './evidence-integration'
-import { CognitiveActivity, type CognitiveKind, type Observation } from './cognitive-activity'
+import type { CognitiveKind, Observation } from './cognitive-activity'
+import { DeferredView } from './deferred'
+
+const CognitiveActivity = lazy(() => import('./cognitive-activity').then(({ CognitiveActivity }) => ({ default: CognitiveActivity })))
 
 type Purpose = 'explorar' | 'acompanhar' | 'estudar'
-type Method = 'reflexao' | 'observacao' | 'estudo'
 type ObservationContext = 'estudo' | 'trabalho' | 'cotidiano'
 type Temporality = { mode: 'pontual' | 'transcontextual' | 'multimetodo' } | { mode: 'longitudinal'; interval_days: number }
 type Settings = {
@@ -79,6 +82,7 @@ export type Snapshot = {
     provenance: (RecordedProtocolVersions & {
       link_id: string; node: string; node_version: number; method: string; observed_at: string; direction: string
       context?: string | null
+      result_kind?: string
     })[]
     follow_up_wait_days: number | null
     timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
@@ -107,10 +111,12 @@ const reasons: Record<string, string> = {
   atividade_autorizada: 'Atividade autorizada',
   finalidade_declarada: 'Compatível com a finalidade',
   lacuna_de_registro: 'Escopo sem vínculos de evidência',
+  indicador_sem_vinculo_no_plano: 'Indicador sem vínculo vigente para este plano',
   evita_repeticao: 'Preserva atividades concluídas',
   observacao_contextual_disponivel: 'Observação contextual disponível',
   coletar_primeira_observacao: 'Coletar a primeira observação e vinculá-la no Atlas',
   discordancia_a_investigar: 'Há uma discordância declarada',
+  coletar_retorno_longitudinal: 'Colher nova observação comparável',
   retorno_longitudinal: 'Retorno com nova observação compatível',
   comparacao_transcontextual: 'Observação em outro contexto pelo mesmo método',
   comparacao_multimetodo: 'Observação por outro método no mesmo contexto',
@@ -123,8 +129,13 @@ const methods: Record<string, string> = { dpe: 'Fonte digital', caderno: 'Diári
 const reportDirections: Record<string, string> = {
   relacionada: 'Relação registrada', contraria: 'Discordância registrada', inconclusiva: 'Registro inconclusivo',
 }
-export const planningMethods: Record<Method, string> = { reflexao: 'Autorreflexão', observacao: 'Observação descritiva', estudo: 'Estudo de métodos e fontes' }
 const planningMethodList = Object.keys(planningMethods) as Method[]
+const pendingSettingsWrites = new Set<Promise<void>>()
+
+export async function readDashboardPlan(options: RequestInit) {
+  await Promise.all(pendingSettingsWrites)
+  return api<Snapshot>('/personal/hmaa', options)
+}
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
 
 const ianaZones = ['America/Sao_Paulo', 'America/Manaus', 'America/Rio_Branco', 'America/Cuiaba',
@@ -148,14 +159,14 @@ function scopeOptions(scopes: Scope[], isDisabled?: (id: string) => boolean) {
   ))
 }
 
-function disabledScope(id: string, scopes: Scope[], overrides: Settings['overrides']) {
+function disabledScope(id: string, scopes: ReadonlyMap<string, Scope>, overrides: Settings['overrides']) {
   const pending = [id]
   const visited = new Set<string>()
   for (const entry of pending) {
     if (visited.has(entry)) continue
     if (overrides[entry] === 0) return true
     visited.add(entry)
-    pending.push(...(scopes.find((scope) => scope.id === entry)?.parents ?? []))
+    pending.push(...(scopes.get(entry)?.parents ?? []))
   }
   return false
 }
@@ -168,12 +179,21 @@ export function ModularAssessment() {
   const jumpToReport = route.get('ir') === 'relatorio'
   const [snapshot, setSnapshot] = useState<Snapshot>()
   const [draft, setDraft] = useState<Settings>()
+  const [focusSearch, setFocusSearch] = useState('')
   const [editScope, setEditScope] = useState('')
   const [reportScope, setReportScope] = useState('')
   const [evidence, setEvidence] = useState('')
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
+  const scopeById = useMemo(() => new Map(snapshot?.scopes.map((scope) => [scope.id, scope])), [snapshot?.scopes])
+  const normalizedFocusSearch = normalizeAtlasSearch(focusSearch.trim())
+  const matchingFocus = useMemo(() => [...scopeById.values()].filter((scope) =>
+    !normalizedFocusSearch || normalizeAtlasSearch(scope.label).includes(normalizedFocusSearch)
+      || scope.id.includes(normalizedFocusSearch),
+  ), [scopeById, normalizedFocusSearch])
+  const selectedFocus = scopeById.get(draft?.focus ?? '')
+  const shownFocus = selectedFocus && !matchingFocus.includes(selectedFocus) ? [selectedFocus, ...matchingFocus] : matchingFocus
 
   async function perform(task: () => Promise<void>) {
     setBusy(true)
@@ -198,7 +218,7 @@ export function ModularAssessment() {
     setEditScope((current) => current || result.report.scope)
     if (resetDraft) {
       const ready = prepareFocus && result.protocols.some((item) => item.id === protocolId && item.scope === scope)
-        && !disabledScope(scope, result.scopes, result.settings.overrides)
+        && !disabledScope(scope, new Map(result.scopes.map((item) => [item.id, item])), result.settings.overrides)
       setDraft(ready ? { ...result.settings, focus: scope } : result.settings)
       setEvidence('')
     }
@@ -228,7 +248,14 @@ export function ModularAssessment() {
     event.preventDefault()
     if (!snapshot || !draft) return
     void perform(async () => {
-      await send('/personal/hmaa', { revision: snapshot.revision, settings: draft })
+      const saveRequest = send('/personal/hmaa', { revision: snapshot.revision, settings: draft })
+      const settled = saveRequest.then(() => undefined, () => undefined)
+      pendingSettingsWrites.add(settled)
+      try {
+        await saveRequest
+      } finally {
+        pendingSettingsWrites.delete(settled)
+      }
       await reload(draft.focus ?? reportScope, true)
       setNotice('Configuração salva.')
     })
@@ -298,10 +325,20 @@ export function ModularAssessment() {
                 <option value={0}>Nenhuma</option><option value={1}>Baixa</option>
                 <option value={2}>Moderada</option><option value={3}>Alta</option>
               </select></label>
-              <label>Foco do planejamento<select value={draft.focus ?? ''} onChange={(event) => update({ focus: event.target.value || null })}>
-                <option value="">Todos os escopos ativos</option>{scopeOptions(snapshot.scopes, (id) => disabledScope(id, snapshot.scopes, draft.overrides))}
+              <label>Buscar área do plano<input type="search" value={focusSearch} aria-controls="hmaa-planning-focus"
+                onKeyDown={(event) => { if (event.key === 'Enter') event.preventDefault() }}
+                onChange={(event) => setFocusSearch(event.target.value)} />
+                {normalizedFocusSearch && <small role="status">{matchingFocus.length === 0 ? 'Nenhuma área corresponde à busca.'
+                  : `${matchingFocus.length} ${matchingFocus.length === 1 ? 'área encontrada' : 'áreas encontradas'}.`}</small>}
+              </label>
+              <label>Foco do planejamento<select id="hmaa-planning-focus" value={draft.focus ?? ''} onChange={(event) => {
+                update({ focus: event.target.value || null })
+                setFocusSearch('')
+              }}>
+                <option value="">Todos os escopos ativos</option>{scopeOptions(shownFocus, (id) => disabledScope(id, scopeById, draft.overrides))}
               </select><small>Escolha uma área para incluir os protocolos originais ligados a ela.</small></label>
               <label>Temporalidade<select value={draft.temporality.mode}
+                aria-describedby={draft.temporality.mode === 'multimetodo' ? 'hmaa-multimethod-help' : undefined}
                 onChange={(event) => {
                   const mode = event.target.value as Temporality['mode']
                   update({ temporality: mode === 'longitudinal' ? { mode, interval_days: 7 } : { mode },
@@ -310,6 +347,10 @@ export function ModularAssessment() {
                 <option value="pontual">Investigação pontual</option><option value="longitudinal">Acompanhamento longitudinal</option>
                 <option value="transcontextual">Investigação transcontextual</option><option value="multimetodo">Investigação multimétodo</option>
               </select></label>
+              {draft.temporality.mode === 'multimetodo' && <small id="hmaa-multimethod-help">
+                A partir do Standard, use Revisar observação contextual para comparar diário e fonte digital autorizados,
+                vinculados à mesma característica ou indicador no mesmo contexto. Os roteiros guiados registram suas próprias respostas no diário.
+              </small>}
               {draft.temporality.mode === 'longitudinal' && <label>Intervalo mínimo em dias<input type="number" min={1} max={90} required
                 value={draft.temporality.interval_days} onChange={(event) => update({ temporality: { mode: 'longitudinal', interval_days: event.currentTarget.valueAsNumber } })} /></label>}
               <label>Contexto da observação<select value={draft.context ?? ''} disabled={draft.temporality.mode === 'transcontextual'}
@@ -335,7 +376,7 @@ export function ModularAssessment() {
                 const overrides = { ...draft.overrides }
                 if (event.target.value === '') delete overrides[editScope]
                 else overrides[editScope] = Number(event.target.value)
-                const focus = draft.focus && disabledScope(draft.focus, snapshot.scopes, overrides) ? null : draft.focus
+                const focus = draft.focus && disabledScope(draft.focus, scopeById, overrides) ? null : draft.focus
                 update({ overrides, focus })
               }}>
                 <option value="">Herdar profundidade</option><option value={0}>Desativar área</option>
@@ -394,8 +435,8 @@ export function ModularAssessment() {
         </ul>}
         <p><a href={'#planejamento?' + new URLSearchParams({ relatorio: reportScope })}>Consultar planejamento e testagem adaptativa sintéticos no ASIE</a></p>
         <ProtocolLibrary protocolId={protocolId} activities={snapshot.protocols} levels={snapshot.levels} scopes={snapshot.scopes}
-          chooseScope={(scope) => update({ focus: scope })}
-          enabled={(scope) => !disabledScope(scope, snapshot.scopes, draft.overrides)} />
+          chooseScope={(scope) => { update({ focus: scope }); setFocusSearch('') }}
+          enabled={(scope) => !disabledScope(scope, scopeById, draft.overrides)} />
       </section>
       <section className="card panel" aria-labelledby="hmaa-report">
         <label className="hmaa-report-select">Área do relatório<select value={reportScope} disabled={busy}
@@ -427,7 +468,7 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
       {task.protocol && <ProtocolDetails protocol={task.protocol} />}
       {task.scope && (chooseScope ? <button type="button" className="button secondary" disabled={!enabled?.(task.scope)}
         onClick={() => chooseScope(task.scope!)}>Usar este foco na configuração</button> :
-        <a className="button secondary" href={'#avaliacoes-modulares?' + new URLSearchParams({ escopo: task.scope, protocolo: task.id, preparar: '1' })}>Preparar atividade</a>)}
+        <a className="button secondary" href={assessmentProtocolHref(task.scope, task.id)}>Preparar atividade</a>)}
     </details>)}
   </>
   return chooseScope ? <details className="history" open={highlighted ? true : undefined}>
@@ -468,15 +509,19 @@ function RunningActivity({ running, scopes, active, busy, evidence, selectEviden
       execution={running.activity.protocol.execution} consent={running.activity.protocol.consent}
       draft={running.draft} fixedContext={context} disabled={busy || !active}
       validDuration={validDuration} save={saveGuide} finish={() => finishGuide(minutes)} />}
-    {experiment && running.activity.protocol && <CognitiveActivity kind={experiment}
-      saved={running.draft?.answers.observacao_experimental} savedContext={running.draft?.context}
-      fixedContext={context} consent={running.activity.protocol.consent} disabled={busy || !active}
-      save={saveExperiment} validDuration={validDuration} finish={() => finishGuide(minutes)} />}
+    {experiment && running.activity.protocol && <DeferredView key={running.activity.id}
+      pending="Carregando o experimento…" failure="Não foi possível carregar o experimento.">
+      <CognitiveActivity kind={experiment}
+        saved={running.draft?.answers.observacao_experimental} savedContext={running.draft?.context}
+        fixedContext={context} consent={running.activity.protocol.consent} disabled={busy || !active}
+        save={saveExperiment} validDuration={validDuration} finish={() => finishGuide(minutes)} />
+    </DeferredView>}
     {!experiment && running.activity.needs_observation && <label>Observação para vincular<select value={evidence} disabled={busy || !active}
       onChange={(event) => selectEvidence(event.target.value)}>
       <option value="">Selecionar observação</option>
       {running.evidence_options.map((item) => <option key={item.id} value={item.id}>
-        {methods[item.method] ?? item.method} · {item.context} · {dateLabel(item.observed_at)}
+        {methods[item.method] ?? item.method} · {observationContext(item.context)}
+        {' · '}{observationDateOrigin(item.method)} {dateLabel(item.observed_at)}
       </option>)}
     </select></label>}
     <label>Tempo utilizado em minutos<input type="number" min={0} max={1440} value={duration}
@@ -503,6 +548,7 @@ function GuidedActivity({ execution, consent, draft, fixedContext, disabled, val
   )
   return <fieldset disabled={disabled}>
     <legend>Roteiro guiado</legend>
+    <p>Para concluir sem compartilhar uma resposta, escreva «prefiro não responder» nessa etapa. Você pode salvar um rascunho com campos em branco.</p>
     <label>Contexto do roteiro<select value={context} disabled={fixedContext !== null}
       onChange={(event) => setContext(event.target.value as ObservationContext | '')}>
       <option value="">Selecione o contexto</option>
@@ -541,6 +587,35 @@ function CoverageByLevel({ levels, scopes }: { levels: Level[]; scopes: Scope[] 
   </details>
 }
 
+function ReportProvenance({ report }: { report: Snapshot['report'] }) {
+  const [kind, setKind] = useState('')
+  const kinds = new Set(report.provenance.map((source) => source.result_kind).filter(Boolean))
+  const selection = kinds.has(kind) ? kind : ''
+  const displayed = report.provenance.filter((source) => !selection || source.result_kind === selection)
+  const labels = new Map(report.characteristics.map((characteristic) => [characteristic.id, characteristic.label]))
+  if (!displayed.length) return <p>Sem vínculos ativos nesta área.</p>
+  return <section aria-label="Proveniência dos registros">
+    {kinds.size > 1 && <>
+      <label>Filtrar tipo de resultado<select value={selection} onChange={(event) => setKind(event.target.value)}>
+        <option value="">Todos os tipos</option>
+        {Object.entries(resultKinds).filter(([id]) => kinds.has(id)).map(([id, label]) =>
+          <option key={id} value={id}>{label}</option>)}
+      </select></label>
+      <p role="status">{displayed.length} de {report.provenance.length} vínculos no escopo.</p>
+    </>}
+    <ul>{displayed.map((source) => <li key={source.link_id}>
+      <a href={atlasHref(source.node, 'integrativa', report.scope)}>
+        Evidência sobre {labels.get(source.node) ?? source.node}
+      </a>
+      {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method}
+      {source.result_kind && resultKinds[source.result_kind] && <> · <span>{resultKinds[source.result_kind]}</span></>}
+      {' · '}{observationDateOrigin(source.method)} {dateLabel(source.observed_at)}
+      {' · '}{reportDirections[source.direction] ?? source.direction}
+      {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
+    </li>)}</ul>
+  </section>
+}
+
 function AssessmentReport({ data }: { data: Snapshot }) {
   const { report, eligibility, levels } = data
   const scope = data.scopes.find((entry) => entry.id === report.scope)
@@ -568,16 +643,7 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       </>}
       {report.level >= 3 && <>
         <h3>Proveniência e reutilização</h3>
-        {report.provenance.length > 0 ? <ul>{report.provenance.map((source) => (
-          <li key={source.link_id}>
-            <a href={atlasHref(source.node, 'integrativa', scope.id)}>
-              Evidência sobre {report.characteristics.find((node) => node.id === source.node)?.label ?? source.node}
-            </a>
-            {' · '}Revisão {source.node_version} · {methods[source.method] ?? source.method} · {dateLabel(source.observed_at)}
-            {' · '}{reportDirections[source.direction] ?? source.direction}
-            {report.level >= 4 && <div>{observationContext(source.context)} · {observationVersions(source)}</div>}
-          </li>
-        ))}</ul> : <p>Sem vínculos ativos nesta área.</p>}
+        <ReportProvenance key={scope.id} report={report} />
         {report.reused.length > 0 && <ul>{report.reused.map((record) => (
           <li key={record.activity.id}>{record.activity.title} · edição {record.activity.edition} · {dateLabel(record.happened_at)} · janela operacional de {record.activity.reuse_days} dias{record.evidence_id ? ' · observação vinculada' : ''}</li>
         ))}</ul>}
@@ -585,8 +651,9 @@ function AssessmentReport({ data }: { data: Snapshot }) {
       {report.timing && <>
         <h3>Temporalidade e discordâncias</h3>
         <p>{report.timing.first && report.timing.last
-          ? `${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}`
-          : 'Sem período observado.'} · {report.timing.contrary} vínculos contrários · {report.timing.inconclusive} inconclusivos.</p>
+          ? `Datas disponíveis nas fontes de ${dateLabel(report.timing.first)} a ${dateLabel(report.timing.last)}.`
+          : 'As fontes ainda não fornecem datas.'}</p>
+        <p>{report.timing.contrary} vínculos contrários declarados · {report.timing.inconclusive} inconclusivos.</p>
         <p>Métodos {report.timing.methods.map((method) => methods[method] ?? method).join(', ') || 'indisponíveis'}. Contextos {report.timing.contexts.join(', ') || 'indisponíveis'}.</p>
         {report.characteristics.length > 0 && <>
           <h4>Cronologia por característica</h4>

@@ -1,17 +1,17 @@
-import { EvidenceIntegration } from './evidence-integration'
+import { atlasHref, EvidenceIntegration, normalizeAtlasSearch } from './evidence-integration'
 import { ModularAssessment, ProtocolLibrary } from './assessment'
 import { ParticipantDashboard } from './participant-dashboard'
 import { DesktopNavigation, MobileNavigation, currentPage } from './navigation'
 import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
-import { useEffect, useState } from 'react'
+import { lazy, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   ArrowDownToLine, ArrowRight, BookOpen, CircleCheck, Network, Search,
 } from 'lucide-react'
 import { api, latestOntologyNodes, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { CurationReview } from './curation'
-import { PersonalResearch } from './personal'
+import { DeferredView } from './deferred'
 import { DigitalSources } from './digital'
 import { AdaptivePlanning } from './asie'
 import { IdentityGraph } from './identity-graph'
@@ -20,27 +20,8 @@ import './style.css'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
 
-function ModelsRoute() {
-  const [loaded, setLoaded] = useState<{ comparison: typeof import('./dchim')['DchimComparison'] } | 'failed'>()
-
-  useEffect(() => {
-    let mounted = true
-    void import('./dchim').then(
-      ({ DchimComparison }) => { if (mounted) setLoaded({ comparison: DchimComparison }) },
-      () => { if (mounted) setLoaded('failed') },
-    )
-    return () => { mounted = false }
-  }, [])
-
-  if (!loaded) return <p role="status">Carregando a comparação de modelos…</p>
-  if (loaded === 'failed') return <>
-    <p role="alert">Não foi possível carregar a comparação de modelos.</p>
-    <button type="button" className="button secondary" onClick={() => location.reload()}>Recarregar página</button>
-  </>
-
-  const Comparison = loaded.comparison
-  return <Comparison />
-}
+const ModelComparison = lazy(() => import('./dchim').then(({ DchimComparison }) => ({ default: DchimComparison })))
+const PersonalResearch = lazy(() => import('./personal').then(({ PersonalResearch }) => ({ default: PersonalResearch })))
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
@@ -128,18 +109,24 @@ function App({ logout }: { logout: () => Promise<void> }) {
               {page === 'painel' && <ParticipantDashboard foundation={foundation} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
-              {page === 'pesquisa-pessoal' && <PersonalResearch protocol={foundation.personal_research} />}
+              {page === 'pesquisa-pessoal' && <DeferredView pending="Carregando a pesquisa pessoal…" failure="Não foi possível carregar a pesquisa pessoal.">
+                <PersonalResearch protocol={foundation.personal_research} />
+              </DeferredView>}
               {page === 'avaliacoes-modulares' && <ModularAssessment key={route} />}
-              {page === 'historico' && <PersonalResearch protocol={foundation.personal_research} historyOnly />}
+              {page === 'historico' && <DeferredView pending="Carregando o histórico…" failure="Não foi possível carregar o histórico.">
+                <PersonalResearch protocol={foundation.personal_research} historyOnly />
+              </DeferredView>}
               {page === 'biblioteca' && <>
                 <Heading title="Biblioteca de atividades">Consulte os protocolos originais por nível mínimo antes de planejar uma atividade.</Heading>
                 <ProtocolLibrary activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
               </>}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
-              {page === 'modelos' && <ModelsRoute />}
+              {page === 'modelos' && <DeferredView pending="Carregando a comparação de modelos…" failure="Não foi possível carregar a comparação de modelos.">
+                <ModelComparison />
+              </DeferredView>}
               {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
-              {page === 'atlas' && <Atlas foundation={foundation} />}
+              {page === 'atlas' && <Atlas foundation={foundation} route={route} />}
               {page === 'academy' && <Academy foundation={foundation} />}
               {page === 'privacidade' && <Privacy session={session} busy={busy}
                 updateConsent={updateConsent} eraseData={eraseData} />}
@@ -338,30 +325,36 @@ function Registry({ foundation }: { foundation: Foundation }) {
   )
 }
 
-function Atlas({ foundation }: { foundation: Foundation }) {
+function Atlas({ foundation, route }: { foundation: Foundation; route: string }) {
   const [query, setQuery] = useState('')
   const [coverageScope, setCoverageScope] = useState('')
   const [catalogOpen, setCatalogOpen] = useState(false)
-  const [atlasHash, setAtlasHash] = useState(() => location.hash)
-  useEffect(() => {
-    const refresh = () => setAtlasHash(location.hash)
-    window.addEventListener('hashchange', refresh)
-    return () => window.removeEventListener('hashchange', refresh)
-  }, [])
-  const search = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
-  const currentNodes = [...latestOntologyNodes(foundation.ontology.nodes).values()]
-    .filter(({ status }) => status !== 'descontinuado')
-  const macros = currentNodes.filter(({ kind }) => kind === 'macrodominio')
-  const nodes = macros.filter(({ label }) => search(label).includes(search(query.trim())))
+  const { macros, candidateNodes } = useMemo(() => {
+    const current = [...latestOntologyNodes(foundation.ontology.nodes).values()]
+      .filter(({ status }) => status !== 'descontinuado')
+    return {
+      macros: current.filter(({ kind }) => kind === 'macrodominio')
+        .map(({ id, label }) => ({ id, label, searchKey: normalizeAtlasSearch(label) })),
+      candidateNodes: current.filter(({ kind }) => kind !== 'macrodominio'),
+    }
+  }, [foundation.ontology.nodes])
+  const term = normalizeAtlasSearch(query.trim())
+  const nodes = macros.filter(({ searchKey }) => searchKey.includes(term))
+  const catalogue = useMemo(() => catalogOpen ? <ul>{candidateNodes.map(({ id, label, kind }) =>
+    <li key={id}><a href={atlasHref(id)}>{label}</a> · {kind}</li>
+  )}</ul> : null, [catalogOpen, candidateNodes])
   const coverage = foundation.scientific_coverage
   const classCounts = coverageScope ? coverage.macros[coverageScope] : coverage.all
   const methodCounts = coverageScope ? coverage.method_coverage.macros[coverageScope] : coverage.method_coverage.all
-  const initialNode = new URLSearchParams(atlasHash.split('?')[1]).get('caracteristica') ?? ''
-  const evidenceLink = (id: string) => '#atlas?caracteristica=' + encodeURIComponent(id)
+  const multiMethodTargets = coverage.method_coverage.multi_method_targets
+  const descriptivePairs = coverageScope ? multiMethodTargets?.macros[coverageScope] : multiMethodTargets?.all
+  const navigation = new URLSearchParams(route.split('?')[1])
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
-      <EvidenceIntegration key={atlasHash} nodes={foundation.ontology.nodes} initialNode={initialNode} classLabels={coverage.labels} />
+      <EvidenceIntegration key={route} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
+        initialNode={navigation.get('caracteristica') ?? ''} initialPerspective={navigation.get('perspectiva')}
+        requestedReport={navigation.get('relatorio')} classLabels={coverage.labels} />
       <DemonstrationReports foundation={foundation} />
       <label className="search">
         <Search size={20} aria-hidden="true" />
@@ -369,12 +362,10 @@ function Atlas({ foundation }: { foundation: Foundation }) {
           onChange={(event) => setQuery(event.target.value)} />
       </label>
       <p className="muted" role="status">{nodes.length} de {macros.length} macrodomínios · Ontologia {foundation.ontology.release}</p>
-      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={evidenceLink(id)}>{label}</a></li>)}</ul>
+      <ul className="atlas-list">{nodes.map(({ id, label }) => <li className="card" key={id}><a href={atlasHref(id)}>{label}</a></li>)}</ul>
       <details className="card panel" onToggle={(event) => setCatalogOpen(event.currentTarget.open)}>
         <summary>Subdomínios, construtos, facetas e nuances candidatos</summary>
-        {catalogOpen && <ul>{currentNodes.filter(({ kind }) => kind !== 'macrodominio').map((node) =>
-          <li key={node.id}><a href={evidenceLink(node.id)}>{node.label}</a> · {node.kind}</li>
-        )}</ul>}
+        {catalogue}
       </details>
       <details className="card panel">
         <summary>Cobertura científica por classe</summary>
@@ -393,6 +384,10 @@ function Atlas({ foundation }: { foundation: Foundation }) {
         <p className="muted">Cada indicador conta uma vez no método. A ligação indica uma atividade disponível para investigação descritiva.</p>
         <dl>{Object.entries({ reflexao: 'Autorreflexão', observacao: 'Observação e experimentos', estudo: 'Estudo' }).map(([id, label]) =>
           <div key={id}><dt>{label}</dt><dd>{methodCounts[id] ?? 0}</dd></div>)}</dl>
+        {descriptivePairs !== undefined && <p role="status">
+          {descriptivePairs} {descriptivePairs === 1 ? 'elemento com atividades' : 'elementos com atividades'}
+          {' '}de observação e autorreflexão. A comparação individual depende da compatibilidade dos registros.
+        </p>}
       </details>
       <IdentityGraph nodes={foundation.ontology.nodes} />
     </>

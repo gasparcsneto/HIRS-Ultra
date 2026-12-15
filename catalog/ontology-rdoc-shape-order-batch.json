@@ -1,0 +1,43 @@
+{
+  "base_release": "0.131.0",
+  "release": "0.132.0",
+  "nodes": [
+    {
+      "id": "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes",
+      "kind": "indicador",
+      "label": "Julgamento de ordem em sequências de três e cinco formas",
+      "definition": "Registrar decisão sobre correspondência de ordem e formas após apresentação serial, condição de três ou cinco símbolos, tipo de mudança programada, omissões e confiança facultativa. Latências são marcas do navegador.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-limited-capacity-paradigms-2026"
+      ],
+      "operationalization": "Registrar decisão sobre correspondência de ordem e formas após apresentação serial, condição de três ou cinco símbolos, tipo de mudança programada, omissões e confiança facultativa. Latências são marcas do navegador."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs132-comparacao-de-ordem-de-formas-em-duas-extensoes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-capacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-limited-capacity-paradigms-2026"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nimh-rdoc-limited-capacity-paradigms-2026",
+      "citation": "National Institute of Mental Health. Research Domain Criteria, Limited Capacity, unidade Paradigms. Detecção de mudança, codificação e reprodução de sequências. SHA-256 73ab0efacb6c93ce0e2cd9e7067ae884a02df7a0bf77cef8b7431027e930b450.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/limited-capacity#paradigm_314",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

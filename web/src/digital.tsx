@@ -1,5 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import fieldCatalogue from '../../catalog/dpe-indicator-fields.json'
 import { api, send, type Foundation } from './api'
+import { atlasHref } from './evidence-integration'
 
 type Channel = 'arquivo_txt' | 'arquivo_json' | 'arquivo_csv' | 'texto_colado'
 type Observation = {
@@ -27,6 +29,11 @@ const accepts = { arquivo_txt: '.txt,text/plain', arquivo_json: '.json,applicati
 const ratio = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 })
 const contexts = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+
+function fieldLabel(source: Observation, field: keyof typeof fieldCatalogue.fields, label: string) {
+  if (source.extractor_version !== fieldCatalogue.extractor_version || source[field] === null) return label
+  return <a href={atlasHref(fieldCatalogue.fields[field], 'processual')}>{label}</a>
+}
 
 export function DigitalSources({ protocol }: { protocol: Foundation['digital_consent'] }) {
   const [channel, setChannel] = useState<Channel>('texto_colado')
@@ -94,14 +101,14 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     })
   }
 
-  const days = new Map<string, { available: number; missing: number; words: number; lines: number; measuredLines: number; marks: number; measuredMarks: number }>()
+  const days = new Map<string, { available: number; missing: number; words: number; lines: number; measuredLines: number; marks: number; measuredMarks: number; punctuation: number; punctuationWords: number }>()
   const topicDays = new Map<string, Set<string>>()
   for (const source of sources ?? []) {
     if (source.revoked_at) continue
     if (contextFilter !== 'todos' && contextFilter !== (source.context ?? 'sem_contexto')) continue
     const day = source.recorded_at.slice(0, 10)
-    const label = day + ' · ' + (source.context ? contexts[source.context] : 'Sem contexto')
-    const counts = days.get(label) ?? { available: 0, missing: 0, words: 0, lines: 0, measuredLines: 0, marks: 0, measuredMarks: 0 }
+    const label = [day, source.context ? contexts[source.context] : 'Sem contexto', names[source.channel], 'Método ' + source.extractor_version].join(' · ')
+    const counts = days.get(label) ?? { available: 0, missing: 0, words: 0, lines: 0, measuredLines: 0, marks: 0, measuredMarks: 0, punctuation: 0, punctuationWords: 0 }
     if (source.missing_reason) counts.missing += 1
     else {
       counts.available += 1
@@ -113,6 +120,10 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
       if (source.punctuation_marks !== null) {
         counts.marks += source.punctuation_marks
         counts.measuredMarks += 1
+        if (source.words !== null && source.words > 0) {
+          counts.punctuation += source.punctuation_marks
+          counts.punctuationWords += source.words
+        }
       }
     }
     days.set(label, counts)
@@ -171,7 +182,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
     </form>
     {sources?.some((source) => !source.revoked_at) && <section className="history">
       <h2>Histórico diário por contexto</h2>
-      <p>Dia da ingestão em UTC. Fontes revogadas saem do resumo.</p>
+      <p>Dia da ingestão em UTC. Os totais agrupam fontes do mesmo contexto, formato e método de extração. Fontes revogadas saem do resumo.</p>
       <label>Filtrar histórico por contexto <select value={contextFilter} onChange={(event) => setContextFilter(event.target.value)}>
         <option value="todos">Todos os contextos</option>
         <option value="sem_contexto">Sem contexto</option>
@@ -183,6 +194,7 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
         {counts.available > 0 && ` · ${counts.words} palavras nas fontes disponíveis`}
         {counts.measuredLines > 0 && ` · ${counts.lines} linhas não vazias em ${counts.measuredLines} fonte(s)`}
         {counts.measuredMarks > 0 && ` · ${counts.marks} sinais de pontuação em ${counts.measuredMarks} fonte(s)`}
+        {counts.punctuationWords > 0 && ` · ${ratio.format(100 * counts.punctuation / counts.punctuationWords)} sinais por 100 palavras (em ${counts.punctuationWords} palavras)`}
       </li>)}</ul>
     </section>}
     {topicDays.size > 0 && <section className="history">
@@ -203,16 +215,17 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
             <p>Contexto {source.context ? contexts[source.context] : 'não informado'}.</p>
             {source.theme && <p>Tema {themes[source.theme]}.</p>}
             {source.missing_reason ? <p>Texto indisponível. Contagens ausentes.</p> : <dl>
-              <dt>Caracteres</dt><dd>{source.characters}</dd>
-              <dt>Palavras</dt><dd>{source.words}</dd>
-              <dt>Formas distintas</dt><dd>{source.distinct_words}</dd>
+              <dt>{fieldLabel(source, 'characters', 'Caracteres')}</dt><dd>{source.characters}</dd>
+              <dt>{fieldLabel(source, 'words', 'Palavras')}</dt><dd>{source.words}</dd>
+              <dt>{fieldLabel(source, 'distinct_words', 'Formas distintas')}</dt><dd>{source.distinct_words}</dd>
               <dt>Formas por palavra</dt><dd>{source.words && source.distinct_words !== null ? ratio.format(source.distinct_words / source.words) : 'Indisponível'}</dd>
-              <dt>Unidades importadas</dt><dd>{source.document_units ?? 'Não medido nesta versão'}</dd>
-              <dt>Marcas de pontuação</dt><dd>{source.punctuation_marks ?? 'Não medido nesta versão'}</dd>
-              <dt>Blocos separados por linhas vazias</dt><dd>{source.paragraph_blocks ?? 'Não medido nesta versão'}</dd>
-              <dt>Diversidade lexical em janelas de 20 palavras</dt><dd>{source.mattr20 == null ? "Indisponível" : ratio.format(source.mattr20)}</dd>
+              <dt>{fieldLabel(source, 'document_units', 'Unidades importadas')}</dt><dd>{source.document_units ?? 'Não medido nesta versão'}</dd>
+              <dt>{fieldLabel(source, 'punctuation_marks', 'Marcas de pontuação')}</dt><dd>{source.punctuation_marks ?? 'Não medido nesta versão'}</dd>
+              <dt>Sinais por 100 palavras</dt><dd>{source.words !== null && source.words > 0 && source.punctuation_marks !== null ? ratio.format(100 * source.punctuation_marks / source.words) : 'Indisponível'}</dd>
+              <dt>{fieldLabel(source, 'paragraph_blocks', 'Blocos separados por linhas vazias')}</dt><dd>{source.paragraph_blocks ?? 'Não medido nesta versão'}</dd>
+              <dt>{fieldLabel(source, 'mattr20', 'Diversidade lexical em janelas de 20 palavras')}</dt><dd>{source.mattr20 == null ? "Indisponível" : ratio.format(source.mattr20)}</dd>
               <dt>Palavras por bloco</dt><dd>{source.paragraph_blocks && source.words !== null ? ratio.format(source.words / source.paragraph_blocks) : 'Indisponível'}</dd>
-              <dt>Linhas não vazias</dt><dd>{source.nonempty_lines ?? 'Não medido nesta versão'}</dd>
+              <dt>{fieldLabel(source, 'nonempty_lines', 'Linhas não vazias')}</dt><dd>{source.nonempty_lines ?? 'Não medido nesta versão'}</dd>
             </dl>}
           </>}
         <div className="actions">

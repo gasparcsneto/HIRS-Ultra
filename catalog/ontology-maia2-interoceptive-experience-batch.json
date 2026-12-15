@@ -1,0 +1,481 @@
+{
+  "base_release": "0.151.0",
+  "release": "0.152.0",
+  "nodes": [
+    {
+      "id": "maia2-autorrelato-interoceptivo",
+      "kind": "subdominio",
+      "label": "Aspectos interoceptivos autorrelatados na MAIA-2",
+      "definition": "Agrupamento editorial das oito dimensões da MAIA-2. Reúne atenção, apreciação e estratégias autorrelatadas em relação às sensações corporais percebidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-percepcao-de-sensacoes",
+      "kind": "construto",
+      "label": "Notar sensações corporais na MAIA-2",
+      "definition": "Disposição autorrelatada de notar sensações corporais percebidas, que podem ser agradáveis, desagradáveis ou neutras. A detecção fisiológica exige outro método.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-resposta-de-distracao",
+      "kind": "construto",
+      "label": "Resposta de distração diante de desconforto na MAIA-2",
+      "definition": "Dimensão autorrelatada sobre afastar a própria atenção de uma sensação corporal desagradável ou ignorá-la. A direção do rótulo original é a não distração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-preocupacao-com-desconforto",
+      "kind": "construto",
+      "label": "Preocupação diante de desconforto na MAIA-2",
+      "definition": "Dimensão autorrelatada sobre apreensão ou aflição diante de uma sensação corporal desagradável. A direção do rótulo original é a não preocupação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-direcao-da-atencao-corporal",
+      "kind": "construto",
+      "label": "Regulação da atenção sobre sensações corporais na MAIA-2",
+      "definition": "Disposição autorrelatada de dirigir e sustentar a atenção em uma sensação corporal, inclusive quando há outras informações com as quais ela compete.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-ligacao-corpo-e-emocao",
+      "kind": "construto",
+      "label": "Reconhecimento de ligação entre sensação e emoção na MAIA-2",
+      "definition": "Reconhecimento autorrelatado de relações entre sensações percebidas e estados emocionais. O sentido da relação é informado por quem relata.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-autorregulacao-com-atencao-corporal",
+      "kind": "construto",
+      "label": "Autorregulação referida à atenção corporal na MAIA-2",
+      "definition": "Relato de usar atenção a sensações corporais como parte de uma tentativa de se regular em uma situação difícil ou desagradável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-escuta-de-sensacao-para-obter-informacao",
+      "kind": "construto",
+      "label": "Escuta de sensações para obter informação na MAIA-2",
+      "definition": "Disposição autorrelatada de buscar informação ou orientação sobre a própria condição prestando atenção a sensações percebidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "maia2-confianca-corporal",
+      "kind": "construto",
+      "label": "Confiança na experiência corporal na MAIA-2",
+      "definition": "Relato de sentir-se seguro e confiante em relação às próprias sensações corporais em situações ordinárias. A confiança declarada e a precisão fisiológica são referentes distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "id": "hirs152-sensacao-notada-em-atividade-neutra",
+      "kind": "indicador",
+      "label": "Sensação notada durante atividade neutra",
+      "definition": "Registrar uma sensação percebida espontaneamente durante uma atividade comum, sua localização aproximada e a etapa do acontecimento em que foi notada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Registrar uma sensação percebida espontaneamente durante uma atividade comum, sua localização aproximada e a etapa do acontecimento em que foi notada."
+    },
+    {
+      "id": "hirs152-mudanca-de-foco-apos-incomodo-lembrado",
+      "kind": "indicador",
+      "label": "Mudança de foco após incômodo lembrado",
+      "definition": "Descrever se houve mudança no foco da atenção após um incômodo leve já ocorrido, indicando a atividade anterior e o foco posterior quando sua ordem estiver disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Descrever se houve mudança no foco da atenção após um incômodo leve já ocorrido, indicando a atividade anterior e o foco posterior quando sua ordem estiver disponível."
+    },
+    {
+      "id": "hirs152-preocupacao-e-interpretacao-em-cena",
+      "kind": "indicador",
+      "label": "Sensação e interpretação preocupante em cena fictícia",
+      "definition": "Separar a sensação descrita, a interpretação ou preocupação explicitada e as informações que a cena deixa desconhecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Separar a sensação descrita, a interpretação ou preocupação explicitada e as informações que a cena deixa desconhecidas."
+    },
+    {
+      "id": "hirs152-foco-corporal-e-retorno-apos-interrupcao",
+      "kind": "indicador",
+      "label": "Foco corporal e retorno após interrupção comum",
+      "definition": "Registrar para qual sensação a pessoa se recorda de ter dirigido a atenção, se houve interrupção e se notou retorno ao foco na mesma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Registrar para qual sensação a pessoa se recorda de ter dirigido a atenção, se houve interrupção e se notou retorno ao foco na mesma ocasião."
+    },
+    {
+      "id": "hirs152-sensacao-e-emocao-em-campos-separados",
+      "kind": "indicador",
+      "label": "Sensação lembrada e emoção nomeada",
+      "definition": "Registrar a experiência corporal e a emoção descrita separadamente, com a ordem percebida e a relação atribuída quando for possível informá-las.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Registrar a experiência corporal e a emoção descrita separadamente, com a ordem percebida e a relação atribuída quando for possível informá-las."
+    },
+    {
+      "id": "hirs152-atencao-espontanea-e-mudanca-relatada",
+      "kind": "indicador",
+      "label": "Atenção corporal espontânea e mudança relatada",
+      "definition": "Registrar uma tentativa voluntária já vivida de prestar atenção a uma sensação por uma finalidade regulatória e se alguma mudança foi percebida ou permaneceu sem informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Registrar uma tentativa voluntária já vivida de prestar atenção a uma sensação por uma finalidade regulatória e se alguma mudança foi percebida ou permaneceu sem informação."
+    },
+    {
+      "id": "hirs152-sensacao-referida-e-decisao-de-pausa",
+      "kind": "indicador",
+      "label": "Sensação considerada e decisão de fazer pausa",
+      "definition": "Registrar se uma sensação percebida foi considerada numa decisão cotidiana de pausar ou seguir, separando o relato da sensação de sua interpretação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Registrar se uma sensação percebida foi considerada numa decisão cotidiana de pausar ou seguir, separando o relato da sensação de sua interpretação."
+    },
+    {
+      "id": "hirs152-confianca-atribuida-a-sinal-e-incerteza",
+      "kind": "indicador",
+      "label": "Confiança atribuída a sensação em contexto delimitado",
+      "definition": "Descrever uma situação neutra e distinguir confiança na informação percebida, incerteza declarada e presença de confirmação independente, quando houver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ],
+      "operationalization": "Descrever uma situação neutra e distinguir confiança na informação percebida, incerteza declarada e presença de confirmação independente, quando houver."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-16",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-percepcao-de-sensacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-resposta-de-distracao",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-preocupacao-com-desconforto",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-direcao-da-atencao-corporal",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-ligacao-corpo-e-emocao",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-autorregulacao-com-atencao-corporal",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-autorregulacao-com-atencao-corporal",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006103",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mehling-et-al-maia2-2018",
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-escuta-de-sensacao-para-obter-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "maia2-confianca-corporal",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorrelato-interoceptivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-sensacao-notada-em-atividade-neutra",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-percepcao-de-sensacoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-mudanca-de-foco-apos-incomodo-lembrado",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-resposta-de-distracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-preocupacao-e-interpretacao-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-preocupacao-com-desconforto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-foco-corporal-e-retorno-apos-interrupcao",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-direcao-da-atencao-corporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-sensacao-e-emocao-em-campos-separados",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-ligacao-corpo-e-emocao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-atencao-espontanea-e-mudanca-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-autorregulacao-com-atencao-corporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-sensacao-referida-e-decisao-de-pausa",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-escuta-de-sensacao-para-obter-informacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs152-confianca-atribuida-a-sinal-e-incerteza",
+        "version": 1
+      },
+      "to": {
+        "id": "maia2-confianca-corporal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mehling-et-al-maia2-2018"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mehling-et-al-maia2-2018",
+      "citation": "Mehling, Acree, Stewart, Silas e Jones (2018). The Multidimensional Assessment of Interoceptive Awareness, Version 2 (MAIA-2). PLOS ONE 13(12):e0208034. DOI 10.1371/journal.pone.0208034. Oito dimensões na descrição da versão 2 e resultados da análise confirmatória na segunda metade da amostra. Artigo CC BY. SHA-256 da página pública 44ce5356e2fec49fa875d2a0466caa1fa70a40a0690760c8478a1437d0522880.",
+      "locator": "https://doi.org/10.1371/journal.pone.0208034",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

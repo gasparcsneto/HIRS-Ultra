@@ -25,21 +25,40 @@ ontologia da Fase 0 continuam disponíveis.
 
 ### Fronteira de processamento
 
-Na demonstração, o DPE admite somente uma série contínua sintética criada pelo
-servidor, com ticks regulares, contexto binário, método fixo, ausências explícitas
-e fonte versionada. A API oferece leitura do relatório em memória e independe do
-banco do laboratório. A rota não recebe sinais, narrativas, identificadores ou
-dados do questionário. Segue a mesma política de origem do restante da aplicação.
+O participante pode declarar uma fonte indisponível ou autorizar uma
+importação pontual de até 16 KiB em UTF-8. O laboratório aceita texto
+colado, TXT, um vetor JSON de objetos com `texto` ou CSV com essa coluna.
+Ele processa o texto em memória local e persiste contagens e metadados
+no banco cifrado, com contexto e tema facultativos, data de ingestão e
+versões do extrator e do consentimento. A revogação elimina os campos
+medidos e desvincula a fonte. A exclusão remove o registro.
 
-Uma futura entrada digital exige adesão específica para cada finalidade, fonte,
-periodicidade e retenção. A coleta deve ser visível e cancelável, com processamento
-local, redução na origem, exportação e exclusão de dados, derivados e modelos
-dependentes. Registre versão da transformação, método ou dispositivo, unidades,
-janela, horário observado e ingerido, motivo de ausência e escopo de autorização.
-Versione cada mudança no consentimento e bloqueie o processamento após revogação.
-As políticas de validade devem cobrir população, canal, idioma, contexto e método.
-Inferências sobre personalidade e saúde exigem evidência específica. Coleta
-oculta, diagnóstico autônomo e normas inventadas ficam fora do escopo autorizado.
+O extrator 1.5.0 separa oito contagens e índices com definições próprias
+no Atlas. A contagem de formas distintas mantém a caixa original e o
+MATTR usa minúsculas, janelas deslizantes de vinte unidades
+alfanuméricas e ausência explícita em textos mais curtos. Bloco de
+linhas, unidade de importação e sequência alfanumérica têm regras
+distintas. Os links do painel apontam para definições do catálogo da
+versão medida, sem carregar identificador da fonte ou criar um vínculo
+de evidência automaticamente. A data do histórico é de ingestão.
+[Folha dos observáveis do DPE](../catalog/sources/hio-observaveis-do-extrator-dpe.tsv) · [Referência para MATTR](https://doi.org/10.1080/09296171003643098)
+
+O resumo diário separa contexto declarado, formato de origem e versão
+do extrator. A taxa de pontuação por 100 palavras divide a soma de
+marcas pela soma das palavras das fontes que registraram ambas as
+contagens e contêm ao menos uma palavra. Uma fonte só de pontuação
+continua no total de marcas. A taxa fica indisponível quando o grupo
+carece de denominador. O navegador calcula essa descrição a partir das
+contagens autorizadas. O banco mantém somente os campos existentes.
+
+A demonstração de modelos DPE/DCHIM usa uma série sintética criada
+pelo servidor, com ticks regulares, contexto binário, método fixo e
+ausências explícitas. A API lê o relatório em memória e independe do
+banco do laboratório. Os registros importados e as contagens do DPE
+são observações do artefato textual. Inferências sobre personalidade
+ou saúde exigem evidência sobre população, canal, idioma, contexto e
+método. Novas periodicidades, retenções e usos dependem de adesão por
+fonte e finalidade, com acessos e versões registrados.
 
 ## Dynamic Contextual Human Identity Model
 

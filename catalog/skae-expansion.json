@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.21.0",
   "candidates": [
     {
       "id": "ota-4589",
@@ -1540,6 +1540,348 @@
       ],
       "status": "triagem_bibliografica",
       "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "eros-en-2011",
+      "title": "EROS, edição original de 2011",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "language": "en",
+      "publication_year": 2011,
+      "kind": "instrumento",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "eros-pt-pt-2023",
+      "title": "EROS, adaptação portuguesa de 2023",
+      "source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "language": "pt-PT",
+      "publication_year": 2023,
+      "kind": "versao",
+      "construct_ids": [
+        "eros-melhora-afetiva-propria",
+        "eros-piora-afetiva-propria",
+        "eros-melhora-afetiva-alheia",
+        "eros-piora-afetiva-alheia"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "maia2-en-2018",
+      "title": "MAIA-2, edição original de 37 itens",
+      "source": "https://doi.org/10.1371/journal.pone.0208034",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "maia2-percepcao-de-sensacoes",
+        "maia2-resposta-de-distracao",
+        "maia2-preocupacao-com-desconforto",
+        "maia2-direcao-da-atencao-corporal",
+        "maia2-ligacao-corpo-e-emocao",
+        "maia2-autorregulacao-com-atencao-corporal",
+        "maia2-escuta-de-sensacao-para-obter-informacao",
+        "maia2-confianca-corporal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "csip-en-2018",
+      "title": "CSIP, edição original de 64 itens",
+      "source": "https://doi.org/10.1037/pas0000505",
+      "language": "en",
+      "publication_year": 2018,
+      "kind": "instrumento",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "csip-ptbr-2023",
+      "title": "CSIP, adaptação em português brasileiro de 2023",
+      "source": "https://doi.org/10.1027/2698-1866/a000050",
+      "language": "pt-BR",
+      "publication_year": 2023,
+      "kind": "versao",
+      "construct_ids": [
+        "csip-pa",
+        "csip-bc",
+        "csip-de",
+        "csip-fg",
+        "csip-hi",
+        "csip-jk",
+        "csip-lm",
+        "csip-no"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "bis11-en-1995",
+      "title": "BIS-11, edição original de 1995",
+      "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "language": "en",
+      "publication_year": 1995,
+      "kind": "instrumento",
+      "construct_ids": [
+        "bis11-original-atencional",
+        "bis11-original-motora",
+        "bis11-original-nao-planejamento"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "bis11-ptbr-adultos-2015",
+      "title": "BIS-11, edição adulta em português brasileiro estudada em 2015",
+      "source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "language": "pt-BR",
+      "publication_year": 2015,
+      "kind": "versao",
+      "construct_ids": [
+        "bis11-br-dificuldade-planejamento",
+        "bis11-br-controle-inibitorio"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "cse-en-1992",
+      "title": "Collective Self-Esteem Scale, edição original em inglês (1992)",
+      "source": "https://doi.org/10.1177/0146167292183006",
+      "language": "en",
+      "publication_year": 1992,
+      "kind": "instrumento",
+      "construct_ids": [
+        "cse-autoestima-coletiva"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-36-en-gratz-2004",
+      "title": "DERS-36, publicação original em inglês (2004)",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "language": "en",
+      "publication_year": 2004,
+      "kind": "instrumento",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-16-bjureberg-2016",
+      "title": "DERS-16, forma breve em inglês publicada por Bjureberg et al. (2016)",
+      "source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "language": "en",
+      "publication_year": 2016,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-36-ptbr-miguel-2017",
+      "title": "DERS-36 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "language": "pt-BR",
+      "publication_year": 2017,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-16-ptbr-miguel-2017",
+      "title": "DERS-16 em português brasileiro, estudo de Miguel et al. (2017)",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "language": "pt-BR",
+      "publication_year": 2017,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ders-ptbr-cancian-2019",
+      "title": "Adaptação brasileira da DERS, estudo de Cancian et al. (2019)",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "language": "pt-BR",
+      "publication_year": 2019,
+      "kind": "versao",
+      "construct_ids": [
+        "ders-dificuldades-de-regulacao",
+        "ders-nao-aceitacao-de-afeto-negativo",
+        "ders-dificuldade-de-agir-por-meta",
+        "ders-dificuldade-de-controlar-impulso",
+        "ders-acesso-percebido-a-estrategias",
+        "ders-dificuldade-de-consciencia",
+        "ders-dificuldade-de-clareza"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "gcos-en-deci-ryan-1985",
+      "title": "General Causality Orientations Scale, edição original em inglês de 1985",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6",
+      "language": "en",
+      "publication_year": 1985,
+      "kind": "instrumento",
+      "construct_ids": [
+        "gcos-orientacao-autonoma",
+        "gcos-orientacao-controlada",
+        "gcos-orientacao-impessoal"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ptq-de-ehring-2011",
+      "title": "Perseverative Thinking Questionnaire, forma alemã estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "language": "de",
+      "publication_year": 2011,
+      "kind": "instrumento",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "ptq-en-ehring-2011",
+      "title": "Perseverative Thinking Questionnaire, forma inglesa estudada em 2011",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "language": "en",
+      "publication_year": 2011,
+      "kind": "versao",
+      "construct_ids": [
+        "ptq-pensamento-negativo-repetitivo",
+        "ptq-qualidades-centrais",
+        "ptq-pouco-produtivo-percebido",
+        "ptq-ocupacao-mental-percebida"
+      ],
+      "status": "triagem_bibliografica",
+      "evidence": "dossie_com_doi"
+    },
+    {
+      "id": "mmq-ptbr-simon-2016",
+      "title": "MMQ de 57 itens · adaptação brasileira de Simon, Ávila, Vieira e Bottino (2016)",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "construct_ids": [
+        "mmq183-satisfacao-com-memoria",
+        "mmq183-habilidade-memoria-percebida",
+        "mmq183-estrategias-memoria-declaradas"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "mia-en-dixon-1988",
+      "title": "Metamemory in Adulthood (MIA) Questionnaire · publicação original de 1988",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3249770/",
+      "construct_ids": [
+        "flavell-conhecimento"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "mia-ptbr-yassuda-2005",
+      "title": "MIA de 108 questões · adaptação de Yassuda, Lasca e Neri publicada em 2005",
+      "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "construct_ids": [
+        "mia185-mudanca-percebida-da-memoria",
+        "mia185-controle-percebido-da-memoria",
+        "mia185-importancia-de-meta-da-memoria",
+        "mia185-preocupacao-em-situacao-de-memoria",
+        "mia185-conhecimento-de-exigencias-da-memoria"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "pss10-en-cohen-williamson-1988",
+      "title": "Perceived Stress Scale de 10 itens · Cohen e Williamson, 1988",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf",
+      "construct_ids": [
+        "macro-44"
+      ],
+      "status": "triagem_bibliografica",
+      "kind": "instrumento",
+      "language": "en"
+    },
+    {
+      "id": "pss10-ptbr-reis-2010",
+      "title": "PSS-10 brasileira · tradução estudada por Reis, Hino e Añez em 2010",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
+    },
+    {
+      "id": "pss10-ptbr-luft-2007",
+      "title": "PSS de 10 questões · forma brasileira reduzida estudada por Luft e colegas em 2007",
+      "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt",
+      "construct_ids": [],
+      "status": "triagem_bibliografica",
+      "kind": "versao",
+      "language": "pt-BR"
     }
   ]
 }

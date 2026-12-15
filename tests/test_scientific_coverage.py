@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.audit_scientific_coverage import candidate_queue, gaps, rows
+from scripts.audit_scientific_coverage import active_protocol_targets, candidate_queue, gaps, indicator_overlap, rows
 
 
 def counts(total, indicators, activities, psychometrics=0):
@@ -29,6 +29,23 @@ def snapshot():
 
 
 class CoverageGapsTest(unittest.TestCase):
+    def test_protocol_fields_require_a_live_indicator_and_matching_revision(self):
+        nodes = {
+            "primary": {"kind": "indicador", "version": 1},
+            "conditional": {"kind": "indicador", "version": 2},
+            "old-revision": {"kind": "indicador", "version": 3},
+            "not-an-indicator": {"kind": "faceta", "version": 1},
+        }
+        protocol = {"atlas_node": "primary", "observed_outputs": [
+            {"indicator": "conditional", "revision": 2},
+            {"indicator": "old-revision", "revision": 2},
+            {"indicator": "not-an-indicator", "revision": 1},
+            {"indicator": "removed", "revision": 1},
+        ]}
+        self.assertEqual(list(active_protocol_targets(protocol, nodes)), ["primary", "conditional"])
+        del nodes["primary"]
+        self.assertEqual(list(active_protocol_targets(protocol, nodes)), [])
+
     def test_ranks_the_two_gaps_independently(self):
         report = gaps(snapshot())
         indicator, activity = report["sem_indicador_direto"], report["sem_atividade_associada"]
@@ -105,7 +122,7 @@ def graph_snapshot():
     }
     foundation = {
         "ontology": {"release": "0.1-fixture", "nodes": nodes, "relations": relations},
-        "hmaa_library": {"protocols": [{"protocol": {"atlas_node": "j"}}]},
+        "hmaa_library": {"protocols": [{"id": "roteiro-j", "protocol": {"atlas_node": "j"}}]},
         "scientific_coverage": {
             "ontology_release": "0.1-fixture", "version": "1.0.0", "labels": labels,
             "all": {"agrupamento": counts(2, 0, 0), "capacidade": counts(3, 2, 1), "indicador": counts(2, 0, 1)},
@@ -128,12 +145,23 @@ class CandidateQueueTest(unittest.TestCase):
                                                 "fontes_do_vinculo": ["fonte-vinculo"],
                                                 "fontes_do_indicador": ["fonte-no"]}])
         self.assertEqual(report["sem_indicador_direto"][0]["id"], "z")
+        self.assertEqual(report["contagens_por_classe"], {
+            "com_indicador_sem_atividade": {"capacidade": 1},
+            "sem_indicador_direto": {"capacidade": 1},
+        })
+        self.assertEqual(report["atribuicoes_por_macrodominio"], {
+            "com_indicador_sem_atividade": {"a": 1, "b": 1},
+            "sem_indicador_direto": {"a": 1},
+        })
 
     def test_filters_after_reconciling_the_whole_foundation(self):
         foundation, classification = graph_snapshot()
         report = candidate_queue(foundation, classification, macro="b", scientific_class="capacidade")
         self.assertEqual(report["sem_indicador_direto"], [])
         self.assertEqual(report["com_indicador_sem_atividade"][0]["id"], "x")
+        self.assertEqual(report["atribuicoes_por_macrodominio"], {
+            "com_indicador_sem_atividade": {"b": 1}, "sem_indicador_direto": {},
+        })
         foundation["scientific_coverage"]["macros"]["a"]["capacidade"]["with_activity"] = 0
         with self.assertRaisesRegex(ValueError, r"a/capacidade"):
             candidate_queue(foundation, classification, macro="b")
@@ -154,3 +182,42 @@ class CandidateQueueTest(unittest.TestCase):
         report = candidate_queue(*graph_snapshot(), scientific_class="indicador")
         annotated = {entry["id"]: entry["com_atividade"] for entry in report["sem_indicador_direto"]}
         self.assertEqual(annotated, {"i": False, "j": True})
+
+
+class IndicatorOverlapTest(unittest.TestCase):
+    def test_groups_repeated_fields_without_merging_active_indicators(self):
+        data, _ = graph_snapshot()
+        nodes = {node["id"]: node for node in data["ontology"]["nodes"]}
+        nodes["i"].update(definition="Proposta descritiva", operationalization="Registrar Ação")
+        nodes["j"].update(definition="Proposta descritiva", operationalization=" registrar   ação ")
+        nodes["antigo"].update(operationalization="Registrar ação")
+        data["ontology"]["nodes"].append(nodes["j"] | {"version": 0})
+        result = indicator_overlap(data)
+        self.assertEqual(result["indicadores_vigentes_examinados"], 2)
+        matches = result["repeticoes_textuais_para_revisao"]
+        self.assertEqual(matches["rotulo"], [])
+        self.assertEqual(len(matches["definicao"]), 1)
+        first, second = matches["operacao"][0]
+        self.assertEqual((first["id"], second["id"], second["revisao"]), ("i", "j", 1))
+        self.assertEqual(first["alvos_vigentes"], [
+            {"id": "x", "revisao": 2, "fontes_do_vinculo": ["fonte-vinculo"]},
+        ])
+        self.assertEqual(second["atividades_no_indicador"], ["roteiro-j"])
+        self.assertEqual(second["texto"], " registrar   ação ")
+
+    def test_normalizes_labels_only_with_the_same_live_target(self):
+        data, _ = graph_snapshot()
+        nodes = {node["id"]: node for node in data["ontology"]["nodes"]}
+        nodes["i"]["label"] = "Ação—de escolha"
+        nodes["j"]["label"] = " ACAO DE ESCOLHA "
+        nodes["antigo"]["label"] = "Ação de escolha"
+        self.assertEqual(indicator_overlap(data)["rotulos_normalizados_no_mesmo_alvo"], [])
+        data["ontology"]["relations"].append({
+            "from": {"id": "j", "version": 1}, "to": {"id": "x", "version": 2},
+            "predicate": "operacionaliza", "source_ids": ["fonte-secundaria"],
+        })
+        report = indicator_overlap(data)
+        match, = report["rotulos_normalizados_no_mesmo_alvo"]
+        self.assertEqual((match["alvo"], match["revisao"], match["rotulo_normalizado"]), ("x", 2, "acao de escolha"))
+        self.assertEqual([item["id"] for item in match["indicadores"]], ["i", "j"])
+        self.assertEqual(report["repeticoes_textuais_para_revisao"]["rotulo"], [])

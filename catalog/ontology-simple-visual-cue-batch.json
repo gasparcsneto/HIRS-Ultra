@@ -1,0 +1,43 @@
+{
+  "base_release": "0.161.0",
+  "release": "0.162.0",
+  "nodes": [
+    {
+      "id": "hirs162-sinal-unico-acionamento-e-tempo",
+      "kind": "indicador",
+      "label": "Acionamento e intervalo de software após um sinal único",
+      "definition": "Tempo registrado entre a marca de apresentação visual no navegador e o acionamento da única resposta combinada em uma tentativa com espera programada variável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-tarefas-2026-12-13"
+      ],
+      "operationalization": "Em oito tentativas originais, registrar espera programada, marca de apresentação, acionamento e limite da janela. Distinguir acionamentos precoces, omissões e interrupções. Informar dispositivo e forma de entrada."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs162-sinal-unico-acionamento-e-tempo",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gt-r1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-tarefas-2026-12-13"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "cogatlas-tarefas-2026-12-13",
+      "citation": "Cognitive Atlas, registros de tarefas da API v-alpha consultados em 2026-12-13. Sinal e resposta conhecidos com espera variável, tsk_4a57abb949dc8. Escolha entre respostas para classes de estímulos, tsk_4a57abb949934. SHA-256 da resposta pública ff0279e970bbc792169cc76af3ccb81be7cbf9a4a9265bf1bf5e70b7bfb7fa95. A documentação da API apresenta CC BY-SA 3.0 US. Tarefa HIRS com estímulo, parâmetros e redação próprios.",
+      "locator": "https://www.cognitiveatlas.org/api/v-alpha/task",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

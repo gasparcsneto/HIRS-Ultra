@@ -1,0 +1,90 @@
+{
+  "base_release": "0.144.0",
+  "release": "0.145.0",
+  "nodes": [
+    {
+      "id": "hirs145-ordem-anotada-de-passos-de-busca",
+      "kind": "indicador",
+      "label": "Passos de busca anotados durante a execução",
+      "definition": "Sequência de opções realmente examinadas numa busca curta e local, com distinção da opção planejada e do ponto de parada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar a ordem efetiva das opções, conferida em uma anotação própria feita no decorrer da busca, e se o objetivo foi localizado ou permaneceu em aberto."
+    },
+    {
+      "id": "hirs145-referencia-explicita-em-passagens-pareadas",
+      "kind": "indicador",
+      "label": "Referência explícita em duas versões de passagem",
+      "definition": "Presença de palavra ou construção que torna observável a referência a uma entidade em comparação com um enunciado que admite mais de uma leitura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Comparar duas versões originais e registrar a expressão referencial explícita e onde a versão com pronome admite alternativas, mantendo a interpretação pessoal em campo distinto."
+    },
+    {
+      "id": "hirs145-etapas-presentes-em-esboco-e-produto",
+      "kind": "indicador",
+      "label": "Etapas presentes no esboço e na versão produzida",
+      "definition": "Presença, ordem e mudança de elementos entre um esboço de autoria própria e o texto que a pessoa produziu depois.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Verificar elementos de cada versão em material próprio já registrado. Guardar rótulos genéricos das etapas, suas posições e a procedência de cada versão, sem transcrever o conteúdo."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs145-ordem-anotada-de-passos-de-busca",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a4be",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs145-referencia-explicita-em-passagens-pareadas",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d09f1e",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs145-etapas-presentes-em-esboco-e-produto",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0b6e9",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    }
+  ],
+  "sources": []
+}

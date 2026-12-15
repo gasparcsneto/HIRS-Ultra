@@ -145,11 +145,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 244)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 201)
+        self.assertEqual(len({row["id"] for row in protocols}), 674)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 609)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 33, 2: 85, 3: 84, 4: 28, 5: 14}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 341, 3: 183, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -165,7 +165,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal", "reordenacao_espacial"} | read("catalog/hmaa-binary-stimuli.json").keys())
+                self.assertIn(guide["experiment"], {"escolha_visual", "sinal_visual_unico", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal", "reordenacao_espacial"} | read("catalog/hmaa-binary-stimuli.json").keys())
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -174,12 +174,409 @@ class CatalogTest(unittest.TestCase):
             if protocol.get("require_diary"):
                 self.assertTrue(row["needs_observation"])
 
+    def test_social_allocation_examples_distinguish_the_stated_contrasts(self):
+        protocols = read("catalog/hmaa-protocols.json")["activities"]
+        plans = {}
+        for row in protocols:
+            if row["scope"] == "svo-alocacao-em-diades":
+                quantities = re.findall(r"(\d+) para você e (\d+) para", row["instruction"])
+                self.assertEqual(len(quantities), 2)
+                plans[row["id"]] = [tuple(map(int, plan)) for plan in quantities]
+        self.assertEqual(len(plans), 5)
+        own, alternate = plans["comparar_ganho_proprio_com_destinacao_alheia_fixa"]
+        self.assertGreater(own[0], alternate[0])
+        self.assertEqual(own[1], alternate[1])
+        other, alternate = plans["descrever_prioridade_ao_resultado_alheio_na_alocacao"]
+        self.assertGreater(other[1], alternate[1])
+        self.assertLess(sum(other), sum(alternate))
+        total, alternate = plans["examinar_total_conjunto_em_duas_alocacoes"]
+        self.assertGreater(sum(total), sum(alternate))
+        self.assertEqual(abs(total[0] - total[1]), abs(alternate[0] - alternate[1]))
+        self.assertLess(total[0], alternate[0])
+        balanced, alternate = plans["situar_diferenca_entre_duas_distribuicoes"]
+        self.assertLess(abs(balanced[0] - balanced[1]), abs(alternate[0] - alternate[1]))
+        self.assertEqual(sum(balanced), sum(alternate))
+        own, relative = plans["comparar_vantagem_relativa_com_resultado_proprio"]
+        self.assertGreater(own[0], relative[0])
+        self.assertLess(own[0] - own[1], relative[0] - relative[1])
+
+    def test_visual_detection_catalog_keeps_secondary_fields_under_one_protocol(self):
+        catalogue = read("catalog/hmaa-protocols.json")["activities"]
+        activity = next(item for item in catalogue if item["id"] == "detectar_forma_original")
+        protocol = activity["protocol"]
+        self.assertEqual((activity["edition"], protocol["execution"]["version"], protocol["atlas_node"]),
+                         ("1.0.0", "1.0.0", "hirs24-deteccao-resposta"))
+        self.assertEqual(protocol["observed_outputs"], [
+            {"indicator": "hirs166-resposta-negativa-com-sinal", "revision": 1,
+             "field": "summary.detection.misses"},
+            {"indicator": "hirs166-resposta-afirmativa-sem-sinal", "revision": 1,
+             "field": "summary.detection.false_alarms"},
+            {"indicator": "hirs182-resposta-afirmativa-com-sinal", "revision": 1,
+             "field": "summary.detection.hits"},
+            {"indicator": "hirs182-resposta-negativa-sem-sinal", "revision": 1,
+             "field": "summary.detection.correct_rejections"},
+        ])
+
+    def test_experimental_field_catalog_preserves_primary_protocols_and_editions(self):
+        catalogue = read("catalog/hmaa-protocols.json")["activities"]
+        by_id = {item["id"]: item for item in catalogue}
+        expected = {
+            "evocar_ordem_com_interferencia": ("hirs24-recall-verbal", {
+                "summary.serial_recall[].misplaced", "summary.serial_recall[].intrusions", "summary.serial_recall[].omissions",
+            }),
+            "proporcoes_cartoes": ("chs-raciocinio-casos", {
+                "summary.proportion_procedure.raw_count_only", "summary.proportion_procedure.arithmetic_discrepancy",
+                "summary.proportion_procedure.incorrect_choice_with_verified_products",
+                "summary.proportion_procedure.verified_products", "summary.proportion_procedure.undetermined",
+            }),
+            "acesso_informacao_personagem": ("hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado", {
+                "summary.conditions[].information.insufficient_information", "summary.conditions[].information.voluntary_abstentions",
+                "summary.conditions[].information.timed_omissions", "summary.conditions[].information.justifications",
+            }),
+            "classificacao_com_acao_adiada": ("hirs30-evento-execucao", {
+                "summary.conditions[].prospective", "summary.conditions[].prospective.partial_marked",
+                "summary.conditions[].prospective.full_classification_omissions",
+                "summary.conditions[].prospective.skipped",
+                "summary.conditions[].prospective.complete_unmarked", "summary.conditions[].prospective.interrupted",
+            }),
+            "comparacao_segmentos_em_contexto": ("hirs54-julgamento-de-igualdade-com-contexto-visual",
+                                                 {"summary.conditions[].length_dispositions.indeterminate",
+                                                  "summary.conditions[].length_dispositions.refused"}),
+            "responder_com_regra_variavel": ("hirs30-troca-execucao", {
+                "summary.rule_switch", "summary.rule_switch.current_only", "summary.rule_switch.prior_only",
+                "summary.rule_switch.same_expected_answer", "summary.rule_switch.omitted_when_distinct",
+            }),
+            "confianca_logica": ("hirs31-probabilidade-acerto", {
+                "summary.confidence_accuracy.stated", "summary.confidence_accuracy.missing_among_answers",
+                "summary.confidence_accuracy.brier",
+            }),
+            "acionar_ao_sinal_visual_unico": ("hirs162-sinal-unico-acionamento-e-tempo", {
+                "summary.early", "summary.long_frames",
+            }),
+            "reordenacao_espacial": ("chs-manipulacao-ordem", {
+                "summary.spatial_order[].positions.misplaced", "summary.spatial_order[].positions.intrusions",
+                "summary.spatial_order[].timed_out", "summary.spatial_order[].refused", "summary.spatial_order[].interrupted",
+            }),
+            "reconhecer_arranjo_apos_exposicoes": ("hirs122-recuperacao-com-exposicoes-e-janelas-definidas", {
+                "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
+                "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
+            }),
+            "pares_figura_palavra": ("hirs35-conjuncao-temporaria-duas-modalidades", {
+                "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
+                "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
+            }),
+            "reconhecimento_arranjos": ("chs-reconhecimento-visual", {
+                "summary.conditions[].recognition.hits", "summary.conditions[].recognition.correct_rejections",
+                "summary.conditions[].recognition.misses", "summary.conditions[].recognition.false_alarms",
+            }),
+            "comparar_se_a_altura_sonora_mudou": ("hirs128-resposta-a-repeticao-ou-mudanca-de-altura", {
+                "summary.conditions[].counts.omissions",
+            }),
+            "comparar_direcao_com_final_pareado": ("hirs193-direcao-auditiva-com-tonalidade-final-pareada", {
+                "summary.conditions[].counts.confidence_responses",
+            }),
+            "comparar_medidas_de_regua": ("hirs135-piaac-numeracia-julgamento-de-medidas-compativeis", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.confidence_responses",
+            }),
+            "julgar_rota_apos_aviso": ("hirs135-piaac-metacognicao-julgamento-com-aviso-de-rota", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.omissions",
+            }),
+            "detectar_conflito_entre_avisos": ("hirs136-piaac-leitura-julgamento-de-conflito-entre-avisos", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.omissions",
+            }),
+            "identificar_ultimo_simbolo_de_um_grupo": ("hirs137-rdoc-ultimo-elemento-de-dois-grupos", {
+                "summary.conditions[].counts.errors", "summary.conditions[].counts.omissions",
+            }),
+            "escolher_documento_que_contem_um_dado": ("hirs137-piaac-leitura-localizacao-de-campo-em-dois-documentos", {
+                "summary.conditions[].counts.errors",
+            }),
+            "verificar_meta_com_acoes_limitadas": ("hirs138-piaac-viabilidade-de-meta-com-acoes-limitadas", {
+                "summary.conditions[].counts.omissions",
+            }),
+        }
+        indicators = set()
+        for activity_id, (primary, fields) in expected.items():
+            activity = by_id[activity_id]
+            protocol = activity["protocol"]
+            self.assertEqual((activity["edition"], protocol["execution"]["version"], protocol["atlas_node"]),
+                             ("1.0.0", "1.0.0", primary))
+            outputs = protocol["observed_outputs"]
+            self.assertEqual({row["field"] for row in outputs}, fields)
+            self.assertTrue(all(row["revision"] == 1 for row in outputs))
+            indicators.update(row["indicator"] for row in outputs)
+        self.assertEqual(len(indicators), 59)
+
     def test_parameterized_guides_materialize_independent_consent_and_versioned_links(self):
         catalogue = read("catalog/hmaa-protocols.json")
         ontology = read("catalog/ontology.json")
         family = read("catalog/hmaa-guide-family.json")
         generated = list(materialize(catalogue, ontology, family))
+        guide_with_wrong_scope = {**family["variants"][-1], "scope": "macro-42"}
+        with self.assertRaisesRegex(ValueError, "Escopo requer subdomínio vigente"):
+            list(materialize(catalogue, ontology, {**family, "variants": [guide_with_wrong_scope]}))
         self.assertEqual({p["protocol"]["atlas_node"] for p in generated}, {
+            "hirs168-forma-vista-e-expectativa-distintas",
+            "hirs168-contato-tatil-e-aparencia",
+            "hirs168-posicao-subjetiva-com-referencia",
+            "hirs168-referencia-social-de-desempenho-evitado",
+            "hirs168-resultado-de-aprendizagem-buscado",
+            "hirs168-ordem-dos-tipos-de-exemplos",
+            "hirs168-repeticoes-com-pausas-anotadas",
+            "hirs168-sentido-atribuido-na-narrativa",
+            "hirs168-meios-disponiveis-com-finalidade-fixa",
+            "hirs168-enfase-relatada-em-duas-leituras",
+            "hirs170-proposta-iniciada-em-coordenacao",
+            "hirs170-retomada-apos-pausa-da-tarefa",
+            "hirs170-regra-de-ordem-escolhida",
+            "hirs170-limite-reconhecido-na-resposta",
+            "hirs170-ajuste-proposto-apos-mudanca",
+            "hirs170-ajuste-de-acao-efetivamente-relatado",
+            "hirs170-contingencia-versus-sucessao-simples",
+            "hirs170-mudanca-percebida-para-foco-interno",
+            "hirs171-inicio-e-fim-de-raiva-referida",
+            "hirs171-retorno-disponivel-com-acesso-impedido",
+            "hirs171-retorno-previamente-disponivel-retirado",
+            "hirs171-origem-declarada-e-credibilidade-atribuida",
+            "hirs171-familiaridade-declarada-da-forma-escrita",
+            "hirs171-forma-de-gesto-e-funcao-comunicativa-descritas",
+            "hirs172-barreira-e-estrategia-no-mesmo-plano",
+            "hirs172-atividade-prevista-com-dois-objetivos",
+            "hirs172-conteudo-e-momento-da-devolutiva-da-execucao",
+            "hirs172-obstaculo-de-acesso-e-mudanca-prevista",
+            "hirs174-produtor-e-canal-de-distribuicao-identificados",
+            "hirs174-origem-ativa-ou-passiva-de-registro-digital",
+            "hirs174-escala-e-unidade-preservadas-em-representacao",
+            "hirs174-recusa-e-reversao-disponiveis-em-proposta",
+            "hirs174-modo-de-entrada-adaptado-e-confirmado",
+            "hirs175-estrategia-de-foco-entre-demandas-separadas",
+            "hirs175-origem-social-da-regra-e-expressao-da-pratica",
+            "hirs175-origem-declarada-da-meta-como-proposta-propria",
+            "hirs175-ideal-declarado-e-aspecto-compativel-do-evento",
+            "hirs175-expressao-planejada-proposito-e-coerencia-declarada",
+            "hirs175-perspectiva-alheia-e-endosso-separados",
+            "hirs175-odor-percebido-e-fonte-apenas-atribuida",
+            "hirs176-pergunta-construida-a-partir-de-lacuna",
+            "hirs176-tempo-declarado-entre-opcao-nova-e-decisao",
+            "hirs176-criterio-de-qualidade-adicional-na-revisao",
+            "hirs176-escolha-reconhecida-como-propria-em-contexto",
+            "hirs176-consequencia-externa-citada-como-razao",
+            "hirs176-interesse-na-propria-atividade-citado-como-razao",
+            "hirs176-urgencia-referida-e-verificacao-suspensa",
+            "hirs177-requisitos-e-recursos-disponiveis-antes-da-tarefa",
+            "hirs177-explicacao-posterior-e-evidencia-citada",
+            "hirs177-nova-exposicao-registrada-antes-de-consulta",
+            "hirs177-cuidado-reciproco-identificado-em-dois-sentidos",
+            "hirs177-duas-solucoes-e-funcao-preservada-em-tarefa-nova",
+            "hirs177-acao-delegada-e-condicao-de-retorno-declarada",
+            "hirs178-pista-e-desagrado-dirigido-a-si-atribuido",
+            "hirs178-controle-atribuido-sobre-consequencia-e-emocao",
+            "hirs178-restauracao-referida-ao-despertar-e-duracao-separadas",
+            "hirs178-relacao-explicita-entre-regras-de-estudo",
+            "hirs178-estado-do-problema-acao-tentada-e-referencia",
+            "hirs179-evento-apresentado-por-condicao",
+            "hirs179-acao-pedida-e-emitida-em-tentativa",
+            "hirs179-transformacao-criativa-de-arranjo-comum",
+            "hirs179-pista-de-animacidade-explicitada",
+            "hirs179-autoria-atribuida-e-efeito-percebido",
+            "hirs180-preocupacao-expressa-com-situacao-de-outra-pessoa",
+            "hirs180-capacidade-atribuida-e-exigencia-de-tarefa",
+            "hirs180-questao-de-raciocinio-escolhida-para-explorar",
+            "hirs180-oportunidade-e-primeiro-passo-do-plano",
+            "hirs180-partes-executadas-de-atividade-de-preparacao",
+            "hirs181-expectativa-atribuida-e-referencia-normativa",
+            "hirs181-requisito-de-conhecimento-e-preparacao",
+            "hirs181-descricoes-alternativas-de-um-afeto",
+            "hirs181-criterio-para-rever-estrategia-ja-usada",
+            "hirs181-criterio-conferido-para-produto-de-estudo",
+            "hirs183-ocorrencia-de-esquecimento-e-origem",
+            "hirs185-tarefa-comparada-e-condicoes-alteradas",
+            "hirs186-posicao-expressa-e-mudanca-proposta",
+            "hirs186-expectativa-de-boa-intencao-e-fonte",
+            "hirs186-trechos-concluidos-de-tarefa-planejada",
+            "hirs186-propriedade-sensorial-espontaneamente-destacada",
+            "hirs187-tentativas-apos-obstaculo-identificado",
+            "hirs187-referencia-de-desempenho-e-criterio-escolhido",
+            "hirs187-contato-iniciado-e-conversa-mantida",
+            "hirs188-continuidade-de-pratica-herdada-citada-na-escolha",
+            "hirs188-beneficiarios-nao-proximos-e-bem-comum-declarados",
+            "hirs188-par-de-situacoes-e-respostas-descritas",
+            "hirs188-apoio-social-alterado-fora-da-pratica",
+            "hirs190-preferencia-declarada-com-esforco-e-espera-anotados",
+            "hirs190-apoio-de-pares-oferecido-e-usado-separadamente",
+            "hirs190-etapa-de-insercao-ou-saida-registrada",
+            "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel",
+            "hirs191-ideia-resumida-e-posicao-na-fonte-propria",
+            "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao",
+            "hirs191-janela-de-conversa-disponivel-e-contato-realizado",
+            "hirs192-acao-planejada-e-execucao-registrada-na-ocasiao",
+            "hirs192-estimativa-com-semelhanca-controlada-e-base-conhecida",
+            "hirs194-desempenho-e-intervalos-de-uma-serie",
+            "hirs194-semelhanca-grupal-e-excecao-em-situacao",
+            "hirs195-caminho-considerado-e-informacao-faltante-em-duas-datas",
+            "hirs195-recurso-compartilhado-e-competicao-declarada-em-cena",
+            "hirs196-nota-anterior-e-leitura-retrospectiva-do-sinal",
+            "hirs196-rota-de-participacao-alternativa-apos-barreira",
+            "hirs165-ordem-lembrada-acao-e-deliberacao",
+            "hirs165-reduzir-prejuizo-razao-expressa",
+            "hirs165-autodescricao-na-razao-de-agir",
+            "hirs165-apreciacao-propria-sem-opiniao-atribuida",
+            "hirs165-pertenca-na-autodescricao-situada",
+            "hirs165-revisao-de-juizo-apos-razao-nova",
+            "hirs165-limite-de-contribuicao-declarada",
+            "hirs165-previsao-e-retorno-registrado",
+            "hirs165-preferencia-recompensa-por-prazo",
+            "hirs165-preferencia-recompensa-por-esforco",
+            "hirs165-pista-externa-precedente-de-rotina",
+            "hirs165-aversao-e-violacao-referida",
+            "hirs164-busca-filtragem-registro",
+            "hirs164-avaliacao-informacao-registro",
+            "hirs164-gestao-informacao-registro",
+            "hirs164-compartilhamento-responsavel-registro",
+            "hirs164-colaboracao-digital-registro",
+            "hirs164-identidade-digital-registro",
+            "hirs164-integracao-conteudo-registro",
+            "hirs164-direitos-licencas-registro",
+            "hirs164-dados-privacidade-registro",
+            "hirs164-necessidades-respostas-digitais-registro",
+            "hirs163-unidade-conservada-em-calculo",
+            "hirs163-interpretacao-de-notacao-antes-de-calcular",
+            "hirs163-pistas-de-separacao-sonora",
+            "hirs163-criterio-definido-entre-objetivos",
+            "hirs163-licao-reutilizada-com-condicao",
+            "hirs163-conhecimento-anterior-identificado",
+            "hirs163-acao-visivel-separada-de-intencao",
+            "hirs163-atribuicao-propria-com-exemplo",
+            "hirs163-hipoteses-mentais-com-pista-discriminante",
+            "hirs163-expressao-vocal-propria-com-ocorrencia",
+            "hirs161-sorriso-visivel-e-fronteiras-do-trecho",
+            "hirs161-sobrancelhas-e-retorno-a-posicao",
+            "hirs161-franzimento-e-visibilidade-da-testa",
+            "hirs161-transicao-abrupta-em-movimento",
+            "hirs161-trecho-audivel-sem-enunciado",
+            "hirs160-prazer-referido-a-contato-e-acao",
+            "hirs160-inquietacao-e-acao-realizada",
+            "hirs160-calma-e-condicao-de-movimento",
+            "hirs160-bem-estar-geral-e-episodio-localizado",
+            "hirs160-desalento-ao-longo-de-janela",
+            "hirs160-local-e-momento-de-sensacao-estomacal",
+            "hirs159-respostas-distintas-em-janela-conhecida",
+            "hirs159-releituras-em-formas-inventadas",
+            "hirs159-grafia-previa-e-fonte-de-revisao",
+            "hirs159-elementos-planejados-e-incluidos-no-texto",
+            "hirs159-unidades-escritas-em-intervalo-registrado",
+            "hirs159-orientacao-com-dois-referenciais",
+            "hirs158-desafio-e-interesse-diante-de-escolha",
+            "hirs158-exigencia-externa-e-consequencia-esperada",
+            "hirs158-resultado-desejado-e-influencia-percebida",
+            "hirs158-retomadas-de-um-assunto-na-janela",
+            "hirs158-inicio-procurado-ou-espontaneo",
+            "hirs158-tentativa-de-mudar-atividade-e-retorno",
+            "hirs158-avanco-julgado-e-acoes-registradas",
+            "hirs158-tarefa-concorrente-e-interferencia-declarada",
+            "hirs103-percepcao-de-experiencia-emocional-na-ocasiao",
+            "hirs39-emocao-distincao-relatada",
+            "hirs39-emocao-aceitacao-episodio",
+            "hirs39-acao-pretendida-emocao",
+            "hirs157-acesso-percebido-e-uso-de-estrategia",
+            "hirs156-autoavaliacao-do-papel-em-episodio",
+            "hirs156-expectativa-sobre-avaliacao-externa",
+            "hirs155-inicio-de-acao-antes-de-ultimo-aviso",
+            "hirs155-condicao-checada-antes-da-resposta",
+            "hirs155-dependencia-prevista-em-sequencia-de-acoes",
+            "hirs155-resposta-retida-diante-de-alteracao-de-regra",
+            "hirs154-decisao-compartilhada-e-mudanca-de-coordenacao",
+            "hirs154-oportunidade-de-iniciar-e-acao-na-ocasiao",
+            "hirs154-pedido-e-limite-declarado-em-escolha",
+            "hirs154-intervencao-e-limite-explicito-da-troca",
+            "hirs153-origem-da-mensagem-e-indicio-de-credibilidade",
+            "hirs153-alegacao-e-fonte-de-verificacao-posterior",
+            "hirs153-descarte-antes-da-comparacao-de-opcoes",
+            "hirs153-gravidade-prevista-sem-chance-equivalente",
+            "hirs153-janela-prevista-cotejada-com-tempo-disponivel",
+            "hirs153-apoio-antecipado-e-resposta-separada",
+            "hirs152-sensacao-notada-em-atividade-neutra",
+            "hirs152-sensacao-e-emocao-em-campos-separados",
+            "hirs152-sensacao-referida-e-decisao-de-pausa",
+            "hirs151-melhora-propria-pretendida-e-experiencia-depois",
+            "hirs151-melhora-pretendida-e-retorno-de-outra-pessoa",
+            "hirs151-pedido-de-conforto-e-resposta-disponivel",
+            "hirs150-episodio-incomodo-e-resposta-possivel",
+            "hirs150-expectativa-documentada-e-desfecho-divergente",
+            "hirs150-elemento-engajador-e-proxima-exploracao",
+            "hirs150-efeito-antecipado-e-desejabilidade-declarada",
+            "hirs150-parte-agradavel-durante-experiencia",
+            "hirs149-conclusao-diante-de-condicao-confirmada",
+            "hirs149-criterio-distintivo-entre-causas-compativeis",
+            "hirs149-distancia-estimada-e-distancia-documentada",
+            "hirs149-alternativa-para-compromisso-vigente",
+            "hirs149-continuidade-ou-substituicao-entre-ocasioes",
+            "hirs148-proposta-de-coordenacao-em-acordo",
+            "hirs148-ordem-anotada-e-ordem-usada",
+            "hirs148-imersao-relatada-com-elemento-concreto",
+            "hirs147-unidades-usadas-frente-a-limite-planejado",
+            "hirs147-informacao-incerta-e-proximo-passo",
+            "hirs147-passo-executado-apos-obstaculo-declarado",
+            "hirs147-perspectiva-diferente-reconhecida-em-interacao",
+            "hirs146-acao-usada-para-alterar-outra-conduta",
+            "hirs146-valor-nomeado-e-etapa-de-conduta-alterada",
+            "hirs146-consequencia-condicional-a-meta-alcancada",
+            "hirs146-emocao-prevista-em-condicao-declarada",
+            "hirs146-meta-formulada-e-criterio-antes-do-passo",
+            "hirs146-papel-exercido-e-expectativa-expressa",
+            "hirs145-ordem-anotada-de-passos-de-busca",
+            "hirs145-referencia-explicita-em-passagens-pareadas",
+            "hirs145-etapas-presentes-em-esboco-e-produto",
+            "hirs144-ordem-de-exame-em-busca-com-limite",
+            "hirs144-referente-atribuido-a-segunda-expressao",
+            "hirs144-ordem-planejada-e-ordem-expressa-de-segmentos",
+            "hirs143-mudanca-de-significado-com-informacao",
+            "hirs143-alteracao-da-expressao-em-andamento",
+            "hirs143-ajuda-pratica-disponivel-e-recebida",
+            "hirs143-demanda-e-tensao-em-dois-momentos",
+            "hirs142-explicacoes-com-verificacao-distinta",
+            "hirs142-elemento-morfologico-e-efeito-no-enunciado",
+            "hirs142-funcao-usual-e-funcao-na-solucao",
+            "hirs141-aspecto-inesperado-no-encontro-estetico",
+            "hirs141-releitura-de-objeto-com-uso-distinto",
+            "hirs141-ajuste-inventivo-na-rotina",
+            "hirs141-finalidade-de-estudo-de-proposta",
+            "hirs141-resposta-inicial-retida",
+            "hirs141-retorno-atencional-apos-pista",
+            "hirs140-odor-percebido-e-fonte-na-rotina",
+            "hirs140-textura-relatada-de-objeto-cotidiano",
+            "hirs140-recordacao-situada-e-sinal-consultado-separadamente",
+            "hirs140-detalhe-imaginado-e-lembranca-referida",
+            "hirs140-etapas-imaginadas-e-criterio-de-conclusao",
+            "hirs140-condicao-ainda-ausente-e-desejo-declarado",
+            "hirs140-informacao-propria-enviada-e-confirmacao-separadas",
+            "hirs139-valor-social-percebido-em-relato-de-orgulho",
+            "hirs139-expectativa-desejada-e-desconfirmacao-situada",
+            "hirs139-atendimento-percebido-de-uma-expectativa-situada",
+            "hirs139-relato-de-confusao-e-alternativas-de-leitura",
+            "hirs139-ideia-referida-e-impulso-de-criar",
+            "hirs139-escolha-alternativa-imaginada-apos-desfecho",
+            "hirs139-sinal-ficticio-de-alimento-improprio-e-reacao",
+            "hirs139-acaso-citado-e-informacao-que-falta",
+            "hirs134-piaac-leitura-selecao-de-texto",
+            "hirs134-piaac-leitura-conflito-entre-textos",
+            "hirs134-piaac-numeracia-formulacao-quantitativa",
+            "hirs134-piaac-numeracia-apreciacao-de-resultado",
+            "hirs134-piaac-problema-modelo-da-situacao",
+            "hirs134-piaac-problema-opcoes-e-restricoes",
+            "hirs134-piaac-metacognicao-suficiencia-da-representacao",
+            "hirs134-piaac-metacognicao-ajuste-ante-a-mudanca",
+            "hirs133-apresentacao-de-posicao-propria-em-deliberacao",
+            "hirs133-descricao-revista-apos-esclarecimento-de-perspectiva",
+            "hirs133-ajuste-proprio-de-tarefa-a-meta-compartilhada",
+            "hirs133-distincao-entre-perspectiva-e-afeto-em-cenario-ficticio",
+            "hirs133-verificacao-de-compromisso-e-entrega",
+            "hirs133-criterio-aplicado-a-duas-alternativas",
+            "hirs133-reacao-inicial-declarada-e-resposta-ocorrida",
+            "hirs133-criterio-de-adaptacao-com-recursos-disponiveis",
+            "hirs131-plausibilidade-de-mudanca-social-fixada",
+            "hirs131-intervalo-esperado-ate-consequencia",
+            "hirs131-capacidade-declarada-para-retomar-apos-uma-lacuna",
+            "hirs131-capacidade-declarada-na-presenca-de-barreira-ou-apoio",
             "chs-compreensao-evidencia", "chs-deducao-passo", "chs-associacoes-lembradas",
             "hirs23-ancora-estimativa", "diamonds-interacao-registrada",
             "hirs23-opcoes-identitarias", "hirs23-compromisso-relatado", "hirs28-evento-impacto",
@@ -236,6 +633,89 @@ class CatalogTest(unittest.TestCase):
             "hirs58-interesse-situacional-disparado", "hirs58-interesse-situacional-mantido",
             "hirs58-escolha-de-procedimento-na-exploracao", "hirs58-manipulacao-de-material-na-exploracao",
             "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+            "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia",
+            "hirs111-correcao-de-acao-concorrente-ja-iniciada",
+            "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio",
+            "hirs62-acesso-descrito-a-convivencia", "hirs35-concessoes-propostas-troca",
+            "hirs109-acao-futura-vinculada-a-energia-estetica-declarada",
+            "hirs114-cotejo-de-progresso-com-criterio-durante",
+            "hirs28-evento-significado-emocional", "hirs28-evento-mudanca-visao",
+            "hirs28-evento-extraordinariedade",
+            "hirs116-esforco-alterado-entre-etapas-de-estudo", "hirs116-pedido-de-auxilio-executado-em-tarefa",
+            "hirs116-condicoes-antes-e-depois-de-alteracao-percebida",
+            "hirs116-solicitacao-de-mudanca-na-tarefa-e-desfecho", "hirs116-juizo-do-ambiente-com-criterio-depois",
+            "hirs77-resultado-que-personagem-quer", "hirs80-emocao-atribuida-a-personagem-em-cena",
+            "hirs80-acao-planejada-inferida-de-personagem", "hirs83-aproximacao-referida-a-vinculo-conhecido",
+            "hirs83-resposta-referida-a-interrupcao-de-vinculo", "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra",
+            "hirs107-capacidade-de-area-delimitada-declarada",
+            "hirs117-resultado-proprio-invocado-em-alocacao", "hirs117-resultado-alheio-invocado-em-alocacao",
+            "hirs117-total-conjunto-invocado-em-alocacao", "hirs117-diferenca-menor-invocada-em-alocacao",
+            "hirs117-vantagem-relativa-invocada-em-alocacao",
+            "hirs118-leitura-humoristica-e-pista", "hirs118-interpretacao-de-enunciado-com-contexto-alterado",
+            "hirs118-relacao-metaforica-atribuida-em-cena",
+            "hirs42-reconhecimento-e-expressao-agradecimento", "hirs110-retificacao-de-informacao-propria-com-responsabilidade",
+            "hirs110-retomada-descrita-da-atividade-apos-obstaculo", "hirs110-possibilidade-favoravel-e-passo-concreto-descrito",
+            "hirs107-reconhecimento-de-destreza-com-criterio-no-artefato", "cope21-acao-registrada",
+            "hirs35-reducao-esforco-diante-dificuldade", "hirs34-objetivo-interrompido-resposta",
+            "hirs26-escolha-situacao", "hirs26-mudanca-situacao", "hirs26-mudanca-foco",
+            "hirs42-pressao-contraria-escolha-percebida", "hirs42-demanda-resultado-e-falha-percebida",
+            "hirs42-exclusao-percebida-em-interacao",
+            "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional", "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir",
+            "hirs42-confianca-e-iniciativa-social", "hirs57-sinal-material-de-prestigio-na-escolha",
+            "hirs57-ordenacao-propria-mantida-em-conjunto", "hirs91-verificacao-de-consequencia-antes-de-compromisso",
+            "hirs119-criterio-de-meta-declarado-ao-iniciar-estudo", "hirs119-acao-de-estudo-que-a-pessoa-espera-realizar-sob-condicoes",
+            "hirs119-facilidade-antecipada-e-exigencia-percebida-de-estudo", "hirs119-relevancia-enunciada-para-uma-tarefa-pendente",
+            "hirs119-foco-do-interesse-declarado-antes-do-estudo", "hirs119-disposicao-e-afeto-relatados-em-marco-intermediario",
+            "hirs119-objetivo-de-regular-e-ajuste-realizado-durante-estudo", "hirs119-afeto-depois-do-encerramento-com-desfecho-referido",
+            "hirs119-explicacao-atribuida-e-apoio-referido-apos-estudo",
+            "hirs41-clareza-enunciar-crenca-sobre-si", "hirs41-continuidade-crenca-em-dois-momentos",
+            "hirs41-comparar-habilidade-percebida-referencia", "hirs41-comparar-opiniao-referencia",
+            "hirs39-autofoco-interno-ocasiao", "hirs42-experiencia-dificil-e-contexto-mais-amplo",
+            "hirs35-relato-ligacao-narrativa-propria",
+            "hirs120-detalhes-de-plano-narrados", "hirs120-distancia-descrita-entre-acao-e-meta",
+            "hirs120-desfecho-proprio-registrado-em-janela", "hirs120-apoio-organizado-com-condicao-descrita",
+            "hirs120-janela-reservada-para-acao-e-interrupcoes",
+            "hirs121-meta-documentada-sem-busca-no-periodo", "hirs121-criterio-observavel-de-conclusao-da-meta",
+            "hirs121-participacao-relatada-na-formulacao-de-meta", "hirs121-posicao-contraria-a-aprovacao-esperada-motivo",
+            "hirs122-lapso-percebido-e-resposta-visivel-no-momento", "hirs122-familiaridade-relatada-com-origem-separada",
+            "hirs122-acao-concorrente-e-meta-vigente-em-campos-proprios",
+            "hirs123-impulso-de-acao-relatado-e-execucao-separada", "hirs123-alerta-percebido-e-janela-referida",
+            "hirs123-entusiasmo-difuso-e-ocasiao-referida", "hirs123-volume-da-propria-fala-em-relacao-a-referencia",
+            "hirs123-tempo-vivido-e-tempo-cronometrado-em-campos-proprios",
+            "hirs34-coordenacao-ato-declarado", "hirs97-manutencao-de-arranjo-depois-do-uso",
+            "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
+            "hirs124-localizacao-visual-resposta", "hirs124-aprendizagem-perceptiva-visual-em-blocos",
+            "hirs124-identificacao-auditiva-classe", "hirs124-localizacao-auditiva-com-regiao-programada",
+            "hirs56-iniciativa-atribuida-na-busca-de-objetivo", "hirs56-capacidade-atribuida-a-personagem-em-acao",
+            "hirs43-principio-de-conduta-em-cenario", "hirs30-agencia-proposta", "hirs30-comunhao-apoio",
+            "hirs83-afeto-declarado-por-atributo-de-personagem", "hirs83-gratidao-beneficio-e-acao-atribuida",
+            "hirs83-orgulho-declarado-por-atributo-em-situacao-social", "hirs107-orgulho-explicito-por-consequencia-na-vinheta",
+            "hirs83-vergonha-declarada-referida-a-acao-propria",
+            "hirs125-convite-grupo-escolhido-entre-oportunidades", "hirs125-tipo-de-informacao-propria-compartilhada",
+            "hirs125-turnos-proprios-em-troca-delimitada", "hirs125-arranjo-inicial-de-materiais-antes-da-atividade",
+            "hirs125-revisao-apos-atingir-criterio-explicito", "hirs125-curso-de-acao-mantido-ou-revisto-apos-obstaculo",
+            "hirs125-prontidao-percebida-e-latencia-quando-documentada",
+            "hirs126-contagem-com-regras-e-pontos-de-interrupcao", "hirs126-estrategia-visual-e-resposta-com-referencia",
+            "hirs126-instrucao-da-partitura-e-interpretacao-declarada", "hirs126-instrucao-linguistica-parafrase-e-parte-incerta",
+            "hirs126-unidade-linguistica-sinalizada-com-contexto-referido", "hirs126-pista-precedente-e-previsibilidade-declarada",
+            "hirs126-expectativa-previa-e-evento-registrado", "hirs126-prazo-e-urgencia-percebida-para-responder",
+            "hirs126-prazer-em-dominio-e-etapa-da-atividade",
+            "hirs127-categoria-positiva-e-ocasiao-situada", "hirs127-demanda-percebida-e-recurso-disponivel-em-campos-proprios",
+            "hirs127-confianca-previa-acao-e-execucao-registrada", "hirs127-apoio-percebido-solicitado-e-recebido",
+            "hirs127-objeto-usual-manuseado-e-ajustes-observados", "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
+            "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
+            "hirs125-acolhimento-verbal-no-inicio-da-troca", "hirs125-questionamento-dirigido-a-posicao-na-troca",
+            "hirs125-papel-assumido-e-acao-reconhecida-como-dever", "hirs125-risco-revisto-antes-de-decidir",
+            "hirs125-conclusao-revisada-apos-informacao-recente", "hirs125-implicacao-intermediaria-e-condicao-dependente",
+            "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta", "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa",
+            "hirs126-meta-declarada-e-importancia-atribuida-ao-evento", "hirs126-prazer-estetico-referido-e-objeto-descrito",
+            "hirs127-condicao-de-vida-em-foco-e-apreciacao-declarada", "hirs127-preferencia-de-companhia-e-oportunidade-referida",
+            "hirs127-carga-usual-e-apoio-na-acao-registrada", "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+            "hirs127-ato-explicito-e-rejeicao-interpretada-em-cena",
+            "hirs129-apoio-considerado-apos-dificuldade-mencionada", "hirs129-irritacao-referida-e-perturbacao-delimitada",
+            "hirs129-escolha-de-explorar-uma-ideia-e-justificativa", "hirs129-alternativa-produzida-e-criterio-local-de-novidade",
+            "hirs129-criterio-para-confiar-e-verificacao-disponivel", "hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse",
+            "hirs129-limite-escolhido-e-resposta-diante-de-alternativa", "hirs129-ritmo-declarado-e-pressao-externa-referida",
         })
         epistemic = [item for item in generated if item["scope"] == "pekrun-emocoes-epistemicas"]
         self.assertEqual({item["id"]: item["level"] for item in epistemic}, {
@@ -375,6 +855,45 @@ class CatalogTest(unittest.TestCase):
         continuity = by_id["situar_continuidade_de_interesse_no_mesmo_contato"]
         self.assertIn("dois momentos do mesmo episódio", continuity["instruction"])
         self.assertIn("reconstruída depois", continuity["instruction"])
+        aesthetic = by_id["situar_acao_pretendida_apos_texto_estetico"]
+        self.assertEqual((aesthetic["method"], aesthetic["protocol"]["atlas_node"]),
+                         ("reflexao", "hirs109-acao-futura-vinculada-a-energia-estetica-declarada"))
+        self.assertIn("antes de iniciar", aesthetic["protocol"]["execution"]["steps"][2]["prompt"])
+        srl = by_id["cotejar_progresso_durante_tarefa_de_aprendizagem"]
+        self.assertEqual((srl["scope"], srl["level"], srl["method"]),
+                         ("zimmerman-srl-realizacao", 2, "observacao"))
+        srl_steps = srl["protocol"]["execution"]["steps"]
+        self.assertIn("reconstruindo a anotação depois", srl_steps[0]["prompt"])
+        self.assertIn("mesma ocasião", srl_steps[2]["prompt"])
+        pintrich_guides = [item for item in generated if item["scope"].startswith("pintrich-srl-")]
+        self.assertEqual({p["id"]: (p["level"], p["method"]) for p in pintrich_guides}, {
+            "descrever_ajuste_de_dedicacao_durante_estudo": (2, "observacao"),
+            "registrar_pedido_de_auxilio_em_tarefa": (2, "observacao"),
+            "cotejar_alteracao_de_condicao_durante_estudo": (2, "observacao"),
+            "descrever_solicitacao_de_ajuste_na_tarefa": (3, "observacao"),
+            "avaliar_condicao_do_ambiente_depois_do_estudo": (4, "reflexao"),
+            "descrever_o_criterio_da_meta_ao_iniciar": (2, "reflexao"),
+            "situar_o_juizo_de_conseguir_realizar_a_acao": (2, "reflexao"),
+            "distinguir_facilidade_de_aprender_e_exigencia": (2, "reflexao"),
+            "explicitar_a_relevancia_da_tarefa_pendente": (2, "reflexao"),
+            "descrever_o_aspecto_que_despertou_interesse": (2, "reflexao"),
+            "registrar_disposicao_e_afeto_durante_o_estudo": (2, "reflexao"),
+            "distinguir_o_ajuste_planejado_e_o_realizado": (2, "reflexao"),
+            "situar_um_afeto_depois_de_encerrar_o_estudo": (2, "reflexao"),
+            "separar_desfecho_e_atribuicao_ao_refletir": (2, "reflexao"),
+        })
+        gesture = by_id["registrar_gesto_proprio_em_turno_ficticio"]
+        self.assertEqual((gesture["scope"], gesture["method"], gesture["protocol"]["atlas_node"]),
+                         ("rdoc-comunicacao-social", "observacao", "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra"))
+        intent = by_id["descrever_intencao_de_acao_em_vinheta"]
+        self.assertIn("execução permanece desconhecida", intent["protocol"]["execution"]["steps"][2]["prompt"])
+        irony = by_id["comparar_leitura_literal_e_ironica_em_contextos"]
+        self.assertIn("Nas duas, a pessoa diz: O aviso chegou no momento certo.", irony["instruction"])
+        self.assertIn("Ordem e leitura prévia", irony["protocol"]["limitation"])
+        obstacle = by_id["distinguir_pausa_de_reducao_de_tentativas_em_cena"]
+        self.assertEqual(obstacle["scope"], "cope-breve-estrategias")
+        self.assertIn("Retomada", by_id["identificar_retomada_depois_de_obstaculo_ficticio"]
+                      ["protocol"]["execution"]["steps"][1]["observable"])
         declared = {item["id"]: item for item in catalogue["activities"]}
         self.assertEqual(len({p["protocol"]["consent"] for p in generated}), len(generated))
         for variant in generated:
@@ -392,6 +911,16 @@ class CatalogTest(unittest.TestCase):
             ("registrar_cadencia_leitura", "tempo_de_estudo", "chs-palavras-lidas", "chc21-grw-rs"),
             ("registrar_ordem_de_categorias", "registrar_preparo_e_troca", "hirs25-ordem-materiais", "dun-mistura"),
             ("registrar_repeticoes_mesma_unidade", "planejar_pratica_espacada", "hirs25-pratica-repeticoes", "newell-ganho-repeticao"),
+            ("observar_recusa_por_limite_previo", "criterio_decisao",
+             "hirs111-decisao-de-recusar-opcao-por-limite-de-consequencia", "via24-prudencia"),
+            ("observar_correcao_de_acao_iniciada", "registrar_preparo_e_troca",
+             "hirs111-correcao-de-acao-concorrente-ja-iniciada", "via24-autorregulacao"),
+            ("observar_ajuste_apos_motivo_esclarecido", "entrada_de_apoio",
+             "hirs111-resposta-alterada-apos-esclarecer-motivo-alheio", "via24-inteligencia-social"),
+            ("examinar_oportunidade_de_convivencia_ficticia", "entrada_de_apoio",
+             "hirs62-acesso-descrito-a-convivencia", "allen-acesso-contexto-de-convivencia"),
+            ("descrever_concessoes_na_negociacao_ficticia", "relatar_barreira_acao",
+             "hirs35-concessoes-propostas-troca", "conflito-compromisso"),
         ):
             with self.subTest(variant=variant):
                 activity, base = activities[variant], activities[template]
@@ -735,7 +1264,15 @@ class CatalogTest(unittest.TestCase):
     def test_binary_tasks_use_balanced_versioned_stimulus_keys(self):
         fixtures = read("catalog/hmaa-binary-stimuli.json")
         activities = read("catalog/hmaa-protocols.json")["activities"]
-        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto"})
+        self.assertEqual(set(fixtures), {"busca_visual", "pista_espacial", "aviso_temporal", "padrao_numerico", "reconhecimento_verbal", "reconhecimento_arranjos", "pares_figura_palavra", "atribuicao_fonte_externa", "contorno_embutido", "transformacao_visual", "rastreamento_espacial", "proporcoes_cartoes", "concordancia_gramatical", "atualizacao_memoria", "troca_regra", "monitoramento_sequencial", "conflito_simbolico", "previsao_com_retorno", "confianca_logica", "integracao_regioes_visuais", "acesso_informacao_personagem", "classificacao_com_acao_adiada", "comparacao_segmentos_em_contexto", "contraexemplo_condicional", "direcao_olhar_esquematico", "classificacao_dado_e_explicacao",
+                                    "comparar_padroes_pareados", "detectar_alvo_com_distrator", "detectar_alvo_em_duas_series",
+                                    "reconhecer_arranjo_apos_exposicoes", "localizar_alvo_em_duas_linhas",
+                                    "classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou", "comparar_direcao_com_final_pareado",
+                                    "prever_simbolos_em_tres_trechos", "conferir_ordem_de_formas",
+                                    "comparar_medidas_de_regua", "julgar_rota_apos_aviso",
+                                    "comparar_frequencia_por_condicao", "detectar_conflito_entre_avisos",
+                                    "identificar_ultimo_simbolo_de_um_grupo", "escolher_documento_que_contem_um_dado",
+                                    "comparar_duracao_de_formas", "verificar_meta_com_acoes_limitadas"})
         for name, fixture in fixtures.items():
             trials = fixture["trials"]
             if name == "comparacao_segmentos_em_contexto":
@@ -882,6 +1419,345 @@ class CatalogTest(unittest.TestCase):
                     group = [row for row in trials if row["condition"] == condition]
                     self.assertEqual(len(group), 8)
                     self.assertEqual(sum(row["expected"] for row in group), positives)
+            elif name == "detectar_alvo_em_duas_series":
+                self.assertEqual([row["condition"] for row in trials], [0] * 8 + [1] * 8)
+                positions = [[], []]
+                for position, row in enumerate(trials):
+                    self.assertIn(row["display"], ("○", "◇"))
+                    self.assertEqual(row["expected"], row["display"] == "○")
+                    if row["expected"]:
+                        positions[row["condition"]].append(position % 8 + 1)
+                self.assertEqual([len(p) for p in positions], [3, 3])
+                self.assertEqual(list(map(sum, positions)), [15, 15])
+                self.assertNotEqual(positions[0], positions[1])
+            elif name == "comparar_duracao_de_formas":
+                contrasts = Counter()
+                tolerance = fixture["max_slot_deviation_ms"]
+                self.assertEqual(tolerance, 120)
+                for row in trials:
+                    first, second = row["planned_slots_ms"]
+                    self.assertEqual(sorted((first, second)), [[520, 800], [480, 1000]][row["condition"]])
+                    self.assertGreater(abs(first - second), 2 * tolerance)
+                    self.assertEqual(row["preview"], ["Forma A", "Forma B"])
+                    self.assertEqual(row["expected"], first > second)
+                    contrasts[row["condition"], row["expected"]] += 1
+                self.assertEqual(contrasts, {(mode, yes): 3 for mode in (0, 1) for yes in (False, True)})
+            elif name == "verificar_meta_com_acoes_limitadas":
+                from itertools import product
+                contrasts = Counter()
+                for row in trials:
+                    plan = row["finite_plan"]
+                    budget = plan["budget"]
+                    actions = plan["deltas"]
+                    self.assertEqual(row["condition"], budget - 1)
+                    possible = {tuple(sum(actions[index][k] for index in path) for k in range(2))
+                                for length in range(budget + 1) for path in product((0, 1), repeat=length)}
+                    self.assertEqual(row["expected"], tuple(plan["goal"]) in possible)
+                    contrasts[budget, row["expected"]] += 1
+                self.assertEqual(contrasts, {(budget, yes): 3 for budget in (1, 2) for yes in (False, True)})
+            elif name == "identificar_ultimo_simbolo_de_um_grupo":
+                conditions, queries = Counter(), Counter()
+                pairs = {}
+                for row in trials:
+                    cards = [tuple(frame.split(" · ")) for frame in row["preview"]]
+                    label, proposed = row["display"].split(" · ")
+                    groups = [group for group, _ in cards]
+                    if row["condition"] == 0:
+                        self.assertEqual(groups[0], groups[1])
+                        self.assertEqual(groups[2], groups[3])
+                    else:
+                        self.assertEqual(groups[0], groups[2])
+                        self.assertEqual(groups[1], groups[3])
+                    self.assertEqual(Counter(groups), {"Grupo A": 2, "Grupo B": 2})
+                    self.assertEqual({item for _, item in cards}, {"círculo", "quadrado", "estrela", "triângulo"})
+                    last = next(symbol for group, symbol in reversed(cards) if group == label)
+                    self.assertEqual(row["expected"], proposed == last)
+                    conditions[row["condition"], row["expected"]] += 1
+                    queries[row["condition"], label] += 1
+                    by_group = tuple(symbol for ref in ("Grupo A", "Grupo B")
+                                     for group, symbol in cards if group == ref)
+                    pairs.setdefault((label, proposed, by_group), set()).add(row["condition"])
+                self.assertEqual(conditions, {(mode, yes): 3 for mode in (0, 1) for yes in (False, True)})
+                self.assertEqual(queries, {(mode, label): 3 for mode in (0, 1) for label in ("Grupo A", "Grupo B")})
+                self.assertEqual(len(pairs), 6)
+                self.assertTrue(all(pair == {0, 1} for pair in pairs.values()))
+            elif name == "escolher_documento_que_contem_um_dado":
+                choices, pairs = Counter(), {}
+                for index, row in enumerate(trials, 1):
+                    search = row["document_search"]
+                    target, first, second = (search[key] for key in ("target", "first", "second"))
+                    self.assertEqual(sorted(first + second), [0, 1, 2, 3])
+                    self.assertIn(target, range(4))
+                    self.assertEqual(row["expected"], target in first)
+                    choices[row["condition"], row["expected"]] += 1
+                    pairs.setdefault((target, tuple(first), tuple(second)), {})[row["condition"]] = index
+                self.assertEqual(choices, {(mode, yes): 3 for mode in (0, 1) for yes in (False, True)})
+                self.assertEqual(len(pairs), 6)
+                self.assertTrue(all(len(order) == 2 and abs(order[0] - order[1]) >= 3
+                                    for order in pairs.values()))
+            elif name == "comparar_frequencia_por_condicao":
+                groups = Counter()
+                tables = {}
+                for index, row in enumerate(trials, 1):
+                    matrix = row["conditional_counts"]
+                    self.assertEqual([len(group) for group in matrix], [2, 2])
+                    self.assertTrue(all(1 <= value <= 12 for group in matrix for value in group))
+                    scope = row["condition"]
+                    a, b = matrix[0]
+                    c, _ = matrix[1]
+                    selected = b if scope == 0 else c
+                    self.assertEqual(row["expected"], 2 * a > a + selected)
+                    groups[scope, row["expected"]] += 1
+                    tables.setdefault(tuple(map(tuple, matrix)), {})[scope] = index
+                self.assertEqual(groups, {(i, yes): 3 for i in (0, 1) for yes in (False, True)})
+                self.assertEqual(len(tables), 6)
+                self.assertTrue(all(len(order) == 2 and abs(order[0] - order[1]) >= 3
+                                    for order in tables.values()))
+            elif name == "detectar_conflito_entre_avisos":
+                contrast = Counter()
+                for row in trials:
+                    case = row["notice_comparison"]
+                    first, second = case["first"], case["second"]
+                    same_day = first["day"] == second["day"]
+                    same_hour = first["hour"] == second["hour"]
+                    self.assertEqual(row["condition"], int(not same_day))
+                    self.assertEqual(row["expected"], same_day and not same_hour)
+                    contrast[same_day, same_hour] += 1
+                self.assertEqual(contrast, {(a, b): 3 for a in (False, True) for b in (False, True)})
+            elif name == "comparar_medidas_de_regua":
+                matched = {}
+                position_sums = Counter()
+                units_up = Counter()
+                self.assertEqual(len(trials), 12)
+                for index, row in enumerate(trials, start=1):
+                    case = row["length_fit"]
+                    ruler, space = case["ruler"], case["space"]
+                    lengths = tuple(measure["value"] * {"cm": 1, "m": 100}[measure["unit"]]
+                                    for measure in (ruler, space))
+                    changed_units = ruler["unit"] != space["unit"]
+                    self.assertEqual(row["condition"], int(changed_units))
+                    self.assertEqual(row["expected"], lengths[0] <= lengths[1])
+                    self.assertEqual(row["display"], f"Régua {ruler['value']} {ruler['unit']} · espaço {space['value']} {space['unit']}")
+                    matched.setdefault(lengths, {})[changed_units] = index
+                    position_sums[changed_units, row["expected"]] += index
+                    if changed_units:
+                        units_up[ruler["unit"]] += 1
+                self.assertEqual(len(matched), 6)
+                self.assertEqual(units_up, {"cm": 3, "m": 3})
+                self.assertEqual(sum(left == right for left, right in matched), 1)
+                self.assertTrue(all(len(positions) == 2 and abs(positions[False] - positions[True]) >= 3
+                                    for positions in matched.values()))
+                for correct in (False, True):
+                    self.assertLessEqual(abs(position_sums[False, correct] - position_sums[True, correct]), 1)
+            elif name == "julgar_rota_apos_aviso":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (2200, 450))
+                counts, routes = Counter(), Counter()
+                for row in trials:
+                    case = row["route_update"]
+                    applies = case["plan"] == case["updated"]
+                    self.assertEqual(row["condition"], int(applies))
+                    self.assertNotEqual(case["initial_open"], case["updated_open"])
+                    self.assertEqual(row["expected"], case["updated_open"] if applies else case["initial_open"])
+                    state = ("fechada", "aberta")
+                    plan = "AB"[case["plan"]]
+                    update = "AB"[case["updated"]]
+                    self.assertEqual(row["preview"], [f"Plano pela rota {plan} · inicialmente {state[case['initial_open']]}"])
+                    self.assertEqual(row["display"], f"Aviso · rota {update} {state[case['updated_open']]}")
+                    counts[applies, row["expected"]] += 1
+                    routes[plan] += 1
+                self.assertEqual(routes, {"A": 6, "B": 6})
+                self.assertEqual(counts, {(a, b): 3 for a in (False, True) for b in (False, True)})
+            elif name == "conferir_ordem_de_formas":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (500, 400))
+                self.assertEqual(len({tuple(row["preview"]) for row in trials}), 12)
+                self.assertEqual(len(fixture["labels"]), 6)
+                groups, position_sums = Counter(), Counter()
+                for position, row in enumerate(trials, 1):
+                    condition = row["condition"]
+                    size = (3, 5)[condition // 3]
+                    original = row["preview"]
+                    proposed = row["display"].split()
+                    self.assertEqual((len(original), len(proposed)), (size, size))
+                    self.assertEqual((len(set(original)), len(set(proposed))), (size, size))
+                    self.assertLessEqual(set(original + proposed), set("○△□◇☆▽"))
+                    positions = [i for i, pair in enumerate(zip(original, proposed))
+                                 if pair[0] != pair[1]]
+                    change = condition % 3
+                    self.assertEqual(row["expected"], change == 0)
+                    self.assertEqual(len(positions), (0, 2, 1)[change])
+                    self.assertEqual(set(original) == set(proposed), change != 2)
+                    if change == 1:
+                        self.assertEqual(positions[1] - positions[0], 1)
+                    groups[condition] += 1
+                    position_sums[condition] += position
+                self.assertEqual(groups, dict.fromkeys(range(6), 2))
+                self.assertEqual(position_sums, dict.fromkeys(range(6), 13))
+            elif name == "prever_simbolos_em_tres_trechos":
+                self.assertEqual([row["condition"] for row in trials], [0]*8 + [1]*8 + [2]*8)
+                for block, count in enumerate((6, 2, 6)):
+                    phase = trials[block*8:(block+1)*8]
+                    self.assertTrue(all(not row["display"] and not row.get("preview") for row in phase))
+                    for row in phase:
+                        self.assertIn(row["outcome_shape"], ("circulo", "quadrado"))
+                        self.assertEqual(row["expected"], row["outcome_shape"] == "circulo")
+                    self.assertEqual(sum(row["expected"] for row in phase), count)
+                    self.assertEqual(sum(index for index, row in enumerate(phase, 1)
+                                         if row["expected"] == (block == 1)), 9)
+                self.assertNotEqual([row["expected"] for row in trials[:8]],
+                                    [row["expected"] for row in trials[-8:]])
+            elif name == "comparar_direcao_com_final_pareado":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (350, 500))
+                tones = [260, 292, 328, 368, 413, 463, 520, 584, 655, 735]
+                self.assertEqual(len(trials), 16)
+                final_classes, initial_classes, ordinal_sums = Counter(), Counter(), Counter()
+                for position, row in enumerate(trials, start=1):
+                    first, final = row["audio_frequencies"]
+                    index = tones.index(final)
+                    self.assertIn(index, range(1, 9))
+                    self.assertIn(first, (tones[index - 1], tones[index + 1]))
+                    self.assertEqual(row["condition"], (index - 1) // 4)
+                    self.assertEqual(row["expected"], first < final)
+                    self.assertFalse(row["display"] or row.get("preview"))
+                    initial_classes[first, row["expected"]] += 1
+                    final_classes[final, row["expected"]] += 1
+                    ordinal_sums[row["condition"], row["expected"]] += position
+                self.assertEqual(final_classes, {(tone, label): 1 for tone in tones[1:-1] for label in (True, False)})
+                self.assertEqual(sum(max(initial_classes[tone, label] for label in (True, False)) for tone in tones), 10)
+                self.assertEqual(set(ordinal_sums.values()), {34})
+                for part in (trials[:8], trials[8:]):
+                    self.assertEqual(Counter(row["condition"] for row in part), {0: 4, 1: 4})
+                    self.assertEqual(Counter(row["expected"] for row in part), {True: 4, False: 4})
+                    self.assertEqual({row["audio_frequencies"][1] for row in part}, set(tones[1:-1]))
+            elif name in {"classificar_contorno_sonoro", "comparar_se_a_altura_sonora_mudou"}:
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (350, 500))
+                pairs = [[330, 495], [440, 660]]
+                changes, cells, positions = Counter(), Counter(), Counter()
+                for position, row in enumerate(trials, start=1):
+                    condition = row["condition"]
+                    first, second = row["audio_frequencies"]
+                    if name == "classificar_contorno_sonoro":
+                        self.assertEqual(sorted((first, second)), pairs[condition])
+                        self.assertEqual(row["expected"], first < second)
+                    else:
+                        self.assertTrue({first, second} <= set(pairs[condition]))
+                        self.assertEqual(row["expected"], first != second)
+                        changes[condition, first, second] += 1
+                    self.assertFalse(row["display"] or row.get("preview"))
+                    cell = (condition, row["expected"])
+                    cells[cell] += 1
+                    positions[cell] += position
+                self.assertEqual(cells, {(c, expected): 2 for c in (0, 1) for expected in (True, False)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+                if name == "comparar_se_a_altura_sonora_mudou":
+                    self.assertEqual(changes, {(c, a, b): 1 for c, tones in enumerate(pairs) for a in tones for b in tones})
+            elif name == "localizar_alvo_em_duas_linhas":
+                cells, positions, columns = Counter(), Counter(), {}
+                for position, row in enumerate(trials, start=1):
+                    upper, lower = (line.split() for line in row["display"].split(" │ "))
+                    condition = row["condition"]
+                    self.assertEqual((len(upper), len(lower)), (2 + condition,) * 2)
+                    self.assertEqual((upper + lower).count("△"), 1)
+                    self.assertTrue(set(upper + lower) <= set("△○◇□"))
+                    self.assertEqual(row["expected"], "△" in upper)
+                    cell = (condition, row["expected"])
+                    cells[cell] += 1
+                    positions[cell] += position
+                    target_row = upper if row["expected"] else lower
+                    columns.setdefault(cell, set()).add(target_row.index("△"))
+                self.assertEqual(cells, {(c, expected): 2 for c in (0, 1) for expected in (True, False)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+                self.assertTrue(all(values == {0, 1 + cell[0]} for cell, values in columns.items()))
+            elif name == "reconhecer_arranjo_apos_exposicoes":
+                self.assertEqual((fixture["preview_step_ms"], fixture["post_preview_ms"]), (900, 700))
+                cells, positions, omissions = Counter(), Counter(), Counter()
+                symbols = set("○△□◇")
+                for position, row in enumerate(trials, start=1):
+                    first, blank, target = row["preview"]
+                    condition = row["condition"]
+                    self.assertEqual((first, blank), (target if condition else "·", "·"))
+                    used = set(target.split())
+                    self.assertEqual(len(used), 3)
+                    self.assertTrue(used < symbols)
+                    self.assertCountEqual(row["display"].split(), target.split())
+                    self.assertEqual(row["expected"], row["display"] == target)
+                    omitted, = symbols - used
+                    structural_cell = (condition, row["expected"])
+                    omissions[condition, omitted] += 1
+                    cells[structural_cell] += 1
+                    positions[structural_cell] += position
+                self.assertEqual(omissions, {(c, s): 1 for c in (0, 1) for s in symbols})
+                self.assertEqual(cells, {(c, expected): 2 for c in (0, 1) for expected in (True, False)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+            elif name in {"comparar_padroes_pareados", "detectar_alvo_com_distrator"}:
+                cells, positions, comparisons = Counter(), Counter(), {}
+                for position, row in enumerate(trials, start=1):
+                    condition = row["condition"]
+                    if name == "comparar_padroes_pareados":
+                        a, b = (line.split() for line in row["display"].split(" │ "))
+                        self.assertEqual(len(a), 3 + condition)
+                        self.assertEqual(len(b), len(a))
+                        differences = sum(symbol_a != symbol_b for symbol_a, symbol_b in zip(a, b))
+                        self.assertIn(differences, (0, 1))
+                        expected = differences == 0
+                    else:
+                        symbols = row["display"].split()
+                        self.assertEqual(len(symbols), 6)
+                        self.assertLessEqual(symbols.count("△"), 1)
+                        self.assertEqual(symbols.count("✦"), condition)
+                        expected = "△" in symbols
+                        base = row["display"].replace("✦", "○")
+                        previous, tested = comparisons.setdefault(row["pair"], (base, []))
+                        self.assertEqual(base, previous)
+                        tested.append(condition)
+                    self.assertEqual(row["expected"], expected)
+                    cell = (condition, expected)
+                    cells[cell] += 1
+                    positions[cell] += position
+                self.assertEqual(cells, {(condition, expected): 2 for condition in (0, 1) for expected in (True, False)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+                if name == "detectar_alvo_com_distrator":
+                    self.assertEqual(len(comparisons), 4)
+                    self.assertTrue(all(sorted(tested) == [0, 1] for _, tested in comparisons.values()))
+            elif name == "classificacao_dado_e_explicacao":
+                cells, positions = Counter(), Counter()
+                for position, row in enumerate(trials, start=1):
+                    role = row["statement_role"]
+                    self.assertIn(role, {"registro", "explicacao"})
+                    self.assertEqual(row["expected"], role == "explicacao")
+                    cell = (row["condition"], role)
+                    cells[cell] += 1
+                    positions[cell] += position
+                self.assertEqual(cells, {(topic, role): 2 for topic in (0, 1) for role in ("registro", "explicacao")})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+            elif name == "direcao_olhar_esquematico":
+                cells, positions = Counter(), Counter()
+                for position, row in enumerate(trials, start=1):
+                    cue = row["directional_cue"]
+                    self.assertEqual(row["condition"], int(cue["symbolic"]))
+                    self.assertEqual(row["expected"], cue["right"])
+                    cell = (cue["symbolic"], cue["right"])
+                    cells[cell] += 1
+                    positions[cell] += position
+                self.assertEqual(cells, {(marker, right): 2 for marker in (False, True) for right in (False, True)})
+                self.assertTrue(all(total == 9 for total in positions.values()))
+            elif name == "contraexemplo_condicional":
+                by_rule = {}
+                positions = Counter()
+                for position, row in enumerate(trials, start=1):
+                    rule, case = row["display"].split(". ", 1)
+                    self.assertIn(" tem ", case)
+                    self.assertIn(" está ", case)
+                    antecedent = " não tem " not in case
+                    consequent = " não está " not in case
+                    self.assertEqual(row["conditional_case"], {"antecedent": antecedent, "consequent": consequent})
+                    self.assertEqual(row["condition"], 2 * antecedent + consequent)
+                    self.assertEqual(row["expected"], antecedent and not consequent)
+                    by_rule.setdefault(rule, []).append(row["condition"])
+                    positions[row["condition"]] += position
+                self.assertEqual(len(by_rule), 2)
+                self.assertTrue(all(sorted(cases) == [0, 1, 2, 3] for cases in by_rule.values()))
+                self.assertEqual(positions, {cell: 9 for cell in range(4)})
+                self.assertEqual(sum(row["expected"] for row in trials), 2)
             elif name != "troca_regra":
                 self.assertEqual(len(trials), 8)
                 self.assertEqual(sum(trial["condition"] == 0 for trial in trials), 4)

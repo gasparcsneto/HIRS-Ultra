@@ -1,0 +1,14 @@
+[
+  {
+    "id": "nimh-rdoc-acao-unidade-comportamental",
+    "citation": "National Institute of Mental Health. RDoC Matrix, Action Perception, unidade Behavior. Confere identificação da ação, acompanhamento de olhar, imitação e mimetismo como exemplos.",
+    "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/action-perception#behavior_224",
+    "accessed_on": "2026-12-12"
+  },
+  {
+    "id": "nimh-rdoc-comunicacao-nao-facial-comportamento",
+    "citation": "National Institute of Mental Health. RDoC Matrix, Reception of Non-Facial Communication, unidade Behavior. Confere compreensão de humor, ironia ou sarcasmo, e metáfora como exemplos.",
+    "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/reception-of-non-facial-communication#behavior_217",
+    "accessed_on": "2026-12-12"
+  }
+]

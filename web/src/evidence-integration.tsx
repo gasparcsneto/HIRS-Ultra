@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 'react'
-import { api, latestOntologyNodes, send, type Foundation } from './api'
+import { api, latestOntologyNodes, planningMethods, send, type Foundation, type PlanningMethod } from './api'
 import { PersonalPlanner } from './personal-planner'
 
 type Node = Foundation['ontology']['nodes'][number]
@@ -34,7 +34,10 @@ export function atlasHref(id: string, perspective: Perspective = 'integrativa', 
 export function assessmentReportHref(scope: string) {
   return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, ir: 'relatorio' }).toString()
 }
-const resultKinds: Record<string, string> = {
+export function assessmentProtocolHref(scope: string, protocol: string) {
+  return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, protocolo: protocol, preparar: '1' }).toString()
+}
+export const resultKinds: Record<string, string> = {
   observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
   resultado_externo_declarado: 'Resultado externo com proveniência declarada',
 }
@@ -45,12 +48,15 @@ export type RecordedProtocolVersions = {
 type AtlasObservation = RecordedProtocolVersions & {
   link_id: string; node: string; revision: number; method: string; direction: string
   context: string | null; observed_at: string; result_kind: string
+  recorded_protocol?: { id: string; title: string; method: PlanningMethod }
 }
 type Graph = {
   version: string; ontology_release: string; root: string; coverage: string[]; inference: string; evaluated_psychometrically: boolean
   nodes: Record<string, { kind: string; label: string; revision: string; reference: string | null; scientific_class: string | null }>
   edges: { from: string; to: string; relation: string; provenance: string[]; assertion: string }[]
 }
+
+type DirectionSummary = { records: number; methods: string[]; contexts: string[]; missing_context: number }
 
 interface Dossier {
   node: Node
@@ -59,14 +65,21 @@ interface Dossier {
   study: {
     indicators: StudyNode[]
     related: { predicate: string; direction: string; node: StudyNode }[]
-    protocols: { id: string; title: string; level: number; minutes: number; scope: string; atlas_node: string; method: string; result_kind: string }[]
+    protocols: {
+      id: string; title: string; level: number; minutes: number; scope: string; atlas_node: string; method: string; result_kind: string
+      matched_outputs?: { indicator: string; revision: number; label: string }[]
+    }[]
   }
   graph: Graph
   atlas_evidence: {
     observations: AtlasObservation[]
-    declared_agreement: { node: string; revision: number; distinct_sources: number; methods: number }[]
+    declared_agreement: { node: string; revision: number; distinct_sources: number; methods: number
+      contexts?: string[]; missing_context?: number }[]
+    declared_disagreement: {
+      node: string; revision: number; related: DirectionSummary; contrary: DirectionSummary
+    }[]
     supporting: number; contrary: number; inconclusive: number; missing_context: number
-    source_groups: { method: string; records: number }[]
+    source_groups: { method: string; records: number; result_kinds?: Record<string, number> }[]
     independence: 'nao_estabelecida_pela_proveniencia'
   }
   links: { id: string; node_version: number; direction: string; observation: Observation }[]
@@ -78,6 +91,13 @@ interface Dossier {
 const methods: Record<string, string> = {
   dpe: 'Observação digital', caderno: 'Caderno ou entrevista', avaliacao_externa: 'Avaliação externa',
   sessao: 'Sessão concluída',
+}
+const dateOrigins: Record<string, string> = {
+  dpe: 'Importação registrada (UTC)', caderno: 'Entrada salva (UTC)',
+  avaliacao_externa: 'Data declarada da avaliação', sessao: 'Encerramento registrado (UTC)',
+}
+export function observationDateOrigin(method: string) {
+  return dateOrigins[method] ?? 'Data informada no registro'
 }
 const directions: Record<string, string> = {
   relacionada: 'Relação declarada', contraria: 'Contrária na opinião do participante', inconclusiva: 'Inconclusiva',
@@ -94,16 +114,20 @@ export function observationVersions({ activity_version, protocol_guide_version }
   ].join(' · ')
 }
 function observationLabel(row: Observation) {
-  return [methods[row.method], row.observed_at.slice(0, 10), row.context && contexts[row.context]].filter(Boolean).join(' · ')
+  const date = `${observationDateOrigin(row.method)} ${row.observed_at.slice(0, 10).split('-').reverse().join('/')}`
+  return [methods[row.method], date, row.context && contexts[row.context]].filter(Boolean).join(' · ')
 }
-const fold = (value: string) => value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
+export const normalizeAtlasSearch = (value: string) =>
+  value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
-export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes: Node[]; initialNode: string; classLabels: Record<string, string> }) {
-  const requestedReport = new URLSearchParams(location.hash.split('?')[1]).get('relatorio')
-  const [perspective, setPerspective] = useState<Perspective>(() => {
-    const requested = new URLSearchParams(location.hash.split('?')[1]).get('perspectiva')
-    return requested && Object.hasOwn(perspectives, requested) ? requested as Perspective : 'integrativa'
-  })
+const atlasSearchPageSize = 30
+
+export function EvidenceIntegration({ nodes, relations, initialNode, initialPerspective, requestedReport, classLabels }: {
+  nodes: Node[]; relations: Foundation['ontology']['relations']; initialNode: string
+  initialPerspective: string | null; requestedReport: string | null; classLabels: Record<string, string>
+}) {
+  const [perspective, setPerspective] = useState<Perspective>(() =>
+    initialPerspective && Object.hasOwn(perspectives, initialPerspective) ? initialPerspective as Perspective : 'integrativa')
   const [query, setQuery] = useState(initialNode)
   const [node, setNode] = useState(initialNode)
   const [dossier, setDossier] = useState<Dossier>()
@@ -111,22 +135,56 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
   const [error, setError] = useState('')
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [filter, setFilter] = useState('todas')
-  const { latest, candidates, investigable, searchKeys } = useMemo(() => {
+  const [resultLimit, setResultLimit] = useState(atlasSearchPageSize)
+  const { latest, candidates, investigable, searchKeys, byRevision, indicatorsByTarget } = useMemo(() => {
     const latest = latestOntologyNodes(nodes)
     const candidates = [...latest.values()].filter((item) => item.status !== 'descontinuado')
     const investigable = new Map(candidates.filter((item) => item.kind !== 'macrodominio')
       .map((item) => [item.id, item.version]))
-    const searchKeys = new Map([...latest].map(([id, item]) => [id, fold(item.label + ' ' + id)]))
-    return { latest, candidates, investigable, searchKeys }
-  }, [nodes])
-  const isCurrent = (row: Coverage) => row.active_revision && investigable.get(row.node_id) === row.revision
-  const covered = new Set(coverage?.filter(isCurrent).map((row) => row.node_id))
-  const term = fold(query.trim())
-  const results = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
-    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))).slice(0, 30)
-  const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
-    .filter((row) => filter !== 'lacunas' && (searchKeys.get(row.node_id) ?? fold(' ' + row.node_id)).includes(term))
+    const searchKeys = new Map([...latest].map(([id, item]) => [id, normalizeAtlasSearch(item.label + ' ' + id)]))
+    const byRevision = new Map(nodes.map((item) => [`${item.id}:${item.version}`, item]))
+    const indicatorsByTarget = new Map<string, Set<string>>()
+    for (const edge of relations) {
+      if (edge.predicate !== 'operacionaliza' || latest.get(edge.from.id)?.kind !== 'indicador'
+          || investigable.get(edge.from.id) !== edge.from.version || investigable.get(edge.to.id) !== edge.to.version) continue
+      const indicators = indicatorsByTarget.get(edge.to.id) ?? new Set<string>()
+      indicators.add(edge.from.id)
+      indicatorsByTarget.set(edge.to.id, indicators)
+    }
+    return { latest, candidates, investigable, searchKeys, byRevision, indicatorsByTarget }
+  }, [nodes, relations])
+  const { covered, indicatorGaps } = useMemo(() => {
+    const current = coverage?.filter((row) => row.active_revision && investigable.get(row.node_id) === row.revision)
+    const covered = new Set(current?.map((row) => row.node_id))
+    const indicatorGaps = new Set<string>()
+    if (coverage) {
+      for (const [target, indicators] of indicatorsByTarget) {
+        if (!covered.has(target) && ![...indicators].some((indicator) => covered.has(indicator))) {
+          indicatorGaps.add(target)
+        }
+      }
+    }
+    return { covered, indicatorGaps }
+  }, [coverage, investigable, indicatorsByTarget])
+  const gapFilter = filter === 'lacunas' || filter === 'lacunas-indicadores'
+  const term = normalizeAtlasSearch(query.trim())
+  const matches = candidates.filter((item) => searchKeys.get(item.id)?.includes(term)
+    && (filter !== 'lacunas' || (investigable.has(item.id) && !covered.has(item.id)))
+    && (filter !== 'lacunas-indicadores' || indicatorGaps.has(item.id)))
+  const visibleResults = matches.slice(0, resultLimit)
   const selected = candidates.find((item) => item.id === node)
+  const options = selected && !visibleResults.some((item) => item.id === node)
+    ? [selected, ...visibleResults]
+    : visibleResults
+  const rows = coverage?.filter((row) => filter !== 'discordancias' || row.contrary > 0)
+    .filter((row) => {
+      const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
+      return !gapFilter && ((searchKeys.get(row.node_id) ?? normalizeAtlasSearch(row.node_id)).includes(term)
+        || (recorded && normalizeAtlasSearch(recorded.label).includes(term)))
+    })
+  const olderRevisions = dossier ? [...new Set(dossier.links.map((link) => link.node_version))]
+    .filter((version) => version !== dossier.node.version)
+    .sort((a, b) => b - a) : []
   const returnScope = candidates.find(({ id, kind }) => id === requestedReport &&
     (kind === 'macrodominio' || kind === 'subdominio'))
 
@@ -187,32 +245,54 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
       {coverage && <div>
         <h3>Cobertura da investigação</h3>
         <p>{covered.size} {covered.size === 1 ? 'elemento' : 'elementos'} com vínculos na edição atual · {investigable.size - covered.size} lacunas de registro</p>
+        <p>{indicatorGaps.size} elementos com indicador direto e sem vínculo vigente no elemento ou nos seus indicadores.</p>
         <label>Filtrar cobertura<select value={filter} onChange={(event) => {
-          setFilter(event.target.value); setNode(''); setDossier(undefined)
+          setFilter(event.target.value); setResultLimit(atlasSearchPageSize); setNode(''); setDossier(undefined)
         }}>
           <option value="todas">Todas as características</option>
           <option value="discordancias">Histórico com discordância</option>
           <option value="lacunas">Sem vínculo na edição atual</option>
+          <option value="lacunas-indicadores">Com indicador direto e sem registro vinculado</option>
         </select></label>
-        {filter !== 'lacunas' && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
-        <ul>{rows?.map((row) => <li key={row.node_id + ':' + row.revision}>
-          <button type="button" disabled={busy || !candidates.some((item) => item.id === row.node_id)}
-            onClick={() => void run(async () => { setNode(row.node_id); await refresh(row.node_id) })}>
-            {latest.get(row.node_id)?.label ?? row.node_id}</button>
-          <p>Revisão {row.revision}{isCurrent(row) ? '' : ' · histórica'} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
-          <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
-            {' · '}{row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
-        </li>)}</ul>
+        {!gapFilter && rows?.length === 0 && <p>Nenhum histórico correspondente.</p>}
+        <ul>{rows?.map((row) => {
+          const current = latest.get(row.node_id)
+          const canOpen = current !== undefined && current.status !== 'descontinuado'
+          const historical = !row.active_revision || investigable.get(row.node_id) !== row.revision
+          const recorded = byRevision.get(`${row.node_id}:${row.revision}`)
+          const displayLabel = (canOpen ? recorded?.label : current?.label)
+            ?? current?.label ?? recorded?.label ?? row.node_id
+          return <li key={row.node_id + ':' + row.revision}>
+            <button type="button" disabled={busy || !canOpen}
+              onClick={() => void run(async () => {
+                if (historical) setPerspective('integrativa')
+                setNode(row.node_id)
+                await refresh(row.node_id)
+              })}>
+              {historical && canOpen && 'Abrir dossiê com histórico de '}
+              {displayLabel}</button>
+            <p>Revisão {row.revision}{historical ? ' · histórica' : ''} · {row.links} vínculo(s) · {row.contrary} discordância(s) · {row.inconclusive} inconclusivo(s)</p>
+            <p>{row.methods.map((method) => methods[method]).join(', ')} · {row.contexts.map((context) => contexts[context]).join(', ') || 'Contexto indisponível'}
+              {' · '}Datas disponíveis das fontes de {row.first_observed.slice(0, 10)} a {row.last_observed.slice(0, 10)}</p>
+          </li>
+        })}</ul>
       </div>}
       <fieldset className="digital-fields" disabled={busy}>
         <legend>Escolha uma característica para consultar</legend>
         <label>Buscar característica ou identificador<input type="search" value={query}
-          onChange={(event) => { setQuery(event.target.value); setNode(''); setDossier(undefined); setError('') }} /></label>
+          onChange={(event) => {
+            setQuery(event.target.value); setResultLimit(atlasSearchPageSize); setNode(''); setDossier(undefined); setError('')
+          }} /></label>
+        <p aria-live="polite">{matches.length === 0 ? 'Nenhum resultado no catálogo.'
+          : `${visibleResults.length} de ${matches.length} resultados da busca no catálogo.`}</p>
         <label>Característica<select value={node} onChange={(event) => { setNode(event.target.value); setDossier(undefined); setError('') }}>
           <option value="">Selecione um resultado</option>
-          {results.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+          {options.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
         </select></label>
+        {visibleResults.length < matches.length && <button type="button" className="button secondary"
+          onClick={() => setResultLimit((previous) => previous + atlasSearchPageSize)}>Mostrar mais resultados da busca</button>}
         {selected?.definition && <p>{selected.definition}</p>}
+        {selected?.kind === 'indicador' && selected.operationalization && !dossier && <p>{selected.operationalization}</p>}
         <button className="button secondary" disabled={!selected} onClick={() => void run(() => refresh(node))}>Consultar evidências locais</button>
       </fieldset>
       {error && <p role="alert" className="alert">{error}</p>}
@@ -236,6 +316,15 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
         }} />
         {perspective === 'integrativa' && <>
         <h4>Histórico vinculado</h4>
+        {olderRevisions.length > 0 && <p>A definição do dossiê é da revisão atual. O histórico guarda a revisão de cada vínculo.</p>}
+        {olderRevisions.map((version) => {
+          const previous = byRevision.get(`${dossier.node.id}:${version}`)
+          return <details key={version}>
+            <summary>Definição na revisão histórica {version}</summary>
+            {previous?.label && <p>{previous.label}</p>}
+            <p>{previous?.definition ?? 'Definição histórica indisponível.'}</p>
+          </details>
+        })}
         <details className="panel">
           <summary>Operacionalização da característica</summary>
           {dossier.node.definition && <p>{dossier.node.definition}</p>}
@@ -256,13 +345,13 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
           </li>)}</ul>}
           {dossier.study.protocols.length > 0 && <>
             <h4>Protocolos originais disponíveis na biblioteca</h4>
-            <ul>{dossier.study.protocols.map((protocol) => <li key={protocol.id}>{protocol.title} · nível {protocol.level} · {protocol.minutes} min</li>)}</ul>
-            <p><a href="#avaliacoes-modulares">Abrir avaliações modulares</a></p>
+            <LinkedProtocols protocols={dossier.study.protocols} />
           </>}
         </details>
         {dossier.links.length === 0 && <p>Nenhum vínculo para esta característica.</p>}
         <ul>{dossier.links.map((item) => <li key={item.id}>
           {observationLabel(item.observation)} · {directions[item.direction]} · revisão {item.node_version}
+          {item.node_version !== dossier.node.version && ' · histórica'}
           <button type="button" disabled={busy} onClick={() => void run(async () => {
             await api('/personal/evidence/links/' + item.id, { method: 'DELETE' })
             await refresh(dossier.node.id)
@@ -293,18 +382,41 @@ export function EvidenceIntegration({ nodes, initialNode, classLabels }: { nodes
 }
 
 
+function LinkedProtocols({ protocols }: { protocols: Dossier['study']['protocols'] }) {
+  return <ul>{protocols.map((protocol) => <li key={protocol.id}>
+    <a href={assessmentProtocolHref(protocol.scope, protocol.id)}>{protocol.title}</a>
+    {' · '}{resultKinds[protocol.result_kind]} · {protocol.minutes} min · Nível de acesso {protocol.level}
+    {protocol.matched_outputs?.length ? <div className="observation-meta">
+      Campos descritivos da mesma atividade{' · '}{protocol.matched_outputs.map((output) => output.label).join(' · ')}
+    </div> : null}
+  </li>)}</ul>
+}
+
+function DirectionDetails({ label, group }: { label: string; group: DirectionSummary }) {
+  return <div className="observation-meta">
+    {label} · {group.records} {group.records === 1 ? 'registro' : 'registros'}
+    {' · '}{group.methods.map(method => methods[method] ?? method).join(', ')}
+    {group.contexts.length > 0 && <> · {group.contexts.map(observationContext).join(', ')}</>}
+    {group.missing_context > 0 && <> · Contexto indisponível em {group.missing_context} {group.missing_context === 1 ? 'registro' : 'registros'}</>}
+  </div>
+}
+
 function PerspectiveView({ dossier, perspective, label, reportScope }: {
   dossier: Dossier; perspective: Perspective; label: (id: string) => string; reportScope?: string
 }) {
   const records = dossier.atlas_evidence
+  const distinctRecords = records.source_groups.reduce((total, group) => total + group.records, 0)
   const study = dossier.study
   const observationRow = (entry: AtlasObservation) => <li key={entry.link_id}>
     <div className="observation-kind">{resultKinds[entry.result_kind]}</div>
     <a href={atlasHref(entry.node, perspective, reportScope)}>{label(entry.node)}</a> · Revisão {entry.revision}
     <div className="observation-meta">{methods[entry.method]} · {directions[entry.direction]}</div>
-    <div className="observation-meta"><time dateTime={entry.observed_at.slice(0, 10)}>
+    <div className="observation-meta">{observationDateOrigin(entry.method)} <time dateTime={entry.observed_at.slice(0, 10)}>
       {entry.observed_at.slice(0, 10).split('-').reverse().join('/')}</time>
       {' · '}{observationContext(entry.context)}</div>
+    {entry.recorded_protocol && <div className="observation-meta">
+      {entry.recorded_protocol.title} · Método previsto no roteiro {planningMethods[entry.recorded_protocol.method]}
+    </div>}
     {perspective === 'temporal' && <div className="observation-meta">{observationVersions(entry)}</div>}
   </li>
   const empty = <p>Sem vínculos vigentes nesta edição e nos indicadores diretamente associados.</p>
@@ -313,6 +425,9 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
     <h4>{perspectives[perspective]}</h4>
     {perspective === 'estrutural' && <>
       {dossier.node.definition && <p>{dossier.node.definition}</p>}
+      {dossier.node.kind === 'indicador' && dossier.node.operationalization && <dl>
+        <dt>Como observar</dt><dd>{dossier.node.operationalization}</dd>
+      </dl>}
       <p>Tipo no catálogo {dossier.node.kind}. As relações indicam hierarquia, associação, sobreposição ou operacionalização candidata.</p>
       {study.related.length ? <ul>{study.related.map(({ node, predicate, direction }) =>
         <li key={node.id + predicate + direction}><a href={atlasHref(node.id, perspective, reportScope)}>{node.label}</a>
@@ -320,12 +435,23 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
         : <p>Sem relações estruturais disponíveis nesta edição.</p>}
     </>}
     {perspective === 'processual' && <>
-      {study.protocols.length ? <ul>{study.protocols.map((item) => <li key={item.id}>
-        <a href={'#avaliacoes-modulares?' + new URLSearchParams({ escopo: item.scope, protocolo: item.id }).toString()}>{item.title}</a>
-        {' · '}{resultKinds[item.result_kind]} · {item.minutes} min · Nível de acesso {item.level}
-      </li>)}</ul> : <p>Sem protocolos ligados diretamente a este registro.</p>}
-      {study.indicators.map((item) => <p key={item.id}><a href={atlasHref(item.id, perspective, reportScope)}>{item.label}</a> · {item.operation}
-        {item.guide && <> · {item.guide.method}. {item.guide.limitation}</>}</p>)}
+      {study.protocols.length ? <LinkedProtocols protocols={study.protocols} />
+        : <p>Sem protocolos ligados diretamente a este registro.</p>}
+      {study.indicators.length > 0 && <ul className="observation-list">
+        {study.indicators.map((item) => <li key={item.id}>
+          <a href={atlasHref(item.id, perspective, reportScope)}>{item.label}</a>
+          {item.operation && <p>{item.operation}</p>}
+          {item.guide && <details>
+            <summary>Condições de observação</summary>
+            <dl>
+              <dt>Método</dt><dd>{item.guide.method}</dd>
+              <dt>Contexto</dt><dd>{item.guide.context}</dd>
+              <dt>Janela de observação</dt><dd>{item.guide.window}</dd>
+              <dt>Limitações</dt><dd>{item.guide.limitation}</dd>
+            </dl>
+          </details>}
+        </li>)}
+      </ul>}
     </>}
     {perspective === 'comportamental' && <>
       <p>Registros autorizados por tipo de resultado. A existência de um registro não estabelece precisão psicométrica.</p>
@@ -343,22 +469,46 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.context}</p>)}
     </>}
     {perspective === 'temporal' && <>
-      <p>Datas de observação em ordem cronológica. A sequência preserva as diferenças de contexto e método.</p>
+      <p>Cronologia pelas datas disponíveis em cada fonte. Uma entrada salva hoje pode descrever um episódio anterior.</p>
       {records.observations.length > 0
         ? <Timeline key={dossier.node.id} entries={records.observations} row={observationRow} />
         : empty}
       {study.indicators.filter((item) => item.guide).map((item) => <p key={item.id}>{item.label} · {item.guide?.window}</p>)}
     </>}
     {perspective === 'integrativa' && <>
-      <p>{records.supporting} vínculos relacionados · {records.contrary} contrários · {records.inconclusive} inconclusivos.</p>
+      <p>{records.supporting} {records.supporting === 1 ? 'vínculo relacionado' : 'vínculos relacionados'}
+        {' · '}{records.contrary} {records.contrary === 1 ? 'contrário' : 'contrários'}
+        {' · '}{records.inconclusive} {records.inconclusive === 1 ? 'inconclusivo' : 'inconclusivos'}.</p>
+      {distinctRecords < records.observations.length && <p>
+        {records.observations.length} vínculos em {distinctRecords} {distinctRecords === 1 ? 'registro distinto' : 'registros distintos'}.
+      </p>}
       {records.declared_agreement.length ? <ul>{records.declared_agreement.map((group) => <li key={group.node + group.revision}>
         <a href={atlasHref(group.node, 'comportamental', reportScope)}>{label(group.node)}</a> · {group.distinct_sources} registros distintos com relação declarada na revisão {group.revision}
         {' · '}{group.methods} tipos de registro
+        {group.contexts && <p className="observation-meta">
+          Contextos declarados · {group.contexts.map(observationContext).join(', ') || 'indisponíveis'}
+          {!!group.missing_context && <> · {group.missing_context} {group.missing_context === 1 ? 'registro' : 'registros'} sem contexto</>}
+        </p>}
       </li>)}</ul> : <p>Sem convergência declarada entre registros distintos para a mesma revisão do catálogo.</p>}
+      {records.declared_disagreement.length > 0 && <details>
+        <summary>Registros com direções opostas</summary>
+        <p>As direções foram declaradas para a mesma característica ou indicador e revisão. Consulte os contextos e tipos de registro antes de interpretar as diferenças.</p>
+        <ul className="observation-list">{records.declared_disagreement.map(group => <li key={group.node + group.revision}>
+          <a href={atlasHref(group.node, 'contextual', reportScope)}>{label(group.node)}</a> · Revisão {group.revision}
+          <DirectionDetails label="Relação declarada" group={group.related} />
+          <DirectionDetails label="Contrária na opinião do participante" group={group.contrary} />
+        </li>)}</ul>
+      </details>}
       {records.source_groups.length > 0 && <details>
         <summary>Métodos e possível origem comum</summary>
-        <ul>{records.source_groups.map(({ method, records: count }) =>
-          <li key={method}>{methods[method]} · {count} {count === 1 ? 'registro distinto' : 'registros distintos'}</li>)}</ul>
+        <ul>{records.source_groups.map(({ method, records: count, result_kinds }) =>
+          <li key={method}>
+            <span>{methods[method]} · {count} {count === 1 ? 'registro distinto' : 'registros distintos'}</span>
+            {method === 'caderno' && result_kinds && <ul>
+              {Object.entries(result_kinds).map(([kind, subtotal]) =>
+                <li key={kind}>{resultKinds[kind] ?? kind} · {subtotal}</li>)}
+            </ul>}
+          </li>)}</ul>
         <p>Registros do mesmo tipo podem compartilhar influências. Tipos diferentes também podem partir da mesma pessoa, situação ou instrumento.</p>
         <p>Independência das fontes ainda não estabelecida. A confirmação de uma característica exige evidências de medição apropriadas.</p>
       </details>}
@@ -371,9 +521,38 @@ function PerspectiveView({ dossier, perspective, label, reportScope }: {
 function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: AtlasObservation) => ReactElement }) {
   const [method, setMethod] = useState('')
   const [context, setContext] = useState('')
-  const visible = entries
-    .filter((entry) => (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context))
+  const [resultKind, setResultKind] = useState('')
+  const [protocol, setProtocol] = useState('')
+  const [startDate, setStartDate] = useState('')
+  const [endDate, setEndDate] = useState('')
+  const invalidPeriod = Boolean(startDate && endDate && startDate > endDate)
+  const storedKinds = new Set(entries.map((entry) => entry.result_kind))
+  const kinds = Object.entries(resultKinds).filter(([kind]) => storedKinds.has(kind))
+  const kindFilter = kinds.length > 1 && storedKinds.has(resultKind) ? resultKind : ''
+  const protocolKey = (entry: AtlasObservation) => entry.recorded_protocol?.id
+    ? JSON.stringify([entry.recorded_protocol.id, entry.activity_version, entry.protocol_guide_version]) : 'ausente'
+  const protocols = new Map(entries.map((entry) => [
+    protocolKey(entry), entry.recorded_protocol?.id
+      ? `${entry.recorded_protocol.title} · ${observationVersions(entry)}` : 'Protocolo identificado indisponível',
+  ]))
+  const protocolFilter = protocols.size > 1 && protocols.has(protocol) ? protocol : ''
+  const visible = (invalidPeriod ? [] : entries)
+    .filter((entry) => {
+      const day = entry.observed_at.slice(0, 10)
+      return (!method || entry.method === method) && (!context || (entry.context ?? 'ausente') === context)
+        && (!kindFilter || entry.result_kind === kindFilter)
+        && (!protocolFilter || protocolKey(entry) === protocolFilter)
+        && (!startDate || day >= startDate) && (!endDate || day <= endDate)
+    })
     .sort((a, b) => a.observed_at.localeCompare(b.observed_at))
+  const months = new Map<string, number>()
+  let maxLinksInMonth = 1
+  for (const entry of visible) {
+    const month = entry.observed_at.slice(0, 7)
+    const count = (months.get(month) ?? 0) + 1
+    months.set(month, count)
+    maxLinksInMonth = Math.max(maxLinksInMonth, count)
+  }
   return <>
     <fieldset className="digital-fields">
       <legend>Filtros da cronologia</legend>
@@ -381,14 +560,38 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
         <option value="">Todos os métodos</option>
         {Object.entries(methods).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
       </select></label>
+      {kinds.length > 1 && <label>Tipo de resultado<select value={kindFilter}
+        onChange={(event) => setResultKind(event.target.value)}>
+        <option value="">Todos os tipos</option>
+        {kinds.map(([kind, title]) => <option key={kind} value={kind}>{title}</option>)}
+      </select></label>}
+      {protocols.size > 1 && <label>Protocolo e edição<select value={protocolFilter}
+        onChange={(event) => setProtocol(event.target.value)}>
+        <option value="">Todos os protocolos</option>
+        {[...protocols].map(([key, title]) => <option key={key} value={key}>{title}</option>)}
+      </select></label>}
       <label>Contexto do registro<select value={context} onChange={(event) => setContext(event.target.value)}>
         <option value="">Todos os contextos</option>
         {Object.entries(contexts).map(([value, title]) => <option key={value} value={value}>{title}</option>)}
         <option value="ausente">Contexto indisponível</option>
       </select></label>
+      <label>Data inicial<input type="date" value={startDate} aria-invalid={invalidPeriod}
+        onChange={(event) => setStartDate(event.target.value)} /></label>
+      <label>Data final<input type="date" value={endDate} aria-invalid={invalidPeriod}
+        onChange={(event) => setEndDate(event.target.value)} /></label>
     </fieldset>
     <p role="status">{visible.length} de {entries.length} vínculos exibidos.</p>
-    {visible.length ? <ol className="observation-list timeline">{visible.map(row)}</ol>
+    {months.size > 1 && <details>
+      <summary>Vínculos exibidos por mês</summary>
+      <p>A contagem usa as datas disponíveis. Um registro pode ter mais de um vínculo.</p>
+      <ul className="timeline-months">{[...months].map(([month, count]) => <li key={month}>
+        <time dateTime={month}>{month.split('-').reverse().join('/')}</time>
+        <meter aria-hidden="true" min={0} max={maxLinksInMonth} value={count} />
+        <span>{count} {count === 1 ? 'vínculo' : 'vínculos'}</span>
+      </li>)}</ul>
+    </details>}
+    {invalidPeriod ? <p role="alert">A data inicial deve ser anterior ou igual à data final.</p>
+      : visible.length ? <ol className="observation-list timeline">{visible.map(row)}</ol>
       : <p>Sem vínculos para a combinação de filtros.</p>}
     <p>O acompanhamento longitudinal depende de observações com protocolo, revisão, contexto e janela compatíveis. A cronologia documenta as condições de cada registro.</p>
   </>
@@ -396,7 +599,7 @@ function Timeline({ entries, row }: { entries: AtlasObservation[]; row: (entry: 
 
 const coverageLabels: Record<string, string> = {
   catalogada: 'Catalogada', operacionalizada: 'Com operacionalização candidata',
-  observada: 'Com observação vinculada', evidencias_contraditorias: 'Com evidências declaradas em direções contraditórias',
+  observada: 'Com observação vinculada', evidencias_contraditorias: 'Direções declaradas opostas no mesmo nó e revisão',
   evidencia_insuficiente_para_inferencia: 'Evidência insuficiente para inferência psicológica',
 }
 
@@ -405,7 +608,8 @@ const relationshipLabels: Record<string, string> = {
   equivalencia_candidata: 'Equivalência candidata', operacionaliza: 'Operacionalização candidata',
   cita: 'Cita a fonte', adaptacao_em_curadoria: 'Adaptação em curadoria', propoe_metodo: 'Método proposto', propoe_contexto: 'Contexto proposto',
   propoe_janela: 'Janela proposta', instrumento_candidato: 'Instrumento candidato',
-  protocolo_observa: 'Protocolo registra', usa_metodo: 'Usa o método', registrada_por: 'Método de registro',
+  protocolo_observa: 'Protocolo registra', protocolo_campo_descritivo: 'Campo descritivo do protocolo',
+  usa_metodo: 'Usa o método', registrada_por: 'Método de registro',
   registrada_em: 'Data de registro', contexto_declarado: 'Contexto declarado', ...directions,
 }
 

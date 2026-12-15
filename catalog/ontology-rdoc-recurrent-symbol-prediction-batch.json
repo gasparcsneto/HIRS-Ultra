@@ -1,0 +1,43 @@
+{
+  "base_release": "0.129.0",
+  "release": "0.130.0",
+  "nodes": [
+    {
+      "id": "hirs130-previsao-de-simbolos-em-trechos-recorrentes",
+      "kind": "indicador",
+      "label": "Previsões e retornos em três trechos com recorrência",
+      "definition": "Registrar previsões em sequência, resultados revelados depois da resposta, episódios sem previsão, confiança facultativa e trechos definidos pelo protocolo. Manter mudanças na frequência programada e respostas em campos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-probabilistic-reinforcement-paradigms-2026"
+      ],
+      "operationalization": "Registrar previsões em sequência, resultados revelados depois da resposta, episódios sem previsão, confiança facultativa e trechos definidos pelo protocolo. Manter mudanças na frequência programada e respostas em campos separados."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs130-previsao-de-simbolos-em-trechos-recorrentes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-reforco-probabilistico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-probabilistic-reinforcement-paradigms-2026"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "nimh-rdoc-probabilistic-reinforcement-paradigms-2026",
+      "citation": "National Institute of Mental Health. RDoC Matrix, Probabilistic and Reinforcement Learning, unidade Paradigms. Contexto metodológico para sequências de retorno variáveis. Captura SHA-256 250d81442a419b809317d6490a5ef80536a03f226235412f9c6ee9cd454011dc.",
+      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/probabilistic-and-reinforcement-learning#paradigm_474",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

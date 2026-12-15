@@ -117,6 +117,16 @@ filtra vínculos elegíveis para conclusão e reaproveitamento.
 Os relatórios mostram vínculos autorizados da área para preservar
 a distinção entre restrições do plano e cobertura de registros.
 
+Na configuração, a busca filtra os nomes ou identificadores das áreas
+do plano. A seleção atual fica disponível ao explorar outros resultados.
+
+Quando a investigação pontual tem um foco definido, o plano sinaliza
+quais roteiros estão ligados a um indicador sem vínculo vigente.
+O contexto é considerado se foi selecionado no plano. Em caso de
+empate, o plano prioriza um roteiro com essa lacuna. Orçamento,
+elegibilidade, finalidade e solicitação explícita continuam com
+precedência. O indicador informa uma oportunidade de registro.
+
 A investigação pontual reutiliza a conclusão contextual conforme
 a edição, finalidade e janela vigentes. No modo longitudinal,
 o intervalo mínimo de 1 a 90 dias é contado desde a última
@@ -128,11 +138,36 @@ servem de referência cronológica enquanto continuarem autorizados.
 Essa comparação é descritiva. A equivalência psicométrica de
 avaliações requer um modelo validado para a edição e o uso.
 
+A cronologia do Atlas distingue a fonte do registro e o método previsto
+no roteiro. O título e o método do catálogo são exibidos quando a edição
+e a versão do roteiro coincidem com as salvas naquela observação. Quando
+a versão histórica está indisponível, a cronologia conserva os números
+gravados. Esse vínculo de proveniência permite localizar o procedimento
+sem revelar o texto das respostas ou demonstrar independência entre fontes.
+Quando os filtros retornam mais de um mês, a cronologia oferece uma
+contagem mensal dos vínculos cuja data está disponível. Diferentes
+vínculos podem remeter ao mesmo registro. A contagem ajuda a examinar
+a distribuição temporal da investigação e usa somente os dados já
+exibidos na perspectiva temporal.
+Quando há mais de um tipo de resultado, o filtro permite separar
+registros descritivos, experimentos originais e resultados externos
+declarados. Um caderno pode guardar um registro descritivo e um
+experimento. A classificação do experimento acompanha o relatório
+estruturado salvo pelo roteiro, inclusive quando a edição histórica
+está fora do catálogo atual. A classificação de experimentos conduzidos
+por texto usa a finalidade da edição efetivamente registrada quando
+a edição pode ser conferida. Uma anotação livre continua descritiva.
+A cronologia recebe o tipo e as edições disponíveis. O relatório
+detalhado permanece no caderno e na exportação privada.
+
 As características com vínculos nos relatórios abrem seu dossiê
 no Atlas. Os links do relatório para o Atlas e o Histórico oferecem
 retorno à mesma área com foco no título. A área consultada pode ser
-diferente do foco de planejamento salvo. Os relatórios mostram
-separadamente progresso, cobertura descritiva e proveniência. A confiabilidade e validade
+diferente do foco de planejamento salvo. A partir do nível Advanced,
+a proveniência distingue registros descritivos, experimentos e resultados
+externos declarados. O filtro muda os vínculos exibidos sem mudar a
+cobertura do relatório. Os relatórios mostram separadamente progresso,
+cobertura descritiva e proveniência. A confiabilidade e validade
 de escores dependem de revisão científica e dos dados apropriados.
 O HPCL mostra intervalos em simulação e o ASIE demonstra ganho de
 informação apenas quando há parâmetros conhecidos.
@@ -665,3 +700,653 @@ As contagens descrevem esta tarefa. O relógio do navegador registra
 eventos de software. A fonte fundamenta a distinção entre reproduzir
 uma sequência e aplicar uma regra a ela.
 [McGrew, CHC Theory 101, 2014](https://static1.squarespace.com/static/65efc69cd39358495ac2dc24/t/690adfa707354e59318732b4/1762320295558/CHC%2BTheory%2B101.pdf)
+
+## Roteiros originais de observação de decisões e ações
+
+A família de observação justificada acrescenta três vinhetas autorais.
+Uma registra uma recusa vinculada a um limite declarado antes da escolha.
+Outra acompanha a correção depois que a ação concorrente começou e a
+retomada do ato ligado ao objetivo. A terceira descreve uma resposta
+interpessoal alterada depois que o motivo foi explicitado. O participante
+registra o que se observa na cena e pode separar ausência, indeterminação
+e omissão. Cada roteiro tem consentimento e vínculo com seu indicador.
+Os registros descrevem a vinheta e os limites a partir dos quais ela pode
+ser comparada a outra observação. [Família de roteiros](../catalog/hmaa-guide-family.json)
+
+## Julgamento condicional em casos completos
+
+O Atlas 0.115.0 liga um experimento autoral de navegador ao reconhecimento
+de contraexemplo. São dois conjuntos fictícios, cada um com as quatro
+combinações de presença ou ausência da condição e da consequência. O
+servidor deriva a chave da condição presente com a consequência ausente
+e confere sua correspondência com o estímulo. A interface registra a
+classificação, omissões, confiança opcional e tempo de software. A
+frequência de contraexemplos decorre da tabela lógica deste desenho.
+A resposta constante “Não contradiz” coincide com a chave em seis dos
+oito casos. A leitura, seus atalhos, a ordem fixa e o dispositivo
+podem influenciar o registro. O relatório discrimina as quatro condições.
+O relatório tem caráter descritivo, condicionado aos casos exibidos.
+[Referência de curadoria](https://doi.org/10.1080/14640746808400161) · [Estímulos autorais](../catalog/hmaa-binary-stimuli.json)
+
+## Registros de convivência, negociação e experiência estética
+
+Três roteiros independentes ligam a família de observação justificada
+aos indicadores já catalogados. A cena de convivência separa condição
+anunciada, restrição e acesso desconhecido. A negociação fictícia
+identifica mudanças oferecidas por cada papel e distingue proposta de
+execução. O encontro com um texto autoral convida a registrar eventual
+ação pretendida antes de iniciá-la, com a energização percebida em campo
+separado. O consentimento, a origem e as possibilidades de omissão são
+próprios de cada roteiro. [Família de roteiros](../catalog/hmaa-guide-family.json)
+### Acompanhamento durante uma tarefa de aprendizagem
+
+O nível Standard inclui um roteiro de anotação durante uma tarefa breve.
+O participante registra um marco alcançado, o critério de comparação e
+se a anotação veio da própria execução ou foi reconstruída depois. Uma
+mudança posterior de estratégia tem campo separado. O roteiro pode
+interromper a tarefa, e dois registros da mesma ocasião podem compartilhar
+procedência. O Atlas associa a atividade ao indicador de progresso durante
+a execução em Zimmerman, conforme a síntese de Panadero.
+
+Os roteiros de Schraw e Moshman já registram estratégia e recursos antes
+da tarefa, além da avaliação de produto e processo depois da tarefa. A
+diferença de foco preserva as definições dos dois modelos no Atlas. Para
+essas duas janelas, os roteiros existentes já oferecem a coleta prática.
+Uma experiência de dificuldade ou familiaridade no modelo de Flavell,
+por sua vez, pode ocorrer durante a tarefa sem comparação explícita com
+um marco de avanço. A janela em comum não estabelece equivalência nem
+transforma os relatos em evidências independentes.
+
+[Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422) ·
+[Schraw e Moshman, 1995](https://doi.org/10.1007/BF02212307) ·
+[Flavell, 1979](https://doi.org/10.1037/0003-066X.34.10.906)
+
+### Registros sobre mudanças cotidianas
+
+Três atividades originais usam distinções da taxonomia de eventos de
+vida de Luhmann e colaboradores. O nível Standard oferece uma comparação
+com experiências habituais que explicita o grupo de referência e
+registra a previsibilidade separadamente. O nível Deep oferece roteiros
+sobre a importância emocional de uma ocasião e sobre a continuidade ou
+mudança de uma expectativa. O primeiro distingue importância, valência
+e intensidade. O segundo guarda a origem de cada formulação, inclusive
+quando a expectativa anterior é reconstruída no presente.
+
+O participante pode escolher uma ocasião de baixo risco, pausar ou
+dispensar informação. Relatos da mesma ocasião podem ter origem comum.
+As atividades descrevem mudanças escolhidas e as interpretações do
+participante. A pesquisa da fonte trata de eventos de vida marcantes e
+de um questionário próprio, cuja aplicação e pontuação seguem fora
+destes roteiros. [Resumo do estudo primário](https://pubmed.ncbi.nlm.nih.gov/32338939/)
+
+### Comportamento e contexto na aprendizagem
+
+Cinco roteiros originais usam indicadores candidatos da curadoria de
+Pintrich. No Standard, a pessoa pode registrar a dedicação em duas
+etapas, um pedido de ajuda durante a tarefa ou uma condição externa que
+mudou. No Advanced, o roteiro separa uma mudança de tarefa considerada,
+uma solicitação realizada e seu desfecho. No Deep, a avaliação de uma
+condição do ambiente guarda o critério e o momento em que foi escolhido.
+
+Os roteiros podem começar com atividades já escolhidas ou ocorridas e
+indicam quando a lembrança substituiu uma anotação feita na ocasião.
+Cada coleta tem consentimento específico, permite indicar omissão e
+preserva a possibilidade de procedência compartilhada. O alcance das
+conclusões permanece restrito ao registro da ocasião.
+[Pintrich segundo Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422)
+
+### Observações de processos sociais
+
+Sete roteiros autorais ligam indicadores de comunicação, cognição
+social e vínculos a coletas voluntárias nos níveis Standard e
+Advanced. As vinhetas separam desejo, emoção atribuída e ação
+planejada. Duas outras distinguem aproximação ligada a contato
+anterior e uma resposta a uma interrupção leve de contato.
+
+Um roteiro descreve a intenção de sinalizar e a eventual ação
+gestual em privado, com registro categórico e sem gravações.
+Outro delimita a capacidade percebida em uma área por exemplos
+de tarefas que a pessoa só descreve. Cada roteiro guarda a janela
+e os limites de sua interpretação. Vinhetas com duas cenas
+preservam a origem compartilhada. As definições vêm da taxonomia
+RDoC. As coletas e instruções foram escritas para o HIRS.
+[Processos sociais no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs)
+
+### Critérios de alocação entre duas pessoas
+
+O Atlas 0.117.0 acrescenta um agrupamento em Cooperação e preserva
+separados o resultado próprio, o resultado alheio, a soma dos dois,
+a diferença entre eles e a vantagem a favor da própria pessoa. A
+sobreposição com igualdade no juízo moral é candidata. A ficha de
+alocação descreve a razão em uma decisão hipotética delimitada.
+
+Cinco roteiros autorais no Standard e no Advanced apresentam planos
+fictícios e pedem uma escolha ou uma declaração de indeterminação,
+seguida da razão declarada. O roteiro de total varia a soma e mantém
+constante a diferença absoluta. O roteiro de diferença mantém a soma
+fixa e varia a diferença. Outro roteiro separa maior ganho próprio de
+maior vantagem relativa. A mesma escolha pode servir a vários critérios.
+O relato conserva consentimento específico e opção de omissão. A escala
+Slider Measure, suas opções e suas regras de escore permanecem fora da
+aplicação.
+[Murphy, Ackermann e Handgraaf, 2011](https://doi.org/10.1017/S1930297500004204)
+
+### Sentidos de mensagens e observação de ações
+
+O Atlas 0.118.0 acrescenta exemplos comportamentais das unidades de
+análise do RDoC. Três roteiros escritos oferecem interpretação de
+brincadeira, comparação de leitura de uma mesma frase em dois
+contextos e paráfrase de uma expressão metafórica. Os registros
+guardam a pista citada e a possibilidade de incerteza ou omissão.
+Uma leitura humorística e o divertimento pessoal ficam separados.
+As duas leituras da mesma frase compartilham ocasião e ordem.
+
+O lote também explicita fichas candidatas sobre ação observada,
+região apontada a partir do olhar desenhado, imitação declarada e
+correspondência de movimentos sem instrução de cópia. Os desenhos
+para ação observada, imitação e correspondência ainda estão em
+curadoria. Um relato de imitação exige distinção do registro direto
+de movimentos. [Comunicação não facial](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/reception-of-non-facial-communication#behavior_217) ·
+[Percepção de ações](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/action-perception#behavior_224)
+
+O experimento original de pistas de direção registra escolhas manuais
+em oito tentativas com olhos esquemáticos ou setas. Cada formato tem
+duas ocorrências de cada lado. O relatório preserva resposta, confiança
+facultativa, omissão e duração no navegador por formato. As formas
+visuais e a ordem fixa limitam a comparação. Medir a trajetória ocular
+ou o tempo físico exigiria equipamento e calibração próprios.
+
+### Reconhecimento, retomada e ação diante de contratempos
+
+O Standard e o Advanced recebem oito roteiros originais para
+indicadores existentes de valores, enfrentamento e temperamento.
+Cinco exemplificam reconhecimento de benefício, responsabilidade
+pela própria correção, retomada efetiva, passo favorável já realizado
+e reconhecimento de um critério de execução. Nas vinhetas, a pessoa
+descreve o que está na cena e pode indicar informação insuficiente.
+
+Os três demais roteiros separam ação direta diante de contratempo,
+redução de tentativas e reação declarada após interrupção de um
+objetivo. Os registros distinguem pausa, oportunidade, ação e
+resultado. As atividades têm consentimento próprio, situações
+cotidianas ou fictícias e opção de omissão. O uso do VIA, Brief
+COPE ou ATQ permanece submetido à elegibilidade por edição.
+[Classificação VIA](https://www.viacharacter.org/character-strengths) ·
+[Brief COPE](https://pubmed.ncbi.nlm.nih.gov/16250744/) ·
+[Descrição do ATQ](https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/)
+
+### Situação, atenção e percepção de necessidades
+
+Seis roteiros voluntários do Standard usam indicadores já catalogados.
+Três registram a expectativa antes de escolher uma situação, o ajuste de
+uma condição externa enquanto a atividade ocorre e os focos de atenção
+declarados no mesmo episódio. Escolha, intenção, tentativa e mudança
+observada ficam em campos distintos. A ordem lembrada e o possível uso
+do mesmo episódio em outros registros precisam ser considerados na revisão.
+
+Os demais distinguem condições de escolha e pressão percebida, demanda
+e avaliação de falha, e interação observada e exclusão percebida. Aceitam
+ausência, ambiguidade ou omissão. São descrições de ocasião, sem itens
+da BPNSFS, pontuação psicométrica ou atribuição de causas.
+[Modelo processual de Gross](https://doi.org/10.1037/1089-2680.2.3.271) ·
+[Distinções conceituais da BPNSFS](https://selfdeterminationtheory.org/basic-psychological-need-satisfaction-and-frustration-scale/)
+
+### Ocasiões de escolha e iniciativa
+
+O catálogo HMAA 1.32.0 reúne as adições desta consolidação e preserva a
+edição de cada atividade já publicada. Seis novos roteiros do Standard
+documentam a ajuda hipotética com uma etapa adicional, a apreciação
+de uma propriedade de arte ou natureza, a iniciativa numa conversa,
+a escolha diante de um sinal de prestígio, a localização de itens num
+arranjo próprio e a consequência considerada antes de reservar um horário.
+
+As três cenas fictícias registram escolhas declaradas. A ficha de horário
+fica visível durante a reflexão e seu uso é autorrelatado. As outras três
+atividades registram experiências voluntárias com condições da ocasião.
+Os roteiros não reproduzem itens nem autorizam aplicar o HEXACO.
+[Descrições das facetas HEXACO](https://hexaco.org/scaledescriptions)
+
+### Registros e explicações propostas em cenas escritas
+
+Uma tarefa original do Advanced usa oito frases fictícias. Em leitura
+e lembrança há duas frases de registro e duas explicações propostas. As
+quatro combinações compartilham a mesma posição média na sequência fixa.
+A chave registra o papel previsto de cada frase no desenho. O retorno
+descritivo conserva respostas, omissões, confiança opcional, interrupções
+e duração de software por contexto. Os indícios da própria formulação
+podem facilitar as escolhas. O desenho não estima capacidade geral nem
+demonstra causalidade.
+[Schraw e Moshman, teorias metacognitivas](https://doi.org/10.1007/BF02212307)
+
+### Motivação e afeto em momentos da aprendizagem
+
+Nove roteiros do Standard registram aspectos desta área de Pintrich.
+Antes do estudo, a pessoa pode descrever seu critério de meta, a
+expectativa de realizar uma ação, a facilidade esperada de aprender,
+a relevância e o estímulo que despertou interesse. Durante a tarefa,
+pode separar a disposição do afeto e registrar a finalidade e a
+execução de um ajuste. Depois da tarefa, pode descrever a reação afetiva
+e as explicações que considera para o desfecho.
+
+Cada roteiro tem consentimento próprio e distingue a anotação feita
+na ocasião de sua reconstrução quando pertinente. Registros da mesma
+ocasião podem ter procedência comum. A comparabilidade longitudinal,
+a eficácia das estratégias e a validade psicométrica permanecem
+questões empíricas.
+[Pintrich segundo Panadero, 2017](https://doi.org/10.3389/fpsyg.2017.00422)
+
+### Autodescrição, comparação e vínculo
+
+Sete roteiros acrescentam registros sobre a formulação de crenças
+sobre si, sua descrição em duas datas, as referências usadas na
+comparação de habilidades e opiniões, o foco interno, a percepção
+contextual de uma dificuldade leve e o vínculo em um relato
+autobiográfico. O roteiro com duas datas pede a procedência de cada
+formulação e permite suspender o cotejo por diferença de contexto
+ou falta de registros.
+
+Os roteiros de comparação distinguem a informação percebida no
+referente, as condições e a interpretação própria. A participação
+é voluntária e a redação evita identificar outras pessoas. As
+observações permanecem situadas, com consentimento próprio e sem
+pontuação psicométrica.
+[Campbell et al.](https://doi.org/10.1037/0022-3514.70.1.141) ·
+[Festinger](https://doi.org/10.1177/001872675400700202) ·
+[Fenigstein et al.](https://doi.org/10.1037/h0076760) ·
+[Neff](https://doi.org/10.1080/15298860309032) ·
+[McAdams e McLean](https://doi.org/10.1177/0963721413475622)
+
+### Comparação de padrões e detecção com distrator
+
+Duas tarefas originais do Advanced usam oito tentativas cada e
+reutilizam o fluxo binário. Na primeira, duas linhas aparecem juntas
+com três ou quatro símbolos em cada uma. As respostas registram
+igualdade na ordem apresentada. Os pares diferentes mudam um único
+símbolo.
+
+Na segunda, o conjunto sempre contém seis símbolos. Quatro bases
+aparecem com e sem a substituição de um círculo por uma estrela.
+Presença do triângulo e presença da estrela têm duas observações
+por combinação, com posição média igual na sequência fixa. A instrução
+identifica a estrela como irrelevante para a resposta.
+
+As tarefas registram respostas, omissões, confiança facultativa,
+interrupções e tempo de software. Forma, familiaridade, repetição da
+base, dispositivo e entrada limitam as comparações. Os vínculos ao
+codebook CHC documentam operacionalizações candidatas. Velocidade
+perceptiva e controle geral da atenção continuam indeterminados.
+[Indicadores e revisão no Atlas](../catalog/ontology.json)
+
+### Planos, desfechos e condições da execução
+
+O catálogo 1.33.0 inclui cinco roteiros próprios que ligam o Standard
+e o Deep a indicadores
+propostos no recorte da BCTO. É possível descrever os detalhes
+de um plano existente, a execução em comparação com uma meta,
+um desfecho observado, um apoio combinado ou uma janela reservada
+e suas interrupções.
+
+O cotejo pede unidades e janelas compatíveis e admite abstenção
+quando faltarem condições ou registros. Cada roteiro conserva
+consentimento próprio, procedência temporal e possibilidade de
+omissão. As atividades descrevem episódios voluntários e preservam
+a ausência de evidência de eficácia ou de precisão psicométrica.
+[Curadoria e licença da BCTO](revisao-ontologia.md#técnicas-de-mudança-comportamental-na-bcto)
+
+### Critérios de meta, participação e aprovação esperada
+
+Quatro roteiros do Standard, Advanced e Deep complementam o recorte
+do BCIO. A pessoa pode registrar uma meta que ficou em segundo plano,
+formular um critério observável de conclusão, distinguir contribuições
+à formulação de uma meta conjunta ou descrever a expectativa de
+aprovação em uma decisão de baixo risco.
+
+Os roteiros permitem indicar falta de informação, separar o relato
+contemporâneo de sua reconstrução e preservar a descrição própria
+sem identificar terceiros. Expectativa e motivo são declarações da
+pessoa. Uso, desempenho, mudança de comportamento e concordância
+precisam de evidências próprias.
+[Curadoria do BCIO](revisao-ontologia.md#metas-motivação-e-ambiente-social-no-bcio)
+
+### Detecção em séries e registros de atenção e memória
+
+Uma tarefa Advanced apresenta dois blocos de oito decisões sobre
+a presença de um círculo. Há três alvos em cada bloco e a posição
+média dos alvos foi igualada. Como a pessoa inicia cada tentativa,
+as marcas de software e as interrupções registradas ajudam a
+situar as respostas por bloco. O desenho admite efeitos de prática
+e contexto.
+A vigilância contínua e a precisão temporal física permanecem fora
+da interpretação.
+
+Três roteiros complementares registram lapsos percebidos,
+familiaridade com origem separada e ações concorrentes sob meta
+vigente. Essas descrições distinguem experiência, resposta e
+incerteza e ficam condicionadas ao consentimento de cada coleta.
+[Curadoria cognitiva no RDoC](revisao-ontologia.md#unidades-comportamentais-de-atenção-e-memória-no-rdoc)
+
+### Experiência afetiva, fala e duração
+
+Cinco roteiros situados distinguem impulso e ação, alerta percebido,
+entusiasmo referido a um episódio ou período, volume percebido da
+própria fala e passagem subjetiva do tempo. O participante informa
+a condição de observação e pode omitir detalhes ou suspender a
+comparação quando faltarem referências. Os roteiros de fala
+trabalham com a descrição voluntária da própria experiência.
+A origem das medidas disponíveis permanece separada do relato.
+[Curadoria OBO](revisao-ontologia.md#experiência-afetiva-e-funcionamento-mental-no-obo)
+
+### Registros situados de coordenação, percurso e arranjo
+
+O catálogo 1.34.0 liga três indicadores candidatos do AB5C a roteiros
+originais do Standard e do Advanced. A pessoa pode descrever uma ação
+própria de coordenação, comparar passos sob um objetivo e critérios
+fixos, ou registrar como um arranjo comum ficou após dois usos. Os dois
+últimos roteiros usam situações fictícias. O contraste fica em aberto
+quando os percursos não cumprem os mesmos requisitos ou quando os usos
+são incomparáveis.
+
+A fonte identifica as facetas candidatas. A coleta é descritiva, com
+consentimento separado por roteiro. As escalas preliminares do IPIP
+permanecem em curadoria. [Referência do AB5C](https://ipip.ori.org/newAB5CTable.htm)
+
+### Reconhecimento após exposições breves
+
+O catálogo 1.35.0 inclui um experimento original com oito consultas a
+arranjos de figuras. O programa usa três telas por tentativa. Na condição
+de exposição única, as duas primeiras telas contêm um marcador neutro.
+Na condição de duas exposições, o arranjo aparece também na primeira
+tela. A última apresentação e o intervalo nominal de 700 ms até a
+consulta são iguais nas duas condições. As alternativas negativas
+reordenam as mesmas figuras.
+
+A tarefa registra acertos, respostas a arranjos reorganizados, omissões,
+confiança opcional, interrupções e tempos do navegador. A sequência
+fixa e as diferenças entre arranjos limitam o contraste entre condições.
+As marcas de software descrevem a execução que as produziu. O vínculo
+no Atlas documenta reconhecimento com exposição e consulta descritas.
+[Unidade Behavior da memória declarativa no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/declarative-memory)
+
+### Ocasiões de percepção visual e auditiva
+
+O catálogo 1.36.0 disponibiliza quatro registros voluntários no Standard
+e no Deep. Eles separam posição visual de identificação, permitem
+cotejar dois blocos de discriminação sob condições descritas e registram
+categoria ou direção sonora. Cada roteiro tem consentimento próprio.
+A apresentação, a resposta e a referência são campos separados. A
+pessoa pode declarar contexto, comparação indisponível ou recusa.
+Os roteiros auditivos descrevem observações existentes sem anexar sons.
+[Proveniência e limites no Atlas](revisao-ontologia.md#percepção-visual-e-auditiva-no-rdoc)
+
+### Iniciativa, apoio e referentes afetivos em interações
+
+O catálogo 1.37.0 acrescenta dez roteiros descritivos entre Standard,
+Advanced e Deep. Os roteiros de agência e comunhão separam condições,
+ações, atribuições e respostas. Os roteiros afetivos conservam a
+categoria declarada e seu referente, como atributo, ato ou consequência.
+A pessoa pode registrar dúvida ou recusar sem descrever caso pessoal.
+Cada roteiro recolhe apenas seu próprio registro consentido e o vincula
+à revisão correspondente no Atlas. As cenas são autorais e os roteiros
+sustentam descrições situadas.
+[Abele e colaboradores](https://doi.org/10.3389/fpsyg.2016.01810) · [Wiggins](https://doi.org/10.5749/9780816683567-006) · [Pekrun](https://doi.org/10.1007/s10648-024-09909-7)
+
+### Localização visual em duas linhas
+
+O catálogo 1.38.0 acrescenta oito apresentações, cada uma com um
+triângulo em uma das linhas. As condições usam duas ou três figuras
+por linha. Em ambas, a localização em cima ou embaixo tem a mesma
+frequência e o triângulo ocupa posições laterais equivalentes. A pessoa
+escolhe a linha, com confiança facultativa. O servidor confere a chave
+a partir da posição do triângulo no estímulo. O relatório separa
+resposta, omissão, tempo de software e interrupções por execução.
+
+O tamanho do conjunto, a ordem fixa, a visualização e o modo de entrada
+condicionam o resultado. A calibração física e a comparabilidade entre
+maneiras de apresentar os símbolos permanecem em aberto.
+[Percepção visual, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/visual-perception#behavior_202)
+
+### Observações situadas de facetas do AB5C
+
+O catálogo 1.39.0 disponibiliza sete roteiros próprios entre Standard
+e Deep. A pessoa pode documentar escolha de companhia, tipos gerais de
+informação que compartilhou, turnos próprios, preparação inicial de
+tarefas, revisão após um critério já satisfeito, primeira decisão diante
+de um obstáculo ou prontidão percebida com tempo registrado à parte.
+Cada roteiro preserva sua finalidade, consentimento, procedência e
+possibilidade de abstenção. [Curadoria dos indicadores](revisao-ontologia.md#operacionalização-de-facetas-do-ab5c)
+
+### Resolução, comunicação e avaliação de situações
+
+O catálogo 1.40.0 disponibiliza nove roteiros próprios entre Standard,
+Advanced e Deep. Eles guardam separadamente resultado e estratégia
+referida na contagem ou solução visual, instrução e interpretação
+musical, paráfrase e dúvida, e modalidade de uma comunicação em língua
+de sinais. Os roteiros afetivos separam pista, expectativa, prazo,
+urgência e prazer associado a uma atividade.
+
+Cada coleta possui finalidade e consentimento próprios, admite
+abstenção e conserva informações de terceiros fora do registro.
+[Revisão das fontes e dos indicadores](revisao-ontologia.md#operações-comunicação-e-avaliação-nas-ontologias-obo)
+
+### Classificação de dois tons
+
+O catálogo 1.41.0 propõe oito tentativas de classificação auditiva
+com dois pares de tons. As frequências são geradas no navegador. Cada
+tom tem 220 ms programados, seguidos de 130 ms de silêncio. A consulta
+visual começa após o término informado pelo navegador e uma pausa
+programada de 500 ms. A pessoa escolhe se a altura subiu ou desceu.
+A direção tem a mesma frequência em cada par, com ordem fixa.
+
+O registro da execução inclui a duração de software da reprodução e
+os tempos da consulta, com omissão, interrupção e confiança facultativa.
+Se a reprodução falhar, a tentativa é interrompida. A aplicação gera
+seus próprios sinais sem captar áudio. Equipamento, volume, ruído e
+audibilidade podem influenciar as respostas. A latência da consulta é
+medida por software; precisão física e comparabilidade entre aparelhos
+continuam em aberto. [Percepção auditiva, Behavior](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#behavior_203)
+
+### Registros afetivos e motores no cotidiano
+
+O catálogo 1.42.0 acrescenta sete roteiros de coleta descritiva entre
+Standard e Deep. Eles organizam episódios de afeto positivo, demandas e
+recursos, confiança anterior à ação e apoio pedido ou recebido. Os
+roteiros motores documentam atividades habituais já realizadas, com
+ajustes de manuseio, condição de deslocamento, pausas e origem do
+registro. As atividades admitem recusa, preservam consentimento próprio
+e usam categorias gerais sem dados de terceiros.
+[Taxonomias e limites](revisao-ontologia.md#domínios-afetivos-e-motores-no-nih-toolbox)
+
+### Discriminação de pares sonoros
+
+O catálogo 1.43.0 reutiliza a apresentação sonora local para oito pares,
+com quatro repetições de altura e quatro mudanças. Em cada faixa,
+os dois tons aparecem tanto em pares repetidos quanto em pares com
+mudança. A pessoa registra se a altura foi a mesma ou diferente.
+A consulta usa a mesma janela de software da tarefa de classificação
+de direção. Os resultados permanecem separados por finalidade e
+protocolo. Falha da reprodução interrompe a tentativa e não produz
+uma resposta. [Paradigmas da percepção auditiva](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception#paradigm_203)
+
+### Atividades para indicadores já catalogados
+
+O catálogo 1.44.0 disponibiliza 15 roteiros para indicadores vigentes
+que ainda não tinham atividade própria. As coletas vão do Standard ao
+Deep e incluem interação, compromisso, revisão de decisões, avaliação
+afetiva, condições de vida e registros motores cotidianos.
+
+Cada roteiro conserva sua fonte e janela, coletando somente os campos
+necessários à ocasião escolhida. Os registros distinguem relato, ato
+observado, apreciação e hipótese. As decisões motoras documentam
+atividades já realizadas e preservam a opção de não informar. As cenas
+são originais e os vínculos do Atlas usam as respectivas revisões.
+[AB5C](https://ipip.ori.org/newAB5CTable.htm) · [Ontologias OBO](revisao-ontologia.md#operações-comunicação-e-avaliação-nas-ontologias-obo) · [NIH Toolbox](revisao-ontologia.md#domínios-afetivos-e-motores-no-nih-toolbox)
+
+### Atividades situadas a partir das facetas SPI-27
+
+O catálogo 1.45.0 acrescenta oito roteiros originais entre Standard e
+Deep. Os registros distinguem dificuldades e apoio imaginado, uma
+ocasião de irritação, interesse por uma ideia, referência local de
+novidade, indícios para confiar, interesse artístico, um limite
+escolhido e o ritmo preferido sob condições de tempo declaradas.
+Cada fluxo tem consentimento próprio, versão de indicador rastreável
+e possibilidade de recusa ou abstenção.
+[Curadoria SPI-27](revisao-ontologia.md#facetas-e-candidatos-do-spi-27)
+
+### Previsão com retorno variável entre trechos
+
+O catálogo 1.46.0 inclui uma sequência original de 24 tentativas.
+Nos três trechos, o círculo aparece seis, duas e seis vezes,
+respectivamente. O quadrado ocupa as posições restantes. As
+transições e os símbolos são programados e a resposta da pessoa
+fica registrada antes do retorno. A pessoa pode omitir a previsão,
+pausar, retomar e consultar as contagens descritivas por trecho.
+
+A ordem fixa, a experiência acumulada e o conhecimento incidental
+podem influenciar a resposta. O registro situa previsões e retornos
+sem atribuir taxa de aprendizagem ou característica individual.
+[Paradigmas de aprendizagem probabilística no RDoC](https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/probabilistic-and-reinforcement-learning#paradigm_474)
+
+#### Crenças situadas sobre consequências e capacidade
+
+Quatro roteiros originais vinculam ao Atlas expectativas de prazo, plausibilidade
+de uma reação fictícia, capacidade diante de barreira ou apoio e capacidade de
+retomar uma prática. Cada roteiro tem consentimento próprio. A ficha de observação distingue
+expectativa prospectiva de reconstrução retrospectiva. A pessoa pode indicar
+incerteza e omitir detalhes. O registro descreve a crença declarada e as
+condições escolhidas.
+
+#### Comparar ordem de formas após apresentação serial
+
+A atividade original alterna ordens de três e cinco formas. Cada extensão
+é cruzada com repetição exata, troca de posições vizinhas e substituição de
+uma forma. As seis condições têm duas tentativas cada. O servidor
+recalcula a chave a partir dos estímulos publicados. O histórico mantém
+erros, omissões, confiança facultativa, condição e marcas do navegador.
+A extensão da sequência e seu tempo total de exposição covariam. O registro
+é descritivo e não estima a capacidade individual de memória.
+
+#### Episódios cotidianos associados a facetas AB5C
+
+Oito roteiros usam a família de observação justificada. Um roteiro de
+coordenação pede o estado de execução da ação própria. Outro separa a
+interpretação e a emoção possível de uma personagem fictícia. A verificação
+de compromisso registra o critério anterior e a fonte disponível. Os demais
+separam iniciativa, esclarecimento, comparação, pausa e utilidade de
+adaptação. Cada registro se vincula a um indicador próprio, preserva a
+possibilidade de omissão e não produz pontuação de personalidade.
+
+#### Operações de leitura, numeracia e resolução de problemas
+
+Oito roteiros usam cenários fictícios breves. Eles registram escolha de
+fonte, confronto de afirmações, formulação de grandezas, plausibilidade
+quantitativa, representação de um problema, comparação de restrições,
+informação ausente e revisão de ação. Cada resposta mantém vínculo
+próprio ao Atlas e consentimento específico. A interpretação conserva a
+situação escolhida e a natureza descritiva da coleta.
+
+#### Comparação de medidas e avisos de rota
+
+Dois experimentos originais apresentam contrastes definidos antes da
+coleta. A comparação de medidas reutiliza os mesmos pares físicos com
+unidades iguais e diferentes, aceita igualdade e recalcula a resposta em
+centímetros. A tarefa de rota apresenta um estado inicial e um aviso
+sobre a mesma rota ou sobre outra rota. Cada protocolo registra
+condição, respostas, omissões, confiança facultativa e interrupções.
+As marcas temporais são do navegador. Familiaridade, leitura e
+memória podem influenciar as respostas.
+
+#### Maiorias condicionais e conflito de avisos
+
+Um experimento mantém a tabela e alterna a pergunta sobre as peças
+redondas ou sobre as peças marcadas. A chave usa apenas o total
+pertinente à pergunta, e empate fica sem maioria. Outro experimento
+cruza dias e horários iguais ou diferentes em dois avisos fictícios.
+O conflito exige que ambos os avisos descrevam o mesmo dia e deem
+horários diferentes. Os resultados preservam condição, resposta,
+omissão, confiança facultativa e marcas do software. A atividade não
+atribui nível de proficiência.
+
+#### Atualização por grupo e seleção de fonte
+
+Dois experimentos originais mantêm o conteúdo pareado entre as condições.
+O primeiro pergunta pelo último símbolo de um grupo após cartões em
+blocos ou intercalados. O segundo pede que a pessoa encontre o documento
+com uma informação, com conteúdo organizado em campos ou em frases.
+Respostas, omissões, confiança facultativa e marcas temporais descrevem
+a atividade. Apresentação, leitura e familiaridade podem afetar os
+registros. As tarefas não estimam capacidade cognitiva individual.
+
+#### Comparação de duração e planejamento discreto
+
+A comparação visual registra a programação e os tempos observados
+pelo relógio do navegador. Se uma das duas janelas diverge em mais de
+120 ms, o participante pode retomar e o desvio fica como interrupção.
+As marcas não substituem uma calibração física da tela. A tarefa de
+planejamento pergunta se é possível atingir exatamente duas metas de
+contagem em até uma ou duas etapas. O servidor enumera as combinações
+permitidas. Ambas registram resultados descritivos e distinguem
+condições, escolhas, omissões e confiança facultativa.
+
+#### Afetos e interpretações situadas
+
+Oito roteiros originais abordam reconhecimento percebido, expectativa
+desconfirmada, satisfação situada, confusão diante de uma instrução,
+inspiração, arrependimento em ficção, reação a um sinal fictício de
+deterioração e explicação atribuída ao acaso. Os registros conservam a
+distinção entre observação, emoção nomeada e interpretação. Cada roteiro
+pede consentimento próprio e admite omissão ou indeterminação.
+
+#### Percepção, recordação e etapas imaginadas
+
+Sete roteiros descrevem cheiro e fonte possível, textura e pistas
+concomitantes, recordação e consulta, imaginação e origem de detalhes,
+etapas de um plano, desejo e intenção, e confirmação de recebimento de
+uma comunicação. O participante escolhe ocasiões de baixo risco ou
+cenários fictícios. Cada roteiro preserva os campos de procedência,
+consentimento próprio e possibilidade de omissão.
+
+#### Acionamento após um sinal visual único
+
+Uma atividade original do nível Standard usa a palavra Sinal e uma única
+resposta combinada. Cada uma das oito tentativas sorteia uma das quatro
+esperas programadas, com reposição. O registro conserva a espera sorteada,
+a marca de apresentação após dois callbacks de quadro, a marca de fim,
+a modalidade de acionamento e as interrupções. A janela de resposta é
+de dois segundos. Acionamentos anteriores à marca de apresentação ou em
+menos de 100 ms entram na contagem de acionamentos precoces. Quadros com
+mais de 50 ms ficam fora da mediana descritiva. Desvios de agendamento
+superiores a 400 ms pedem nova tentativa. Esses cortes operacionais
+aplicam-se ao software e não representam normas populacionais.
+
+O registro cifrado usa consentimento próprio. A apresentação textual
+admite leitura assistida e o participante pode interromper. Comparações
+entre métodos de entrada, recursos de acessibilidade ou dispositivos
+exigem desenho e calibração independentes. Ocorrências isoladas não
+fornecem medida individual de velocidade cognitiva.
+
+#### Campos observados em uma única atividade
+
+O catálogo registra quais campos do resumo de detecção visual
+correspondem às respostas negativas com o sinal presente e às
+respostas afirmativas na ausência do sinal. A versão do indicador
+precisa corresponder à revisão vigente do Atlas. A perspectiva
+processual mostra o protocolo compartilhado por esses campos e aponta
+para a atividade original. O indicador primário de resposta sobre a
+presença do sinal, a edição do roteiro e o consentimento permanecem.
+
+As contagens provêm das mesmas oito tentativas. A tarefa também registra
+omissões e sinaliza respostas precoces. Os campos adicionais descrevem
+o catálogo e ficam fora da criação automática de vínculos individuais.
+As respostas às condições não estabelecem independência ou precisão
+psicométrica e não produzem escore psicológico.
+
+O Atlas também localiza oito campos de atividades que já existiam.
+As tarefas distinguem procedimento declarado, discrepância de cálculo
+e escolha de proporção com produtos confirmados. A comparação visual
+registra indeterminação explícita. A atribuição à personagem registra a
+escolha de informação insuficiente. Na ação adiada, marca e ausência de
+marca em janelas completas compõem um único desfecho por condição. A
+marca em janela parcial tem campo próprio. A evocação serial separa a
+palavra-alvo fora de posição das demais correspondências. Cada campo
+mantém o protocolo e a fonte de origem.
+[Folha dos campos experimentais](../catalog/sources/hio-campos-experimentais-diferenciados.tsv)

@@ -87,6 +87,13 @@ pub struct Execution {
 }
 
 #[derive(Deserialize, Serialize)]
+pub struct ProtocolOutput {
+    pub indicator: &'static str,
+    pub revision: i64,
+    pub field: &'static str,
+}
+
+#[derive(Deserialize, Serialize)]
 pub struct Protocol {
     pub atlas_node: &'static str,
     pub purpose: &'static str,
@@ -94,8 +101,21 @@ pub struct Protocol {
     pub limitation: &'static str,
     pub consent: &'static str,
     pub execution: Execution,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub observed_outputs: Vec<ProtocolOutput>,
     #[serde(default, skip_serializing)]
     pub require_diary: bool,
+}
+
+impl Protocol {
+    pub fn current_outputs(&self) -> impl Iterator<Item = &ProtocolOutput> {
+        let primary_is_current = INDEX.revision(self.atlas_node).is_some();
+        self.observed_outputs.iter().filter(move |output| {
+            primary_is_current
+                && INDEX.is_indicator(output.indicator)
+                && INDEX.revision(output.indicator) == Some(output.revision)
+        })
+    }
 }
 
 #[derive(Deserialize, Serialize)]
@@ -257,24 +277,17 @@ struct ScientificCounts {
     documented_psychometrics: usize,
 }
 
-fn methods_in(scope: Option<&str>) -> BTreeMap<Method, usize> {
+fn method_indicators() -> BTreeMap<Method, BTreeSet<&'static str>> {
     let mut methods = BTreeMap::<_, BTreeSet<_>>::new();
     for item in ACTIVITIES.iter() {
         let Some(protocol) = &item.protocol else {
             continue;
         };
-        if scope.is_some_and(|scope| !INDEX.belongs(protocol.atlas_node, scope)) {
-            continue;
-        }
-        methods
-            .entry(item.method)
-            .or_default()
-            .insert(protocol.atlas_node);
+        let indicators = methods.entry(item.method).or_default();
+        indicators.insert(protocol.atlas_node);
+        indicators.extend(protocol.current_outputs().map(|output| output.indicator));
     }
     methods
-        .into_iter()
-        .map(|(method, indicators)| (method, indicators.len()))
-        .collect()
 }
 
 pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
@@ -301,14 +314,16 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
         .map(|&(_, construct)| construct)
         .collect();
     let protocol_coverage = |eligible: fn(&Activity, &Protocol) -> bool| {
-        let targets: BTreeSet<_> = ACTIVITIES
-            .iter()
-            .filter_map(|activity| {
-                let protocol = activity.protocol.as_ref()?;
-                (eligible(activity, protocol) && INDEX.revision(protocol.atlas_node).is_some())
-                    .then_some(protocol.atlas_node)
-            })
-            .collect();
+        let mut targets = BTreeSet::new();
+        for activity in ACTIVITIES.iter() {
+            let Some(protocol) = activity.protocol.as_ref() else {
+                continue;
+            };
+            if eligible(activity, protocol) && INDEX.revision(protocol.atlas_node).is_some() {
+                targets.insert(protocol.atlas_node);
+                targets.extend(protocol.current_outputs().map(|output| output.indicator));
+            }
+        }
         operational_edges
             .iter()
             .filter(|(indicator, _)| targets.contains(indicator))
@@ -344,12 +359,54 @@ pub static SCIENTIFIC_COVERAGE: LazyLock<serde_json::Value> = LazyLock::new(|| {
         .filter(|scope| scope.kind == "macrodominio")
         .map(|scope| (scope.id, count(Some(scope.id))))
         .collect();
+    let methods = method_indicators();
+    let methods_in = |scope: Option<&str>| {
+        methods
+            .iter()
+            .filter_map(|(&method, indicators)| {
+                let count = indicators
+                    .iter()
+                    .filter(|id| scope.is_none_or(|scope| INDEX.belongs(id, scope)))
+                    .count();
+                (count > 0).then_some((method, count))
+            })
+            .collect::<BTreeMap<_, _>>()
+    };
     let method_macros: BTreeMap<_, _> = macros
         .keys()
         .map(|&scope| (scope, methods_in(Some(scope))))
         .collect();
+    let mut methods_by_target = BTreeMap::<_, BTreeSet<_>>::new();
+    for (&method, indicators) in methods
+        .iter()
+        .filter(|(method, _)| **method != Method::Estudo)
+    {
+        for &(_, target) in operational_edges
+            .iter()
+            .filter(|(indicator, _)| indicators.contains(indicator))
+        {
+            methods_by_target.entry(target).or_default().insert(method);
+        }
+    }
+    let multi_method_targets: BTreeSet<_> = methods_by_target
+        .into_iter()
+        .filter_map(|(target, available)| (available.len() > 1).then_some(target))
+        .collect();
+    let multi_method_macros: BTreeMap<_, _> = macros
+        .keys()
+        .map(|&scope| {
+            (
+                scope,
+                multi_method_targets
+                    .iter()
+                    .filter(|node| INDEX.belongs(node, scope))
+                    .count(),
+            )
+        })
+        .collect();
     serde_json::json!({
-        "method_coverage": {"all": methods_in(None), "macros": method_macros},
+        "method_coverage": {"all": methods_in(None), "macros": method_macros,
+                            "multi_method_targets": {"all": multi_method_targets.len(), "macros": multi_method_macros}},
         "version": classification["version"], "ontology_release": classification["ontology_release"],
         "labels": classification["labels"], "all": count(None), "macros": macros,
     })

@@ -1,5 +1,5 @@
 {
-  "version": "1.10.0",
+  "version": "1.20.0",
   "identities": {
     "inst-ipip-bffm": {
       "label": "IPIP Big-Five Factor Markers",
@@ -207,7 +207,7 @@
     },
     "inst-ota-16856": {
       "label": "Circumplex Scales of Interpersonal Problems",
-      "source": "https://doi.org/10.23668/psycharchives.16856"
+      "source": "https://doi.org/10.1037/pas0000505"
     },
     "inst-ota-22406": {
       "label": "Psychotic Symptom Rating Scales",
@@ -478,8 +478,8 @@
       "source": "https://phenxtoolkit.org/protocols/view/150901"
     },
     "inst-phenx-180801": {
-      "label": "Perceived Stress Scale · PSS-10 da PhenX",
-      "source": "https://phenxtoolkit.org/protocols/view/180801"
+      "label": "Perceived Stress Scale · PSS-10",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf"
     },
     "inst-phenx-181001": {
       "label": "UCLA Loneliness Scale · forma de 20 itens da PhenX",
@@ -872,6 +872,38 @@
     "inst-delta-9": {
       "label": "Delta 9 Scale (DELTA)",
       "source": "https://www.psycharchives.org/en/item/e7278535-f821-4b5a-ac5c-b73abcf5d904"
+    },
+    "inst-eros-niven": {
+      "label": "Emotion Regulation of Others and Self (EROS)",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9"
+    },
+    "inst-maia": {
+      "label": "Multidimensional Assessment of Interoceptive Awareness (MAIA)",
+      "source": "https://doi.org/10.1371/journal.pone.0208034"
+    },
+    "inst-bis11-barratt": {
+      "label": "Barratt Impulsiveness Scale, versão 11 (BIS-11)",
+      "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1"
+    },
+    "inst-luhtanen-crocker-cse": {
+      "label": "Collective Self-Esteem Scale (CSE)",
+      "source": "https://doi.org/10.1177/0146167292183006"
+    },
+    "inst-gratz-roemer-ders": {
+      "label": "Difficulties in Emotion Regulation Scale (DERS)",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94"
+    },
+    "inst-deci-ryan-gcos": {
+      "label": "General Causality Orientations Scale (GCOS)",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6"
+    },
+    "inst-ehring-ptq": {
+      "label": "Perseverative Thinking Questionnaire (PTQ)",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003"
+    },
+    "inst-mia-dixon-hultsch": {
+      "label": "Metamemory in Adulthood (MIA) Questionnaire",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3249770/"
     }
   },
   "records": {
@@ -1000,10 +1032,9 @@
     },
     "scs-sf-ptbr": {
       "canonical_id": "inst-scs",
-      "relation": "traducao_de_forma_curta",
-      "source": "https://self-compassion.org/self-compassion-scales-for-researchers/",
-      "note": "Agrupamento documental da linhagem. A edição mantém uso, forma e evidências próprios.",
-      "parent": "ota-22434"
+      "relation": "forma_curta",
+      "source": "https://doi.org/10.34019/1982-1247.2022.v16.31549",
+      "note": "Recorte de 12 respostas à forma longa brasileira. As posições correspondem à forma breve original, com aplicação autônoma ainda pendente de documentação."
     },
     "bpnsfs-portugal": {
       "canonical_id": "inst-bpnsfs",
@@ -1739,7 +1770,8 @@
       "canonical_id": "inst-phenx-180801",
       "relation": "implementacao",
       "source": "https://phenxtoolkit.org/protocols/view/180801",
-      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada."
+      "note": "O título, a descrição e a edição ou aplicação descrita constam no protocolo PhenX vinculado. A identidade se limita à implementação documentada.",
+      "parent": "pss10-en-cohen-williamson-1988"
     },
     "phenx-181001": {
       "canonical_id": "inst-phenx-181001",
@@ -2314,7 +2346,7 @@
       "canonical_id": "inst-troyer-rich-mmq-2002",
       "relation": "edicao",
       "source": "https://doi.org/10.1093/geronb/57.1.P19",
-      "note": "Identidade da edição estudada em adultos mais velhos. Direitos e correspondência de versões brasileiras continuam pendentes."
+      "note": "Edição original estudada em adultos mais velhos. A versão brasileira de 2016 está vinculada por procedência documental. Direitos e comparabilidade por edição permanecem pendentes."
     },
     "gilewski-mfq-1990": {
       "canonical_id": "inst-gilewski-mfq-1990",
@@ -2369,6 +2401,150 @@
       "relation": "edicao",
       "source": "https://www.psycharchives.org/en/item/e7278535-f821-4b5a-ac5c-b73abcf5d904",
       "note": "Depósito de Knežević, Savić, Kutlešić e Opačić com versões em inglês, alemão e sérvio. O depósito relaciona o estudo DOI 10.1016/j.jrp.2017.06.001. Identidade documentada, sem presumir equivalência das versões ou elegibilidade."
+    },
+    "eros-en-2011": {
+      "canonical_id": "inst-eros-niven",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1007/s12144-011-9099-9",
+      "note": "Estudo primário identifica a escala original de quatro fatores. A identificação da edição não estabelece direitos de reprodução."
+    },
+    "eros-pt-pt-2023": {
+      "canonical_id": "inst-eros-niven",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1007/s12144-022-04021-x",
+      "note": "A versão em português foi estudada em amostra clínica de Portugal. Preservar edição e evidências próprias na linhagem EROS.",
+      "parent": "eros-en-2011"
+    },
+    "maia2-en-2018": {
+      "canonical_id": "inst-maia",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1371/journal.pone.0208034",
+      "note": "Os autores identificam a revisão de 37 itens de 2018. A edição, as condições de aplicação e a declaração institucional são rastreadas independentemente."
+    },
+    "csip-en-2018": {
+      "canonical_id": "inst-ota-16856",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1037/pas0000505",
+      "note": "Estudo original identifica um instrumento de 64 itens em oito setores. O CSIP mantém identidade distinta do IIP-C."
+    },
+    "csip-ptbr-2023": {
+      "canonical_id": "inst-ota-16856",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1027/2698-1866/a000050",
+      "parent": "csip-en-2018",
+      "note": "O estudo primário identifica a versão brasileira e distingue suas amostras e evidências da edição original."
+    },
+    "bis11-en-1995": {
+      "canonical_id": "inst-bis11-barratt",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1002/1097-4679%28199511%2951%3A6%3C768%3A%3AAID-JCLP2270510607%3E3.0.CO%3B2-1",
+      "note": "BIS-11 publicada por Patton, Stanford e Barratt. A estrutura de 1995 acompanha esta edição."
+    },
+    "bis11-ptbr-adultos-2015": {
+      "canonical_id": "inst-bis11-barratt",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1590/1516-4446-2014-1599",
+      "parent": "bis11-en-1995",
+      "note": "Forma brasileira estudada em adultos, com comparação entre pontuação original e alternativa. Evidência e regras mantidas por edição."
+    },
+    "cse-en-1992": {
+      "canonical_id": "inst-luhtanen-crocker-cse",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1177/0146167292183006",
+      "note": "Publicação primária que apresenta as quatro subescalas para a identidade social. O registro preserva a edição original e seus limites documentais."
+    },
+    "ders-36-en-gratz-2004": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1023/B:JOBA.0000007455.08539.94",
+      "note": "A publicação descreve o desenvolvimento e a avaliação inicial. O artigo da DERS-16 documenta os seis domínios da forma longa."
+    },
+    "ders-16-bjureberg-2016": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "forma_curta",
+      "source": "https://doi.org/10.1007/s10862-015-9514-x",
+      "note": "O estudo utilizou uma amostra clínica na Suécia e duas comunitárias nos Estados Unidos e reteve conteúdo de cinco domínios. Consciência emocional ficou fora da forma curta.",
+      "parent": "ders-36-en-gratz-2004"
+    },
+    "ders-36-ptbr-miguel-2017": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "note": "A comparação brasileira incluiu 725 adultos voluntários, 82,3% mulheres. Os índices de validade do fator consciência emocional ficaram aquém dos esperados.",
+      "parent": "ders-36-en-gratz-2004"
+    },
+    "ders-16-ptbr-miguel-2017": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1002/jclp.22404",
+      "note": "A análise brasileira avaliou a forma de 16 itens na amostra adulta voluntária. Os autores observam associações com psicopatologia e ausência de associações significativas com as medidas cognitivas estudadas.",
+      "parent": "ders-16-bjureberg-2016"
+    },
+    "ders-ptbr-cancian-2019": {
+      "canonical_id": "inst-gratz-roemer-ders",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1590/2237-6089-2017-0128",
+      "note": "O estudo relata replicação da estrutura de seis fatores e adequação de um modelo hierárquico em 377 participantes de conveniência. A correspondência do formulário com o estudo de Miguel permanece pendente.",
+      "parent": "ders-36-en-gratz-2004"
+    },
+    "gcos-en-deci-ryan-1985": {
+      "canonical_id": "inst-deci-ryan-gcos",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1016/0092-6566(85)90023-6",
+      "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação."
+    },
+    "ptq-de-ehring-2011": {
+      "canonical_id": "inst-ehring-ptq",
+      "relation": "edicao",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação."
+    },
+    "ptq-en-ehring-2011": {
+      "canonical_id": "inst-ehring-ptq",
+      "relation": "traducao",
+      "source": "https://doi.org/10.1016/j.jbtep.2010.12.003",
+      "note": "Forma e estudos documentados por idioma. O registro mantém separados direitos, edição e aplicação.",
+      "parent": "ptq-de-ehring-2011"
+    },
+    "mmq-ptbr-simon-2016": {
+      "canonical_id": "inst-troyer-rich-mmq-2002",
+      "relation": "traducao",
+      "parent": "troyer-rich-mmq-2002",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "note": "O estudo descreve tradução, reconciliação e retrotradução do MMQ original e identifica as três formas usadas na amostra brasileira."
+    },
+    "mia-en-dixon-1988": {
+      "canonical_id": "inst-mia-dixon-hultsch",
+      "relation": "edicao",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/3249770/",
+      "note": "Edição documentada no artigo de Dixon, Hultsch e Hertzog de 1988, com PMID 3249770."
+    },
+    "mia-ptbr-yassuda-2005": {
+      "canonical_id": "inst-mia-dixon-hultsch",
+      "relation": "traducao",
+      "parent": "mia-en-dixon-1988",
+      "source": "https://www.scielo.br/j/prc/a/rF3vWMDr6BXk69znYnCSsMq/?lang=pt",
+      "note": "O estudo brasileiro descreve uma tradução e retrotradução do MIA inglês. A publicação traz uma primeira página, com forma completa e chave para a aplicação pendentes de verificação."
+    },
+    "pss10-en-cohen-williamson-1988": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "edicao",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/cohen,-s.--williamson,-g.-1988.pdf",
+      "note": "Capítulo de Cohen e Williamson de 1988 com a edição de 10 itens citada por Reis e colegas. O catálogo distingue a obra de origem e a implementação documentada pela PhenX."
+    },
+    "pss10-ptbr-reis-2010": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "traducao",
+      "parent": "pss10-en-cohen-williamson-1988",
+      "source": "https://www.cmu.edu/dietrich/psychology/stress-immunity-disease-lab/scales/pdf/brazil.pdf",
+      "note": "Adaptação própria estudada por Reis, Hino e Añez, publicada em 2010. A correspondência textual com outras traduções permanece em revisão."
+    },
+    "pss10-ptbr-luft-2007": {
+      "canonical_id": "inst-phenx-180801",
+      "relation": "traducao",
+      "parent": "pss10-en-cohen-williamson-1988",
+      "source": "https://www.scielo.br/j/rsp/a/bgpXDHZXQXNqVS8JLnLdLhr/?lang=pt",
+      "note": "Forma reduzida de 10 questões avaliada por entrevista com idosos ao lado da forma completa de 14. Distingue-se a publicação de Luft e colegas da tradução estudada por Reis e colegas."
     }
   }
 }

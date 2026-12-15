@@ -1,0 +1,9 @@
+{
+  "indicator": "hirs162-sinal-unico-acionamento-e-tempo",
+  "trials": 8,
+  "waits_ms": [700, 950, 1200, 1450],
+  "answer_limit_ms": 2000,
+  "scheduler_slack_ms": 400,
+  "early_ms": 100,
+  "long_frame_ms": 50
+}

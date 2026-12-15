@@ -1,0 +1,495 @@
+{
+  "base_release": "0.179.0",
+  "release": "0.180.0",
+  "nodes": [
+    {
+      "id": "hirs180-preocupacao-expressa-com-situacao-de-outra-pessoa",
+      "kind": "indicador",
+      "label": "Preocupação explicitada com a dificuldade de outra pessoa",
+      "definition": "Manifestação verbal ou escrita de preocupação dirigida à situação concreta narrada por outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Em uma cena inventada, registrar que dificuldade uma pessoa descreveu e a reação explícita de preocupação da outra."
+    },
+    {
+      "id": "hirs180-forma-delicada-de-manifestar-afeto",
+      "kind": "indicador",
+      "label": "Forma delicada de manifestar afeto em um episódio",
+      "definition": "Demonstração de afeto acompanhada de um detalhe declarado da forma de manifestação, como tom, ritmo ou escolha de palavras.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Com uma cena fictícia, anotar que afeto foi manifestado e por qual detalhe a forma foi descrita como delicada."
+    },
+    {
+      "id": "hirs180-forma-afavel-em-uma-coordenacao",
+      "kind": "indicador",
+      "label": "Forma afável relatada durante uma coordenação",
+      "definition": "Descrição da maneira como uma troca prática foi conduzida e de que aspecto foi percebido como afável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Em uma coordenação fictícia de tarefa comum, registrar uma conduta específica e indicar o que a tornou afável para a pessoa que narra."
+    },
+    {
+      "id": "hirs180-baixa-agitacao-declarada-em-momento",
+      "kind": "indicador",
+      "label": "Agitação baixa declarada em momento delimitado",
+      "definition": "Relato espontâneo de baixa agitação com indicação do momento e do sinal que a pessoa usou na descrição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Em cenário leve e opcional, registrar como a personagem descreve a própria agitação naquele momento e que indício ela menciona."
+    },
+    {
+      "id": "hirs180-capacidade-atribuida-e-exigencia-de-tarefa",
+      "kind": "indicador",
+      "label": "Capacidade atribuída a si diante de uma exigência descrita",
+      "definition": "Atribuição de capacidade própria junto a uma demanda identificável e ao apoio que a pessoa invoca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever uma tarefa exigente inventada, a parte que a pessoa julga conseguir e o que oferece apoio ou dúvida ao julgamento."
+    },
+    {
+      "id": "hirs180-intencao-de-variar-um-arranjo-proprio",
+      "kind": "indicador",
+      "label": "Intenção declarada de variar um arranjo",
+      "definition": "Relato de intenção de criar uma alternativa a um arranjo já conhecido, acompanhado da mudança que se pretende explorar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Registrar o arranjo comum e a alternativa que a personagem pretende tentar, distinguindo intenção, execução e apreciação posterior."
+    },
+    {
+      "id": "hirs180-resposta-exploratoria-a-representacao-sensorial",
+      "kind": "indicador",
+      "label": "Continuação escolhida de uma experiência perceptiva",
+      "definition": "Escolha declarada de continuar examinando um aspecto sensorial ou imaginativo de um material próprio ou autorizado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Em material visual original, anotar o aspecto desejado para nova exploração e se houve interesse declarado em examiná-lo mais."
+    },
+    {
+      "id": "hirs180-interesse-social-com-expressao-positiva",
+      "kind": "indicador",
+      "label": "Expressão positiva e interesse de continuar uma interação",
+      "definition": "Dois elementos declarados na mesma cena, uma expressão afetiva positiva e disposição para prolongar a conversa ou atividade conjunta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Em uma interação fictícia, registrar a expressão indicada e se houve intenção explícita de permanecer na interação."
+    },
+    {
+      "id": "hirs180-questao-de-raciocinio-escolhida-para-explorar",
+      "kind": "indicador",
+      "label": "Questão escolhida para explorar uma explicação",
+      "definition": "Escolha explícita de uma dúvida conceitual e de um caminho possível para investigar sua explicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Registrar qual pergunta sobre uma ideia a pessoa preferiu explorar e que raciocínio ou fonte pretende usar."
+    },
+    {
+      "id": "hirs180-contraste-de-reacao-afetiva-entre-fases",
+      "kind": "indicador",
+      "label": "Contraste de reações afetivas relatadas entre fases de uma ocasião",
+      "definition": "Registro separado da reação afetiva atribuída a dois instantes e da situação descrita em cada instante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bfas"
+      ],
+      "operationalization": "Usar um episódio inventado leve, nomear a reação indicada em cada fase e declarar o que mudou no cenário, com opção de incerteza."
+    },
+    {
+      "id": "hirs180-oportunidade-e-primeiro-passo-do-plano",
+      "kind": "indicador",
+      "label": "Oportunidade prevista e primeiro passo de um plano",
+      "definition": "Correspondência explícita entre uma situação que poderá ocorrer e uma primeira ação planejada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ],
+      "operationalization": "Escrever uma condição de início e um primeiro passo observável de um plano fictício, prevendo como indicar oportunidade que não surgiu."
+    },
+    {
+      "id": "hirs180-finalidade-de-regular-afeto-em-contato",
+      "kind": "indicador",
+      "label": "Finalidade emocional explicitada ao planejar contato",
+      "definition": "Propósito de modificar ou manter uma experiência afetiva ao considerar uma forma de contato social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Num cenário fictício, indicar que finalidade afetiva foi declarada ao considerar um encontro e guardar avaliação do efeito em campo separado se existir."
+    },
+    {
+      "id": "hirs180-meta-informativa-diante-de-tempo-limitado",
+      "kind": "indicador",
+      "label": "Meta informativa priorizada em horizonte declarado",
+      "definition": "Prioridade atribuída à obtenção de informação ao comparar alternativas sociais sob uma condição de tempo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Em cenário opcional com tempo explicitado, registrar se a pessoa fictícia prioriza aprender algo e qual informação pretende obter com o encontro."
+    },
+    {
+      "id": "hirs180-meta-de-significado-diante-de-tempo-limitado",
+      "kind": "indicador",
+      "label": "Meta de significado afetivo priorizada em horizonte declarado",
+      "definition": "Prioridade atribuída ao sentido afetivo esperado de uma interação quando o tempo disponível é explicitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ],
+      "operationalization": "Em cenário fictício, indicar qual encontro foi priorizado pelo significado afetivo e qual razão sustenta essa prioridade, se expressa."
+    },
+    {
+      "id": "hirs180-partes-executadas-de-atividade-de-preparacao",
+      "kind": "indicador",
+      "label": "Participação em partes de uma atividade preparatória",
+      "definition": "Registro de componentes de uma atividade de preparação ocupacional efetivamente realizados com os apoios declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ],
+      "operationalization": "Em uma atividade fictícia de preparação, anotar a etapa disponível, a parte feita e os apoios ou barreiras descritos."
+    },
+    {
+      "id": "hirs180-acao-registrada-em-colaboracao-sem-remuneracao",
+      "kind": "indicador",
+      "label": "Ação descrita em colaboração não remunerada",
+      "definition": "Participação registrada em uma tarefa de trabalho sem pagamento, acompanhada das condições de acesso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ],
+      "operationalization": "Num cenário inventado de colaboração, registrar a ação realizada e a condição que a facilitou ou dificultou, sem nomes."
+    },
+    {
+      "id": "hirs180-reconhecimento-por-relacao-de-significado",
+      "kind": "indicador",
+      "label": "Escolhas com e sem pista de significado em material equiparado",
+      "definition": "Contagens de respostas por condição em uma tarefa que apresenta pistas semanticamente relacionadas e pistas comparáveis sem essa relação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Num desenho original previamente especificado, separar escolhas e omissões sob pistas associadas ao significado e sob pistas comparáveis, registrando regra e ordem."
+    },
+    {
+      "id": "hirs180-resposta-apos-pareamento-e-controle",
+      "kind": "indicador",
+      "label": "Escolhas após pista previamente pareada e após pista de controle",
+      "definition": "Contagem de escolhas por condição após pareamento controlado, com pistas equiparadas sem pareamento prévio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Num desenho original com símbolos ou palavras próprios, registrar a história de exposição e as escolhas após pistas pareadas ou de controle."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs180-preocupacao-expressa-com-situacao-de-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-simpatia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-forma-delicada-de-manifestar-afeto",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-ternura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-forma-afavel-em-uma-coordenacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-ii-trato-agradavel",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-baixa-agitacao-declarada-em-momento",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-tranquilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-capacidade-atribuida-e-exigencia-de-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-competencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-intencao-de-variar-um-arranjo-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-criatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-resposta-exploratoria-a-representacao-sensorial",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-abertura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-interesse-social-com-expressao-positiva",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-entusiasmo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-questao-de-raciocinio-escolhida-para-explorar",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-intelecto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-contraste-de-reacao-afetiva-entre-fases",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-volatilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-oportunidade-e-primeiro-passo-do-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-plano-para-iniciar-na-ocasiao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-finalidade-de-regular-afeto-em-contato",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-finalidade-social-regulacao-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-meta-informativa-diante-de-tempo-limitado",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-meta-conhecimento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-meta-de-significado-diante-de-tempo-limitado",
+        "version": 1
+      },
+      "to": {
+        "id": "lang-carstensen-meta-significado-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "lang-carstensen-horizonte-metas-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-partes-executadas-de-atividade-de-preparacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d840",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-acao-registrada-em-colaboracao-sem-remuneracao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d855",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-capitulo-d8"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-reconhecimento-por-relacao-de-significado",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-5521a51034353",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs180-resposta-apos-pareamento-e-controle",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-5521a5f310604",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    }
+  ],
+  "sources": []
+}

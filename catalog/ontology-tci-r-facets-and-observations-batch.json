@@ -1,0 +1,1154 @@
+{
+  "base_release": "0.146.0",
+  "release": "0.147.0",
+  "nodes": [
+    {
+      "id": "tci-r-ns1",
+      "kind": "faceta",
+      "label": "Excitabilidade exploratória no TCI-R",
+      "definition": "Tendência proposta a se envolver com situações novas em função do interesse ou da ativação associada à descoberta. A nomenclatura subescalar vem da edição revisada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ns2",
+      "kind": "faceta",
+      "label": "Impulsividade na busca de novidade no TCI-R",
+      "definition": "Tendência proposta a responder ou escolher rapidamente diante de uma opção atrativa, com menor deliberação prévia no recorte do TCI-R.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ns3",
+      "kind": "faceta",
+      "label": "Extravagância na busca de novidade no TCI-R",
+      "definition": "Tendência proposta a liberar o uso de recursos em escolhas atrativas, situada na família de busca de novidade da edição revisada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ns4",
+      "kind": "faceta",
+      "label": "Desordem na busca de novidade no TCI-R",
+      "definition": "Preferência proposta por menor estruturação das rotinas ou da ação diante de exigências de organização, no recorte da busca de novidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ha1",
+      "kind": "faceta",
+      "label": "Preocupação antecipatória no TCI-R",
+      "definition": "Preocupação voltada à possibilidade de um resultado desfavorável antes de uma ocasião que ainda está por ocorrer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ha2",
+      "kind": "faceta",
+      "label": "Receio diante da incerteza no TCI-R",
+      "definition": "Propensão proposta a reagir com reserva ou preocupação quando condições relevantes de uma situação permanecem desconhecidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ha3",
+      "kind": "faceta",
+      "label": "Reserva diante de pessoas desconhecidas no TCI-R",
+      "definition": "Tendência proposta a se retrair ou hesitar diante de pessoas ainda pouco familiares no contexto da interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ha4",
+      "kind": "faceta",
+      "label": "Fatigabilidade no TCI-R",
+      "definition": "Propensão proposta a sentir redução de energia ou cansaço durante ou depois de demandas, no domínio de evitação de dano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-rd1",
+      "kind": "faceta",
+      "label": "Sentimentalidade no TCI-R",
+      "definition": "Sensibilidade afetiva proposta em resposta a acontecimentos interpessoais relevantes ou a expressões afetivas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-rd2",
+      "kind": "faceta",
+      "label": "Abertura à proximidade afetiva no TCI-R",
+      "definition": "Disposição proposta a se mostrar receptivo à troca afetiva e à aproximação interpessoal em determinadas relações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-rd3",
+      "kind": "faceta",
+      "label": "Vinculação afetiva no TCI-R",
+      "definition": "Tendência proposta a formar ou conservar vínculos afetivos, cuja interpretação depende do tipo e da história da relação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-rd4",
+      "kind": "faceta",
+      "label": "Dependência interpessoal no TCI-R",
+      "definition": "Tendência proposta a dar peso à disponibilidade ou aprovação de outras pessoas no modo de orientar escolhas e relações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ps1",
+      "kind": "faceta",
+      "label": "Disposição a iniciar o esforço no TCI-R",
+      "definition": "Faceta proposta de prontidão para começar e assumir esforço em direção a um objetivo ou atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ps2",
+      "kind": "faceta",
+      "label": "Manutenção do trabalho diante de obstáculos no TCI-R",
+      "definition": "Faceta proposta de continuar se empenhando após atraso, dificuldade ou frustração no trabalho de atingir um objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ps3",
+      "kind": "faceta",
+      "label": "Ambição no TCI-R",
+      "definition": "Orientação proposta a objetivos que exigem desempenho ou dedicação além do ponto de partida, dentro da família de persistência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-ps4",
+      "kind": "faceta",
+      "label": "Padrões exigentes para o próprio desempenho no TCI-R",
+      "definition": "Tendência proposta a insistir na qualidade ou correção de uma execução segundo padrões próprios elevados, no domínio de persistência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-sd1",
+      "kind": "faceta",
+      "label": "Responsabilidade no TCI-R",
+      "definition": "Disposição proposta a reconhecer a própria participação em escolhas e consequências, no recorte da autodireção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-sd2",
+      "kind": "faceta",
+      "label": "Orientação por finalidade no TCI-R",
+      "definition": "Disposição proposta a orientar escolhas por propósitos assumidos e a reconhecer sua continuidade entre situações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-sd3",
+      "kind": "faceta",
+      "label": "Recursos próprios para agir no TCI-R",
+      "definition": "Faceta proposta de encontrar e mobilizar meios para enfrentar dificuldades ou alcançar objetivos escolhidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-sd4",
+      "kind": "faceta",
+      "label": "Autoaceitação no TCI-R",
+      "definition": "Conjunto proposto de atitudes de acolhimento em relação à própria condição e aos limites percebidos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-sd5",
+      "kind": "faceta",
+      "label": "Hábitos alinhados a objetivos próprios no TCI-R",
+      "definition": "Faceta proposta de organizar hábitos e condutas de modo coerente com objetivos que a pessoa assumiu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-co1",
+      "kind": "faceta",
+      "label": "Aceitação social no TCI-R",
+      "definition": "Disposição proposta a conviver com outras pessoas reconhecendo diferenças de características e perspectivas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-co2",
+      "kind": "faceta",
+      "label": "Empatia no TCI-R",
+      "definition": "Tendência proposta a considerar a experiência ou o ponto de vista de outra pessoa, dentro do domínio de cooperatividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-co3",
+      "kind": "faceta",
+      "label": "Disposição a prestar ajuda no TCI-R",
+      "definition": "Propensão proposta a oferecer auxílio a alguém diante de uma necessidade percebida na interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-co4",
+      "kind": "faceta",
+      "label": "Compaixão no TCI-R",
+      "definition": "Tendência proposta a responder à dificuldade alheia com consideração, situada na família de cooperatividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-co5",
+      "kind": "faceta",
+      "label": "Consciência moral na cooperatividade do TCI-R",
+      "definition": "Faceta proposta de orientar o trato com outras pessoas por princípios reconhecidos como relevantes na relação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-st1",
+      "kind": "faceta",
+      "label": "Menor foco em si durante a experiência no TCI-R",
+      "definition": "Faceta proposta de experiências de absorção em que a atenção ao próprio eu fica em segundo plano, na família de autotranscendência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-st2",
+      "kind": "faceta",
+      "label": "Identificação transpessoal no TCI-R",
+      "definition": "Faceta proposta de reconhecer conexão ou pertencimento para além da experiência estritamente individual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "tci-r-st3",
+      "kind": "faceta",
+      "label": "Aceitação espiritual no TCI-R",
+      "definition": "Faceta proposta de abertura a interpretações espirituais ou transcendentes da experiência, conforme o significado atribuído pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "id": "hirs147-opcao-nova-explorada-em-uma-ocasiao",
+      "kind": "indicador",
+      "label": "Opção nova explorada numa ocasião",
+      "definition": "Registrar que alternativa era nova para a pessoa, se a examinou e o que disse ter motivado ou limitado a exploração.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar que alternativa era nova para a pessoa, se a examinou e o que disse ter motivado ou limitado a exploração."
+    },
+    {
+      "id": "hirs147-unidades-usadas-frente-a-limite-planejado",
+      "kind": "indicador",
+      "label": "Unidades usadas frente a um limite planejado",
+      "definition": "Em cenário original com recursos fictícios, registrar limite escolhido, unidades alocadas e condição em que a pessoa decidiu parar ou ampliar a alocação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Em cenário original com recursos fictícios, registrar limite escolhido, unidades alocadas e condição em que a pessoa decidiu parar ou ampliar a alocação."
+    },
+    {
+      "id": "hirs147-informacao-incerta-e-proximo-passo",
+      "kind": "indicador",
+      "label": "Informação incerta e próximo passo escolhido",
+      "definition": "Identificar qual informação permanecia ausente, qual preocupação a pessoa declarou e se decidiu investigar, prosseguir ou adiar um passo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Identificar qual informação permanecia ausente, qual preocupação a pessoa declarou e se decidiu investigar, prosseguir ou adiar um passo."
+    },
+    {
+      "id": "hirs147-contato-com-pessoa-pouco-familiar",
+      "kind": "indicador",
+      "label": "Contato relatado com pessoa pouco familiar",
+      "definition": "Registrar o grau geral de familiaridade declarado, uma ação de aproximação ou espera e a condição em que ocorreu, sem identificar quem participou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar o grau geral de familiaridade declarado, uma ação de aproximação ou espera e a condição em que ocorreu, sem identificar quem participou."
+    },
+    {
+      "id": "hirs147-fadiga-declarada-ao-longo-de-atividade-comum",
+      "kind": "indicador",
+      "label": "Fadiga declarada durante atividade comum",
+      "definition": "Descrever em termos próprios o cansaço no começo e em uma passagem posterior de atividade já realizada, registrando interrupção, duração aproximada ou informação ausente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Descrever em termos próprios o cansaço no começo e em uma passagem posterior de atividade já realizada, registrando interrupção, duração aproximada ou informação ausente."
+    },
+    {
+      "id": "hirs147-disposicao-de-partilhar-em-contexto-declarado",
+      "kind": "indicador",
+      "label": "Disposição relatada de partilhar algo numa relação",
+      "definition": "Registrar se havia vontade de partilhar uma reação ou ideia, em que tipo de relação e se o ato de partilhar chegou a ocorrer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar se havia vontade de partilhar uma reação ou ideia, em que tipo de relação e se o ato de partilhar chegou a ocorrer."
+    },
+    {
+      "id": "hirs147-retorno-alheio-esperado-antes-da-escolha",
+      "kind": "indicador",
+      "label": "Retorno de outra pessoa esperado antes da escolha",
+      "definition": "Distinguir informação, aprovação e ajuda esperadas antes de uma escolha e registrar se a pessoa relata ter decidido antes ou depois de obter o retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Distinguir informação, aprovação e ajuda esperadas antes de uma escolha e registrar se a pessoa relata ter decidido antes ou depois de obter o retorno."
+    },
+    {
+      "id": "hirs147-passo-executado-apos-obstaculo-declarado",
+      "kind": "indicador",
+      "label": "Passo executado após obstáculo declarado",
+      "definition": "Descrever o obstáculo, a primeira ação após sua ocorrência e se o trabalho continuou, foi modificado, pausado ou terminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Descrever o obstáculo, a primeira ação após sua ocorrência e se o trabalho continuou, foi modificado, pausado ou terminado."
+    },
+    {
+      "id": "hirs147-finalidades-nomeadas-em-situacoes-distintas",
+      "kind": "indicador",
+      "label": "Finalidades declaradas em situações diferentes",
+      "definition": "Registrar o propósito nomeado em duas escolhas situadas, a relação percebida entre eles e em qual momento cada um foi formulado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar o propósito nomeado em duas escolhas situadas, a relação percebida entre eles e em qual momento cada um foi formulado."
+    },
+    {
+      "id": "hirs147-meio-encontrado-depois-de-um-entrave",
+      "kind": "indicador",
+      "label": "Meio encontrado para lidar com um entrave",
+      "definition": "Registrar a condição que impedia um passo, o recurso encontrado ou proposto e se foi possível usá-lo naquela circunstância.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar a condição que impedia um passo, o recurso encontrado ou proposto e se foi possível usá-lo naquela circunstância."
+    },
+    {
+      "id": "hirs147-perspectiva-diferente-reconhecida-em-interacao",
+      "kind": "indicador",
+      "label": "Reconhecimento relatado de perspectiva diferente",
+      "definition": "Registrar qual perspectiva diferente a pessoa conseguiu considerar numa interação e qual parte do relato corresponde a observação ou atribuição própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar qual perspectiva diferente a pessoa conseguiu considerar numa interação e qual parte do relato corresponde a observação ou atribuição própria."
+    },
+    {
+      "id": "hirs147-ajuda-oferecida-e-destino-da-oferta",
+      "kind": "indicador",
+      "label": "Ajuda oferecida e destino da oferta",
+      "definition": "Registrar uma necessidade percebida, a forma geral de auxílio oferecido e se houve aceitação, recusa ou desfecho desconhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ],
+      "operationalization": "Registrar uma necessidade percebida, a forma geral de auxílio oferecido e se houve aceitação, recusa ou desfecho desconhecido."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "tci-r-ns1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-novidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ns2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-novidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ns3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-novidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ns4",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-novidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ha1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ha1",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-medo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ha2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ha3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ha4",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-rd1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dependencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-rd2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dependencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-rd3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dependencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-rd4",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dependencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ps1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-persistencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ps2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-persistencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ps2",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-perseveranca",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015",
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ps3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-persistencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-ps4",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-persistencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-sd1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-autodirecao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-sd2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-autodirecao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-sd3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-autodirecao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-sd4",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-autodirecao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-sd4",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-autoaceitacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015",
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-sd5",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-autodirecao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-co1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-cooperacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-co2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-cooperacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-co2",
+        "version": 1
+      },
+      "to": {
+        "id": "sses-empatia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015",
+        "ocde-sses-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-co3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-cooperacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-co4",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-cooperacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-co5",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-cooperacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-st1",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-transcendencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-st2",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-transcendencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "tci-r-st3",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-transcendencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-opcao-nova-explorada-em-uma-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ns1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-unidades-usadas-frente-a-limite-planejado",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ns3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-informacao-incerta-e-proximo-passo",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ha2",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-contato-com-pessoa-pouco-familiar",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ha3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-fadiga-declarada-ao-longo-de-atividade-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ha4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-disposicao-de-partilhar-em-contexto-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-rd2",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-retorno-alheio-esperado-antes-da-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-rd4",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-passo-executado-apos-obstaculo-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ps2",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-finalidades-nomeadas-em-situacoes-distintas",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-sd2",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-meio-encontrado-depois-de-um-entrave",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-sd3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-perspectiva-diferente-reconhecida-em-interacao",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-co1",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs147-ajuda-oferecida-e-destino-da-oferta",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-co3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "gutierrez-zotes-tci-r-2015",
+      "citation": "Gutiérrez-Zotes et al. (2015). The revised Temperament and Character Inventory: normative data by sex and age from a Spanish normal randomized sample. PeerJ 3:e1481. DOI 10.7717/peerj.1481. Identificação por código da Tabela 1 do TCI-R. Artigo CC BY 4.0. SHA-256 do XML de PMC4690388 9f4698fdb223544439ce264d9424faf34810209cb7c3c2bf1e47d495542224d7. Recorte descritivo em português com redação própria.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4690388/#table-1",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

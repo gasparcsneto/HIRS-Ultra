@@ -1,0 +1,1218 @@
+{
+  "base_release": "0.128.0",
+  "release": "0.129.0",
+  "nodes": [
+    {
+      "id": "sapa-spi27-compaixao",
+      "kind": "faceta",
+      "label": "Compaixão autodescrita no SPI-27",
+      "definition": "Descrição de sensibilidade à dificuldade de outras pessoas e de preocupação com elas, no contexto da faceta autorrelatada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-irritabilidade",
+      "kind": "faceta",
+      "label": "Irritabilidade autodescrita no SPI-27",
+      "definition": "Descrição da facilidade com que a pessoa relata irritação em situações comuns.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-sociabilidade",
+      "kind": "faceta",
+      "label": "Sociabilidade autorrelatada no SPI-27",
+      "definition": "Descrição de buscar ou apreciar ocasiões de contato social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-bem-estar",
+      "kind": "faceta",
+      "label": "Bem-estar autodescrito no SPI-27",
+      "definition": "Descrição ampla de sentir-se bem e de apreciações favoráveis da própria experiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-ansiedade",
+      "kind": "faceta",
+      "label": "Ansiedade autodescrita no SPI-27",
+      "definition": "Referência autorrelatada a apreensão ou preocupação em situações descritas pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-honestidade",
+      "kind": "faceta",
+      "label": "Honestidade autodescrita no SPI-27",
+      "definition": "Referência a condutas de veracidade e transparência na descrição que a pessoa produz de si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-diligencia",
+      "kind": "faceta",
+      "label": "Diligência autorrelatada no SPI-27",
+      "definition": "Descrição de empenho e aplicação na execução de atividades ou compromissos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-intelecto",
+      "kind": "faceta",
+      "label": "Interesse por atividades intelectuais no SPI-27",
+      "definition": "Descrição do interesse e do envolvimento em pensar e lidar com ideias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-criatividade",
+      "kind": "faceta",
+      "label": "Criatividade autodescrita no SPI-27",
+      "definition": "Descrição da produção de ideias ou soluções consideradas novas pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-impulsividade",
+      "kind": "faceta",
+      "label": "Impulsividade autodescrita no SPI-27",
+      "definition": "Descrição de agir prontamente ou com pouca deliberação prévia em situações relatadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-ordem",
+      "kind": "faceta",
+      "label": "Ordem autorrelatada no SPI-27",
+      "definition": "Descrição de preferência ou prática de manter objetos e atividades em um arranjo ordenado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-autoritarismo",
+      "kind": "faceta",
+      "label": "Orientação autodescrita à autoridade no SPI-27",
+      "definition": "Descrição de posições e preferências relacionadas à autoridade e à aplicação de regras sociais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-confianca",
+      "kind": "faceta",
+      "label": "Confiança interpessoal autodescrita no SPI-27",
+      "definition": "Descrição da inclinação a confiar na sinceridade ou na conduta de outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-humor",
+      "kind": "faceta",
+      "label": "Humor autodescrito no SPI-27",
+      "definition": "Descrição de experiências e comportamentos relacionados à apreciação ou expressão de humor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-apreciacao-de-arte",
+      "kind": "faceta",
+      "label": "Apreciação de arte autodescrita no SPI-27",
+      "definition": "Interesse e apreciação referidos em relação a formas de expressão artística.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-introspeccao",
+      "kind": "faceta",
+      "label": "Introspecção autodescrita no SPI-27",
+      "definition": "Descrição de atenção ou exame voltado aos próprios pensamentos e vivências.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-perfeccionismo",
+      "kind": "faceta",
+      "label": "Perfeccionismo autorrelatado no SPI-27",
+      "definition": "Descrição da busca de padrões exigentes ou da preocupação com desvios em relação a esses padrões.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-autocontrole",
+      "kind": "faceta",
+      "label": "Autocontrole autodescrito no SPI-27",
+      "definition": "Descrição da regulação da própria resposta ou da manutenção de um limite escolhido em situações que oferecem alternativas concorrentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-ritmo-tranquilo",
+      "kind": "faceta",
+      "label": "Preferência autorrelatada por ritmo pouco apressado no SPI-27",
+      "definition": "Descrição de preferir um ritmo de vida ou de atividade mais tranquilo e pouco apressado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-estabilidade-emocional",
+      "kind": "faceta",
+      "label": "Estabilidade emocional autodescrita no SPI-27",
+      "definition": "Descrição da estabilidade das experiências afetivas diante de situações e mudanças relatadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-spi27-orientacao-conservadora",
+      "kind": "faceta",
+      "label": "Orientação conservadora autorrelatada no SPI-27",
+      "definition": "Referente de posições autorrelatadas em contextos cívicos, culturais e religiosos na taxonomia empírica. Os contextos não são tratados como equivalentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "hirs129-apoio-considerado-apos-dificuldade-mencionada",
+      "kind": "indicador",
+      "label": "Apoio considerado após uma dificuldade mencionada",
+      "definition": "Em cena fictícia, separar a dificuldade relatada, a preocupação declarada e uma ação de apoio que a pessoa consideraria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Em cena fictícia, separar a dificuldade relatada, a preocupação declarada e uma ação de apoio que a pessoa consideraria."
+    },
+    {
+      "id": "hirs129-irritacao-referida-e-perturbacao-delimitada",
+      "kind": "indicador",
+      "label": "Irritação referida e perturbação delimitada",
+      "definition": "Registrar a categoria de irritação, se a pessoa a declara, uma perturbação cotidiana e o momento em que a categoria foi indicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar a categoria de irritação, se a pessoa a declara, uma perturbação cotidiana e o momento em que a categoria foi indicada."
+    },
+    {
+      "id": "hirs129-escolha-de-iniciar-contato-em-ocasiao",
+      "kind": "indicador",
+      "label": "Escolha de iniciar contato em uma ocasião",
+      "definition": "Separar a oportunidade de iniciar uma conversa de baixo risco, a escolha de iniciar ou aguardar e a finalidade declarada do contato.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Separar a oportunidade de iniciar uma conversa de baixo risco, a escolha de iniciar ou aguardar e a finalidade declarada do contato."
+    },
+    {
+      "id": "hirs129-condicao-favoravel-e-apreciacao-ampla-declaradas",
+      "kind": "indicador",
+      "label": "Condição favorável e apreciação ampla declaradas",
+      "definition": "Registrar uma condição cotidiana considerada favorável e a apreciação que a pessoa declara naquele período, deixando a apreciação geral em aberto se preferir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar uma condição cotidiana considerada favorável e a apreciação que a pessoa declara naquele período, deixando a apreciação geral em aberto se preferir."
+    },
+    {
+      "id": "hirs129-preocupacao-referida-e-desfecho-que-permanece-incerto",
+      "kind": "indicador",
+      "label": "Preocupação referida e desfecho que permanece incerto",
+      "definition": "Em situação fictícia de baixo risco ou episódio voluntário, separar preocupação declarada, desfecho antecipado e informação sobre a incerteza.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Em situação fictícia de baixo risco ou episódio voluntário, separar preocupação declarada, desfecho antecipado e informação sobre a incerteza."
+    },
+    {
+      "id": "hirs129-dado-comunicado-e-conhecimento-disponivel-na-ocasiao",
+      "kind": "indicador",
+      "label": "Dado comunicado e conhecimento disponível na ocasião",
+      "definition": "Em uma vinheta neutra, registrar o que a personagem sabia antes de comunicar um dado, o que comunicou e se parte da informação era incerta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Em uma vinheta neutra, registrar o que a personagem sabia antes de comunicar um dado, o que comunicou e se parte da informação era incerta."
+    },
+    {
+      "id": "hirs129-etapas-previstas-e-realizadas-em-compromisso",
+      "kind": "indicador",
+      "label": "Etapas previstas e realizadas em um compromisso",
+      "definition": "Registrar etapas de um compromisso voluntário, o que foi realizado e o tipo de impedimento encontrado, se houver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar etapas de um compromisso voluntário, o que foi realizado e o tipo de impedimento encontrado, se houver."
+    },
+    {
+      "id": "hirs129-escolha-de-explorar-uma-ideia-e-justificativa",
+      "kind": "indicador",
+      "label": "Escolha de explorar uma ideia e justificativa declarada",
+      "definition": "Registrar uma ideia que a pessoa escolheu explorar em uma oportunidade concreta, distinguindo interesse, ação e finalidade declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar uma ideia que a pessoa escolheu explorar em uma oportunidade concreta, distinguindo interesse, ação e finalidade declarada."
+    },
+    {
+      "id": "hirs129-alternativa-produzida-e-criterio-local-de-novidade",
+      "kind": "indicador",
+      "label": "Alternativa produzida e referência local de novidade",
+      "definition": "Registrar uma alternativa criada para uma situação autoral, a referência usada para considerá-la nova e a disponibilidade de outras opções.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar uma alternativa criada para uma situação autoral, a referência usada para considerá-la nova e a disponibilidade de outras opções."
+    },
+    {
+      "id": "hirs129-ordem-entre-acao-e-consideracao-de-alternativas",
+      "kind": "indicador",
+      "label": "Ordem relatada entre ação e consideração de alternativas",
+      "definition": "Em decisão cotidiana de baixo risco, separar a primeira ação, o momento em que alternativas foram consideradas e o que ficou indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Em decisão cotidiana de baixo risco, separar a primeira ação, o momento em que alternativas foram consideradas e o que ficou indeterminado."
+    },
+    {
+      "id": "hirs129-regra-de-ordenacao-e-arranjo-inicial",
+      "kind": "indicador",
+      "label": "Regra declarada de ordenação em arranjo próprio",
+      "definition": "Descrever uma regra usada para ordenar materiais em uma situação voluntária e indicar em que momento essa regra foi aplicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Descrever uma regra usada para ordenar materiais em uma situação voluntária e indicar em que momento essa regra foi aplicada."
+    },
+    {
+      "id": "hirs129-criterio-para-confiar-e-verificacao-disponivel",
+      "kind": "indicador",
+      "label": "Critério declarado para confiar e verificação disponível",
+      "definition": "Em uma narrativa fictícia, indicar qual informação sobre a conduta da personagem favoreceu confiar nela e que verificação ainda faria falta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Em uma narrativa fictícia, indicar qual informação sobre a conduta da personagem favoreceu confiar nela e que verificação ainda faria falta."
+    },
+    {
+      "id": "hirs129-ato-humoristico-referido-e-finalidade-declarada",
+      "kind": "indicador",
+      "label": "Ato de humor referido e finalidade declarada",
+      "definition": "Registrar a ocorrência de uma forma de humor em uma interação própria ou fictícia e a finalidade que a pessoa declara ter considerado, sem reproduzir falas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar a ocorrência de uma forma de humor em uma interação própria ou fictícia e a finalidade que a pessoa declara ter considerado, sem reproduzir falas."
+    },
+    {
+      "id": "hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse",
+      "kind": "indicador",
+      "label": "Opção artística escolhida e motivo de interesse",
+      "definition": "Registrar qual tipo de expressão artística a pessoa escolheu explorar quando havia alternativas e seu motivo, sem reproduzir obras.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar qual tipo de expressão artística a pessoa escolheu explorar quando havia alternativas e seu motivo, sem reproduzir obras."
+    },
+    {
+      "id": "hirs129-momento-de-reflexao-e-alvo-interno-declarado",
+      "kind": "indicador",
+      "label": "Momento de reflexão e alvo interno em categoria geral",
+      "definition": "Registrar se a pessoa voltou a atenção a pensamento ou vivência interna e o tipo geral de foco, preservando seu conteúdo privado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar se a pessoa voltou a atenção a pensamento ou vivência interna e o tipo geral de foco, preservando seu conteúdo privado."
+    },
+    {
+      "id": "hirs129-criterio-mais-exigente-e-requisito-independente",
+      "kind": "indicador",
+      "label": "Critério escolhido e requisito informado da tarefa",
+      "definition": "Separar o requisito de uma tarefa, um critério adicional que a pessoa escolheu e como considerou diferenças entre os dois.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Separar o requisito de uma tarefa, um critério adicional que a pessoa escolheu e como considerou diferenças entre os dois."
+    },
+    {
+      "id": "hirs129-limite-escolhido-e-resposta-diante-de-alternativa",
+      "kind": "indicador",
+      "label": "Limite escolhido e resposta sob alternativa concorrente",
+      "definition": "Registrar limite escolhido antes de uma situação de baixo risco, alternativa que surgiu e resposta que a pessoa descreve depois.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar limite escolhido antes de uma situação de baixo risco, alternativa que surgiu e resposta que a pessoa descreve depois."
+    },
+    {
+      "id": "hirs129-ritmo-declarado-e-pressao-externa-referida",
+      "kind": "indicador",
+      "label": "Ritmo escolhido e pressão externa referida",
+      "definition": "Registrar que ritmo a pessoa preferiu para uma etapa habitual e se esse ritmo era compatível com as condições de tempo apresentadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar que ritmo a pessoa preferiu para uma etapa habitual e se esse ritmo era compatível com as condições de tempo apresentadas."
+    },
+    {
+      "id": "hirs129-categorias-afetivas-referidas-em-dois-momentos",
+      "kind": "indicador",
+      "label": "Categorias afetivas referidas em dois momentos descritos",
+      "definition": "Registrar categorias que a pessoa declara antes e depois de uma mudança cotidiana de baixo risco, preservando contexto, intervalos e dados ausentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Registrar categorias que a pessoa declara antes e depois de uma mudança cotidiana de baixo risco, preservando contexto, intervalos e dados ausentes."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "sapa-spi27-compaixao",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-irritabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-i-sociabilidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-bem-estar",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-bem-estar",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbe-bem-estar-psicologico",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "nih-toolbox-emotion-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-ansiedade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-honestidade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-conscienciosidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-intelecto",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-criatividade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-criatividade",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-criatividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-impulsividade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-ordem",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-ordem",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-ordem",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-autoritarismo",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-humor",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-apreciacao-de-arte",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-introspeccao",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-introspeccao",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-v-introspeccao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-perfeccionismo",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-perfeccionismo",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-perfeccionismo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-autocontrole",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-autocontrole",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-controle-impulso",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-ritmo-tranquilo",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-estabilidade-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-estabilidade-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iv-estabilidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1",
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-spi27-orientacao-conservadora",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-apoio-considerado-apos-dificuldade-mencionada",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-compaixao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-irritacao-referida-e-perturbacao-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-irritabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-escolha-de-iniciar-contato-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-sociabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-condicao-favoravel-e-apreciacao-ampla-declaradas",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-bem-estar",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-preocupacao-referida-e-desfecho-que-permanece-incerto",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-ansiedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-dado-comunicado-e-conhecimento-disponivel-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-honestidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-etapas-previstas-e-realizadas-em-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-diligencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-escolha-de-explorar-uma-ideia-e-justificativa",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-intelecto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-alternativa-produzida-e-criterio-local-de-novidade",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-criatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-ordem-entre-acao-e-consideracao-de-alternativas",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-impulsividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-regra-de-ordenacao-e-arranjo-inicial",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-ordem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-criterio-para-confiar-e-verificacao-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-confianca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-ato-humoristico-referido-e-finalidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-humor",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-opcao-de-expressao-artistica-e-motivo-de-interesse",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-apreciacao-de-arte",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-momento-de-reflexao-e-alvo-interno-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-introspeccao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-criterio-mais-exigente-e-requisito-independente",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-perfeccionismo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-limite-escolhido-e-resposta-diante-de-alternativa",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-autocontrole",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-ritmo-declarado-e-pressao-externa-referida",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-ritmo-tranquilo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs129-categorias-afetivas-referidas-em-dois-momentos",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-spi27-estabilidade-emocional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    }
+  ],
+  "sources": []
+}

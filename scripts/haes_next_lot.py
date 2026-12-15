@@ -3,7 +3,9 @@
 
 import argparse
 from contextlib import closing
+from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -17,18 +19,23 @@ else:
 def next_lot(source, *, ordinal=1, clock=None):
     if not (source / "supervisor.sqlite3").is_file():
         raise haes.Blocked("Informe um estado existente do HAES.")
-    target = source.with_name(source.name + ".proximo")
     with closing(haes.Supervisor(source, clock=clock).db) as database:
-        return _handoff(source, target, database, ordinal, clock or haes.session_clock())
+        return _handoff(source, database, ordinal, clock or haes.session_clock())
 
 
-def _handoff(source, target, database, ordinal, clock):
+def _handoff(source, database, ordinal, clock):
     # Serialize rotation against claims and concurrent rotations of the same lot.
     with database:
         database.execute("BEGIN IMMEDIATE")
         marker = source / "origem-lote.json"
         previous = json.loads(marker.read_text(encoding="utf-8")) if marker.exists() else {}
         index = previous.get("lote", ordinal)
+        name = source.name + ".proximo"
+        name_limit = os.pathconf(source.parent, "PC_NAME_MAX")
+        if 0 < name_limit < len(os.fsencode(name)):
+            fingerprint = sha256(os.fsencode(source.name)).hexdigest()[:16]
+            name = f"haes-lote{index + 1}-{fingerprint}"
+        target = source.with_name(name)
         if target.exists():
             with closing(haes.private_connection(target)):
                 origin = json.loads((target / marker.name).read_text(encoding="utf-8"))

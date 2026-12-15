@@ -470,3 +470,32 @@ ficou na fronteira observada nos dez cenários em que foi
 ensaiada. Em nenhum deles atingiu simultaneamente os limiares
 de cobertura marginal, cobertura nas extremidades e conteúdo.
 Ao menos uma política atingiu os limiares em 4 dos 24 cenários.
+
+## Sensibilidade das caudas por semente de montagem
+
+Uma auditoria descritiva reaproveita as 74 montagens reservadas já
+avaliadas. O cálculo considera todas as montagens, antes de escolher
+qualquer uma pela cobertura marginal. Mantém as formas, respostas,
+sementes e limiares existentes. Para cada prior, a auditoria recompõe
+a cobertura marginal por eixo a partir das contagens dos três estratos
+e confere separadamente as quatro caudas dos dois eixos. O cálculo deixa
+a condição indeterminada se algum estrato estiver sem observações.
+
+| Semente | Prior | Montagens | Marginal de 90% nos dois eixos | 90% em cada cauda | Ambos |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 37 | Normal nominal | 37 | 0 | 0 | 0 |
+| 37 | Normal ampliada | 37 | 17 | 3 | 0 |
+| 37 | Student t3 | 37 | 2 | 1 | 0 |
+| 91 | Normal nominal | 37 | 18 | 0 | 0 |
+| 91 | Normal ampliada | 37 | 33 | 3 | 3 |
+| 91 | Student t3 | 37 | 25 | 1 | 1 |
+
+O menor grupo de cauda teve sete observações na semente 37 e cinco
+na semente 91. Nas quatro combinações que cumpriram ambos os critérios,
+alterar uma única inclusão de cobertura em alguma cauda bastaria para
+falhar no diagnóstico. Essa perturbação é aritmética. As formas de
+comprimentos distintos reutilizam pessoas e respostas, de modo que
+os 74 resultados não são replicações independentes. O exame por semente
+preserva a evidência de cobertura insuficiente e a abstenção. CAT e
+MCAT permanecem bloqueados para avaliações pessoais.
+[Comparação reproduzível](../scripts/compare_atlas_research.py)

@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from scripts.sire_review import assess, store_batch, template
-from scripts.sire_search import API, ROOT, clean_doi, discover, group_records, load, record
+from scripts.sire_search import API, ROOT, clean_doi, discover, group_records, load, record, resolve
 
 
 class BibliographyPipeline(TestCase):
@@ -31,7 +31,10 @@ class BibliographyPipeline(TestCase):
         if url.startswith(API["openalex"] + "?"):
             return 200, {"results": [
                 {"display_name": "Estudo sintético", "doi": "https://doi.org/10.99999/teste",
-                 "id": "https://openalex.org/W0000", "type": "article"},
+                 "id": "https://openalex.org/W0000", "type": "article",
+                 "open_access": {"is_oa": True, "oa_status": "green"},
+                 "best_oa_location": {"version": "submittedVersion", "license": "cc-by",
+                                      "landing_page_url": "https://example.invalid/arquivo-restrito"}},
             ]}
         self.fail(f"Unexpected endpoint: {url}")
 
@@ -44,6 +47,25 @@ class BibliographyPipeline(TestCase):
         self.assertEqual(set(plans["plans"]), known)
         self.assertTrue(all(clean_doi(doi) for plan in plans["plans"].values() for doi in plan["doi"]))
 
+    def test_legacy_wiley_doi_resolves_with_path_encoding(self):
+        public_doi = "10.1002/1097-4679(199511)51:6<768::AID-JCLP2270510607>3.0.CO;2-1"
+        doi = clean_doi(public_doi)
+        self.assertEqual(doi, public_doi.lower())
+        self.assertIsNone(clean_doi("10.1002/registro<sem-formato-wiley>"))
+        seen = []
+
+        def lookup(url, method="GET"):
+            self.assertNotIn("<", url)
+            self.assertNotIn(">", url)
+            self.assertIn("%3C768%3A%3Aaid-", url)
+            seen.append(method)
+            return (302, None) if method == "HEAD" else (200, {"message": {"DOI": public_doi}})
+
+        resolved, _ = resolve(doi, lookup)
+        self.assertEqual(seen, ["HEAD", "GET"])
+        self.assertTrue(resolved["doi_correspondente_no_crossref"])
+        self.assertEqual(resolved["conteudo"], "pendente")
+
     def test_discovery_merges_doi_with_provenance_and_keeps_content_pending(self):
         entry = self.snapshot()["entries"][0]
         self.assertEqual(len(entry["references"]), 1)
@@ -53,6 +75,13 @@ class BibliographyPipeline(TestCase):
         self.assertEqual(entry["doi_checks"][0]["resolucao"], "rota_registrada")
         self.assertTrue(entry["doi_checks"][0]["doi_correspondente_no_crossref"])
         self.assertEqual(entry["doi_checks"][0]["conteudo"], "pendente")
+        acquisition = next(row for row in entry["references"][0]["origens"] if row["provider"] == "openalex")
+        self.assertEqual(acquisition["reported_access"], {
+            "open": True, "status": "green", "version": "submittedVersion",
+            "license_label": "cc-by", "landing_page": "https://example.invalid/arquivo-restrito",
+            "full_text_checked": False,
+        })
+        self.assertEqual(acquisition["article_licenses"], [])
 
     def test_conflicting_dois_are_not_merged_and_provider_failure_is_explicit(self):
         records = [record("crossref", "10.99999/a", "Título", None, "a", []),

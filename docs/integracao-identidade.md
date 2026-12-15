@@ -57,10 +57,11 @@ Os 100 registros do PR #12 permanecem intactos. A nova camada de descoberta
 traz sete candidatos adicionais do Open Test Archive e dois registros de
 versões brasileiras com fontes primárias. O inventário de 146 entradas
 inclui sobreposições, famílias, edições e 11 dossiês SIRE. Os dois novos
-dossiês cobrem a SCS-SF brasileira e a CFS brasileira, distinta do CFI.
-O portal da autora da SCS distingue a permissão para pesquisa dos
-demais usos. A aplicação HIRS permanece bloqueada enquanto direitos,
-edições, situação regulatória e finalidade estiverem em revisão.
+dossiês cobrem o recorte de 12 respostas da SCS brasileira e a CFS
+brasileira, distinta do CFI. A autora da SCS-SF publica permissão de uso
+da forma original e tradução sob condições. A redação brasileira, a
+administração em formato breve e a incorporação digital têm revisão
+própria. A aplicação HIRS permanece bloqueada.
 [Estudo brasileiro da SCS-SF](https://doi.org/10.34019/1982-1247.2022.v16.31549) · [Estudo brasileiro da CFS](https://doi.org/10.21500/20112084.7717) · [Direitos e condições da SCS](https://self-compassion.org/faqs-for-researchers/)
 
 `python3 scripts/skae.py prioritize --interest macro-12` abre a fila
@@ -85,6 +86,23 @@ e sessões concluídas. Narrativas, escores, itens e chaves ficam
 fora do dossiê. O proprietário pode exportar ou remover vínculos.
 A exclusão de um registro e a revogação de uma fonte DPE retiram
 seus vínculos.
+
+O Atlas e a proveniência dos relatórios identificam o significado da data
+de cada fonte. Para importações, entradas e sessões, a data corresponde
+à importação, gravação ou ao encerramento registrado em UTC. Para
+avaliações externas, corresponde à data declarada para a avaliação.
+O contrato histórico conserva `observed_at`. A ordem desse campo situa
+os registros na cronologia. A data em que um episódio retrospectivo
+ocorreu pode permanecer desconhecida.
+
+A perspectiva temporal aceita um intervalo inclusivo de datas junto
+com os filtros de método e contexto. O intervalo usa os dias disponíveis
+nas fontes e preserva a origem de cada data junto ao vínculo.
+
+Na cobertura local, uma linha de revisão histórica abre o histórico
+vinculado no dossiê atual. A pessoa pode consultar a definição da
+edição registrada no vínculo. As perspectivas científicas da edição
+atual conservam o recorte por revisão e consentimento.
 
 O HIIE permanece em abstenção de mensuração conjunta. O DCHIM
 continua restrito aos experimentos sintéticos. O ASIE pode usar a
@@ -134,6 +152,19 @@ A lista de lacunas representa ausência de vínculo na edição atual.
 Vínculos históricos continuam visíveis com a revisão correspondente.
 A escolha de uma característica abre o dossiê e o planejamento
 autorizado do ASIE. As contagens descrevem cobertura de registro.
+O planejamento pelo dossiê mostra separadamente vínculos vigentes,
+registros distintos, métodos e contextos informados. Se uma fonte
+estiver ligada à característica e a um indicador, suas duas ligações
+contribuem para a contagem de vínculos e a fonte aparece uma vez na
+contagem de registros. As direções contrária e inconclusiva descrevem
+vínculos. A independência e o ganho de informação individual permanecem
+indeterminados.
+
+No recorte integrativo, os registros do caderno mostram a distribuição
+por tipo de resultado, incluindo os roteiros descritivos e os
+experimentos originais. A contagem considera cada fonte vigente uma
+vez por método e tipo, mesmo quando ela sustenta mais de um vínculo.
+O resumo exibe totais, com a narrativa reservada ao caderno.
 
 ## Grafo científico no Atlas
 
@@ -163,3 +194,19 @@ instrumentais continuam bloqueadas. A contagem do ASIE considera
 a característica e seus indicadores diretamente ligados, com
 consentimento atual e revisão correspondente. O HMAA usa seus
 critérios próprios de reutilização, finalidade, contexto e prazo.
+
+Quando um registro sustenta mais de um vínculo no dossiê, a
+perspectiva integrativa apresenta as duas contagens. A concordância
+declarada inclui os contextos disponíveis e o número de registros
+sem contexto para a mesma revisão. Métodos e registros distintos
+podem compartilhar participante, ocasião ou instrumento. A
+independência permanece indeterminada.
+
+A busca de macrodomínios reaproveita o índice da edição carregada.
+O catálogo detalhado é materializado ao abrir a seção e mantém a
+seleção quando o filtro de macrodomínios muda. Em um ensaio Node
+24 do Atlas 0.122.0, com 3.061 linhas de revisão e 50 macrodomínios,
+sete consultas retornaram os mesmos identificadores. A mediana
+do cálculo isolado passou de 0,343 ms para 0,0011 ms por consulta
+com o índice pronto. O ensaio não inclui renderização, rede ou
+medições em dispositivo físico.

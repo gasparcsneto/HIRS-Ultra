@@ -1,0 +1,522 @@
+{
+  "base_release": "0.190.0",
+  "release": "0.191.0",
+  "nodes": [
+    {
+      "id": "hirs191-acao-narrada-e-registro-situado-da-execucao",
+      "kind": "indicador",
+      "label": "Ação narrada e registro situado da execução",
+      "definition": "Pareamento entre uma ação atribuída a si em narrativa e um registro local que documenta a execução ou sua ausência de confirmação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Escolher atividade leve. Preservar relato, registro datado da ação quando disponível e razão pela qual os dois documentos se referem ao mesmo episódio."
+    },
+    {
+      "id": "hirs191-reciprocidade-narrada-com-duas-acoes-identificadas",
+      "kind": "indicador",
+      "label": "Reciprocidade narrada com ações dos dois lados",
+      "definition": "Duas ações referidas, uma de cada lado da relação, ligadas pela pessoa a uma experiência situada de vínculo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Numa cena fictícia ou narrativa voluntária anonimizada, separar o que cada lado ofereceu, o que foi recebido e qual informação para cada ação está disponível."
+    },
+    {
+      "id": "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel",
+      "kind": "indicador",
+      "label": "Mudança de sentido favorável para desfavorável em relato",
+      "definition": "Mudança expressa na avaliação de um desfecho anterior favorável após elemento desagradável posterior, conforme declarado pelo narrador.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Em história fictícia de baixo impacto, registrar o episódio inicialmente favorável, o acontecimento posterior e se o narrador diz que o sentido do anterior mudou."
+    },
+    {
+      "id": "hirs191-sentido-revisto-com-fonte-nova-nomeada",
+      "kind": "indicador",
+      "label": "Sentido autobiográfico revisto com nova informação indicada",
+      "definition": "Revisão de uma interpretação autobiográfica em que a pessoa indica a informação usada no relato posterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ],
+      "operationalization": "Guardar interpretação inicial intacta, registrar a fonte da informação adicional quando indicada e guardar a versão posterior em separado."
+    },
+    {
+      "id": "hirs191-obrigacao-percebida-e-instrucao-vigente-conferida",
+      "kind": "indicador",
+      "label": "Dever percebido e instrução vigente conferida",
+      "definition": "Cotejo entre obrigação que a pessoa atribui à situação e instrução formal disponível para aquela ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Usar cenário fictício neutro. Identificar a instrução, seu momento de vigência e a parte do dever percebido que a pessoa sustenta com essa referência."
+    },
+    {
+      "id": "hirs191-obstaculo-percebido-e-fase-da-tarefa-afetada",
+      "kind": "indicador",
+      "label": "Etapa da tarefa atingida por obstáculo percebido",
+      "definition": "Relação declarada entre obstáculo localizado e etapa de uma atividade em que a opção de prosseguir mudou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Guardar etapa prevista, condição observada ou relatada e eventual alteração do plano. Separar previsão de obstáculo e registro da ocorrência."
+    },
+    {
+      "id": "hirs191-condicao-desagradavel-atribuida-e-curso-da-atividade",
+      "kind": "indicador",
+      "label": "Condição atribuída como desagradável e curso da atividade",
+      "definition": "Condição externa descrita como desagradável e registro de a atividade continuar, mudar ou parar na mesma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Em situação de baixa intensidade voluntária ou fictícia, manter a avaliação da condição e a sequência observada da atividade em campos separados."
+    },
+    {
+      "id": "hirs191-janela-de-conversa-disponivel-e-contato-realizado",
+      "kind": "indicador",
+      "label": "Janela disponível para conversa e contato registrado",
+      "definition": "Oportunidade de conversa que a pessoa diz que existia e realização conhecida de contato naquela janela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ],
+      "operationalization": "Numa situação fictícia ou voluntária, registrar quando havia oportunidade e se ocorreu contato, com possibilidade de indicar falta de informação para qualquer parte."
+    },
+    {
+      "id": "hirs191-material-percebido-familiar-antes-da-exposicao",
+      "kind": "indicador",
+      "label": "Familiaridade declarada antes da primeira exposição registrada",
+      "definition": "Familiaridade indicada com um conteúdo identificado antes de exposição no laboratório, separada da facilidade esperada de recuperar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Usar termos ou figuras originais. Guardar se a pessoa declara reconhecimento prévio antes de mostrar os exemplos e registrar separadamente a expectativa de lembrar."
+    },
+    {
+      "id": "hirs191-exposicoes-efetivas-e-referencia-de-estudo-declarada",
+      "kind": "indicador",
+      "label": "Exposições registradas e exposições citadas em juízo de memória",
+      "definition": "Contagem documentada de exposições em bloco e referência que a pessoa faz a essas exposições ao explicar uma previsão de recuperação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Fixar o conteúdo e anotar a quantidade de exposições oferecidas, as de fato registradas e se a pessoa a menciona como pista para a previsão."
+    },
+    {
+      "id": "hirs191-fluencia-relatada-e-previsao-antes-da-recuperacao",
+      "kind": "indicador",
+      "label": "Fluência relatada e previsão antes de recuperar",
+      "definition": "Referência à facilidade momentânea de pensar no conteúdo usada para justificar uma previsão anterior à resposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ],
+      "operationalization": "Antes de mostrar solução ou iniciar recuperação, registrar facilidade relatada e previsão como declarações distintas. Guardar a resposta posterior em outra etapa."
+    },
+    {
+      "id": "hirs191-recuperacao-com-intervalos-e-dose-anotados",
+      "kind": "indicador",
+      "label": "Recuperação posterior com intervalos de prática e dose registrados",
+      "definition": "Unidades de material próprio recuperadas após uma janela de retenção conhecida para cada programação de estudo com exposição e tempo total registrados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Para duas programações comparáveis, anotar dose e janela até a recuperação, e registrar quantas unidades a pessoa reproduziu em cada condição. Usar estímulos próprios, controle da ordem e condições de comparação predefinidas."
+    },
+    {
+      "id": "hirs191-ideia-resumida-e-posicao-na-fonte-propria",
+      "kind": "indicador",
+      "label": "Ideia resumida associada à posição na fonte própria",
+      "definition": "Associação voluntária de uma ideia do resumo com a localização correspondente em fonte própria ou autorizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Anotar a ideia com palavras próprias e apenas uma referência de localização, sem copiar o material. Indicar quando o resumo acrescenta interpretação pessoal."
+    },
+    {
+      "id": "hirs191-parte-revisitada-e-duracao-de-acesso",
+      "kind": "indicador",
+      "label": "Parte revisitada e duração registrada de consulta",
+      "definition": "Segmento de leitura acessado em duas ocasiões e tempo registrado de acesso em cada uma, quando disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "De um material próprio identificado, anotar recorte, condição de consulta e duração se registrada. Separar percepção de releitura e logs do participante."
+    },
+    {
+      "id": "hirs191-recurso-indicado-e-alteracao-na-producao",
+      "kind": "indicador",
+      "label": "Recurso indicado e alteração documentada em produção própria",
+      "definition": "Correspondência declarada entre recurso do domínio e alteração localizável em versão posterior de um produto original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Conservar primeira versão, recurso consultado e alteração apontada pelo participante. Referenciar somente conteúdo autorizado."
+    },
+    {
+      "id": "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao",
+      "kind": "indicador",
+      "label": "Critério definido antes de testar e resultado da checagem",
+      "definition": "Critério de viabilidade registrado antes de uma tentativa e resultado observado nessa tentativa, ao examinar uma solução autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Escolher protótipo simples próprio. Guardar critério, procedimento, resultado ou barreira e condições de teste. Diferenciar resultado de mudança posterior do critério."
+    },
+    {
+      "id": "hirs191-mensagem-proposta-e-reformulacao-apos-retorno",
+      "kind": "indicador",
+      "label": "Mensagem inicial e reformulação depois de retorno autorizado",
+      "definition": "Mudança entre duas apresentações de uma solução com indicação do retorno em que a pessoa afirma ter se apoiado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Usar retorno simulado ou voluntário de fonte autorizada. Registrar apenas síntese própria, alterações e o que se desconhece sobre a recepção."
+    },
+    {
+      "id": "hirs191-prazo-comunicado-e-janela-de-ideias-registrada",
+      "kind": "indicador",
+      "label": "Prazo comunicado e tempo disponível para explorar ideias",
+      "definition": "Diferença situada entre prazo informado e janela que a pessoa tinha para gerar alternativas, com interrupções registradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ],
+      "operationalization": "Conservar prazo e momento em que foi conhecido, janela disponível e interrupções referidas. Separar prazo objetivo e pressão percebida."
+    },
+    {
+      "id": "hirs191-prioridade-de-contribuicao-e-participacao-grupal-descrita",
+      "kind": "indicador",
+      "label": "Prioridade de contribuição e participação grupal descrita",
+      "definition": "Vínculo declarado entre importância de participação para a pessoa e ação que ela refere em grupo definido na ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ],
+      "operationalization": "Usar grupo fictício ou contexto voluntário anonimizado. Registrar como a pessoa descreve prioridade e qual ação seleciona como evidência parcial."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs191-acao-narrada-e-registro-situado-da-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-agencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-reciprocidade-narrada-com-duas-acoes-identificadas",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-comunhao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-mudanca-de-sentido-favoravel-para-desfavoravel",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-contaminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-sentido-revisto-com-fonte-nova-nomeada",
+        "version": 1
+      },
+      "to": {
+        "id": "narrativa-identidade-significado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcadams-mclean-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-obrigacao-percebida-e-instrucao-vigente-conferida",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-dever",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-obstaculo-percebido-e-fase-da-tarefa-afetada",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-adversidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-condicao-desagradavel-atribuida-e-curso-da-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-negatividade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-janela-de-conversa-disponivel-e-contato-realizado",
+        "version": 1
+      },
+      "to": {
+        "id": "diamonds-sociabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rauthmann-diamonds-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-material-percebido-familiar-antes-da-exposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-intrinseca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-exposicoes-efetivas-e-referencia-de-estudo-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-extrinseca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-fluencia-relatada-e-previsao-antes-da-recuperacao",
+        "version": 1
+      },
+      "to": {
+        "id": "koriat-mnemonica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "koriat-pistas-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-recuperacao-com-intervalos-e-dose-anotados",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-pratica-distribuida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-ideia-resumida-e-posicao-na-fonte-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-resumo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-parte-revisitada-e-duracao-de-acesso",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-releitura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-recurso-indicado-e-alteracao-na-producao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-recursos-dominio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-criterio-previo-e-resultado-de-checagem-da-solucao",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-teste-de-viabilidade-da-solucao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-mensagem-proposta-e-reformulacao-apos-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-comunicacao-da-solucao-proposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-prazo-comunicado-e-janela-de-ideias-registrada",
+        "version": 1
+      },
+      "to": {
+        "id": "amabile-pressao-temporal-na-elaboracao-de-ideias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "amabile-criatividade-componentes-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs191-prioridade-de-contribuicao-e-participacao-grupal-descrita",
+        "version": 1
+      },
+      "to": {
+        "id": "leach-investimento-nivel-grupal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "leach-identificacao-2008"
+      ]
+    }
+  ],
+  "sources": []
+}

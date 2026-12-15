@@ -17,7 +17,7 @@ use crate::research::hmaa::{
 
 use crate::research::hmaa::cognitive;
 
-const VERSION: &str = "1.9.0";
+const VERSION: &str = "1.9.2";
 const EXPERIMENT_KEY: &str = "observacao_experimental";
 const MAX_ANSWER_BYTES: usize = 640;
 
@@ -734,6 +734,8 @@ struct Candidate {
     reasons: Vec<&'static str>,
     #[serde(skip)]
     priority: i64,
+    #[serde(skip)]
+    missing_indicator_link: bool,
 }
 
 #[derive(Serialize)]
@@ -794,6 +796,7 @@ struct Source<'a> {
     node: &'a str,
     node_version: i64,
     method: &'a str,
+    result_kind: &'static str,
     observed_at: &'a str,
     direction: &'a str,
     #[serde(flatten)]
@@ -969,6 +972,18 @@ fn propose(
     for scope in scopes.iter().filter(|scope| {
         scope.level > 0 && settings.focus.as_deref().is_none_or(|id| id == scope.id)
     }) {
+        let observed_indicators = (settings.focus.as_deref() == Some(scope.id)
+            && settings.temporality == Temporality::Pontual)
+            .then(|| {
+                ctx.descriptive(scope.id, settings)
+                    .filter(|link| {
+                        settings.context.is_none_or(|context| {
+                            link.observation.context.as_deref() == Some(context.as_str())
+                        }) && INDEX.is_indicator(&link.node_id)
+                    })
+                    .map(|link| link.node_id.as_str())
+                    .collect::<BTreeSet<_>>()
+            });
         for task in ACTIVITIES.iter().filter(|task| {
             task.level <= scope.level
                 && settings.methods.contains(&task.method)
@@ -1027,6 +1042,15 @@ fn propose(
             if scope.links == 0 {
                 reasons.push("lacuna_de_registro");
             }
+            let missing_indicator_link = observed_indicators.as_ref().is_some_and(|observed| {
+                task.protocol.as_ref().is_some_and(|protocol| {
+                    INDEX.is_indicator(protocol.atlas_node)
+                        && !observed.contains(protocol.atlas_node)
+                })
+            });
+            if missing_indicator_link {
+                reasons.push("indicador_sem_vinculo_no_plano");
+            }
             if scope.reused > 0 {
                 reasons.push("evita_repeticao");
             }
@@ -1042,6 +1066,9 @@ fn propose(
             }
             if anchor.is_some() {
                 match settings.temporality {
+                    Temporality::Longitudinal { .. } if !has_observation => {
+                        reasons.push("coletar_retorno_longitudinal")
+                    }
                     Temporality::Longitudinal { .. } => reasons.push("retorno_longitudinal"),
                     Temporality::Transcontextual => reasons.push("comparacao_transcontextual"),
                     Temporality::Multimetodo => reasons.push("comparacao_multimetodo"),
@@ -1062,6 +1089,7 @@ fn propose(
                 activity: task,
                 reasons,
                 priority,
+                missing_indicator_link,
             });
         }
     }
@@ -1070,6 +1098,7 @@ fn propose(
         requested(b)
             .cmp(&requested(a))
             .then(b.priority.cmp(&a.priority))
+            .then(b.missing_indicator_link.cmp(&a.missing_indicator_link))
             .then(a.scope.cmp(b.scope))
             .then(a.activity.level.cmp(&b.activity.level))
     });
@@ -1191,6 +1220,7 @@ fn depth<'a>(ctx: &'a Context, settings: &Settings, selected: &'static str) -> R
                     node: &link.node_id,
                     node_version: link.node_version,
                     method: &link.observation.method,
+                    result_kind: link.observation.result_kind(),
                     observed_at: &link.observation.observed_at,
                     direction: &link.direction,
                     recorded: (level >= 4).then_some(SourceDetail {

@@ -5,7 +5,9 @@ from collections import Counter, defaultdict
 import csv
 import json
 from pathlib import Path
+import re
 import sys
+import unicodedata
 
 COUNTS = ("catalogued", "operationalized", "with_activity", "with_experiment",
           "with_automated_experiment", "documented_psychometrics")
@@ -127,6 +129,65 @@ def containing_macros(identifier, macros, parents):
     return sorted(seen & macros)
 
 
+def active_protocol_targets(protocol, nodes):
+    if not protocol or protocol["atlas_node"] not in nodes:
+        return
+    yield protocol["atlas_node"]
+    for output in protocol.get("observed_outputs", ()):
+        node = nodes.get(output["indicator"])
+        if node and node["kind"] == "indicador" and node["version"] == output["revision"]:
+            yield output["indicator"]
+
+
+def indicator_overlap(foundation):
+    """Surface repeated catalog descriptions for manual scientific review."""
+    ontology = foundation["ontology"]
+    nodes, _, indicators = current_graph(ontology)
+    activity_by_node = defaultdict(list)
+    for activity in foundation["hmaa_library"]["protocols"]:
+        for node in active_protocol_targets(activity["protocol"], nodes):
+            activity_by_node[node].append(activity["id"])
+    targets_by_indicator = defaultdict(list)
+    for target, links in indicators.items():
+        for identifier, source_ids in links.items():
+            targets_by_indicator[identifier].append({
+                "id": target, "revisao": nodes[target]["version"], "fontes_do_vinculo": sorted(source_ids),
+            })
+
+    fields = {"rotulo": "label", "definicao": "definition", "operacao": "operationalization"}
+    groups = {name: defaultdict(list) for name in fields}
+    label_groups = defaultdict(list)
+    examined = 0
+    for identifier, node in sorted(nodes.items()):
+        if node["kind"] != "indicador":
+            continue
+        examined += 1
+        item = {"id": identifier, "revisao": node["version"], "rotulo": node["label"],
+                "fontes": sorted(node["source_ids"]),
+                "alvos_vigentes": sorted(targets_by_indicator[identifier], key=lambda target: target["id"]),
+                "atividades_no_indicador": sorted(activity_by_node[identifier])}
+        decomposed = unicodedata.normalize("NFKD", node["label"].casefold())
+        plain = "".join(char for char in decomposed if not unicodedata.combining(char))
+        normalized_label = " ".join(re.findall(r"[^\W_]+", plain))
+        if normalized_label:
+            for target in item["alvos_vigentes"]:
+                label_groups[target["id"], target["revisao"], normalized_label].append(item)
+        for name, key in fields.items():
+            value = node.get(key, "")
+            normalized = " ".join(value.casefold().split())
+            if normalized:
+                groups[name][normalized].append(item | {"texto": value})
+    return {"atlas": ontology["release"], "indicadores_vigentes_examinados": examined,
+            "repeticoes_textuais_para_revisao": {
+                name: [group for _, group in sorted(matches.items()) if len(group) > 1]
+                for name, matches in groups.items()
+            },
+            "rotulos_normalizados_no_mesmo_alvo": [
+                {"alvo": target, "revisao": revision, "rotulo_normalizado": label, "indicadores": items}
+                for (target, revision, label), items in sorted(label_groups.items()) if len(items) > 1
+            ]}
+
+
 def verify_reconstruction(totals, coverage):
     for scope, classes in [("all", coverage["all"]), *coverage["macros"].items()]:
         for name in totals[scope].keys() | classes.keys():
@@ -155,8 +216,8 @@ def candidate_queue(foundation, classification, *, macro=None, scientific_class=
     if records.keys() != nodes.keys():
         raise ValueError("A classificação deve cobrir exatamente os nós vigentes.")
 
-    protocol_targets = {item["protocol"]["atlas_node"] for item in foundation["hmaa_library"]["protocols"]
-                        if item["protocol"] and item["protocol"]["atlas_node"] in nodes}
+    protocol_targets = {node for item in foundation["hmaa_library"]["protocols"]
+                        for node in active_protocol_targets(item["protocol"], nodes)}
     totals = defaultdict(lambda: defaultdict(Counter))
     output = {"atlas": ontology["release"], "versao_cobertura": coverage["version"],
               "selecao": {"macrodominio_id": macro, "classe_id": scientific_class},
@@ -186,7 +247,17 @@ def candidate_queue(foundation, classification, *, macro=None, scientific_class=
         key = "com_indicador_sem_atividade" if links else "sem_indicador_direto"
         output[key].append(entry)
     verify_reconstruction(totals, coverage)
-    output["totais_na_selecao"] = {key: len(output[key]) for key in ("com_indicador_sem_atividade", "sem_indicador_direto")}
+    selected = {key: output[key] for key in ("com_indicador_sem_atividade", "sem_indicador_direto")}
+    output["totais_na_selecao"] = {key: len(entries) for key, entries in selected.items()}
+    output["contagens_por_classe"] = {
+        key: dict(sorted(Counter(entry["classe_id"] for entry in entries).items()))
+        for key, entries in selected.items()
+    }
+    output["atribuicoes_por_macrodominio"] = {
+        key: dict(sorted(Counter(scope for entry in entries for scope in entry["macrodominios"]
+                                 if macro is None or scope == macro).items()))
+        for key, entries in selected.items()
+    }
     return output
 
 
@@ -196,19 +267,22 @@ def main():
     view = parser.add_mutually_exclusive_group()
     view.add_argument("--lacunas", action="store_true", help="emite lacunas priorizadas em JSON")
     view.add_argument("--fila", type=Path, metavar="CLASSES", help="emite a fila por nó e revisão em JSON")
+    view.add_argument("--sobreposicoes", action="store_true", help="emite descrições de indicadores repetidas para revisão")
     parser.add_argument("--macrodominio", help="filtra a fila por identificador de macrodomínio")
     parser.add_argument("--classe", help="filtra a fila por identificador de classe científica")
     args = parser.parse_args()
     if (args.macrodominio is not None or args.classe is not None) and args.fila is None:
         parser.error("Os filtros de macrodomínio e classe exigem --fila.")
     data = json.loads(args.foundation.read_text(encoding="utf-8"))
-    if args.lacunas or args.fila:
+    if args.lacunas or args.fila or args.sobreposicoes:
         try:
             if args.fila:
                 classes = json.loads(args.fila.read_text(encoding="utf-8"))
                 report = candidate_queue(data, classes, macro=args.macrodominio, scientific_class=args.classe)
-            else:
+            elif args.lacunas:
                 report = gaps(data)
+            else:
+                report = indicator_overlap(data)
         except (AttributeError, KeyError, OSError, TypeError, ValueError) as error:
             parser.error(f"Retrato de cobertura incompatível. {error}")
         print(json.dumps(report, indent=2, ensure_ascii=False))

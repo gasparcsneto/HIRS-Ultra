@@ -1,10 +1,11 @@
 use std::{
     path::PathBuf,
-    sync::{Arc, Mutex},
+    sync::{Arc, LazyLock, Mutex},
 };
 
 use axum::{
     Json, Router,
+    body::{Body, Bytes, to_bytes},
     extract::{DefaultBodyLimit, Path, Query, Request, State, rejection::JsonRejection},
     http::{HeaderValue, Method, StatusCode, header},
     middleware::{self, Next},
@@ -13,7 +14,11 @@ use axum::{
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
-use tower_http::services::ServeDir;
+use tokio::sync::OnceCell;
+use tower_http::{
+    compression::{CompressionLayer, CompressionLevel},
+    services::ServeDir,
+};
 use url::Url;
 use uuid::Uuid;
 
@@ -55,7 +60,12 @@ impl Origin {
 
 pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) -> Router {
     let api = Router::new()
-        .route("/foundation", get(foundation))
+        .route(
+            "/foundation",
+            get(foundation)
+                .layer(CompressionLayer::new().quality(CompressionLevel::Fastest))
+                .layer(middleware::from_fn(cache_compressed_foundation)),
+        )
         .route("/research/dchim-demo", get(dchim_demo))
         .route("/research/calibration-demo", get(calibration_demo))
         .route(
@@ -192,6 +202,10 @@ impl From<StoreError> for ApiError {
             StoreError::ConsentRequired => {
                 Self(StatusCode::FORBIDDEN, "É necessário consentimento ativo.")
             }
+            StoreError::ConsentTimeUnavailable => Self(
+                StatusCode::CONFLICT,
+                "O relógio local ainda não distingue a nova confirmação de consentimento. Confira a data e a hora do laboratório e tente novamente.",
+            ),
             StoreError::InvalidSubmission => Self(
                 StatusCode::UNPROCESSABLE_ENTITY,
                 "Respostas ou versão da tarefa inválidas.",
@@ -227,8 +241,9 @@ fn payload<T>(body: Result<Json<T>, JsonRejection>) -> Result<T, ApiError> {
         .map_err(|error| ApiError(error.status(), "O corpo da solicitação é inválido."))
 }
 
-async fn foundation() -> Json<Value> {
-    Json(json!({
+// The catalog is fixed for a running build and contains no participant records.
+static FOUNDATION_JSON: LazyLock<Bytes> = LazyLock::new(|| {
+    let snapshot = json!({
         "app_version": env!("CARGO_PKG_VERSION"),
         "protocol": {"version": PROTOCOL_VERSION, "text": CONSENT_TEXT},
         "registry": &*catalog::REGISTRY,
@@ -249,7 +264,42 @@ async fn foundation() -> Json<Value> {
         },
         "digital_consent": &*digital::CONSENT,
         "personal_research": personal::protocol()
-    }))
+    });
+    Bytes::from(serde_json::to_vec(&snapshot).expect("O catálogo da edição é serializável"))
+});
+
+static FOUNDATION_GZIP: OnceCell<Bytes> = OnceCell::const_new();
+
+async fn cache_compressed_foundation(request: Request, next: Next) -> Response {
+    let catalog_get = request.method() == Method::GET;
+    let response = next.run(request).await;
+    // Keep negotiation in tower-http. Only a complete gzip body from this static route is shared.
+    if !catalog_get
+        || response.status() != StatusCode::OK
+        || response.headers().get(header::CONTENT_ENCODING)
+            != Some(&HeaderValue::from_static("gzip"))
+    {
+        return response;
+    }
+    let (mut parts, body) = response.into_parts();
+    match FOUNDATION_GZIP
+        .get_or_try_init(|| to_bytes(body, usize::MAX))
+        .await
+    {
+        Ok(encoded) => Response::from_parts(parts, Body::from(encoded.clone())),
+        Err(_) => {
+            parts.headers.remove(header::CONTENT_ENCODING);
+            parts.headers.remove(header::CONTENT_LENGTH);
+            Response::from_parts(parts, Body::from(FOUNDATION_JSON.clone()))
+        }
+    }
+}
+
+async fn foundation() -> impl IntoResponse {
+    (
+        [(header::CONTENT_TYPE, "application/json")],
+        FOUNDATION_JSON.clone(),
+    )
 }
 
 async fn notebook(State(db): State<Database>) -> Result<Json<personal::Notebook>, ApiError> {

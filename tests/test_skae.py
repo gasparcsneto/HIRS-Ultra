@@ -15,7 +15,7 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
     def test_catalog_has_public_source_links_and_valid_construct_mapping(self):
         catalog = skae.catalog()
         candidates = sire_search.load(skae.ROOT / "catalog/skae-instruments.json")["candidates"]
-        self.assertEqual(len(catalog["plans"]), 263)
+        self.assertEqual(len(catalog["plans"]), 285)
         self.assertEqual(len({row["source"] for row in candidates}), len(candidates))
         self.assertTrue(all(row["source"].startswith("https://www.ipip.ori.org/") for row in candidates))
         self.assertTrue(all(row["status"] == "triagem_bibliografica" for row in candidates))
@@ -45,9 +45,69 @@ class KnowledgeAcquisitionTest(unittest.TestCase):
         manifest = skae.catalog()
         summary = manifest["reconciliation"]
         records = summary["records"]
-        self.assertEqual(summary["distinct_traceable"], 218)
-        self.assertEqual(summary["documented_identities"], 218)
+        self.assertEqual(summary["distinct_traceable"], 226)
+        self.assertEqual(summary["documented_identities"], 226)
         self.assertEqual(summary["provisional_identities"], 0)
+        self.assertEqual(records["eros-pt-pt-2023"]["parent"], "eros-en-2011")
+        self.assertEqual(records["eros-pt-pt-2023"]["canonical_id"], records["eros-en-2011"]["canonical_id"])
+        self.assertEqual(records["eros-pt-pt-2023"]["relation"], "traducao")
+        self.assertEqual(manifest["plans"]["eros-pt-pt-2023"]["rights"], "pendente")
+        self.assertEqual(manifest["plans"]["eros-pt-pt-2023"]["language"], "pt-PT")
+        self.assertEqual(records["maia2-en-2018"]["canonical_id"], "inst-maia")
+        self.assertEqual(manifest["plans"]["maia2-en-2018"]["rights"], "confirmado")
+        self.assertEqual(records["csip-ptbr-2023"]["parent"], "csip-en-2018")
+        self.assertEqual(records["csip-en-2018"]["canonical_id"], records["ota-16856"]["canonical_id"])
+        self.assertEqual(records["csip-ptbr-2023"]["canonical_id"], "inst-ota-16856")
+        self.assertEqual(manifest["plans"]["csip-ptbr-2023"]["language"], "pt-BR")
+        self.assertEqual(manifest["plans"]["csip-ptbr-2023"]["rights"], "pendente")
+        self.assertEqual(records["bis11-ptbr-adultos-2015"]["parent"], "bis11-en-1995")
+        self.assertEqual(records["bis11-ptbr-adultos-2015"]["canonical_id"], "inst-bis11-barratt")
+        self.assertEqual(manifest["plans"]["bis11-ptbr-adultos-2015"]["language"], "pt-BR")
+        self.assertEqual(records["cse-en-1992"]["canonical_id"], "inst-luhtanen-crocker-cse")
+        self.assertEqual(manifest["plans"]["cse-en-1992"]["construct_ids"], ["cse-autoestima-coletiva"])
+        self.assertEqual(manifest["plans"]["cse-en-1992"]["rights"], "pendente")
+        self.assertEqual(records["ders-16-bjureberg-2016"]["relation"], "forma_curta")
+        self.assertEqual(records["ders-16-ptbr-miguel-2017"]["parent"], "ders-16-bjureberg-2016")
+        self.assertEqual(records["ders-36-ptbr-miguel-2017"]["parent"], "ders-36-en-gratz-2004")
+        self.assertEqual(records["ders-ptbr-cancian-2019"]["canonical_id"], "inst-gratz-roemer-ders")
+        self.assertEqual(records["ptq-en-ehring-2011"]["parent"], "ptq-de-ehring-2011")
+        self.assertEqual(manifest["plans"]["ptq-de-ehring-2011"]["language"], "de")
+        self.assertEqual(manifest["plans"]["ptq-en-ehring-2011"]["rights"], "pendente")
+        mmq = "mmq-ptbr-simon-2016"
+        self.assertEqual(records[mmq]["parent"], "troyer-rich-mmq-2002")
+        self.assertEqual(records[mmq]["canonical_id"], records["troyer-rich-mmq-2002"]["canonical_id"])
+        self.assertEqual(records[mmq]["relation"], "traducao")
+        self.assertEqual(manifest["plans"][mmq]["language"], "pt-BR")
+        self.assertEqual(manifest["plans"][mmq]["rights"], "pendente")
+        self.assertEqual(manifest["plans"][mmq]["construct_ids"], [
+            "mmq183-satisfacao-com-memoria", "mmq183-habilidade-memoria-percebida",
+            "mmq183-estrategias-memoria-declaradas",
+        ])
+        mia = "mia-ptbr-yassuda-2005"
+        self.assertEqual(records[mia]["parent"], "mia-en-dixon-1988")
+        self.assertEqual(records[mia]["canonical_id"], records["mia-en-dixon-1988"]["canonical_id"])
+        self.assertNotEqual(records[mia]["canonical_id"], records[mmq]["canonical_id"])
+        self.assertEqual(manifest["plans"][mia]["language"], "pt-BR")
+        self.assertEqual(manifest["plans"][mia]["rights"], "pendente")
+        self.assertEqual(manifest["plans"][mia]["construct_ids"], [
+            "mia185-mudanca-percebida-da-memoria", "mia185-controle-percebido-da-memoria",
+            "mia185-importancia-de-meta-da-memoria", "mia185-preocupacao-em-situacao-de-memoria",
+            "mia185-conhecimento-de-exigencias-da-memoria",
+        ])
+        original_pss = "pss10-en-cohen-williamson-1988"
+        search_plans = sire_search.load(skae.ROOT / "catalog/sire-search.json")["plans"]
+        self.assertEqual(records["phenx-180801"]["parent"], original_pss)
+        self.assertEqual(records[original_pss]["canonical_id"], records["phenx-180801"]["canonical_id"])
+        for pss, doi in (("pss10-ptbr-reis-2010", "10.1177/1359105309346343"),
+                         ("pss10-ptbr-luft-2007", "10.1590/s0034-89102007000400015")):
+            self.assertEqual(records[pss]["parent"], original_pss)
+            self.assertEqual(records[pss]["canonical_id"], records[original_pss]["canonical_id"])
+            self.assertEqual(records[pss]["relation"], "traducao")
+            self.assertEqual(manifest["plans"][pss]["language"], "pt-BR")
+            self.assertEqual(manifest["plans"][pss]["rights"], "pendente")
+            self.assertTrue(manifest["plans"][pss]["dossier"])
+            self.assertEqual(search_plans[pss]["doi"], [doi])
+        self.assertEqual(records["gcos-en-deci-ryan-1985"]["canonical_id"], "inst-deci-ryan-gcos")
         self.assertEqual(records["ota-fahw-breve"]["parent"], "ota-14690")
         self.assertIsNone(records["ota-6575"]["canonical_id"])
         self.assertEqual(records["ota-3094"]["canonical_id"], "inst-delta-9")
