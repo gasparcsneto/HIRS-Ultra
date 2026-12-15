@@ -138,6 +138,21 @@ servem de referência cronológica enquanto continuarem autorizados.
 Essa comparação é descritiva. A equivalência psicométrica de
 avaliações requer um modelo validado para a edição e o uso.
 
+A partir do contrato 1.10.0, o relatório do escopo selecionado distingue
+quatro estados de **Revisar observação contextual** no longitudinal e no
+multimétodo. Ele indica falta de referência admissível, espera pelo intervalo
+no longitudinal, falta de contraparte admissível ou vínculo elegível para
+comparação. No modo longitudinal, `follow_up_wait_days` continua informando
+o prazo desde a conclusão compatível. Zero significa intervalo cumprido.
+O campo `contextual_follow_up` usa as mesmas regras das opções de conclusão e
+expõe somente o estado e, durante a espera, os dias restantes. A exibição
+exige configuração sob consentimento vigente, método de observação selecionado
+e atividade habilitada no foco do plano a partir do Standard. A disponibilidade
+para iniciar continua sujeita ao estado do plano, à atividade em curso e ao
+orçamento. Métodos distintos podem compartilhar ocasião, origem ou viés.
+O vínculo elegível permite comparação descritiva e mantém a incerteza
+psicométrica indeterminada.
+
 A cronologia do Atlas distingue a fonte do registro e o método previsto
 no roteiro. O título e o método do catálogo são exibidos quando a edição
 e a versão do roteiro coincidem com as salvas naquela observação. Quando

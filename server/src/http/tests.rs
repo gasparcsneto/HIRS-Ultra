@@ -2559,8 +2559,12 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
     );
     settings["temporality"]["interval_days"] = json!(7);
     assert_eq!(
-        hmaa_config(&router, 0, settings).await,
+        hmaa_config(&router, 0, settings.clone()).await,
         StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        hmaa_get(&router).await["report"]["contextual_follow_up"],
+        json!({"state":"sem_referencia"})
     );
     let initial = "15a9e737-fd14-43fb-b1aa-2ff924bd70cb";
     let baseline = hmaa_link_digital(&router, initial, "estudo").await;
@@ -2580,15 +2584,35 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
         .0,
         StatusCode::NO_CONTENT
     );
-    let next = hmaa_link_digital(&router, "930cb800-b85e-4317-9cfb-aab1548b36d4", "estudo").await;
     let wrong =
         hmaa_link_digital(&router, "21c2cd03-8f6e-4366-ab22-b6ef06f42f97", "trabalho").await;
     let pending = hmaa_get(&router).await;
     assert_eq!(pending["report"]["follow_up_wait_days"], 7);
+    assert_eq!(
+        pending["report"]["contextual_follow_up"],
+        json!({"state":"aguardando_intervalo","days":7})
+    );
     assert_eq!(pending["candidates"], json!([]));
     db.lock().unwrap().set_completed_assessment_age(7);
+    let no_counterpart = hmaa_get(&router).await;
+    assert_eq!(no_counterpart["report"]["follow_up_wait_days"], 0);
+    assert_eq!(no_counterpart["candidates"], json!([]));
+    assert_eq!(
+        no_counterpart["report"]["contextual_follow_up"],
+        json!({"state":"sem_contraparte"})
+    );
+    let next = hmaa_link_digital(&router, "930cb800-b85e-4317-9cfb-aab1548b36d4", "estudo").await;
     let ready = hmaa_get(&router).await;
     assert_eq!(ready["report"]["follow_up_wait_days"], 0);
+    assert_eq!(
+        ready["report"]["contextual_follow_up"],
+        json!({"state":"contraparte_disponivel"})
+    );
+    assert!(ready["eligibility"]["expected_information_gain"].is_null());
+    assert_eq!(
+        ready["eligibility"]["psychometric_stopping"],
+        "indisponivel_sem_banco_calibrado_e_autorizado"
+    );
     let reasons = ready["candidates"][0]["reasons"].as_array().unwrap();
     assert!(reasons.contains(&json!("retorno_longitudinal")));
     assert!(reasons.contains(&json!("observacao_contextual_disponivel")));
@@ -2623,6 +2647,36 @@ async fn hmaa_longitudinal_return_requires_cadence_and_comparable_fresh_provenan
         StatusCode::NO_CONTENT
     );
     assert_eq!(hmaa_get(&router).await["report"]["follow_up_wait_days"], 7);
+    settings["methods"] = json!(["reflexao"]);
+    assert_eq!(
+        hmaa_config(&router, 5, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
+    settings["methods"] = json!(["observacao"]);
+    settings["focus"] = json!("baddeley-manutencao-verbal");
+    assert_eq!(
+        hmaa_config(&router, 6, settings.clone()).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
+    settings["focus"] = Value::Null;
+    settings["overrides"][HMAA_SCOPE] = json!(0);
+    assert_eq!(
+        hmaa_config(&router, 7, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, HMAA, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
 }
 
 #[tokio::test]
@@ -2819,23 +2873,6 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
     assert_eq!(local(&router, Method::POST, "/api/personal/entries",
         json!({"id":diary_id,"activity_id":"trajetoria","activity_version":"1.0.0","context":"trabalho",
                "narrative":"Contexto de trabalho inteiramente sintético."})).await.0, StatusCode::OK);
-    assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
-        json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"caderno","source_id":diary_id,
-               "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
-    let (_, dossier) = local(
-        &router,
-        Method::GET,
-        "/api/personal/evidence/rdoc-inibicao-resposta",
-        Value::Null,
-    )
-    .await;
-    let diary = dossier["links"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|link| link["observation"]["id"] == diary_id)
-        .unwrap()["id"]
-        .clone();
     let mut settings = hmaa_get(&router).await["settings"].clone();
     settings["level"] = json!(4);
     settings["methods"] = json!(["observacao"]);
@@ -2853,6 +2890,7 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
         hmaa_config(&router, 0, settings.clone()).await,
         StatusCode::NO_CONTENT
     );
+    assert!(hmaa_get(&router).await["report"]["contextual_follow_up"].is_null());
     assert_eq!(
         hmaa_action(&router, 1, "iniciar", Some("registrar_contexto")).await,
         StatusCode::NO_CONTENT
@@ -2893,6 +2931,43 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
         hmaa_config(&router, 5, settings).await,
         StatusCode::NO_CONTENT
     );
+    assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
+        json!({"node_id":"rdoc-operacoes-de-controle-da-meta","node_version":1,"method":"caderno","source_id":diary_id,
+               "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
+    let wrong_context_id = "bf7ac035-bacd-4339-8bb2-5427136ed378";
+    assert_eq!(local(&router, Method::POST, "/api/personal/entries",
+        json!({"id":wrong_context_id,"activity_id":"trajetoria","activity_version":"1.0.0","context":"estudo",
+               "narrative":"Contexto de estudo inteiramente sintético."})).await.0, StatusCode::OK);
+    for source in [wrong_context_id, diary_id] {
+        assert_eq!(local(&router, Method::POST, "/api/personal/evidence",
+            json!({"node_id":"rdoc-inibicao-resposta","node_version":1,"method":"caderno","source_id":source,
+                   "direction":"inconclusiva","accepted":true})).await.0, StatusCode::NO_CONTENT);
+        let plan = hmaa_get(&router).await;
+        let expected_state = if source == wrong_context_id {
+            "sem_contraparte"
+        } else {
+            "contraparte_disponivel"
+        };
+        assert_eq!(
+            plan["report"]["contextual_follow_up"],
+            json!({"state":expected_state})
+        );
+        assert!(plan["report"]["follow_up_wait_days"].is_null());
+    }
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/rdoc-inibicao-resposta",
+        Value::Null,
+    )
+    .await;
+    let diary = dossier["links"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|link| link["observation"]["id"] == diary_id)
+        .unwrap()["id"]
+        .clone();
     assert_eq!(
         hmaa_action(&router, 6, "iniciar", Some("registrar_contexto")).await,
         StatusCode::NO_CONTENT
@@ -2912,7 +2987,12 @@ async fn hmaa_only_allows_different_context_or_method_with_separate_live_links()
         StatusCode::NO_CONTENT
     );
     let report = hmaa_get(&router).await["report"].clone();
-    assert_eq!(report["provenance"].as_array().unwrap().len(), 3);
+    assert_eq!(report["provenance"].as_array().unwrap().len(), 5);
+    assert_eq!(
+        report["contextual_follow_up"],
+        json!({"state":"sem_contraparte"})
+    );
+    assert_eq!(hmaa_get(&router).await["candidates"], json!([]));
     assert_eq!(report["timing"]["methods"], json!(["caderno", "dpe"]));
     assert_eq!(report["timing"]["contexts"], json!(["estudo", "trabalho"]));
     for row in report["provenance"].as_array().unwrap() {

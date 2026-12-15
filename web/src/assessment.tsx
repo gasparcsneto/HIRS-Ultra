@@ -51,6 +51,9 @@ type Execution = { version: string; mode: 'orientado' | 'externo' | 'experimento
 }
 type GuideInput = { context: ObservationContext; answers: Record<string, string>; accepted: boolean }
 type Candidate = { scope: string; scope_label: string; activity: Activity; reasons: string[] }
+type ContextualFollowUp =
+  | { state: 'sem_referencia' | 'sem_contraparte' | 'contraparte_disponivel' }
+  | { state: 'aguardando_intervalo'; days: number }
 type Running = {
   start_id: number
   draft: { context: ObservationContext; answers: Record<string, string>; updated_at: string } | null
@@ -85,6 +88,7 @@ export type Snapshot = {
       result_kind?: string
     })[]
     follow_up_wait_days: number | null
+    contextual_follow_up: ContextualFollowUp | null
     timing: { first: string | null; last: string | null; methods: string[]; contexts: string[]; contrary: number; inconclusive: number } | null
     reused: { activity: Activity; scope: string; happened_at: string; evidence_id: string | null }[]
   }
@@ -616,6 +620,21 @@ function ReportProvenance({ report }: { report: Snapshot['report'] }) {
   </section>
 }
 
+function contextualFollowUpText(followUp: ContextualFollowUp, mode: Temporality['mode']) {
+  switch (followUp.state) {
+    case 'sem_referencia':
+      return 'Vincule no Atlas uma observação autorizada com contexto e conclua a primeira revisão para registrar a referência.'
+    case 'aguardando_intervalo':
+      return `${followUp.days === 1 ? 'Falta 1 dia' : `Faltam ${followUp.days} dias`} para o intervalo mínimo. O retorno também exige uma nova observação compatível.`
+    case 'sem_contraparte':
+      return mode === 'longitudinal'
+        ? 'O intervalo foi cumprido. Para comparar, vincule uma observação de data posterior pelo mesmo método, para o mesmo alvo e contexto.'
+        : 'A referência está registrada. Para comparar, vincule uma observação de outro método para o mesmo alvo e contexto.'
+    case 'contraparte_disponivel':
+      return 'Há um vínculo elegível para comparação descritiva. A possibilidade de iniciar a revisão depende do estado e do orçamento do plano.'
+  }
+}
+
 function AssessmentReport({ data }: { data: Snapshot }) {
   const { report, eligibility, levels } = data
   const scope = data.scopes.find((entry) => entry.id === report.scope)
@@ -637,9 +656,10 @@ function AssessmentReport({ data }: { data: Snapshot }) {
         {report.characteristics.length > 0 && <ul>{report.characteristics.map((node) => (
           <li key={node.id}><a href={atlasHref(node.id, 'integrativa', scope.id)}>{node.label}</a></li>
         ))}</ul>}
-        {report.follow_up_wait_days !== null && <p>{report.follow_up_wait_days > 0
-          ? `Retorno disponível em ${report.follow_up_wait_days} dia(s) se houver nova observação compatível.`
-          : 'A janela de retorno está aberta para uma nova observação comparável.'}</p>}
+        {report.contextual_follow_up && <section aria-labelledby="hmaa-contextual-follow-up">
+          <h4 id="hmaa-contextual-follow-up">Próxima observação contextual</h4>
+          <p>{contextualFollowUpText(report.contextual_follow_up, data.settings.temporality.mode)}</p>
+        </section>}
       </>}
       {report.level >= 3 && <>
         <h3>Proveniência e reutilização</h3>

@@ -666,6 +666,70 @@ test('personaliza profundidade e retoma uma avaliação modular', async ({ page,
   )
 })
 
+test('distingue intervalo de retorno e vínculo elegível no relatório contextual', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const scope = 'rdoc-controle-cognitivo'
+  const node = 'rdoc-inibicao-resposta'
+  const route = '/api/personal/hmaa'
+  const reportUrl = `/#avaliacoes-modulares?escopo=${scope}&ir=relatorio`
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const link = (source_id: string, method: 'caderno' | 'dpe') => post('/api/personal/evidence', {
+    node_id: node, node_version: 1, source_id, method, direction: 'relacionada', accepted: true,
+  })
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+  const { settings } = await (await request.get(route)).json()
+  Object.assign(settings, { level: 2, focus: scope, methods: ['observacao'], minutes: 40, effort: 6,
+    context: 'estudo', temporality: { mode: 'longitudinal', interval_days: 1 } })
+  expect((await post(route, { settings, revision: 0 })).status()).toBe(204)
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto(reportUrl)
+  const followUp = page.getByRole('region', { name: 'Próxima observação contextual' })
+  await expect(followUp).toContainText('conclua a primeira revisão')
+
+  const initial = 'c0cd537e-38a6-4344-8ab5-31fee2c036aa'
+  expect((await post('/api/dpe/import', { id: initial, channel: 'texto_colado', context: 'estudo', accepted: true,
+    consent_version: '1.0.0', content: { kind: 'texto', text: 'Primeira observação sintética.' } })).status()).toBe(201)
+  expect((await link(initial, 'dpe')).status()).toBe(204)
+  expect((await post(`${route}/operate`, { revision: 1, action: 'iniciar', scope,
+    activity: 'registrar_contexto' })).status()).toBe(204)
+  const { running: { evidence_options: [baseline] } } = await (await request.get(route)).json()
+  expect((await post(`${route}/operate`, { revision: 2, action: 'concluir', evidence_id: baseline.id })).status()).toBe(204)
+  await page.reload()
+  await expect(followUp).toContainText('Falta 1 dia para o intervalo mínimo')
+
+  // A sequência HTTP de datas reais é coberta nas fixtures SQLCipher; aqui testamos sua apresentação sem avançar o relógio do servidor.
+  await page.route((url) => url.pathname === route, async (interception) => {
+    const response = await interception.fetch()
+    const data = await response.json()
+    expect(data.report.contextual_follow_up.state).toBe('aguardando_intervalo')
+    data.report.follow_up_wait_days = 0
+    data.report.contextual_follow_up = { state: 'sem_contraparte' }
+    await interception.fulfill({ response, json: data })
+  }, { times: 1 })
+  await page.reload()
+  await expect(followUp).toContainText('O intervalo foi cumprido')
+  await expect(followUp).not.toContainText('Há um vínculo elegível')
+
+  settings.temporality = { mode: 'multimetodo' }
+  expect((await post(route, { settings, revision: 3 })).status()).toBe(204)
+  await page.reload()
+  await expect(followUp).toContainText('vincule uma observação de outro método')
+  const diary = '6c79d7ad-6277-457d-ae97-7f34215b250a'
+  expect((await post('/api/personal/entries', { id: diary, activity_id: 'trajetoria', activity_version: '1.0.0',
+    context: 'estudo', narrative: 'Uma segunda descrição sintética no mesmo contexto.' })).status()).toBe(200)
+  expect((await link(diary, 'caderno')).status()).toBe(204)
+  await page.reload()
+  await expect(followUp).toContainText('Há um vínculo elegível para comparação descritiva')
+  expect(await followUp.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true)
+  await page.getByRole('link', { name: 'Consultar a perspectiva temporal', exact: true }).click()
+  await expect(page).toHaveURL(new RegExp(`#atlas\\?caracteristica=${scope}&perspectiva=temporal`))
+  await page.goBack()
+  await expect(followUp).toContainText('Há um vínculo elegível para comparação descritiva')
+})
+
 async function verifyWidths(page: Page, check: () => Promise<void>) {
   const viewport = page.viewportSize()!
   for (const font of ['', 'DejaVu Sans, sans-serif']) {
