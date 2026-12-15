@@ -1436,3 +1436,25 @@ as escolhas. As marcas do navegador deixam em aberto a latência física. As
 tentativas compartilham pessoa e ocasião e os resultados permanecem
 descritivos. Uma nova fixture exige uma edição distinta do protocolo.
 [Estímulos autorais](../catalog/hmaa-prior-list-intrusion.json) · [Fonte científica indexada](../catalog/sources/hio-cognitive-atlas-processos-fontes.json)
+
+#### Roteiros de aprendizagem e planejamento
+
+Dezoito roteiros ativam os primeiros vínculos executáveis de indicadores
+vigentes de interesse situado, metacognição, planejamento contingente e
+realização. O formato compartilhado conserva um referente, uma ocasião e
+três campos próprios de observação por atividade. Há quinze roteiros no
+Standard, dois no Deep e um no Essential. Cada um possui consentimento e
+edição próprios. A evidência fica vinculada ao indicador e ao alvo do Atlas.
+
+Os cenários distinguem contribuições usadas juntas de uma regra que define
+êxito coletivo, oferta de orientação de uma demonstração, expectativa
+prospectiva de compreensão de um resultado posterior, e correspondência entre
+sinal planejado e ocorrência documentada da condição. A execução da ação
+permanece em campo separado. Para recordação de
+uma ocasião, o roteiro pede uma anotação anterior independente da elicitação,
+um relato antes de abri-la e conferência posterior facultativa. A ordem e a
+exposição são declaradas pelo participante. A atividade de adequação de um
+registro deixa a hipótese fora do roteiro. O conjunto deixa em aberto a
+independência das evidências, a eficácia do plano e a generalização a outras
+ocasiões. Os registros da mesma fonte podem compartilhar erro.
+[Materializador](../scripts/materialize_hmaa_guides.py) · [Catálogo de roteiros](../catalog/hmaa-guide-family.json)

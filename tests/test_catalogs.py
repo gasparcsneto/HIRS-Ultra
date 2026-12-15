@@ -146,11 +146,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 679)
-        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 613)
+        self.assertEqual(len({row["id"] for row in protocols}), 697)
+        self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 631)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 345, 3: 184, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 77, 2: 360, 3: 184, 4: 54, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -421,6 +421,24 @@ class CatalogTest(unittest.TestCase):
             "hirs198-amostra-observavel-da-execucao",
             "hirs198-conduta-recomendada-em-contexto-semelhante",
             "hirs199-lembrete-apos-intencao-ja-documentada",
+            "hirs58-novidade-no-contato-com-conteudo",
+            "hirs58-trabalho-conjunto-no-conteudo",
+            "hirs77-orientacao-oferecida-sobre-conteudo",
+            "hirs77-parte-da-exploracao-identificada-como-propria",
+            "hirs87-compreensao-esperada-de-trecho-inedito",
+            "hirs87-ordem-de-estrategias-de-estudo-planejada",
+            "hirs97-ligacao-de-experiencias-em-quadro-metacognitivo",
+            "hirs109-adequacao-de-observacao-antes-de-conhecer-postulado",
+            "hirs109-pressuposto-informal-tornado-proposicao-explicita",
+            "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado",
+            "hirs69-resposta-preplanejada-a-interferencia",
+            "hirs87-ocasiao-previa-recordada-sem-reexposicao",
+            "hirs101-limites-de-disponibilidade-de-oportunidade",
+            "hirs101-via-alternativa-descrita-apos-falha",
+            "hirs101-requisito-explicito-de-tarefa-autoral",
+            "hirs101-criterio-comum-de-exito-por-contribuicoes",
+            "hirs77-condicao-citada-em-explicacao-de-desfecho",
+            "hirs85-valor-do-fazer-devido-a-consequencia",
             "hirs165-ordem-lembrada-acao-e-deliberacao",
             "hirs165-reduzir-prejuizo-razao-expressa",
             "hirs165-autodescricao-na-razao-de-agir",
@@ -921,6 +939,45 @@ class CatalogTest(unittest.TestCase):
         family["variants"][0]["indicator"]["version"] += 1
         with self.assertRaisesRegex(ValueError, "Revisão incompatível"):
             list(materialize(catalogue, ontology, family))
+
+    def test_learning_and_planning_guides_preserve_temporality_and_referents(self):
+        ids = {
+            "situar_novidade_diante_de_referencia_previa", "distinguir_contribuicoes_integradas_ao_estudo",
+            "localizar_resposta_orientadora_ligada_a_duvida", "distinguir_tarefa_atribuida_e_parte_assumida",
+            "prever_o_que_explicaria_de_texto_ainda_nao_lido", "registrar_dependencia_entre_estrategias_planejadas",
+            "articular_dois_episodios_em_uma_explicacao_de_estudo", "avaliar_limites_de_registro_antes_de_conhecer_a_tese",
+            "localizar_condicao_explicitada_em_segunda_formulacao", "comparar_condicao_planejada_com_evento_posterior",
+            "formular_resposta_a_interferencia_em_acao_iniciada", "recordar_condicao_escolhida_antes_de_abrir_o_plano",
+            "localizar_inicio_e_fim_de_oportunidade_autoral", "reconstituir_via_alternativa_sem_troca_de_objetivo",
+            "identificar_requisito_publicado_antes_da_execucao", "identificar_regra_comum_que_combina_contribuicoes",
+            "localizar_condicao_invocada_apos_o_desfecho", "separar_consequencia_esperada_e_razao_para_valorizar",
+        }
+        family = read("catalog/hmaa-guide-family.json")
+        variants = {row["id"]: row for row in family["variants"] if row["id"] in ids}
+        self.assertEqual(set(variants), ids)
+        self.assertEqual(len({row["indicator"]["id"] for row in variants.values()}), 18)
+        self.assertEqual(len({row["characteristic"]["id"] for row in variants.values()}), 18)
+        self.assertEqual(len({row["consent"] for row in variants.values()}), 18)
+        self.assertEqual(Counter(row["source"] for row in variants.values()), {
+            "renninger-bachrach-hidi-interesse-2019": 4, "schraw-moshman-teorias-metacognitivas-1995": 5,
+            "gollwitzer-intencoes-implementacao-1999": 5, "pekrun-controle-valor-2024": 4,
+        })
+        recall = variants["recordar_condicao_escolhida_antes_de_abrir_o_plano"]
+        self.assertIn("Sem abrir o plano", recall["prompts"][0]["prompt"])
+        self.assertIn("Só depois dos dois campos anteriores", recall["prompts"][2]["prompt"])
+        adequacy = variants["avaliar_limites_de_registro_antes_de_conhecer_a_tese"]
+        self.assertIn("Nenhuma tese", adequacy["instruction"])
+        self.assertIn("antes de formular explicações", adequacy["prompts"][1]["prompt"])
+        joint = variants["distinguir_contribuicoes_integradas_ao_estudo"]
+        self.assertEqual(joint["prompts"][1]["observable"], "Uso documentado das contribuições")
+        rule = variants["identificar_regra_comum_que_combina_contribuicoes"]
+        self.assertEqual(rule["prompts"][1]["observable"], "Dependência formal entre contribuições")
+        reminder = variants["comparar_condicao_planejada_com_evento_posterior"]
+        self.assertIn("quadro C", reminder["instruction"])
+        self.assertIn("pode produzir plano e diário", reminder["limitation"])
+        value = variants["separar_consequencia_esperada_e_razao_para_valorizar"]
+        self.assertIn("apenas prevista", value["prompts"][0]["prompt"])
+        self.assertIn("como razão", value["prompts"][1]["prompt"])
 
     def test_guided_adaptations_have_real_indicator_links_and_distinct_collections(self):
         activities = {row["id"]: row for row in read("catalog/hmaa-protocols.json")["activities"]}

@@ -20208,6 +20208,708 @@
           "observable": "Limite documental e qualidade da ordem"
         }
       ]
+    },
+    {
+      "id": "situar_novidade_diante_de_referencia_previa",
+      "title": "Situar algo novo diante do que já era conhecido",
+      "edition": "1.0.0",
+      "scope": "renninger-interesse-situacional-inicial",
+      "method": "reflexao",
+      "source": "renninger-bachrach-hidi-interesse-2019",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "renninger-novidade-no-contato-com-conteudo",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs58-novidade-no-contato-com-conteudo",
+        "version": 1
+      },
+      "instruction": "Leia: um objeto de papel pode cair mais devagar quando muda de forma, mesmo usando a mesma folha. Antes de buscar exemplos, anote se reconhece um aspecto que considera novo. Se a explicação já for familiar ou você não tiver referência, registre isso.",
+      "purpose": "Descrever a novidade percebida numa primeira exposição delimitada, em relação ao que a pessoa reconhece como anterior.",
+      "completion": "Registrar a exposição, a referência anterior quando disponível e o estado da comparação.",
+      "limitation": "Surpresa, curiosidade e atenção não substituem a identificação de novidade. A familiaridade é declarada e a ocasião fica restrita a esta explicação.",
+      "consent": "Autorizo guardar no laboratório cifrado minha observação voluntária sobre a novidade percebida nesta explicação breve. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual aspecto específico desta explicação você considerou? Escreva sem mencionar pessoas ou fontes privadas.",
+          "observable": "Aspecto da exposição"
+        },
+        {
+          "prompt": "O que você já conhecia antes desta leitura que ajuda a situar o aspecto? Se não houver referência, indique a lacuna.",
+          "observable": "Referência anterior declarada"
+        },
+        {
+          "prompt": "Como você registraria a familiaridade agora? Diferencie detalhe percebido como novo, já conhecido e relação indeterminada.",
+          "observable": "Comparação no primeiro contato"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_contribuicoes_integradas_ao_estudo",
+      "title": "Distinguir contribuições usadas em uma exploração conjunta",
+      "edition": "1.0.0",
+      "scope": "renninger-interesse-situacional-inicial",
+      "method": "observacao",
+      "source": "renninger-bachrach-hidi-interesse-2019",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "renninger-trabalho-conjunto-no-conteudo",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs58-trabalho-conjunto-no-conteudo",
+        "version": 1
+      },
+      "instruction": "No relato A, uma dupla compara sombras. Uma pessoa mede o comprimento e a outra desenha as posições. Ambas usam as duas anotações para organizar a explicação. No relato B, sentam no mesmo local, mas cada uma guarda e usa só suas anotações.",
+      "purpose": "Localizar contribuições complementares que são efetivamente usadas na exploração de um conteúdo.",
+      "completion": "Registrar as contribuições, seu uso conjunto quando aparecer e a diferença em relação à copresença.",
+      "limitation": "Os relatos descrevem uma atividade. Deixam em aberto simpatia, interesse, qualidade da explicação e duração do envolvimento.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura das contribuições nestes relatos fictícios sobre sombras. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais ações aparecem em cada relato? Separe dividir o local de dividir a exploração.",
+          "observable": "Contribuições e situação da atividade"
+        },
+        {
+          "prompt": "Qual produto indica que as duas anotações foram usadas juntas? Se faltar um trecho, deixe a combinação indeterminada.",
+          "observable": "Uso documentado das contribuições"
+        },
+        {
+          "prompt": "Compare A e B. Que diferença aparece no uso e o que você ainda não poderia dizer sobre o interesse das pessoas?",
+          "observable": "Copresença, uso conjunto e limites"
+        }
+      ]
+    },
+    {
+      "id": "localizar_resposta_orientadora_ligada_a_duvida",
+      "title": "Localizar uma orientação que responde à dúvida sobre o conteúdo",
+      "edition": "1.0.0",
+      "scope": "renninger-condicoes-de-acompanhamento-e-desafio",
+      "method": "observacao",
+      "source": "renninger-bachrach-hidi-interesse-2019",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "renninger-conversa-orientadora-na-exploracao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs77-orientacao-oferecida-sobre-conteudo",
+        "version": 1
+      },
+      "instruction": "Durante a exploração de um mapa fictício, surge a dúvida sobre por que dois pontos usam traços diferentes. Em A, a outra pessoa oferece discutir quando a legenda usa cada traço. Em B, oferece reservar mais tempo e buscar outro lugar para sentar. Nenhuma das duas conversas prossegue no relato.",
+      "purpose": "Identificar oportunidade de conversa que aborda uma dúvida de conteúdo durante a própria exploração.",
+      "completion": "Registrar a dúvida, a forma de orientação oferecida e se há evidência de continuidade.",
+      "limitation": "A oferta de conversa aparece sem demonstração da ação, adesão, compreensão posterior ou mudança de interesse.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação das ofertas de orientação no cenário de leitura de mapa. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que dúvida sobre o mapa aparece antes de cada oferta?",
+          "observable": "Dúvida sobre o conteúdo"
+        },
+        {
+          "prompt": "Que oferta trata do sentido dos traços e qual trata das condições de trabalho? Cite apenas o detalhe necessário.",
+          "observable": "Referente da oferta"
+        },
+        {
+          "prompt": "Em qual trecho terminam os registros? Diferencie orientação oferecida, continuidade desconhecida e demonstração que teria de ser observada.",
+          "observable": "Alcance documental da oferta"
+        }
+      ]
+    },
+    {
+      "id": "distinguir_tarefa_atribuida_e_parte_assumida",
+      "title": "Distinguir tarefa atribuída de parte da exploração assumida",
+      "edition": "1.0.0",
+      "scope": "renninger-condicoes-de-acompanhamento-e-desafio",
+      "method": "reflexao",
+      "source": "renninger-bachrach-hidi-interesse-2019",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "renninger-apropriacao-percebida-de-parte-da-exploracao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs77-parte-da-exploracao-identificada-como-propria",
+        "version": 1
+      },
+      "instruction": "Leia dois registros fictícios feitos após organizar fichas de leitura. Em ambos, uma parte foi distribuída. Em A, lê-se “considero minha iniciativa escolher a ordem das fichas”. Em B, lê-se “recebi as fichas e segui a ordem indicada”.",
+      "purpose": "Delimitar a parte da exploração que a pessoa atribui a si, preservando a distinção entre relato e distribuição.",
+      "completion": "Registrar a parte atribuída, a parte assumida quando declarada e eventual insuficiência de informação.",
+      "limitation": "Uma tarefa recebida ou executada deixa em aberto a experiência de apropriação. O relato não determina a participação real ou a qualidade.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação das duas atribuições no cenário fictício de leitura. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que parte foi recebida em cada cenário e qual ação se relaciona à ordem das fichas?",
+          "observable": "Parte atribuída no episódio"
+        },
+        {
+          "prompt": "Onde se afirma que a escolha da ordem foi iniciativa própria? Qual trecho é insuficiente para a mesma conclusão?",
+          "observable": "Apropriação declarada e contraste"
+        },
+        {
+          "prompt": "O que aconteceu por relato e o que permanece desconhecido sobre a contribuição?",
+          "observable": "Diferença entre registro e atribuição"
+        }
+      ]
+    },
+    {
+      "id": "prever_o_que_explicaria_de_texto_ainda_nao_lido",
+      "title": "Registrar o que espera explicar antes de ler um texto",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "method": "reflexao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-prever-compreensao-antes-da-leitura",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs87-compreensao-esperada-de-trecho-inedito",
+        "version": 1
+      },
+      "instruction": "Considere apenas o título autoral “Três percursos de água num jardim”. Antes de procurar texto, exemplos ou perguntas, escolha um aspecto que espera conseguir explicar depois da leitura. Se você já tiver visto uma versão daquela atividade, registre a exposição anterior ou deixe o caso em aberto.",
+      "purpose": "Anotar uma previsão prospectiva de compreensão ligada a um referente textual identificável.",
+      "completion": "Registrar o tema conhecido, o aspecto esperado e o que ainda falta para observar a compreensão.",
+      "limitation": "O roteiro guarda a previsão e a exposição anterior declarada. A compreensão efetiva exigiria uma observação posterior em separado.",
+      "consent": "Autorizo guardar no laboratório cifrado minha previsão sobre o aspecto do texto fictício que espero explicar. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que informação sobre o texto você tem neste momento? Indique se é apenas o título ou se há exposição anterior.",
+          "observable": "Informação disponível antes da leitura"
+        },
+        {
+          "prompt": "Qual aspecto específico, se houver, você espera explicar depois? Se o título for insuficiente, registre a incerteza.",
+          "observable": "Previsão prospectiva e referente"
+        },
+        {
+          "prompt": "Que observação posterior ajudaria a verificar a compreensão? Evite transformar sua previsão em resultado.",
+          "observable": "Condição para investigação posterior"
+        }
+      ]
+    },
+    {
+      "id": "registrar_dependencia_entre_estrategias_planejadas",
+      "title": "Registrar a ordem de duas estratégias antes de estudar",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-regulacao-cognicao",
+      "method": "reflexao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-sequenciar-estrategias-antes-da-tarefa",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs87-ordem-de-estrategias-de-estudo-planejada",
+        "version": 1
+      },
+      "instruction": "Imagine que vai ler uma explicação inédita sobre a circulação de ar em uma sala. Antes de começar, descreva até duas estratégias que usaria para acompanhar o texto. Inclua a ordem só se a segunda depender do que você pretende obter com a primeira.",
+      "purpose": "Observar o encadeamento declarado entre estratégias de estudo antes da execução.",
+      "completion": "Anotar estratégias, eventual ordem e produto da etapa anterior usado depois.",
+      "limitation": "Uma agenda ou lista de materiais não informa a ordem de estratégias cognitivas. O plano não verifica execução ou resultado.",
+      "consent": "Autorizo guardar no laboratório cifrado minha sequência prospectiva de estratégias para este estudo fictício. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que estratégia ou estratégias você consideraria para compreender esse texto?",
+          "observable": "Estratégias prospectivas"
+        },
+        {
+          "prompt": "Qual viria primeiro, se houver uma ordem? O que da primeira ajudaria a iniciar a outra?",
+          "observable": "Dependência declarada entre estratégias"
+        },
+        {
+          "prompt": "Você consegue identificar ordem, apenas lista ou indeterminação? Informe se a tarefa ainda não foi iniciada.",
+          "observable": "Estado prospectivo do encadeamento"
+        }
+      ]
+    },
+    {
+      "id": "articular_dois_episodios_em_uma_explicacao_de_estudo",
+      "title": "Articular duas experiências em uma explicação sobre estudar",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-formas-teoria",
+      "method": "reflexao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-funcao-integrativa-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs97-ligacao-de-experiencias-em-quadro-metacognitivo",
+        "version": 1
+      },
+      "instruction": "Escolha dois episódios neutros de aprendizagem, reais e genéricos ou fictícios. Evite nomes, notas ou locais. Primeiro descreva os episódios. Depois formule, se achar cabível, uma relação que ajude a interpretá-los em conjunto.",
+      "purpose": "Registrar uma conexão explícita entre episódios para organizar um modo de entender a própria aprendizagem.",
+      "completion": "Guardar duas descrições breves, a conexão quando enunciada e o limite da comparação.",
+      "limitation": "Uma conexão voluntária fica restrita aos relatos. Não classifica maturidade, teoria pessoal ou capacidade de aprender.",
+      "consent": "Autorizo guardar no laboratório cifrado minha relação voluntária entre dois episódios neutros de aprendizagem. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Descreva somente o primeiro episódio em termos gerais, sem incluir dados de identificação.",
+          "observable": "Primeira experiência delimitada"
+        },
+        {
+          "prompt": "Descreva somente o segundo, no mesmo nível de detalhe. Guarde a relação para o campo seguinte.",
+          "observable": "Segunda experiência delimitada"
+        },
+        {
+          "prompt": "Existe uma relação que ajude a entender os dois? Diferencie vínculo enunciado, casos apenas citados e dúvida sobre a conexão.",
+          "observable": "Ligação declarada entre experiências"
+        }
+      ]
+    },
+    {
+      "id": "avaliar_limites_de_registro_antes_de_conhecer_a_tese",
+      "title": "Avaliar um registro antes de conhecer a hipótese",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-formas-teoria",
+      "method": "observacao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-avaliar-evidencia-aparte-da-teoria",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs109-adequacao-de-observacao-antes-de-conhecer-postulado",
+        "version": 1
+      },
+      "instruction": "Leia somente esta nota fictícia: “Num exercício de reconstrução de um esquema, uma pessoa consultou o modelo uma vez. O relato omite quando a consulta ocorreu e quais partes ela reviu”. Nenhuma tese sobre a consulta é fornecida neste roteiro.",
+      "purpose": "Registrar um juízo sobre pertinência, método e lacunas de uma observação antes de vincular uma hipótese.",
+      "completion": "Identificar o que foi observado, o que falta e se houve exposição anterior a uma hipótese relacionada.",
+      "limitation": "A avaliação fica restrita à nota fictícia e à ordem relatada. O roteiro não revela hipótese nem examina seu efeito sobre o julgamento.",
+      "consent": "Autorizo guardar no laboratório cifrado minha avaliação circunscrita ao que a nota fictícia permite verificar. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual ação está documentada e de que modo ela foi registrada?",
+          "observable": "Conteúdo e método da observação"
+        },
+        {
+          "prompt": "Que distinção importante o detalhe ausente impediria perceber? Exponha um limite antes de formular explicações.",
+          "observable": "Lacuna e consequência para a observação"
+        },
+        {
+          "prompt": "Você conhecia uma hipótese específica sobre esta nota? Se sim ou se estiver em dúvida, registre a condição sem tentar comparar a tese.",
+          "observable": "Condição anterior ao juízo"
+        }
+      ]
+    },
+    {
+      "id": "localizar_condicao_explicitada_em_segunda_formulacao",
+      "title": "Localizar uma condição explicitada numa segunda formulação",
+      "edition": "1.0.0",
+      "scope": "schraw-moshman-formas-teoria",
+      "method": "observacao",
+      "source": "schraw-moshman-teorias-metacognitivas-1995",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "schraw-formalizacao-deliberada-de-pressuposto-informal",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs109-pressuposto-informal-tornado-proposicao-explicita",
+        "version": 1
+      },
+      "instruction": "Compare duas versões fictícias da mesma anotação sobre reler uma explicação. A inicial diz “reler ajuda a explicar”. A posterior especifica “se a releitura identificar uma lacuna que não apareceu na primeira passagem, uma nova explicação pode mencionar essa lacuna”. Um terceiro texto apenas troca “reler” por “ler outra vez”.",
+      "purpose": "Identificar a passagem de pressuposto amplo para uma condição explícita examinável.",
+      "completion": "Registrar a formulação inicial, a condição acrescentada e o contraste com a paráfrase.",
+      "limitation": "A condição é uma proposição fictícia. Sua explicitação não demonstra que o efeito ocorre ou que a pessoa adota uma teoria formal.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação das três formulações sobre releitura. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual relação entre reler e explicar existe nas primeiras palavras?",
+          "observable": "Pressuposto antes da elaboração"
+        },
+        {
+          "prompt": "Que condição nova a segunda versão especifica e qual observação seria pertinente a ela?",
+          "observable": "Condição explícita e relação com observação"
+        },
+        {
+          "prompt": "O terceiro texto muda uma condição ou apenas a redação? Se faltar informação entre versões, registre-a.",
+          "observable": "Contraste com paráfrase"
+        }
+      ]
+    },
+    {
+      "id": "comparar_condicao_planejada_com_evento_posterior",
+      "title": "Comparar sinal planejado com ocorrência posterior",
+      "edition": "1.0.0",
+      "scope": "gollwitzer-planejamento-contingente",
+      "method": "observacao",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "gollwitzer-ocasiao-antecipada",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs192-sinal-planejado-e-ocorrencia-documentada-em-separado",
+        "version": 1
+      },
+      "instruction": "Às 8h, um plano fictício registra “quando aparecer a etiqueta verde no quadro B, abrir a caixa azul”. O Diário A registra etiqueta verde no quadro B às 9h. O Diário B registra etiqueta verde no quadro C às 9h. Nenhum informa se uma caixa foi aberta.",
+      "purpose": "Confrontar o sinal escolhido prospectivamente com evento posterior cujas condições possam ser verificadas.",
+      "completion": "Registrar os dois documentos, o sinal por critérios e eventual correspondência com a ocorrência.",
+      "limitation": "O mesmo autor pode produzir plano e diário. A correspondência de registros não comprova execução ou efeito do plano.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação do sinal e da ocorrência nos registros fictícios. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que condição e hora constam do plano? Separe o sinal da ação futura.",
+          "observable": "Condição prospectiva e fonte"
+        },
+        {
+          "prompt": "Que evento e hora aparecem nos diários? Qual detalhe permite decidir a correspondência?",
+          "observable": "Ocorrência e cotejo do referente"
+        },
+        {
+          "prompt": "Que fonte sustenta cada marca? Diferencie coincidência da condição, execução desconhecida e possível origem comum.",
+          "observable": "Proveniência e limites de correspondência"
+        }
+      ]
+    },
+    {
+      "id": "formular_resposta_a_interferencia_em_acao_iniciada",
+      "title": "Registrar uma resposta prevista para proteger uma ação em curso",
+      "edition": "1.0.0",
+      "scope": "gollwitzer-finalidades-do-plano-em-execucao",
+      "method": "reflexao",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "template": {
+        "id": "criterio_decisao",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "gollwitzer-plano-para-proteger-acao-em-curso",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs69-resposta-preplanejada-a-interferencia",
+        "version": 1
+      },
+      "instruction": "Imagine que começará a organizar um caderno e que o marcador principal poderá se soltar depois de você já ter iniciado. Antes de começar, descreva, se achar útil, o que faria nesse caso para preservar o trabalho em curso. Separe isso de uma condição que apenas indique quando começar.",
+      "purpose": "Registrar uma condição antecipada e uma resposta cuja finalidade declarada seja manter uma ação já iniciada.",
+      "completion": "Registrar fase da ação, interferência prevista, resposta e finalidade, incluindo ausência de plano.",
+      "limitation": "A situação é prospectiva e fictícia. O registro não mostra que a interferência ou a resposta ocorreriam.",
+      "consent": "Autorizo guardar no laboratório cifrado meu plano condicional facultativo para proteger a organização fictícia do caderno. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação já estaria em andamento antes da interferência possível?",
+          "observable": "Fase da ação protegida"
+        },
+        {
+          "prompt": "Que ocorrência faria você considerar a resposta e qual seria essa resposta?",
+          "observable": "Par prospectivo interferência e resposta"
+        },
+        {
+          "prompt": "O que a resposta visa preservar? Diferencie isso de um sinal para começar uma ação nova.",
+          "observable": "Finalidade do plano e condição de início"
+        }
+      ]
+    },
+    {
+      "id": "recordar_condicao_escolhida_antes_de_abrir_o_plano",
+      "title": "Recordar uma ocasião antes de reabrir o plano",
+      "edition": "1.0.0",
+      "scope": "gollwitzer-mecanismos-candidatos-sinal-acao",
+      "method": "reflexao",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "template": {
+        "id": "registro_fonte_mental",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "gollwitzer-recordar-ocasiao-combinada",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs87-ocasiao-previa-recordada-sem-reexposicao",
+        "version": 1
+      },
+      "instruction": "Use o roteiro apenas se tiver anotado, numa sessão anterior, um sinal neutro para uma ação simples. Antes de abrir sua anotação, registre espontaneamente qual era a ocasião. Se não houver anotação anterior, ou se você já a consultou nesta ocasião, indique que a condição do roteiro não foi atendida. Evite reproduzir textos privados.",
+      "purpose": "Descrever a recordação da condição escolhida antes de qualquer consulta ou lista de alternativas.",
+      "completion": "Registrar intervalo aproximado, presença de consulta anterior, recordação voluntária e possível conferência em campo posterior.",
+      "limitation": "Ordem, intervalo e eventual conferência são declarados. Sem anotação independente, a correspondência fica em aberto. A atividade não mede retenção geral.",
+      "consent": "Autorizo guardar no laboratório cifrado meu relato voluntário de recordação de um sinal neutro, sem copiar a anotação privada. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Sem abrir o plano, escreva em termos gerais a ocasião que recorda. Pode indicar que não recorda, que está em dúvida ou que prefere não responder.",
+          "observable": "Recordação antes de reexposição"
+        },
+        {
+          "prompt": "A anotação antecede este roteiro? Estime o intervalo e indique se já a consultou nesta ocasião.",
+          "observable": "Janela e exposição declaradas"
+        },
+        {
+          "prompt": "Só depois dos dois campos anteriores, você pode conferir localmente a anotação. Registre se coincidiu, divergiu ou ficou indeterminado sem copiar seu conteúdo.",
+          "observable": "Cotejo posterior declarado"
+        }
+      ]
+    },
+    {
+      "id": "localizar_inicio_e_fim_de_oportunidade_autoral",
+      "title": "Localizar as duas fronteiras de uma oportunidade",
+      "edition": "1.0.0",
+      "scope": "gollwitzer-condicoes-e-preparacao-da-busca",
+      "method": "observacao",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "gollwitzer-duracao-curta-de-oportunidade-de-acao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs101-limites-de-disponibilidade-de-oportunidade",
+        "version": 1
+      },
+      "instruction": "Um quadro fictício informa que a portinhola de devolução destrava às 10h03 e trava às 10h07. Levar o estojo até o balcão costuma tomar dois minutos, mas isso não altera a janela. A referência deste cenário chama de breve uma janela de até cinco minutos. Em outro quadro, só a abertura aparece.",
+      "purpose": "Localizar a disponibilidade da ação em um intervalo definido no material, à parte de sua duração estimada.",
+      "completion": "Registrar os limites, a duração quando calculável e o critério local de brevidade.",
+      "limitation": "Os horários e o limiar pertencem ao caso fictício. Sem o limite final, a duração fica indeterminada. Nada informa velocidade pessoal.",
+      "consent": "Autorizo guardar no laboratório cifrado minha extração das marcas de disponibilidade nestes dois quadros fictícios. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Quais marcas informam começo e fim da disponibilidade? Qual é a marca de duração da tarefa?",
+          "observable": "Limites do intervalo e duração de ação"
+        },
+        {
+          "prompt": "No quadro completo, qual é a duração e como se relaciona ao critério do cenário?",
+          "observable": "Cálculo local quando os dois limites existem"
+        },
+        {
+          "prompt": "O que poderia ser afirmado no quadro incompleto? Separe ausência do limite e pressa suposta.",
+          "observable": "Abstenção diante de fronteira ausente"
+        }
+      ]
+    },
+    {
+      "id": "reconstituir_via_alternativa_sem_troca_de_objetivo",
+      "title": "Reconstituir uma via alternativa que conserva o objetivo",
+      "edition": "1.0.0",
+      "scope": "gollwitzer-condicoes-e-preparacao-da-busca",
+      "method": "observacao",
+      "source": "gollwitzer-intencoes-implementacao-1999",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "gollwitzer-troca-de-meio-apos-falha-com-meta-mantida",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs101-via-alternativa-descrita-apos-falha",
+        "version": 1
+      },
+      "instruction": "Num relato fictício, a meta é levar uma régua à caixa de ferramentas. A porta do corredor fica bloqueada. A pessoa tenta chegar à mesma caixa pelo pátio. Num relato paralelo, ela abandona a entrega e passa a etiquetar os estojos que já tem à mão.",
+      "purpose": "Distinguir falha da via, adoção de via alternativa e preservação da meta na mesma sequência.",
+      "completion": "Extrair meta inicial, falha, ação seguinte e continuidade ou mudança da meta.",
+      "limitation": "Os relatos descrevem relações documentais. A escolha de outra via não indica eficiência ou perseverança da pessoa.",
+      "consent": "Autorizo guardar no laboratório cifrado minha reconstrução das vias e metas neste relato fictício. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é a meta inicial e qual trecho mostra que a via ficou indisponível?",
+          "observable": "Meta inicial e falha documentada da via"
+        },
+        {
+          "prompt": "Que nova via é tentada e qual parte do objetivo permanece no primeiro relato?",
+          "observable": "Mudança de meio para a mesma meta"
+        },
+        {
+          "prompt": "Como o relato paralelo difere? Quando você deixaria em aberto se a meta permaneceu?",
+          "observable": "Contraste com mudança de objetivo"
+        }
+      ]
+    },
+    {
+      "id": "identificar_requisito_publicado_antes_da_execucao",
+      "title": "Identificar um requisito explícito antes da execução",
+      "edition": "1.0.0",
+      "scope": "pekrun-antecedentes-sociais-da-realizacao",
+      "method": "observacao",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-demanda-da-tarefa-de-realizacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs101-requisito-explicito-de-tarefa-autoral",
+        "version": 1
+      },
+      "instruction": "Compare duas instruções fictícias anteriores ao trabalho. Em A, lê-se “para concluir, ligue cada etiqueta ao objeto correspondente usando um traço azul”. Em B, lê-se apenas “esta etapa costuma exigir atenção”. Avalie somente o que os textos prescrevem.",
+      "purpose": "Extrair um requisito explícito de conclusão e a operação que a instrução pede.",
+      "completion": "Registrar requisito, operação indicada e o caso em que o texto não informa condição de conclusão.",
+      "limitation": "Uma propriedade descrita como difícil ou atenta não estabelece requisito. O roteiro não constata cumprimento, esforço ou desempenho.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação das condições escritas nas duas instruções fictícias. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que ação e recurso constam no texto A? Qual trecho define conclusão?",
+          "observable": "Operação e requisito explícitos"
+        },
+        {
+          "prompt": "O texto B informa como concluir? Indique os detalhes que faltam.",
+          "observable": "Lacuna na instrução contrastante"
+        },
+        {
+          "prompt": "Que observação adicional seria necessária para saber se alguém cumpriu o requisito?",
+          "observable": "Limite entre prescrição e execução"
+        }
+      ]
+    },
+    {
+      "id": "identificar_regra_comum_que_combina_contribuicoes",
+      "title": "Identificar uma regra de êxito que combina contribuições",
+      "edition": "1.0.0",
+      "scope": "pekrun-antecedentes-sociais-da-realizacao",
+      "method": "observacao",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "entrada_de_apoio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-estrutura-cooperativa-de-metas-de-realizacao",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs101-criterio-comum-de-exito-por-contribuicoes",
+        "version": 1
+      },
+      "instruction": "Duas regras fictícias antecedem uma atividade de catálogo. Pela regra A, o grupo conclui quando registros de objetos e localização são reunidos no mesmo índice. Pela regra B, cada pessoa conclui pela quantidade de fichas que identifica, mesmo que trabalhem lado a lado.",
+      "purpose": "Identificar uma regra de êxito em que contribuições separadas devem integrar o mesmo produto.",
+      "completion": "Registrar a unidade de êxito, a dependência entre contribuições e o contraste com critérios individuais.",
+      "limitation": "Uma regra compartilhada pode existir sem cooperação observada. O roteiro não mostra execução, interesse ou qualidade do trabalho.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura das condições de êxito nas duas regras fictícias. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Qual é a unidade que recebe a conclusão segundo cada regra?",
+          "observable": "Unidade da condição de êxito"
+        },
+        {
+          "prompt": "Quais contribuições precisam ser reunidas em A e o que pode ser contado separadamente em B?",
+          "observable": "Dependência formal entre contribuições"
+        },
+        {
+          "prompt": "Que documento precisaria ser observado depois para investigar se as contribuições de fato foram reunidas?",
+          "observable": "Distinção entre regra anunciada e uso"
+        }
+      ]
+    },
+    {
+      "id": "localizar_condicao_invocada_apos_o_desfecho",
+      "title": "Localizar uma condição citada para explicar um desfecho",
+      "edition": "1.0.0",
+      "scope": "pekrun-expectativas-e-atribuicoes-causais",
+      "method": "reflexao",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-atribuicao-retrospectiva-a-condicao-situacional",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs77-condicao-citada-em-explicacao-de-desfecho",
+        "version": 1
+      },
+      "instruction": "Depois de comparar duas plantas num relato fictício, lê-se “obtive traços menos definidos, o que atribuo à luz oblíqua durante a cópia”. Num segundo registro, escrito antes da atividade, lê-se “pode haver luz oblíqua hoje”. A tarefa pede identificar a explicação declarada, sem avaliar sua causa real.",
+      "purpose": "Separar condição invocada retrospectivamente, resultado referido e expectativa anterior.",
+      "completion": "Registrar os trechos relevantes, a relação que a pessoa declara e a condição que permanece incerta.",
+      "limitation": "Uma atribuição pode ser incompleta ou incorreta. O roteiro não testa causalidade, responsabilidade ou reação emocional.",
+      "consent": "Autorizo guardar no laboratório cifrado minha leitura das explicações declaradas nos relatos fictícios sobre a cópia. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que desfecho já é conhecido no primeiro relato e qual condição aparece nele?",
+          "observable": "Desfecho referido e condição citada"
+        },
+        {
+          "prompt": "Qual frase liga a condição ao desfecho como explicação da pessoa? Que relação falta no registro anterior?",
+          "observable": "Atribuição retrospectiva versus expectativa"
+        },
+        {
+          "prompt": "Que informação faltaria para investigar outras explicações possíveis?",
+          "observable": "Limites da explicação declarada"
+        }
+      ]
+    },
+    {
+      "id": "separar_consequencia_esperada_e_razao_para_valorizar",
+      "title": "Distinguir consequência esperada da razão para valorizar a atividade",
+      "edition": "1.0.0",
+      "scope": "pekrun-objetos-e-razoes-do-valor",
+      "method": "reflexao",
+      "source": "pekrun-controle-valor-2024",
+      "template": {
+        "id": "registro_ativacao_episodio",
+        "edition": "1.0.0"
+      },
+      "characteristic": {
+        "id": "pekrun-valor-instrumental-da-atividade",
+        "version": 1
+      },
+      "indicator": {
+        "id": "hirs85-valor-do-fazer-devido-a-consequencia",
+        "version": 1
+      },
+      "instruction": "Considere três declarações fictícias antes de etiquetar uma coleção. A: “dei valor a esta organização porque facilitará achar as peças”. B: “acho que ficará fácil achar as peças”. C: “gosto de ordenar as etiquetas, mesmo que ninguém consulte”. Compare as razões, mantendo a execução em aberto.",
+      "purpose": "Identificar uma consequência distinta atribuída como razão para valorizar o próprio fazer.",
+      "completion": "Registrar atividade, consequência esperada e papel declarado da consequência na avaliação do fazer.",
+      "limitation": "Os enunciados localizam uma razão situada. Não demonstram a consequência futura nem uma preferência geral.",
+      "consent": "Autorizo guardar no laboratório cifrado minha comparação das razões de valor neste cenário autoral sobre etiquetas. Posso omitir, recusar, pausar ou excluir.",
+      "prompts": [
+        {
+          "prompt": "Que atividade e consequências aparecem? Em que falas uma consequência está apenas prevista ou ausente?",
+          "observable": "Ação e consequência esperada separadas"
+        },
+        {
+          "prompt": "Qual fala apresenta uma consequência como razão para dar valor à atividade? Onde isso fica desconhecido?",
+          "observable": "Papel declarado da consequência"
+        },
+        {
+          "prompt": "Que fala valoriza o fazer em si e o que o conjunto deixa em aberto sobre o resultado futuro?",
+          "observable": "Razões do fazer e limite temporal"
+        }
+      ]
     }
   ]
 }

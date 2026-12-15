@@ -1938,14 +1938,13 @@ class OntologyExpansionTest(unittest.TestCase):
             "distinguir_opcao_oferecida_e_escolha_na_exploracao": "hirs58-escolha-de-procedimento-na-exploracao",
             "descrever_disponibilidade_e_manuseio_durante_exploracao": "hirs58-manipulacao-de-material-na-exploracao",
             "situar_ligacao_de_conteudo_com_experiencia_anterior": "hirs58-ligacao-do-conteudo-a-experiencia-propria",
+            "situar_novidade_diante_de_referencia_previa": "hirs58-novidade-no-contato-com-conteudo",
+            "distinguir_contribuicoes_integradas_ao_estudo": "hirs58-trabalho-conjunto-no-conteudo",
         }
         self.assertEqual(len(interest_activities), len(expected_interest_activities))
         self.assertEqual({entry["id"]: entry["protocol"]["atlas_node"] for entry in interest_activities},
                          expected_interest_activities)
-        self.assertEqual(set(interest_targets) - set(expected_interest_activities.values()), {
-            "hirs58-novidade-no-contato-com-conteudo",
-            "hirs58-trabalho-conjunto-no-conteudo",
-        })
+        self.assertEqual(set(expected_interest_activities.values()), set(interest_targets))
         consents = set()
         for entry in interest_activities:
             protocol = entry["protocol"]
