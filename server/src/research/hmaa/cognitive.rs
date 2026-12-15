@@ -909,6 +909,140 @@ static RECALL_DESIGN: LazyLock<RecallDesign> = LazyLock::new(|| {
     .expect("estímulos originais de evocação serial")
 });
 
+const PRIOR_LIST_FORMS: u16 = 4 * 2 * 3 * 3 * 3 * 3;
+
+#[derive(Deserialize)]
+struct PriorListDesign {
+    version: u8,
+    step_ms: u32,
+    gap_ms: u32,
+    answer_limit_ms: u32,
+    banks: Vec<[String; 12]>,
+}
+
+static PRIOR_LIST_DESIGN: LazyLock<PriorListDesign> = LazyLock::new(|| {
+    serde_json::from_str(include_str!(
+        "../../../../catalog/hmaa-prior-list-intrusion.json"
+    ))
+    .expect("estímulos originais de reconstrução da lista recente")
+});
+
+struct PriorListKey {
+    close: bool,
+    earlier: [u8; 3],
+    recent: [u8; 3],
+    options: [u8; 9],
+}
+
+impl PriorListKey {
+    fn new(form: u16, index: usize) -> Self {
+        let form = usize::from(form);
+        let pair = index / 2;
+        let close = (index % 2) ^ (pair % 2) ^ (form / 4 % 2) == 1;
+        let recent_group = (form % 4 + index) % 4;
+        let close_group = recent_group ^ (1 << (pair % 2));
+        let far_group = recent_group ^ 3;
+        let earlier_group = if close { close_group } else { far_group };
+        let [a, b, x, y] = [8, 24, 72, 216].map(|place| form / place % 3);
+        let ordered = |group: usize, offset: usize| {
+            std::array::from_fn(|position| (3 * group + (position + pair + offset) % 3) as u8)
+        };
+        let mut options = [0; 9];
+        for (class, group) in [recent_group, close_group, far_group]
+            .into_iter()
+            .enumerate()
+        {
+            let row = (class + pair + x) % 3;
+            for base in 0..3 {
+                let column = (base + pair + y) % 3;
+                options[3 * row + column] = (3 * group + base) as u8;
+            }
+        }
+        Self {
+            close,
+            earlier: ordered(earlier_group, a),
+            recent: ordered(recent_group, b),
+            options,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum PriorListEnd {
+    Completa,
+    Tempo,
+    Recusa,
+    Interrompida,
+}
+
+#[derive(Clone, Deserialize, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
+struct PriorListTrial {
+    earlier_ms: Option<u32>,
+    gap_ms: Option<u32>,
+    recent_ms: Option<u32>,
+    recall_ms: Option<u32>,
+    choice: [Option<u8>; 3],
+    input: Option<Input>,
+    end: PriorListEnd,
+}
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct PriorListBlock {
+    form: u16,
+    fixture_version: u8,
+    trials: Vec<PriorListTrial>,
+}
+
+impl PriorListTrial {
+    fn valid(&self, key: &PriorListKey, design: &PriorListDesign) -> bool {
+        let shown = [self.earlier_ms, self.gap_ms, self.recent_ms, self.recall_ms];
+        if shown
+            .windows(2)
+            .any(|pair| pair[0].is_none() && pair[1].is_some())
+        {
+            return false;
+        }
+        for (observed, nominal) in
+            shown
+                .into_iter()
+                .zip([3 * design.step_ms, design.gap_ms, 3 * design.step_ms])
+        {
+            if observed.is_some_and(|ms| !(nominal - 100..=nominal + 800).contains(&ms)) {
+                return false;
+            }
+        }
+        let mut seen = [false; 12];
+        let any_choice = self.choice.iter().any(Option::is_some);
+        if self.choice.iter().flatten().any(|code| {
+            !key.options.contains(code) || std::mem::replace(&mut seen[usize::from(*code)], true)
+        }) || any_choice != self.input.is_some()
+            || any_choice && self.recall_ms.is_none()
+        {
+            return false;
+        }
+        let limit = design.answer_limit_ms;
+        match self.end {
+            PriorListEnd::Completa => self.recall_ms.is_some_and(|ms| ms < limit),
+            PriorListEnd::Tempo => self
+                .recall_ms
+                .is_some_and(|ms| (limit..=limit + 800).contains(&ms)),
+            PriorListEnd::Recusa => !any_choice && self.recall_ms.is_some_and(|ms| ms < limit),
+            PriorListEnd::Interrompida => true,
+        }
+    }
+
+    fn elapsed_ms(&self) -> u64 {
+        [self.earlier_ms, self.gap_ms, self.recent_ms, self.recall_ms]
+            .into_iter()
+            .flatten()
+            .map(u64::from)
+            .sum()
+    }
+}
+
 #[derive(Clone, Copy, Deserialize, PartialEq)]
 #[serde(rename_all = "snake_case")]
 enum SpatialOrder {
@@ -956,6 +1090,7 @@ pub enum Kind {
     ReordenacaoEspacial,
     MemoriaVerbal,
     EvocacaoInterferenciaVerbal,
+    ReconstrucaoListaRecente,
     DeteccaoVisual,
     EstruturaVisual,
     BuscaVisual,
@@ -1013,7 +1148,7 @@ enum Device {
     Indefinido,
 }
 
-#[derive(Clone, Copy, Deserialize, Serialize)]
+#[derive(Clone, Copy, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 enum Input {
     Teclado,
@@ -1329,6 +1464,7 @@ pub enum Block {
     ReordenacaoEspacial { trials: Vec<SpatialOrderTrial> },
     MemoriaVerbal { trials: Vec<VerbalMemory> },
     EvocacaoInterferenciaVerbal { trials: Vec<SerialRecall> },
+    ReconstrucaoListaRecente(PriorListBlock),
     DeteccaoVisual { trials: Vec<Detection> },
     EstruturaVisual { trials: Vec<Detection> },
     BuscaVisual { trials: Vec<Detection> },
@@ -1416,6 +1552,8 @@ struct Summary {
     serial_recall: Option<[SerialRecallCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     spatial_order: Option<[SpatialOrderCounts; 2]>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    prior_list: Option<[PriorListCounts; 2]>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     proportion_procedure: Option<ProportionProcedureCounts>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -1513,6 +1651,49 @@ impl SerialRecallCounts {
                 Some(code) if *code == target[position] => self.exact += 1,
                 Some(code) if target.contains(code) => self.misplaced += 1,
                 Some(_) => self.intrusions += 1,
+            }
+        }
+    }
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct PriorListCounts {
+    planned: usize,
+    valid: usize,
+    timed_out: usize,
+    refused: usize,
+    interrupted: usize,
+    positions: usize,
+    exact: usize,
+    misplaced: usize,
+    earlier_choices: usize,
+    unseen_choices: usize,
+    omissions: usize,
+}
+
+impl PriorListCounts {
+    fn record(&mut self, trial: &PriorListTrial, key: &PriorListKey) {
+        match trial.end {
+            PriorListEnd::Tempo => self.timed_out += 1,
+            PriorListEnd::Recusa => {
+                self.refused += 1;
+                return;
+            }
+            PriorListEnd::Interrompida => {
+                self.interrupted += 1;
+                return;
+            }
+            PriorListEnd::Completa => {}
+        }
+        self.valid += 1;
+        for (expected, choice) in key.recent.iter().zip(trial.choice) {
+            self.positions += 1;
+            match choice {
+                Some(code) if code == *expected => self.exact += 1,
+                Some(code) if key.recent.contains(&code) => self.misplaced += 1,
+                Some(code) if key.earlier.contains(&code) => self.earlier_choices += 1,
+                Some(_) => self.unseen_choices += 1,
+                None => self.omissions += 1,
             }
         }
     }
@@ -1905,6 +2086,20 @@ impl Detection {
 }
 
 impl Submission {
+    pub fn preserves_prior_list(&self, previous: &Self) -> bool {
+        match (&self.block, &previous.block) {
+            (
+                Block::ReconstrucaoListaRecente(current),
+                Block::ReconstrucaoListaRecente(previous),
+            ) => {
+                current.form == previous.form
+                    && current.fixture_version == previous.fixture_version
+                    && current.trials.starts_with(&previous.trials)
+            }
+            _ => false,
+        }
+    }
+
     pub fn valid(&self, kind: Kind, complete: bool) -> bool {
         if self.interruptions > 200
             || self.duration_ms > 3_600_000
@@ -2018,6 +2213,28 @@ impl Submission {
                     && trials.iter().map(SerialRecall::elapsed_ms).sum::<u64>()
                         <= u64::from(self.duration_ms)
             }
+            Block::ReconstrucaoListaRecente(block) if kind == Kind::ReconstrucaoListaRecente => {
+                let PriorListBlock {
+                    form,
+                    fixture_version,
+                    trials,
+                } = block;
+                let design = &*PRIOR_LIST_DESIGN;
+                *form < PRIOR_LIST_FORMS
+                    && *fixture_version == design.version
+                    && length(trials.len(), design.banks.len())
+                    && trials
+                        .iter()
+                        .enumerate()
+                        .all(|(index, trial)| trial.valid(&PriorListKey::new(*form, index), design))
+                    && trials.iter().map(PriorListTrial::elapsed_ms).sum::<u64>()
+                        <= u64::from(self.duration_ms)
+                    && trials
+                        .iter()
+                        .filter(|trial| trial.end == PriorListEnd::Interrompida)
+                        .count()
+                        <= usize::from(self.interruptions)
+            }
             Block::DeteccaoVisual { trials } if kind == Kind::DeteccaoVisual => {
                 let present = trials.iter().filter(|trial| trial.signal_present).count();
                 length(trials.len(), DETECTION_TRIALS)
@@ -2061,7 +2278,7 @@ impl Submission {
             structure: None,
             conditions: None,
             confidence_accuracy: None,
-            serial_recall: None, spatial_order: None,
+            serial_recall: None, spatial_order: None, prior_list: None,
             proportion_procedure: None,
             rule_switch: None,
             interpretation: "Observação descritiva nesta execução. O relógio do navegador não mede a emissão física do estímulo nem o atraso do dispositivo de entrada.".into(),
@@ -2140,6 +2357,23 @@ impl Submission {
                 summary.misplaced = counts.iter().map(|count| count.misplaced).sum();
                 summary.serial_recall = Some(counts);
                 summary.interpretation = "Contagens descritivas por condição, sem escore. Leitura, digitação, ordem fixa, prática e diferenças visuais podem influenciar as respostas.".into();
+            }
+            Block::ReconstrucaoListaRecente(PriorListBlock { form, trials, .. }) => {
+                let mut counts = [PriorListCounts::default(), PriorListCounts::default()];
+                for index in 0..PRIOR_LIST_DESIGN.banks.len() {
+                    let key = PriorListKey::new(*form, index);
+                    let row = &mut counts[usize::from(key.close)];
+                    row.planned += 1;
+                    if let Some(trial) = trials.get(index) {
+                        row.record(trial, &key);
+                    }
+                }
+                summary.trials = trials.len();
+                summary.exact = counts.iter().map(|count| count.exact).sum();
+                summary.omissions = counts.iter().map(|count| count.omissions).sum();
+                summary.misplaced = counts.iter().map(|count| count.misplaced).sum();
+                summary.prior_list = Some(counts);
+                summary.interpretation = "Reconstrução com opções nesta execução. A leitura, a familiaridade com os itens, a busca na grade, a prática e o dispositivo podem influenciar as escolhas. Os tempos são marcas do navegador e as tentativas compartilham a mesma ocasião.".into();
             }
             Block::DeteccaoVisual { trials } => {
                 let mut counts = DetectionCounts::default();

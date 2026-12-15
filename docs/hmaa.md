@@ -1399,3 +1399,40 @@ proveniência da ocasião no Atlas. Trechos do mesmo artefato têm origem
 comum. A análise descreve a relação documentada e deixa em aberto a
 execução futura, a eficácia e as características da pessoa.
 [Família de roteiros](../catalog/hmaa-guide-family.json) · [Fonte BCTO](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)
+
+#### Reconstrução da lista mais recente
+
+No Advanced, duas listas de três pseudopalavras autorais antecedem uma grade
+com nove opções. A pessoa tenta reconstruir a lista mais recente por ordem e
+pode deixar posições vazias. A escolha de um código exibido apenas na lista
+anterior é o observável principal. A escolha de item inédito e a seleção de
+item recente em outra posição têm registros próprios. O HMAA vincula o
+resultado ao indicador `hirs144-intrusao-de-material-anterior-na-recordacao`
+como evidência experimental inconclusiva.
+
+Doze bancos disjuntos permitem seis tentativas por condição. A lista recente
+fica fixa para cada contraste teórico. Alternativas com distância mínima de
+uma ou duas letras à lista recente trocam de papel entre a lista anterior e o
+conjunto inédito. A grade e a lista recente permanecem iguais quando se troca
+somente a condição de uma forma. Cada execução usa uma das 648 formas.
+As rotações controlam as posições seriais e da grade no desenho. A amostra
+pode apresentar desequilíbrio. Os bancos aparecem em ordem fixa e a lista
+anterior precede a recente por definição da operação.
+
+A edição `1.0.0` usa a fixture `1`, com marca nominal de 650 ms por item,
+pausa nominal de 650 ms e janela de resposta de 8 s. O rascunho guarda
+códigos de escolha, forma, revisão da fixture, marcas de software, estado da
+janela e modalidade de entrada. O servidor preserva a forma e as tentativas
+já registradas ao estender o rascunho. O histórico mostra as condições da
+fixture conhecida. A contagem de escolhas da lista anterior usa todas as
+posições de janelas válidas, incluindo posições vazias. Recusas e interrupções
+ficam fora desse denominador. Uma janela encerrada por tempo conserva as
+escolhas disponíveis e as omissões. Se uma das condições não tiver janela
+válida, a comparação fica indisponível.
+
+A reconstrução assistida tem alcance distinto da evocação livre. Leitura,
+familiaridade, busca visual, ordem, dispositivo e estratégias podem afetar
+as escolhas. As marcas do navegador deixam em aberto a latência física. As
+tentativas compartilham pessoa e ocasião e os resultados permanecem
+descritivos. Uma nova fixture exige uma edição distinta do protocolo.
+[Estímulos autorais](../catalog/hmaa-prior-list-intrusion.json) · [Fonte científica indexada](../catalog/sources/hio-cognitive-atlas-processos-fontes.json)

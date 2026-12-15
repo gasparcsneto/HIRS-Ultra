@@ -1694,6 +1694,22 @@ impl Store {
                 if !check_context(context) || !observation.valid(kind, false) {
                     return Err(StoreError::InvalidSubmission);
                 }
+                if kind == cognitive::Kind::ReconstrucaoListaRecente
+                    && let Some(previous) =
+                        ctx.drafts.iter().find(|draft| draft.start_id == start.id)
+                {
+                    if previous.guide_version != protocol.execution.version {
+                        return Err(StoreError::InvalidSubmission);
+                    }
+                    let previous = previous
+                        .answers
+                        .get(EXPERIMENT_KEY)
+                        .and_then(|data| serde_json::from_str::<cognitive::Submission>(data).ok())
+                        .ok_or(StoreError::InvalidSubmission)?;
+                    if !observation.preserves_prior_list(&previous) {
+                        return Err(StoreError::InvalidSubmission);
+                    }
+                }
                 let payload =
                     serde_json::to_string(&observation).map_err(|_| StoreError::Database)?;
                 let answers = BTreeMap::from([(EXPERIMENT_KEY.to_string(), payload)]);

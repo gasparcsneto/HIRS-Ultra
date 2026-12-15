@@ -1381,6 +1381,131 @@ test('preserva a evocação serial pareada no Atlas sem guardar texto livre', as
   expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
 })
 
+test('reconstrói a lista recente e preserva origem, recusa e interrupção', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const fixture = JSON.parse(await readFile(new URL('../../catalog/hmaa-prior-list-intrusion.json', import.meta.url), 'utf8')) as {
+    version: number; indicator: string; step_ms: number; startup_ms: number; gap_ms: number; answer_limit_ms: number; banks: string[][]
+  }
+  const scope = 'cogatlas-origem-e-interferencia-na-memoria'
+  const title = 'Reconstruir a lista mais recente'
+  const legend = 'Reconstrução da lista mais recente'
+  const timeToOptions = fixture.startup_ms + 6 * fixture.step_ms + fixture.gap_ms
+  const getObservation = async () => {
+    const state = await (await request.get('/api/personal/hmaa?scope=' + scope)).json()
+    return JSON.parse(state.running.draft.answers.observacao_experimental)
+  }
+  await page.setViewportSize({ width: 320, height: 720 })
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0',
+  } })).status()).toBe(204)
+  await page.goto('/#biblioteca')
+  await page.getByLabel('Nível mínimo do protocolo').selectOption('3')
+  await page.getByText(title, { exact: true }).click()
+  await page.getByRole('link', { name: 'Preparar atividade' }).click()
+  await page.getByLabel('Perfil de profundidade').selectOption('3')
+  await page.getByLabel('Foco do planejamento').selectOption(scope)
+  await page.getByLabel('Tempo diário em minutos').fill('95')
+  await page.getByLabel('Orçamento diário de esforço').fill('10')
+  await page.getByRole('button', { name: 'Salvar configuração', exact: true }).click()
+  await page.getByRole('button', { name: /^Iniciar Reconstruir a lista mais recente em / }).click()
+  let task = page.getByRole('group', { name: legend })
+  await task.getByLabel('Contexto da tarefa').selectOption('estudo')
+  await expect(task.getByRole('button', { name: 'Iniciar tentativa' })).toBeDisabled()
+  await task.getByRole('checkbox').check()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect(page.getByText('Rascunho salvo neste laboratório.')).toBeVisible()
+  const started = await getObservation()
+  const form: number = started.block.form
+  expect(started.block).toEqual({ kind: 'reconstrucao_lista_recente', fixture_version: fixture.version, form, trials: [] })
+  expect(form).toBeGreaterThanOrEqual(0)
+  expect(form).toBeLessThan(648)
+  const capture = await task.evaluateHandle((element) => {
+    const seen: string[] = []
+    const observer = new MutationObserver(() => {
+      const shown = element.querySelector('.numerical-stimulus')?.textContent?.trim()
+      if (shown && shown !== seen[seen.length - 1]) seen.push(shown)
+    })
+    observer.observe(element, { childList: true, characterData: true, subtree: true })
+    return { seen, observer }
+  })
+  await task.getByRole('button', { name: 'Iniciar tentativa' }).click()
+  const options = task.getByRole('group', { name: 'Opções da lista' })
+  await expect(options).toBeVisible({ timeout: timeToOptions + 3_000 })
+  const words = await capture.evaluate(({ seen, observer }) => { observer.disconnect(); return seen })
+  await capture.dispose()
+  expect(words).toHaveLength(6)
+  const [earlier, recent] = [words.slice(0, 3), words.slice(3)]
+  const unseen = (await options.getByRole('button').allTextContents()).find((word) => !words.includes(word))!
+  expect(unseen).toBeTruthy()
+  await expect(options.getByRole('button')).toHaveCount(9)
+  await expect(task.getByRole('textbox')).toHaveCount(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(321)
+  await options.getByRole('button', { name: earlier[0], exact: true }).press('Enter')
+  await options.getByRole('button', { name: recent[0], exact: true }).press('Enter')
+  await options.getByRole('button', { name: unseen, exact: true }).press('Enter')
+  await task.getByRole('button', { name: 'Voltar uma posição' }).click()
+  await task.getByRole('button', { name: 'Deixar esta posição vazia' }).click()
+  await task.getByRole('button', { name: 'Registrar a lista' }).click()
+  await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await expect.poll(async () => (await getObservation()).block.trials).toHaveLength(1)
+  expect((await getObservation()).block.trials[0].choice).toEqual([
+    fixture.banks[0].indexOf(earlier[0]), fixture.banks[0].indexOf(recent[0]), null,
+  ])
+  await page.getByRole('button', { name: 'Pausar investigação' }).click()
+  await page.reload()
+  await page.getByRole('button', { name: 'Retomar investigação' }).click()
+  const resumed = await openSavedMemoryWithControlledClock(page)
+  await resumed.setViewportSize({ width: 320, height: 720 })
+  task = resumed.getByRole('group', { name: legend })
+  await task.getByRole('checkbox').check()
+  const start = task.getByRole('button', { name: 'Iniciar tentativa' })
+  await expect(task.getByText(/1 de 12 tentativas/)).toBeVisible()
+  await start.click()
+  await resumed.clock.runFor(timeToOptions - 1)
+  await expect(task.getByRole('group', { name: 'Opções da lista' })).toHaveCount(0)
+  await resumed.clock.runFor(1)
+  await task.getByRole('button', { name: 'Prefiro não responder' }).click()
+  await start.click()
+  await resumed.clock.runFor(fixture.startup_ms)
+  await resumed.evaluate(() => dispatchEvent(new Event('blur')))
+  await expect(task.getByText(/3 de 12 tentativas.*1 interrupção/)).toBeVisible()
+  await start.click()
+  await resumed.clock.runFor(timeToOptions + fixture.answer_limit_ms)
+  await expect(task.getByText(/4 de 12 tentativas/)).toBeVisible()
+  for (let index = 4; index < 12; index++) {
+    await start.click()
+    await resumed.clock.runFor(timeToOptions)
+    await task.getByRole('button', { name: 'Registrar a lista' }).click()
+  }
+  await resumed.clock.resume()
+  await task.getByRole('button', { name: 'Salvar tentativa(s)' }).click()
+  await task.getByRole('button', { name: 'Concluir experimento salvo' }).click()
+  await expect(task).toHaveCount(0)
+  const exported = await (await request.get('/api/export')).json()
+  const entry = exported.personal_research.entries[0]
+  const experiment = entry.experiment
+  expect(experiment.draft.block.form).toBe(form)
+  expect(experiment.draft.block.trials.slice(0, 4).map(({ end }: { end: string }) => end))
+    .toEqual(['completa', 'recusa', 'interrompida', 'tempo'])
+  expect(experiment.draft.interruption_events[0].reason).toBe('perda_de_foco')
+  const rows = experiment.summary.prior_list as { earlier_choices: number; misplaced: number; unseen_choices: number }[]
+  expect(rows.reduce((sum, row) => sum + row.earlier_choices, 0)).toBe(1)
+  expect(rows.reduce((sum, row) => sum + row.misplaced, 0)).toBe(1)
+  expect(rows.reduce((sum, row) => sum + row.unseen_choices, 0)).toBe(0)
+  expect(JSON.stringify(experiment)).not.toContain(earlier[0])
+  const evidencePath = '/api/personal/evidence/' + fixture.indicator
+  expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toHaveLength(1)
+  await resumed.goto('/#historico')
+  await resumed.locator('summary').filter({ hasText: title }).click()
+  await expect(resumed.getByText('Maior semelhança ortográfica', { exact: true }).first()).toBeVisible()
+  await expect(resumed.getByRole('link', { name: 'Consultar indicador no Atlas' }))
+    .toHaveAttribute('href', '#atlas?caracteristica=' + fixture.indicator)
+  expect((await request.delete('/api/personal/entries/' + entry.id, { headers })).status()).toBe(204)
+  expect((await (await request.get(evidencePath)).json()).atlas_evidence.observations).toEqual([])
+})
+
 test('preserva a revisão de origem ao abrir um vínculo histórico no Atlas', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)

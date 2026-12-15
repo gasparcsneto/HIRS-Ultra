@@ -1731,6 +1731,43 @@
       }
     },
     {
+      "id": "reconstrucao_lista_recente",
+      "title": "Reconstruir a lista mais recente",
+      "level": 3,
+      "minutes": 5,
+      "effort": 2,
+      "route": "#pesquisa-pessoal",
+      "instruction": "Observe duas listas de três pseudopalavras. Uma pausa separa as listas. Depois selecione na grade os itens da lista mais recente, na ordem de apresentação. Você pode deixar posições vazias ou recusar a tentativa.",
+      "eligibility": "experimento_original_descritivo",
+      "edition": "1.0.0",
+      "reuse_days": 1,
+      "method": "observacao",
+      "needs_observation": true,
+      "scope": "cogatlas-origem-e-interferencia-na-memoria",
+      "protocol": {
+        "atlas_node": "hirs144-intrusao-de-material-anterior-na-recordacao",
+        "purpose": "Observar escolhas de itens apresentados exclusivamente na lista anterior ao reconstruir a lista recente com opções.",
+        "completion": "Registrar doze tentativas planejadas. Separar escolhas da lista anterior, itens inéditos, posições da lista recente, omissões, recusas e interrupções.",
+        "limitation": "A grade oferece reconhecimento assistido. Leitura, familiaridade com a grafia, busca visual, prática e dispositivo podem influenciar escolhas. O contraste usa semelhança ortográfica e não isola um mecanismo de memória.",
+        "consent": "Autorizo guardar a variante do protocolo, os códigos de escolha, as marcas do navegador e o contexto desta tarefa no laboratório local. Posso recusar, pausar ou excluir o registro.",
+        "require_diary": true,
+        "execution": {
+          "version": "1.0.0",
+          "mode": "experimento",
+          "reason": "Preserva o desenho da lista anterior e as categorias de escolha com origem verificável.",
+          "steps": [],
+          "experiment": "reconstrucao_lista_recente"
+        },
+        "observed_outputs": [
+          {
+            "indicator": "hirs144-intrusao-de-material-anterior-na-recordacao",
+            "revision": 1,
+            "field": "summary.prior_list[].earlier_choices"
+          }
+        ]
+      }
+    },
+    {
       "id": "evocar_ordem_com_interferencia",
       "title": "Recordar palavras após estímulos de intervalo",
       "level": 3,

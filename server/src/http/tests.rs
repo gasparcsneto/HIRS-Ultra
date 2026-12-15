@@ -4786,6 +4786,165 @@ async fn spatial_reordering_preserves_rule_prefix_and_missing_opportunities() {
 }
 
 #[tokio::test]
+async fn prior_list_reconstruction_preserves_origin_and_consent_in_exports() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+    hmaa_profile(&router).await;
+    let scope = "cogatlas-origem-e-interferencia-na-memoria";
+    let kind = "reconstrucao_lista_recente";
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(3);
+    settings["focus"] = json!(scope);
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+    let post = |body| async { local(&router, Method::POST, HMAA_ACTION, body).await.0 };
+    assert_eq!(
+        post(json!({"revision":1,"action":"iniciar","scope":scope,"activity":kind})).await,
+        StatusCode::NO_CONTENT
+    );
+
+    // In form zero, the earlier group is 9–11 in trial 0 and 0–2 in trial 1.
+    let mut trials = vec![
+        json!({"earlier_ms":1950,"gap_ms":650,"recent_ms":1950,
+        "recall_ms":8000,"choice":[null,null,null],"input":null,"end":"tempo"});
+        12
+    ];
+    trials[0] = json!({"earlier_ms":1950,"gap_ms":650,"recent_ms":1950,"recall_ms":400,
+        "choice":[9,0,3],"input":"teclado","end":"completa"});
+    trials[1] = json!({"earlier_ms":1950,"gap_ms":650,"recent_ms":1950,"recall_ms":300,
+        "choice":[3,null,6],"input":"toque","end":"completa"});
+    trials[2]["end"] = json!("recusa");
+    trials[2]["recall_ms"] = json!(500);
+    trials[3] = json!({"earlier_ms":1950,"gap_ms":null,"recent_ms":null,"recall_ms":null,
+        "choice":[null,null,null],"input":null,"end":"interrompida"});
+    let events: Vec<_> = (140_000..140_012)
+        .map(|elapsed| json!({"reason":"perda_de_foco","elapsed_ms":elapsed}))
+        .collect();
+    let mut save = json!({"revision":2,"action":"salvar_experimento","accepted":false,"context":"estudo",
+        "observation":{"device":"celular","duration_ms":145000,"interruptions":12,"interruption_events":events,
+            "block":{"kind":kind,"form":0,"fixture_version":1,"trials":trials}}});
+    assert_eq!(post(save.clone()).await, StatusCode::FORBIDDEN);
+    save["accepted"] = json!(true);
+    for (field, value) in [("form", json!(648)), ("fixture_version", json!(2))] {
+        let mut invalid = save.clone();
+        invalid["observation"]["block"][field] = value;
+        assert_eq!(post(invalid).await, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+    for (field, value) in [
+        ("choice", json!([6, 0, 3])),
+        ("choice", json!([9, 9, 3])),
+        ("recall_ms", json!(8000)),
+        ("recent_ms", Value::Null),
+    ] {
+        let mut invalid = save.clone();
+        invalid["observation"]["block"]["trials"][0][field] = value;
+        assert_eq!(post(invalid).await, StatusCode::UNPROCESSABLE_ENTITY);
+    }
+
+    let mut prefix = save.clone();
+    prefix["observation"]["block"]["trials"] = json!(trials[..1]);
+    assert_eq!(post(prefix.clone()).await, StatusCode::NO_CONTENT);
+    let plan_route = format!("{HMAA}?scope={scope}");
+    let current_plan = || async {
+        local(&router, Method::GET, &plan_route, Value::Null)
+            .await
+            .1
+    };
+    let snapshot = current_plan().await;
+    assert_eq!(snapshot["revision"], 3);
+    assert!(snapshot["running"]["draft"]["answers"].is_object());
+    assert_eq!(
+        post(json!({"revision":3,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+    assert_eq!(
+        current_plan().await["running"]["draft"],
+        snapshot["running"]["draft"]
+    );
+    save["revision"] = json!(3);
+    let mut change_form = save.clone();
+    // The alternate orientation preserves the response options across these synthetic rows.
+    change_form["observation"]["block"]["form"] = json!(4);
+    let mut rewrite = save.clone();
+    rewrite["observation"]["block"]["trials"][0]["choice"] = json!([9, 1, 3]);
+    let mut truncate = save.clone();
+    truncate["observation"]["block"]["trials"] = json!([]);
+    for invalid in [change_form, rewrite, truncate] {
+        assert_eq!(post(invalid).await, StatusCode::UNPROCESSABLE_ENTITY);
+        let current = current_plan().await;
+        assert_eq!(current["revision"], 3);
+        assert_eq!(current["running"]["draft"], snapshot["running"]["draft"]);
+    }
+    prefix["revision"] = json!(3);
+    assert_eq!(post(prefix).await, StatusCode::NO_CONTENT);
+    save["revision"] = json!(4);
+    assert_eq!(post(save.clone()).await, StatusCode::NO_CONTENT);
+    assert_eq!(
+        post(json!({"revision":5,"action":"pausar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":6,"action":"retomar"})).await,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        post(json!({"revision":7,"action":"concluir_roteiro","accepted":true})).await,
+        StatusCode::NO_CONTENT
+    );
+    let (_, export) = local(&router, Method::GET, "/api/export", Value::Null).await;
+    let entry = &export["personal_research"]["entries"][0];
+    let experiment = &entry["experiment"];
+    assert_eq!(entry["activity_id"], kind);
+    assert_eq!(entry["activity_version"], "1.0.0");
+    assert_eq!(entry["protocol_guide_version"], "1.0.0");
+    assert_eq!(experiment["draft"]["block"], save["observation"]["block"]);
+    let serialized = serde_json::to_vec(experiment).unwrap();
+    assert!(serialized.len() <= 4096);
+    assert!(!String::from_utf8(serialized).unwrap().contains("befati"));
+    let expected = |refused, interrupted, exact, misplaced, earlier_choices, omissions| {
+        json!({
+            "planned":6,"valid":5,"timed_out":4,"refused":refused,"interrupted":interrupted,"positions":15,
+            "exact":exact,"misplaced":misplaced,"earlier_choices":earlier_choices,"unseen_choices":1,"omissions":omissions
+        })
+    };
+    assert_eq!(
+        experiment["summary"]["prior_list"],
+        json!([expected(0, 1, 0, 1, 1, 12), expected(1, 0, 1, 0, 0, 13)])
+    );
+    let route = "/api/personal/evidence/hirs144-intrusao-de-material-anterior-na-recordacao";
+    let (_, dossier) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(dossier["atlas_evidence"]["inconclusive"], 1);
+    assert_eq!(
+        dossier["atlas_evidence"]["observations"][0]["result_kind"],
+        "experimento_original"
+    );
+    let entry_route = format!("/api/personal/entries/{}", entry["id"].as_str().unwrap());
+    assert_eq!(
+        local(&router, Method::DELETE, &entry_route, Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, cleared) = local(&router, Method::GET, route, Value::Null).await;
+    assert_eq!(cleared["atlas_evidence"]["observations"], json!([]));
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(&router, Method::GET, route, Value::Null).await.0,
+        StatusCode::FORBIDDEN
+    );
+}
+
+#[tokio::test]
 async fn declared_agreement_groups_distinct_records_without_inferring_independence() {
     let root = private_test_root();
     let router = app(

@@ -3,6 +3,7 @@ import re
 import unittest
 from collections import Counter
 from fractions import Fraction
+from itertools import product
 from math import gcd
 from pathlib import Path
 
@@ -145,11 +146,11 @@ class CatalogTest(unittest.TestCase):
         def contains(scope, current):
             return current == scope or any(contains(scope, parent) for parent in parents.get(current, []))
 
-        self.assertEqual(len({row["id"] for row in protocols}), 678)
+        self.assertEqual(len({row["id"] for row in protocols}), 679)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "orientado" for p in protocols), 613)
         self.assertEqual(sum(p["protocol"]["execution"]["mode"] == "externo" for p in protocols), 13)
         for level in range(1, 6):
-            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 345, 3: 183, 4: 52, 5: 22}[level])
+            self.assertEqual(sum(p["level"] == level for p in protocols), {1: 76, 2: 345, 3: 184, 4: 52, 5: 22}[level])
         for row in protocols:
             self.assertEqual(nodes[row["scope"]]["kind"], "subdominio")
             self.assertTrue(row["instruction"].strip() and row["minutes"] > 0 and row["effort"] > 0)
@@ -165,7 +166,7 @@ class CatalogTest(unittest.TestCase):
                 self.assertEqual(len({step["id"] for step in guide["steps"]}), 3)
                 self.assertTrue(all(step["prompt"].strip() and step["observable"].strip() for step in guide["steps"]))
             elif guide["mode"] == "experimento":
-                self.assertIn(guide["experiment"], {"escolha_visual", "sinal_visual_unico", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal", "reordenacao_espacial"} | read("catalog/hmaa-binary-stimuli.json").keys())
+                self.assertIn(guide["experiment"], {"escolha_visual", "sinal_visual_unico", "memoria_espacial", "deteccao_visual", "memoria_verbal", "estrutura_visual", "evocacao_interferencia_verbal", "reordenacao_espacial", "reconstrucao_lista_recente"} | read("catalog/hmaa-binary-stimuli.json").keys())
                 self.assertTrue(protocol["require_diary"])
                 self.assertEqual(guide["steps"], [])
             else:
@@ -999,6 +1000,63 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual(crossed["cenarios"][scenario]["vies_em_posicoes"], 0)
         self.assertEqual(crossed["cenarios"]["transferencia_da_condicao_anterior"]["vies_em_posicoes"], .025)
         self.assertGreater(designs["cruzado_sem_uma_forma"]["equilibrio"]["desequilibrio_maximo_por_posicao"], 0)
+
+    def test_prior_list_crosses_origin_similarity_and_positions(self):
+        fixture = read("catalog/hmaa-prior-list-intrusion.json")
+        banks = fixture["banks"]
+        self.assertEqual((fixture["version"], fixture["step_ms"], fixture["gap_ms"], fixture["answer_limit_ms"]),
+                         (1, 650, 650, 8000))
+        self.assertEqual(len(banks), 12)
+        tokens = [word for bank in banks for word in bank]
+        self.assertEqual(len(set(tokens)), 144)
+        self.assertTrue(all(re.fullmatch(r"[bdfgmnptv][eu][bdfgmnptv][ao][bdfgmnptv][aiu]", word)
+                            for word in tokens))
+        roles, orders, grid_positions = Counter(), Counter(), Counter()
+        for g, a, b, x, y in product(range(4), range(3), range(3), range(3), range(3)):
+            within_form = [Counter(), Counter()]
+            grid_within_form = [Counter(), Counter()]
+            for bank_index, bank in enumerate(banks):
+                pair, period = divmod(bank_index, 2)
+                target = (g + bank_index) % 4
+                flips = (1, 2) if pair % 2 == 0 else (2, 1)
+                nearby, far = target ^ flips[0], target ^ flips[0] ^ flips[1]
+                groups = [[bank[group * 3 + item] for item in range(3)] for group in (target, nearby, far)]
+                for distance, alternatives in enumerate(groups[1:], 1):
+                    for alternative, matching_target in zip(alternatives, groups[0]):
+                        mismatches = [sum(a != b for a, b in zip(alternative, word)) for word in groups[0]]
+                        self.assertEqual(min(mismatches), distance)
+                        self.assertEqual(sum(a != b for a, b in zip(alternative, matching_target)), distance)
+                self.assertEqual(len(set(sum(groups, []))), 9)
+                for orientation in range(2):
+                    condition = (period + pair + orientation) % 2
+                    origins = ("recente", "anterior", "inedita") if condition else ("recente", "inedita", "anterior")
+                    for category, (origin, words) in enumerate(zip(origins, groups)):
+                        for base, word in enumerate(words):
+                            roles[word, condition, origin] += 1
+                            row, column = (category + pair + x) % 3, (base + pair + y) % 3
+                            grid_positions[word, condition, origin, row, column] += 1
+                            grid_within_form[orientation][condition, category, base, "linha", row] += 1
+                            grid_within_form[orientation][condition, category, base, "coluna", column] += 1
+                            if origin != "inedita":
+                                position = (base - pair - (b if origin == "recente" else a)) % 3
+                                orders[word, condition, origin, position] += 1
+                                within_form[orientation][condition, origin, base, position] += 1
+            for orientation in range(2):
+                self.assertEqual(set(within_form[orientation].values()), {2})
+                self.assertEqual(set(grid_within_form[orientation].values()), {2})
+        self.assertEqual(len(roles), 144 * 2 * 3)
+        self.assertEqual(len(orders), 144 * 2 * 2 * 3)
+        self.assertEqual(len(grid_positions), 144 * 2 * 3 * 9)
+        for counts in (roles, orders, grid_positions):
+            self.assertEqual(len(set(counts.values())), 1)
+        catalogue = read("catalog/hmaa-protocols.json")["activities"]
+        protocol = next(item["protocol"] for item in catalogue if item["id"] == "reconstrucao_lista_recente")
+        self.assertEqual(protocol["atlas_node"], fixture["indicator"])
+        self.assertEqual(protocol["observed_outputs"], [{"indicator": fixture["indicator"], "revision": 1,
+                                                        "field": "summary.prior_list[].earlier_choices"}])
+        self.assertTrue(any(link["from"] == {"id": fixture["indicator"], "version": 1}
+                            and link["to"] == {"id": "cogatlas-trm-4a3fd79d0adab", "version": 1}
+                            and link["predicate"] == "operacionaliza" for link in read("catalog/ontology.json")["relations"]))
 
     def test_grammar_task_balances_number_condition_and_serial_position(self):
         trials = read("catalog/hmaa-binary-stimuli.json")["concordancia_gramatical"]["trials"]

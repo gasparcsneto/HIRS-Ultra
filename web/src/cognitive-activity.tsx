@@ -5,6 +5,7 @@ import binaryDesigns from '../../catalog/hmaa-binary-stimuli.json'
 import simpleCue from '../../catalog/hmaa-simple-cue.json'
 import visualStimuli from '../../catalog/hmaa-visual-structure.json'
 import verbalInterference from '../../catalog/hmaa-verbal-interference.json'
+import priorListDesign from '../../catalog/hmaa-prior-list-intrusion.json'
 
 type BinaryKind = keyof typeof binaryDesigns
 type Segment = number[]
@@ -115,12 +116,14 @@ function DirectionalCueBoard({ cue }: { cue: DirectionalCue }) {
 }
 
 const serialRecallKind = 'evocacao_interferencia_verbal'
+const priorListKind = 'reconstrucao_lista_recente'
+const priorListForms = 4 * 2 * 3 ** 4
 const spatialOrderKind = 'reordenacao_espacial'
 export const spatialOrderDesign = spatialOrder as {
   indicator: string; step_ms: number; startup_ms: number; rule_delay_ms: number; answer_limit_ms: number
   labels: Record<'direta' | 'inversa', string>; trials: { condition: 'direta' | 'inversa'; positions: number[] }[]
 }
-export type CognitiveKind = 'escolha_visual' | 'sinal_visual_unico' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | typeof spatialOrderKind | BinaryKind
+export type CognitiveKind = 'escolha_visual' | 'sinal_visual_unico' | 'memoria_espacial' | 'deteccao_visual' | 'memoria_verbal' | 'estrutura_visual' | typeof serialRecallKind | typeof priorListKind | typeof spatialOrderKind | BinaryKind
 type Device = 'computador' | 'celular' | 'tablet' | 'indefinido'
 type Input = 'teclado' | 'mouse' | 'toque' | 'outro'
 type Context = 'estudo' | 'trabalho' | 'cotidiano'
@@ -136,6 +139,34 @@ type SerialRecall = Pick<RecallStimulus, 'pair' | 'condition' | 'target'> & {
   choice: (number | null)[]; presentation_ms: number; interval_ms: number; recall_ms: number; input: Input
 }
 type SerialRecallCounts = { positions: number; exact: number; misplaced: number; intrusions: number; omissions: number }
+type PriorListTrial = {
+  earlier_ms: number | null; gap_ms: number | null; recent_ms: number | null; recall_ms: number | null
+  choice: (number | null)[]; input: Input | null; end: 'completa' | 'tempo' | 'recusa' | 'interrompida'
+}
+type PriorListBlock = { kind: typeof priorListKind; form: number; fixture_version: number; trials: PriorListTrial[] }
+type PriorListProgress = Omit<PriorListTrial, 'end' | 'recall_ms'> & { recallStarted: number | null }
+type PriorListCounts = {
+  planned: number; valid: number; timed_out: number; refused: number; interrupted: number; positions: number
+  exact: number; misplaced: number; earlier_choices: number; unseen_choices: number; omissions: number
+}
+
+export function priorListStimulus(form: number, index: number) {
+  const pair = Math.floor(index / 2)
+  const close = (index % 2) ^ (pair % 2) ^ (Math.floor(form / 4) % 2)
+  const recentGroup = (form % 4 + index) % 4
+  const closeGroup = recentGroup ^ (1 << (pair % 2))
+  const farGroup = recentGroup ^ 3
+  const [a, b, x, y] = [8, 24, 72, 216].map((place) => Math.floor(form / place) % 3)
+  const bank = priorListDesign.banks[index]
+  const ordered = (group: number, offset: number) => [0, 1, 2].map((position) => bank[group * 3 + (position + pair + offset) % 3])
+  const options = new Array<number>(9)
+  const groups = [recentGroup, closeGroup, farGroup]
+  groups.forEach((group, category) => {
+    const row = (category + pair + x) % 3
+    for (let base = 0; base < 3; base++) options[3 * row + (base + pair + y) % 3] = 3 * group + base
+  })
+  return { earlier: ordered(close ? closeGroup : farGroup, a), recent: ordered(recentGroup, b), options, bank, close: close === 1 }
+}
 type Detection = { signal_present: boolean; response: boolean | null; onset_ms: number; response_ms: number | null
   frame_ms: number; input: Input | null; confidence: number | null; preview_ms?: number; object_choice?: number
   preview_slots_ms?: [number, number]
@@ -152,7 +183,7 @@ type VisualCounts = { trials: number; correct: number; errors: number; omissions
 type DetectionCounts = { hits: number; false_alarms: number; misses: number; correct_rejections: number; confidence_responses: number }
 type Interruption = { reason: 'pagina_oculta' | 'perda_de_foco' | 'manual' | 'temporizacao_irregular'; elapsed_ms: number }
 type DetectionBlock = { kind: 'deteccao_visual' | 'estrutura_visual' | BinaryKind; trials: Detection[] }
-type Block = DetectionBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
+type Block = DetectionBlock | PriorListBlock | { kind: 'escolha_visual'; trials: Reaction[] } | { kind: 'memoria_espacial'; trials: Memory[] }
   | { kind: 'sinal_visual_unico'; trials: SimpleCueTrial[] }
   | { kind: typeof spatialOrderKind; trials: SpatialOrderTrial[] }
   | { kind: 'memoria_verbal'; trials: VerbalMemory[] } | { kind: typeof serialRecallKind; trials: SerialRecall[] }
@@ -167,6 +198,7 @@ export type ExperimentReport = {
     rule_switch?: { same_expected_answer: number; current_only: number; prior_only: number; omitted_when_distinct: number }
     serial_recall?: [SerialRecallCounts, SerialRecallCounts]
     spatial_order?: [SpatialOrderCounts, SpatialOrderCounts]
+    prior_list?: [PriorListCounts, PriorListCounts]
     detection?: DetectionCounts }
 }
 
@@ -174,7 +206,8 @@ const devices: Record<Device, string> = { computador: 'Computador', celular: 'Ce
 const contexts: Record<Context, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
 const sideNames = ['Esquerda', 'Direita']
 const legacyTrialLimits = { escolha_visual: 8, sinal_visual_unico: simpleCue.trials, memoria_espacial: 4, memoria_verbal: 4, deteccao_visual: 8,
-  estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length, [spatialOrderKind]: spatialOrderDesign.trials.length }
+  estrutura_visual: visualStimuli.length, [serialRecallKind]: recallStimuli.length,
+  [priorListKind]: priorListDesign.banks.length, [spatialOrderKind]: spatialOrderDesign.trials.length }
 const displayMillis = 650
 const durationCap = 3_600_000
 
@@ -225,13 +258,20 @@ type Screen =
   | { view: 'exibicao'; cell: number }
   | { view: 'recuperacao'; target: Cells; display: number; choices: number[]; input: Input | null; order: number[]; recallStart: number }
   | { view: 'evocacao'; stimulus: RecallStimulus; display: number; interval: number; recallStart: number; answers: string[] }
+  | { view: 'lista_recente'; options: number[]; bank: string[]; position: number }
 
 function initial(kind: CognitiveKind, saved?: string): Observation {
   if (saved) {
     const record = JSON.parse(saved) as Observation
     if (record.block.kind === kind) return record
   }
-  const block = { kind, trials: [] } as Block
+  let block = { kind, trials: [] } as Block
+  if (kind === priorListKind) {
+    const range = 2 ** 16
+    let sample = randomIndex(range)
+    while (sample >= range - range % priorListForms) sample = randomIndex(range)
+    block = { kind, form: sample % priorListForms, fixture_version: priorListDesign.version, trials: [] }
+  }
   return { device: 'indefinido', duration_ms: 0, interruptions: 0, block }
 }
 
@@ -415,6 +455,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   const lockedChoice = useRef<Detection | null>(null)
 
   const spatialProgress = useRef<SpatialOrderProgress | null>(null)
+  const priorListProgress = useRef<PriorListProgress | null>(null)
   const openWindow = useRef<{ classification: Detection; action: ProspectiveAction | null } | null>(null)
 
   function observeWindow(end: ProspectiveWindow['end']): Detection | null {
@@ -434,6 +475,15 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     }
   }
 
+  function priorListRecord(end: PriorListTrial['end']): PriorListTrial | null {
+    const progress = priorListProgress.current
+    if (!progress) return null
+    const { recallStarted, ...record } = progress
+    const recall_ms = recallStarted === null ? null : Math.floor(performance.now() - recallStarted)
+    const choice = end === 'recusa' ? [null, null, null] : record.choice
+    return { ...record, end, recall_ms, choice, input: choice.some((code) => code !== null) ? record.input : null }
+  }
+
   function stop() {
     spatialProgress.current = null
     openWindow.current = null
@@ -449,6 +499,8 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
   function interrupt(reason: Interruption['reason'] = 'manual') {
     if (!running.current) return
     const spatial = spatialRecord('interrompida')
+    const priorList = priorListRecord('interrompida')
+    priorListProgress.current = null
     const deferred = observeWindow('interrompida')
     const locked = lockedChoice.current
     lockedChoice.current = null
@@ -462,7 +514,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       ...current, interruptions: Math.min(200, current.interruptions + 1),
       duration_ms: elapsed,
       interruption_events: events.length === 12 ? events : [...events, { reason, elapsed_ms: elapsed }],
-      block: spatial && current.block.kind === spatialOrderKind
+      block: priorList && current.block.kind === priorListKind
+        ? { ...current.block, trials: [...current.block.trials, priorList] }
+        : spatial && current.block.kind === spatialOrderKind
         ? { kind: spatialOrderKind, trials: [...current.block.trials, spatial] }
         : deferred && current.block.kind === 'classificacao_com_acao_adiada'
         ? { kind: current.block.kind, trials: [...current.block.trials, deferred] }
@@ -491,9 +545,10 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
 
   useEffect(() => { if (disabled) interrupt() }, [disabled])
 
-  function keep(trial: Reaction | SimpleCueTrial | Memory | VerbalMemory | Detection | SerialRecall | SpatialOrderTrial) {
+  function keep(trial: Reaction | SimpleCueTrial | Memory | VerbalMemory | Detection | SerialRecall | SpatialOrderTrial | PriorListTrial) {
     if (!running.current) return
     const duration = Math.round(performance.now() - timing.current.start)
+    priorListProgress.current = null
     lockedChoice.current = null
     stop()
     setScreen({ view: 'pronta' })
@@ -501,7 +556,9 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     setObservation((current) => ({
       ...current,
       duration_ms: Math.min(durationCap, current.duration_ms + duration),
-      block: 'shown_cells' in trial && current.block.kind === spatialOrderKind
+      block: 'earlier_ms' in trial && current.block.kind === priorListKind
+        ? { ...current.block, trials: [...current.block.trials, trial] }
+        : 'shown_cells' in trial && current.block.kind === spatialOrderKind
         ? { kind: spatialOrderKind, trials: [...current.block.trials, trial] }
         : 'planned_wait_ms' in trial && current.block.kind === 'sinal_visual_unico'
         ? { kind: current.block.kind, trials: [...current.block.trials, trial] }
@@ -557,27 +614,59 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       })
       return
     }
+    const showSequence = (items: string[], step: number, done: (elapsed: number) => void) => {
+      const started = performance.now()
+      const show = (index: number) => {
+        if (index < items.length) {
+          setScreen({ view: 'antecedente', shown: items[index] })
+          schedule(step, () => show(index + 1))
+          return
+        }
+        const elapsed = Math.round(performance.now() - started)
+        const nominal = step * items.length
+        if (elapsed < nominal - 100 || elapsed > nominal + 800) return interruptTiming()
+        done(elapsed)
+      }
+      show(0)
+    }
     if (kind === serialRecallKind) {
       const stimulus = recallStimuli[observation.block.trials.length]
-      const showSequence = (items: string[], done: (elapsed: number) => void) => {
-        const started = performance.now()
-        const step = verbalInterference.step_ms
-        const show = (index: number) => {
-          if (index < items.length) {
-            setScreen({ view: 'antecedente', shown: items[index] })
-            schedule(step, () => show(index + 1))
-            return
-          }
-          const elapsed = Math.round(performance.now() - started)
-          const nominal = step * items.length
-          if (elapsed < nominal - 100 || elapsed > nominal + 800) return interruptTiming()
-          done(elapsed)
-        }
-        show(0)
-      }
-      schedule(450, () => showSequence(stimulus.target.map((index) => verbalInterference.word_bank[index]), (display) => {
-        showSequence(stimulus.distractors, (interval) => {
+      const step = verbalInterference.step_ms
+      schedule(450, () => showSequence(stimulus.target.map((index) => verbalInterference.word_bank[index]), step, (display) => {
+        showSequence(stimulus.distractors, step, (interval) => {
           setScreen({ view: 'evocacao', stimulus, display, interval, recallStart: performance.now(), answers: ['', '', ''] })
+        })
+      }))
+      return
+    }
+    if (observation.block.kind === priorListKind) {
+      const { earlier, recent, options, bank } = priorListStimulus(observation.block.form, observation.block.trials.length)
+      const { step_ms: step, startup_ms: startup, gap_ms: gap, answer_limit_ms: limit } = priorListDesign
+      const progress: PriorListProgress = { choice: [null, null, null], input: null, earlier_ms: null,
+        recent_ms: null, gap_ms: null, recallStarted: null }
+      priorListProgress.current = progress
+      schedule(startup, () => showSequence(earlier, step, (earlierMs) => {
+        progress.earlier_ms = earlierMs
+        setScreen({ view: 'aguarde' })
+        const gapStarted = performance.now()
+        schedule(gap, () => {
+          const observedGap = Math.round(performance.now() - gapStarted)
+          if (observedGap < gap - 100 || observedGap > gap + 800) return interruptTiming()
+          progress.gap_ms = observedGap
+          showSequence(recent, step, (recentMs) => {
+            progress.recent_ms = recentMs
+            progress.recallStarted = performance.now()
+            setScreen({ view: 'lista_recente', options, bank, position: 0 })
+            const expire = () => {
+              const record = priorListRecord('tempo')
+              if (!record || record.recall_ms === null) return
+              const remaining = limit - record.recall_ms
+              if (remaining > 0) schedule(remaining + 1, expire)
+              else if (remaining < -800) interruptTiming()
+              else keep(record)
+            }
+            schedule(limit, expire)
+          })
         })
       }))
       return
@@ -889,6 +978,29 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
     if (row && row.recall_ms !== null && row.recall_ms < spatialOrderDesign.answer_limit_ms) keep(row)
   }
 
+  function updatePriorList(code: number | null, input: Input) {
+    const progress = priorListProgress.current
+    if (screen.view !== 'lista_recente' || screen.position >= 3 || !progress || progress.recallStarted === null
+      || performance.now() - progress.recallStarted >= priorListDesign.answer_limit_ms
+      || (code !== null && progress.choice.includes(code))) return
+    progress.choice[screen.position] = code
+    if (code !== null) progress.input = progress.input && progress.input !== input ? 'outro' : input
+    setScreen({ ...screen, position: screen.position + 1 })
+  }
+
+  function undoPriorList() {
+    const progress = priorListProgress.current
+    if (screen.view !== 'lista_recente' || screen.position === 0 || !progress) return
+    const position = screen.position - 1
+    progress.choice[position] = null
+    setScreen({ ...screen, position })
+  }
+
+  function finishPriorList(end: 'completa' | 'recusa') {
+    const record = priorListRecord(end)
+    if (record && record.recall_ms !== null && record.recall_ms < priorListDesign.answer_limit_ms) keep(record)
+  }
+
   function recordRecall(input: Input) {
     if (screen.view !== 'evocacao') return
     const choice = screen.answers.map((answer) => {
@@ -919,6 +1031,7 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
       ? { paddingInline: 'clamp(.35rem, 2vw, 1rem)' } : undefined}>
     <legend>{design?.legend ?? (kind === serialRecallKind ? 'Evocação serial de palavras com intervalo'
       : kind === spatialOrderKind ? 'Reordenação de posições'
+      : kind === priorListKind ? 'Reconstrução da lista mais recente'
       : kind === 'memoria_verbal' ? 'Tarefa original de palavras' : 'Tarefa visual original')}</legend>
     <p>Use as mesmas condições quando quiser comparar sessões. Este registro usa o relógio do navegador e descreve apenas a tarefa.</p>
     <label>Contexto da tarefa<select value={context} disabled={fixedContext !== null || isRunning || total > 0}
@@ -1124,6 +1237,25 @@ export function CognitiveActivity({ kind, saved, fixedContext, savedContext, con
               answers: screen.answers.map((previous, position) => position === index ? event.target.value : previous) })} />
         </label>)}
         <button type="button" className="button secondary" onClick={(event) => recordRecall(inputFor(event))}>Registrar evocação</button>
+      </>}
+      {screen.view === 'lista_recente' && <>
+        <p>Reconstrua somente a lista mais recente. Você pode deixar posições vazias.</p>
+        <p role="status">{screen.position === 3 ? 'Três posições revisadas.' : `Selecione o item da posição ${screen.position + 1}.`}</p>
+        <ol aria-label="Posições da resposta">{(priorListProgress.current?.choice ?? []).map((code, position) =>
+          <li key={position}>{code === null ? 'Em branco' : screen.bank[code]}</li>)}</ol>
+        <div className="cognitive-grid" role="group" aria-label="Opções da lista">
+          {screen.options.map((code) => <button key={code} type="button"
+            disabled={screen.position === 3 || priorListProgress.current?.choice.includes(code)}
+            onClick={(event) => updatePriorList(code, inputFor(event))}>{screen.bank[code]}</button>)}
+        </div>
+        <div className="actions">
+          <button type="button" className="button secondary" disabled={screen.position === 3}
+            onClick={(event) => updatePriorList(null, inputFor(event))}>Deixar esta posição vazia</button>
+          <button type="button" className="button secondary" disabled={screen.position === 0}
+            onClick={undoPriorList}>Voltar uma posição</button>
+          <button type="button" className="button secondary" onClick={() => finishPriorList('completa')}>Registrar a lista</button>
+          <button type="button" className="button secondary" onClick={() => finishPriorList('recusa')}>Prefiro não responder</button>
+        </div>
       </>}
       {(kind === 'memoria_espacial' || kind === spatialOrderKind)
         && (screen.view === 'exibicao' || screen.view === 'recuperacao' || screen.view === 'intervalo_espacial') && <>
