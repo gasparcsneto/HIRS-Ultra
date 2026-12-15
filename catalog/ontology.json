@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.198.0",
+  "release": "0.199.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -56130,6 +56130,279 @@
         "bcto-hbcp-2026-11-10"
       ],
       "operationalization": "Localizar o convite, a ação e a ocasião. Registrar o critério de sucesso descrito no material."
+    },
+    {
+      "id": "bcto-007062",
+      "kind": "subdominio",
+      "label": "Orientação da atenção a consequências de uma conduta na BCTO",
+      "definition": "Procedimentos que direcionam a atenção a consequências esperadas da conduta no curso comum dos acontecimentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007072",
+      "kind": "subdominio",
+      "label": "Orientação da atenção a pensamentos, sentimentos e ações alheias na BCTO",
+      "definition": "Procedimentos que tornam identificável o que outras pessoas pensam, fazem ou sentem em relação a uma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007079",
+      "kind": "subdominio",
+      "label": "Alteração de estímulo externo associado à conduta na BCTO",
+      "definition": "Procedimentos que criam, fortalecem ou reduzem uma associação entre uma conduta e um estímulo ambiental.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007173",
+      "kind": "subdominio",
+      "label": "Orientação da atenção à conduta na BCTO",
+      "definition": "Procedimentos que direcionam a atenção a uma conduta, incluindo a existência de uma alternativa nova.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007069",
+      "kind": "faceta",
+      "label": "Comparar consequências favoráveis e desfavoráveis",
+      "definition": "Orientar a identificação e a comparação explícita de consequências favoráveis e desfavoráveis de realizar ou deixar de realizar a conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007070",
+      "kind": "faceta",
+      "label": "Convidar à imaginação comparativa de desfechos futuros",
+      "definition": "Guiar a imaginação e a comparação de consequências futuras de realizar ou deixar de realizar a mesma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007073",
+      "kind": "faceta",
+      "label": "Convidar à comparação social de uma conduta",
+      "definition": "Dirigir a atenção da pessoa à conduta de outra e relacioná-la com sua própria conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007074",
+      "kind": "faceta",
+      "label": "Informar a avaliação alheia de uma conduta",
+      "definition": "Dar atenção à possibilidade de aprovação ou desaprovação de outras pessoas quanto à conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-050990",
+      "kind": "faceta",
+      "label": "Informar uma regra social sobre a conduta",
+      "definition": "Comunicar uma regra social que se aplique à conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-051019",
+      "kind": "faceta",
+      "label": "Mostrar mudança em pensamentos, sentimentos ou ações alheias",
+      "definition": "Dar atenção a uma mudança no que outras pessoas pensam, sentem ou fazem a respeito de uma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007080",
+      "kind": "faceta",
+      "label": "Introduzir um lembrete para uma intenção anterior",
+      "definition": "Introduzir um estímulo externo para facilitar uma conduta para a qual já havia intenção formada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007081",
+      "kind": "faceta",
+      "label": "Apresentar uma pista já associada à conduta",
+      "definition": "Introduzir um sinal externo cuja associação à conduta já existe, com a finalidade de evocá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007174",
+      "kind": "faceta",
+      "label": "Dar atenção à possibilidade de uma conduta nova",
+      "definition": "Dirigir a atenção à possibilidade de realizar uma conduta nova para a pessoa no contexto em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs199-matriz-de-consequencias-de-realizar-ou-nao-realizar",
+      "kind": "indicador",
+      "label": "Orientação para comparar consequências de executar ou omitir uma ação",
+      "definition": "Orientação registrada para pesar vantagens e inconvenientes de realizar ou omitir uma mesma ação no cenário apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar no material uma instrução para comparar vantagens e inconvenientes das duas escolhas quanto à mesma ação."
+    },
+    {
+      "id": "hirs199-instrucao-pareada-de-imaginacao-de-desfechos",
+      "kind": "indicador",
+      "label": "Instrução para imaginar dois desfechos em cenários comparáveis",
+      "definition": "Orientação para a imaginação de dois cenários futuros comparáveis que diferem quanto à realização da ação focal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar os dois convites explícitos para imaginar desfechos futuros, um com a ação e outro sem ela, e a orientação para cotejá-los."
+    },
+    {
+      "id": "hirs199-convite-a-comparar-condutas-com-referente-comum",
+      "kind": "indicador",
+      "label": "Convite documentado para comparar a própria conduta com a de outra pessoa",
+      "definition": "Enunciado em que um interlocutor apresenta a conduta alheia e solicita cotejo com a conduta do destinatário sob uma dimensão comum.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Encontrar o enunciado que apresenta a ação alheia e pede comparação com a ação do destinatário, conservando a dimensão focal."
+    },
+    {
+      "id": "hirs199-avaliacao-alheia-comunicada-com-fonte-e-ato",
+      "kind": "indicador",
+      "label": "Avaliação de uma ação atribuída a outra fonte e comunicada ao ator",
+      "definition": "Aprovação ou desaprovação de uma ação identificada cuja autoria é atribuída e cuja transmissão ao destinatário está registrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar quem expressou aprovação ou desaprovação, sobre qual ação e em que trecho a informação chegou ao destinatário."
+    },
+    {
+      "id": "hirs199-regra-social-explicita-transmitida-em-situacao",
+      "kind": "indicador",
+      "label": "Comunicação de regra social vigente para uma ação no cenário",
+      "definition": "Enunciado que transmite ao ator uma regra vigente no grupo para a ação e ocasião representadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar o trecho que comunica ao ator uma regra do grupo e situar o ato e a ocasião em que a regra se aplica."
+    },
+    {
+      "id": "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo",
+      "kind": "indicador",
+      "label": "Comunicação de mudança de reação do mesmo grupo entre duas ocasiões",
+      "definition": "Mensagem sobre reação modificada do mesmo grupo à mesma conduta entre duas ocasiões explicitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar a mensagem sobre mudança e verificar o mesmo grupo, a mesma conduta e a reação registrada em cada ocasião."
+    },
+    {
+      "id": "hirs199-lembrete-apos-intencao-ja-documentada",
+      "kind": "indicador",
+      "label": "Lembrete vinculado a uma intenção registrada anteriormente",
+      "definition": "Ocasião de lembrete relativo a uma intenção de agir que já constava de outro artefato da mesma sequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Conferir a ordem de dois artefatos, um com intenção anterior do ator e outro com lembrete relativo à mesma ação."
+    },
+    {
+      "id": "hirs199-pista-reapresentada-com-associacao-documentada",
+      "kind": "indicador",
+      "label": "Pista reapresentada cuja ligação anterior à ação está documentada",
+      "definition": "Reapresentação de um sinal cuja ligação anterior à mesma ação foi explicitada no material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar a reapresentação do mesmo sinal e a ocorrência anterior em que o material estabeleceu sua associação à ação."
+    },
+    {
+      "id": "hirs199-mensagem-que-destaca-conduta-nova-no-cenario",
+      "kind": "indicador",
+      "label": "Mensagem que chama a atenção para uma conduta nova no cenário",
+      "definition": "Comunicação que destaca uma possibilidade de ação cuja novidade para o destinatário consta do cenário de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar a mensagem, o destinatário e o detalhe do contexto que sustenta a novidade da ação proposta."
     }
   ],
   "relations": [
@@ -124092,6 +124365,314 @@
       },
       "to": {
         "id": "bcto-007139",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007062",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-26",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007079",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007173",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007069",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007062",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007070",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007062",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007073",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007074",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-050990",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-051019",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007072",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007080",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007079",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007081",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007079",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007174",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007173",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-matriz-de-consequencias-de-realizar-ou-nao-realizar",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007069",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-instrucao-pareada-de-imaginacao-de-desfechos",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007070",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-convite-a-comparar-condutas-com-referente-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007073",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-avaliacao-alheia-comunicada-com-fonte-e-ato",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007074",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-regra-social-explicita-transmitida-em-situacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-050990",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-051019",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-lembrete-apos-intencao-ja-documentada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007080",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-pista-reapresentada-com-associacao-documentada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007081",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs199-mensagem-que-destaca-conduta-nova-no-cenario",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007174",
         "version": 1
       },
       "predicate": "operacionaliza",

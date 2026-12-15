@@ -1509,3 +1509,27 @@ sobreposição operacional. Os seis vínculos novos são candidatos. A edição
 acrescenta três subdomínios, sete características e seis indicadores, com seis
 primeiros vínculos diretos de natureza documental.
 [Folha de curadoria](../catalog/sources/hio-procedimentos-de-orientacao-e-pratica-bcto.tsv) · [Fonte e edição](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)
+
+### Atlas 0.199.0. Referentes e pistas em procedimentos documentados
+
+A mesma edição da BCTO sustenta quatro agrupamentos e nove procedimentos
+candidatos ligados a consequências, referências sociais, estímulos externos e
+atenção à conduta. A indicação de ancestralidade no arquivo de origem é distinta
+da localização num macrodomínio do Atlas. A operação proposta em cada nova ficha
+é a leitura de uma situação fictícia com referente, ocasião e contraste definidos.
+
+Uma matriz de consequências e um roteiro pareado de imaginação registram ações
+diferentes. Na referência social, o expediente distingue o convite à comparação,
+a avaliação atribuída e comunicada, a regra transmitida e a comunicação de mudança
+de reação do mesmo grupo. Na atenção à conduta, distingue uma ação recém-apresentada
+de uma opção já conhecida. Uma intenção que precede um lembrete deixa um registro
+temporal diferente da associação anterior exigida para reconhecer a reapresentação
+de uma pista. As operações não aferem efeito, memória ou propensão individual.
+
+Os candidatos `007023` e `007027` foram excluídos neste recorte. O primeiro se
+sobrepõe ao indicador de conteúdo e momento de devolutiva da execução. O segundo
+descreve devolutiva de desfecho, cuja inclusão dependeria de revisão da distinção
+entre execução e resultado no pai vigente. A ficha de opção oferecida `051020`
+também ficou fora por sobreposição com alternativas já presentes no Atlas. O
+lote acrescenta nove primeiros vínculos candidatos a procedimentos documentais.
+[Folha de curadoria](../catalog/sources/hio-referentes-e-pistas-bcto.tsv) · [Fonte e edição](../catalog/sources/hio-metodos-bcto-v20261110-fontes.json)

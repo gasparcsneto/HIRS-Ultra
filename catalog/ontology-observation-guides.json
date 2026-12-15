@@ -1,6 +1,6 @@
 {
-  "version": "1.104.0",
-  "ontology_release": "0.198.0",
+  "version": "1.105.0",
+  "ontology_release": "0.199.0",
   "indicators": {
     "chs-inducao-acertos": {
       "method": "tarefa original",
@@ -11467,6 +11467,60 @@
       "context": "Codificar diálogo fictício sobre uma ocasião prévia em que foram ordenados cartões segundo uma regra declarada.",
       "window": "Do episódio anterior descrito ao turno que solicita a sua lembrança.",
       "limitation": "Elogio genérico, crença atual de capacidade e previsão futura ficam fora. Um diálogo completo sustenta ausência. Referente incerto, episódio omitido e recusa são condições separadas. O convite registra um ato do material e não uma lembrança confirmada ou efeito psicológico."
+    },
+    "hirs199-matriz-de-consequencias-de-realizar-ou-nao-realizar": {
+      "method": "Localizar no material uma instrução para comparar vantagens e inconvenientes das duas escolhas quanto à mesma ação.",
+      "context": "Ficha fictícia de planejamento sobre organizar cartões por cor antes de uma atividade, com escolhas e critérios descritos.",
+      "window": "Do enunciado de orientação ao quadro comparativo previsto no artefato.",
+      "limitation": "Uma consequência isolada ou uma tabela sem vínculo com a ação focal fica fora. Um artefato completo pode registrar ausência. Direção incerta, omissão e recusa são situações distintas. O contraste documental deixa em aberto a decisão e seus efeitos."
+    },
+    "hirs199-instrucao-pareada-de-imaginacao-de-desfechos": {
+      "method": "Identificar os dois convites explícitos para imaginar desfechos futuros, um com a ação e outro sem ela, e a orientação para cotejá-los.",
+      "context": "Áudio descrito como roteiro fictício em texto para a preparação de uma mesa de oficina, com as demais condições declaradas iguais.",
+      "window": "Do primeiro convite à comparação prevista das imagens mentais.",
+      "limitation": "Uma lista externa de prós e contras ou a imaginação de somente um desfecho fica fora do contraste. Num roteiro completo é possível marcar ausência. Cenário incerto, omissão e recusa recebem categorias próprias. O convite não demonstra que a pessoa imaginou ou que o desfecho ocorreu."
+    },
+    "hirs199-convite-a-comparar-condutas-com-referente-comum": {
+      "method": "Encontrar o enunciado que apresenta a ação alheia e pede comparação com a ação do destinatário, conservando a dimensão focal.",
+      "context": "Trecho fictício entre um facilitador e um participante sobre devolver peças ao mesmo compartimento.",
+      "window": "Da apresentação da ação alheia ao turno que solicita a comparação.",
+      "limitation": "Mencionar a frequência de uma ação alheia ou comparar competências genéricas fica fora. Um diálogo completo permite marcar ausência. Referente incerto, omissão e recusa são registrados separadamente. A solicitação não informa como a pessoa se compara ou se mudou."
+    },
+    "hirs199-avaliacao-alheia-comunicada-com-fonte-e-ato": {
+      "method": "Identificar quem expressou aprovação ou desaprovação, sobre qual ação e em que trecho a informação chegou ao destinatário.",
+      "context": "Dois bilhetes fictícios sobre redistribuir materiais compartilhados com papéis de origem e destinatário explícitos.",
+      "window": "Do bilhete de origem à comunicação documentada da avaliação da mesma ação.",
+      "limitation": "A previsão do participante ou a aprovação genérica de sua pessoa fica fora. Artefatos completos permitem marcar ausência de comunicação. Origem incerta, omissão e recusa têm registros próprios. A mensagem atribuída não confirma uma opinião privada nem o efeito no destinatário."
+    },
+    "hirs199-regra-social-explicita-transmitida-em-situacao": {
+      "method": "Localizar o trecho que comunica ao ator uma regra do grupo e situar o ato e a ocasião em que a regra se aplica.",
+      "context": "Regulamento e recado fictícios sobre a devolução de instrumentos de desenho numa oficina.",
+      "window": "Da regra disponível no cenário ao recado dirigido ao ator na ocasião descrita.",
+      "limitation": "Uma regra apenas disponível no arquivo, uma opinião e a frequência de uma prática ficam fora. Num conjunto completo pode-se marcar ausência de comunicação. Regra incerta, omissão e recusa são diferentes. O recado não comprova adesão da pessoa ou aplicação da regra."
+    },
+    "hirs199-mudanca-comunicada-de-reacao-do-mesmo-grupo": {
+      "method": "Localizar a mensagem sobre mudança e verificar o mesmo grupo, a mesma conduta e a reação registrada em cada ocasião.",
+      "context": "Dois recortes fictícios de reuniões de uma equipe sobre um procedimento de guarda de cartões, com data relativa e destinatário.",
+      "window": "Da primeira reação descrita até a comunicação sobre a segunda ocasião.",
+      "limitation": "Comparar grupos distintos, apresentar duas opiniões sem data ou omitir a informação da mudança fica fora. Registros completos permitem marcar ausência. Identidade incerta, omissão e recusa recebem rótulos distintos. A mensagem não estima tendência social nem mudança pessoal."
+    },
+    "hirs199-lembrete-apos-intencao-ja-documentada": {
+      "method": "Conferir a ordem de dois artefatos, um com intenção anterior do ator e outro com lembrete relativo à mesma ação.",
+      "context": "Plano e bilhete fictícios sobre recolocar uma régua no armário depois de desenhar.",
+      "window": "Da formação explicitada da intenção ao surgimento do lembrete, antes da execução.",
+      "limitation": "Um bilhete que apresenta uma ação pensada só depois dele fica fora. Dois artefatos completos podem mostrar ausência de intenção prévia. Ordem indeterminada, omissão e recusa recebem registros distintos. A ordem documentada não confirma lembrança ou execução."
+    },
+    "hirs199-pista-reapresentada-com-associacao-documentada": {
+      "method": "Identificar a reapresentação do mesmo sinal e a ocorrência anterior em que o material estabeleceu sua associação à ação.",
+      "context": "Sequência fictícia em papel com orientação anterior sobre um cartão listrado e repetição do cartão mais tarde para a mesma ação.",
+      "window": "Da apresentação inicial que associa sinal e ação até a reapresentação do sinal.",
+      "limitation": "Um sinal aleatório ou lembrete novo sem ligação anterior fica fora. Uma sequência completa sustenta ausência. Ligação incerta, omissão e recusa ficam separadas. A correspondência documental não mede aquisição associativa, memória ou alteração comportamental."
+    },
+    "hirs199-mensagem-que-destaca-conduta-nova-no-cenario": {
+      "method": "Localizar a mensagem, o destinatário e o detalhe do contexto que sustenta a novidade da ação proposta.",
+      "context": "Inventário e aviso fictícios de uma tarefa de acondicionar folhas, com alternativas anteriores e uma alternativa que acaba de ser apresentada.",
+      "window": "Do inventário anterior ao aviso que põe a possibilidade nova em pauta.",
+      "limitation": "Uma alternativa conhecida, a simples disponibilidade de material e a escolha efetiva ficam fora. Um conjunto completo admite ausência. Novidade incerta, omissão e recusa são registros separados. A mensagem não confirma exploração, motivação ou mudança de repertório."
     }
   }
 }

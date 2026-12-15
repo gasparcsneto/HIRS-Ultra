@@ -336,6 +336,57 @@ class OntologyExpansionTest(unittest.TestCase):
             for condition in ("ausência", "recusa"):
                 self.assertIn(condition, guides[indicator]["limitation"])
 
+    def test_bcto_contextual_referents_keep_distinct_documentary_operations(self):
+        catalog = review.ROOT / "catalog"
+        sheet = catalog / "sources/hio-referentes-e-pistas-bcto.tsv"
+        batch = review.load(catalog / "ontology-bcto-situated-referents-and-cues-batch.json")
+        release = self.atlas_release(catalog, batch["release"])
+        base = preceding(release, batch)
+        self.assertEqual(classes.batch(base, sheet, [], batch["release"]), batch)
+        self.assertEqual(review.expand_batch(base, batch), release)
+        current, parents, operational = current_graph(release)
+        _, _, previous = current_graph(base)
+        guides = review.load(catalog / "ontology-observation-guides.json")["indicators"]
+        source = "bcto-hbcp-2026-11-10"
+        prefix = "http://humanbehaviourchange.org/ontology/BCIO_"
+        with sheet.open(encoding="utf-8", newline="") as stream:
+            rows = {row["id"]: row for row in csv.DictReader(stream, delimiter="\t")}
+        group_parents = {
+            "007062": ("macro-22", "033000"), "007072": ("macro-26", "033000"),
+            "007079": ("macro-38", "007090"), "007173": ("macro-38", "033000"),
+        }
+        procedure_parents = {
+            "007069": "007062", "007070": "007062", "007073": "007072", "007074": "007072",
+            "050990": "007072", "051019": "007072", "007080": "007079", "007081": "007079",
+            "007174": "007173",
+        }
+        self.assertEqual(len(rows), 22)
+        self.assertNotIn("bcto-007023", current)
+        self.assertNotIn("bcto-007027", current)
+        self.assertIn("hirs172-conteudo-e-momento-da-devolutiva-da-execucao", current)
+        for code, (macro, parent_iri) in group_parents.items():
+            identifier = f"bcto-{code}"
+            self.assertEqual(parents[identifier], {macro})
+            self.assertEqual(rows[identifier]["source_parent_iri"], prefix + parent_iri)
+            self.assertFalse(operational.get(identifier))
+        operations = set()
+        for code, parent in procedure_parents.items():
+            identifier = f"bcto-{code}"
+            self.assertFalse(previous.get(identifier))
+            self.assertEqual(parents[identifier], {f"bcto-{parent}"})
+            self.assertEqual(rows[identifier]["source_iri"], prefix + code)
+            self.assertEqual(rows[identifier]["source_parent_iri"], prefix + parent)
+            self.assertEqual(rows[identifier]["class"], "atividade")
+            self.assertEqual(len(operational[identifier]), 1)
+            indicator, sources = next(iter(operational[identifier].items()))
+            self.assertEqual(sources, {source})
+            self.assertEqual(rows[indicator]["source_parent_iri"], prefix + code)
+            guide = guides[indicator]
+            self.assertEqual(guide["method"], rows[indicator]["operationalization"])
+            self.assertIn("recusa", guide["limitation"])
+            operations.add(guide["method"])
+        self.assertEqual(len(operations), len(procedure_parents))
+
     def test_bcio_moa_referents_keep_goals_motives_and_contexts_distinct(self):
         catalog = review.ROOT / "catalog"
         sheet = catalog / "sources/hio-referentes-bcio-moa-v20261110.tsv"
