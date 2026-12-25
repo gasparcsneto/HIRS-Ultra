@@ -1,0 +1,1 @@
+$(cat /tmp/participant-dashboard.tsx)
