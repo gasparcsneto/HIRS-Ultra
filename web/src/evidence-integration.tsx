@@ -37,6 +37,25 @@ export function assessmentReportHref(scope: string) {
 export function assessmentProtocolHref(scope: string, protocol: string) {
   return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, protocolo: protocol, preparar: '1' }).toString()
 }
+export function analysisHref(params?: {
+  metodo?: string
+  macro?: string
+  contexto?: string
+  direcao?: 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
+  origem?: string
+  busca?: string
+}) {
+  if (!params) return '#analise'
+  const query = new URLSearchParams()
+  if (params.metodo && params.metodo !== 'todos') query.set('metodo', params.metodo)
+  if (params.macro && params.macro !== 'todos') query.set('macro', params.macro)
+  if (params.contexto && params.contexto !== 'todos') query.set('contexto', params.contexto)
+  if (params.direcao && params.direcao !== 'todos') query.set('direcao', params.direcao)
+  if (params.origem && params.origem !== 'todos') query.set('origem', params.origem)
+  if (params.busca && params.busca.trim()) query.set('busca', params.busca.trim())
+  const encoded = query.toString()
+  return encoded ? '#analise?' + encoded : '#analise'
+}
 export const resultKinds: Record<string, string> = {
   observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
   resultado_externo_declarado: 'Resultado externo com proveniência declarada',
@@ -298,7 +317,7 @@ export function EvidenceIntegration({ nodes, relations, initialNode, initialPers
       {error && <p role="alert" className="alert">{error}</p>}
       {dossier && <>
         <h3>{dossier.node.label}</h3>
-        <p>Revisão {dossier.node.version} · {dossier.node.id}</p>
+        <p>Revisão {dossier.node.version} · {dossier.node.id} · <a href={dossier.node.kind === 'macrodominio' ? analysisHref({ macro: dossier.node.id }) : analysisHref({ busca: dossier.node.label })}>Abrir na Análise descritiva</a></p>
         <p>{dossier.uncertainty}</p>
         <PerspectiveView dossier={dossier} perspective={perspective} reportScope={returnScope?.id}
           label={(id) => latest.get(id)?.label ?? id} />

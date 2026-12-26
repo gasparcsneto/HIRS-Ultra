@@ -728,3 +728,63 @@ dd { margin: 0; overflow-wrap: anywhere; }
   outline-offset: 2px;
   border-radius: .25rem;
 }
+
+.analysis-live-summary {
+  margin: .35rem 0 .75rem;
+}
+
+.dashboard-macro-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .75rem;
+}
+.dashboard-macro-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media print {
+  .sidebar,
+  .mobile-nav,
+  .topbar,
+  .skip,
+  .filters,
+  .active-filter-chips,
+  .analysis-export-bar,
+  .element-search-row,
+  .button {
+    display: none !important;
+  }
+  .shell,
+  .workspace,
+  main {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .chart-card,
+  .section-card,
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #fff !important;
+  }
+  .coverage-chart,
+  .temporal-span-svg,
+  .bar-accent {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .matrix-scroll {
+    overflow: visible !important;
+  }
+}

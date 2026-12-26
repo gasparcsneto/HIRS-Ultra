@@ -4113,3 +4113,105 @@ test('análise exibe lacunas de cobertura do Atlas, matriz elemento × método e
   )
   expect(errors).toEqual([])
 })
+
+test('análise sincroniza filtros na URL, navega do painel e do Atlas e exibe distribuição mensal', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético URL e navegação cruzada', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+  const { settings } = await (await request.get('/api/personal/hmaa')).json()
+  Object.assign(settings, {
+    level: 2, focus: 'rdoc-controle-cognitivo', methods: ['observacao'], minutes: 40, effort: 6,
+    context: 'estudo', temporality: { mode: 'longitudinal', interval_days: 1 },
+  })
+  expect((await post('/api/personal/hmaa', { settings, revision: 0 })).status()).toBe(204)
+
+  const dpeSource = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+  const diarySource = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+  expect((await post('/api/dpe/import', {
+    id: dpeSource, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação digital sintética para sincronização de hash.' },
+  })).status()).toBe(201)
+  expect((await post('/api/personal/entries', {
+    id: diarySource, activity_id: 'trajetoria', activity_version: '1.0.0',
+    context: 'trabalho', narrative: 'Registro sintético de caderno para distribuição mensal.',
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: dpeSource,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: diarySource,
+    method: 'caderno', direction: 'contraria', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'verbal-serie', node_version: 1, source_id: dpeSource,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+
+  // 1. Navegação cruzada a partir do Painel (#painel) para #analise?macro=...
+  await page.goto('/#painel')
+  const analyzeMacroLink = page.getByRole('link', { name: 'Analisar macrodomínio' }).first()
+  await expect(analyzeMacroLink).toBeVisible()
+  await analyzeMacroLink.click()
+  await expect(page.getByRole('heading', { name: 'Análise', level: 1 })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(/^#analise\?.*macro=/)
+
+  // 2. Distribuição mensal, região live ARIA e sincronização de filtro na URL com persistência no reload.
+  await page.getByRole('button', { name: 'Limpar filtros' }).click()
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#analise')
+  await expect(page.getByRole('heading', { name: 'Distribuição mensal das datas disponíveis' })).toBeVisible()
+  await expect(page.locator('.analysis-live-summary')).toContainText('Exibindo 2 de 2 elementos da revisão atual')
+
+  await page.getByRole('combobox', { name: 'Método' }).selectOption('caderno')
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toBe('#analise?metodo=caderno')
+  await expect(page.locator('.analysis-live-summary')).toContainText('Exibindo 1 de 2 elementos da revisão atual (1 filtro ativo)')
+
+  await page.reload()
+  await expect(page.getByRole('combobox', { name: 'Método' })).toHaveValue('caderno')
+  await expect(page.locator('.analysis-live-summary')).toContainText('Exibindo 1 de 2 elementos da revisão atual (1 filtro ativo)')
+
+  // Exportação JSON inclui monthly_distribution e prior_revision_omitted_count.
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar recorte descritivo (JSON)' }).click(),
+  ])
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonRaw = ''
+  if (jsonStream) {
+    for await (const chunk of jsonStream) jsonRaw += chunk.toString('utf8')
+  }
+  const snapshot = JSON.parse(jsonRaw)
+  expect(snapshot.provenance.omitted_previous_revision_rows).toBe(0)
+  expect(snapshot.monthly_distribution.length).toBeGreaterThanOrEqual(1)
+  expect(snapshot.monthly_distribution[0].month).toMatch(/^\d{4}-\d{2}$/)
+
+  // 3. Navegação cruzada a partir do dossiê no Atlas (#atlas) para #analise?busca=...
+  await page.goto('/#atlas?caracteristica=rdoc-inibicao-resposta')
+  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
+  const atlasToAnalysis = page.getByRole('link', { name: 'Abrir na Análise descritiva' })
+  await expect(atlasToAnalysis).toBeVisible()
+  await atlasToAnalysis.click()
+  await expect(page.getByRole('heading', { name: 'Análise', level: 1 })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toMatch(/^#analise\?busca=/)
+  await expect(page.locator('.analysis-live-summary')).toContainText('Exibindo 1 de 2 elementos da revisão atual')
+
+  // 4. Sem estouro horizontal em 320x740 no Painel e na Análise, com zero erros.
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  await page.goto('/#painel')
+  await expect(page.getByRole('heading', { name: 'Minha investigação' })).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
-import { atlasHref, observationDateOrigin, type Coverage } from './evidence-integration'
+import { analysisHref, atlasHref, observationDateOrigin, type Coverage } from './evidence-integration'
+export { analysisHref }
 
 const methodLabels: Record<string, string> = {
   dpe: 'Observação digital', caderno: 'Caderno ou entrevista', avaliacao_externa: 'Avaliação externa',
@@ -70,6 +71,42 @@ interface MacroRef {
   label: string
 }
 
+interface MonthCount {
+  month: string
+  label: string
+  elements: number
+}
+
+interface AnalysisFilterState {
+  methodFilter: string
+  macroFilter: string
+  contextFilter: string
+  dateOriginFilter: string
+  directionFilter: DirectionFilter
+  elementQuery: string
+}
+
+function parseAnalysisHash(hash: string): AnalysisFilterState {
+  const queryIndex = hash.indexOf('?')
+  const params = queryIndex >= 0 ? new URLSearchParams(hash.slice(queryIndex + 1)) : new URLSearchParams()
+  const rawDir = params.get('direcao')
+  const directionFilter: DirectionFilter =
+    rawDir === 'relacionada' || rawDir === 'contraria' || rawDir === 'inconclusiva' ? rawDir : 'todos'
+  return {
+    methodFilter: params.get('metodo') || 'todos',
+    macroFilter: params.get('macro') || 'todos',
+    contextFilter: params.get('contexto') || 'todos',
+    dateOriginFilter: params.get('origem') || 'todos',
+    directionFilter,
+    elementQuery: params.get('busca') || '',
+  }
+}
+
+function formatMonthLabel(ym: string): string {
+  const [year, month] = ym.split('-')
+  return year && month ? `${month}/${year}` : ym
+}
+
 function parseDayMs(value: string): number {
   const parsed = Date.parse(value.slice(0, 10) + 'T00:00:00Z')
   return Number.isNaN(parsed) ? 0 : parsed
@@ -105,16 +142,45 @@ function triggerDownload(filename: string, content: string, mimeType: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
+export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation; route?: string }) {
+  const initialHash = route ?? (typeof window !== 'undefined' ? window.location.hash : '#analise')
+  const initialFilters = parseAnalysisHash(initialHash)
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [error, setError] = useState('')
-  const [methodFilter, setMethodFilter] = useState('todos')
-  const [macroFilter, setMacroFilter] = useState('todos')
-  const [contextFilter, setContextFilter] = useState('todos')
-  const [dateOriginFilter, setDateOriginFilter] = useState('todos')
-  const [directionFilter, setDirectionFilter] = useState<DirectionFilter>('todos')
-  const [elementQuery, setElementQuery] = useState('')
+  const [methodFilter, setMethodFilter] = useState(initialFilters.methodFilter)
+  const [macroFilter, setMacroFilter] = useState(initialFilters.macroFilter)
+  const [contextFilter, setContextFilter] = useState(initialFilters.contextFilter)
+  const [dateOriginFilter, setDateOriginFilter] = useState(initialFilters.dateOriginFilter)
+  const [directionFilter, setDirectionFilter] = useState<DirectionFilter>(initialFilters.directionFilter)
+  const [elementQuery, setElementQuery] = useState(initialFilters.elementQuery)
   const [exportStatus, setExportStatus] = useState('')
+
+  useEffect(() => {
+    if (!route || !route.startsWith('#analise')) return
+    const parsed = parseAnalysisHash(route)
+    setMethodFilter(parsed.methodFilter)
+    setMacroFilter(parsed.macroFilter)
+    setContextFilter(parsed.contextFilter)
+    setDateOriginFilter(parsed.dateOriginFilter)
+    setDirectionFilter(parsed.directionFilter)
+    setElementQuery(parsed.elementQuery)
+  }, [route])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    if (!window.location.hash.startsWith('#analise')) return
+    const nextHash = analysisHref({
+      metodo: methodFilter,
+      macro: macroFilter,
+      contexto: contextFilter,
+      direcao: directionFilter,
+      origem: dateOriginFilter,
+      busca: elementQuery,
+    })
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash)
+    }
+  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, elementQuery])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -257,8 +323,12 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     active.forEach((row) => {
       for (const macro of rowMacros(row)) map.set(macro.id, macro)
     })
+    if (macroFilter !== 'todos' && !map.has(macroFilter)) {
+      const known = activeMacros.find((macro) => macro.id === macroFilter)
+      if (known) map.set(known.id, known)
+    }
     return Array.from(map.values()).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
-  }, [active, macrosByNode])
+  }, [active, macrosByNode, macroFilter, activeMacros])
 
   const contextOptions = useMemo(() => {
     const set = new Set<string>()
@@ -400,6 +470,23 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     return { earliest, latest, minMs, maxMs }
   }, [filtered])
 
+  const byMonth = useMemo<MonthCount[]>(() => {
+    const map = new Map<string, number>()
+    filtered.forEach((row) => {
+      const months = new Set<string>()
+      const first = row.first_observed?.slice(0, 7)
+      const last = row.last_observed?.slice(0, 7)
+      if (first && /^\d{4}-\d{2}$/.test(first)) months.add(first)
+      if (last && /^\d{4}-\d{2}$/.test(last)) months.add(last)
+      months.forEach((month) => {
+        map.set(month, (map.get(month) ?? 0) + 1)
+      })
+    })
+    return Array.from(map.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([month, elements]) => ({ month, label: formatMonthLabel(month), elements }))
+  }, [filtered])
+
   const hasActiveFilters =
     methodFilter !== 'todos'
     || macroFilter !== 'todos'
@@ -490,6 +577,10 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
         contrary_links: contrary,
         inconclusive_links: inconclusive,
       },
+      monthly_distribution: byMonth.map((entry) => ({
+        month: entry.month,
+        elements: entry.elements,
+      })),
       date_origin_summary: byDateOrigin.map((entry) => ({
         date_origin: entry.origin,
         elements: entry.elements,
@@ -543,6 +634,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
       `# exportado_em: ${exportedAt}`,
       `# filtros: ${filterSummary}`,
       `# lacunas_atlas_resumo: ${totalLinkedAtlasCandidates} com vinculos / ${Math.max(0, totalAtlasCandidates - totalLinkedAtlasCandidates)} sem vinculos de ${totalAtlasCandidates} caracteristicas ativas (ausencia de vinculo nao indica ausencia de caracteristica)`,
+      `# revisoes_anteriores_omitidas: ${inactiveCount}`,
       `# abstencao_cientifica: ${SCIENTIFIC_ABSTENTION}`,
     ]
     const columns = [
@@ -646,6 +738,13 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                 </button>
               ))}
             </div>
+          )}
+
+          {active.length > 0 && (
+            <p className="analysis-live-summary muted small" role="status" aria-live="polite">
+              Exibindo {visibleElements.length} de {active.length} {active.length === 1 ? 'elemento' : 'elementos'} da revisão atual
+              {activeFilterChips.length > 0 ? ` (${activeFilterChips.length} ${activeFilterChips.length === 1 ? 'filtro ativo' : 'filtros ativos'})` : ''}.
+            </p>
           )}
 
           {active.length === 0 && <p>Ainda não há vínculos à revisão atual do Atlas.</p>}
@@ -852,6 +951,25 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                   <p id="chart-temporal-note" className="muted small">Cada barra mostra apenas o intervalo entre a primeira e a última data registrada na revisão atual para o elemento. Não representa tendência longitudinal, estabilidade ou mudança psicológica.</p>
                 </figure>
               )}
+
+              {byMonth.length > 0 && (
+                <figure className="chart-card" aria-labelledby="chart-month-title" aria-describedby="chart-month-note">
+                  <figcaption><h3 id="chart-month-title">Distribuição mensal das datas disponíveis</h3></figcaption>
+                  <ul className="chart-bars">
+                    {byMonth.map((entry) => (
+                      <li key={entry.month}>
+                        <span className="chart-bar-label">{entry.label}</span>
+                        <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                          <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+                          <rect x="0" y="0" width={(entry.elements / filtered.length) * 100} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
+                        </svg>
+                        <span className="chart-count">{entry.elements} de {filtered.length} {filtered.length === 1 ? 'elemento filtrado' : 'elementos filtrados'}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p id="chart-month-note" className="muted small">Contagem descritiva dos meses em que aparece a primeira ou a última data disponível de cada elemento filtrado. Não representa trajetória longitudinal, frequência real do fenômeno nem taxa de mudança.</p>
+                </figure>
+              )}
             </div>
 
             <section className="section-card" aria-labelledby="analysis-matrix-title" aria-describedby="analysis-matrix-note">
@@ -1026,7 +1144,12 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
               </button>
             </div>
             {exportStatus && <p className="muted small" role="status">{exportStatus}</p>}
-            <p className="muted">Proveniência: contagens derivadas de <code>/api/personal/evidence/coverage</code>, restritas à revisão atual do Atlas (versão da ontologia {foundation.ontology.release}). A abstenção de inferência conjunta permanece: estas contagens não combinam métodos em escore, não estimam concordância, não inferem precisão psicométrica e não sustentam diagnóstico.</p>
+            {inactiveCount > 0 && (
+              <p className="muted small" role="note">
+                Omissão de revisões anteriores: {inactiveCount} {inactiveCount === 1 ? 'registro vinculado a revisão anterior do Atlas foi omitido' : 'registros vinculados a revisões anteriores do Atlas foram omitidos'} desta visão da revisão atual. Consulte o histórico completo no Human Identity Atlas.
+              </p>
+            )}
+                        <p className="muted">Proveniência: contagens derivadas de <code>/api/personal/evidence/coverage</code>, restritas à revisão atual do Atlas (versão da ontologia {foundation.ontology.release}). A abstenção de inferência conjunta permanece: estas contagens não combinam métodos em escore, não estimam concordância, não inferem precisão psicométrica e não sustentam diagnóstico.</p>
             <a className="text-link" href="#atlas">Abrir o Human Identity Atlas</a>
           </section>
         </>

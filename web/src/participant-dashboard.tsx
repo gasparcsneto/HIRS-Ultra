@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, type Foundation } from './api'
 import { planningReasons, readDashboardPlan, stopReasons, type Snapshot } from './assessment'
-import { atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
+import { analysisHref, atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
 
 type MacroScope = { id: string; label: string; links: number; covered: number; candidate_nodes: number }
 
@@ -18,7 +18,10 @@ function CoverageChart({ macros }: { macros: MacroScope[] }) {
         {rows.map((scope) => {
           const width = Math.min(scope.covered / scope.candidate_nodes, 1) * 100
           return <li key={scope.id}>
-            <a href={atlasHref(scope.id)}>{scope.label}</a>
+            <div className="dashboard-macro-links">
+              <a href={atlasHref(scope.id)}>{scope.label}</a>
+              <a className="chart-bar-atlas-link" href={analysisHref({ macro: scope.id })}>Analisar macrodomínio</a>
+            </div>
             <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
               <rect x="0" y="0" width={width} height="8" className="bar-accent" rx="1.5" opacity="0.85" />

@@ -108,7 +108,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
           {foundation && session ? (
             <>
               {page === 'painel' && <ParticipantDashboard foundation={foundation} />}
-              {page === 'analise' && foundation && <AdvancedAnalysis foundation={foundation} />}
+              {page === 'analise' && foundation && <AdvancedAnalysis foundation={foundation} route={route} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
               {page === 'pesquisa-pessoal' && <DeferredView pending="Carregando a pesquisa pessoal…" failure="Não foi possível carregar a pesquisa pessoal.">
