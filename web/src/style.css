@@ -637,3 +637,94 @@ dd { margin: 0; overflow-wrap: anywhere; }
   margin: .85rem 0 .5rem;
 }
 .analysis-export-bar .button.secondary { min-height: 44px; }
+
+.empty-filter-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin: .85rem 0;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--soft);
+}
+.empty-filter-box p { margin: 0; }
+.empty-filter-box .button.secondary { min-height: 44px; }
+
+.gap-row-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+}
+
+.matrix-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: .65rem 0;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--surface);
+}
+.matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.analysis-matrix {
+  width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+.analysis-matrix caption {
+  text-align: left;
+  padding: .55rem .75rem;
+  font-size: .84rem;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+}
+.analysis-matrix th,
+.analysis-matrix td {
+  padding: .5rem .65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.analysis-matrix thead th {
+  font-weight: 650;
+  background: var(--soft);
+  white-space: nowrap;
+}
+.analysis-matrix tbody th {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.analysis-matrix tbody tr:last-child th,
+.analysis-matrix tbody tr:last-child td { border-bottom: 0; }
+.analysis-matrix .matrix-present,
+.analysis-matrix .matrix-absent,
+.analysis-matrix .matrix-num { text-align: center; white-space: nowrap; }
+.matrix-badge {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--soft);
+  border: 1px solid var(--accent);
+}
+
+.analysis-matrix tbody th a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+.analysis-matrix tbody th a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: .25rem;
+}

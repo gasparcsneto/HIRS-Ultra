@@ -4005,3 +4005,111 @@ test('análise suporta cross-filtering nas barras SVG, detalhamento por elemento
   )
   expect(errors).toEqual([])
 })
+
+test('análise exibe lacunas de cobertura do Atlas, matriz elemento × método e filtro por origem da data', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético lacunas matriz', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  const dpeSource = '88888888-8888-4888-8888-888888888888'
+  const diarySource = '99999999-9999-4999-8999-999999999999'
+  expect((await post('/api/dpe/import', {
+    id: dpeSource, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação digital sintética para matriz e lacunas.' },
+  })).status()).toBe(201)
+  expect((await post('/api/personal/entries', {
+    id: diarySource, activity_id: 'trajetoria', activity_version: '1.0.0',
+    context: 'trabalho', narrative: 'Registro sintético de caderno para origem da data.',
+  })).status()).toBe(200)
+
+  // Vincula dois elementos distintos: um com DPE + Caderno e outro apenas com DPE.
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: dpeSource,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: diarySource,
+    method: 'caderno', direction: 'contraria', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'verbal-serie', node_version: 1, source_id: dpeSource,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+
+  await page.goto('/#analise')
+
+  // 1. Lacunas descritivas de cobertura do Atlas por macrodomínio.
+  await expect(page.getByRole('heading', { name: 'Lacunas descritivas de cobertura do Atlas' })).toBeVisible()
+  await expect(page.getByText(/Ausência de vínculo indica apenas ausência de registro no recorte atual/i)).toBeVisible()
+  await expect(page.getByText(/com vínculos · \d+ ainda sem vínculos/i).first()).toBeVisible()
+
+  // 2. Matriz descritiva elemento × método com aviso de não independência.
+  await expect(page.getByRole('heading', { name: 'Matriz descritiva elemento × método' })).toBeVisible()
+  const matrixTable = page.locator('table.analysis-matrix')
+  await expect(matrixTable).toBeVisible()
+  await expect(matrixTable.locator('tbody tr')).toHaveCount(2)
+  await expect(page.getByText(/Não implica independência estatística, concordância, convergência nem maior confiança psicométrica/i)).toBeVisible()
+
+  // 3. Origem declarada da data das fontes: cross-filtering via barra SVG e recuperação de estado vazio.
+  await expect(page.getByRole('heading', { name: 'Origem declarada da data das fontes' })).toBeVisible()
+  const diaryOriginBar = page.locator('figure[aria-labelledby="chart-date-origin-title"] button.chart-bar-button', {
+    hasText: 'Entrada salva (UTC)',
+  })
+  await expect(diaryOriginBar).toBeVisible()
+  await diaryOriginBar.click()
+  await expect(diaryOriginBar).toHaveAttribute('aria-pressed', 'true')
+  await expect(matrixTable.locator('tbody tr')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: /Remover filtro Origem da data: Entrada salva \(UTC\)/i })).toBeVisible()
+
+  // Exportação JSON e CSV inclui date_origin, date_origins e atlas_coverage_gaps.
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar recorte descritivo (JSON)' }).click(),
+  ])
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonRaw = ''
+  if (jsonStream) {
+    for await (const chunk of jsonStream) jsonRaw += chunk.toString('utf8')
+  }
+  const snapshot = JSON.parse(jsonRaw)
+  expect(snapshot.active_filters.date_origin).toBe('Entrada salva (UTC)')
+  expect(snapshot.date_origin_summary.length).toBeGreaterThanOrEqual(1)
+  expect(snapshot.atlas_coverage_gaps.total_active_characteristics).toBeGreaterThan(0)
+  expect(snapshot.atlas_coverage_gaps.absence_note).toMatch(/Ausência de vínculo/i)
+  expect(snapshot.elements).toHaveLength(1)
+  expect(snapshot.elements[0].date_origins).toContain('Entrada salva (UTC)')
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar recorte descritivo (CSV)' }).click(),
+  ])
+  const csvStream = await csvDownload.createReadStream()
+  let csvRaw = ''
+  if (csvStream) {
+    for await (const chunk of csvStream) csvRaw += chunk.toString('utf8')
+  }
+  expect(csvRaw).toContain('origem_data=Entrada salva (UTC)')
+  expect(csvRaw).toContain('# lacunas_atlas_resumo:')
+  expect(csvRaw).toContain('date_origins')
+
+  // Estado vazio filtrado com recuperação em um clique.
+  await page.getByRole('combobox', { name: 'Contexto' }).selectOption('trabalho')
+  await page.getByLabel('Filtrar elementos por nome ou identificador').fill('termo-inexistente-sintetico')
+  await expect(page.getByRole('button', { name: 'Limpar busca' })).toBeVisible()
+  await page.getByRole('button', { name: 'Limpar busca' }).click()
+  await expect(matrixTable.locator('tbody tr')).toHaveCount(1)
+
+  // 4. Sem estouro horizontal da página em 320x740 (mesmo com a matriz renderizada) e zero erros.
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
-import { api, type Foundation } from './api'
+import { api, latestOntologyNodes, type Foundation } from './api'
 import { atlasHref, observationDateOrigin, type Coverage } from './evidence-integration'
 
 const methodLabels: Record<string, string> = {
   dpe: 'Observação digital', caderno: 'Caderno ou entrevista', avaliacao_externa: 'Avaliação externa',
   sessao: 'Sessão concluída',
 }
+const canonicalMethods = ['dpe', 'caderno', 'avaliacao_externa', 'sessao'] as const
 const methodLabel = (method: string) => methodLabels[method] ?? method
 
 type DirectionFilter = 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
@@ -20,9 +21,16 @@ const shortDate = (value: string) => value.slice(0, 10).split('-').reverse().joi
 
 const NO_MACRO_ID = '__sem_macro__'
 const NO_CONTEXT_ID = '__sem_contexto__'
+const NO_DATE_ORIGIN = 'Sem data disponível'
 
 const SCIENTIFIC_ABSTENTION =
   'Contagens estritamente descritivas dos vínculos registrados na revisão atual do Atlas. Não combinam métodos em escore, não estimam concordância ou independência entre fontes, não inferem precisão psicométrica e não sustentam diagnóstico.'
+
+const ABSENCE_OF_EVIDENCE_NOTE =
+  'Comparação descritiva entre o catálogo ativo do Atlas (revisão atual) e os elementos com vínculos registrados. Ausência de vínculo indica apenas ausência de registro no recorte atual — não significa ausência de característica, baixa intensidade, nem achado clínico ou diagnóstico.'
+
+const MATRIX_NON_INDEPENDENCE_NOTE =
+  'A presença de mais de um método no mesmo elemento indica apenas registros provenientes de fontes distintas na revisão atual. Não implica independência estatística, concordância, convergência nem maior confiança psicométrica.'
 
 interface MethodCount {
   method: string
@@ -44,6 +52,19 @@ interface ContextCount {
   elements: number
 }
 
+interface DateOriginCount {
+  origin: string
+  elements: number
+}
+
+interface AtlasGapEntry {
+  id: string
+  label: string
+  totalCandidates: number
+  linkedCount: number
+  unlinkedCount: number
+}
+
 interface MacroRef {
   id: string
   label: string
@@ -56,6 +77,14 @@ function parseDayMs(value: string): number {
 
 function relatedLinksOf(row: Coverage): number {
   return Math.max(0, row.links - row.contrary - row.inconclusive)
+}
+
+function rowDateOrigins(row: Coverage): string[] {
+  if (!row.first_observed && !row.last_observed) return [NO_DATE_ORIGIN]
+  if (row.methods.length === 0) return [observationDateOrigin('')]
+  const set = new Set<string>()
+  for (const method of row.methods) set.add(observationDateOrigin(method))
+  return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'))
 }
 
 function escapeCsvCell(value: string | number): string {
@@ -82,6 +111,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
   const [methodFilter, setMethodFilter] = useState('todos')
   const [macroFilter, setMacroFilter] = useState('todos')
   const [contextFilter, setContextFilter] = useState('todos')
+  const [dateOriginFilter, setDateOriginFilter] = useState('todos')
   const [directionFilter, setDirectionFilter] = useState<DirectionFilter>('todos')
   const [elementQuery, setElementQuery] = useState('')
   const [exportStatus, setExportStatus] = useState('')
@@ -96,7 +126,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     return () => controller.abort()
   }, [])
 
-  const { nodeLabels, macrosByNode } = useMemo(() => {
+  const { nodeLabels, macrosByNode, activeMacros, activeCandidatesByMacro, totalAtlasCandidates } = useMemo(() => {
     const nodeLabels = new Map<string, string>()
     const byKey = new Map<string, Foundation['ontology']['nodes'][number]>()
     for (const node of foundation.ontology.nodes) {
@@ -141,11 +171,65 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     }
 
     for (const key of byKey.keys()) resolveMacros(key)
-    return { nodeLabels, macrosByNode }
+
+    const latestNodes = Array.from(latestOntologyNodes(foundation.ontology.nodes).values())
+    const activeMacros = latestNodes
+      .filter((node) => node.kind === 'macrodominio')
+      .map((node) => ({ id: node.id, label: node.label }))
+      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
+
+    const activeCandidates = latestNodes.filter((node) => node.kind !== 'macrodominio')
+    const activeCandidatesByMacro = new Map<string, Set<string>>()
+    for (const macro of activeMacros) activeCandidatesByMacro.set(macro.id, new Set<string>())
+    for (const candidate of activeCandidates) {
+      const key = `${candidate.id}:${candidate.version}`
+      for (const macro of macrosByNode.get(key) ?? []) {
+        const bucket = activeCandidatesByMacro.get(macro.id)
+        if (bucket) bucket.add(candidate.id)
+      }
+    }
+
+    return {
+      nodeLabels,
+      macrosByNode,
+      activeMacros,
+      activeCandidatesByMacro,
+      totalAtlasCandidates: activeCandidates.length,
+    }
   }, [foundation.ontology.nodes, foundation.ontology.relations])
 
   const active = useMemo(() => coverage?.filter((row) => row.active_revision) ?? [], [coverage])
   const inactiveCount = (coverage?.length ?? 0) - active.length
+
+  const activeLinkedNodeIds = useMemo(() => new Set(active.map((row) => row.node_id)), [active])
+
+  // Ordem estritamente alfabética por macrodomínio do catálogo ativo, sem ranking ou escore.
+  const atlasCoverageGaps = useMemo<AtlasGapEntry[]>(() => {
+    return activeMacros.map((macro) => {
+      const candidates = activeCandidatesByMacro.get(macro.id) ?? new Set<string>()
+      let linkedCount = 0
+      for (const candidateId of candidates) {
+        if (activeLinkedNodeIds.has(candidateId)) linkedCount += 1
+      }
+      const totalCandidates = candidates.size
+      return {
+        id: macro.id,
+        label: macro.label,
+        totalCandidates,
+        linkedCount,
+        unlinkedCount: Math.max(0, totalCandidates - linkedCount),
+      }
+    })
+  }, [activeMacros, activeCandidatesByMacro, activeLinkedNodeIds])
+
+  const totalLinkedAtlasCandidates = useMemo(() => {
+    const latest = latestOntologyNodes(foundation.ontology.nodes)
+    let count = 0
+    for (const node of latest.values()) {
+      if (node.kind !== 'macrodominio' && activeLinkedNodeIds.has(node.id)) count += 1
+    }
+    return count
+  }, [foundation.ontology.nodes, activeLinkedNodeIds])
 
   const rowMacros = (row: Coverage): MacroRef[] => {
     const resolved = macrosByNode.get(`${row.node_id}:${row.revision}`)
@@ -162,6 +246,11 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     active.forEach((row) => row.methods.forEach((method) => set.add(method)))
     return Array.from(set).sort((a, b) => methodLabel(a).localeCompare(methodLabel(b), 'pt-BR'))
   }, [active])
+
+  const matrixMethods = useMemo(() => {
+    const extras = methods.filter((method) => !(canonicalMethods as readonly string[]).includes(method))
+    return [...canonicalMethods, ...extras]
+  }, [methods])
 
   const macroOptions = useMemo(() => {
     const map = new Map<string, MacroRef>()
@@ -185,16 +274,23 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     return sorted
   }, [active])
 
+  const dateOriginOptions = useMemo(() => {
+    const set = new Set<string>()
+    active.forEach((row) => rowDateOrigins(row).forEach((origin) => set.add(origin)))
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+  }, [active])
+
   const filtered = useMemo(() => active.filter((row) => {
     if (methodFilter !== 'todos' && !row.methods.includes(methodFilter)) return false
     if (macroFilter !== 'todos' && !rowMacros(row).some((macro) => macro.id === macroFilter)) return false
     if (contextFilter === NO_CONTEXT_ID && row.contexts.length > 0) return false
     if (contextFilter !== 'todos' && contextFilter !== NO_CONTEXT_ID && !row.contexts.includes(contextFilter)) return false
+    if (dateOriginFilter !== 'todos' && !rowDateOrigins(row).includes(dateOriginFilter)) return false
     if (directionFilter === 'contraria' && row.contrary === 0) return false
     if (directionFilter === 'inconclusiva' && row.inconclusive === 0) return false
     if (directionFilter === 'relacionada' && relatedLinksOf(row) === 0) return false
     return true
-  }), [active, methodFilter, macroFilter, contextFilter, directionFilter, macrosByNode])
+  }), [active, methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, macrosByNode])
 
   // Ordem estritamente alfabética pelo rótulo do catálogo, sem classificação ou escore.
   const visibleElements = useMemo(() => {
@@ -261,6 +357,19 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
       || a.label.localeCompare(b.label, 'pt-BR'))
   }, [filtered])
 
+  const byDateOrigin = useMemo<DateOriginCount[]>(() => {
+    const map = new Map<string, DateOriginCount>()
+    filtered.forEach((row) => {
+      for (const origin of rowDateOrigins(row)) {
+        const current = map.get(origin) ?? { origin, elements: 0 }
+        current.elements += 1
+        map.set(origin, current)
+      }
+    })
+    return Array.from(map.values()).sort((a, b) => b.elements - a.elements
+      || a.origin.localeCompare(b.origin, 'pt-BR'))
+  }, [filtered])
+
   const links = filtered.reduce((sum, row) => sum + row.links, 0)
   const contrary = filtered.reduce((sum, row) => sum + row.contrary, 0)
   const inconclusive = filtered.reduce((sum, row) => sum + row.inconclusive, 0)
@@ -295,6 +404,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     methodFilter !== 'todos'
     || macroFilter !== 'todos'
     || contextFilter !== 'todos'
+    || dateOriginFilter !== 'todos'
     || directionFilter !== 'todos'
     || elementQuery.trim() !== ''
 
@@ -302,6 +412,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
     setMethodFilter('todos')
     setMacroFilter('todos')
     setContextFilter('todos')
+    setDateOriginFilter('todos')
     setDirectionFilter('todos')
     setElementQuery('')
   }
@@ -314,6 +425,9 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
 
   const toggleContext = (ctxId: string) =>
     setContextFilter((current) => (current === ctxId ? 'todos' : ctxId))
+
+  const toggleDateOrigin = (origin: string) =>
+    setDateOriginFilter((current) => (current === origin ? 'todos' : origin))
 
   const toggleDirection = (direction: Exclude<DirectionFilter, 'todos'>) =>
     setDirectionFilter((current) => (current === direction ? 'todos' : direction))
@@ -331,6 +445,9 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
       const ctxName = contextOptions.find((c) => c.id === contextFilter)?.label ?? contextFilter
       chips.push({ key: 'context', text: `Contexto: ${ctxName}`, clear: () => setContextFilter('todos') })
     }
+    if (dateOriginFilter !== 'todos') {
+      chips.push({ key: 'dateOrigin', text: `Origem da data: ${dateOriginFilter}`, clear: () => setDateOriginFilter('todos') })
+    }
     if (directionFilter !== 'todos') {
       chips.push({ key: 'direction', text: `Situação: ${directionLabels[directionFilter]}`, clear: () => setDirectionFilter('todos') })
     }
@@ -338,7 +455,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
       chips.push({ key: 'query', text: `Busca: "${elementQuery.trim()}"`, clear: () => setElementQuery('') })
     }
     return chips
-  }, [methodFilter, macroFilter, contextFilter, directionFilter, elementQuery, macroOptions, contextOptions])
+  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, elementQuery, macroOptions, contextOptions])
 
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
@@ -357,20 +474,38 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
         method: methodFilter,
         macrodomain: macroFilter,
         context: contextFilter,
+        date_origin: dateOriginFilter,
         direction: directionFilter,
-        element_query: elementQuery.trim(),
+        element_query: elementQuery.trim() || null,
       },
-      summary: {
+      descriptive_summary: {
         filtered_elements: filtered.length,
-        listed_elements: visibleElements.length,
-        distinct_macros: distinctMacros,
+        exported_elements: visibleElements.length,
+        distinct_macrodomains: distinctMacros,
         distinct_methods: distinctMethods,
         distinct_contexts: distinctContexts,
         multi_method_elements: multiMethod,
-        links,
+        total_links: links,
         related_links: related,
         contrary_links: contrary,
         inconclusive_links: inconclusive,
+      },
+      date_origin_summary: byDateOrigin.map((entry) => ({
+        date_origin: entry.origin,
+        elements: entry.elements,
+      })),
+      atlas_coverage_gaps: {
+        absence_note: ABSENCE_OF_EVIDENCE_NOTE,
+        total_active_characteristics: totalAtlasCandidates,
+        linked_characteristics: totalLinkedAtlasCandidates,
+        unlinked_characteristics: Math.max(0, totalAtlasCandidates - totalLinkedAtlasCandidates),
+        macrodomains: atlasCoverageGaps.map((entry) => ({
+          id: entry.id,
+          label: entry.label,
+          total_characteristics: entry.totalCandidates,
+          linked_characteristics: entry.linkedCount,
+          unlinked_characteristics: entry.unlinkedCount,
+        })),
       },
       elements: visibleElements.map((row) => ({
         node_id: row.node_id,
@@ -378,6 +513,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
         revision: row.revision,
         macrodomains: rowMacros(row).map((m) => ({ id: m.id, label: m.label })),
         methods: row.methods,
+        date_origins: rowDateOrigins(row),
         contexts: row.contexts,
         links: row.links,
         related_links: relatedLinksOf(row),
@@ -400,16 +536,17 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
 
   const exportSnapshotCsv = () => {
     const exportedAt = new Date().toISOString()
-    const filterSummary = `metodo=${methodFilter}; macrodominio=${macroFilter}; contexto=${contextFilter}; situacao=${directionFilter}; busca=${elementQuery.trim() || 'nenhuma'}`
+    const filterSummary = `metodo=${methodFilter}; macrodominio=${macroFilter}; contexto=${contextFilter}; origem_data=${dateOriginFilter}; situacao=${directionFilter}; busca=${elementQuery.trim() || 'nenhuma'}`
     const headerComments = [
       `# proveniencia: /api/personal/evidence/coverage (revisao ativa do Atlas)`,
       `# ontologia: ${foundation.ontology.release}`,
       `# exportado_em: ${exportedAt}`,
       `# filtros: ${filterSummary}`,
+      `# lacunas_atlas_resumo: ${totalLinkedAtlasCandidates} com vinculos / ${Math.max(0, totalAtlasCandidates - totalLinkedAtlasCandidates)} sem vinculos de ${totalAtlasCandidates} caracteristicas ativas (ausencia de vinculo nao indica ausencia de caracteristica)`,
       `# abstencao_cientifica: ${SCIENTIFIC_ABSTENTION}`,
     ]
     const columns = [
-      'node_id', 'label', 'revision', 'macrodomains', 'methods', 'contexts',
+      'node_id', 'label', 'revision', 'macrodomains', 'methods', 'date_origins', 'contexts',
       'links', 'related_links', 'contrary_links', 'inconclusive_links', 'first_observed', 'last_observed',
     ]
     const rows = visibleElements.map((row) => [
@@ -418,6 +555,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
       row.revision,
       rowMacros(row).map((m) => m.label).join(' | '),
       row.methods.map(methodLabel).join(' | '),
+      rowDateOrigins(row).join(' | '),
       row.contexts.length > 0 ? row.contexts.join(' | ') : 'Sem contexto declarado',
       row.links,
       relatedLinksOf(row),
@@ -470,6 +608,14 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                 </select>
               </label>
             )}
+            {dateOriginOptions.length > 0 && (
+              <label>Origem da data
+                <select value={dateOriginFilter} onChange={(event) => setDateOriginFilter(event.target.value)}>
+                  <option value="todos">Todas</option>
+                  {dateOriginOptions.map((origin) => <option key={origin} value={origin}>{origin}</option>)}
+                </select>
+              </label>
+            )}
             <label className="checkbox">
               <input
                 type="checkbox"
@@ -503,7 +649,14 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
           )}
 
           {active.length === 0 && <p>Ainda não há vínculos à revisão atual do Atlas.</p>}
-          {active.length > 0 && filtered.length === 0 && <p role="status">Nenhum elemento corresponde aos filtros.</p>}
+          {active.length > 0 && filtered.length === 0 && (
+            <div className="empty-filter-box" role="status">
+              <p>Nenhum elemento corresponde aos filtros ativos.</p>
+              <button type="button" className="button secondary" onClick={clearFilters}>
+                Restaurar todos os elementos
+              </button>
+            </div>
+          )}
 
           {filtered.length > 0 && <>
             <div className="charts-row">
@@ -559,20 +712,18 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                             <rect x="0" y="0" width={(entry.elements / filtered.length) * 100} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
                           </svg>
                           <span className="chart-count">
-                            {entry.elements} de {filtered.length} {filtered.length === 1 ? 'elemento' : 'elementos'} · {entry.links} {entry.links === 1 ? 'vínculo' : 'vínculos'}
-                            {entry.contrary > 0 && ` · ${entry.contrary} ${entry.contrary === 1 ? 'contrário declarado' : 'contrários declarados'}`}
+                            {entry.elements} {entry.elements === 1 ? 'elemento' : 'elementos'} · {entry.links} {entry.links === 1 ? 'vínculo' : 'vínculos'}
+                            {entry.contrary > 0 ? ` · ${entry.contrary} ${entry.contrary === 1 ? 'contrário' : 'contrários'}` : ''}
                           </span>
                         </button>
                         {entry.id !== NO_MACRO_ID && (
-                          <a className="chart-bar-atlas-link" href={atlasHref(entry.id)} aria-label={`Abrir macrodomínio ${entry.label} no Atlas`}>
-                            Abrir no Atlas
-                          </a>
+                          <a className="chart-bar-atlas-link" href={atlasHref(entry.id)}>Abrir macrodomínio no Atlas</a>
                         )}
                       </li>
                     )
                   })}
                 </ul>
-                <p id="chart-macro-note" className="muted small">Selecione uma barra para filtrar por macrodomínio. Agrupamento descritivo pelas relações catalogadas na revisão atual do Atlas. Não representa escore, nível ou precisão psicométrica do domínio.</p>
+                <p id="chart-macro-note" className="muted small">Selecione uma barra para filtrar por macrodomínio. Agrupamento descritivo pelos macrodomínios declarados na ontologia ativa ({foundation.ontology.release}). Um elemento associado a mais de um macrodomínio aparece em cada um deles.</p>
               </figure>
             </div>
 
@@ -581,7 +732,6 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                 <figcaption><h3 id="chart-direction-title">Situação declarada dos vínculos</h3></figcaption>
                 <ul className="chart-bars">
                   {directionRows.map((entry) => {
-                    const width = links > 0 ? (entry.count / links) * 100 : 0
                     const activeBar = directionFilter === entry.id
                     return (
                       <li key={entry.id}>
@@ -598,7 +748,7 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                           </span>
                           <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
                             <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
-                            <rect x="0" y="0" width={width} height="8" className={entry.barClass} rx="1.5" opacity="0.9" />
+                            <rect x="0" y="0" width={links > 0 ? (entry.count / links) * 100 : 0} height="8" className={entry.barClass} rx="1.5" opacity="0.9" />
                           </svg>
                           <span className="chart-count">{entry.count} de {links} {links === 1 ? 'vínculo' : 'vínculos'}</span>
                         </button>
@@ -606,11 +756,11 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                     )
                   })}
                 </ul>
-                <p id="chart-direction-note" className="muted small">Selecione uma barra para filtrar pela situação declarada dos vínculos. Contagens descritivas da direção declarada em cada vínculo registrado. Não estimam concordância entre fontes, peso relativo ou prevalência.</p>
+                <p id="chart-direction-note" className="muted small">Selecione uma barra para filtrar elementos com ao menos um vínculo nessa situação. Contagem bruta de vínculos conforme a direção declarada pelo participante. Vínculos relacionados e contrários não se cancelam e não compõem escore líquido.</p>
               </figure>
 
               <figure className="chart-card" aria-labelledby="chart-context-title" aria-describedby="chart-context-note">
-                <figcaption><h3 id="chart-context-title">Contextos declarados</h3></figcaption>
+                <figcaption><h3 id="chart-context-title">Contextos declarados nos elementos</h3></figcaption>
                 <ul className="chart-bars">
                   {byContext.map((entry) => {
                     const activeBar = contextFilter === entry.id
@@ -636,55 +786,117 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                     )
                   })}
                 </ul>
-                <p id="chart-context-note" className="muted small">Selecione uma barra para filtrar por contexto declarado. Um elemento com registros em múltiplos contextos é contado em cada um deles.</p>
+                <p id="chart-context-note" className="muted small">Selecione uma barra para filtrar por contexto. Cada elemento conta uma vez por contexto declarado em seus vínculos. Contextos ausentes são mostrados explicitamente sem imputação.</p>
               </figure>
             </div>
 
-            <section className="chart-card" aria-labelledby="analysis-dates-title">
-              <h3 id="analysis-dates-title">Datas disponíveis das fontes</h3>
+            <div className="charts-row">
+              <figure className="chart-card" aria-labelledby="chart-date-origin-title" aria-describedby="chart-date-origin-note">
+                <figcaption><h3 id="chart-date-origin-title">Origem declarada da data das fontes</h3></figcaption>
+                <ul className="chart-bars">
+                  {byDateOrigin.map((entry) => {
+                    const activeBar = dateOriginFilter === entry.origin
+                    return (
+                      <li key={entry.origin}>
+                        <button
+                          type="button"
+                          className="chart-bar-button"
+                          aria-pressed={activeBar}
+                          onClick={() => toggleDateOrigin(entry.origin)}
+                        >
+                          <span className="chart-bar-label">
+                            {entry.origin}
+                            {activeBar && <span className="chart-bar-active-tag">Filtrado</span>}
+                          </span>
+                          <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                            <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+                            <rect x="0" y="0" width={(entry.elements / filtered.length) * 100} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
+                          </svg>
+                          <span className="chart-count">{entry.elements} de {filtered.length} {filtered.length === 1 ? 'elemento filtrado' : 'elementos filtrados'}</span>
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
+                <p id="chart-date-origin-note" className="muted small">Selecione uma barra para filtrar pela origem da data informada. Datas de importação ou registro em UTC não correspondem necessariamente ao momento original do fenômeno observado.</p>
+              </figure>
+
               {temporalWindow && (
-                <p className="analysis-meta">
-                  Janela registrada nos elementos exibidos: de{' '}
-                  <time dateTime={temporalWindow.earliest}>{shortDate(temporalWindow.earliest)}</time>
-                  {' a '}
-                  <time dateTime={temporalWindow.latest}>{shortDate(temporalWindow.latest)}</time>.
-                </p>
+                <figure className="chart-card" aria-labelledby="chart-temporal-title" aria-describedby="chart-temporal-note">
+                  <figcaption><h3 id="chart-temporal-title">Faixas de datas disponíveis das fontes</h3></figcaption>
+                  <p className="muted small">Janela observada no recorte: {shortDate(temporalWindow.earliest)} a {shortDate(temporalWindow.latest)}.</p>
+                  <ul className="chart-bars">
+                    {filtered.map((row) => {
+                      const span = Math.max(1, temporalWindow.maxMs - temporalWindow.minMs)
+                      const startMs = parseDayMs(row.first_observed)
+                      const endMs = parseDayMs(row.last_observed)
+                      const rawX = ((startMs - temporalWindow.minMs) / span) * 100
+                      const rawW = ((Math.max(endMs, startMs) - startMs) / span) * 100
+                      const width = temporalWindow.maxMs === temporalWindow.minMs ? 100 : Math.max(4, Math.min(100 - rawX, rawW))
+                      const x = temporalWindow.maxMs === temporalWindow.minMs ? 0 : Math.min(100 - width, Math.max(0, rawX))
+                      const originLabel = row.methods.length === 1 ? observationDateOrigin(row.methods[0]) : 'Datas disponíveis das fontes'
+                      return (
+                        <li key={row.node_id}>
+                          <a className="timeline-label" href={atlasHref(row.node_id)}>{label(row)}</a>
+                          <svg className="temporal-span-svg" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                            <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+                            <rect x={x} y="0" width={width} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
+                          </svg>
+                          <span className="chart-count">
+                            {originLabel}: {shortDate(row.first_observed)} a {shortDate(row.last_observed)}
+                          </span>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                  <p id="chart-temporal-note" className="muted small">Cada barra mostra apenas o intervalo entre a primeira e a última data registrada na revisão atual para o elemento. Não representa tendência longitudinal, estabilidade ou mudança psicológica.</p>
+                </figure>
               )}
-              <ul className="analysis-dates-list">
-                {filtered.map((row) => {
-                  const range = temporalWindow ? temporalWindow.maxMs - temporalWindow.minMs : 0
-                  const startPct = range > 0 && temporalWindow
-                    ? ((parseDayMs(row.first_observed) - temporalWindow.minMs) / range) * 100
-                    : 48
-                  const endPct = range > 0 && temporalWindow
-                    ? ((parseDayMs(row.last_observed) - temporalWindow.minMs) / range) * 100
-                    : 52
-                  const barWidth = Math.max(4, endPct - startPct)
-                  const barX = Math.min(startPct, 100 - barWidth)
-                  return (
-                    <li key={row.node_id}>
-                      <a href={atlasHref(row.node_id)}>{label(row)}</a>
-                      <svg className="temporal-span-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <rect x="0" y="3" width="100" height="4" fill="var(--line)" rx="1.5" />
-                        <rect x={barX} y="1" width={barWidth} height="8" className="bar-accent" rx="2" opacity="0.85" />
-                      </svg>
-                      <span className="analysis-meta">
-                        {row.methods.map(methodLabel).join(', ')}
-                        {' · '}{row.methods.length === 1 ? observationDateOrigin(row.methods[0]) : 'Datas disponíveis das fontes'}
-                        {' de '}<time dateTime={row.first_observed}>{shortDate(row.first_observed)}</time>
-                        {' a '}<time dateTime={row.last_observed}>{shortDate(row.last_observed)}</time>
-                        {row.contexts.length > 0 && ` · contextos: ${row.contexts.join(', ')}`}
-                        {row.contrary > 0 && ` · ${row.contrary} ${row.contrary === 1 ? 'vínculo contrário declarado' : 'vínculos contrários declarados'}`}
-                        {row.inconclusive > 0 && ` · ${row.inconclusive} ${row.inconclusive === 1 ? 'vínculo inconclusivo' : 'vínculos inconclusivos'}`}
-                      </span>
-                    </li>
-                  )
-                })}
-              </ul>
-              <p className="muted small">As datas são as registradas nas fontes e não representam, por si, o intervalo real de ocorrência quando o registro é retrospectivo.</p>
+            </div>
+
+            <section className="section-card" aria-labelledby="analysis-matrix-title" aria-describedby="analysis-matrix-note">
+              <h2 id="analysis-matrix-title">Matriz descritiva elemento × método</h2>
+              <p className="muted small">Presença de vínculos por método nos elementos exibidos (ordem alfabética). Role horizontalmente dentro da tabela em telas estreitas.</p>
+              {visibleElements.length === 0 ? (
+                <p role="status">Nenhum elemento exibido para montar a matriz com a busca atual.</p>
+              ) : (
+                <div className="matrix-scroll" role="region" aria-label="Matriz descritiva elemento por método" tabIndex={0}>
+                  <table className="analysis-matrix">
+                    <caption>Presença descritiva de métodos por elemento exibido (ordem alfabética; sem escore ou hierarquia)</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Elemento do Atlas</th>
+                        {matrixMethods.map((method) => (
+                          <th key={method} scope="col">{methodLabel(method)}</th>
+                        ))}
+                        <th scope="col">Vínculos totais</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {visibleElements.map((row) => (
+                        <tr key={row.node_id}>
+                          <th scope="row">
+                            <a href={atlasHref(row.node_id)}>{label(row)}</a>
+                          </th>
+                          {matrixMethods.map((method) => {
+                            const present = row.methods.includes(method)
+                            return (
+                              <td key={method} className={present ? 'matrix-present' : 'matrix-absent'}>
+                                {present ? <span className="matrix-badge">Com vínculo</span> : <span aria-label="Sem vínculo">—</span>}
+                              </td>
+                            )
+                          })}
+                          <td className="matrix-num">{row.links}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <p id="analysis-matrix-note" className="muted small">{MATRIX_NON_INDEPENDENCE_NOTE}</p>
             </section>
 
-            <section className="card panel" aria-labelledby="analysis-elements-title">
+            <section className="section-card" aria-labelledby="analysis-elements-title" aria-describedby="analysis-elements-note">
               <div className="element-breakdown-header">
                 <h2 id="analysis-elements-title">Detalhamento descritivo por elemento</h2>
                 <label className="element-search-label">
@@ -693,28 +905,32 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                     type="search"
                     value={elementQuery}
                     onChange={(event) => setElementQuery(event.target.value)}
-                    placeholder="Ex.: inibição ou rdoc-inibicao-resposta"
+                    placeholder="Filtrar por nome, identificador ou macrodomínio"
                   />
                 </label>
               </div>
-              <p className="muted small">
-                Ordem alfabética do catálogo ({visibleElements.length} de {filtered.length} {filtered.length === 1 ? 'elemento filtrado' : 'elementos filtrados'}), sem classificação, escore ou hierarquia de evidência.
-              </p>
+              <p id="analysis-elements-note" className="muted small">Ordem alfabética do catálogo, sem classificação, escore ou hierarquia de evidência. Expanda um elemento para consultar a proveniência das contagens.</p>
               {visibleElements.length === 0 ? (
-                <p role="status">Nenhum elemento corresponde à busca informada.</p>
+                <div className="empty-filter-box" role="status">
+                  <p>Nenhum elemento corresponde à busca informada.</p>
+                  <button type="button" className="button secondary" onClick={() => setElementQuery('')}>
+                    Limpar busca
+                  </button>
+                </div>
               ) : (
                 <ul className="element-breakdown-list">
                   {visibleElements.map((row) => {
-                    const rowRelated = relatedLinksOf(row)
                     const macros = rowMacros(row)
+                    const rowRelated = relatedLinksOf(row)
+                    const origins = rowDateOrigins(row)
                     return (
                       <li key={row.node_id}>
                         <details className="element-breakdown-card">
                           <summary>
                             <span className="element-breakdown-title">{label(row)}</span>
-                            <span className="analysis-meta">
+                            <span className="chart-count">
                               {row.links} {row.links === 1 ? 'vínculo' : 'vínculos'} · {row.methods.length} {row.methods.length === 1 ? 'método' : 'métodos'}
-                              {row.contrary > 0 && ` · ${row.contrary} ${row.contrary === 1 ? 'contrário' : 'contrários'}`}
+                              {row.contrary > 0 ? ` · ${row.contrary} ${row.contrary === 1 ? 'contrário' : 'contrários'}` : ''}
                             </span>
                           </summary>
                           <div className="element-breakdown-body">
@@ -731,9 +947,10 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
                               </dd>
                               <dt>Contextos declarados</dt>
                               <dd>{row.contexts.length > 0 ? row.contexts.join(', ') : 'Sem contexto declarado'}</dd>
+                              <dt>Origem declarada da data</dt>
+                              <dd>{origins.join(', ')}</dd>
                               <dt>Janela de datas disponíveis</dt>
                               <dd>
-                                {row.methods.length === 1 ? observationDateOrigin(row.methods[0]) : 'Datas disponíveis das fontes'}:{' '}
                                 <time dateTime={row.first_observed}>{shortDate(row.first_observed)}</time>
                                 {' a '}
                                 <time dateTime={row.last_observed}>{shortDate(row.last_observed)}</time>
@@ -750,17 +967,41 @@ export function AdvancedAnalysis({ foundation }: { foundation: Foundation }) {
             </section>
           </>}
 
-          <section className="card panel" aria-labelledby="analysis-summary-title">
+          {atlasCoverageGaps.length > 0 && (
+            <section className="section-card" aria-labelledby="analysis-gaps-title" aria-describedby="analysis-gaps-note">
+              <h2 id="analysis-gaps-title">Lacunas descritivas de cobertura do Atlas</h2>
+              <p className="muted small">
+                Catálogo ativo da ontologia {foundation.ontology.release}: {totalLinkedAtlasCandidates} de {totalAtlasCandidates} características com ao menos um vínculo registrado ({Math.max(0, totalAtlasCandidates - totalLinkedAtlasCandidates)} ainda sem vínculos). Ordem alfabética por macrodomínio.
+              </p>
+              <ul className="chart-bars">
+                {atlasCoverageGaps.map((entry) => {
+                  const linkedWidth = entry.totalCandidates > 0 ? (entry.linkedCount / entry.totalCandidates) * 100 : 0
+                  return (
+                    <li key={entry.id} className="chart-bar-row">
+                      <div className="gap-row-header">
+                        <span className="chart-bar-label">{entry.label}</span>
+                        <a className="chart-bar-atlas-link" href={atlasHref(entry.id)}>Abrir macrodomínio no Atlas</a>
+                      </div>
+                      <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+                        <rect x="0" y="0" width={linkedWidth} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
+                      </svg>
+                      <span className="chart-count">
+                        {entry.linkedCount} com vínculos · {entry.unlinkedCount} ainda sem vínculos (de {entry.totalCandidates} {entry.totalCandidates === 1 ? 'característica' : 'características'})
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+              <p id="analysis-gaps-note" className="muted small">{ABSENCE_OF_EVIDENCE_NOTE}</p>
+            </section>
+          )}
+
+          <section className="section-card" aria-labelledby="analysis-summary-title">
             <h2 id="analysis-summary-title">Resumo descritivo</h2>
             <dl>
-              <dt>Elementos com vínculo ativo na revisão atual</dt>
-              <dd>{active.length}</dd>
-              <dt>Elementos exibidos após os filtros</dt>
-              <dd>{filtered.length}</dd>
-              {inactiveCount > 0 && <>
-                <dt>Registros de revisões anteriores omitidos</dt>
-                <dd>{inactiveCount}</dd>
-              </>}
+              <dt>Elementos com vínculos exibidos</dt>
+              <dd>{filtered.length} de {active.length} na revisão atual{inactiveCount > 0 ? ` (${inactiveCount} de revisões anteriores omitidos)` : ''}</dd>
               <dt>Macrodomínios distintos nos elementos exibidos</dt>
               <dd>{distinctMacros}</dd>
               <dt>Métodos distintos nos elementos exibidos</dt>
