@@ -12,7 +12,7 @@ function CoverageChart({ macros }: { macros: MacroScope[] }) {
     .sort((a, b) => b.covered - a.covered || b.links - a.links || a.label.localeCompare(b.label, 'pt-BR'))
   if (rows.length === 0) return null
   return (
-    <figure className="chart-card" aria-labelledby="dashboard-coverage-chart-title">
+    <figure className="chart-card" aria-labelledby="dashboard-coverage-chart-title" aria-describedby="dashboard-coverage-chart-note">
       <figcaption><h3 id="dashboard-coverage-chart-title">Cobertura por macrodomínio</h3></figcaption>
       <ul className="chart-bars">
         {rows.map((scope) => {
@@ -27,7 +27,7 @@ function CoverageChart({ macros }: { macros: MacroScope[] }) {
           </li>
         })}
       </ul>
-      <p className="muted small">Contagens descritivas de vínculos de evidência por macrodomínio ativo. Não representam escore, nível ou precisão psicométrica.</p>
+      <p id="dashboard-coverage-chart-note" className="muted small">Contagens descritivas de vínculos de evidência por macrodomínio ativo. Não representam escore, nível ou precisão psicométrica.</p>
     </figure>
   )
 }
@@ -40,7 +40,7 @@ function ExecutionChart({ snapshot }: { snapshot: Snapshot }) {
   ]
   const max = Math.max(...rows.map((row) => row.value), 1)
   return (
-    <figure className="chart-card" aria-labelledby="dashboard-execution-chart-title">
+    <figure className="chart-card" aria-labelledby="dashboard-execution-chart-title" aria-describedby="dashboard-execution-chart-note">
       <figcaption><h3 id="dashboard-execution-chart-title">Execução registrada</h3></figcaption>
       <ul className="chart-bars">
         {rows.map((row) => <li key={row.id}>
@@ -52,7 +52,7 @@ function ExecutionChart({ snapshot }: { snapshot: Snapshot }) {
           <span className="chart-count">{row.value}</span>
         </li>)}
       </ul>
-      <p className="muted small">{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados hoje · saldo {snapshot.budget.remaining_daily_minutes} min. As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
+      <p id="dashboard-execution-chart-note" className="muted small">{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados hoje · saldo {snapshot.budget.remaining_daily_minutes} min. As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
     </figure>
   )
 }

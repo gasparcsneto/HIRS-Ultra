@@ -3879,3 +3879,129 @@ test('painel exibe estado vazio antes do plano e gráficos SVG descritivos com p
   )
   expect(errors).toEqual([])
 })
+
+test('análise suporta cross-filtering nas barras SVG, detalhamento por elemento e exportação descritiva JSON/CSV', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético cross-filter', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  const dpeOne = '55555555-5555-4555-8555-555555555555'
+  const dpeTwo = '66666666-6666-4666-8666-666666666666'
+  const diaryOne = '77777777-7777-4777-8777-777777777777'
+  expect((await post('/api/dpe/import', {
+    id: dpeOne, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação digital sintética para cross-filtering.' },
+  })).status()).toBe(201)
+  expect((await post('/api/dpe/import', {
+    id: dpeTwo, channel: 'texto_colado', context: 'trabalho', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação digital sintética em trabalho.' },
+  })).status()).toBe(201)
+  expect((await post('/api/personal/entries', {
+    id: diaryOne, activity_id: 'trajetoria', activity_version: '1.0.0',
+    context: 'estudo', narrative: 'Registro sintético de caderno contrário declarado.',
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: dpeOne,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: diaryOne,
+    method: 'caderno', direction: 'contraria', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'verbal-serie', node_version: 1, source_id: dpeTwo,
+    method: 'dpe', direction: 'inconclusiva', accepted: true,
+  })).status()).toBe(204)
+
+  await page.goto('/')
+  await openPage(page, 'Análise')
+  await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
+
+  // 1. Cross-filtering clicando e via teclado (Enter) nas barras SVG.
+  const cadernoBar = page.locator('.chart-bar-button', { hasText: 'Caderno ou entrevista' })
+  await cadernoBar.click()
+  await expect(cadernoBar).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(1)
+  await expect(page.getByRole('button', { name: /Remover filtro Método: Caderno ou entrevista/ })).toBeVisible()
+
+  // Desativa o filtro via teclado (Enter).
+  await cadernoBar.focus()
+  await page.keyboard.press('Enter')
+  await expect(cadernoBar).toHaveAttribute('aria-pressed', 'false')
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(2)
+
+  // Cross-filtering por situação declarada (inconclusiva) e contexto (trabalho).
+  const inconclusivaBar = page.locator('.chart-bar-button', { hasText: 'Vínculos inconclusivos' })
+  await inconclusivaBar.click()
+  await expect(inconclusivaBar).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Limpar filtros' }).click()
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(2)
+
+  const trabalhoBar = page.locator('.chart-bar-button', { hasText: /^trabalho/ })
+  await trabalhoBar.click()
+  await expect(trabalhoBar).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Limpar filtros' }).click()
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(2)
+
+  // 2. Detalhamento descritivo por elemento + busca + link profundo para o Atlas.
+  await expect(page.getByRole('heading', { name: 'Detalhamento descritivo por elemento' })).toBeVisible()
+  await expect(page.getByText(/Ordem alfabética do catálogo.*sem classificação, escore ou hierarquia de evidência/i)).toBeVisible()
+  const searchBox = page.getByLabel('Filtrar elementos por nome ou identificador')
+  await searchBox.fill('rdoc-inibicao-resposta')
+  await expect(page.locator('.element-breakdown-card')).toHaveCount(1)
+  const firstCard = page.locator('.element-breakdown-card').first()
+  await firstCard.locator('summary').click()
+  await expect(firstCard.getByText('rdoc-inibicao-resposta')).toBeVisible()
+  await expect(firstCard.getByText('2 vínculos no total (1 relacionado, 1 contrário declarado, 0 inconclusivos)')).toBeVisible()
+  await expect(firstCard.getByRole('link', { name: 'Abrir elemento no Atlas' })).toHaveAttribute('href', /#atlas/)
+
+  // 3. Exportação descritiva client-side (JSON e CSV) com proveniência e abstenção.
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar recorte descritivo (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-analise-descritiva-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonRaw = ''
+  if (jsonStream) {
+    for await (const chunk of jsonStream) jsonRaw += chunk.toString('utf8')
+  }
+  const snapshot = JSON.parse(jsonRaw)
+  expect(snapshot.schema).toBe('hirs-ultra.analysis.descriptive-snapshot/v1')
+  expect(snapshot.provenance.endpoint).toBe('/api/personal/evidence/coverage')
+  expect(snapshot.scientific_abstention).toMatch(/Não combinam métodos em escore/i)
+  expect(snapshot.scientific_abstention).toMatch(/não sustentam diagnóstico/i)
+  expect(snapshot.elements).toHaveLength(1)
+  expect(snapshot.elements[0].node_id).toBe('rdoc-inibicao-resposta')
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar recorte descritivo (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-analise-descritiva-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvRaw = ''
+  if (csvStream) {
+    for await (const chunk of csvStream) csvRaw += chunk.toString('utf8')
+  }
+  expect(csvRaw).toContain('# proveniencia: /api/personal/evidence/coverage')
+  expect(csvRaw).toContain('# abstencao_cientifica:')
+  expect(csvRaw).toContain('rdoc-inibicao-resposta')
+
+  // 4. Verifica ausência de estouro horizontal em 320px e zero erros.
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})
