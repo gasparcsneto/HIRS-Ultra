@@ -5262,8 +5262,63 @@ test('HIEA: auditoria descritiva de avaliações externas, curadoria, filtros, e
   await expect(counter).toContainText('Exibindo 0 de 2')
   await expect(section).toContainText('Nenhuma avaliação externa corresponde ao recorte selecionado.')
 
-  await section.getByRole('button', { name: 'Restaurar recorte externo' }).click()
+  await section.getByRole('button', { name: 'Restaurar recorte de avaliações externas' }).click()
   await expect(counter).toContainText('Exibindo 2 de 2')
+
+  // Bloco 2: filtro alfabético por instrumento registrado (#external-instrument-filter)
+  const instrumentSelect = section.locator('#external-instrument-filter')
+  await expect(section.locator('label[for="external-instrument-filter"]')).toHaveText('Instrumento registrado')
+  const instrumentOptions = await instrumentSelect.locator('option').allTextContents()
+  expect(instrumentOptions[0]).toBe('Todos os instrumentos registrados')
+  const registeredOptions = instrumentOptions.slice(1)
+  expect(registeredOptions).toEqual([...registeredOptions].sort((a, b) => a.localeCompare(b, 'pt-BR')))
+  expect(registeredOptions).toContain('Instrumento Alfa HIEA E2E')
+  expect(registeredOptions).toContain('Instrumento Beta HIEA E2E')
+  await instrumentSelect.selectOption('Instrumento Beta HIEA E2E')
+  await expect(counter).toContainText('Exibindo 1 de 2')
+  await expect(section).toContainText('Instrumento Beta HIEA E2E')
+
+  // Bloco 2: busca textual no inventário factual e nos candidatos de curadoria
+  const externalSearch = section.getByTestId('external-assessment-search')
+  await expect(section.locator('label[for="external-assessment-search"]')).toHaveText('Buscar avaliação externa ou curadoria')
+  const curationCounter = section.getByTestId('external-curation-count')
+  await externalSearch.fill('referência sintética alfa')
+  await expect(counter).toContainText('Exibindo 0 de 2')
+  await instrumentSelect.selectOption('todos')
+  await expect(counter).toContainText('Exibindo 1 de 2')
+  await expect(section).toContainText('Instrumento Alfa HIEA E2E')
+
+  await externalSearch.fill('ipip-bffm-50-en')
+  await expect(counter).toContainText('Exibindo 0 de 2')
+  await expect(curationCounter).toContainText('candidato(s) de curadoria no recorte')
+  await expect(section).toContainText('ipip-bffm-50-en')
+  await expect(section).not.toContainText('bfi-original-ptbr-2022')
+
+  // Estado vazio acessível quando nada corresponde ao recorte
+  await externalSearch.fill('inexistente-hiea-bloco2-xyz')
+  await expect(counter).toContainText('Exibindo 0 de 2')
+  await expect(section).toContainText('Nenhuma avaliação externa corresponde ao recorte selecionado.')
+  await expect(curationCounter).toContainText('Exibindo 0 de 0 candidato(s) de curadoria no recorte')
+  await expect(section).toContainText('Nenhum candidato de curadoria corresponde à busca selecionada.')
+
+  // Restauração unificada limpa vínculo, data, instrumento e busca
+  await section.getByRole('button', { name: 'Vinculadas ao Atlas' }).click()
+  await section.getByRole('button', { name: 'Restaurar recorte de avaliações externas' }).click()
+  await expect(instrumentSelect).toHaveValue('todos')
+  await expect(externalSearch).toHaveValue('')
+  await expect(counter).toContainText('Exibindo 2 de 2')
+  await expect(section.getByRole('button', { name: 'Restaurar recorte de avaliações externas' })).toHaveCount(0)
+
+  // Atalho contextual na seção de resultados externos de #pesquisa-pessoal
+  await page.goto('/?hiea-pessoal=1#pesquisa-pessoal')
+  await expect(page.getByRole('heading', { level: 1, name: 'Pesquisa pessoal' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Resultados de avaliações externas' })).toBeVisible()
+  const externalShortcut = page.getByRole('link', { name: 'Abrir auditoria de avaliações externas na Análise' })
+  await expect(externalShortcut).toBeVisible()
+  await externalShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=avaliacoes-externas$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
 
   // Exportação reproduzível JSON e CSV
   const [jsonDownload] = await Promise.all([

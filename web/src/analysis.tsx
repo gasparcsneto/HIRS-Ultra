@@ -475,6 +475,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [externalAssessmentsAudit, setExternalAssessmentsAudit] = useState<ExternalAssessmentsAudit>()
   const [externalLinkageFilter, setExternalLinkageFilter] = useState<ExternalLinkageFilter>('todas')
   const [externalDateFilter, setExternalDateFilter] = useState<ExternalDateFilter>('todas')
+  const [externalInstrumentFilter, setExternalInstrumentFilter] = useState<string>('todos')
+  const [externalAssessmentQuery, setExternalAssessmentQuery] = useState<string>('')
   const [externalCurationLimit, setExternalCurationLimit] = useState<number>(EXTERNAL_CURATION_PAGE_SIZE)
   const [externalExportStatus, setExternalExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
@@ -4232,16 +4234,58 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           })()}
 
           {externalAssessmentsAudit && (() => {
+            const normalizedExternalQuery = externalAssessmentQuery.trim().toLocaleLowerCase('pt-BR')
+            const registeredExternalInstruments = Array.from(
+              new Set([
+                ...externalAssessmentsAudit.by_instrument.map((item) => item.instrument),
+                ...externalAssessmentsAudit.recorded_assessments.map((entry) => entry.instrument),
+              ]),
+            ).sort((a, b) => a.localeCompare(b, 'pt-BR'))
             const filteredExternalAssessments = externalAssessmentsAudit.recorded_assessments.filter((entry) => {
               if (externalLinkageFilter !== 'todas' && entry.linkage_status !== externalLinkageFilter) return false
               if (externalDateFilter !== 'todas' && entry.date_status !== externalDateFilter) return false
+              if (externalInstrumentFilter !== 'todos' && entry.instrument !== externalInstrumentFilter) return false
+              if (normalizedExternalQuery !== '') {
+                const haystack = [
+                  entry.instrument,
+                  entry.edition,
+                  entry.measure,
+                  String(entry.reported_value),
+                  entry.reported_value.toLocaleString('pt-BR', { maximumSignificantDigits: 15 }),
+                  entry.unit,
+                  entry.professional_reference,
+                  ...entry.linked_nodes.flatMap((node) => [node.node_id, node.label]),
+                ].join(' ').toLocaleLowerCase('pt-BR')
+                if (!haystack.includes(normalizedExternalQuery)) return false
+              }
               return true
             })
+            const filteredExternalCuration = externalAssessmentsAudit.catalog_curation.filter((cur) => {
+              if (normalizedExternalQuery === '') return true
+              const haystack = [
+                cur.instrument_id,
+                cur.name,
+                cur.rights,
+                cur.edition_match,
+                cur.scoring,
+                cur.validation,
+                cur.regulatory,
+                cur.lineage_canonical_id ?? '',
+                cur.lineage_relation ?? '',
+                cur.curation_status,
+              ].join(' ').toLocaleLowerCase('pt-BR')
+              return haystack.includes(normalizedExternalQuery)
+            })
             const hasActiveExternalFilters =
-              externalLinkageFilter !== 'todas' || externalDateFilter !== 'todas'
+              externalLinkageFilter !== 'todas' ||
+              externalDateFilter !== 'todas' ||
+              externalInstrumentFilter !== 'todos' ||
+              externalAssessmentQuery.trim() !== ''
             const resetExternalFilters = () => {
               setExternalLinkageFilter('todas')
               setExternalDateFilter('todas')
+              setExternalInstrumentFilter('todos')
+              setExternalAssessmentQuery('')
             }
             const maxInstrumentRecords = Math.max(
               1,
@@ -4249,7 +4293,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             )
             const instRowHeight = 32
             const instChartHeight = Math.max(64, externalAssessmentsAudit.by_instrument.length * instRowHeight + 24)
-            const visibleCuration = externalAssessmentsAudit.catalog_curation.slice(0, externalCurationLimit)
+            const visibleCuration = filteredExternalCuration.slice(0, externalCurationLimit)
 
             return (
               <section
@@ -4431,18 +4475,50 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   >
                     Sem data
                   </button>
+                  <div className="readiness-filter-group readiness-blocker-filter">
+                    <label htmlFor="external-instrument-filter" className="readiness-filter-label">
+                      Instrumento registrado
+                    </label>
+                    <select
+                      id="external-instrument-filter"
+                      className="readiness-filter-select"
+                      value={externalInstrumentFilter}
+                      onChange={(e) => setExternalInstrumentFilter(e.target.value)}
+                    >
+                      <option value="todos">Todos os instrumentos registrados</option>
+                      {registeredExternalInstruments.map((instrument) => (
+                        <option key={instrument} value={instrument}>{instrument}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="readiness-filter-group readiness-blocker-filter">
+                    <label htmlFor="external-assessment-search" className="readiness-filter-label">
+                      Buscar avaliação externa ou curadoria
+                    </label>
+                    <input
+                      id="external-assessment-search"
+                      data-testid="external-assessment-search"
+                      type="search"
+                      className="operational-filter-input"
+                      placeholder="Ex.: instrumento, edição, medida, referência ou candidato"
+                      value={externalAssessmentQuery}
+                      onChange={(e) => setExternalAssessmentQuery(e.target.value)}
+                    />
+                  </div>
+
                   {hasActiveExternalFilters && (
                     <button
                       type="button"
                       className="button secondary"
                       onClick={resetExternalFilters}
                     >
-                      Restaurar recorte externo
+                      Restaurar recorte de avaliações externas
                     </button>
                   )}
                 </div>
 
-                <p className="muted small" role="status" data-testid="external-audit-count">
+                <p className="muted small" role="status" aria-live="polite" data-testid="external-audit-count">
                   Exibindo {filteredExternalAssessments.length} de {externalAssessmentsAudit.recorded_assessments.length} avaliação(ões) externa(s) registrada(s).
                 </p>
 
@@ -4523,7 +4599,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </tr>
                     </thead>
                     <tbody>
-                      {visibleCuration.map((cur) => (
+                      {filteredExternalCuration.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="muted">
+                            Nenhum candidato de curadoria corresponde à busca selecionada.
+                          </td>
+                        </tr>
+                      ) : visibleCuration.map((cur) => (
                         <tr key={cur.instrument_id}>
                           <td>
                             <strong>{cur.instrument_id}</strong>
@@ -4543,14 +4625,17 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                     </tbody>
                   </table>
                 </div>
-                {visibleCuration.length < externalAssessmentsAudit.catalog_curation.length && (
+                <p className="muted small" role="status" aria-live="polite" data-testid="external-curation-count">
+                  Exibindo {visibleCuration.length} de {filteredExternalCuration.length} candidato(s) de curadoria no recorte ({externalAssessmentsAudit.catalog_curation.length} no catálogo).
+                </p>
+                {visibleCuration.length < filteredExternalCuration.length && (
                   <p>
                     <button
                       type="button"
                       className="button secondary"
                       onClick={() => setExternalCurationLimit((prev) => prev + EXTERNAL_CURATION_PAGE_SIZE)}
                     >
-                      Mostrar mais candidatos de curadoria ({visibleCuration.length} de {externalAssessmentsAudit.catalog_curation.length})
+                      Mostrar mais candidatos de curadoria ({visibleCuration.length} de {filteredExternalCuration.length})
                     </button>
                   </p>
                 )}

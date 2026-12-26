@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
+import { analysisHref } from './evidence-integration'
 
 interface Result {
   id: string
@@ -57,6 +58,11 @@ export function ProfessionalResults({ canWrite, consentVersion }: { canWrite: bo
   return <section className="history">
     <h2>Resultados de avaliações externas</h2>
     <p>Guarde o valor informado por um profissional junto à edição e à referência de origem. A identificação é declarada no registro.</p>
+    <p className="analysis-shortcut">
+      <a className="text-link" href={analysisHref({ secao: 'avaliacoes-externas' })}>
+        Abrir auditoria de avaliações externas na Análise
+      </a>
+    </p>
     {failure && <p role="alert" className="alert">{failure}</p>}
     {canWrite && <form onSubmit={importResult} className="card panel" onChange={(event) => {
       if (event.target instanceof HTMLInputElement && event.target.name === 'file') {
