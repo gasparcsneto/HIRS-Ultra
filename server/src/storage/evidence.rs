@@ -2752,6 +2752,381 @@ impl Store {
             by_method_pair,
         })
     }
+
+    pub fn evidence_external_assessments_audit(
+        &self,
+    ) -> Result<ExternalAssessmentsAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let catalog = &*OPERATIONAL_CATALOG_INDEX;
+        let label_by_id: BTreeMap<&str, &str> = catalog
+            .active_elements
+            .iter()
+            .map(|element| (element.node_id.as_str(), element.label.as_str()))
+            .collect();
+
+        // Collect active consented external evidence links keyed by source_id (professional_results.id).
+        let all_links = links(&self.conn, None)?;
+        let mut linked_nodes_by_source: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        let mut total_external_evidence_links = 0usize;
+        for link in all_links {
+            if link.consent_version != profile.consent_version
+                || link.consent_accepted_at != profile.accepted_at
+                || link.observation.method != "avaliacao_externa"
+            {
+                continue;
+            }
+            total_external_evidence_links += 1;
+            linked_nodes_by_source
+                .entry(link.observation.id)
+                .or_default()
+                .insert(link.node_id);
+        }
+
+        struct RawExternalRow {
+            id: String,
+            instrument: String,
+            edition: String,
+            measure: String,
+            reported_value: f64,
+            unit: String,
+            assessed_on: String,
+            professional_reference: String,
+            document_sha256: Option<String>,
+            imported_at: String,
+            profile_consent_version: String,
+            profile_accepted_at: String,
+        }
+
+        let mut stmt = self.conn.prepare(
+            "SELECT id, instrument, edition, measure, reported_value, unit, assessed_on,
+                    professional_reference, document_sha256, imported_at,
+                    profile_consent_version, profile_accepted_at
+               FROM professional_results",
+        )?;
+        let raw_rows: Vec<RawExternalRow> = stmt
+            .query_map([], |row| {
+                Ok(RawExternalRow {
+                    id: row.get(0)?,
+                    instrument: row.get(1)?,
+                    edition: row.get(2)?,
+                    measure: row.get(3)?,
+                    reported_value: row.get(4)?,
+                    unit: row.get(5)?,
+                    assessed_on: row.get(6)?,
+                    professional_reference: row.get(7)?,
+                    document_sha256: row.get(8)?,
+                    imported_at: row.get(9)?,
+                    profile_consent_version: row.get(10)?,
+                    profile_accepted_at: row.get(11)?,
+                })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+
+        #[derive(Default)]
+        struct InstrumentAcc {
+            records_count: usize,
+            dated_records: usize,
+            linked_records: usize,
+            distinct_nodes: BTreeSet<String>,
+            earliest_date: Option<String>,
+            latest_date: Option<String>,
+        }
+
+        let mut instrument_acc: BTreeMap<String, InstrumentAcc> = BTreeMap::new();
+        let mut recorded_assessments: Vec<RecordedExternalAssessmentEntry> = Vec::new();
+        let mut dated_assessments = 0usize;
+        let mut undated_assessments = 0usize;
+        let mut linked_assessments = 0usize;
+        let mut unlinked_assessments = 0usize;
+        let mut assessments_with_reference = 0usize;
+        let mut assessments_with_document_hash = 0usize;
+
+        for row in raw_rows {
+            if row.profile_consent_version != profile.consent_version
+                || row.profile_accepted_at != profile.accepted_at
+            {
+                continue;
+            }
+
+            let parsed_date = parse_iso_date_days(&row.assessed_on);
+            let date_status = if parsed_date.is_some() {
+                dated_assessments += 1;
+                "datada"
+            } else {
+                undated_assessments += 1;
+                "sem_data"
+            };
+
+            let linked_node_ids = linked_nodes_by_source.remove(&row.id).unwrap_or_default();
+            let linked_nodes: Vec<ExternalAssessmentLinkedNode> = linked_node_ids
+                .iter()
+                .map(|node_id| ExternalAssessmentLinkedNode {
+                    label: label_by_id
+                        .get(node_id.as_str())
+                        .copied()
+                        .unwrap_or(node_id.as_str())
+                        .to_owned(),
+                    node_id: node_id.clone(),
+                })
+                .collect();
+
+            let linkage_status = if !linked_nodes.is_empty() {
+                linked_assessments += 1;
+                "vinculada_ao_atlas"
+            } else {
+                unlinked_assessments += 1;
+                "sem_vinculo_no_atlas"
+            };
+
+            if !row.professional_reference.trim().is_empty() {
+                assessments_with_reference += 1;
+            }
+            if row.document_sha256.is_some() {
+                assessments_with_document_hash += 1;
+            }
+
+            let acc = instrument_acc.entry(row.instrument.clone()).or_default();
+            acc.records_count += 1;
+            if parsed_date.is_some() {
+                acc.dated_records += 1;
+                let date_str = row.assessed_on.clone();
+                if acc
+                    .earliest_date
+                    .as_ref()
+                    .is_none_or(|current| date_str < *current)
+                {
+                    acc.earliest_date = Some(date_str.clone());
+                }
+                if acc
+                    .latest_date
+                    .as_ref()
+                    .is_none_or(|current| date_str > *current)
+                {
+                    acc.latest_date = Some(date_str);
+                }
+            }
+            if !linked_nodes.is_empty() {
+                acc.linked_records += 1;
+                for node in &linked_nodes {
+                    acc.distinct_nodes.insert(node.node_id.clone());
+                }
+            }
+
+            recorded_assessments.push(RecordedExternalAssessmentEntry {
+                id: row.id,
+                instrument: row.instrument,
+                edition: row.edition,
+                measure: row.measure,
+                reported_value: row.reported_value,
+                unit: row.unit,
+                assessed_on: row.assessed_on,
+                professional_reference: row.professional_reference,
+                document_sha256: row.document_sha256,
+                imported_at: row.imported_at,
+                provenance: "resultado_externo_declarado",
+                linked_nodes,
+                date_status,
+                linkage_status,
+            });
+        }
+
+        // Strict deterministic alphabetical ordering by (instrument, assessed_on, id).
+        recorded_assessments.sort_by(|a, b| {
+            a.instrument
+                .cmp(&b.instrument)
+                .then_with(|| a.assessed_on.cmp(&b.assessed_on))
+                .then_with(|| a.id.cmp(&b.id))
+        });
+
+        let by_instrument: Vec<ExternalInstrumentAggregateEntry> = instrument_acc
+            .into_iter()
+            .map(|(instrument, acc)| ExternalInstrumentAggregateEntry {
+                instrument,
+                records_count: acc.records_count,
+                dated_records: acc.dated_records,
+                linked_records: acc.linked_records,
+                distinct_nodes_linked: acc.distinct_nodes.len(),
+                earliest_date: acc.earliest_date,
+                latest_date: acc.latest_date,
+                note: "contagem_descritiva_sem_conversao_normativa",
+            })
+            .collect();
+
+        // Factual catalog curation & lineage inventory from static CURATION and INSTRUMENT_LINEAGE.
+        let mut catalog_curation: Vec<CatalogCurationAuditEntry> = CURATION["candidates"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| {
+                let instrument_id = entry["id"].as_str()?.to_owned();
+                let name = entry["name"].as_str().unwrap_or(&instrument_id).to_owned();
+                let rights = entry["rights"].as_str().unwrap_or("pendente").to_owned();
+                let edition_match = entry["edition_match"]
+                    .as_str()
+                    .unwrap_or("pendente")
+                    .to_owned();
+                let scoring = entry["scoring"].as_str().unwrap_or("pendente").to_owned();
+                let validation = entry["validation"]
+                    .as_str()
+                    .unwrap_or("pendente")
+                    .to_owned();
+                let regulatory = entry["regulatory"]
+                    .as_str()
+                    .unwrap_or("pendente")
+                    .to_owned();
+                let linked_construct_count = entry["construct_ids"]
+                    .as_array()
+                    .map_or(0, std::vec::Vec::len);
+                let lineage_record = INSTRUMENT_LINEAGE["records"].get(&instrument_id);
+                let lineage_canonical_id = lineage_record
+                    .and_then(|rec| rec["canonical_id"].as_str())
+                    .map(str::to_owned);
+                let lineage_relation = lineage_record
+                    .and_then(|rec| rec["relation"].as_str())
+                    .map(str::to_owned);
+                Some(CatalogCurationAuditEntry {
+                    instrument_id,
+                    name,
+                    rights,
+                    edition_match,
+                    scoring,
+                    validation,
+                    regulatory,
+                    linked_construct_count,
+                    lineage_canonical_id,
+                    lineage_relation,
+                    curation_status: "revisao_humana_pendente",
+                })
+            })
+            .collect();
+        catalog_curation.sort_by(|a, b| a.instrument_id.cmp(&b.instrument_id));
+
+        let catalog_lineage_identities = INSTRUMENT_LINEAGE["identities"]
+            .as_object()
+            .map_or(0, serde_json::Map::len);
+        let catalog_lineage_records = INSTRUMENT_LINEAGE["records"]
+            .as_object()
+            .map_or(0, serde_json::Map::len);
+
+        Ok(ExternalAssessmentsAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.external-assessments-audit/v1",
+            ontology_release: &ONTOLOGY["release"],
+            curation_version: &CURATION["version"],
+            lineage_version: &INSTRUMENT_LINEAGE["version"],
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            normative_policy: "inventario_descritivo_sem_conversao_normativa_ou_diagnostico",
+            summary: ExternalAssessmentsAuditSummary {
+                recorded_assessments: recorded_assessments.len(),
+                distinct_instruments: by_instrument.len(),
+                dated_assessments,
+                undated_assessments,
+                linked_assessments,
+                unlinked_assessments,
+                assessments_with_reference,
+                assessments_with_document_hash,
+                total_external_evidence_links,
+                catalog_curation_candidates: catalog_curation.len(),
+                catalog_lineage_identities,
+                catalog_lineage_records,
+                normative_conversions_computed: 0,
+            },
+            by_instrument,
+            recorded_assessments,
+            catalog_curation,
+        })
+    }
+}
+
+#[derive(Serialize)]
+pub struct ExternalAssessmentsAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    curation_version: &'static Value,
+    lineage_version: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    normative_policy: &'static str,
+    summary: ExternalAssessmentsAuditSummary,
+    by_instrument: Vec<ExternalInstrumentAggregateEntry>,
+    recorded_assessments: Vec<RecordedExternalAssessmentEntry>,
+    catalog_curation: Vec<CatalogCurationAuditEntry>,
+}
+
+#[derive(Serialize)]
+struct ExternalAssessmentsAuditSummary {
+    recorded_assessments: usize,
+    distinct_instruments: usize,
+    dated_assessments: usize,
+    undated_assessments: usize,
+    linked_assessments: usize,
+    unlinked_assessments: usize,
+    assessments_with_reference: usize,
+    assessments_with_document_hash: usize,
+    total_external_evidence_links: usize,
+    catalog_curation_candidates: usize,
+    catalog_lineage_identities: usize,
+    catalog_lineage_records: usize,
+    normative_conversions_computed: usize,
+}
+
+#[derive(Serialize)]
+struct ExternalAssessmentLinkedNode {
+    node_id: String,
+    label: String,
+}
+
+#[derive(Serialize)]
+struct RecordedExternalAssessmentEntry {
+    id: String,
+    instrument: String,
+    edition: String,
+    measure: String,
+    reported_value: f64,
+    unit: String,
+    assessed_on: String,
+    professional_reference: String,
+    document_sha256: Option<String>,
+    imported_at: String,
+    provenance: &'static str,
+    linked_nodes: Vec<ExternalAssessmentLinkedNode>,
+    date_status: &'static str,
+    linkage_status: &'static str,
+}
+
+#[derive(Serialize)]
+struct ExternalInstrumentAggregateEntry {
+    instrument: String,
+    records_count: usize,
+    dated_records: usize,
+    linked_records: usize,
+    distinct_nodes_linked: usize,
+    earliest_date: Option<String>,
+    latest_date: Option<String>,
+    note: &'static str,
+}
+
+#[derive(Serialize)]
+struct CatalogCurationAuditEntry {
+    instrument_id: String,
+    name: String,
+    rights: String,
+    edition_match: String,
+    scoring: String,
+    validation: String,
+    regulatory: String,
+    linked_construct_count: usize,
+    lineage_canonical_id: Option<String>,
+    lineage_relation: Option<String>,
+    curation_status: &'static str,
 }
 
 #[cfg(test)]

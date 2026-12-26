@@ -5168,3 +5168,133 @@ test('HICA: auditoria descritiva de calibração multimétodo, filtros, exporta�
   )
   expect(errors).toEqual([])
 })
+
+test('HIEA: auditoria descritiva de avaliações externas, curadoria, filtros, exportação JSON/CSV e 320px sem estouro', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()}`))
+
+  // Inicia em #atlas para evitar cancelamento de fetches de #analise no WebKit antes do consentimento
+  await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  const origin = new URL(page.url()).origin
+  const post = (path: string, data: unknown) =>
+    page.request.post(path, { headers: { Origin: origin }, data })
+
+  // Revoga consentimento antes de validar o bloqueio 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/external-assessments-audit')).status()).toBe(403)
+
+  // Concede consentimento pessoal ativo
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HIEA avaliações externas',
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Semeia 2 avaliações externas sintéticas (1 vinculada ao Atlas, 1 sem vínculo)
+  const linkedId = globalThis.crypto.randomUUID()
+  const unlinkedId = globalThis.crypto.randomUUID()
+
+  expect((await post('/api/personal/assessments', {
+    id: linkedId,
+    accepted: true,
+    consent_version: '1.0.0',
+    result: {
+      instrument: 'Instrumento Alfa HIEA E2E',
+      edition: 'edição sintética 1.0',
+      measure: 'Contagem observada',
+      reported_value: 7.5,
+      unit: 'unidades',
+      assessed_on: '2026-12-12',
+      professional_reference: 'Referência sintética Alfa',
+      document_sha256: 'a'.repeat(64),
+    },
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/assessments', {
+    id: unlinkedId,
+    accepted: true,
+    consent_version: '1.0.0',
+    result: {
+      instrument: 'Instrumento Beta HIEA E2E',
+      edition: 'edição sintética 2.0',
+      measure: 'Registro descritivo',
+      reported_value: 4.0,
+      unit: 'pontos',
+      assessed_on: '2026-11-20',
+      professional_reference: 'Referência sintética Beta',
+    },
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/evidence', {
+    node_id: 'atus-episodio-categoria',
+    node_version: 1,
+    source_id: linkedId,
+    method: 'avaliacao_externa',
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // Navega para #analise?secao=avaliacoes-externas com recarga limpa para garantir estabilidade no WebKit
+  await page.goto('/?hiea=1#analise?secao=avaliacoes-externas')
+  const section = page.locator('#avaliacoes-externas')
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(section).toContainText('Inventário estritamente descritivo: não converte escores externos')
+  await expect(section.locator('svg.external-audit-chart-svg')).toBeVisible()
+  await expect(section).toContainText('Instrumento Alfa HIEA E2E')
+  await expect(section).toContainText('Instrumento Beta HIEA E2E')
+  await expect(section).toContainText('bfi-original-ptbr-2022')
+  await section.getByRole('button', { name: /Mostrar mais candidatos de curadoria/ }).click()
+  await expect(section).toContainText('ipip-bffm-50-en')
+
+  // Filtros descritivos + contador vivo + estado vazio + restauração
+  const counter = section.getByTestId('external-audit-count')
+  await expect(counter).toContainText('Exibindo 2 de 2 avaliação(ões) externa(s) registrada(s).')
+
+  await section.getByRole('button', { name: 'Vinculadas ao Atlas' }).click()
+  await expect(counter).toContainText('Exibindo 1 de 2')
+  await expect(section).toContainText('Instrumento Alfa HIEA E2E')
+
+  await section.getByRole('button', { name: 'Sem data' }).click()
+  await expect(counter).toContainText('Exibindo 0 de 2')
+  await expect(section).toContainText('Nenhuma avaliação externa corresponde ao recorte selecionado.')
+
+  await section.getByRole('button', { name: 'Restaurar recorte externo' }).click()
+  await expect(counter).toContainText('Exibindo 2 de 2')
+
+  // Exportação reproduzível JSON e CSV
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar avaliações externas (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-avaliacoes-externas-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.external-assessments-audit/v1')
+  expect(exportedJson.summary.normative_conversions_computed).toBe(0)
+  expect(exportedJson.recorded_assessments.length).toBe(2)
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar avaliações externas (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-avaliacoes-externas-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.external-assessments-audit/v1')
+  expect(csvText).toContain('# normative_policy: inventario_descritivo_sem_conversao_normativa_ou_diagnostico')
+  expect(csvText).toContain('Instrumento Alfa HIEA E2E')
+
+  // Zero estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

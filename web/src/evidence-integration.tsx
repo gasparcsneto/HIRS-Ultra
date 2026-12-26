@@ -245,6 +245,80 @@ export interface MultimethodCalibrationAudit {
   method_pair_overlaps: MethodPairOverlapEntry[]
   by_method_pair: MethodPairAggregateEntry[]
 }
+export interface ExternalAssessmentsAuditSummary {
+  recorded_assessments: number
+  distinct_instruments: number
+  dated_assessments: number
+  undated_assessments: number
+  linked_assessments: number
+  unlinked_assessments: number
+  assessments_with_reference: number
+  assessments_with_document_hash: number
+  total_external_evidence_links: number
+  catalog_curation_candidates: number
+  catalog_lineage_identities: number
+  catalog_lineage_records: number
+  normative_conversions_computed: number
+}
+export interface ExternalAssessmentLinkedNode {
+  node_id: string
+  label: string
+}
+export interface RecordedExternalAssessmentEntry {
+  id: string
+  instrument: string
+  edition: string
+  measure: string
+  reported_value: number
+  unit: string
+  assessed_on: string
+  professional_reference: string
+  document_sha256: string | null
+  imported_at: string
+  provenance: string
+  linked_nodes: ExternalAssessmentLinkedNode[]
+  date_status: 'datada' | 'sem_data' | string
+  linkage_status: 'vinculada_ao_atlas' | 'sem_vinculo_no_atlas' | string
+}
+export interface ExternalInstrumentAggregateEntry {
+  instrument: string
+  records_count: number
+  dated_records: number
+  linked_records: number
+  distinct_nodes_linked: number
+  earliest_date: string | null
+  latest_date: string | null
+  note: string
+}
+export interface CatalogCurationAuditEntry {
+  instrument_id: string
+  name: string
+  rights: string
+  edition_match: string
+  scoring: string
+  validation: string
+  regulatory: string
+  linked_construct_count: number
+  lineage_canonical_id: string | null
+  lineage_relation: string | null
+  curation_status: string
+}
+export interface ExternalAssessmentsAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  curation_version: string
+  lineage_version: string
+  consent_version: string
+  consent_accepted_at: string
+  inference: string
+  independence: string
+  normative_policy: string
+  summary: ExternalAssessmentsAuditSummary
+  by_instrument: ExternalInstrumentAggregateEntry[]
+  recorded_assessments: RecordedExternalAssessmentEntry[]
+  catalog_curation: CatalogCurationAuditEntry[]
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

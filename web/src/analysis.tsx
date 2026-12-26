@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   analysisHref, atlasHref, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  type Coverage, type EvidenceTimeline, type ExternalAssessmentsAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -21,6 +21,14 @@ type CalibrationSharedSourceFilter = 'todas' | 'com_origem_compartilhada' | 'sem
 
 const CALIBRATION_ABSTENTION_NOTE =
   'Auditoria estritamente descritiva: não calcula coeficientes de confiabilidade, concordância ou calibração sobre registros individuais.'
+
+type ExternalLinkageFilter = 'todas' | 'vinculada_ao_atlas' | 'sem_vinculo_no_atlas'
+type ExternalDateFilter = 'todas' | 'datada' | 'sem_data'
+
+const EXTERNAL_AUDIT_ABSTENTION_NOTE =
+  'Inventário estritamente descritivo: não converte escores externos em normas, percentis, equivalências entre instrumentos ou diagnósticos.'
+
+const EXTERNAL_CURATION_PAGE_SIZE = 15
 
 const OPERATIONAL_ABSTENTION_NOTE =
   'Ausência de vínculo não indica ausência de característica; contagens estritamente descritivas sem pontuação, prioridade ou inferência.'
@@ -464,6 +472,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [calibrationPairFilter, setCalibrationPairFilter] = useState<string>('todos')
   const [calibrationOverlapQuery, setCalibrationOverlapQuery] = useState<string>('')
   const [calibrationExportStatus, setCalibrationExportStatus] = useState('')
+  const [externalAssessmentsAudit, setExternalAssessmentsAudit] = useState<ExternalAssessmentsAudit>()
+  const [externalLinkageFilter, setExternalLinkageFilter] = useState<ExternalLinkageFilter>('todas')
+  const [externalDateFilter, setExternalDateFilter] = useState<ExternalDateFilter>('todas')
+  const [externalCurationLimit, setExternalCurationLimit] = useState<number>(EXTERNAL_CURATION_PAGE_SIZE)
+  const [externalExportStatus, setExternalExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
   const [operationalClassFilter, setOperationalClassFilter] = useState<string>('todas')
@@ -559,8 +572,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'avaliacoes-externas' && externalAssessmentsAudit) {
+      const section = document.getElementById('avaliacoes-externas')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -571,14 +591,16 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<ReadinessAudit>('/personal/evidence/readiness-audit', { signal: controller.signal }),
       api<OperationalCoverageAudit>('/personal/evidence/operational-coverage', { signal: controller.signal }),
       api<MultimethodCalibrationAudit>('/personal/evidence/multimethod-calibration', { signal: controller.signal }),
+      api<ExternalAssessmentsAudit>('/personal/evidence/external-assessments-audit', { signal: controller.signal }),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
         setReadinessAudit(readiness)
         setOperationalCoverage(operational)
         setMultimethodCalibration(calibration)
+        setExternalAssessmentsAudit(externalAudit)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -1750,6 +1772,102 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     )
   }
 
+
+  function exportExternalAssessmentsJson() {
+    if (!externalAssessmentsAudit) return
+    const generatedAt = new Date().toISOString()
+    const stamp = generatedAt.slice(0, 10)
+    const payload = {
+      schema: 'hirs-ultra.analysis.external-assessments-audit/v1',
+      generated_at: generatedAt,
+      provenance: {
+        endpoint: '/api/personal/evidence/external-assessments-audit',
+        audit_schema: externalAssessmentsAudit.schema,
+        audit_version: externalAssessmentsAudit.version,
+        ontology_release: externalAssessmentsAudit.ontology_release,
+        curation_version: externalAssessmentsAudit.curation_version,
+        lineage_version: externalAssessmentsAudit.lineage_version,
+        consent_version: externalAssessmentsAudit.consent_version,
+        consent_accepted_at: externalAssessmentsAudit.consent_accepted_at,
+      },
+      inference: externalAssessmentsAudit.inference,
+      independence: externalAssessmentsAudit.independence,
+      normative_policy: externalAssessmentsAudit.normative_policy,
+      abstention_note: EXTERNAL_AUDIT_ABSTENTION_NOTE,
+      summary: externalAssessmentsAudit.summary,
+      by_instrument: externalAssessmentsAudit.by_instrument,
+      recorded_assessments: externalAssessmentsAudit.recorded_assessments,
+      catalog_curation: externalAssessmentsAudit.catalog_curation,
+    }
+    triggerDownload(
+      `hirs-auditoria-avaliacoes-externas-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setExternalExportStatus(`Auditoria de avaliações externas exportada em JSON (${externalAssessmentsAudit.recorded_assessments.length} registro(s), ${externalAssessmentsAudit.catalog_curation.length} candidato(s) de curadoria).`)
+  }
+
+  function exportExternalAssessmentsCsv() {
+    if (!externalAssessmentsAudit) return
+    const generatedAt = new Date().toISOString()
+    const stamp = generatedAt.slice(0, 10)
+    const lines = [
+      '# schema: hirs-ultra.analysis.external-assessments-audit/v1',
+      `# generated_at: ${generatedAt}`,
+      `# ontology_release: ${externalAssessmentsAudit.ontology_release}`,
+      `# curation_version: ${externalAssessmentsAudit.curation_version}`,
+      `# lineage_version: ${externalAssessmentsAudit.lineage_version}`,
+      `# consent_version: ${externalAssessmentsAudit.consent_version}`,
+      `# inference: ${externalAssessmentsAudit.inference}`,
+      `# independence: ${externalAssessmentsAudit.independence}`,
+      `# normative_policy: ${externalAssessmentsAudit.normative_policy}`,
+      `# normative_conversions_computed: ${externalAssessmentsAudit.summary.normative_conversions_computed}`,
+      'section,id_or_instrument,label_or_measure,edition_or_rights,value_or_validation,unit_or_regulatory,date_or_lineage,status,linked_count,notes',
+      ...externalAssessmentsAudit.recorded_assessments.map((row) => [
+        'recorded_assessment',
+        row.instrument,
+        row.measure,
+        row.edition,
+        String(row.reported_value),
+        row.unit,
+        row.assessed_on,
+        `${row.linkage_status}|${row.date_status}`,
+        String(row.linked_nodes.length),
+        row.linked_nodes.map((n) => n.node_id).join(';'),
+      ].map(escapeCsvCell).join(',')),
+      ...externalAssessmentsAudit.by_instrument.map((agg) => [
+        'by_instrument',
+        agg.instrument,
+        '',
+        '',
+        String(agg.records_count),
+        String(agg.dated_records),
+        `${agg.earliest_date ?? ''}|${agg.latest_date ?? ''}`,
+        `linked:${agg.linked_records}`,
+        String(agg.distinct_nodes_linked),
+        agg.note,
+      ].map(escapeCsvCell).join(',')),
+      ...externalAssessmentsAudit.catalog_curation.map((cur) => [
+        'catalog_curation',
+        cur.instrument_id,
+        cur.name,
+        cur.rights,
+        cur.validation,
+        cur.regulatory,
+        cur.lineage_canonical_id ?? '',
+        cur.curation_status,
+        String(cur.linked_construct_count),
+        `edition:${cur.edition_match}|scoring:${cur.scoring}`,
+      ].map(escapeCsvCell).join(',')),
+    ]
+    triggerDownload(
+      `hirs-auditoria-avaliacoes-externas-${stamp}.csv`,
+      lines.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setExternalExportStatus(`Auditoria de avaliações externas exportada em CSV (${externalAssessmentsAudit.recorded_assessments.length} registro(s), ${externalAssessmentsAudit.catalog_curation.length} candidato(s) de curadoria).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -1912,6 +2030,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {multimethodCalibration && (
               <a className="section-jump-link" href="#analise?secao=calibracao-multimetodo" onClick={(e) => { e.preventDefault(); setTargetSection('calibracao-multimetodo'); const el = document.getElementById('calibracao-multimetodo'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Calibração multimétodo
+              </a>
+            )}
+            {externalAssessmentsAudit && (
+              <a className="section-jump-link" href="#analise?secao=avaliacoes-externas" onClick={(e) => { e.preventDefault(); setTargetSection('avaliacoes-externas'); const el = document.getElementById('avaliacoes-externas'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Avaliações externas
               </a>
             )}
           </nav>
@@ -4103,6 +4226,337 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <p className="muted small">
                   Proveniência: inventário factual de <code>/api/personal/evidence/multimethod-calibration</code> (ontologia {multimethodCalibration.ontology_release}, consentimento {multimethodCalibration.consent_version}). Política: {multimethodCalibration.calibration_policy}.
+                </p>
+              </section>
+            )
+          })()}
+
+          {externalAssessmentsAudit && (() => {
+            const filteredExternalAssessments = externalAssessmentsAudit.recorded_assessments.filter((entry) => {
+              if (externalLinkageFilter !== 'todas' && entry.linkage_status !== externalLinkageFilter) return false
+              if (externalDateFilter !== 'todas' && entry.date_status !== externalDateFilter) return false
+              return true
+            })
+            const hasActiveExternalFilters =
+              externalLinkageFilter !== 'todas' || externalDateFilter !== 'todas'
+            const resetExternalFilters = () => {
+              setExternalLinkageFilter('todas')
+              setExternalDateFilter('todas')
+            }
+            const maxInstrumentRecords = Math.max(
+              1,
+              ...externalAssessmentsAudit.by_instrument.map((item) => item.records_count),
+            )
+            const instRowHeight = 32
+            const instChartHeight = Math.max(64, externalAssessmentsAudit.by_instrument.length * instRowHeight + 24)
+            const visibleCuration = externalAssessmentsAudit.catalog_curation.slice(0, externalCurationLimit)
+
+            return (
+              <section
+                id="avaliacoes-externas"
+                tabIndex={-1}
+                className="section-card"
+                aria-labelledby="external-assessments-audit-title"
+                aria-describedby="external-assessments-audit-note"
+              >
+                <h2 id="external-assessments-audit-title">Auditoria de avaliações externas e curadoria documental</h2>
+                <p id="external-assessments-audit-note" className="muted">
+                  {EXTERNAL_AUDIT_ABSTENTION_NOTE}
+                </p>
+
+                <dl>
+                  <dt>Avaliações externas registradas sob consentimento</dt>
+                  <dd>{externalAssessmentsAudit.summary.recorded_assessments}</dd>
+                  <dt>Instrumentos distintos registrados</dt>
+                  <dd>{externalAssessmentsAudit.summary.distinct_instruments}</dd>
+                  <dt>Registros com data / sem data</dt>
+                  <dd>{externalAssessmentsAudit.summary.dated_assessments} / {externalAssessmentsAudit.summary.undated_assessments}</dd>
+                  <dt>Registros vinculados ao Atlas / sem vínculo</dt>
+                  <dd>{externalAssessmentsAudit.summary.linked_assessments} / {externalAssessmentsAudit.summary.unlinked_assessments}</dd>
+                  <dt>Registros com referência profissional declarada</dt>
+                  <dd>{externalAssessmentsAudit.summary.assessments_with_reference}</dd>
+                  <dt>Registros com hash SHA-256 de documento</dt>
+                  <dd>{externalAssessmentsAudit.summary.assessments_with_document_hash}</dd>
+                  <dt>Vínculos ativos no método avaliação externa</dt>
+                  <dd>{externalAssessmentsAudit.summary.total_external_evidence_links}</dd>
+                  <dt>Candidatos de curadoria no catálogo (versão {externalAssessmentsAudit.curation_version})</dt>
+                  <dd>{externalAssessmentsAudit.summary.catalog_curation_candidates}</dd>
+                  <dt>Identidades / registros de linhagem (versão {externalAssessmentsAudit.lineage_version})</dt>
+                  <dd>{externalAssessmentsAudit.summary.catalog_lineage_identities} / {externalAssessmentsAudit.summary.catalog_lineage_records}</dd>
+                  <dt>Conversões normativas ou diagnósticos calculados</dt>
+                  <dd>{externalAssessmentsAudit.summary.normative_conversions_computed} (abstenção explícita)</dd>
+                </dl>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportar auditoria de avaliações externas">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={exportExternalAssessmentsJson}
+                  >
+                    Exportar avaliações externas (JSON)
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={exportExternalAssessmentsCsv}
+                  >
+                    Exportar avaliações externas (CSV)
+                  </button>
+                </div>
+                {externalExportStatus && (
+                  <p className="muted small" role="status">{externalExportStatus}</p>
+                )}
+
+                {externalAssessmentsAudit.by_instrument.length > 0 && (
+                  <div className="chart-card">
+                    <h3>Registros externos por instrumento (ordem alfabética)</h3>
+                    <p className="muted small">
+                      Barras descritivas: total de registros por instrumento (vinculados ao Atlas em destaque, sem vínculo em tom neutro), sem equivalência normativa.
+                    </p>
+                    <svg
+                      role="img"
+                      aria-label="Gráfico descritivo de avaliações externas registradas por instrumento, separando registros vinculados ao Atlas e sem vínculo"
+                      viewBox={`0 0 640 ${instChartHeight}`}
+                      className="external-audit-chart-svg"
+                    >
+                      {externalAssessmentsAudit.by_instrument.map((item, idx) => {
+                        const y = 12 + idx * instRowHeight
+                        const totalW = Math.max(4, Math.round((item.records_count / maxInstrumentRecords) * 260))
+                        const linkedW = Math.round((item.linked_records / maxInstrumentRecords) * 260)
+                        const labelText = item.instrument.length > 34
+                          ? `${item.instrument.slice(0, 33)}…`
+                          : item.instrument
+                        return (
+                          <g key={item.instrument} transform={`translate(0, ${y})`}>
+                            <text x="0" y="16" fontSize="12" fill="currentColor">{labelText}</text>
+                            <rect x="255" y="4" width={totalW} height="16" rx="3" fill="var(--line, #cbd5e1)" />
+                            {linkedW > 0 && (
+                              <rect x="255" y="4" width={linkedW} height="16" rx="3" fill="var(--accent, #2563eb)" />
+                            )}
+                            <text x={263 + totalW} y="16" fontSize="11" fill="currentColor">
+                              {item.records_count} ({item.linked_records} vinc.)
+                            </text>
+                          </g>
+                        )
+                      })}
+                    </svg>
+                  </div>
+                )}
+
+                <h3>Agregado descritivo por instrumento registrado</h3>
+                {externalAssessmentsAudit.by_instrument.length === 0 ? (
+                  <p className="muted">Nenhuma avaliação externa registrada sob o consentimento ativo.</p>
+                ) : (
+                  <div className="table-wrap">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Instrumento</th>
+                          <th scope="col">Registros</th>
+                          <th scope="col">Datados</th>
+                          <th scope="col">Vinculados ao Atlas</th>
+                          <th scope="col">Elementos distintos</th>
+                          <th scope="col">Janela de datas</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {externalAssessmentsAudit.by_instrument.map((item) => (
+                          <tr key={item.instrument}>
+                            <td>{item.instrument}</td>
+                            <td>{item.records_count}</td>
+                            <td>{item.dated_records}</td>
+                            <td>{item.linked_records}</td>
+                            <td>{item.distinct_nodes_linked}</td>
+                            <td>
+                              {item.earliest_date && item.latest_date
+                                ? item.earliest_date === item.latest_date
+                                  ? shortDate(item.earliest_date)
+                                  : `${shortDate(item.earliest_date)} a ${shortDate(item.latest_date)}`
+                                : 'Sem data'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <h3>Inventário factual de avaliações externas registradas</h3>
+                <div className="external-audit-filters" role="group" aria-label="Filtros descritivos de avaliações externas">
+                  <button
+                    type="button"
+                    className={`chip-btn ${externalLinkageFilter === 'todas' ? 'active' : ''}`}
+                    aria-pressed={externalLinkageFilter === 'todas'}
+                    onClick={() => setExternalLinkageFilter('todas')}
+                  >
+                    Todos os vínculos
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip-btn ${externalLinkageFilter === 'vinculada_ao_atlas' ? 'active' : ''}`}
+                    aria-pressed={externalLinkageFilter === 'vinculada_ao_atlas'}
+                    onClick={() => setExternalLinkageFilter('vinculada_ao_atlas')}
+                  >
+                    Vinculadas ao Atlas
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip-btn ${externalLinkageFilter === 'sem_vinculo_no_atlas' ? 'active' : ''}`}
+                    aria-pressed={externalLinkageFilter === 'sem_vinculo_no_atlas'}
+                    onClick={() => setExternalLinkageFilter('sem_vinculo_no_atlas')}
+                  >
+                    Sem vínculo no Atlas
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip-btn ${externalDateFilter === 'todas' ? 'active' : ''}`}
+                    aria-pressed={externalDateFilter === 'todas'}
+                    onClick={() => setExternalDateFilter('todas')}
+                  >
+                    Todas as datas
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip-btn ${externalDateFilter === 'datada' ? 'active' : ''}`}
+                    aria-pressed={externalDateFilter === 'datada'}
+                    onClick={() => setExternalDateFilter('datada')}
+                  >
+                    Datadas
+                  </button>
+                  <button
+                    type="button"
+                    className={`chip-btn ${externalDateFilter === 'sem_data' ? 'active' : ''}`}
+                    aria-pressed={externalDateFilter === 'sem_data'}
+                    onClick={() => setExternalDateFilter('sem_data')}
+                  >
+                    Sem data
+                  </button>
+                  {hasActiveExternalFilters && (
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={resetExternalFilters}
+                    >
+                      Restaurar recorte externo
+                    </button>
+                  )}
+                </div>
+
+                <p className="muted small" role="status" data-testid="external-audit-count">
+                  Exibindo {filteredExternalAssessments.length} de {externalAssessmentsAudit.recorded_assessments.length} avaliação(ões) externa(s) registrada(s).
+                </p>
+
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Instrumento e edição</th>
+                        <th scope="col">Medida e valor declarado</th>
+                        <th scope="col">Data</th>
+                        <th scope="col">Referência e hash</th>
+                        <th scope="col">Vínculos no Atlas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredExternalAssessments.length === 0 ? (
+                        <tr>
+                          <td colSpan={5} className="muted">
+                            Nenhuma avaliação externa corresponde ao recorte selecionado.
+                          </td>
+                        </tr>
+                      ) : (
+                        filteredExternalAssessments.map((entry) => (
+                          <tr key={entry.id}>
+                            <td>
+                              <strong>{entry.instrument}</strong>
+                              <div className="muted small">{entry.edition}</div>
+                            </td>
+                            <td>
+                              {entry.measure}: <strong>{entry.reported_value}</strong> {entry.unit}
+                            </td>
+                            <td>
+                              <span className="external-audit-badge">
+                                {entry.date_status === 'datada' ? shortDate(entry.assessed_on) : 'Sem data'}
+                              </span>
+                            </td>
+                            <td>
+                              <div>{entry.professional_reference}</div>
+                              <div className="muted small">
+                                {entry.document_sha256 ? `SHA-256: ${entry.document_sha256.slice(0, 12)}…` : 'Sem hash informado'}
+                              </div>
+                            </td>
+                            <td>
+                              {entry.linked_nodes.length === 0 ? (
+                                <span className="external-audit-badge">Sem vínculo no Atlas</span>
+                              ) : (
+                                <ul className="compact-list">
+                                  {entry.linked_nodes.map((node) => (
+                                    <li key={node.node_id}>
+                                      <a href={atlasHref(node.node_id)}>{node.label}</a>{' '}
+                                      <span className="muted small">({node.node_id})</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>Curadoria e cotejo documental do catálogo (ordem alfabética)</h3>
+                <p className="muted small">
+                  Manifesto de curadoria {externalAssessmentsAudit.curation_version} e linhagem {externalAssessmentsAudit.lineage_version}. A tabela é bibliográfica e não habilita aplicação ou pontuação automática.
+                </p>
+                <div className="table-wrap">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">ID e instrumento</th>
+                        <th scope="col">Direitos</th>
+                        <th scope="col">Edição / Chave</th>
+                        <th scope="col">Validação / Regulação</th>
+                        <th scope="col">Construtos</th>
+                        <th scope="col">Linhagem</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {visibleCuration.map((cur) => (
+                        <tr key={cur.instrument_id}>
+                          <td>
+                            <strong>{cur.instrument_id}</strong>
+                            <div className="muted small">{cur.name}</div>
+                          </td>
+                          <td><span className="external-audit-badge">{cur.rights}</span></td>
+                          <td>{cur.edition_match} / {cur.scoring}</td>
+                          <td>{cur.validation} / {cur.regulatory}</td>
+                          <td>{cur.linked_construct_count}</td>
+                          <td>
+                            {cur.lineage_canonical_id
+                              ? `${cur.lineage_canonical_id} (${cur.lineage_relation ?? 'registro'})`
+                              : 'Sem vínculo de linhagem'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                {visibleCuration.length < externalAssessmentsAudit.catalog_curation.length && (
+                  <p>
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={() => setExternalCurationLimit((prev) => prev + EXTERNAL_CURATION_PAGE_SIZE)}
+                    >
+                      Mostrar mais candidatos de curadoria ({visibleCuration.length} de {externalAssessmentsAudit.catalog_curation.length})
+                    </button>
+                  </p>
+                )}
+
+                <p className="muted small">
+                  Proveniência: <code>{externalAssessmentsAudit.schema}</code> v{externalAssessmentsAudit.version} (ontologia {externalAssessmentsAudit.ontology_release}, curadoria {externalAssessmentsAudit.curation_version}, consentimento {externalAssessmentsAudit.consent_version}). Política: {externalAssessmentsAudit.normative_policy}.
                 </p>
               </section>
             )

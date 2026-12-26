@@ -6056,3 +6056,229 @@ async fn evidence_multimethod_calibration_reports_descriptive_overlaps_temporal_
     .await;
     assert_eq!(revoked_status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn evidence_external_assessments_audit_reports_factual_inventory_and_curation() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // 403 before active personal consent
+    let (before_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/external-assessments-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(before_status, StatusCode::FORBIDDEN);
+
+    // Grant active personal consent
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": "Sintético HIEA", "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // Baseline empty recorded assessments, non-empty static catalog curation
+    let (empty_status, empty_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/external-assessments-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(empty_status, StatusCode::OK);
+    assert_eq!(empty_body["version"], "1.0.0");
+    assert_eq!(
+        empty_body["schema"],
+        "hirs-ultra.evidence.external-assessments-audit/v1"
+    );
+    assert_eq!(
+        empty_body["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(
+        empty_body["independence"],
+        "nao_estabelecida_pela_proveniencia"
+    );
+    assert_eq!(
+        empty_body["normative_policy"],
+        "inventario_descritivo_sem_conversao_normativa_ou_diagnostico"
+    );
+    assert_eq!(empty_body["summary"]["recorded_assessments"], 0);
+    assert_eq!(empty_body["summary"]["distinct_instruments"], 0);
+    assert_eq!(empty_body["summary"]["normative_conversions_computed"], 0);
+    assert!(
+        empty_body["summary"]["catalog_curation_candidates"]
+            .as_u64()
+            .unwrap()
+            >= 40
+    );
+    assert!(
+        empty_body["summary"]["catalog_lineage_identities"]
+            .as_u64()
+            .unwrap()
+            > 0
+    );
+    assert!(
+        empty_body["summary"]["catalog_lineage_records"]
+            .as_u64()
+            .unwrap()
+            > 0
+    );
+    let curation_rows = empty_body["catalog_curation"].as_array().unwrap();
+    assert_eq!(
+        curation_rows.len(),
+        empty_body["summary"]["catalog_curation_candidates"]
+            .as_u64()
+            .unwrap() as usize
+    );
+    // Strict alphabetical sorting of catalog_curation by instrument_id
+    for pair in curation_rows.windows(2) {
+        assert!(
+            pair[0]["instrument_id"].as_str().unwrap() < pair[1]["instrument_id"].as_str().unwrap()
+        );
+    }
+
+    // Seed three synthetic external assessments across two instruments (out of alphabetical order)
+    let id_z = "2a4d5c6e-7f80-41b2-9c3d-4e5f60718293";
+    let id_a_late = "3b5e6d7f-8091-42c3-ad4e-5f60718293a4";
+    let id_a_early = "4c6f7e80-91a2-43d4-be5f-60718293a4b5";
+    let fake_hash = "a".repeat(64);
+
+    for (id, instrument, assessed_on, hash) in [
+        (id_z, "Instrumento Beta Sintético", "2026-11-15", None),
+        (
+            id_a_late,
+            "Instrumento Alfa Sintético",
+            "2026-12-10",
+            Some(fake_hash.as_str()),
+        ),
+        (id_a_early, "Instrumento Alfa Sintético", "2026-10-01", None),
+    ] {
+        let mut res_obj = json!({
+            "instrument": instrument,
+            "edition": "edição sintética 1.0",
+            "measure": "Contagem descritiva",
+            "reported_value": 12.5,
+            "unit": "pontos",
+            "assessed_on": assessed_on,
+            "professional_reference": "Referência sintética HIEA"
+        });
+        if let Some(h) = hash {
+            res_obj["document_sha256"] = json!(h);
+        }
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/assessments",
+                json!({
+                    "id": id,
+                    "accepted": true,
+                    "consent_version": "1.0.0",
+                    "result": res_obj
+                }),
+            )
+            .await
+            .0,
+            StatusCode::OK
+        );
+    }
+
+    // Link id_a_late to two Atlas elements (out of alphabetical order to verify sorting)
+    for node_id in ["bem-estar-mental", "atus-episodio-categoria"] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id": node_id,
+                    "node_version": 1,
+                    "source_id": id_a_late,
+                    "method": "avaliacao_externa",
+                    "direction": "relacionada",
+                    "accepted": true
+                }),
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+
+    let (after_status, after_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/external-assessments-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(after_status, StatusCode::OK);
+    assert_eq!(after_body["summary"]["recorded_assessments"], 3);
+    assert_eq!(after_body["summary"]["distinct_instruments"], 2);
+    assert_eq!(after_body["summary"]["dated_assessments"], 3);
+    assert_eq!(after_body["summary"]["undated_assessments"], 0);
+    assert_eq!(after_body["summary"]["linked_assessments"], 1);
+    assert_eq!(after_body["summary"]["unlinked_assessments"], 2);
+    assert_eq!(after_body["summary"]["assessments_with_reference"], 3);
+    assert_eq!(after_body["summary"]["assessments_with_document_hash"], 1);
+    assert_eq!(after_body["summary"]["total_external_evidence_links"], 2);
+    assert_eq!(after_body["summary"]["normative_conversions_computed"], 0);
+
+    // Strict alphabetical sorting of recorded_assessments by (instrument, assessed_on, id)
+    let recorded = after_body["recorded_assessments"].as_array().unwrap();
+    assert_eq!(recorded.len(), 3);
+    assert_eq!(recorded[0]["id"], id_a_early);
+    assert_eq!(recorded[0]["linkage_status"], "sem_vinculo_no_atlas");
+    assert_eq!(recorded[0]["date_status"], "datada");
+    assert_eq!(recorded[1]["id"], id_a_late);
+    assert_eq!(recorded[1]["linkage_status"], "vinculada_ao_atlas");
+    assert_eq!(recorded[1]["document_sha256"], fake_hash);
+    let linked_nodes = recorded[1]["linked_nodes"].as_array().unwrap();
+    assert_eq!(linked_nodes.len(), 2);
+    assert_eq!(linked_nodes[0]["node_id"], "atus-episodio-categoria");
+    assert_eq!(linked_nodes[1]["node_id"], "bem-estar-mental");
+    assert_eq!(recorded[2]["id"], id_z);
+    assert_eq!(recorded[2]["instrument"], "Instrumento Beta Sintético");
+
+    // Strict alphabetical sorting of by_instrument
+    let by_inst = after_body["by_instrument"].as_array().unwrap();
+    assert_eq!(by_inst.len(), 2);
+    assert_eq!(by_inst[0]["instrument"], "Instrumento Alfa Sintético");
+    assert_eq!(by_inst[0]["records_count"], 2);
+    assert_eq!(by_inst[0]["dated_records"], 2);
+    assert_eq!(by_inst[0]["linked_records"], 1);
+    assert_eq!(by_inst[0]["distinct_nodes_linked"], 2);
+    assert_eq!(by_inst[0]["earliest_date"], "2026-10-01");
+    assert_eq!(by_inst[0]["latest_date"], "2026-12-10");
+    assert_eq!(by_inst[1]["instrument"], "Instrumento Beta Sintético");
+    assert_eq!(by_inst[1]["records_count"], 1);
+    assert_eq!(by_inst[1]["linked_records"], 0);
+
+    // Revoking consent immediately blocks access
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (revoked_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/external-assessments-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(revoked_status, StatusCode::FORBIDDEN);
+}
