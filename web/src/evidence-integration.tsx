@@ -317,7 +317,8 @@ export function EvidenceIntegration({ nodes, relations, initialNode, initialPers
       {error && <p role="alert" className="alert">{error}</p>}
       {dossier && <>
         <h3>{dossier.node.label}</h3>
-        <p>Revisão {dossier.node.version} · {dossier.node.id} · <a href={dossier.node.kind === 'macrodominio' ? analysisHref({ macro: dossier.node.id }) : analysisHref({ busca: dossier.node.label })}>Abrir na Análise descritiva</a></p>
+        <p>Revisão {dossier.node.version} · {dossier.node.id}</p>
+        <p><a href={dossier.node.kind === 'macrodominio' ? analysisHref({ macro: dossier.node.id }) : analysisHref({ busca: dossier.node.label })}>Abrir na Análise descritiva</a></p>
         <p>{dossier.uncertainty}</p>
         <PerspectiveView dossier={dossier} perspective={perspective} reportScope={returnScope?.id}
           label={(id) => latest.get(id)?.label ?? id} />
