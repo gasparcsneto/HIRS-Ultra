@@ -173,7 +173,10 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
             {' '}<time dateTime={row.last_observed}>{row.last_observed.slice(0, 10).split('-').reverse().join('/')}</time>
             {row.contrary > 0 && ` · ${row.contrary} ${row.contrary === 1 ? 'vínculo contrário declarado' : 'vínculos contrários declarados'}`}
           </li>)}</ul>
-          <a className="text-link" href="#analise">Abrir análise descritiva completa</a>
+          <div className="panel-links">
+            <a className="text-link" href="#analise">Abrir análise descritiva completa</a>
+            <a className="text-link" href={analysisHref({ secao: 'prontidao-multimetodo' })}>Abrir prontidão multimétodo na Análise</a>
+          </div>
         </>}
       </section>
       {gaps.length > 0 && <section className="card panel">

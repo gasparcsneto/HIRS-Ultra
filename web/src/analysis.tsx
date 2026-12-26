@@ -438,6 +438,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [provenanceExportStatus, setProvenanceExportStatus] = useState('')
   const [readinessAudit, setReadinessAudit] = useState<ReadinessAudit>()
   const [readinessExportStatus, setReadinessExportStatus] = useState('')
+  const [readinessMultiplicityFilter, setReadinessMultiplicityFilter] = useState<'todos' | 'unico' | 'multiplo'>('todos')
+  const [readinessProtocolFilter, setReadinessProtocolFilter] = useState<'todos' | 'com_protocolo' | 'sem_protocolo'>('todos')
+  const [readinessBlockerFilter, setReadinessBlockerFilter] = useState<string>('todos')
   const [hashCopyStatus, setHashCopyStatus] = useState('')
   const [revisionStatusFilter, setRevisionStatusFilter] = useState<RevisionStatusFilter>('todas')
   const [onlySharedSourceElements, setOnlySharedSourceElements] = useState(false)
@@ -2733,6 +2736,26 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             const rChartHeight = rBars.length * 36 + 18
             const nodeLabelById = (nodeId: string, revision: number) =>
               nodeLabels.get(`${nodeId}:${revision}`) ?? nodeId
+            const availableReadinessBlockers = Array.from(
+              new Set(readinessAudit.elements.flatMap((entry) => entry.documented_blockers)),
+            ).sort((a, b) => a.localeCompare(b, 'pt-BR'))
+            const filteredReadinessElements = readinessAudit.elements.filter((entry) => {
+              if (readinessMultiplicityFilter === 'unico' && entry.distinct_observed_methods !== 1) return false
+              if (readinessMultiplicityFilter === 'multiplo' && entry.distinct_observed_methods < 2) return false
+              if (readinessProtocolFilter === 'com_protocolo' && entry.catalog_protocols.length === 0) return false
+              if (readinessProtocolFilter === 'sem_protocolo' && entry.catalog_protocols.length > 0) return false
+              if (readinessBlockerFilter !== 'todos' && !entry.documented_blockers.includes(readinessBlockerFilter)) return false
+              return true
+            })
+            const hasReadinessFilters =
+              readinessMultiplicityFilter !== 'todos' ||
+              readinessProtocolFilter !== 'todos' ||
+              readinessBlockerFilter !== 'todos'
+            const clearReadinessFilters = () => {
+              setReadinessMultiplicityFilter('todos')
+              setReadinessProtocolFilter('todos')
+              setReadinessBlockerFilter('todos')
+            }
 
             return (
               <section
@@ -2824,18 +2847,131 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   {readinessAudit.elements.length === 0 ? (
                     <p className="muted small">Nenhum elemento ativo do Atlas possui vínculos de evidência consentidos no momento.</p>
                   ) : (
-                    <div className="matrix-scroll">
-                      <table className="provenance-table readiness-table">
-                        <thead>
-                          <tr>
-                            <th scope="col">Elemento do Atlas</th>
-                            <th scope="col">Métodos observados</th>
-                            <th scope="col">Protocolos HMAA catalogados</th>
-                            <th scope="col">Bloqueios estruturais documentados</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {readinessAudit.elements.map((entry) => (
+                    <>
+                      <div className="readiness-filters" aria-label="Filtros descritivos de prontidão multimétodo">
+                        <div className="readiness-filter-group">
+                          <span className="readiness-filter-label">Multiplicidade de métodos</span>
+                          <div className="provenance-filter-bar" role="group" aria-label="Multiplicidade de métodos observados">
+                            <button
+                              type="button"
+                              className={`provenance-filter-chip${readinessMultiplicityFilter === 'todos' ? ' active' : ''}`}
+                              aria-pressed={readinessMultiplicityFilter === 'todos'}
+                              onClick={() => setReadinessMultiplicityFilter('todos')}
+                            >
+                              Todos
+                            </button>
+                            <button
+                              type="button"
+                              className={`provenance-filter-chip${readinessMultiplicityFilter === 'unico' ? ' active' : ''}`}
+                              aria-pressed={readinessMultiplicityFilter === 'unico'}
+                              onClick={() => setReadinessMultiplicityFilter('unico')}
+                            >
+                              1 método observado
+                            </button>
+                            <button
+                              type="button"
+                              className={`provenance-filter-chip${readinessMultiplicityFilter === 'multiplo' ? ' active' : ''}`}
+                              aria-pressed={readinessMultiplicityFilter === 'multiplo'}
+                              onClick={() => setReadinessMultiplicityFilter('multiplo')}
+                            >
+                              2+ métodos observados
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="readiness-filter-group">
+                          <span className="readiness-filter-label">Protocolos HMAA catalogados</span>
+                          <div className="provenance-filter-bar" role="group" aria-label="Filtro de protocolos HMAA catalogados">
+                            <button
+                              type="button"
+                              className={`provenance-filter-chip${readinessProtocolFilter === 'todos' ? ' active' : ''}`}
+                              aria-pressed={readinessProtocolFilter === 'todos'}
+                              onClick={() => setReadinessProtocolFilter('todos')}
+                            >
+                              Todos
+                            </button>
+                            <button
+                              type="button"
+                              className={`provenance-filter-chip${readinessProtocolFilter === 'com_protocolo' ? ' active' : ''}`}
+                              aria-pressed={readinessProtocolFilter === 'com_protocolo'}
+                              onClick={() => setReadinessProtocolFilter('com_protocolo')}
+                            >
+                              Com protocolo HMAA
+                            </button>
+                            <button
+                              type="button"
+                              className={`provenance-filter-chip${readinessProtocolFilter === 'sem_protocolo' ? ' active' : ''}`}
+                              aria-pressed={readinessProtocolFilter === 'sem_protocolo'}
+                              onClick={() => setReadinessProtocolFilter('sem_protocolo')}
+                            >
+                              Sem protocolo HMAA
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="readiness-filter-controls">
+                          <label className="readiness-blocker-filter" htmlFor="readiness-blocker-select">
+                            <span className="readiness-filter-label">Bloqueio estrutural documentado</span>
+                            <select
+                              id="readiness-blocker-select"
+                              className="readiness-filter-select"
+                              value={readinessBlockerFilter}
+                              onChange={(e) => setReadinessBlockerFilter(e.target.value)}
+                            >
+                              <option value="todos">Todos os bloqueios</option>
+                              {availableReadinessBlockers.map((blocker) => (
+                                <option key={blocker} value={blocker}>
+                                  {readinessBlockerLabels[blocker] ?? blocker}
+                                </option>
+                              ))}
+                            </select>
+                          </label>
+
+                          {hasReadinessFilters && (
+                            <button
+                              type="button"
+                              className="provenance-filter-chip"
+                              onClick={clearReadinessFilters}
+                            >
+                              Limpar filtros de prontidão
+                            </button>
+                          )}
+                        </div>
+
+                        <p className="muted small readiness-filter-status" role="status" data-testid="readiness-element-count">
+                          Exibindo {filteredReadinessElements.length} de {readinessAudit.elements.length} {readinessAudit.elements.length === 1 ? 'elemento observado' : 'elementos observados'}.
+                        </p>
+                      </div>
+
+                      <div className="matrix-scroll">
+                        <table className="provenance-table readiness-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Elemento do Atlas</th>
+                              <th scope="col">Métodos observados</th>
+                              <th scope="col">Protocolos HMAA catalogados</th>
+                              <th scope="col">Bloqueios estruturais documentados</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {filteredReadinessElements.length === 0 ? (
+                              <tr className="readiness-empty-row">
+                                <td colSpan={4}>
+                                  <div className="provenance-empty-filter">
+                                    <span className="muted small">Nenhum elemento observado corresponde aos filtros descritivos selecionados.</span>
+                                    {hasReadinessFilters && (
+                                      <button
+                                        type="button"
+                                        className="provenance-filter-chip"
+                                        onClick={clearReadinessFilters}
+                                      >
+                                        Limpar filtros de prontidão
+                                      </button>
+                                    )}
+                                  </div>
+                                </td>
+                              </tr>
+                            ) : filteredReadinessElements.map((entry) => (
                             <tr key={entry.node_id}>
                               <th scope="row">
                                 <a href={atlasHref(entry.node_id)}>{nodeLabelById(entry.node_id, entry.revision)}</a>
@@ -2880,10 +3016,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                                 </ul>
                               </td>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
                   )}
                 </div>
 

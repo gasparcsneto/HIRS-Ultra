@@ -34,8 +34,13 @@ Este documento registra o contrato descritivo e o roteiro reproduzível de verif
 
 ## Interface na Análise e exportação reproduzível
 
-- Acessível diretamente por `#analise?secao=prontidao-multimetodo` e pela barra de navegação rápida da Análise (`Prontidão multimétodo`), com rolagem e foco automático na seção `#prontidao-multimetodo`.
+- Acessível diretamente por `#analise?secao=prontidao-multimetodo`, pelo atalho contextual em `#painel` (*Evidências recentes* → `Abrir prontidão multimétodo na Análise`) e pela barra de navegação rápida da Análise (`Prontidão multimétodo`), com rolagem e foco automático na seção `#prontidao-multimetodo`.
 - Inclui gráfico SVG acessível de distribuição estrutural, tabela alfabética por elemento com links para o Atlas, tabela de coocorrência descritiva de pares de métodos e exportação local em **JSON** (`hirs-auditoria-prontidao-multimetodo-YYYY-MM-DD.json`) e **CSV** (`hirs-auditoria-prontidao-multimetodo-YYYY-MM-DD.csv`) sob o esquema `hirs-ultra.analysis.readiness-audit/v1`.
+- **Filtros descritivos interativos na tabela de elementos (Bloco 2):**
+  - *Multiplicidade de métodos observados:* botões acessíveis (`aria-pressed`, alvo mínimo `44px`) para `Todos`, `1 método observado` e `2+ métodos observados`.
+  - *Protocolos HMAA catalogados:* botões para `Todos`, `Com protocolo HMAA` e `Sem protocolo HMAA`.
+  - *Bloqueio estrutural documentado:* seletor com `Todos os bloqueios` e cada código factual presente nos elementos observados.
+  - Preserva ordenação estritamente alfabética por `node_id`, exibe contador vivo (`role="status"`, `data-testid="readiness-element-count"`), linha de estado vazio acessível quando a combinação resulta em zero elementos e botão `Limpar filtros de prontidão`, sem introduzir escores, rankings ou inferência.
 
 ## Comandos reproduzíveis de verificação sintética
 

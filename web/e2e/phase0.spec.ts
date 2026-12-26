@@ -4711,9 +4711,14 @@ test('auditoria HIMC de cobertura multimétodo e prontidão instrumental exige c
   expect(auditJson.summary.distinct_method_pairs).toBe(1)
   expect(auditJson.method_pairs[0].note).toBe('coocorrencia_descritiva_sem_inferencia_de_concordancia')
 
-  // Navegação direta para #analise?secao=prontidao-multimetodo a partir de outra rota com foco na seção
-  await page.goto('/#privacidade')
-  await page.goto('/#analise?secao=prontidao-multimetodo')
+  // Atalho contextual em #painel -> #analise?secao=prontidao-multimetodo com foco automático na seção
+  await page.goto('/#painel')
+  await page.waitForLoadState('networkidle')
+  await page.reload()
+  const readinessShortcut = page.getByRole('link', { name: 'Abrir prontidão multimétodo na Análise' })
+  await expect(readinessShortcut).toBeVisible()
+  await readinessShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=prontidao-multimetodo/)
   await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
   const section = page.locator('#prontidao-multimetodo')
   await expect(section).toBeVisible()
@@ -4725,6 +4730,44 @@ test('auditoria HIMC de cobertura multimétodo e prontidão instrumental exige c
   await expect(section).toContainText('Origem comum não independente')
   await expect(section).toContainText('Sem protocolo calibrado autorizado')
   await expect(section).toContainText('Coocorrência descritiva sem inferência de concordância')
+
+  // Filtros descritivos interativos em #prontidao-multimetodo (multiplicidade, protocolos HMAA e bloqueios)
+  const countStatus = section.getByTestId('readiness-element-count')
+  await expect(countStatus).toHaveText('Exibindo 2 de 2 elementos observados.')
+
+  const multiplicityGroup = section.getByRole('group', { name: 'Multiplicidade de métodos observados' })
+  await multiplicityGroup.getByRole('button', { name: '1 método observado' }).click()
+  await expect(countStatus).toHaveText('Exibindo 1 de 2 elementos observados.')
+  await expect(section.locator('.readiness-table').first()).toContainText('hirs-condicao-luminosa')
+  await expect(section.locator('.readiness-table').first()).not.toContainText('atus-episodio-categoria')
+
+  await multiplicityGroup.getByRole('button', { name: '2+ métodos observados' }).click()
+  await expect(countStatus).toHaveText('Exibindo 1 de 2 elementos observados.')
+  await expect(section.locator('.readiness-table').first()).toContainText('atus-episodio-categoria')
+
+  await multiplicityGroup.getByRole('button', { name: 'Todos', exact: true }).click()
+  await expect(countStatus).toHaveText('Exibindo 2 de 2 elementos observados.')
+
+  const protocolGroup = section.getByRole('group', { name: 'Filtro de protocolos HMAA catalogados' })
+  await protocolGroup.getByRole('button', { name: 'Com protocolo HMAA' }).click()
+  await expect(countStatus).toHaveText('Exibindo 2 de 2 elementos observados.')
+
+  await protocolGroup.getByRole('button', { name: 'Sem protocolo HMAA' }).click()
+  await expect(countStatus).toHaveText('Exibindo 0 de 2 elementos observados.')
+  await expect(section.locator('.readiness-empty-row')).toContainText('Nenhum elemento observado corresponde aos filtros descritivos selecionados.')
+  await protocolGroup.getByRole('button', { name: 'Todos', exact: true }).click()
+  await expect(countStatus).toHaveText('Exibindo 2 de 2 elementos observados.')
+
+  const blockerSelect = section.getByLabel('Bloqueio estrutural documentado')
+  await blockerSelect.selectOption('metodo_unico_observado')
+  await expect(countStatus).toHaveText('Exibindo 1 de 2 elementos observados.')
+
+  // Combinação com resultado vazio + limpeza completa dos filtros
+  await multiplicityGroup.getByRole('button', { name: '2+ métodos observados' }).click()
+  await expect(countStatus).toHaveText('Exibindo 0 de 2 elementos observados.')
+  await expect(section.locator('.readiness-empty-row')).toBeVisible()
+  await section.locator('.readiness-filters').getByRole('button', { name: 'Limpar filtros de prontidão' }).click()
+  await expect(countStatus).toHaveText('Exibindo 2 de 2 elementos observados.')
 
   // Exportação reproduzível JSON
   const [jsonDownload] = await Promise.all([
