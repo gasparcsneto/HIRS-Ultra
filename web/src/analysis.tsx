@@ -39,6 +39,9 @@ const LONGITUDINAL_ABSTENTION_NOTE =
 const RESULT_KIND_NON_HIERARCHY_NOTE =
   'Tipos de registro refletem apenas a proveniência declarada do método na revisão atual. Não estabelecem hierarquia de evidência, peso psicométrico nem equivalência entre métodos.'
 
+const CONTEXT_EPISODES_ABSTENTION_NOTE =
+  'Agrupamento estritamente descritivo por elemento e contexto declarado na revisão atual. A coexistência ou ausência de vínculos relacionados e contrários no mesmo contexto não estima concordância, confiabilidade, estabilidade temporal nem validade clínica.'
+
 const directionBadgeLabels: Record<string, string> = {
   relacionada: 'Relacionada',
   contraria: 'Contrária',
@@ -115,6 +118,25 @@ interface RepetitionAuditRow {
   occasionBand: '1 ocasião' | '2 ocasiões' | '3+ ocasiões distintas'
 }
 
+interface DeclaredContextEpisode {
+  key: string
+  nodeId: string
+  label: string
+  revision: number
+  context: string | null
+  contextLabel: string
+  related: number
+  contrary: number
+  inconclusive: number
+  observations: number
+  distinctMethods: number
+  methods: string[]
+  distinctDates: number
+  hasDeclaredCoexistence: boolean
+  firstObserved: string
+  lastObserved: string
+}
+
 interface AnalysisFilterState {
   methodFilter: string
   macroFilter: string
@@ -122,8 +144,14 @@ interface AnalysisFilterState {
   dateOriginFilter: string
   directionFilter: DirectionFilter
   resultKindFilter: string
+  dateFrom: string
+  dateTo: string
   elementQuery: string
+  targetSection: string
 }
+
+const isIsoDate = (value: string | null): value is string =>
+  Boolean(value && /^\d{4}-\d{2}-\d{2}$/.test(value))
 
 function parseAnalysisHash(hash: string): AnalysisFilterState {
   const queryIndex = hash.indexOf('?')
@@ -131,6 +159,8 @@ function parseAnalysisHash(hash: string): AnalysisFilterState {
   const rawDir = params.get('direcao')
   const directionFilter: DirectionFilter =
     rawDir === 'relacionada' || rawDir === 'contraria' || rawDir === 'inconclusiva' ? rawDir : 'todos'
+  const rawDe = params.get('de')
+  const rawAte = params.get('ate')
   return {
     methodFilter: params.get('metodo') || 'todos',
     macroFilter: params.get('macro') || 'todos',
@@ -138,7 +168,10 @@ function parseAnalysisHash(hash: string): AnalysisFilterState {
     dateOriginFilter: params.get('origem') || 'todos',
     directionFilter,
     resultKindFilter: params.get('tipo') || 'todos',
+    dateFrom: isIsoDate(rawDe) ? rawDe : '',
+    dateTo: isIsoDate(rawAte) ? rawAte : '',
     elementQuery: params.get('busca') || '',
+    targetSection: params.get('secao') || '',
   }
 }
 
@@ -194,7 +227,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [dateOriginFilter, setDateOriginFilter] = useState(initialFilters.dateOriginFilter)
   const [directionFilter, setDirectionFilter] = useState<DirectionFilter>(initialFilters.directionFilter)
   const [resultKindFilter, setResultKindFilter] = useState(initialFilters.resultKindFilter)
+  const [dateFrom, setDateFrom] = useState(initialFilters.dateFrom)
+  const [dateTo, setDateTo] = useState(initialFilters.dateTo)
   const [elementQuery, setElementQuery] = useState(initialFilters.elementQuery)
+  const [targetSection, setTargetSection] = useState(initialFilters.targetSection)
   const [exportStatus, setExportStatus] = useState('')
   const [timelineExportStatus, setTimelineExportStatus] = useState('')
   const [showAllTimeline, setShowAllTimeline] = useState(false)
@@ -208,7 +244,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setDateOriginFilter(parsed.dateOriginFilter)
     setDirectionFilter(parsed.directionFilter)
     setResultKindFilter(parsed.resultKindFilter)
+    setDateFrom(parsed.dateFrom)
+    setDateTo(parsed.dateTo)
     setElementQuery(parsed.elementQuery)
+    setTargetSection(parsed.targetSection)
   }, [route])
 
   useEffect(() => {
@@ -221,12 +260,24 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       direcao: directionFilter,
       origem: dateOriginFilter,
       tipo: resultKindFilter,
+      de: dateFrom,
+      ate: dateTo,
       busca: elementQuery,
+      secao: targetSection,
     })
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, '', nextHash)
     }
-  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery])
+  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, dateFrom, dateTo, elementQuery, targetSection])
+
+  useEffect(() => {
+    if (targetSection !== 'auditoria-longitudinal' || !timeline) return
+    const section = document.getElementById('auditoria-longitudinal')
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      section.focus()
+    }
+  }, [targetSection, timeline])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -547,6 +598,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       .map(([month, elements]) => ({ month, label: formatMonthLabel(month), elements }))
   }, [filtered])
 
+  const invalidDateRange = Boolean(dateFrom && dateTo && dateFrom > dateTo)
+
   const hasActiveFilters =
     methodFilter !== 'todos'
     || macroFilter !== 'todos'
@@ -554,6 +607,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     || dateOriginFilter !== 'todos'
     || directionFilter !== 'todos'
     || resultKindFilter !== 'todos'
+    || dateFrom !== ''
+    || dateTo !== ''
     || elementQuery.trim() !== ''
 
   const clearFilters = () => {
@@ -563,6 +618,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setDateOriginFilter('todos')
     setDirectionFilter('todos')
     setResultKindFilter('todos')
+    setDateFrom('')
+    setDateTo('')
     setElementQuery('')
   }
 
@@ -606,16 +663,25 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     if (resultKindFilter !== 'todos') {
       chips.push({ key: 'resultKind', text: `Tipo de registro: ${resultKindLabel(resultKindFilter)}`, clear: () => setResultKindFilter('todos') })
     }
+    if (dateFrom) {
+      chips.push({ key: 'dateFrom', text: `De: ${shortDate(dateFrom)}`, clear: () => setDateFrom('') })
+    }
+    if (dateTo) {
+      chips.push({ key: 'dateTo', text: `Até: ${shortDate(dateTo)}`, clear: () => setDateTo('') })
+    }
     if (elementQuery.trim() !== '') {
       chips.push({ key: 'query', text: `Busca: "${elementQuery.trim()}"`, clear: () => setElementQuery('') })
     }
     return chips
-  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery, macroOptions, contextOptions])
+  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, dateFrom, dateTo, elementQuery, macroOptions, contextOptions])
 
   const filteredTimelineEntries = useMemo<TimelineEntry[]>(() => {
-    if (!timeline) return []
+    if (!timeline || invalidDateRange) return []
     const needle = elementQuery.trim().toLowerCase()
     return timeline.entries.filter((entry) => {
+      const observedDay = entry.observed_at.slice(0, 10)
+      if (dateFrom && observedDay < dateFrom) return false
+      if (dateTo && observedDay > dateTo) return false
       if (methodFilter !== 'todos' && entry.method !== methodFilter) return false
       if (macroFilter !== 'todos') {
         const macros = macrosByNode.get(`${entry.node_id}:${entry.node_revision}`) ?? []
@@ -650,7 +716,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       }
       return true
     })
-  }, [timeline, methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery, macrosByNode, nodeLabels])
+  }, [timeline, invalidDateRange, dateFrom, dateTo, methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery, macrosByNode, nodeLabels])
 
   const byResultKind = useMemo<ResultKindCount[]>(() => {
     const map = new Map<string, number>()
@@ -731,6 +797,64 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     return rows.sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.nodeId.localeCompare(b.nodeId))
   }, [filteredTimelineEntries, nodeLabels])
 
+  const declaredContextEpisodes = useMemo<DeclaredContextEpisode[]>(() => {
+    const grouped = new Map<string, TimelineEntry[]>()
+    for (const entry of filteredTimelineEntries) {
+      const key = `${entry.node_id}:${entry.node_revision}::${entry.context ?? NO_CONTEXT_ID}`
+      const list = grouped.get(key) ?? []
+      list.push(entry)
+      grouped.set(key, list)
+    }
+    const rows: DeclaredContextEpisode[] = []
+    for (const [key, entries] of grouped) {
+      const first = entries[0]
+      const nodeLabel = nodeLabels.get(`${first.node_id}:${first.node_revision}`) ?? first.node_id
+      const contextLabel = first.context ?? 'Sem contexto declarado'
+      let related = 0
+      let contrary = 0
+      let inconclusive = 0
+      const methods = new Set<string>()
+      const dates = new Set<string>()
+      let earliest = first.observed_at
+      let latest = first.observed_at
+      let minMs = parseDayMs(earliest)
+      let maxMs = parseDayMs(latest)
+      for (const entry of entries) {
+        if (entry.direction === 'relacionada') related += 1
+        else if (entry.direction === 'contraria') contrary += 1
+        else inconclusive += 1
+        methods.add(entry.method)
+        if (entry.observed_at.length >= 10) dates.add(entry.observed_at.slice(0, 10))
+        const ms = parseDayMs(entry.observed_at)
+        if (ms < minMs) { minMs = ms; earliest = entry.observed_at }
+        if (ms > maxMs) { maxMs = ms; latest = entry.observed_at }
+      }
+      rows.push({
+        key,
+        nodeId: first.node_id,
+        label: nodeLabel,
+        revision: first.node_revision,
+        context: first.context,
+        contextLabel,
+        related,
+        contrary,
+        inconclusive,
+        observations: entries.length,
+        distinctMethods: methods.size,
+        methods: Array.from(methods).sort(),
+        distinctDates: dates.size,
+        hasDeclaredCoexistence: related > 0 && contrary > 0,
+        firstObserved: earliest,
+        lastObserved: latest,
+      })
+    }
+    return rows.sort((a, b) =>
+      a.label.localeCompare(b.label, 'pt-BR')
+      || a.contextLabel.localeCompare(b.contextLabel, 'pt-BR')
+      || a.nodeId.localeCompare(b.nodeId),
+    )
+  }, [filteredTimelineEntries, nodeLabels])
+
   const exportTimelineJson = () => {
     if (!timeline) return
     const exportedAt = new Date().toISOString()
@@ -754,6 +878,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         date_origin: dateOriginFilter,
         direction: directionFilter,
         result_kind: resultKindFilter,
+        date_from: dateFrom || null,
+        date_to: dateTo || null,
         element_query: elementQuery.trim() || null,
       },
       descriptive_summary: {
@@ -776,6 +902,23 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         first_observed: row.firstObserved,
         last_observed: row.lastObserved,
         observed_span_days: row.spanDays,
+      })),
+      declared_context_episodes: declaredContextEpisodes.map((ep) => ({
+        node_id: ep.nodeId,
+        label: ep.label,
+        revision: ep.revision,
+        context: ep.context,
+        context_label: ep.contextLabel,
+        observations: ep.observations,
+        related_links: ep.related,
+        contrary_links: ep.contrary,
+        inconclusive_links: ep.inconclusive,
+        distinct_methods: ep.distinctMethods,
+        methods: ep.methods,
+        distinct_observation_dates: ep.distinctDates,
+        declared_coexistence_related_and_contrary: ep.hasDeclaredCoexistence,
+        first_observed: ep.firstObserved,
+        last_observed: ep.lastObserved,
       })),
       entries: filteredTimelineEntries.map((entry) => ({
         link_id: entry.link_id,
@@ -810,7 +953,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       'linked_at', 'method', 'result_kind', 'direction', 'context', 'source_id', 'evidence',
     ]
     const lines = [
-      `# schema=hirs-ultra.analysis.longitudinal-timeline/v1; exported_at=${exportedAt}; endpoint=/api/personal/evidence/timeline; ontology_release=${timeline.ontology_release}; inference=${timeline.inference}; independence=${timeline.independence}; omitted_previous_revisions=${timeline.omitted_previous_revisions}`,
+      `# schema=hirs-ultra.analysis.longitudinal-timeline/v1; exported_at=${exportedAt}; endpoint=/api/personal/evidence/timeline; ontology_release=${timeline.ontology_release}; inference=${timeline.inference}; independence=${timeline.independence}; omitted_previous_revisions=${timeline.omitted_previous_revisions}; date_from=${dateFrom || 'none'}; date_to=${dateTo || 'none'}`,
       `# abstention=${LONGITUDINAL_ABSTENTION_NOTE}`,
       header.join(','),
       ...filteredTimelineEntries.map((entry) => [
@@ -1410,11 +1553,43 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           )}
 
           {timeline && (
-            <section className="section-card" id="auditoria-longitudinal" aria-labelledby="longitudinal-audit-title" aria-describedby="longitudinal-audit-note">
+            <section className="section-card" id="auditoria-longitudinal" tabIndex={-1} aria-labelledby="longitudinal-audit-title" aria-describedby="longitudinal-audit-note">
               <h2 id="longitudinal-audit-title">Auditoria longitudinal e multimétodo das observações</h2>
               <p className="muted small">
                 Visão por observação vinculada na revisão atual do Atlas (<code>/api/personal/evidence/timeline</code>), sincronizada com os filtros acima.
               </p>
+
+              <div className="filters longitudinal-date-filters" role="group" aria-label="Filtro de intervalo de datas da linha do tempo">
+                <label>De (data inicial)
+                  <input
+                    type="date"
+                    value={dateFrom}
+                    onChange={(event) => setDateFrom(event.target.value)}
+                  />
+                </label>
+                <label>Até (data final)
+                  <input
+                    type="date"
+                    value={dateTo}
+                    onChange={(event) => setDateTo(event.target.value)}
+                  />
+                </label>
+                {(dateFrom || dateTo) && (
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={() => { setDateFrom(''); setDateTo('') }}
+                  >
+                    Limpar datas
+                  </button>
+                )}
+              </div>
+
+              {invalidDateRange && (
+                <div className="alert" role="alert">
+                  Intervalo de datas inválido na linha do tempo: a data inicial ({shortDate(dateFrom)}) é posterior à data final ({shortDate(dateTo)}). Ajuste as datas ou limpe o filtro.
+                </div>
+              )}
 
               <dl className="summary longitudinal-summary">
                 <dt>Observações vinculadas no recorte</dt>
@@ -1496,6 +1671,68 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </tbody>
                     </table>
                   </div>
+                </div>
+              )}
+
+              {declaredContextEpisodes.length > 0 && (
+                <div
+                  className="longitudinal-subsection"
+                  id="episodios-declarados"
+                  aria-labelledby="context-episodes-title"
+                  aria-describedby="context-episodes-note"
+                >
+                  <h3 id="context-episodes-title">Episódios declarados por elemento e contexto</h3>
+                  <p className="muted small">
+                    Ordem estritamente alfabética por elemento e contexto declarado (sem ranking ou escore).
+                  </p>
+                  <div className="matrix-scroll" role="region" aria-label="Episódios declarados por elemento e contexto" tabIndex={0}>
+                    <table className="repetition-table">
+                      <caption>Contagens descritivas de vínculos relacionados, contrários e inconclusivos por elemento e contexto declarado</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Elemento do Atlas</th>
+                          <th scope="col">Contexto declarado</th>
+                          <th scope="col">Relacionadas</th>
+                          <th scope="col">Contrárias</th>
+                          <th scope="col">Inconclusivas</th>
+                          <th scope="col">Métodos distintos</th>
+                          <th scope="col">Datas distintas</th>
+                          <th scope="col">Situação descritiva</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {declaredContextEpisodes.map((ep) => (
+                          <tr key={ep.key}>
+                            <th scope="row">
+                              <a href={atlasHref(ep.nodeId)}>{ep.label}</a>
+                            </th>
+                            <td>{ep.contextLabel}</td>
+                            <td className="matrix-num">{ep.related}</td>
+                            <td className="matrix-num">{ep.contrary}</td>
+                            <td className="matrix-num">{ep.inconclusive}</td>
+                            <td className="matrix-num">{ep.distinctMethods}</td>
+                            <td className="matrix-num">{ep.distinctDates}</td>
+                            <td>
+                              {ep.hasDeclaredCoexistence ? (
+                                <span className="direction-badge direction-coexistence">
+                                  Coexistência declarada de vínculos relacionados e contrários
+                                </span>
+                              ) : ep.contrary > 0 ? (
+                                'Vínculos contrários declarados'
+                              ) : ep.related > 0 && ep.inconclusive > 0 ? (
+                                'Vínculos relacionados e inconclusivos declarados'
+                              ) : ep.related > 0 ? (
+                                'Sem discordância declarada neste contexto'
+                              ) : (
+                                'Apenas vínculos inconclusivos declarados'
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p id="context-episodes-note" className="muted small">{CONTEXT_EPISODES_ABSTENTION_NOTE}</p>
                 </div>
               )}
 

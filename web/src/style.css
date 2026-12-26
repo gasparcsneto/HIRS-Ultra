@@ -822,6 +822,26 @@ dd { margin: 0; overflow-wrap: anywhere; }
   background: #fffbeb;
   border-color: #d97706;
 }
+.direction-coexistence {
+  color: #6b21a8;
+  background: #faf5ff;
+  border-color: #9333ea;
+}
+.longitudinal-date-filters {
+  margin-top: .75rem;
+}
+.longitudinal-date-filters input[type="date"] {
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.longitudinal-date-filters input[type="date"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.analysis-shortcut {
+  margin: 0 0 1rem;
+}
 .timeline-meta {
   display: flex;
   flex-wrap: wrap;

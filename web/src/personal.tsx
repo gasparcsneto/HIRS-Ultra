@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
+import { analysisHref } from './evidence-integration'
 import priorListDesign from '../../catalog/hmaa-prior-list-intrusion.json'
 import { lengthOptions, spatialOrderDesign, binaryDesign, confidenceLabels, priorListStimulus, verbalWords, type ExperimentReport } from './cognitive-activity'
 
@@ -99,6 +100,13 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
       {returnToReport ? 'Voltar ao relatório da área' : 'Voltar ao meu plano'}
     </a>}
     {!notebook && busy && <p role="status">Carregando registros…</p>}
+    {historyOnly && notebook?.profile?.active && (
+      <p className="analysis-shortcut">
+        <a className="text-link" href={analysisHref({ secao: 'auditoria-longitudinal' })}>
+          Abrir auditoria longitudinal na Análise
+        </a>
+      </p>
+    )}
     {historyOnly && notebook && !notebook.profile && <p>O histórico aparece após o cadastro local. <a href="#pesquisa-pessoal">Abrir cadastro</a></p>}
     {!historyOnly && notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
       <h2>{notebook.profile ? 'Renovar consentimento' : 'Cadastro local'}</h2>

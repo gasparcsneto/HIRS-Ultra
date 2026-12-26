@@ -71,7 +71,10 @@ export function analysisHref(params?: {
   direcao?: 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
   origem?: string
   tipo?: string
+  de?: string
+  ate?: string
   busca?: string
+  secao?: string
 }) {
   if (!params) return '#analise'
   const query = new URLSearchParams()
@@ -81,7 +84,10 @@ export function analysisHref(params?: {
   if (params.direcao && params.direcao !== 'todos') query.set('direcao', params.direcao)
   if (params.origem && params.origem !== 'todos') query.set('origem', params.origem)
   if (params.tipo && params.tipo !== 'todos') query.set('tipo', params.tipo)
+  if (params.de && /^\d{4}-\d{2}-\d{2}$/.test(params.de)) query.set('de', params.de)
+  if (params.ate && /^\d{4}-\d{2}-\d{2}$/.test(params.ate)) query.set('ate', params.ate)
   if (params.busca && params.busca.trim()) query.set('busca', params.busca.trim())
+  if (params.secao && params.secao.trim()) query.set('secao', params.secao.trim())
   const encoded = query.toString()
   return encoded ? '#analise?' + encoded : '#analise'
 }

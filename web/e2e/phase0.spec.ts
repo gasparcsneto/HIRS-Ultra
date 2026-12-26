@@ -4345,3 +4345,142 @@ test('análise exibe auditoria longitudinal, filtro por tipo de registro, repeti
   )
   expect(errors).toEqual([])
 })
+
+test('análise longitudinal suporta filtro de datas de/ate, episódios declarados por contexto, atalho de #historico e exportação enriquecida', async ({ page, request, baseURL }) => {
+  const errors: string[] = []
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Participante Episódios Sintético',
+    consent_version: '1.0.0',
+    accepted: true,
+  } })).status()).toBe(204)
+
+  // Duas entradas no mesmo contexto ('estudo') para coexistência declarada (relacionada + contraria)
+  const diaryRelId = crypto.randomUUID()
+  const diaryConId = crypto.randomUUID()
+  for (const [id, narrative] of [
+    [diaryRelId, 'Registro sintético relacionado em estudo.'],
+    [diaryConId, 'Registro sintético contrário no mesmo contexto de estudo.'],
+  ] as const) {
+    expect((await request.post('/api/personal/entries', { headers, data: {
+      id,
+      activity_id: 'trajetoria',
+      activity_version: '1.0.0',
+      context: 'estudo',
+      narrative,
+    } })).status()).toBe(200)
+  }
+
+  // Duas avaliações externas em datas distintas para filtro de intervalo de/ate
+  const extEarlyId = crypto.randomUUID()
+  const extMidId = crypto.randomUUID()
+  for (const [id, assessed_on] of [[extEarlyId, '2026-03-10'], [extMidId, '2026-05-20']] as const) {
+    expect((await request.post('/api/personal/assessments', { headers, data: {
+      id,
+      accepted: true,
+      consent_version: '1.0.0',
+      result: {
+        instrument: 'Avaliação externa sintética de intervalo',
+        edition: 'teste',
+        measure: 'Contagem',
+        reported_value: 7,
+        unit: 'unidades',
+        assessed_on,
+        professional_reference: 'Referência sintética',
+      },
+    } })).status()).toBe(200)
+  }
+
+  const dossier = await (await request.get('/api/personal/evidence/rdoc-inibicao-resposta')).json()
+  const rev = dossier.node.version
+
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: diaryRelId, method: 'caderno',
+    direction: 'relacionada', accepted: true,
+  } })).status()).toBe(204)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: diaryConId, method: 'caderno',
+    direction: 'contraria', accepted: true,
+  } })).status()).toBe(204)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: extEarlyId, method: 'avaliacao_externa',
+    direction: 'relacionada', accepted: true,
+  } })).status()).toBe(204)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: extMidId, method: 'avaliacao_externa',
+    direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+
+  // 1. Atalho direto de #historico para #analise?secao=auditoria-longitudinal
+  await page.goto('/#historico')
+  const shortcut = page.getByRole('link', { name: 'Abrir auditoria longitudinal na Análise' })
+  await expect(shortcut).toBeVisible()
+  await shortcut.click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toContain('secao=auditoria-longitudinal')
+
+  const longitudinal = page.locator('#auditoria-longitudinal')
+  await expect(longitudinal).toBeVisible()
+  await expect(longitudinal.locator('.timeline-entry')).toHaveCount(4)
+
+  // 2. Episódios declarados por elemento e contexto com coexistência e abstenção explícita
+  const episodes = page.locator('#episodios-declarados')
+  await expect(episodes).toBeVisible()
+  await expect(episodes).toContainText('Coexistência declarada de vínculos relacionados e contrários')
+  await expect(episodes).toContainText('não estima concordância, confiabilidade, estabilidade temporal nem validade clínica')
+
+  // 3. Intervalo inválido (de > ate) exibe aviso descritivo sem erro e permite limpeza
+  const dateFromInput = longitudinal.getByLabel('De (data inicial)')
+  const dateToInput = longitudinal.getByLabel('Até (data final)')
+  await dateFromInput.fill('2026-06-01')
+  await dateToInput.fill('2026-05-01')
+  await expect(longitudinal.getByRole('alert')).toContainText('Intervalo de datas inválido na linha do tempo')
+  await expect(longitudinal.locator('.timeline-entry')).toHaveCount(0)
+  await longitudinal.getByRole('button', { name: 'Limpar datas' }).click()
+  await expect(longitudinal.locator('.timeline-entry')).toHaveCount(4)
+
+  // 4. Filtro de intervalo válido (de/ate) + sincronização na URL + chips + persistência no reload
+  await dateFromInput.fill('2026-05-01')
+  await dateToInput.fill('2026-05-31')
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toContain('de=2026-05-01')
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toContain('ate=2026-05-31')
+  await expect(longitudinal.locator('.timeline-entry')).toHaveCount(1)
+  await expect(page.locator('.active-filter-chips')).toContainText('De: 01/05/2026')
+  await expect(page.locator('.active-filter-chips')).toContainText('Até: 31/05/2026')
+
+  await page.reload()
+  await expect(page.locator('#auditoria-longitudinal .timeline-entry')).toHaveCount(1)
+  await expect(page.locator('.active-filter-chips')).toContainText('De: 01/05/2026')
+
+  // 5. Exportação longitudinal JSON com date_from, date_to e declared_context_episodes
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar linha do tempo (JSON)' }).click(),
+  ])
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonRaw = ''
+  if (jsonStream) {
+    for await (const chunk of jsonStream) jsonRaw += chunk.toString('utf8')
+  }
+  const snapshot = JSON.parse(jsonRaw)
+  expect(snapshot.active_filters.date_from).toBe('2026-05-01')
+  expect(snapshot.active_filters.date_to).toBe('2026-05-31')
+  expect(snapshot.declared_context_episodes).toHaveLength(1)
+  expect(snapshot.declared_context_episodes[0].inconclusive_links).toBe(1)
+
+  // Remover chips restaura as 4 observações e a coexistência declarada no JSON
+  await page.getByRole('button', { name: 'Remover filtro De: 01/05/2026' }).click()
+  await page.getByRole('button', { name: 'Remover filtro Até: 31/05/2026' }).click()
+  await expect(page.locator('#auditoria-longitudinal .timeline-entry')).toHaveCount(4)
+
+  // 6. Sem estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})
