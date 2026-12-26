@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type ExternalAssessmentsAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, fetchInvestigationPlansAudit, observationDateOrigin, resultKinds,
+  type Coverage, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -29,6 +29,12 @@ const EXTERNAL_AUDIT_ABSTENTION_NOTE =
   'Inventário estritamente descritivo: não converte escores externos em normas, percentis, equivalências entre instrumentos ou diagnósticos.'
 
 const EXTERNAL_CURATION_PAGE_SIZE = 15
+
+type InvestigationPlanAuthFilter = 'todos' | 'autorizado_em_escopo_descritivo' | 'aguarda_autorizacao'
+type InvestigationSessionStatusFilter = 'todas' | 'ativa' | 'concluida' | 'interrompida'
+
+const INVESTIGATION_PLANS_ABSTENTION_NOTE =
+  'Auditoria estritamente descritiva: contabiliza planos de investigação, sessões guiadas e reaproveitamento contextual mantendo autorização e consentimento separados, com 0 regras de parada adaptativa, 0 estimativas de precisão/confiabilidade e 0 recomendações clínicas.'
 
 const OPERATIONAL_ABSTENTION_NOTE =
   'Ausência de vínculo não indica ausência de característica; contagens estritamente descritivas sem pontuação, prioridade ou inferência.'
@@ -479,6 +485,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [externalAssessmentQuery, setExternalAssessmentQuery] = useState<string>('')
   const [externalCurationLimit, setExternalCurationLimit] = useState<number>(EXTERNAL_CURATION_PAGE_SIZE)
   const [externalExportStatus, setExternalExportStatus] = useState('')
+  const [investigationPlansAudit, setInvestigationPlansAudit] = useState<InvestigationPlansAudit>()
+  const [planAuthFilter, setPlanAuthFilter] = useState<InvestigationPlanAuthFilter>('todos')
+  const [sessionStatusFilter, setSessionStatusFilter] = useState<InvestigationSessionStatusFilter>('todas')
+  const [investigationPlansExportStatus, setInvestigationPlansExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
   const [operationalClassFilter, setOperationalClassFilter] = useState<string>('todas')
@@ -581,8 +591,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'planos-investigacao' && investigationPlansAudit) {
+      const section = document.getElementById('planos-investigacao')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -594,8 +611,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<OperationalCoverageAudit>('/personal/evidence/operational-coverage', { signal: controller.signal }),
       api<MultimethodCalibrationAudit>('/personal/evidence/multimethod-calibration', { signal: controller.signal }),
       api<ExternalAssessmentsAudit>('/personal/evidence/external-assessments-audit', { signal: controller.signal }),
+      fetchInvestigationPlansAudit(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -603,6 +621,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setOperationalCoverage(operational)
         setMultimethodCalibration(calibration)
         setExternalAssessmentsAudit(externalAudit)
+        setInvestigationPlansAudit(plansAudit)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -1870,6 +1889,85 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setExternalExportStatus(`Auditoria de avaliações externas exportada em CSV (${externalAssessmentsAudit.recorded_assessments.length} registro(s), ${externalAssessmentsAudit.catalog_curation.length} candidato(s) de curadoria).`)
   }
 
+  const exportInvestigationPlansAuditJson = () => {
+    if (!investigationPlansAudit) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const bundle = {
+      schema: 'hirs-ultra.analysis.investigation-plans-audit/v1',
+      exported_at: new Date().toISOString(),
+      provenance: {
+        endpoint: '/api/personal/evidence/investigation-plans-audit',
+        source_schema: investigationPlansAudit.schema,
+        source_version: investigationPlansAudit.version,
+        ontology_release: investigationPlansAudit.ontology_release,
+        consent_version: investigationPlansAudit.consent_version,
+        consent_accepted_at: investigationPlansAudit.consent_accepted_at,
+        inference: investigationPlansAudit.inference,
+        independence: investigationPlansAudit.independence,
+        stopping_policy: investigationPlansAudit.stopping_policy,
+      },
+      summary: investigationPlansAudit.summary,
+      by_protocol: investigationPlansAudit.by_protocol,
+      plans: investigationPlansAudit.plans,
+      sessions: investigationPlansAudit.sessions,
+    }
+    triggerDownload(
+      `hirs-auditoria-planos-investigacao-${stamp}.json`,
+      JSON.stringify(bundle, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setInvestigationPlansExportStatus(`Auditoria de planos de investigação exportada em JSON (${investigationPlansAudit.summary.recorded_plans} plano(s), ${investigationPlansAudit.summary.guided_sessions_total} sessão(ões)).`)
+  }
+
+  const exportInvestigationPlansAuditCsv = () => {
+    if (!investigationPlansAudit) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const linesOut: string[] = [
+      '# schema: hirs-ultra.analysis.investigation-plans-audit/v1',
+      `# source_schema: ${investigationPlansAudit.schema}`,
+      `# ontology_release: ${investigationPlansAudit.ontology_release}`,
+      `# stopping_policy: ${investigationPlansAudit.stopping_policy}`,
+      `# adaptive_stopping_computed: ${investigationPlansAudit.summary.adaptive_stopping_computed}`,
+      `# clinical_recommendations_computed: ${investigationPlansAudit.summary.clinical_recommendations_computed}`,
+      'record_type,id,protocol_id,protocol_label,status,authorization_state,contextual_reuse,evidence_links_count,started_or_created_at,ended_or_updated_at',
+    ]
+    const esc = (val: string) => `"${val.replace(/"/g, '""')}"`
+    for (const plan of investigationPlansAudit.plans) {
+      linesOut.push([
+        'plan',
+        esc(plan.id),
+        esc(plan.protocol_id),
+        esc(plan.protocol_label),
+        esc(plan.status),
+        esc(plan.authorization_state),
+        'false',
+        '0',
+        esc(plan.created_at),
+        esc(plan.updated_at),
+      ].join(','))
+    }
+    for (const session of investigationPlansAudit.sessions) {
+      linesOut.push([
+        'session',
+        esc(session.id),
+        esc(session.protocol_id),
+        esc(session.protocol_label),
+        esc(session.status),
+        esc(session.authorization_state),
+        String(session.contextual_reuse),
+        String(session.evidence_links_count),
+        esc(session.started_at),
+        esc(session.ended_at ?? ''),
+      ].join(','))
+    }
+    triggerDownload(
+      `hirs-auditoria-planos-investigacao-${stamp}.csv`,
+      linesOut.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setInvestigationPlansExportStatus(`Auditoria de planos de investigação exportada em CSV (${investigationPlansAudit.summary.recorded_plans} plano(s), ${investigationPlansAudit.summary.guided_sessions_total} sessão(ões)).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -2037,6 +2135,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {externalAssessmentsAudit && (
               <a className="section-jump-link" href="#analise?secao=avaliacoes-externas" onClick={(e) => { e.preventDefault(); setTargetSection('avaliacoes-externas'); const el = document.getElementById('avaliacoes-externas'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Avaliações externas
+              </a>
+            )}
+            {investigationPlansAudit && (
+              <a className="section-jump-link" href="#analise?secao=planos-investigacao" onClick={(e) => { e.preventDefault(); setTargetSection('planos-investigacao'); const el = document.getElementById('planos-investigacao'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Planos e sessões
               </a>
             )}
           </nav>
@@ -4642,6 +4745,337 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <p className="muted small">
                   Proveniência: <code>{externalAssessmentsAudit.schema}</code> v{externalAssessmentsAudit.version} (ontologia {externalAssessmentsAudit.ontology_release}, curadoria {externalAssessmentsAudit.curation_version}, consentimento {externalAssessmentsAudit.consent_version}). Política: {externalAssessmentsAudit.normative_policy}.
+                </p>
+              </section>
+            )
+          })()}
+
+          {investigationPlansAudit && (() => {
+            const filteredPlans = investigationPlansAudit.plans.filter((item) => {
+              if (planAuthFilter !== 'todos' && item.authorization_state !== planAuthFilter) return false
+              return true
+            })
+            const filteredSessions = investigationPlansAudit.sessions.filter((item) => {
+              if (sessionStatusFilter !== 'todas' && item.status !== sessionStatusFilter) return false
+              return true
+            })
+            const hasActivePlanFilters = planAuthFilter !== 'todos' || sessionStatusFilter !== 'todas'
+            const protoRows = investigationPlansAudit.by_protocol
+            const maxProtoSessions = Math.max(1, ...protoRows.map((row) => Math.max(row.sessions_count, row.plans_count)))
+            const chartHeight = Math.max(120, protoRows.length * 40 + 48)
+            return (
+              <section
+                id="planos-investigacao"
+                tabIndex={-1}
+                className="section-card"
+                aria-labelledby="investigation-plans-audit-title"
+                aria-describedby="investigation-plans-audit-note"
+              >
+                <h2 id="investigation-plans-audit-title">Auditoria de planos de investigação, sessões guiadas e reaproveitamento contextual</h2>
+                <p id="investigation-plans-audit-note" className="muted">
+                  {INVESTIGATION_PLANS_ABSTENTION_NOTE}
+                </p>
+
+                <dl>
+                  <dt>Planos de investigação registrados</dt>
+                  <dd>{investigationPlansAudit.summary.recorded_plans}</dd>
+                  <dt>Planos autorizados em escopo descritivo (consentimento ativo)</dt>
+                  <dd>{investigationPlansAudit.summary.authorized_plans}</dd>
+                  <dt>Planos que aguardam autorização profissional (consentimento separado)</dt>
+                  <dd>{investigationPlansAudit.summary.awaiting_authorization_plans}</dd>
+                  <dt>Sessões guiadas e de pesquisa (total / ativas / concluídas / interrompidas)</dt>
+                  <dd>
+                    {investigationPlansAudit.summary.guided_sessions_total} ({investigationPlansAudit.summary.active_sessions} ativa(s), {investigationPlansAudit.summary.completed_sessions} concluída(s), {investigationPlansAudit.summary.stopped_sessions} interrompida(s))
+                  </dd>
+                  <dt>Protocolos distintos referenciados</dt>
+                  <dd>{investigationPlansAudit.summary.distinct_protocols}</dd>
+                  <dt>Registros com reaproveitamento contextual</dt>
+                  <dd>{investigationPlansAudit.summary.contextual_reuse_count}</dd>
+                  <dt>Vínculos de evidência originados de sessões</dt>
+                  <dd>{investigationPlansAudit.summary.evidence_links_total}</dd>
+                  <dt>Lacunas documentadas de indicador / autorização</dt>
+                  <dd>{investigationPlansAudit.summary.documented_indicator_gaps}</dd>
+                  <dt>Regras de parada adaptativa / recomendações clínicas computadas</dt>
+                  <dd>
+                    {investigationPlansAudit.summary.adaptive_stopping_computed} parada(s) adaptativa(s) · {investigationPlansAudit.summary.clinical_recommendations_computed} recomendação(ões) clínica(s)
+                  </dd>
+                </dl>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação da auditoria de planos de investigação">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={exportInvestigationPlansAuditJson}
+                  >
+                    Exportar planos de investigação (JSON)
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={exportInvestigationPlansAuditCsv}
+                  >
+                    Exportar planos de investigação (CSV)
+                  </button>
+                </div>
+                {investigationPlansExportStatus && (
+                  <p className="muted small" role="status" aria-live="polite" data-testid="investigation-plans-export-status">
+                    {investigationPlansExportStatus}
+                  </p>
+                )}
+
+                <h3>Distribuição descritiva por protocolo (ordem alfabética)</h3>
+                {protoRows.length === 0 ? (
+                  <p className="muted">Nenhum plano de investigação ou sessão guiada registrado sob o consentimento atual.</p>
+                ) : (
+                  <figure>
+                    <svg
+                      className="investigation-plans-chart-svg"
+                      viewBox={`0 0 680 ${chartHeight}`}
+                      role="img"
+                      aria-label={`Gráfico descritivo de sessões por protocolo em ordem alfabética: ${protoRows.map((row) => `${row.protocol_label}: ${row.completed_sessions} concluída(s), ${row.active_sessions + row.stopped_sessions} ativa(s) ou interrompida(s)`).join('; ')}`}
+                    >
+                      <title>Sessões por protocolo (ordem alfabética)</title>
+                      {protoRows.map((row, idx) => {
+                        const y = 18 + idx * 40
+                        const completedW = Math.round((row.completed_sessions / maxProtoSessions) * 320)
+                        const otherCount = row.active_sessions + row.stopped_sessions
+                        const otherW = Math.round((otherCount / maxProtoSessions) * 320)
+                        const shortLabel = row.protocol_label.length > 30 ? `${row.protocol_label.slice(0, 29)}…` : row.protocol_label
+                        return (
+                          <g key={row.protocol_id} transform={`translate(0,${y})`}>
+                            <text x="4" y="16" fontSize="12" fill="currentColor">{shortLabel}</text>
+                            <rect x="240" y="3" width={Math.max(0, completedW)} height="16" rx="3" fill="var(--accent, #2563eb)" />
+                            <rect x={240 + completedW} y="3" width={Math.max(0, otherW)} height="16" rx="3" fill="var(--muted-bar, #94a3b8)" />
+                            <text x={248 + completedW + otherW} y="16" fontSize="11" fill="currentColor">
+                              {row.completed_sessions} concl. / {otherCount} ativa·interr.
+                            </text>
+                          </g>
+                        )
+                      })}
+                    </svg>
+                    <figcaption className="muted small">
+                      Barras descritivas por protocolo em ordem alfabética: sessões concluídas versus sessões ativas ou interrompidas. Sem escore, ranking ou parada adaptativa.
+                    </figcaption>
+                  </figure>
+                )}
+
+                {protoRows.length > 0 && (
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Agregação factual por protocolo (ordem alfabética)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Protocolo</th>
+                          <th scope="col">Planos</th>
+                          <th scope="col">Sessões</th>
+                          <th scope="col">Concluídas</th>
+                          <th scope="col">Ativas / Interrompidas</th>
+                          <th scope="col">Reaproveitamento</th>
+                          <th scope="col">Vínculos</th>
+                          <th scope="col">Janela de datas</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {protoRows.map((row) => (
+                          <tr key={row.protocol_id}>
+                            <td>
+                              <strong>{row.protocol_label}</strong>
+                              <div className="muted small"><code>{row.protocol_id}</code></div>
+                            </td>
+                            <td>{row.plans_count}</td>
+                            <td>{row.sessions_count}</td>
+                            <td>{row.completed_sessions}</td>
+                            <td>{row.active_sessions} / {row.stopped_sessions}</td>
+                            <td>{row.contextual_reuse_count}</td>
+                            <td>{row.evidence_links_count}</td>
+                            <td>
+                              {row.earliest_date && row.latest_date
+                                ? row.earliest_date === row.latest_date
+                                  ? row.earliest_date
+                                  : `${row.earliest_date} a ${row.latest_date}`
+                                : 'Sem data'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <h3>Recorte descritivo de planos e sessões</h3>
+                <div className="investigation-plans-filters" role="group" aria-label="Filtros descritivos de planos de investigação e sessões">
+                  <div role="group" aria-label="Estado de autorização dos planos">
+                    <span className="muted small">Autorização do plano: </span>
+                    <button
+                      type="button"
+                      className={`chip-btn${planAuthFilter === 'todos' ? ' active' : ''}`}
+                      aria-pressed={planAuthFilter === 'todos'}
+                      onClick={() => setPlanAuthFilter('todos')}
+                    >
+                      Todos os planos
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip-btn${planAuthFilter === 'autorizado_em_escopo_descritivo' ? ' active' : ''}`}
+                      aria-pressed={planAuthFilter === 'autorizado_em_escopo_descritivo'}
+                      onClick={() => setPlanAuthFilter('autorizado_em_escopo_descritivo')}
+                    >
+                      Autorizados (escopo descritivo)
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip-btn${planAuthFilter === 'aguarda_autorizacao' ? ' active' : ''}`}
+                      aria-pressed={planAuthFilter === 'aguarda_autorizacao'}
+                      onClick={() => setPlanAuthFilter('aguarda_autorizacao')}
+                    >
+                      Aguarda autorização
+                    </button>
+                  </div>
+
+                  <div role="group" aria-label="Estado das sessões guiadas">
+                    <span className="muted small">Estado da sessão: </span>
+                    <button
+                      type="button"
+                      className={`chip-btn${sessionStatusFilter === 'todas' ? ' active' : ''}`}
+                      aria-pressed={sessionStatusFilter === 'todas'}
+                      onClick={() => setSessionStatusFilter('todas')}
+                    >
+                      Todas as sessões
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip-btn${sessionStatusFilter === 'ativa' ? ' active' : ''}`}
+                      aria-pressed={sessionStatusFilter === 'ativa'}
+                      onClick={() => setSessionStatusFilter('ativa')}
+                    >
+                      Ativas
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip-btn${sessionStatusFilter === 'concluida' ? ' active' : ''}`}
+                      aria-pressed={sessionStatusFilter === 'concluida'}
+                      onClick={() => setSessionStatusFilter('concluida')}
+                    >
+                      Concluídas
+                    </button>
+                    <button
+                      type="button"
+                      className={`chip-btn${sessionStatusFilter === 'interrompida' ? ' active' : ''}`}
+                      aria-pressed={sessionStatusFilter === 'interrompida'}
+                      onClick={() => setSessionStatusFilter('interrompida')}
+                    >
+                      Interrompidas
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={!hasActivePlanFilters}
+                    onClick={() => {
+                      setPlanAuthFilter('todos')
+                      setSessionStatusFilter('todas')
+                    }}
+                  >
+                    Restaurar recorte de planos e sessões
+                  </button>
+                </div>
+
+                <h3>Inventário factual de planos de investigação</h3>
+                <p className="muted small" role="status" aria-live="polite" data-testid="investigation-plans-count">
+                  Exibindo {filteredPlans.length} de {investigationPlansAudit.plans.length} plano(s) de investigação registrado(s).
+                </p>
+                {filteredPlans.length === 0 ? (
+                  <p className="muted">Nenhum plano de investigação corresponde ao recorte selecionado.</p>
+                ) : (
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Planos de investigação registrados (ordem alfabética por protocolo e título)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Plano / Protocolo</th>
+                          <th scope="col">Autorização vs. Consentimento</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Orçamento / Nível</th>
+                          <th scope="col">Datas (criação / atualização)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredPlans.map((plan) => (
+                          <tr key={plan.id}>
+                            <td>
+                              <strong>{plan.title}</strong>
+                              <div className="muted small"><code>{plan.protocol_id}</code> · {plan.protocol_label}</div>
+                            </td>
+                            <td>
+                              <span className="investigation-plans-badge">
+                                {plan.authorization_state === 'aguarda_autorizacao' ? 'Aguarda autorização' : 'Autorizado (descritivo)'}
+                              </span>
+                              <div className="muted small">Consentimento: {plan.consent_active ? 'ativo' : 'inativo'}</div>
+                            </td>
+                            <td>{plan.status}</td>
+                            <td>
+                              {plan.budget_minutes !== null
+                                ? `${plan.budget_minutes} min · esforço ${plan.budget_effort ?? '—'} · nível ${plan.depth_level ?? '—'}`
+                                : `${plan.protocol_count} protocolo · ${plan.session_count} sessão`}
+                            </td>
+                            <td>
+                              {plan.created_at.slice(0, 10)} / {plan.updated_at.slice(0, 10)}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <h3>Inventário factual de sessões guiadas e de pesquisa</h3>
+                <p className="muted small" role="status" aria-live="polite" data-testid="investigation-sessions-count">
+                  Exibindo {filteredSessions.length} de {investigationPlansAudit.sessions.length} sessão(ões) registrada(s).
+                </p>
+                {filteredSessions.length === 0 ? (
+                  <p className="muted">Nenhuma sessão corresponde ao recorte selecionado.</p>
+                ) : (
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Sessões guiadas e de pesquisa registradas (ordem alfabética por protocolo e início)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Protocolo / Origem</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Autorização</th>
+                          <th scope="col">Reaproveitamento contextual</th>
+                          <th scope="col">Vínculos</th>
+                          <th scope="col">Janela (início / fim)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredSessions.map((session) => (
+                          <tr key={session.id}>
+                            <td>
+                              <strong>{session.protocol_label}</strong>
+                              <div className="muted small"><code>{session.protocol_id}</code> · {session.session_source}</div>
+                            </td>
+                            <td>{session.status}</td>
+                            <td>
+                              <span className="investigation-plans-badge">
+                                {session.authorization_state === 'aguarda_autorizacao' ? 'Aguarda autorização' : 'Autorizado (descritivo)'}
+                              </span>
+                            </td>
+                            <td>{session.contextual_reuse ? 'Sim (reaproveitamento registrado)' : 'Não'}</td>
+                            <td>{session.evidence_links_count}</td>
+                            <td>
+                              {session.started_at.slice(0, 10)}{session.ended_at ? ` a ${session.ended_at.slice(0, 10)}` : ' (em aberto)'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <p className="muted small">
+                  Proveniência: <code>{investigationPlansAudit.schema}</code> v{investigationPlansAudit.version} (ontologia {investigationPlansAudit.ontology_release}, consentimento {investigationPlansAudit.consent_version}). Política: {investigationPlansAudit.stopping_policy}.
                 </p>
               </section>
             )

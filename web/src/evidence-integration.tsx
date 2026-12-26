@@ -319,6 +319,87 @@ export interface ExternalAssessmentsAudit {
   recorded_assessments: RecordedExternalAssessmentEntry[]
   catalog_curation: CatalogCurationAuditEntry[]
 }
+export interface InvestigationPlansAuditSummary {
+  recorded_plans: number
+  authorized_plans: number
+  awaiting_authorization_plans: number
+  guided_sessions_total: number
+  active_sessions: number
+  completed_sessions: number
+  stopped_sessions: number
+  distinct_protocols: number
+  contextual_reuse_count: number
+  evidence_links_total: number
+  documented_indicator_gaps: number
+  adaptive_stopping_computed: number
+  clinical_recommendations_computed: number
+  abstention_reason: string
+}
+export interface InvestigationProtocolSummary {
+  protocol_id: string
+  protocol_label: string
+  plans_count: number
+  sessions_count: number
+  active_sessions: number
+  completed_sessions: number
+  stopped_sessions: number
+  contextual_reuse_count: number
+  evidence_links_count: number
+  earliest_date: string | null
+  latest_date: string | null
+}
+export interface RecordedInvestigationPlanEntry {
+  id: string
+  plan_source: 'hmaa_plan' | 'research_session'
+  title: string
+  protocol_id: string
+  protocol_label: string
+  authorization_state: 'autorizado_em_escopo_descritivo' | 'aguarda_autorizacao'
+  consent_active: boolean
+  status: string
+  protocol_count: number
+  session_count: number
+  budget_minutes: number | null
+  budget_effort: number | null
+  depth_level: number | null
+  temporality_mode: string | null
+  declared_context: string | null
+  objective_declared: boolean
+  created_at: string
+  updated_at: string
+}
+export interface RecordedGuidedSessionEntry {
+  id: string
+  session_source: 'hmaa_guided' | 'research_session'
+  protocol_id: string
+  protocol_label: string
+  scope_id: string | null
+  status: 'ativa' | 'concluida' | 'interrompida'
+  authorization_state: 'autorizado_em_escopo_descritivo' | 'aguarda_autorizacao'
+  contextual_reuse: boolean
+  has_draft: boolean
+  evidence_links_count: number
+  started_at: string
+  ended_at: string | null
+  declared_context: string | null
+}
+export interface InvestigationPlansAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  consent_version: string
+  consent_accepted_at: string
+  inference: string
+  independence: string
+  stopping_policy: string
+  summary: InvestigationPlansAuditSummary
+  by_protocol: InvestigationProtocolSummary[]
+  plans: RecordedInvestigationPlanEntry[]
+  sessions: RecordedGuidedSessionEntry[]
+}
+export function fetchInvestigationPlansAudit(signal?: AbortSignal): Promise<InvestigationPlansAudit> {
+  return api<InvestigationPlansAudit>('/personal/evidence/investigation-plans-audit', { signal })
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

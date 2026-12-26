@@ -3041,6 +3041,703 @@ impl Store {
             catalog_curation,
         })
     }
+
+    pub fn evidence_investigation_plans_audit(
+        &self,
+    ) -> Result<InvestigationPlansAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let catalog = &*OPERATIONAL_CATALOG_INDEX;
+        let label_by_id: BTreeMap<&str, &str> = catalog
+            .active_elements
+            .iter()
+            .map(|element| (element.node_id.as_str(), element.label.as_str()))
+            .collect();
+
+        // Collect active consented evidence links.
+        let all_links = links(&self.conn, None)?;
+        let mut active_link_ids: BTreeSet<String> = BTreeSet::new();
+        let mut session_link_counts: BTreeMap<String, usize> = BTreeMap::new();
+        let mut node_link_counts: BTreeMap<String, usize> = BTreeMap::new();
+        for link in all_links {
+            if link.consent_version != profile.consent_version
+                || link.consent_accepted_at != profile.accepted_at
+            {
+                continue;
+            }
+            active_link_ids.insert(link.id);
+            *node_link_counts.entry(link.node_id).or_default() += 1;
+            if link.observation.method == "sessao" {
+                *session_link_counts.entry(link.observation.id).or_default() += 1;
+            }
+        }
+
+        // Read HMAA drafts metadata only (never reading answers_json free-text).
+        let mut draft_context_by_start: BTreeMap<i64, String> = BTreeMap::new();
+        {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT start_id, context FROM hmaa_drafts")?;
+            let rows = stmt.query_map([], |row| {
+                Ok((row.get::<_, i64>(0)?, row.get::<_, String>(1)?))
+            })?;
+            for row in rows {
+                let (start_id, context) = row?;
+                draft_context_by_start.insert(start_id, context);
+            }
+        }
+
+        // Read HMAA sessions opened timestamps.
+        let mut hmaa_session_timestamps: Vec<String> = Vec::new();
+        {
+            let mut stmt = self.conn.prepare(
+                "SELECT opened_at FROM hmaa_sessions WHERE profile_id = 1 ORDER BY revision ASC",
+            )?;
+            let rows = stmt.query_map([], |row| row.get::<_, String>(0))?;
+            for row in rows {
+                hmaa_session_timestamps.push(row?);
+            }
+        }
+
+        // Read HMAA plan if present and matching active consent.
+        struct RawHmaaPlan {
+            revision: i64,
+            status: String,
+            settings_json: String,
+            consent_version: String,
+            consent_accepted_at: String,
+        }
+        let raw_hmaa_plan: Option<RawHmaaPlan> = self
+            .conn
+            .query_row(
+                "SELECT revision, status, settings_json, consent_version, consent_accepted_at
+                   FROM hmaa_plan WHERE profile_id = 1",
+                [],
+                |row| {
+                    Ok(RawHmaaPlan {
+                        revision: row.get(0)?,
+                        status: row.get(1)?,
+                        settings_json: row.get(2)?,
+                        consent_version: row.get(3)?,
+                        consent_accepted_at: row.get(4)?,
+                    })
+                },
+            )
+            .optional()?
+            .filter(|plan| {
+                plan.consent_version == profile.consent_version
+                    && plan.consent_accepted_at == profile.accepted_at
+            });
+
+        let plan_declared_context: Option<String> = raw_hmaa_plan.as_ref().and_then(|plan| {
+            serde_json::from_str::<Value>(&plan.settings_json)
+                .ok()
+                .and_then(|v| v["context"].as_str().map(str::to_owned))
+        });
+
+        // Read HMAA events matching active consent in chronological order.
+        struct RawHmaaEvent {
+            id: i64,
+            event: String,
+            scope_id: Option<String>,
+            activity_id: Option<String>,
+            evidence_id: Option<String>,
+            happened_at: String,
+            consent_version: String,
+            consent_accepted_at: String,
+        }
+        let mut hmaa_events: Vec<RawHmaaEvent> = Vec::new();
+        {
+            let mut stmt = self.conn.prepare(
+                "SELECT id, event, scope_id, activity_id, evidence_id, happened_at,
+                        consent_version, consent_accepted_at
+                   FROM hmaa_events WHERE profile_id = 1 ORDER BY id ASC",
+            )?;
+            let rows = stmt.query_map([], |row| {
+                Ok(RawHmaaEvent {
+                    id: row.get(0)?,
+                    event: row.get(1)?,
+                    scope_id: row.get(2)?,
+                    activity_id: row.get(3)?,
+                    evidence_id: row.get(4)?,
+                    happened_at: row.get(5)?,
+                    consent_version: row.get(6)?,
+                    consent_accepted_at: row.get(7)?,
+                })
+            })?;
+            for row in rows {
+                let evt = row?;
+                if evt.consent_version == profile.consent_version
+                    && evt.consent_accepted_at == profile.accepted_at
+                {
+                    hmaa_events.push(evt);
+                }
+            }
+        }
+
+        let mut sessions: Vec<RecordedGuidedSessionEntry> = Vec::new();
+        let mut hmaa_protocols_referenced: BTreeSet<String> = BTreeSet::new();
+        let mut open_starts: Vec<usize> = Vec::new();
+        let mut last_completed_day: BTreeMap<(Option<String>, String), i64> = BTreeMap::new();
+        let mut hmaa_earliest: Option<String> = None;
+        let mut hmaa_latest: Option<String> = None;
+
+        for ts in &hmaa_session_timestamps {
+            if hmaa_earliest.as_ref().is_none_or(|cur| ts < cur) {
+                hmaa_earliest = Some(ts.clone());
+            }
+            if hmaa_latest.as_ref().is_none_or(|cur| ts > cur) {
+                hmaa_latest = Some(ts.clone());
+            }
+        }
+
+        for evt in &hmaa_events {
+            if hmaa_earliest
+                .as_ref()
+                .is_none_or(|cur| &evt.happened_at < cur)
+            {
+                hmaa_earliest = Some(evt.happened_at.clone());
+            }
+            if hmaa_latest
+                .as_ref()
+                .is_none_or(|cur| &evt.happened_at > cur)
+            {
+                hmaa_latest = Some(evt.happened_at.clone());
+            }
+            if let Some(act_id) = &evt.activity_id {
+                hmaa_protocols_referenced.insert(act_id.clone());
+            }
+
+            match evt.event.as_str() {
+                "iniciada" => {
+                    if let Some(act_id) = &evt.activity_id {
+                        let task = crate::research::hmaa::activity(act_id);
+                        let protocol_label = task
+                            .map(|item| item.title.to_string())
+                            .unwrap_or_else(|| act_id.clone());
+                        let declared_context = draft_context_by_start
+                            .get(&evt.id)
+                            .cloned()
+                            .or_else(|| plan_declared_context.clone());
+                        let idx = sessions.len();
+                        sessions.push(RecordedGuidedSessionEntry {
+                            id: format!("hmaa-evt-{}", evt.id),
+                            session_source: "hmaa_guided",
+                            protocol_id: act_id.clone(),
+                            protocol_label,
+                            scope_id: evt.scope_id.clone(),
+                            status: "ativa",
+                            authorization_state: "autorizado_em_escopo_descritivo",
+                            contextual_reuse: false,
+                            has_draft: draft_context_by_start.contains_key(&evt.id),
+                            evidence_links_count: 0,
+                            started_at: evt.happened_at.clone(),
+                            ended_at: None,
+                            declared_context,
+                        });
+                        open_starts.push(idx);
+                    }
+                }
+                "concluida" => {
+                    if let Some(act_id) = &evt.activity_id {
+                        let reuse_days = crate::research::hmaa::activity(act_id)
+                            .map_or(0i64, |item| i64::from(item.reuse_days));
+                        let cur_day =
+                            parse_iso_date_days(&evt.happened_at[..evt.happened_at.len().min(10)])
+                                .map(|(_, days)| days);
+                        let reuse_key = (evt.scope_id.clone(), act_id.clone());
+                        let is_reused = match (last_completed_day.get(&reuse_key), cur_day) {
+                            (Some(&prev), Some(cur)) => (cur - prev).abs() <= reuse_days,
+                            _ => false,
+                        };
+                        if let Some(day) = cur_day {
+                            last_completed_day.insert(reuse_key, day);
+                        }
+                        let ev_count = usize::from(
+                            evt.evidence_id
+                                .as_ref()
+                                .is_some_and(|eid| active_link_ids.contains(eid)),
+                        );
+
+                        if let Some(pos) = open_starts.iter().rposition(|&idx| {
+                            sessions[idx].protocol_id == *act_id
+                                && sessions[idx].scope_id == evt.scope_id
+                                && sessions[idx].status == "ativa"
+                        }) {
+                            let idx = open_starts.remove(pos);
+                            sessions[idx].status = "concluida";
+                            sessions[idx].ended_at = Some(evt.happened_at.clone());
+                            sessions[idx].contextual_reuse = is_reused;
+                            sessions[idx].evidence_links_count = ev_count;
+                        } else {
+                            let protocol_label = crate::research::hmaa::activity(act_id)
+                                .map(|item| item.title.to_string())
+                                .unwrap_or_else(|| act_id.clone());
+                            sessions.push(RecordedGuidedSessionEntry {
+                                id: format!("hmaa-evt-{}", evt.id),
+                                session_source: "hmaa_guided",
+                                protocol_id: act_id.clone(),
+                                protocol_label,
+                                scope_id: evt.scope_id.clone(),
+                                status: "concluida",
+                                authorization_state: "autorizado_em_escopo_descritivo",
+                                contextual_reuse: is_reused,
+                                has_draft: false,
+                                evidence_links_count: ev_count,
+                                started_at: evt.happened_at.clone(),
+                                ended_at: Some(evt.happened_at.clone()),
+                                declared_context: plan_declared_context.clone(),
+                            });
+                        }
+                    }
+                }
+                "atividade_interrompida" | "recusada" => {
+                    if let Some(act_id) = &evt.activity_id
+                        && let Some(pos) = open_starts.iter().rposition(|&idx| {
+                            sessions[idx].protocol_id == *act_id
+                                && sessions[idx].scope_id == evt.scope_id
+                                && sessions[idx].status == "ativa"
+                        })
+                    {
+                        let idx = open_starts.remove(pos);
+                        sessions[idx].status = "interrompida";
+                        sessions[idx].ended_at = Some(evt.happened_at.clone());
+                    }
+                }
+                "interrompida" => {
+                    for idx in open_starts.drain(..) {
+                        if sessions[idx].status == "ativa" {
+                            sessions[idx].status = "interrompida";
+                            sessions[idx].ended_at = Some(evt.happened_at.clone());
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+
+        let hmaa_guided_count = sessions.len();
+        let mut plans: Vec<RecordedInvestigationPlanEntry> = Vec::new();
+        let mut documented_indicator_gaps = 0usize;
+
+        if let Some(plan) = raw_hmaa_plan {
+            let settings: Value = serde_json::from_str(&plan.settings_json).unwrap_or(Value::Null);
+            let level = settings["level"]
+                .as_u64()
+                .and_then(|v| u8::try_from(v).ok())
+                .unwrap_or(1);
+            let level_name = crate::research::hmaa::LEVELS
+                .iter()
+                .find(|item| item.id == level)
+                .map_or("HIRS", |item| item.name);
+            let minutes = settings["minutes"]
+                .as_u64()
+                .and_then(|v| u16::try_from(v).ok());
+            let effort = settings["effort"]
+                .as_u64()
+                .and_then(|v| u16::try_from(v).ok());
+            let focus = settings["focus"].as_str().map(str::to_owned);
+            let temporality_mode = settings["temporality"]["mode"].as_str().map(str::to_owned);
+            let declared_context = settings["context"].as_str().map(str::to_owned);
+            let objective_declared = settings["objective"]
+                .as_str()
+                .is_some_and(|text| !text.trim().is_empty());
+
+            if let Some(ref node_id) = focus
+                && node_link_counts.get(node_id).copied().unwrap_or(0) == 0
+            {
+                documented_indicator_gaps += 1;
+            }
+
+            let protocol_id = focus.clone().unwrap_or_else(|| "hmaa-geral".to_string());
+            let protocol_label = focus
+                .as_deref()
+                .and_then(|id| label_by_id.get(id).copied())
+                .map(str::to_owned)
+                .unwrap_or_else(|| "Escopo HMAA geral".to_string());
+
+            plans.push(RecordedInvestigationPlanEntry {
+                id: format!("hmaa-plan-rev-{}", plan.revision),
+                plan_source: "hmaa_plan",
+                title: format!("Plano HMAA · Nível {level} ({level_name})"),
+                protocol_id,
+                protocol_label,
+                authorization_state: "autorizado_em_escopo_descritivo",
+                consent_active: true,
+                status: plan.status,
+                protocol_count: hmaa_protocols_referenced.len(),
+                session_count: hmaa_guided_count + hmaa_session_timestamps.len(),
+                budget_minutes: minutes,
+                budget_effort: effort,
+                depth_level: Some(level),
+                temporality_mode,
+                declared_context,
+                objective_declared,
+                created_at: hmaa_earliest.unwrap_or_else(|| profile.accepted_at.clone()),
+                updated_at: hmaa_latest.unwrap_or_else(|| profile.accepted_at.clone()),
+            });
+        }
+
+        // Read research_sessions matching active consent.
+        struct RawResearchSession {
+            id: String,
+            kind: String,
+            title: String,
+            status: String,
+            created_at: String,
+            closed_at: Option<String>,
+            stopped: Option<String>,
+            consent_version: Option<String>,
+            consent_accepted_at: Option<String>,
+        }
+        let mut raw_sessions: Vec<RawResearchSession> = Vec::new();
+        {
+            let mut stmt = self.conn.prepare(
+                "SELECT id, kind, title, status, created_at, closed_at, stopped,
+                        consent_version, consent_accepted_at
+                   FROM research_sessions WHERE profile_id = 1",
+            )?;
+            let rows = stmt.query_map([], |row| {
+                Ok(RawResearchSession {
+                    id: row.get(0)?,
+                    kind: row.get(1)?,
+                    title: row.get(2)?,
+                    status: row.get(3)?,
+                    created_at: row.get(4)?,
+                    closed_at: row.get(5)?,
+                    stopped: row.get(6)?,
+                    consent_version: row.get(7)?,
+                    consent_accepted_at: row.get(8)?,
+                })
+            })?;
+            for row in rows {
+                let item = row?;
+                if item.consent_version.as_deref() == Some(profile.consent_version.as_str())
+                    && item.consent_accepted_at.as_deref() == Some(profile.accepted_at.as_str())
+                {
+                    raw_sessions.push(item);
+                }
+            }
+        }
+
+        for row in raw_sessions {
+            let protocol_id = format!("sessao:{}", row.kind);
+            let protocol_label = match row.kind.as_str() {
+                "autorreflexao" => "Sessão · Autorreflexão",
+                "observacao" => "Sessão · Observação",
+                "experimento" => "Sessão · Experimento",
+                "avaliacao" => "Sessão · Avaliação (aguarda autorização)",
+                "hipotese" => "Sessão · Hipótese",
+                _ => "Sessão de pesquisa",
+            }
+            .to_string();
+
+            let authorization_state = if row.status == "aguarda_autorizacao" {
+                documented_indicator_gaps += 1;
+                "aguarda_autorizacao"
+            } else {
+                "autorizado_em_escopo_descritivo"
+            };
+
+            let session_status = if row.stopped.is_some() {
+                "interrompida"
+            } else if row.status == "encerrada" {
+                "concluida"
+            } else {
+                "ativa"
+            };
+
+            let plan_status = if row.stopped.is_some() {
+                "interrompida".to_string()
+            } else if row.status == "encerrada" {
+                "concluida".to_string()
+            } else if row.status == "aguarda_autorizacao" {
+                "aguarda_autorizacao".to_string()
+            } else {
+                "ativa".to_string()
+            };
+
+            let ev_count = session_link_counts.get(&row.id).copied().unwrap_or(0);
+            let updated_at = row
+                .closed_at
+                .clone()
+                .unwrap_or_else(|| row.created_at.clone());
+
+            plans.push(RecordedInvestigationPlanEntry {
+                id: row.id.clone(),
+                plan_source: "research_session",
+                title: row.title,
+                protocol_id: protocol_id.clone(),
+                protocol_label: protocol_label.clone(),
+                authorization_state,
+                consent_active: true,
+                status: plan_status,
+                protocol_count: 1,
+                session_count: 1,
+                budget_minutes: None,
+                budget_effort: None,
+                depth_level: None,
+                temporality_mode: None,
+                declared_context: None,
+                objective_declared: false,
+                created_at: row.created_at.clone(),
+                updated_at,
+            });
+
+            sessions.push(RecordedGuidedSessionEntry {
+                id: row.id,
+                session_source: "research_session",
+                protocol_id,
+                protocol_label,
+                scope_id: None,
+                status: session_status,
+                authorization_state,
+                contextual_reuse: false,
+                has_draft: false,
+                evidence_links_count: ev_count,
+                started_at: row.created_at,
+                ended_at: row.closed_at,
+                declared_context: None,
+            });
+        }
+
+        // Strict alphabetical ordering.
+        plans.sort_by(|a, b| {
+            a.protocol_id
+                .cmp(&b.protocol_id)
+                .then_with(|| a.title.cmp(&b.title))
+                .then_with(|| a.id.cmp(&b.id))
+        });
+        sessions.sort_by(|a, b| {
+            a.protocol_id
+                .cmp(&b.protocol_id)
+                .then_with(|| a.started_at.cmp(&b.started_at))
+                .then_with(|| a.id.cmp(&b.id))
+        });
+
+        // Aggregate strictly alphabetically by protocol_id.
+        #[derive(Default)]
+        struct ProtocolAcc {
+            protocol_label: String,
+            plans_count: usize,
+            sessions_count: usize,
+            active_sessions: usize,
+            completed_sessions: usize,
+            stopped_sessions: usize,
+            contextual_reuse_count: usize,
+            evidence_links_count: usize,
+            earliest_date: Option<String>,
+            latest_date: Option<String>,
+        }
+
+        let mut acc_map: BTreeMap<String, ProtocolAcc> = BTreeMap::new();
+        let update_dates = |acc: &mut ProtocolAcc, iso: &str| {
+            let day = &iso[..iso.len().min(10)];
+            if parse_iso_date_days(day).is_some() {
+                if acc.earliest_date.as_deref().is_none_or(|cur| day < cur) {
+                    acc.earliest_date = Some(day.to_string());
+                }
+                if acc.latest_date.as_deref().is_none_or(|cur| day > cur) {
+                    acc.latest_date = Some(day.to_string());
+                }
+            }
+        };
+
+        let mut authorized_plans = 0usize;
+        let mut awaiting_authorization_plans = 0usize;
+        for plan in &plans {
+            if plan.authorization_state == "aguarda_autorizacao" {
+                awaiting_authorization_plans += 1;
+            } else {
+                authorized_plans += 1;
+            }
+            let acc = acc_map.entry(plan.protocol_id.clone()).or_default();
+            if acc.protocol_label.is_empty() {
+                acc.protocol_label = plan.protocol_label.clone();
+            }
+            acc.plans_count += 1;
+            update_dates(acc, &plan.created_at);
+            update_dates(acc, &plan.updated_at);
+        }
+
+        let mut active_sessions = 0usize;
+        let mut completed_sessions = 0usize;
+        let mut stopped_sessions = 0usize;
+        let mut contextual_reuse_count = 0usize;
+        let mut evidence_links_total = 0usize;
+
+        for session in &sessions {
+            match session.status {
+                "ativa" => active_sessions += 1,
+                "concluida" => completed_sessions += 1,
+                "interrompida" => stopped_sessions += 1,
+                _ => {}
+            }
+            if session.contextual_reuse {
+                contextual_reuse_count += 1;
+            }
+            evidence_links_total += session.evidence_links_count;
+            if session.status != "ativa" && session.evidence_links_count == 0 {
+                documented_indicator_gaps += 1;
+            }
+
+            let acc = acc_map.entry(session.protocol_id.clone()).or_default();
+            if acc.protocol_label.is_empty() {
+                acc.protocol_label = session.protocol_label.clone();
+            }
+            acc.sessions_count += 1;
+            match session.status {
+                "ativa" => acc.active_sessions += 1,
+                "concluida" => acc.completed_sessions += 1,
+                "interrompida" => acc.stopped_sessions += 1,
+                _ => {}
+            }
+            if session.contextual_reuse {
+                acc.contextual_reuse_count += 1;
+            }
+            acc.evidence_links_count += session.evidence_links_count;
+            update_dates(acc, &session.started_at);
+            if let Some(ref ended) = session.ended_at {
+                update_dates(acc, ended);
+            }
+        }
+
+        let by_protocol: Vec<InvestigationProtocolSummary> = acc_map
+            .into_iter()
+            .map(|(protocol_id, acc)| InvestigationProtocolSummary {
+                protocol_id,
+                protocol_label: acc.protocol_label,
+                plans_count: acc.plans_count,
+                sessions_count: acc.sessions_count,
+                active_sessions: acc.active_sessions,
+                completed_sessions: acc.completed_sessions,
+                stopped_sessions: acc.stopped_sessions,
+                contextual_reuse_count: acc.contextual_reuse_count,
+                evidence_links_count: acc.evidence_links_count,
+                earliest_date: acc.earliest_date,
+                latest_date: acc.latest_date,
+            })
+            .collect();
+
+        Ok(InvestigationPlansAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.investigation-plans-audit/v1",
+            ontology_release: &ONTOLOGY["release"],
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            stopping_policy: "auditoria_descritiva_sem_parada_adaptativa_ou_recomendacao_clinica",
+            summary: InvestigationPlansAuditSummary {
+                recorded_plans: plans.len(),
+                authorized_plans,
+                awaiting_authorization_plans,
+                guided_sessions_total: sessions.len(),
+                active_sessions,
+                completed_sessions,
+                stopped_sessions,
+                distinct_protocols: by_protocol.len(),
+                contextual_reuse_count,
+                evidence_links_total,
+                documented_indicator_gaps,
+                adaptive_stopping_computed: 0,
+                clinical_recommendations_computed: 0,
+                abstention_reason: "Auditoria estritamente descritiva de planos de investigação, sessões guiadas e reaproveitamento contextual sob consentimento ativo; mantém autorização e consentimento rigorosamente separados, computa 0 regras de parada adaptativa, 0 estimativas de precisão/confiabilidade e 0 recomendações clínicas, e não expõe narrativas privadas.",
+            },
+            by_protocol,
+            plans,
+            sessions,
+        })
+    }
+}
+
+#[derive(Serialize)]
+pub struct InvestigationPlansAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    stopping_policy: &'static str,
+    summary: InvestigationPlansAuditSummary,
+    by_protocol: Vec<InvestigationProtocolSummary>,
+    plans: Vec<RecordedInvestigationPlanEntry>,
+    sessions: Vec<RecordedGuidedSessionEntry>,
+}
+
+#[derive(Serialize)]
+struct InvestigationPlansAuditSummary {
+    recorded_plans: usize,
+    authorized_plans: usize,
+    awaiting_authorization_plans: usize,
+    guided_sessions_total: usize,
+    active_sessions: usize,
+    completed_sessions: usize,
+    stopped_sessions: usize,
+    distinct_protocols: usize,
+    contextual_reuse_count: usize,
+    evidence_links_total: usize,
+    documented_indicator_gaps: usize,
+    adaptive_stopping_computed: usize,
+    clinical_recommendations_computed: usize,
+    abstention_reason: &'static str,
+}
+
+#[derive(Serialize)]
+struct InvestigationProtocolSummary {
+    protocol_id: String,
+    protocol_label: String,
+    plans_count: usize,
+    sessions_count: usize,
+    active_sessions: usize,
+    completed_sessions: usize,
+    stopped_sessions: usize,
+    contextual_reuse_count: usize,
+    evidence_links_count: usize,
+    earliest_date: Option<String>,
+    latest_date: Option<String>,
+}
+
+#[derive(Serialize)]
+struct RecordedInvestigationPlanEntry {
+    id: String,
+    plan_source: &'static str,
+    title: String,
+    protocol_id: String,
+    protocol_label: String,
+    authorization_state: &'static str,
+    consent_active: bool,
+    status: String,
+    protocol_count: usize,
+    session_count: usize,
+    budget_minutes: Option<u16>,
+    budget_effort: Option<u16>,
+    depth_level: Option<u8>,
+    temporality_mode: Option<String>,
+    declared_context: Option<String>,
+    objective_declared: bool,
+    created_at: String,
+    updated_at: String,
+}
+
+#[derive(Serialize)]
+struct RecordedGuidedSessionEntry {
+    id: String,
+    session_source: &'static str,
+    protocol_id: String,
+    protocol_label: String,
+    scope_id: Option<String>,
+    status: &'static str,
+    authorization_state: &'static str,
+    contextual_reuse: bool,
+    has_draft: bool,
+    evidence_links_count: usize,
+    started_at: String,
+    ended_at: Option<String>,
+    declared_context: Option<String>,
 }
 
 #[derive(Serialize)]

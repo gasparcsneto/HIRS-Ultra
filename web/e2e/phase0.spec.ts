@@ -5353,3 +5353,156 @@ test('HIEA: auditoria descritiva de avaliações externas, curadoria, filtros, e
   )
   expect(errors).toEqual([])
 })
+
+test('HISP: auditoria de planos de investigação, sessões guiadas e reaproveitamento contextual', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()}`))
+
+  // Inicia em #atlas para evitar cancelamento de fetches de #analise no WebKit antes do consentimento
+  await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  const origin = new URL(page.url()).origin
+  const post = (path: string, data: unknown) =>
+    page.request.post(path, { headers: { Origin: origin }, data })
+
+  // Revoga consentimento antes de validar o bloqueio 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/investigation-plans-audit')).status()).toBe(403)
+
+  // Concede consentimento pessoal ativo
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HISP planos de investigação',
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Configura plano HMAA com objetivo privado (não pode vazar na auditoria)
+  const hmaaResp = await page.request.get('/api/personal/hmaa?scope=rdoc-controle-cognitivo')
+  expect(hmaaResp.status()).toBe(200)
+  const hmaaSnapshot = await hmaaResp.json()
+  const settings = {
+    ...hmaaSnapshot.settings,
+    level: 2,
+    minutes: 35,
+    effort: 5,
+    objective: 'Narrativa privada HISP E2E que não deve aparecer',
+    focus: 'rdoc-controle-cognitivo',
+    context: 'estudo',
+  }
+  expect((await post('/api/personal/hmaa', { revision: 0, settings })).status()).toBe(204)
+
+  const hmaaAfterCfg = await (await page.request.get('/api/personal/hmaa?scope=rdoc-controle-cognitivo')).json()
+  const rev1 = hmaaAfterCfg.revision
+  expect((await post('/api/personal/hmaa/operate', {
+    revision: rev1,
+    action: 'iniciar',
+    activity: 'delimitar_objetivo',
+    scope: 'rdoc-controle-cognitivo',
+  })).status()).toBe(204)
+
+  const hmaaAfterStart = await (await page.request.get('/api/personal/hmaa?scope=rdoc-controle-cognitivo')).json()
+  const rev2 = hmaaAfterStart.revision
+  expect((await post('/api/personal/hmaa/operate', {
+    revision: rev2,
+    action: 'concluir',
+  })).status()).toBe(204)
+
+  // Semeia 2 sessões sintéticas (1 observação encerrada + vinculada, 1 avaliação aguardando autorização)
+  const obsId = globalThis.crypto.randomUUID()
+  const evalId = globalThis.crypto.randomUUID()
+
+  expect((await post('/api/personal/sessions', {
+    id: obsId,
+    kind: 'observacao',
+    title: 'Sessão Alfa Observação HISP E2E',
+    planned_for: '2026-12-20',
+  })).status()).toBe(200)
+  expect((await post(`/api/personal/sessions/${obsId}/close`, {})).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'atus-episodio-categoria',
+    node_version: 1,
+    source_id: obsId,
+    method: 'sessao',
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  expect((await post('/api/personal/sessions', {
+    id: evalId,
+    kind: 'avaliacao',
+    title: 'Sessão Beta Avaliação HISP E2E',
+    planned_for: '2026-12-22',
+  })).status()).toBe(200)
+
+  // Navega para #analise?secao=planos-investigacao com recarga limpa
+  await page.goto('/?hisp=1#analise?secao=planos-investigacao')
+  const section = page.locator('#planos-investigacao')
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(section).toContainText('Auditoria estritamente descritiva: contabiliza planos de investigação')
+  await expect(section).toContainText('0 parada(s) adaptativa(s) · 0 recomendação(ões) clínica(s)')
+  await expect(section).not.toContainText('Narrativa privada HISP E2E')
+  await expect(section.locator('svg.investigation-plans-chart-svg')).toBeVisible()
+  await expect(section).toContainText('Sessão Alfa Observação HISP E2E')
+  await expect(section).toContainText('Sessão Beta Avaliação HISP E2E')
+
+  // Filtros descritivos + contadores vivos + estado vazio + restauração
+  const plansCounter = section.getByTestId('investigation-plans-count')
+  const sessionsCounter = section.getByTestId('investigation-sessions-count')
+  await expect(plansCounter).toContainText('Exibindo 3 de 3 plano(s) de investigação registrado(s).')
+  await expect(sessionsCounter).toContainText('Exibindo 3 de 3 sessão(ões) registrada(s).')
+
+  await section.getByRole('button', { name: 'Aguarda autorização' }).click()
+  await expect(plansCounter).toContainText('Exibindo 1 de 3')
+  await expect(section).toContainText('Sessão Beta Avaliação HISP E2E')
+
+  await section.getByRole('button', { name: 'Interrompidas' }).click()
+  await expect(sessionsCounter).toContainText('Exibindo 0 de 3')
+  await expect(section).toContainText('Nenhuma sessão corresponde ao recorte selecionado.')
+
+  await section.getByRole('button', { name: 'Restaurar recorte de planos e sessões' }).click()
+  await expect(plansCounter).toContainText('Exibindo 3 de 3')
+  await expect(sessionsCounter).toContainText('Exibindo 3 de 3')
+
+  // Downloads JSON e CSV reproduzíveis
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar planos de investigação (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-planos-investigacao-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.investigation-plans-audit/v1')
+  expect(exportedJson.summary.adaptive_stopping_computed).toBe(0)
+  expect(exportedJson.summary.clinical_recommendations_computed).toBe(0)
+  expect(jsonText).not.toContain('Narrativa privada HISP E2E')
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar planos de investigação (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-planos-investigacao-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.investigation-plans-audit/v1')
+  expect(csvText).toContain('# adaptive_stopping_computed: 0')
+  expect(csvText).toContain('delimitar_objetivo')
+
+  // Zero estouro horizontal em 320x740
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
+  // Revogação bloqueia imediatamente com 403
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/investigation-plans-audit')).status()).toBe(403)
+  expect(errors).toEqual([])
+})

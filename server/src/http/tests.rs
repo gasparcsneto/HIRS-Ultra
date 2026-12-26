@@ -6282,3 +6282,242 @@ async fn evidence_external_assessments_audit_reports_factual_inventory_and_curat
     .await;
     assert_eq!(revoked_status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn evidence_investigation_plans_audit_reports_plans_sessions_and_abstention() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // 403 without active personal consent
+    let (status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/investigation-plans-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+
+    // Grant active consent
+    let (profile_status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({
+            "alias": "Participante sintético HISP",
+            "accepted": true,
+            "consent_version": "1.0.0"
+        }),
+    )
+    .await;
+    assert_eq!(profile_status, StatusCode::NO_CONTENT);
+
+    // Empty state under active consent
+    let (empty_status, empty_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/investigation-plans-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(empty_status, StatusCode::OK);
+    assert_eq!(
+        empty_body["schema"],
+        "hirs-ultra.evidence.investigation-plans-audit/v1"
+    );
+    assert_eq!(
+        empty_body["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(empty_body["summary"]["recorded_plans"], 0);
+    assert_eq!(empty_body["summary"]["guided_sessions_total"], 0);
+    assert_eq!(empty_body["summary"]["adaptive_stopping_computed"], 0);
+    assert_eq!(
+        empty_body["summary"]["clinical_recommendations_computed"],
+        0
+    );
+
+    // Configure an HMAA plan with a private objective narrative (which MUST NOT be leaked)
+    let mut settings = hmaa_get(&router).await["settings"].clone();
+    settings["level"] = json!(2);
+    settings["minutes"] = json!(35);
+    settings["effort"] = json!(5);
+    settings["objective"] =
+        json!("Narrativa privada secreta que nunca deve vazar na auditoria HISP");
+    settings["focus"] = json!("rdoc-controle-cognitivo");
+    settings["context"] = json!("estudo");
+    assert_eq!(
+        hmaa_config(&router, 0, settings).await,
+        StatusCode::NO_CONTENT
+    );
+
+    // Start and complete a guided HMAA activity (delimitar_objetivo)
+    let rev = hmaa_get(&router).await["revision"].as_u64().unwrap();
+    assert_eq!(
+        hmaa_action(&router, rev, "iniciar", Some("delimitar_objetivo")).await,
+        StatusCode::NO_CONTENT
+    );
+    let rev2 = hmaa_get(&router).await["revision"].as_u64().unwrap();
+    assert_eq!(
+        hmaa_action(&router, rev2, "concluir", None).await,
+        StatusCode::NO_CONTENT
+    );
+
+    // Create two synthetic research sessions: one authorized observation (closed + linked) and one awaiting authorization
+    let obs_id = "f21044e5-d5a2-4edf-82f0-d896db16c101";
+    let eval_id = "f21044e5-d5a2-4edf-82f0-d896db16c102";
+
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/sessions",
+            json!({
+                "id": obs_id,
+                "kind": "observacao",
+                "title": "Sessão sintética de observação HISP",
+                "planned_for": "2026-12-20"
+            })
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/personal/sessions/{obs_id}/close"),
+            json!({})
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "atus-episodio-categoria",
+                "node_version": 1,
+                "source_id": obs_id,
+                "method": "sessao",
+                "direction": "relacionada",
+                "accepted": true
+            })
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/sessions",
+            json!({
+                "id": eval_id,
+                "kind": "avaliacao",
+                "title": "Sessão sintética de avaliação HISP",
+                "planned_for": "2026-12-22"
+            })
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Fetch populated HISP audit
+    let (pop_status, body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/investigation-plans-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(pop_status, StatusCode::OK);
+    let raw_json = serde_json::to_string(&body).unwrap();
+    assert!(!raw_json.contains("Narrativa privada secreta"));
+
+    // Verify factual counts and separation of authorization vs consent
+    assert_eq!(body["summary"]["recorded_plans"], 3);
+    assert_eq!(body["summary"]["authorized_plans"], 2);
+    assert_eq!(body["summary"]["awaiting_authorization_plans"], 1);
+    assert_eq!(body["summary"]["guided_sessions_total"], 3);
+    assert_eq!(body["summary"]["completed_sessions"], 2);
+    assert_eq!(body["summary"]["active_sessions"], 1);
+    assert_eq!(body["summary"]["stopped_sessions"], 0);
+    assert_eq!(body["summary"]["evidence_links_total"], 1);
+    assert_eq!(body["summary"]["adaptive_stopping_computed"], 0);
+    assert_eq!(body["summary"]["clinical_recommendations_computed"], 0);
+
+    // Verify strict alphabetical ordering of by_protocol, plans, and sessions
+    let by_protocol = body["by_protocol"].as_array().unwrap();
+    let proto_ids: Vec<&str> = by_protocol
+        .iter()
+        .map(|entry| entry["protocol_id"].as_str().unwrap())
+        .collect();
+    let mut sorted_proto_ids = proto_ids.clone();
+    sorted_proto_ids.sort();
+    assert_eq!(proto_ids, sorted_proto_ids);
+    assert!(proto_ids.contains(&"delimitar_objetivo"));
+    assert!(proto_ids.contains(&"sessao:avaliacao"));
+    assert!(proto_ids.contains(&"sessao:observacao"));
+
+    let plans = body["plans"].as_array().unwrap();
+    let plan_keys: Vec<(&str, &str)> = plans
+        .iter()
+        .map(|entry| {
+            (
+                entry["protocol_id"].as_str().unwrap(),
+                entry["title"].as_str().unwrap(),
+            )
+        })
+        .collect();
+    let mut sorted_plan_keys = plan_keys.clone();
+    sorted_plan_keys.sort();
+    assert_eq!(plan_keys, sorted_plan_keys);
+
+    let sessions = body["sessions"].as_array().unwrap();
+    let session_keys: Vec<(&str, &str)> = sessions
+        .iter()
+        .map(|entry| {
+            (
+                entry["protocol_id"].as_str().unwrap(),
+                entry["started_at"].as_str().unwrap(),
+            )
+        })
+        .collect();
+    let mut sorted_session_keys = session_keys.clone();
+    sorted_session_keys.sort();
+    assert_eq!(session_keys, sorted_session_keys);
+
+    // Verify authorization_state vs consent_active separation on the evaluation plan
+    let eval_plan = plans
+        .iter()
+        .find(|entry| entry["id"] == eval_id)
+        .expect("evaluation plan present");
+    assert_eq!(eval_plan["authorization_state"], "aguarda_autorizacao");
+    assert_eq!(eval_plan["consent_active"], true);
+
+    // Revoking consent immediately blocks access
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (revoked_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/investigation-plans-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(revoked_status, StatusCode::FORBIDDEN);
+}
