@@ -5762,3 +5762,297 @@ async fn evidence_operational_coverage_reports_macrodomains_scientific_classes_a
     .await;
     assert_eq!(revoked_status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn evidence_multimethod_calibration_reports_descriptive_overlaps_temporal_spans_and_enforces_consent()
+ {
+    let root = private_test_root();
+    let db_path = root.path().join("data/hirs.sqlite3");
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Blocked before active personal consent.
+    let (before_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/multimethod-calibration",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(before_status, StatusCode::FORBIDDEN);
+
+    // Grant active consent.
+    let (consent_status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({
+            "alias": "Perfil sintético HICA",
+            "accepted": true,
+            "consent_version": "1.0.0"
+        }),
+    )
+    .await;
+    assert_eq!(consent_status, StatusCode::NO_CONTENT);
+
+    // Empty baseline under active consent.
+    let (empty_status, empty_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/multimethod-calibration",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(empty_status, StatusCode::OK);
+    assert_eq!(empty_body["version"], "1.0.0");
+    assert_eq!(
+        empty_body["schema"],
+        "hirs-ultra.evidence.multimethod-calibration/v1"
+    );
+    assert_eq!(
+        empty_body["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(
+        empty_body["independence"],
+        "nao_estabelecida_pela_proveniencia"
+    );
+    assert_eq!(
+        empty_body["calibration_policy"],
+        "auditoria_descritiva_sem_estimativa_de_confiabilidade_ou_calibracao"
+    );
+    assert_eq!(empty_body["summary"]["observed_elements"], 0);
+    assert_eq!(empty_body["summary"]["multimethod_elements"], 0);
+    assert_eq!(empty_body["summary"]["total_method_pair_overlaps"], 0);
+    assert_eq!(empty_body["summary"]["calibration_estimates_computed"], 0);
+    assert_eq!(empty_body["method_pair_overlaps"], json!([]));
+    assert_eq!(empty_body["by_method_pair"], json!([]));
+
+    // Seed synthetic multi-method evidence across 2 elements:
+    // 1) atus-episodio-categoria (has catalog protocols): dpe + caderno + avaliacao_externa
+    // 2) bem-estar-mental (no catalog protocols): dpe + caderno (with shared source_id and missing dpe date)
+    let dpe_id = "61111111-1111-4111-8111-111111111111";
+    let entry_id = "62222222-2222-4222-8222-222222222222";
+    let assess_id = "63333333-3333-4333-8333-333333333333";
+    let shared_id = "64444444-4444-4444-8444-444444444444";
+
+    for (id, text) in [
+        (dpe_id, "Registro digital sintético HICA 1."),
+        (shared_id, "Registro digital sintético compartilhado HICA."),
+    ] {
+        let (dpe_status, _) = local(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            json!({
+                "id": id,
+                "channel": "texto_colado",
+                "context": "estudo",
+                "accepted": true,
+                "consent_version": "1.0.0",
+                "content": {
+                    "kind": "texto",
+                    "text": text
+                }
+            }),
+        )
+        .await;
+        assert_eq!(dpe_status, StatusCode::CREATED);
+    }
+
+    for (id, narrative) in [
+        (
+            entry_id,
+            "Registro narrativo sintético para verificação HICA.",
+        ),
+        (
+            shared_id,
+            "Registro narrativo sintético com origem compartilhada HICA.",
+        ),
+    ] {
+        let (entry_status, _) = local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": narrative
+            }),
+        )
+        .await;
+        assert_eq!(entry_status, StatusCode::OK);
+    }
+
+    let (assess_status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/assessments",
+        json!({
+            "id": assess_id,
+            "accepted": true,
+            "consent_version": "1.0.0",
+            "result": {
+                "instrument": "Instrumento sintético HICA",
+                "edition": "teste",
+                "measure": "Contagem",
+                "reported_value": 3.0,
+                "unit": "unidades",
+                "assessed_on": "2026-12-10",
+                "professional_reference": "referência sintética HICA"
+            }
+        }),
+    )
+    .await;
+    assert_eq!(assess_status, StatusCode::OK);
+
+    // Normalize deterministic dates in SQLite so temporal_overlap_days and undated branch are exact.
+    {
+        let db = open_keyed_connection(&db_path, &key(), rusqlite::OpenFlags::default()).unwrap();
+        db.execute(
+            "UPDATE digital_sources SET recorded_at = '2026-12-20T12:00:00Z' WHERE id = ?",
+            [dpe_id],
+        )
+        .unwrap();
+        db.execute(
+            "UPDATE personal_entries SET recorded_at = '2026-12-20T14:00:00Z' WHERE id = ?",
+            [entry_id],
+        )
+        .unwrap();
+        db.execute(
+            "UPDATE digital_sources SET recorded_at = '' WHERE id = ?",
+            [shared_id],
+        )
+        .unwrap();
+        db.execute(
+            "UPDATE personal_entries SET recorded_at = '2026-12-21T10:00:00Z' WHERE id = ?",
+            [shared_id],
+        )
+        .unwrap();
+    }
+
+    for (node_id, method, source_id) in [
+        ("atus-episodio-categoria", "dpe", dpe_id),
+        ("atus-episodio-categoria", "caderno", entry_id),
+        ("atus-episodio-categoria", "avaliacao_externa", assess_id),
+        ("bem-estar-mental", "dpe", shared_id),
+        ("bem-estar-mental", "caderno", shared_id),
+    ] {
+        let (link_status, _) = local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": node_id,
+                "node_version": 1,
+                "source_id": source_id,
+                "method": method,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await;
+        assert_eq!(link_status, StatusCode::NO_CONTENT);
+    }
+
+    let (after_status, after_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/multimethod-calibration",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(after_status, StatusCode::OK);
+    assert_eq!(after_body["summary"]["observed_elements"], 2);
+    assert_eq!(after_body["summary"]["multimethod_elements"], 2);
+    assert_eq!(after_body["summary"]["total_method_pair_overlaps"], 4);
+    assert_eq!(after_body["summary"]["distinct_method_pairs"], 3);
+    assert_eq!(after_body["summary"]["dated_method_pair_overlaps"], 3);
+    assert_eq!(after_body["summary"]["undated_method_pair_overlaps"], 1);
+    assert_eq!(after_body["summary"]["shared_source_pair_overlaps"], 1);
+    assert_eq!(after_body["summary"]["pairs_with_catalog_protocols"], 3);
+    assert_eq!(after_body["summary"]["pairs_without_catalog_protocols"], 1);
+    assert_eq!(after_body["summary"]["calibration_estimates_computed"], 0);
+
+    let overlaps = after_body["method_pair_overlaps"].as_array().unwrap();
+    assert_eq!(overlaps.len(), 4);
+    let keys: Vec<(&str, &str, &str)> = overlaps
+        .iter()
+        .map(|row| {
+            (
+                row["node_id"].as_str().unwrap(),
+                row["method_a"].as_str().unwrap(),
+                row["method_b"].as_str().unwrap(),
+            )
+        })
+        .collect();
+    assert_eq!(
+        keys,
+        vec![
+            ("atus-episodio-categoria", "avaliacao_externa", "caderno"),
+            ("atus-episodio-categoria", "avaliacao_externa", "dpe"),
+            ("atus-episodio-categoria", "caderno", "dpe"),
+            ("bem-estar-mental", "caderno", "dpe"),
+        ]
+    );
+
+    // 2026-12-10 vs 2026-12-20 => 10 calendar days
+    assert_eq!(overlaps[0]["temporal_overlap_days"], 10);
+    assert_eq!(overlaps[0]["date_completeness"], "ambos_datados");
+    assert_eq!(overlaps[0]["shared_source_present"], false);
+    assert!(overlaps[0]["catalog_protocols_count"].as_u64().unwrap() > 0);
+    assert_eq!(
+        overlaps[0]["abstention_reason"],
+        "sem_modelo_de_calibracao_autorizado_para_registro_individual"
+    );
+
+    // Same day 2026-12-20 vs 2026-12-20 => 0 calendar days
+    assert_eq!(overlaps[2]["temporal_overlap_days"], 0);
+    assert_eq!(overlaps[2]["date_completeness"], "ambos_datados");
+    assert_eq!(overlaps[2]["shared_source_present"], false);
+
+    // Shared source + missing dpe date => None + data_ausente_em_um_ou_ambos + shared_source_present: true
+    assert!(overlaps[3]["temporal_overlap_days"].is_null());
+    assert_eq!(
+        overlaps[3]["date_completeness"],
+        "data_ausente_em_um_ou_ambos"
+    );
+    assert_eq!(overlaps[3]["shared_source_present"], true);
+    assert_eq!(overlaps[3]["catalog_protocols_count"], 0);
+
+    let by_pair = after_body["by_method_pair"].as_array().unwrap();
+    assert_eq!(by_pair.len(), 3);
+    assert_eq!(by_pair[0]["method_a"], "avaliacao_externa");
+    assert_eq!(by_pair[0]["method_b"], "caderno");
+    assert_eq!(by_pair[0]["elements_with_overlap"], 1);
+    assert_eq!(by_pair[0]["dated_elements"], 1);
+    assert_eq!(by_pair[0]["shared_source_elements"], 0);
+    assert_eq!(
+        by_pair[0]["note"],
+        "sobreposicao_descritiva_sem_coeficiente_de_confiabilidade"
+    );
+    assert_eq!(by_pair[2]["method_a"], "caderno");
+    assert_eq!(by_pair[2]["method_b"], "dpe");
+    assert_eq!(by_pair[2]["elements_with_overlap"], 2);
+    assert_eq!(by_pair[2]["dated_elements"], 1);
+    assert_eq!(by_pair[2]["shared_source_elements"], 1);
+
+    // Revoking consent immediately blocks multimethod calibration access.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (revoked_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/multimethod-calibration",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(revoked_status, StatusCode::FORBIDDEN);
+}

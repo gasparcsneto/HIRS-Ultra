@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   analysisHref, atlasHref, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  type Coverage, type EvidenceTimeline, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -16,6 +16,11 @@ const methodLabel = (method: string) => methodLabels[method] ?? method
 type DirectionFilter = 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
 type RevisionStatusFilter = 'todas' | 'vigente' | 'revisao_anterior' | 'no_ausente_no_catalogo'
 type OperationalGapCategoryFilter = 'todas' | 'lacuna_sem_observacao_com_protocolo' | 'cobertura_metodo_unico' | 'sem_indicador_catalogado_hmaa'
+type CalibrationDateCompletenessFilter = 'todas' | 'ambos_datados' | 'data_ausente_em_um_ou_ambos'
+type CalibrationSharedSourceFilter = 'todas' | 'com_origem_compartilhada' | 'sem_origem_compartilhada'
+
+const CALIBRATION_ABSTENTION_NOTE =
+  'Auditoria estritamente descritiva: não calcula coeficientes de confiabilidade, concordância ou calibração sobre registros individuais.'
 
 const OPERATIONAL_ABSTENTION_NOTE =
   'Ausência de vínculo não indica ausência de característica; contagens estritamente descritivas sem pontuação, prioridade ou inferência.'
@@ -453,6 +458,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [readinessBlockerFilter, setReadinessBlockerFilter] = useState<string>('todos')
   const [operationalCoverage, setOperationalCoverage] = useState<OperationalCoverageAudit>()
   const [operationalExportStatus, setOperationalExportStatus] = useState('')
+  const [multimethodCalibration, setMultimethodCalibration] = useState<MultimethodCalibrationAudit>()
+  const [calibrationDateFilter, setCalibrationDateFilter] = useState<CalibrationDateCompletenessFilter>('todas')
+  const [calibrationSharedFilter, setCalibrationSharedFilter] = useState<CalibrationSharedSourceFilter>('todas')
+  const [calibrationExportStatus, setCalibrationExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
   const [operationalClassFilter, setOperationalClassFilter] = useState<string>('todas')
@@ -541,8 +550,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'calibracao-multimetodo' && multimethodCalibration) {
+      const section = document.getElementById('calibracao-multimetodo')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -552,13 +568,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<ProvenanceAudit>('/personal/evidence/provenance-audit', { signal: controller.signal }),
       api<ReadinessAudit>('/personal/evidence/readiness-audit', { signal: controller.signal }),
       api<OperationalCoverageAudit>('/personal/evidence/operational-coverage', { signal: controller.signal }),
+      api<MultimethodCalibrationAudit>('/personal/evidence/multimethod-calibration', { signal: controller.signal }),
     ])
-      .then(([cov, tl, audit, readiness, operational]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
         setReadinessAudit(readiness)
         setOperationalCoverage(operational)
+        setMultimethodCalibration(calibration)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -1607,6 +1625,129 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     )
   }
 
+  const handleExportMultimethodCalibrationJson = () => {
+    if (!multimethodCalibration) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const payload = {
+      schema: 'hirs-ultra.analysis.multimethod-calibration/v1',
+      exported_at: new Date().toISOString(),
+      provenance: {
+        endpoint: '/api/personal/evidence/multimethod-calibration',
+        audit_version: multimethodCalibration.version,
+        audit_schema: multimethodCalibration.schema,
+        ontology_release: multimethodCalibration.ontology_release,
+        consent_version: multimethodCalibration.consent_version,
+        consent_accepted_at: multimethodCalibration.consent_accepted_at,
+      },
+      inference: multimethodCalibration.inference,
+      independence: multimethodCalibration.independence,
+      calibration_policy: multimethodCalibration.calibration_policy,
+      summary: multimethodCalibration.summary,
+      by_method_pair: multimethodCalibration.by_method_pair,
+      method_pair_overlaps: multimethodCalibration.method_pair_overlaps,
+    }
+    triggerDownload(
+      `hirs-auditoria-calibracao-multimetodo-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setCalibrationExportStatus(
+      `Pacote de calibração multimétodo JSON exportado (${multimethodCalibration.summary.total_method_pair_overlaps} sobreposições factuais, 0 estimativas de calibração).`,
+    )
+  }
+
+  const handleExportMultimethodCalibrationCsv = () => {
+    if (!multimethodCalibration) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const header = [
+      'section',
+      'node_id',
+      'label',
+      'revision',
+      'method_a',
+      'method_b',
+      'links_method_a',
+      'links_method_b',
+      'earliest_date_a',
+      'latest_date_a',
+      'earliest_date_b',
+      'latest_date_b',
+      'temporal_overlap_days',
+      'date_completeness',
+      'shared_source_present',
+      'catalog_protocols_count',
+      'elements_with_overlap',
+      'dated_elements',
+      'shared_source_elements',
+      'abstention_or_note',
+    ]
+    const pairRows = multimethodCalibration.by_method_pair.map((row) => [
+      'by_method_pair',
+      '',
+      '',
+      '',
+      row.method_a,
+      row.method_b,
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+      String(row.elements_with_overlap),
+      String(row.dated_elements),
+      String(row.shared_source_elements),
+      row.note,
+    ])
+    const overlapRows = multimethodCalibration.method_pair_overlaps.map((row) => [
+      'method_pair_overlap',
+      row.node_id,
+      row.label,
+      String(row.revision),
+      row.method_a,
+      row.method_b,
+      String(row.links_method_a),
+      String(row.links_method_b),
+      row.earliest_date_a ?? '',
+      row.latest_date_a ?? '',
+      row.earliest_date_b ?? '',
+      row.latest_date_b ?? '',
+      row.temporal_overlap_days === null ? '' : String(row.temporal_overlap_days),
+      row.date_completeness,
+      row.shared_source_present ? 'true' : 'false',
+      String(row.catalog_protocols_count),
+      '',
+      '',
+      '',
+      row.abstention_reason,
+    ])
+    const lines = [
+      '# schema: hirs-ultra.analysis.multimethod-calibration/v1',
+      `# ontology_release: ${multimethodCalibration.ontology_release}`,
+      `# consent_version: ${multimethodCalibration.consent_version}`,
+      `# consent_accepted_at: ${multimethodCalibration.consent_accepted_at}`,
+      `# inference: ${multimethodCalibration.inference}`,
+      `# independence: ${multimethodCalibration.independence}`,
+      `# calibration_policy: ${multimethodCalibration.calibration_policy}`,
+      `# calibration_estimates_computed: ${multimethodCalibration.summary.calibration_estimates_computed}`,
+      `# exported_at: ${new Date().toISOString()}`,
+      header.map(escapeCsvCell).join(','),
+      ...[...pairRows, ...overlapRows].map((row) => row.map(escapeCsvCell).join(',')),
+    ]
+    triggerDownload(
+      `hirs-auditoria-calibracao-multimetodo-${stamp}.csv`,
+      lines.join('\n') + '\n',
+      'text/csv;charset=utf-8',
+    )
+    setCalibrationExportStatus(
+      `Pacote de calibração multimétodo CSV exportado (${multimethodCalibration.summary.total_method_pair_overlaps} sobreposições factuais, 0 estimativas de calibração).`,
+    )
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -1764,6 +1905,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {operationalCoverage && (
               <a className="section-jump-link" href="#analise?secao=cobertura-operacional" onClick={(e) => { e.preventDefault(); setTargetSection('cobertura-operacional'); const el = document.getElementById('cobertura-operacional'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Cobertura operacional
+              </a>
+            )}
+            {multimethodCalibration && (
+              <a className="section-jump-link" href="#analise?secao=calibracao-multimetodo" onClick={(e) => { e.preventDefault(); setTargetSection('calibracao-multimetodo'); const el = document.getElementById('calibracao-multimetodo'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Calibração multimétodo
               </a>
             )}
           </nav>
@@ -3607,6 +3753,303 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                 </div>
 
                 <p id="operational-coverage-note" className="muted small">{OPERATIONAL_ABSTENTION_NOTE}</p>
+              </section>
+            )
+          })()}
+
+          {multimethodCalibration && (() => {
+            const filteredCalibrationOverlaps = multimethodCalibration.method_pair_overlaps.filter((entry) => {
+              if (calibrationDateFilter !== 'todas' && entry.date_completeness !== calibrationDateFilter) return false
+              if (calibrationSharedFilter === 'com_origem_compartilhada' && !entry.shared_source_present) return false
+              if (calibrationSharedFilter === 'sem_origem_compartilhada' && entry.shared_source_present) return false
+              return true
+            })
+            const hasActiveCalibrationFilters =
+              calibrationDateFilter !== 'todas' || calibrationSharedFilter !== 'todas'
+            const maxPairElements = Math.max(
+              1,
+              ...multimethodCalibration.by_method_pair.map((pair) => pair.elements_with_overlap),
+            )
+            const pairRowHeight = 32
+            const pairChartHeight = Math.max(64, multimethodCalibration.by_method_pair.length * pairRowHeight + 24)
+            const formatWindow = (earliest: string | null, latest: string | null) => {
+              if (!earliest && !latest) return 'Sem data'
+              if (earliest && latest && earliest !== latest) return `${shortDate(earliest)} a ${shortDate(latest)}`
+              return shortDate(earliest ?? latest ?? '')
+            }
+
+            return (
+              <section
+                id="calibracao-multimetodo"
+                tabIndex={-1}
+                className="section-card"
+                aria-labelledby="multimethod-calibration-title"
+                aria-describedby="multimethod-calibration-note"
+              >
+                <h2 id="multimethod-calibration-title">Calibração e confiabilidade multimétodo</h2>
+                <p id="multimethod-calibration-note" className="muted">
+                  {CALIBRATION_ABSTENTION_NOTE}
+                </p>
+
+                <dl>
+                  <dt>Elementos observados sob consentimento</dt>
+                  <dd>{multimethodCalibration.summary.observed_elements}</dd>
+                  <dt>Elementos com dois ou mais métodos distintos</dt>
+                  <dd>{multimethodCalibration.summary.multimethod_elements}</dd>
+                  <dt>Sobreposições observadas por par de métodos</dt>
+                  <dd>{multimethodCalibration.summary.total_method_pair_overlaps}</dd>
+                  <dt>Pares distintos de métodos observados</dt>
+                  <dd>{multimethodCalibration.summary.distinct_method_pairs}</dd>
+                  <dt>Pares com datas registradas em ambos os métodos</dt>
+                  <dd>{multimethodCalibration.summary.dated_method_pair_overlaps}</dd>
+                  <dt>Pares com data ausente em um ou ambos os métodos</dt>
+                  <dd>{multimethodCalibration.summary.undated_method_pair_overlaps}</dd>
+                  <dt>Pares com origem compartilhada identificada</dt>
+                  <dd>{multimethodCalibration.summary.shared_source_pair_overlaps}</dd>
+                  <dt>Pares em elementos com protocolos HMAA catalogados</dt>
+                  <dd>{multimethodCalibration.summary.pairs_with_catalog_protocols}</dd>
+                  <dt>Estimativas de confiabilidade ou calibração calculadas</dt>
+                  <dd>{multimethodCalibration.summary.calibration_estimates_computed} (abstenção explícita)</dd>
+                </dl>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação de calibração multimétodo">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={handleExportMultimethodCalibrationJson}
+                  >
+                    Exportar calibração multimétodo (JSON)
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={handleExportMultimethodCalibrationCsv}
+                  >
+                    Exportar calibração multimétodo (CSV)
+                  </button>
+                </div>
+                {calibrationExportStatus && (
+                  <p className="muted small" role="status">{calibrationExportStatus}</p>
+                )}
+
+                <div className="chart-card">
+                  <h3>Sobreposições descritivas por par de métodos</h3>
+                  <p className="muted small">
+                    Barras proporcionais à quantidade factual de elementos com sobreposição em cada par de métodos (ordem alfabética), separando pares datados em ambos os métodos dos pares com data ausente. Não representa coeficiente de confiabilidade ou concordância.
+                  </p>
+                  {multimethodCalibration.by_method_pair.length === 0 ? (
+                    <p className="muted small">Nenhum par de métodos observado sob o consentimento atual.</p>
+                  ) : (
+                    <>
+                      <svg
+                        className="calibration-chart-svg"
+                        viewBox={`0 0 640 ${pairChartHeight}`}
+                        role="img"
+                        aria-label="Sobreposições descritivas observadas por par de métodos"
+                      >
+                        {multimethodCalibration.by_method_pair.map((pair, idx) => {
+                          const y = 12 + idx * pairRowHeight
+                          const undated = Math.max(0, pair.elements_with_overlap - pair.dated_elements)
+                          const barMaxWidth = 310
+                          const datedWidth = (pair.dated_elements / maxPairElements) * barMaxWidth
+                          const undatedWidth = (undated / maxPairElements) * barMaxWidth
+                          const pairLabel = `${methodLabel(pair.method_a)} × ${methodLabel(pair.method_b)}`
+                          return (
+                            <g key={`${pair.method_a}:${pair.method_b}`} transform={`translate(0, ${y})`}>
+                              <text x="4" y="16" fontSize="12" fill="currentColor">
+                                {pairLabel.length > 34 ? pairLabel.slice(0, 33) + '…' : pairLabel}
+                              </text>
+                              <rect x="240" y="4" width={barMaxWidth} height="16" rx="3" fill="var(--line, #e2e8f0)" opacity="0.45" />
+                              {datedWidth > 0 && (
+                                <rect x="240" y="4" width={datedWidth} height="16" rx="3" fill="var(--accent, #2563eb)" />
+                              )}
+                              {undatedWidth > 0 && (
+                                <rect x={240 + datedWidth} y="4" width={undatedWidth} height="16" rx="3" fill="var(--ink-muted, #64748b)" />
+                              )}
+                              <text x="558" y="16" fontSize="12" fill="currentColor">
+                                {pair.elements_with_overlap} ({pair.dated_elements} dat.)
+                              </text>
+                            </g>
+                          )
+                        })}
+                      </svg>
+                      <p className="muted small">
+                        Legenda: barra principal = elementos com ambos os métodos datados; barra secundária = elementos com data ausente em ao menos um método.
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                <div className="matrix-scroll">
+                  <h3>Resumo descritivo por par de métodos</h3>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Par de métodos</th>
+                        <th scope="col">Elementos com sobreposição</th>
+                        <th scope="col">Ambos datados</th>
+                        <th scope="col">Origem compartilhada</th>
+                        <th scope="col">Política descritiva</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {multimethodCalibration.by_method_pair.length === 0 ? (
+                        <tr className="readiness-empty-row">
+                          <td colSpan={5} className="muted small">
+                            Nenhum par de métodos observado sob consentimento ativo.
+                          </td>
+                        </tr>
+                      ) : multimethodCalibration.by_method_pair.map((pair) => (
+                        <tr key={`agg:${pair.method_a}:${pair.method_b}`}>
+                          <td>
+                            <strong>{methodLabel(pair.method_a)} × {methodLabel(pair.method_b)}</strong>
+                            <div className="muted small"><code>{pair.method_a}</code> × <code>{pair.method_b}</code></div>
+                          </td>
+                          <td className="matrix-num">{pair.elements_with_overlap}</td>
+                          <td className="matrix-num">{pair.dated_elements}</td>
+                          <td className="matrix-num">{pair.shared_source_elements}</td>
+                          <td className="muted small">Sobreposição descritiva sem coeficiente de confiabilidade</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="operational-gaps-block">
+                  <h3>Inventário factual de sobreposições por elemento e par de métodos</h3>
+                  <div className="calibration-filters" role="group" aria-label="Filtros descritivos de calibração multimétodo">
+                    <div className="readiness-filter-group" role="group" aria-label="Filtro por completude de datas">
+                      <span className="muted small">Completude de datas:</span>
+                      <button
+                        type="button"
+                        className={`chip-btn ${calibrationDateFilter === 'todas' ? 'active' : ''}`}
+                        aria-pressed={calibrationDateFilter === 'todas'}
+                        onClick={() => setCalibrationDateFilter('todas')}
+                      >
+                        Todas
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip-btn ${calibrationDateFilter === 'ambos_datados' ? 'active' : ''}`}
+                        aria-pressed={calibrationDateFilter === 'ambos_datados'}
+                        onClick={() => setCalibrationDateFilter('ambos_datados')}
+                      >
+                        Ambos datados
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip-btn ${calibrationDateFilter === 'data_ausente_em_um_ou_ambos' ? 'active' : ''}`}
+                        aria-pressed={calibrationDateFilter === 'data_ausente_em_um_ou_ambos'}
+                        onClick={() => setCalibrationDateFilter('data_ausente_em_um_ou_ambos')}
+                      >
+                        Data ausente em um ou ambos
+                      </button>
+                    </div>
+
+                    <div className="readiness-filter-group" role="group" aria-label="Filtro por origem compartilhada">
+                      <span className="muted small">Origem compartilhada:</span>
+                      <button
+                        type="button"
+                        className={`chip-btn ${calibrationSharedFilter === 'todas' ? 'active' : ''}`}
+                        aria-pressed={calibrationSharedFilter === 'todas'}
+                        onClick={() => setCalibrationSharedFilter('todas')}
+                      >
+                        Todas
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip-btn ${calibrationSharedFilter === 'com_origem_compartilhada' ? 'active' : ''}`}
+                        aria-pressed={calibrationSharedFilter === 'com_origem_compartilhada'}
+                        onClick={() => setCalibrationSharedFilter('com_origem_compartilhada')}
+                      >
+                        Com origem compartilhada
+                      </button>
+                      <button
+                        type="button"
+                        className={`chip-btn ${calibrationSharedFilter === 'sem_origem_compartilhada' ? 'active' : ''}`}
+                        aria-pressed={calibrationSharedFilter === 'sem_origem_compartilhada'}
+                        onClick={() => setCalibrationSharedFilter('sem_origem_compartilhada')}
+                      >
+                        Sem origem compartilhada
+                      </button>
+                    </div>
+
+                    {hasActiveCalibrationFilters && (
+                      <button
+                        type="button"
+                        className="button secondary"
+                        onClick={() => {
+                          setCalibrationDateFilter('todas')
+                          setCalibrationSharedFilter('todas')
+                        }}
+                      >
+                        Restaurar recorte de calibração
+                      </button>
+                    )}
+                  </div>
+
+                  <p className="muted small" data-testid="calibration-overlap-count" role="status">
+                    Exibindo {filteredCalibrationOverlaps.length} de {multimethodCalibration.method_pair_overlaps.length} sobreposições factuais por par de métodos.
+                  </p>
+
+                  <div className="matrix-scroll">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th scope="col">Elemento</th>
+                          <th scope="col">Par de métodos</th>
+                          <th scope="col">Vínculos (A / B)</th>
+                          <th scope="col">Janelas observadas</th>
+                          <th scope="col">Distância entre janelas</th>
+                          <th scope="col">Origem compartilhada</th>
+                          <th scope="col">Protocolos HMAA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredCalibrationOverlaps.length === 0 ? (
+                          <tr className="readiness-empty-row">
+                            <td colSpan={7} className="muted small">
+                              Nenhuma sobreposição factual corresponde ao recorte selecionado.
+                            </td>
+                          </tr>
+                        ) : filteredCalibrationOverlaps.map((entry) => (
+                          <tr key={`${entry.node_id}:${entry.method_a}:${entry.method_b}`}>
+                            <td>
+                              <a href={atlasHref(entry.node_id)}><strong>{entry.label}</strong></a>
+                              <div className="muted small"><code>{entry.node_id}</code> · rev. {entry.revision}</div>
+                            </td>
+                            <td>
+                              {methodLabel(entry.method_a)} × {methodLabel(entry.method_b)}
+                              <div className="muted small"><code>{entry.method_a}</code> × <code>{entry.method_b}</code></div>
+                            </td>
+                            <td className="matrix-num">{entry.links_method_a} / {entry.links_method_b}</td>
+                            <td className="muted small">
+                              <div>A: {formatWindow(entry.earliest_date_a, entry.latest_date_a)}</div>
+                              <div>B: {formatWindow(entry.earliest_date_b, entry.latest_date_b)}</div>
+                            </td>
+                            <td>
+                              {entry.temporal_overlap_days === null
+                                ? <span className="muted small">Indisponível (data ausente)</span>
+                                : entry.temporal_overlap_days === 0
+                                  ? '0 dias (janelas sobrepostas)'
+                                  : `${entry.temporal_overlap_days} ${entry.temporal_overlap_days === 1 ? 'dia' : 'dias'}`}
+                            </td>
+                            <td>
+                              <span className={`calibration-badge ${entry.shared_source_present ? 'shared' : ''}`}>
+                                {entry.shared_source_present ? 'Sim (não independência)' : 'Não'}
+                              </span>
+                            </td>
+                            <td className="matrix-num">{entry.catalog_protocols_count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <p className="muted small">
+                  Proveniência: inventário factual de <code>/api/personal/evidence/multimethod-calibration</code> (ontologia {multimethodCalibration.ontology_release}, consentimento {multimethodCalibration.consent_version}). Política: {multimethodCalibration.calibration_policy}.
+                </p>
               </section>
             )
           })()}

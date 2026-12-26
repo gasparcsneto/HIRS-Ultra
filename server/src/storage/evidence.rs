@@ -1436,6 +1436,115 @@ static OPERATIONAL_CATALOG_INDEX: LazyLock<OperationalCatalogIndex> = LazyLock::
 });
 
 #[derive(Serialize)]
+pub struct MultimethodCalibrationSummary {
+    observed_elements: usize,
+    multimethod_elements: usize,
+    total_method_pair_overlaps: usize,
+    distinct_method_pairs: usize,
+    dated_method_pair_overlaps: usize,
+    undated_method_pair_overlaps: usize,
+    shared_source_pair_overlaps: usize,
+    pairs_with_catalog_protocols: usize,
+    pairs_without_catalog_protocols: usize,
+    calibration_estimates_computed: usize,
+}
+
+#[derive(Serialize)]
+pub struct MethodPairOverlapEntry {
+    node_id: String,
+    label: String,
+    revision: i64,
+    method_a: String,
+    method_b: String,
+    links_method_a: usize,
+    links_method_b: usize,
+    earliest_date_a: Option<String>,
+    latest_date_a: Option<String>,
+    earliest_date_b: Option<String>,
+    latest_date_b: Option<String>,
+    temporal_overlap_days: Option<i64>,
+    date_completeness: &'static str,
+    shared_source_present: bool,
+    catalog_protocols_count: usize,
+    abstention_reason: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct MethodPairAggregateEntry {
+    method_a: String,
+    method_b: String,
+    elements_with_overlap: usize,
+    dated_elements: usize,
+    shared_source_elements: usize,
+    note: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct MultimethodCalibrationAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    calibration_policy: &'static str,
+    summary: MultimethodCalibrationSummary,
+    method_pair_overlaps: Vec<MethodPairOverlapEntry>,
+    by_method_pair: Vec<MethodPairAggregateEntry>,
+}
+
+fn parse_iso_date_days(observed_at: &str) -> Option<(String, i64)> {
+    let prefix = observed_at.get(..10)?;
+    let bytes = prefix.as_bytes();
+    if bytes.len() != 10 || bytes[4] != b'-' || bytes[7] != b'-' {
+        return None;
+    }
+    let year: i64 = prefix.get(0..4)?.parse().ok()?;
+    let month: u32 = prefix.get(5..7)?.parse().ok()?;
+    let day: u32 = prefix.get(8..10)?.parse().ok()?;
+    if !(1..=12).contains(&month) {
+        return None;
+    }
+    let is_leap = (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    let max_day = match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 => {
+            if is_leap {
+                29
+            } else {
+                28
+            }
+        }
+        _ => return None,
+    };
+    if day == 0 || day > max_day {
+        return None;
+    }
+    // Howard Hinnant's civil-from-days conversion (days since 1970-01-01).
+    let y = if month <= 2 { year - 1 } else { year };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = (y - era * 400) as u64;
+    let m = month as u64;
+    let d = day as u64;
+    let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    let days = era * 146_097 + doe as i64 - 719_468;
+    Some((prefix.to_string(), days))
+}
+
+fn date_window_gap_days(a_min: i64, a_max: i64, b_min: i64, b_max: i64) -> i64 {
+    if a_max < b_min {
+        b_min - a_max
+    } else if b_max < a_min {
+        a_min - b_max
+    } else {
+        0
+    }
+}
+
+#[derive(Serialize)]
 pub struct ProvenanceAudit {
     version: &'static str,
     schema: &'static str,
@@ -2448,6 +2557,199 @@ impl Store {
             by_macrodomain,
             by_scientific_class,
             investigable_gaps,
+        })
+    }
+
+    pub fn evidence_multimethod_calibration(
+        &self,
+    ) -> Result<MultimethodCalibrationAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let all_links = links(&self.conn, None)?;
+
+        #[derive(Default)]
+        struct MethodObsAcc {
+            links: usize,
+            sources: BTreeSet<String>,
+            earliest: Option<(String, i64)>,
+            latest: Option<(String, i64)>,
+        }
+
+        #[derive(Default)]
+        struct NodeObsAcc {
+            max_revision: i64,
+            methods: BTreeMap<String, MethodObsAcc>,
+        }
+
+        let mut observed_by_node: BTreeMap<String, NodeObsAcc> = BTreeMap::new();
+        for link in all_links {
+            if link.consent_version != profile.consent_version
+                || link.consent_accepted_at != profile.accepted_at
+            {
+                continue;
+            }
+            let node_entry = observed_by_node.entry(link.node_id).or_default();
+            if link.node_version > node_entry.max_revision {
+                node_entry.max_revision = link.node_version;
+            }
+            let method_entry = node_entry
+                .methods
+                .entry(link.observation.method)
+                .or_default();
+            method_entry.links += 1;
+            method_entry.sources.insert(link.observation.id);
+            if let Some((date_str, days)) = parse_iso_date_days(&link.observation.observed_at) {
+                match &method_entry.earliest {
+                    Some((_, current)) if days >= *current => {}
+                    _ => method_entry.earliest = Some((date_str.clone(), days)),
+                }
+                match &method_entry.latest {
+                    Some((_, current)) if days <= *current => {}
+                    _ => method_entry.latest = Some((date_str, days)),
+                }
+            }
+        }
+
+        let catalog = &*OPERATIONAL_CATALOG_INDEX;
+        let catalog_by_id: BTreeMap<&str, &CatalogActiveElement> = catalog
+            .active_elements
+            .iter()
+            .map(|el| (el.node_id.as_str(), el))
+            .collect();
+
+        let observed_elements = observed_by_node.len();
+        let mut multimethod_elements = 0usize;
+        let mut dated_method_pair_overlaps = 0usize;
+        let mut undated_method_pair_overlaps = 0usize;
+        let mut shared_source_pair_overlaps = 0usize;
+        let mut pairs_with_catalog_protocols = 0usize;
+        let mut pairs_without_catalog_protocols = 0usize;
+
+        let mut method_pair_overlaps = Vec::new();
+        let mut pair_agg: BTreeMap<(String, String), MethodPairAggregateEntry> = BTreeMap::new();
+
+        for (node_id, node_acc) in observed_by_node {
+            if node_acc.methods.len() < 2 {
+                continue;
+            }
+            multimethod_elements += 1;
+            let catalog_entry = catalog_by_id.get(node_id.as_str()).copied();
+            let label = catalog_entry
+                .map(|c| c.label.clone())
+                .unwrap_or_else(|| node_id.clone());
+            let revision = catalog_entry
+                .map(|c| c.revision)
+                .unwrap_or(node_acc.max_revision);
+            let catalog_protocols_count = catalog_entry.map_or(0, |c| c.catalog_protocol_count);
+
+            let method_list: Vec<(&String, &MethodObsAcc)> = node_acc.methods.iter().collect();
+            for i in 0..method_list.len() {
+                for j in (i + 1)..method_list.len() {
+                    let (method_a, acc_a) = method_list[i];
+                    let (method_b, acc_b) = method_list[j];
+
+                    let temporal_overlap_days = match (
+                        &acc_a.earliest,
+                        &acc_a.latest,
+                        &acc_b.earliest,
+                        &acc_b.latest,
+                    ) {
+                        (
+                            Some((_, a_min)),
+                            Some((_, a_max)),
+                            Some((_, b_min)),
+                            Some((_, b_max)),
+                        ) => Some(date_window_gap_days(*a_min, *a_max, *b_min, *b_max)),
+                        _ => None,
+                    };
+
+                    let date_completeness = if temporal_overlap_days.is_some() {
+                        dated_method_pair_overlaps += 1;
+                        "ambos_datados"
+                    } else {
+                        undated_method_pair_overlaps += 1;
+                        "data_ausente_em_um_ou_ambos"
+                    };
+
+                    let shared_source_present = !acc_a.sources.is_disjoint(&acc_b.sources);
+                    if shared_source_present {
+                        shared_source_pair_overlaps += 1;
+                    }
+                    if catalog_protocols_count > 0 {
+                        pairs_with_catalog_protocols += 1;
+                    } else {
+                        pairs_without_catalog_protocols += 1;
+                    }
+
+                    let agg_entry = pair_agg
+                        .entry((method_a.clone(), method_b.clone()))
+                        .or_insert_with(|| MethodPairAggregateEntry {
+                            method_a: method_a.clone(),
+                            method_b: method_b.clone(),
+                            elements_with_overlap: 0,
+                            dated_elements: 0,
+                            shared_source_elements: 0,
+                            note: "sobreposicao_descritiva_sem_coeficiente_de_confiabilidade",
+                        });
+                    agg_entry.elements_with_overlap += 1;
+                    if temporal_overlap_days.is_some() {
+                        agg_entry.dated_elements += 1;
+                    }
+                    if shared_source_present {
+                        agg_entry.shared_source_elements += 1;
+                    }
+
+                    method_pair_overlaps.push(MethodPairOverlapEntry {
+                        node_id: node_id.clone(),
+                        label: label.clone(),
+                        revision,
+                        method_a: method_a.clone(),
+                        method_b: method_b.clone(),
+                        links_method_a: acc_a.links,
+                        links_method_b: acc_b.links,
+                        earliest_date_a: acc_a.earliest.as_ref().map(|(d, _)| d.clone()),
+                        latest_date_a: acc_a.latest.as_ref().map(|(d, _)| d.clone()),
+                        earliest_date_b: acc_b.earliest.as_ref().map(|(d, _)| d.clone()),
+                        latest_date_b: acc_b.latest.as_ref().map(|(d, _)| d.clone()),
+                        temporal_overlap_days,
+                        date_completeness,
+                        shared_source_present,
+                        catalog_protocols_count,
+                        abstention_reason:
+                            "sem_modelo_de_calibracao_autorizado_para_registro_individual",
+                    });
+                }
+            }
+        }
+
+        let by_method_pair: Vec<MethodPairAggregateEntry> = pair_agg.into_values().collect();
+        let total_method_pair_overlaps = method_pair_overlaps.len();
+        let distinct_method_pairs = by_method_pair.len();
+
+        Ok(MultimethodCalibrationAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.multimethod-calibration/v1",
+            ontology_release: &ONTOLOGY["release"],
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            calibration_policy: "auditoria_descritiva_sem_estimativa_de_confiabilidade_ou_calibracao",
+            summary: MultimethodCalibrationSummary {
+                observed_elements,
+                multimethod_elements,
+                total_method_pair_overlaps,
+                distinct_method_pairs,
+                dated_method_pair_overlaps,
+                undated_method_pair_overlaps,
+                shared_source_pair_overlaps,
+                pairs_with_catalog_protocols,
+                pairs_without_catalog_protocols,
+                calibration_estimates_computed: 0,
+            },
+            method_pair_overlaps,
+            by_method_pair,
         })
     }
 }

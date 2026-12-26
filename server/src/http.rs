@@ -115,6 +115,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/operational-coverage",
             get(evidence_operational_coverage),
         )
+        .route(
+            "/personal/evidence/multimethod-calibration",
+            get(evidence_multimethod_calibration),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -372,6 +376,19 @@ async fn evidence_operational_coverage(
         Ok(Json(
             store
                 .evidence_operational_coverage()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_multimethod_calibration(
+    State(db): State<Database>,
+) -> Result<Json<evidence::MultimethodCalibrationAudit>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store
+                .evidence_multimethod_calibration()
                 .map_err(personal_error)?,
         ))
     })

@@ -4978,3 +4978,158 @@ test('auditoria HICO de cobertura operacional exige consentimento, exibe macrodo
   )
   expect(errors).toEqual([])
 })
+
+test('HICA: auditoria descritiva de calibração multimétodo, filtros, exportação JSON/CSV e 320px sem estouro', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()}`))
+
+  // Inicia em #atlas para evitar cancelamento de fetches de #analise no WebKit antes do consentimento
+  await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  const origin = new URL(page.url()).origin
+  const post = (path: string, data: unknown) =>
+    page.request.post(path, { headers: { Origin: origin }, data })
+
+  // Revoga consentimento antes de validar o bloqueio 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/multimethod-calibration')).status()).toBe(403)
+
+  // Concede consentimento pessoal ativo
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HICA calibração',
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Semeia evidências multimétodo sintéticas em 2 elementos (dpe + caderno + avaliacao_externa)
+  const dpeId = globalThis.crypto.randomUUID()
+  const entryId = globalThis.crypto.randomUUID()
+  const assessId = globalThis.crypto.randomUUID()
+
+  expect((await post('/api/dpe/import', {
+    id: dpeId,
+    channel: 'texto_colado',
+    context: 'estudo',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: {
+      kind: 'texto',
+      text: `Registro digital sintético HICA ${globalThis.crypto.randomUUID()}`,
+    },
+  })).status()).toBe(201)
+
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: `Registro narrativo sintético HICA ${globalThis.crypto.randomUUID()}`,
+  })).status()).toBe(200)
+
+  const assessRes = await post('/api/personal/assessments', {
+    id: assessId,
+    accepted: true,
+    consent_version: '1.0.0',
+    result: {
+      instrument: 'Instrumento sintético HICA E2E',
+      edition: 'teste',
+      measure: 'Contagem',
+      reported_value: 3.0,
+      unit: 'unidades',
+      assessed_on: '2026-12-10',
+      professional_reference: 'referência sintética HICA E2E',
+    },
+  })
+  expect(assessRes.status()).toBe(200)
+
+  for (const [nodeId, method, sourceId] of [
+    ['atus-episodio-categoria', 'dpe', dpeId],
+    ['atus-episodio-categoria', 'caderno', entryId],
+    ['atus-episodio-categoria', 'avaliacao_externa', assessId],
+    ['bem-estar-mental', 'dpe', dpeId],
+    ['bem-estar-mental', 'caderno', entryId],
+  ] as const) {
+    expect((await post('/api/personal/evidence', {
+      node_id: nodeId,
+      node_version: 1,
+      source_id: sourceId,
+      method,
+      direction: 'relacionada',
+      accepted: true,
+    })).status()).toBe(204)
+  }
+
+  // Valida contrato direto da API
+  const apiRes = await page.request.get('/api/personal/evidence/multimethod-calibration')
+  expect(apiRes.status()).toBe(200)
+  const apiData = await apiRes.json()
+  expect(apiData.schema).toBe('hirs-ultra.evidence.multimethod-calibration/v1')
+  expect(apiData.summary.observed_elements).toBe(2)
+  expect(apiData.summary.multimethod_elements).toBe(2)
+  expect(apiData.summary.total_method_pair_overlaps).toBe(4)
+  expect(apiData.summary.calibration_estimates_computed).toBe(0)
+
+  // Navega diretamente para #analise?secao=calibracao-multimetodo
+  await page.evaluate(() => { window.location.hash = '#analise?secao=calibracao-multimetodo' })
+  const section = page.locator('#calibracao-multimetodo')
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(section).toContainText('Auditoria estritamente descritiva: não calcula coeficientes de confiabilidade, concordância ou calibração sobre registros individuais.')
+  await expect(section.locator('svg[role="img"]')).toBeVisible()
+
+  // Contador vivo inicial
+  const counter = section.getByTestId('calibration-overlap-count')
+  await expect(counter).toContainText('Exibindo 4 de 4 sobreposições factuais por par de métodos.')
+
+  // Filtro por completude de datas (Ambos datados)
+  const datedBtn = section.getByRole('button', { name: 'Ambos datados', exact: true })
+  await datedBtn.click()
+  await expect(datedBtn).toHaveAttribute('aria-pressed', 'true')
+  await expect(counter).toContainText('Exibindo 4 de 4')
+
+  // Estado vazio acessível ao filtrar por origem compartilhada (nenhuma no seed E2E)
+  const sharedBtn = section.getByRole('button', { name: 'Com origem compartilhada', exact: true })
+  await sharedBtn.click()
+  await expect(sharedBtn).toHaveAttribute('aria-pressed', 'true')
+  await expect(counter).toContainText('Exibindo 0 de 4')
+  await expect(section).toContainText('Nenhuma sobreposição factual corresponde ao recorte selecionado.')
+
+  // Restauração condicional do recorte
+  await section.getByRole('button', { name: 'Restaurar recorte de calibração' }).click()
+  await expect(counter).toContainText('Exibindo 4 de 4')
+
+  // Exportação reproduzível JSON
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar calibração multimétodo (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-calibracao-multimetodo-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.multimethod-calibration/v1')
+  expect(exportedJson.summary.total_method_pair_overlaps).toBe(4)
+  expect(exportedJson.summary.calibration_estimates_computed).toBe(0)
+
+  // Exportação reproduzível CSV
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar calibração multimétodo (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-calibracao-multimetodo-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.multimethod-calibration/v1')
+  expect(csvText).toContain('# calibration_estimates_computed: 0')
+  expect(csvText).toContain('atus-episodio-categoria')
+
+  // Zero estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

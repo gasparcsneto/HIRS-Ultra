@@ -194,6 +194,57 @@ export interface OperationalCoverageAudit {
   by_scientific_class: ScientificClassOperationalCoverage[]
   investigable_gaps: OperationalGapEntry[]
 }
+export interface MultimethodCalibrationSummary {
+  observed_elements: number
+  multimethod_elements: number
+  total_method_pair_overlaps: number
+  distinct_method_pairs: number
+  dated_method_pair_overlaps: number
+  undated_method_pair_overlaps: number
+  shared_source_pair_overlaps: number
+  pairs_with_catalog_protocols: number
+  pairs_without_catalog_protocols: number
+  calibration_estimates_computed: number
+}
+export interface MethodPairOverlapEntry {
+  node_id: string
+  label: string
+  revision: number
+  method_a: string
+  method_b: string
+  links_method_a: number
+  links_method_b: number
+  earliest_date_a: string | null
+  latest_date_a: string | null
+  earliest_date_b: string | null
+  latest_date_b: string | null
+  temporal_overlap_days: number | null
+  date_completeness: 'ambos_datados' | 'data_ausente_em_um_ou_ambos' | string
+  shared_source_present: boolean
+  catalog_protocols_count: number
+  abstention_reason: string
+}
+export interface MethodPairAggregateEntry {
+  method_a: string
+  method_b: string
+  elements_with_overlap: number
+  dated_elements: number
+  shared_source_elements: number
+  note: string
+}
+export interface MultimethodCalibrationAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  consent_version: string
+  consent_accepted_at: string
+  inference: string
+  independence: string
+  calibration_policy: string
+  summary: MultimethodCalibrationSummary
+  method_pair_overlaps: MethodPairOverlapEntry[]
+  by_method_pair: MethodPairAggregateEntry[]
+}
 export interface ProvenanceAudit {
   version: string
   schema: string
