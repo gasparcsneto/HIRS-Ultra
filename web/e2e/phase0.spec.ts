@@ -3738,3 +3738,144 @@ test('visão geral distingue consulta em curso, indisponibilidade e ausência de
   await expect(empty).toBeVisible()
   await expect(recent.getByRole('status')).toHaveCount(0)
 })
+
+test('análise descritiva exibe gráficos SVG, filtros, proveniência e abstenção sem erros', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético análise', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  const dpeOne = '11111111-1111-4111-8111-111111111111'
+  const dpeTwo = '22222222-2222-4222-8222-222222222222'
+  const diaryOne = '33333333-3333-4333-8333-333333333333'
+  expect((await post('/api/dpe/import', {
+    id: dpeOne, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação digital sintética em contexto de estudo.' },
+  })).status()).toBe(201)
+  expect((await post('/api/dpe/import', {
+    id: dpeTwo, channel: 'texto_colado', context: 'trabalho', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação digital sintética em contexto de trabalho.' },
+  })).status()).toBe(201)
+  expect((await post('/api/personal/entries', {
+    id: diaryOne, activity_id: 'trajetoria', activity_version: '1.0.0',
+    context: 'estudo', narrative: 'Registro sintético de caderno com direção contrária declarada.',
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: dpeOne,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: diaryOne,
+    method: 'caderno', direction: 'contraria', accepted: true,
+  })).status()).toBe(204)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'verbal-serie', node_version: 1, source_id: dpeTwo,
+    method: 'dpe', direction: 'inconclusiva', accepted: true,
+  })).status()).toBe(204)
+
+  await page.goto('/')
+  await openPage(page, 'Análise')
+  await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Elementos com vínculos por método' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cobertura por macrodomínio do Atlas' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Situação declarada dos vínculos' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Contextos declarados' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Datas disponíveis das fontes' })).toBeVisible()
+
+  // Verifica gráficos SVG descritivos visíveis, proveniência explícita e abstenção de inferência conjunta.
+  expect(await page.locator('.analysis-view svg.coverage-chart').count()).toBeGreaterThanOrEqual(6)
+  expect(await page.locator('.analysis-view svg.temporal-span-svg').count()).toBe(2)
+  await expect(page.getByText('/api/personal/evidence/coverage')).toBeVisible()
+  await expect(page.getByText(/abstenção de inferência conjunta/i)).toBeVisible()
+  await expect(page.getByText(/não combinam métodos em escore/i)).toBeVisible()
+  await expect(page.getByText(/não sustentam diagnóstico/i)).toBeVisible()
+
+  // Verifica layout sem estouro horizontal no viewport padrão e em 320px.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
+  // Verifica interação dos filtros descritivos (vínculo contrário declarado e limpeza).
+  await page.getByLabel('Mostrar apenas elementos com vínculo contrário declarado').check()
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Limpar filtros' }).click()
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(2)
+
+  // Verifica filtros por método e contexto.
+  await page.getByRole('combobox', { name: 'Método' }).selectOption('caderno')
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Limpar filtros' }).click()
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(2)
+  await page.getByRole('combobox', { name: 'Contexto' }).selectOption('trabalho')
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(1)
+  await page.getByRole('button', { name: 'Limpar filtros' }).click()
+  await expect(page.locator('.analysis-view svg.temporal-span-svg')).toHaveCount(2)
+  expect(errors).toEqual([])
+})
+
+test('painel exibe estado vazio antes do plano e gráficos SVG descritivos com plano sintético configurado', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético painel', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Antes de configurar o plano (revision === 0), exibe estado vazio explícito sem gráficos de cobertura.
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'Gráficos descritivos do plano' })).toBeVisible()
+  await expect(page.getByText(/não representam escore/i)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cobertura por macrodomínio' })).toHaveCount(0)
+
+  // Configura um plano sintético (revision > 0) e vincula uma observação sintética.
+  const scope = 'rdoc-controle-cognitivo'
+  const { settings } = await (await request.get('/api/personal/hmaa')).json()
+  Object.assign(settings, {
+    level: 2, focus: scope, methods: ['observacao'], minutes: 40, effort: 6,
+    context: 'estudo', temporality: { mode: 'longitudinal', interval_days: 1 },
+  })
+  expect((await post('/api/personal/hmaa', { settings, revision: 0 })).status()).toBe(204)
+
+  const dpeSource = '44444444-4444-4444-8444-444444444444'
+  expect((await post('/api/dpe/import', {
+    id: dpeSource, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'Observação sintética para cobertura no painel.' },
+  })).status()).toBe(201)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta', node_version: 1, source_id: dpeSource,
+    method: 'dpe', direction: 'relacionada', accepted: true,
+  })).status()).toBe(204)
+
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Cobertura por macrodomínio' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Execução registrada' })).toBeVisible()
+  expect(await page.locator('.charts-row svg.coverage-chart').count()).toBeGreaterThanOrEqual(3)
+  await expect(page.getByText('Não representam escore, nível ou precisão psicométrica.')).toBeVisible()
+  await expect(page.getByText(/A precisão psicométrica permanece indeterminada./).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Abrir análise descritiva completa' })).toBeVisible()
+
+  // Verifica ausência de estouro horizontal no viewport atual e em 320px.
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

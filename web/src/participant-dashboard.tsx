@@ -7,11 +7,13 @@ type MacroScope = { id: string; label: string; links: number; covered: number; c
 
 // Barras descritivas: características com vínculos de evidência entre as características candidatas do macrodomínio.
 function CoverageChart({ macros }: { macros: MacroScope[] }) {
-  const rows = macros.filter((scope) => scope.candidate_nodes > 0)
+  const rows = macros
+    .filter((scope) => scope.candidate_nodes > 0)
+    .sort((a, b) => b.covered - a.covered || b.links - a.links || a.label.localeCompare(b.label, 'pt-BR'))
   if (rows.length === 0) return null
   return (
-    <figure className="chart-card">
-      <figcaption><h3>Cobertura por macrodomínio</h3></figcaption>
+    <figure className="chart-card" aria-labelledby="dashboard-coverage-chart-title">
+      <figcaption><h3 id="dashboard-coverage-chart-title">Cobertura por macrodomínio</h3></figcaption>
       <ul className="chart-bars">
         {rows.map((scope) => {
           const width = Math.min(scope.covered / scope.candidate_nodes, 1) * 100
@@ -19,7 +21,7 @@ function CoverageChart({ macros }: { macros: MacroScope[] }) {
             <a href={atlasHref(scope.id)}>{scope.label}</a>
             <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
-              <rect x="0" y="0" width={width} height="8" fill="var(--accent)" rx="1.5" opacity="0.85" />
+              <rect x="0" y="0" width={width} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
             </svg>
             <span className="chart-count">{scope.covered} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} {scope.links === 1 ? 'vínculo' : 'vínculos'}</span>
           </li>
@@ -38,19 +40,19 @@ function ExecutionChart({ snapshot }: { snapshot: Snapshot }) {
   ]
   const max = Math.max(...rows.map((row) => row.value), 1)
   return (
-    <figure className="chart-card">
-      <figcaption><h3>Execução registrada</h3></figcaption>
+    <figure className="chart-card" aria-labelledby="dashboard-execution-chart-title">
+      <figcaption><h3 id="dashboard-execution-chart-title">Execução registrada</h3></figcaption>
       <ul className="chart-bars">
         {rows.map((row) => <li key={row.id}>
           <span>{row.label}</span>
           <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
-            <rect x="0" y="0" width={(row.value / max) * 100} height="8" fill="var(--accent)" rx="1.5" opacity="0.85" />
+            <rect x="0" y="0" width={(row.value / max) * 100} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
           </svg>
           <span className="chart-count">{row.value}</span>
         </li>)}
       </ul>
-      <p className="muted small">{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados hoje. As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
+      <p className="muted small">{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados hoje · saldo {snapshot.budget.remaining_daily_minutes} min. As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
     </figure>
   )
 }
@@ -115,6 +117,14 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
       <CoverageChart macros={macros} />
       <ExecutionChart snapshot={snapshot} />
     </div>}
+    {snapshot && !configured && <section className="card panel dashboard-charts-empty" aria-labelledby="dashboard-charts-empty-title">
+      <h2 id="dashboard-charts-empty-title">Gráficos descritivos do plano</h2>
+      <p className="muted">Os gráficos de cobertura por macrodomínio e execução registrada aparecem após configurar a profundidade e o foco do seu plano de investigação. As contagens serão estritamente descritivas e não representam escore.</p>
+      <div className="dashboard-empty-actions">
+        <a className="text-link" href="#avaliacoes-modulares">Configurar plano em Avaliações modulares</a>
+        <a className="text-link" href="#analise">Abrir Análise descritiva</a>
+      </div>
+    </section>}
     {snapshot && <div className="participant-grid">
       <section className="card panel">
         <h2>{level?.name ?? 'Escolha a profundidade'}</h2>
@@ -153,12 +163,15 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
         {evidenceError && <p role="status">A consulta aos vínculos de evidência está indisponível.</p>}
         {!evidenceError && !evidence && <p role="status">Consultando vínculos no Atlas…</p>}
         {evidence && currentEvidence.length === 0 && <p>Ainda não há vínculos à revisão atual do Atlas.</p>}
-        {currentEvidence.length > 0 && <ul>{currentEvidence.slice(0, 5).map((row) => <li key={row.node_id}>
+        {currentEvidence.length > 0 && <>
+          <ul>{currentEvidence.slice(0, 5).map((row) => <li key={row.node_id}>
             <a href={atlasHref(row.node_id)}>{foundation.ontology.nodes.find((node) => node.id === row.node_id && node.version === row.revision)?.label ?? row.node_id}</a>
             {' · '}{row.methods.length === 1 ? observationDateOrigin(row.methods[0]) : 'Data mais recente entre as fontes'}
             {' '}<time dateTime={row.last_observed}>{row.last_observed.slice(0, 10).split('-').reverse().join('/')}</time>
             {row.contrary > 0 && ` · ${row.contrary} ${row.contrary === 1 ? 'vínculo contrário declarado' : 'vínculos contrários declarados'}`}
-          </li>)}</ul>}
+          </li>)}</ul>
+          <a className="text-link" href="#analise">Abrir análise descritiva completa</a>
+        </>}
       </section>
       {gaps.length > 0 && <section className="card panel">
         <h2>Lacunas de registro</h2>
