@@ -14,6 +14,205 @@ const canonicalMethods = ['dpe', 'caderno', 'avaliacao_externa', 'sessao'] as co
 const methodLabel = (method: string) => methodLabels[method] ?? method
 
 type DirectionFilter = 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
+type RevisionStatusFilter = 'todas' | 'vigente' | 'revisao_anterior' | 'no_ausente_no_catalogo'
+
+type ProvenanceVerificationResult =
+  | {
+      status: 'confirmed'
+      declaredHash: string
+      computedHash: string
+      schema: string
+      ontologyRelease: string
+    }
+  | {
+      status: 'mismatch'
+      declaredHash: string
+      computedHash: string
+      schema: string
+      ontologyRelease: string
+    }
+  | {
+      status: 'invalid'
+      message: string
+    }
+
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/i
+
+async function sha256HexUtf8(text: string): Promise<string> {
+  if (typeof crypto === 'undefined' || !crypto.subtle) {
+    throw new Error('Web Crypto (crypto.subtle) indisponível neste navegador.')
+  }
+  const bytes = new TextEncoder().encode(text)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+async function verifyProvenanceBundleJson(rawJson: string): Promise<ProvenanceVerificationResult> {
+  const trimmed = rawJson.trim()
+  if (!trimmed) {
+    return { status: 'invalid', message: 'Informe ou selecione um arquivo JSON de auditoria de proveniência.' }
+  }
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(trimmed)
+  } catch {
+    return { status: 'invalid', message: 'Conteúdo não é um JSON válido.' }
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { status: 'invalid', message: 'Objeto JSON raiz ausente ou inválido.' }
+  }
+  const doc = parsed as Record<string, unknown>
+  const isExportedBundle = doc.schema === 'hirs-ultra.analysis.provenance-audit/v1'
+  const isRawAudit = doc.schema === 'hirs-ultra.evidence.provenance-audit/v1'
+  if (!isExportedBundle && !isRawAudit) {
+    return {
+      status: 'invalid',
+      message: 'Esquema JSON não reconhecido. Esperado pacote HIPA (hirs-ultra.analysis.provenance-audit/v1 ou hirs-ultra.evidence.provenance-audit/v1).',
+    }
+  }
+  const meta = isExportedBundle
+    ? (doc.provenance && typeof doc.provenance === 'object' && !Array.isArray(doc.provenance)
+      ? doc.provenance as Record<string, unknown>
+      : null)
+    : doc
+  if (!meta) {
+    return { status: 'invalid', message: 'Metadados de proveniência ausentes no pacote JSON.' }
+  }
+  const version = isExportedBundle ? meta.audit_version : meta.version
+  const schema = isExportedBundle ? meta.audit_schema : meta.schema
+  const ontologyRelease = meta.ontology_release
+  const consentVersion = meta.consent_version
+  const consentAcceptedAt = meta.consent_accepted_at
+  const inference = meta.inference
+  const independence = meta.independence
+  const declaredHash = meta.canonical_sha256
+
+  if (
+    typeof version !== 'string'
+    || typeof schema !== 'string'
+    || ontologyRelease === undefined
+    || typeof consentVersion !== 'string'
+    || typeof consentAcceptedAt !== 'string'
+    || typeof inference !== 'string'
+    || typeof independence !== 'string'
+    || typeof declaredHash !== 'string'
+    || !SHA256_HEX_RE.test(declaredHash)
+  ) {
+    return { status: 'invalid', message: 'Campos obrigatórios de proveniência ou SHA-256 canônico ausentes ou malformados.' }
+  }
+
+  const s = doc.summary && typeof doc.summary === 'object' && !Array.isArray(doc.summary)
+    ? doc.summary as Record<string, unknown>
+    : null
+  const revList = Array.isArray(doc.revision_audit) ? doc.revision_audit : null
+  const sharedList = Array.isArray(doc.shared_sources) ? doc.shared_sources : null
+  const protoList = Array.isArray(doc.protocol_provenance) ? doc.protocol_provenance : null
+
+  if (!s || !revList || !sharedList || !protoList) {
+    return { status: 'invalid', message: 'Seções estruturais (summary, revision_audit, shared_sources, protocol_provenance) incompletas.' }
+  }
+
+  const summaryFields = [
+    'total_consented_links',
+    'active_revision_links',
+    'superseded_revision_links',
+    'missing_catalog_node_links',
+    'distinct_sources',
+    'exclusive_sources',
+    'shared_sources',
+    'links_in_shared_sources',
+    'links_with_protocol_version',
+    'links_matching_current_protocol',
+    'links_with_protocol_drift',
+    'links_missing_context',
+  ] as const
+  for (const field of summaryFields) {
+    if (typeof s[field] !== 'number' || !Number.isFinite(s[field])) {
+      return { status: 'invalid', message: `Campo numérico obrigatório ausente em summary: ${field}.` }
+    }
+  }
+
+  try {
+    const canonical = {
+      version,
+      schema,
+      ontology_release: ontologyRelease,
+      consent_version: consentVersion,
+      consent_accepted_at: consentAcceptedAt,
+      inference,
+      independence,
+      summary: {
+        total_consented_links: s.total_consented_links,
+        active_revision_links: s.active_revision_links,
+        superseded_revision_links: s.superseded_revision_links,
+        missing_catalog_node_links: s.missing_catalog_node_links,
+        distinct_sources: s.distinct_sources,
+        exclusive_sources: s.exclusive_sources,
+        shared_sources: s.shared_sources,
+        links_in_shared_sources: s.links_in_shared_sources,
+        links_with_protocol_version: s.links_with_protocol_version,
+        links_matching_current_protocol: s.links_matching_current_protocol,
+        links_with_protocol_drift: s.links_with_protocol_drift,
+        links_missing_context: s.links_missing_context,
+      },
+      revision_audit: revList.map((item) => {
+        const r = item as Record<string, unknown>
+        return {
+          node_id: r.node_id,
+          linked_revision: r.linked_revision,
+          current_revision: r.current_revision,
+          status: r.status,
+          link_count: r.link_count,
+          methods: r.methods,
+          first_observed: r.first_observed,
+          last_observed: r.last_observed,
+        }
+      }),
+      shared_sources: sharedList.map((item) => {
+        const src = item as Record<string, unknown>
+        return {
+          method: src.method,
+          source_id: src.source_id,
+          result_kind: src.result_kind,
+          observed_at: src.observed_at,
+          context: src.context,
+          link_count: src.link_count,
+          distinct_nodes: src.distinct_nodes,
+          node_ids: src.node_ids,
+          directions: src.directions,
+          note: src.note,
+        }
+      }),
+      protocol_provenance: protoList.map((item) => {
+        const p = item as Record<string, unknown>
+        return {
+          activity_id: p.activity_id,
+          recorded_activity_version: p.recorded_activity_version,
+          recorded_guide_version: p.recorded_guide_version,
+          current_activity_version: p.current_activity_version,
+          current_guide_version: p.current_guide_version,
+          status: p.status,
+          link_count: p.link_count,
+          node_ids: p.node_ids,
+        }
+      }),
+    }
+    const computedHash = await sha256HexUtf8(JSON.stringify(canonical))
+    const normalizedDeclared = declaredHash.toLowerCase()
+    return {
+      status: computedHash === normalizedDeclared ? 'confirmed' : 'mismatch',
+      declaredHash: normalizedDeclared,
+      computedHash,
+      schema: String(doc.schema),
+      ontologyRelease: String(ontologyRelease),
+    }
+  } catch (err) {
+    return {
+      status: 'invalid',
+      message: err instanceof Error ? err.message : 'Falha ao calcular SHA-256 local.',
+    }
+  }
+}
 
 const directionLabels: Record<Exclude<DirectionFilter, 'todos'>, string> = {
   relacionada: 'Vínculos relacionados (sem discordância declarada)',
@@ -238,6 +437,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [provenanceAudit, setProvenanceAudit] = useState<ProvenanceAudit>()
   const [provenanceExportStatus, setProvenanceExportStatus] = useState('')
   const [hashCopyStatus, setHashCopyStatus] = useState('')
+  const [revisionStatusFilter, setRevisionStatusFilter] = useState<RevisionStatusFilter>('todas')
+  const [onlySharedSourceElements, setOnlySharedSourceElements] = useState(false)
+  const [verifierInput, setVerifierInput] = useState('')
+  const [verifierFileName, setVerifierFileName] = useState('')
+  const [verifierResult, setVerifierResult] = useState<ProvenanceVerificationResult | null>(null)
+  const [verifierBusy, setVerifierBusy] = useState(false)
   const [error, setError] = useState('')
   const [methodFilter, setMethodFilter] = useState(initialFilters.methodFilter)
   const [macroFilter, setMacroFilter] = useState(initialFilters.macroFilter)
@@ -1015,6 +1220,28 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       setHashCopyStatus('SHA-256 canônico copiado para a área de transferência.')
     } catch {
       setHashCopyStatus('Não foi possível copiar automaticamente; selecione o SHA-256 exibido.')
+    }
+  }
+
+  const runLocalIntegrityCheck = async (rawJson: string) => {
+    setVerifierBusy(true)
+    try {
+      const result = await verifyProvenanceBundleJson(rawJson)
+      setVerifierResult(result)
+    } finally {
+      setVerifierBusy(false)
+    }
+  }
+
+  const handleVerifierFileChange = async (file: File | null) => {
+    if (!file) return
+    setVerifierFileName(file.name)
+    try {
+      const text = await file.text()
+      setVerifierInput(text)
+      await runLocalIntegrityCheck(text)
+    } catch {
+      setVerifierResult({ status: 'invalid', message: 'Não foi possível ler o arquivo JSON selecionado.' })
     }
   }
 
@@ -1965,6 +2192,19 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             const sortedShared = [...provenanceAudit.shared_sources].sort((a, b) =>
               a.method.localeCompare(b.method, 'pt-BR') || a.source_id.localeCompare(b.source_id, 'pt-BR'),
             )
+            const sharedSourceNodeIds = new Set(sortedShared.flatMap((entry) => entry.node_ids))
+            const revisionCounts = {
+              todas: sortedRevisions.length,
+              vigente: sortedRevisions.filter((r) => r.status === 'vigente').length,
+              revisao_anterior: sortedRevisions.filter((r) => r.status === 'revisao_anterior').length,
+              no_ausente_no_catalogo: sortedRevisions.filter((r) => r.status === 'no_ausente_no_catalogo').length,
+              shared: sortedRevisions.filter((r) => sharedSourceNodeIds.has(r.node_id)).length,
+            }
+            const filteredRevisions = sortedRevisions.filter((entry) => {
+              if (revisionStatusFilter !== 'todas' && entry.status !== revisionStatusFilter) return false
+              if (onlySharedSourceElements && !sharedSourceNodeIds.has(entry.node_id)) return false
+              return true
+            })
             const sortedProtocols = [...provenanceAudit.protocol_provenance].sort((a, b) =>
               a.activity_id.localeCompare(b.activity_id, 'pt-BR'),
             )
@@ -2112,42 +2352,94 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   {sortedRevisions.length === 0 ? (
                     <p className="muted small">Nenhum vínculo registrado sob o consentimento ativo.</p>
                   ) : (
-                    <div className="matrix-scroll" role="region" aria-label="Tabela de auditoria de revisões ontológicas" tabIndex={0}>
-                      <table className="provenance-table">
-                        <thead>
-                          <tr>
-                            <th scope="col">Elemento (ordem alfabética)</th>
-                            <th scope="col">Revisão vinculada</th>
-                            <th scope="col">Revisão atual</th>
-                            <th scope="col">Situação</th>
-                            <th scope="col">Vínculos</th>
-                            <th scope="col">Métodos</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {sortedRevisions.map((entry) => {
-                            const nodeLabel = nodeLabels.get(`${entry.node_id}:${entry.linked_revision}`) ?? entry.node_id
-                            return (
-                              <tr key={`${entry.node_id}:${entry.linked_revision}`}>
-                                <td>
-                                  <a href={atlasHref(entry.node_id)}>{nodeLabel}</a>
-                                  <div className="muted small"><code>{entry.node_id}</code></div>
-                                </td>
-                                <td>v{entry.linked_revision}</td>
-                                <td>{entry.current_revision !== null ? `v${entry.current_revision}` : 'Indisponível'}</td>
-                                <td>
-                                  <span className={`provenance-status-badge ${entry.status === 'vigente' ? 'active' : 'warning'}`}>
-                                    {REVISION_STATUS_LABELS[entry.status] ?? entry.status}
-                                  </span>
-                                </td>
-                                <td>{entry.link_count}</td>
-                                <td>{entry.methods.map(methodLabel).join(', ')}</td>
+                    <>
+                      <div className="provenance-filter-bar" role="group" aria-label="Filtrar revisões ontológicas por situação">
+                        {([
+                          ['todas', 'Todas', revisionCounts.todas],
+                          ['vigente', 'Vigentes', revisionCounts.vigente],
+                          ['revisao_anterior', 'Revisão anterior', revisionCounts.revisao_anterior],
+                          ['no_ausente_no_catalogo', 'Ausente no catálogo', revisionCounts.no_ausente_no_catalogo],
+                        ] as const).map(([value, label, count]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            className={`provenance-filter-chip${revisionStatusFilter === value ? ' active' : ''}`}
+                            aria-pressed={revisionStatusFilter === value}
+                            onClick={() => setRevisionStatusFilter(value)}
+                          >
+                            {label} ({count})
+                          </button>
+                        ))}
+                        <button
+                          type="button"
+                          className={`provenance-filter-chip${onlySharedSourceElements ? ' active' : ''}`}
+                          aria-pressed={onlySharedSourceElements}
+                          onClick={() => setOnlySharedSourceElements((prev) => !prev)}
+                        >
+                          Apenas elementos em fontes compartilhadas ({revisionCounts.shared})
+                        </button>
+                      </div>
+                      <p className="muted small" role="status" data-testid="provenance-revision-count">
+                        Exibindo {filteredRevisions.length} de {sortedRevisions.length} {sortedRevisions.length === 1 ? 'registro de revisão ontológica' : 'registros de revisão ontológica'}
+                        {onlySharedSourceElements ? ' vinculados a fontes com origem comum (não independentes).' : '.'}
+                      </p>
+                      {filteredRevisions.length === 0 ? (
+                        <div className="provenance-empty-filter">
+                          <p className="muted small">Nenhum registro de revisão corresponde aos filtros selecionados.</p>
+                          <button
+                            type="button"
+                            className="button secondary"
+                            onClick={() => {
+                              setRevisionStatusFilter('todas')
+                              setOnlySharedSourceElements(false)
+                            }}
+                          >
+                            Limpar filtros de revisão
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="matrix-scroll" role="region" aria-label="Tabela de auditoria de revisões ontológicas" tabIndex={0}>
+                          <table className="provenance-table">
+                            <thead>
+                              <tr>
+                                <th scope="col">Elemento (ordem alfabética)</th>
+                                <th scope="col">Revisão vinculada</th>
+                                <th scope="col">Revisão atual</th>
+                                <th scope="col">Situação</th>
+                                <th scope="col">Vínculos</th>
+                                <th scope="col">Métodos</th>
                               </tr>
-                            )
-                          })}
-                        </tbody>
-                      </table>
-                    </div>
+                            </thead>
+                            <tbody>
+                              {filteredRevisions.map((entry) => {
+                                const nodeLabel = nodeLabels.get(`${entry.node_id}:${entry.linked_revision}`) ?? entry.node_id
+                                const isSharedNode = sharedSourceNodeIds.has(entry.node_id)
+                                return (
+                                  <tr key={`${entry.node_id}:${entry.linked_revision}`}>
+                                    <td>
+                                      <a href={atlasHref(entry.node_id)}>{nodeLabel}</a>
+                                      <div className="muted small">
+                                        <code>{entry.node_id}</code>
+                                        {isSharedNode ? ' · origem comum' : ''}
+                                      </div>
+                                    </td>
+                                    <td>v{entry.linked_revision}</td>
+                                    <td>{entry.current_revision !== null ? `v${entry.current_revision}` : 'Indisponível'}</td>
+                                    <td>
+                                      <span className={`provenance-status-badge ${entry.status === 'vigente' ? 'active' : 'warning'}`}>
+                                        {REVISION_STATUS_LABELS[entry.status] ?? entry.status}
+                                      </span>
+                                    </td>
+                                    <td>{entry.link_count}</td>
+                                    <td>{entry.methods.map(methodLabel).join(', ')}</td>
+                                  </tr>
+                                )
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </>
                   )}
                 </div>
 
@@ -2198,6 +2490,115 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   </button>
                 </div>
                 {provenanceExportStatus && <p className="muted small" role="status">{provenanceExportStatus}</p>}
+
+                <details className="provenance-verifier">
+                  <summary>Verificação local de integridade (SHA-256)</summary>
+                  <div className="provenance-verifier-body">
+                    <p className="muted small">
+                      Recalcula o SHA-256 localmente no navegador (<code>crypto.subtle.digest</code>) sobre a estrutura canônica do pacote JSON exportado para conferir integridade e reprodutibilidade determinística. Esta verificação não representa escore, precisão psicométrica nem inferência.
+                    </p>
+                    <label className="provenance-verifier-file">
+                      <span>Selecionar arquivo JSON exportado</span>
+                      <input
+                        type="file"
+                        accept=".json,application/json"
+                        aria-label="Selecionar arquivo JSON de auditoria de proveniência"
+                        onChange={(event) => {
+                          const file = event.target.files?.[0] ?? null
+                          void handleVerifierFileChange(file)
+                        }}
+                      />
+                    </label>
+                    {verifierFileName && (
+                      <p className="muted small">Arquivo carregado: <code>{verifierFileName}</code></p>
+                    )}
+                    <label className="provenance-verifier-text">
+                      <span>Ou cole o conteúdo JSON do pacote exportado</span>
+                      <textarea
+                        rows={5}
+                        value={verifierInput}
+                        onChange={(event) => setVerifierInput(event.target.value)}
+                        placeholder='{"schema":"hirs-ultra.analysis.provenance-audit/v1",...}'
+                        spellCheck={false}
+                      />
+                    </label>
+                    <div className="provenance-verifier-actions">
+                      <button
+                        type="button"
+                        className="button secondary"
+                        disabled={verifierBusy}
+                        onClick={() => void runLocalIntegrityCheck(verifierInput)}
+                      >
+                        {verifierBusy ? 'Verificando…' : 'Verificar integridade local'}
+                      </button>
+                      <button
+                        type="button"
+                        className="button secondary"
+                        disabled={verifierBusy && !verifierInput && !verifierResult}
+                        onClick={() => {
+                          setVerifierInput('')
+                          setVerifierFileName('')
+                          setVerifierResult(null)
+                        }}
+                      >
+                        Limpar
+                      </button>
+                    </div>
+                    {verifierResult && verifierResult.status === 'confirmed' && (
+                      <div
+                        className="provenance-verifier-result confirmed"
+                        role="status"
+                        data-testid="provenance-verifier-result"
+                      >
+                        <strong>Integridade confirmada</strong>
+                        <p className="small">
+                          O SHA-256 calculado localmente coincide exatamente com o <code>canonical_sha256</code> declarado no pacote ({verifierResult.schema}, ontologia {verifierResult.ontologyRelease}).
+                        </p>
+                        <p className="small">
+                          <strong>SHA-256 verificado:</strong> <code className="provenance-hash-value">{verifierResult.computedHash}</code>
+                        </p>
+                        <p className="muted small">
+                          Confirma apenas a integridade estrutural e a reprodutibilidade determinística do inventário exportado; não é escore psicométrico, medida de precisão, independência nem inferência.
+                        </p>
+                      </div>
+                    )}
+                    {verifierResult && verifierResult.status === 'mismatch' && (
+                      <div
+                        className="provenance-verifier-result divergent"
+                        role="alert"
+                        data-testid="provenance-verifier-result"
+                      >
+                        <strong>Divergência de integridade detectada</strong>
+                        <p className="small">
+                          O SHA-256 recalculado localmente difere do <code>canonical_sha256</code> declarado no pacote. O conteúdo estrutural do JSON foi alterado ou não corresponde ao inventário canônico original.
+                        </p>
+                        <p className="small">
+                          <strong>Declarado:</strong> <code className="provenance-hash-value">{verifierResult.declaredHash}</code>
+                        </p>
+                        <p className="small">
+                          <strong>Calculado localmente:</strong> <code className="provenance-hash-value">{verifierResult.computedHash}</code>
+                        </p>
+                        <p className="muted small">
+                          Verificação estritamente estrutural de integridade; não representa avaliação psicométrica nem inferência.
+                        </p>
+                      </div>
+                    )}
+                    {verifierResult && verifierResult.status === 'invalid' && (
+                      <div
+                        className="provenance-verifier-result divergent"
+                        role="alert"
+                        data-testid="provenance-verifier-result"
+                      >
+                        <strong>Divergência de integridade detectada: formato inválido</strong>
+                        <p className="small">{verifierResult.message}</p>
+                        <p className="muted small">
+                          Verificação estritamente estrutural de integridade; não representa avaliação psicométrica nem inferência.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </details>
+
                 <p id="provenance-audit-note" className="muted small">{PROVENANCE_ABSTENTION_NOTE}</p>
               </section>
             )

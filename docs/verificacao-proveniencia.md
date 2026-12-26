@@ -68,3 +68,38 @@ nota integral de abstenção científica.
    `/api/personal/evidence/provenance-audit`, a estabilidade do
    `canonical_sha256`, a detecção de origem comum, as tabelas de revisão, os
    downloads JSON/CSV e a ausência de estouro horizontal e erros de console.
+
+## Bloco 2: Atalho em `#privacidade`, filtros descritivos e verificação local de SHA-256
+
+### Atalho direto em `#privacidade`
+
+- Quando há consentimento ativo (perfil pessoal local ou consentimento do laboratório), a visão `#privacidade` exibe o atalho acessível **"Abrir auditoria de proveniência na Análise"** apontando para `#analise?secao=auditoria-proveniencia`.
+- Ao navegar para `#analise?secao=auditoria-proveniencia`, a interface rola e move o foco para `#auditoria-proveniencia`.
+
+### Estrutura canônica coberta por `canonical_sha256`
+
+O hash `canonical_sha256` é calculado em Rust (`server/src/storage/evidence.rs`, função `sha256_hex`) sobre a serialização JSON compacta UTF-8 (`serde_json::to_vec`) da estrutura `CanonicalPayload` na seguinte ordem exata de campos:
+
+1. `version`
+2. `schema`
+3. `ontology_release`
+4. `consent_version`
+5. `consent_accepted_at`
+6. `inference`
+7. `independence`
+8. `summary` (`total_consented_links`, `active_revision_links`, `superseded_revision_links`, `missing_catalog_node_links`, `distinct_sources`, `exclusive_sources`, `shared_sources`, `links_in_shared_sources`, `links_with_protocol_version`, `links_matching_current_protocol`, `links_with_protocol_drift`, `links_missing_context`)
+9. `revision_audit` (cada item: `node_id`, `linked_revision`, `current_revision`, `status`, `link_count`, `methods`, `first_observed`, `last_observed`; campos de apresentação como `label` adicionados na exportação ficam fora do hash canônico)
+10. `shared_sources` (cada item: `method`, `source_id`, `result_kind`, `observed_at`, `context`, `link_count`, `distinct_nodes`, `node_ids`, `directions`, `note`; campos de apresentação como `node_labels` ficam fora do hash canônico)
+11. `protocol_provenance` (cada item: `activity_id`, `recorded_activity_version`, `recorded_guide_version`, `current_activity_version`, `current_guide_version`, `status`, `link_count`, `node_ids`)
+
+### Verificação local de integridade no navegador
+
+- A subseção retrátil **Verificação local de integridade (SHA-256)** dentro de `#auditoria-proveniencia` aceita arquivo `.json` exportado (via `<input type="file">`, com verificação automática ao carregar) ou colagem direta do texto JSON.
+- O navegador reconstrói a estrutura `CanonicalPayload` na ordem exata acima e calcula o SHA-256 localmente via `crypto.subtle.digest('SHA-256', ...)`, sem tráfego de rede adicional.
+- **Integridade confirmada** (`role="status"`): exibida quando o hash recalculado coincide exatamente com `canonical_sha256`.
+- **Divergência de integridade detectada** (`role="alert"`): exibida quando há diferença entre o hash declarado e o calculado localmente ou quando o JSON é inválido/incompleto.
+- **Abstenção científica explícita:** a verificação comprova apenas integridade estrutural e reprodutibilidade determinística do inventário exportado — não representa escore, precisão psicométrica, independência entre observações nem inferência.
+
+### Filtros descritivos na tabela de revisões ontológicas
+
+- Controles acessíveis (`>= 44px`) permitem filtrar a tabela *Auditoria de revisões ontológicas* por situação (**Todas**, **Vigentes**, **Revisão anterior**, **Ausente no catálogo**) e alternar **Apenas elementos em fontes compartilhadas** (`origem_comum_nao_independente`), mantendo ordenação alfabética estrita e contagem descritiva clara.

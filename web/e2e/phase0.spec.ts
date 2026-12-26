@@ -4536,7 +4536,7 @@ test('HIPA: auditoria de proveniência expõe SHA-256 canônico, origem comum n�
     })).status()).toBe(204)
   }
   expect((await post('/api/personal/evidence', {
-    node_id: 'rdoc-agencia',
+    node_id: 'rdoc-inibicao-resposta',
     node_version: 1,
     source_id: exclusiveDiary,
     method: 'caderno',
@@ -4557,12 +4557,17 @@ test('HIPA: auditoria de proveniência expõe SHA-256 canônico, origem comum n�
   expect(auditJson1.independence).toBe('nao_estabelecida_pela_proveniencia')
   expect(auditJson1.summary.shared_sources).toBe(1)
 
-  // Navega diretamente para a seção #auditoria-proveniencia via URL
-  await page.goto('/#analise?secao=auditoria-proveniencia')
+  // Valida atalho de #privacidade para #analise?secao=auditoria-proveniencia com foco na seção
+  await page.goto('/#privacidade')
+  const privacyShortcut = page.getByRole('link', { name: 'Abrir auditoria de proveniência na Análise' })
+  await expect(privacyShortcut).toBeVisible()
+  await privacyShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=auditoria-proveniencia/)
   await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
 
   const section = page.locator('#auditoria-proveniencia')
   await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
   await expect(section.getByTestId('provenance-canonical-sha256')).toHaveText(auditJson1.canonical_sha256)
   await expect(section).toContainText('Origem comum (não independente)')
   await expect(section).toContainText(sharedDpe)
@@ -4596,6 +4601,38 @@ test('HIPA: auditoria de proveniência expõe SHA-256 canônico, origem comum n�
   expect(csvText).toContain(`canonical_sha256=${auditJson1.canonical_sha256}`)
   expect(csvText).toContain('origem_comum_nao_independente')
   expect(csvText).toContain('abstencao_sem_modelo_de_medicao_autorizado')
+
+  // Valida filtros descritivos na tabela de revisões ontológicas
+  const revisionCount = section.getByTestId('provenance-revision-count')
+  await expect(revisionCount).toContainText('Exibindo 3 de 3')
+  await section.getByRole('button', { name: /Apenas elementos em fontes compartilhadas \(2\)/ }).click()
+  await expect(revisionCount).toContainText('Exibindo 2 de 3')
+  await section.getByRole('button', { name: /Revisão anterior \(0\)/ }).click()
+  await expect(revisionCount).toContainText('Exibindo 0 de 3')
+  await section.getByRole('button', { name: 'Limpar filtros de revisão' }).click()
+  await expect(revisionCount).toContainText('Exibindo 3 de 3')
+  await section.getByRole('button', { name: /Vigentes \(3\)/ }).click()
+  await expect(revisionCount).toContainText('Exibindo 3 de 3')
+  await section.getByRole('button', { name: /Todas \(3\)/ }).click()
+
+  // Valida verificador local de integridade SHA-256 (arquivo exportado válido e pacote adulterado)
+  const verifier = section.locator('details.provenance-verifier')
+  await verifier.locator('summary').click()
+  await verifier.locator('input[type="file"]').setInputFiles({
+    name: jsonDownload.suggestedFilename(),
+    mimeType: 'application/json',
+    buffer: Buffer.from(jsonText, 'utf8'),
+  })
+  const verifierResult = section.getByTestId('provenance-verifier-result')
+  await expect(verifierResult).toContainText('Integridade confirmada')
+  await expect(verifierResult).toContainText(auditJson1.canonical_sha256)
+
+  // Altera um campo do JSON exportado e revalida detecção segura de divergência
+  const tamperedBundle = JSON.parse(jsonText)
+  tamperedBundle.summary.total_consented_links += 1
+  await verifier.locator('textarea').fill(JSON.stringify(tamperedBundle, null, 2))
+  await verifier.getByRole('button', { name: 'Verificar integridade local' }).click()
+  await expect(verifierResult).toContainText('Divergência de integridade detectada')
 
   // Zero estouro horizontal em 320x740 e zero erros
   await page.setViewportSize({ width: 320, height: 740 })

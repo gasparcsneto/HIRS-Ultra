@@ -1,4 +1,4 @@
-import { atlasHref, EvidenceIntegration, normalizeAtlasSearch } from './evidence-integration'
+import { analysisHref, atlasHref, EvidenceIntegration, normalizeAtlasSearch } from './evidence-integration'
 import { ModularAssessment, ProtocolLibrary } from './assessment'
 import { ParticipantDashboard } from './participant-dashboard'
 import { AdvancedAnalysis } from './analysis'
@@ -471,9 +471,30 @@ function Academy({ foundation }: { foundation: Foundation }) {
 function Privacy({ session, busy, updateConsent, eraseData }: {
   session: Session; busy: boolean; updateConsent: (accepted: boolean) => void; eraseData: () => void
 }) {
+  const [personalActive, setPersonalActive] = useState(false)
+
+  useEffect(() => {
+    let active = true
+    void api<{ profile: { active: boolean } | null }>('/personal')
+      .then((data) => {
+        if (active) setPersonalActive(Boolean(data.profile?.active))
+      })
+      .catch(() => {
+        if (active) setPersonalActive(false)
+      })
+    return () => { active = false }
+  }, [session.consent_active])
+
   return (
     <>
       <Heading title="Privacidade">Gerencie a demonstração sintética e as observações locais autorizadas.</Heading>
+      {(personalActive || session.consent_active) && (
+        <p className="analysis-shortcut">
+          <a className="text-link" href={analysisHref({ secao: 'auditoria-proveniencia' })}>
+            Abrir auditoria de proveniência na Análise
+          </a>
+        </p>
+      )}
       <section className="card panel">
         <h2>Consentimento</h2>
         <p>{session.consent_active ? 'Consentimento ativo. Revogue para impedir novas coletas.' : 'Sem consentimento ativo.'}</p>
