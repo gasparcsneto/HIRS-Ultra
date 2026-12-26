@@ -461,6 +461,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [multimethodCalibration, setMultimethodCalibration] = useState<MultimethodCalibrationAudit>()
   const [calibrationDateFilter, setCalibrationDateFilter] = useState<CalibrationDateCompletenessFilter>('todas')
   const [calibrationSharedFilter, setCalibrationSharedFilter] = useState<CalibrationSharedSourceFilter>('todas')
+  const [calibrationPairFilter, setCalibrationPairFilter] = useState<string>('todos')
+  const [calibrationOverlapQuery, setCalibrationOverlapQuery] = useState<string>('')
   const [calibrationExportStatus, setCalibrationExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
@@ -3758,14 +3760,32 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           })()}
 
           {multimethodCalibration && (() => {
+            const normalizedCalibrationQuery = calibrationOverlapQuery.trim().toLocaleLowerCase('pt-BR')
+            const sortedCalibrationPairs = [...multimethodCalibration.by_method_pair].sort((a, b) =>
+              `${a.method_a}|${a.method_b}`.localeCompare(`${b.method_a}|${b.method_b}`),
+            )
             const filteredCalibrationOverlaps = multimethodCalibration.method_pair_overlaps.filter((entry) => {
               if (calibrationDateFilter !== 'todas' && entry.date_completeness !== calibrationDateFilter) return false
               if (calibrationSharedFilter === 'com_origem_compartilhada' && !entry.shared_source_present) return false
               if (calibrationSharedFilter === 'sem_origem_compartilhada' && entry.shared_source_present) return false
+              if (calibrationPairFilter !== 'todos' && `${entry.method_a}|${entry.method_b}` !== calibrationPairFilter) return false
+              if (normalizedCalibrationQuery !== '') {
+                const haystack = `${entry.node_id} ${entry.label}`.toLocaleLowerCase('pt-BR')
+                if (!haystack.includes(normalizedCalibrationQuery)) return false
+              }
               return true
             })
             const hasActiveCalibrationFilters =
-              calibrationDateFilter !== 'todas' || calibrationSharedFilter !== 'todas'
+              calibrationDateFilter !== 'todas' ||
+              calibrationSharedFilter !== 'todas' ||
+              calibrationPairFilter !== 'todos' ||
+              calibrationOverlapQuery.trim() !== ''
+            const resetCalibrationFilters = () => {
+              setCalibrationDateFilter('todas')
+              setCalibrationSharedFilter('todas')
+              setCalibrationPairFilter('todos')
+              setCalibrationOverlapQuery('')
+            }
             const maxPairElements = Math.max(
               1,
               ...multimethodCalibration.by_method_pair.map((pair) => pair.elements_with_overlap),
@@ -3974,21 +3994,55 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </button>
                     </div>
 
+                    <div className="readiness-filter-group readiness-blocker-filter">
+                      <label htmlFor="calibration-pair-filter" className="readiness-filter-label">
+                        Par observado
+                      </label>
+                      <select
+                        id="calibration-pair-filter"
+                        className="readiness-filter-select"
+                        value={calibrationPairFilter}
+                        onChange={(e) => setCalibrationPairFilter(e.target.value)}
+                      >
+                        <option value="todos">Todos os pares de métodos</option>
+                        {sortedCalibrationPairs.map((pair) => {
+                          const pairValue = `${pair.method_a}|${pair.method_b}`
+                          return (
+                            <option key={pairValue} value={pairValue}>
+                              {methodLabel(pair.method_a)} × {methodLabel(pair.method_b)} ({pair.method_a} × {pair.method_b})
+                            </option>
+                          )
+                        })}
+                      </select>
+                    </div>
+
+                    <div className="readiness-filter-group readiness-blocker-filter">
+                      <label htmlFor="calibration-overlap-search" className="readiness-filter-label">
+                        Buscar sobreposição por identificador ou rótulo
+                      </label>
+                      <input
+                        id="calibration-overlap-search"
+                        data-testid="calibration-overlap-search"
+                        type="search"
+                        className="operational-filter-input"
+                        placeholder="Ex.: bem-estar ou identificador"
+                        value={calibrationOverlapQuery}
+                        onChange={(e) => setCalibrationOverlapQuery(e.target.value)}
+                      />
+                    </div>
+
                     {hasActiveCalibrationFilters && (
                       <button
                         type="button"
                         className="button secondary"
-                        onClick={() => {
-                          setCalibrationDateFilter('todas')
-                          setCalibrationSharedFilter('todas')
-                        }}
+                        onClick={resetCalibrationFilters}
                       >
                         Restaurar recorte de calibração
                       </button>
                     )}
                   </div>
 
-                  <p className="muted small" data-testid="calibration-overlap-count" role="status">
+                  <p className="muted small" data-testid="calibration-overlap-count" role="status" aria-live="polite">
                     Exibindo {filteredCalibrationOverlaps.length} de {multimethodCalibration.method_pair_overlaps.length} sobreposições factuais por par de métodos.
                   </p>
 

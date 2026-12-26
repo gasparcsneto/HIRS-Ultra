@@ -5099,6 +5099,41 @@ test('HICA: auditoria descritiva de calibração multimétodo, filtros, exporta�
   await section.getByRole('button', { name: 'Restaurar recorte de calibração' }).click()
   await expect(counter).toContainText('Exibindo 4 de 4')
 
+  // Filtro alfabético por par de métodos (#calibration-pair-filter)
+  const pairSelect = section.locator('#calibration-pair-filter')
+  await pairSelect.selectOption('avaliacao_externa|caderno')
+  await expect(counter).toContainText('Exibindo 1 de 4')
+  await pairSelect.selectOption('caderno|dpe')
+  await expect(counter).toContainText('Exibindo 2 de 4')
+
+  // Busca textual por identificador ou rótulo (calibration-overlap-search)
+  const searchInput = section.getByTestId('calibration-overlap-search')
+  await searchInput.fill('bem-estar')
+  await expect(counter).toContainText('Exibindo 1 de 4')
+  await expect(section).toContainText('bem-estar-mental')
+
+  // Estado vazio acessível com busca sem correspondência
+  await searchInput.fill('inexistente-hica-xyz')
+  await expect(counter).toContainText('Exibindo 0 de 4')
+  await expect(section).toContainText('Nenhuma sobreposição factual corresponde ao recorte selecionado.')
+
+  // Restauração unificada limpa par de métodos, busca, datas e origem compartilhada
+  await section.getByRole('button', { name: 'Restaurar recorte de calibração' }).click()
+  await expect(pairSelect).toHaveValue('todos')
+  await expect(searchInput).toHaveValue('')
+  await expect(counter).toContainText('Exibindo 4 de 4')
+
+  // Atalho contextual em #avaliacoes-modulares -> #analise?secao=calibracao-multimetodo
+  await page.evaluate(() => { window.location.hash = '#avaliacoes-modulares' })
+  await expect(page.getByRole('heading', { level: 1, name: 'Avaliações modulares' })).toBeVisible()
+  await expect(page.getByText('Carregando avaliações modulares…')).toBeHidden()
+  const shortcutLink = page.getByRole('link', { name: 'Abrir calibração multimétodo na Análise' })
+  await expect(shortcutLink).toBeVisible()
+  await shortcutLink.click()
+  await expect(page).toHaveURL(/#analise\?secao=calibracao-multimetodo$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+
   // Exportação reproduzível JSON
   const [jsonDownload] = await Promise.all([
     page.waitForEvent('download'),

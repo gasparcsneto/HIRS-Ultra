@@ -1,7 +1,7 @@
 import { lazy, useEffect, useMemo, useState, type FormEvent } from 'react'
 import { api, planningMethods, send, type PlanningMethod as Method } from './api'
 import {
-  assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch, observationContext, observationDateOrigin, observationVersions, resultKinds,
+  analysisHref, assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch, observationContext, observationDateOrigin, observationVersions, resultKinds,
   type RecordedProtocolVersions,
 } from './evidence-integration'
 import type { CognitiveKind, Observation } from './cognitive-activity'
@@ -280,6 +280,11 @@ export function ModularAssessment() {
       <h1>Avaliações modulares</h1>
       <p>Escolha a profundidade da sua investigação e acompanhe as atividades autorizadas.</p>
     </div>
+    <p className="analysis-shortcut">
+      <a className="text-link" href={analysisHref({ secao: 'calibracao-multimetodo' })}>
+        Abrir calibração multimétodo na Análise
+      </a>
+    </p>
     {prepare && draft?.focus === reportScope && draft.focus !== snapshot?.settings.focus &&
       <p className="notice">Foco selecionado a partir da biblioteca. Confira o nível e salve para atualizar o plano.</p>}
     {error && <p className="alert" role="alert">{error}</p>}
