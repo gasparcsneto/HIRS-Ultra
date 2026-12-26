@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   analysisHref, atlasHref, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type TimelineEntry,
+  type Coverage, type EvidenceTimeline, type ProvenanceAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -32,6 +32,21 @@ const SCIENTIFIC_ABSTENTION =
 
 const ABSENCE_OF_EVIDENCE_NOTE =
   'Comparação descritiva entre o catálogo ativo do Atlas (revisão atual) e os elementos com vínculos registrados. Ausência de vínculo indica apenas ausência de registro no recorte atual — não significa ausência de característica, baixa intensidade, nem achado clínico ou diagnóstico.'
+
+const PROVENANCE_ABSTENTION_NOTE =
+  'Auditoria estritamente descritiva de proveniência, revisões ontológicas, origem comum de fontes e versões de protocolo (/api/personal/evidence/provenance-audit). O SHA-256 canônico verifica apenas a integridade determinística do inventário exportado; não representa escore, qualidade psicométrica, independência entre observações, concordância nem diagnóstico.'
+
+const REVISION_STATUS_LABELS: Record<string, string> = {
+  vigente: 'Revisão vigente',
+  revisao_anterior: 'Revisão anterior',
+  no_ausente_no_catalogo: 'Nó ausente no catálogo',
+}
+
+const PROTOCOL_STATUS_LABELS: Record<string, string> = {
+  vigente: 'Edição vigente',
+  edicao_anterior: 'Edição anterior',
+  sem_protocolo_catalogado: 'Sem protocolo catalogado',
+}
 
 const LONGITUDINAL_ABSTENTION_NOTE =
   'Linha do tempo e contagens de ocasiões estritamente descritivas dos vínculos da revisão atual. Repetição de datas ou múltiplos tipos de registro não provam estabilidade, mudança psicológica, tendência longitudinal, independência entre fontes nem ganho de precisão psicométrica.'
@@ -220,6 +235,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const initialFilters = parseAnalysisHash(initialHash)
   const [coverage, setCoverage] = useState<Coverage[]>()
   const [timeline, setTimeline] = useState<EvidenceTimeline>()
+  const [provenanceAudit, setProvenanceAudit] = useState<ProvenanceAudit>()
+  const [provenanceExportStatus, setProvenanceExportStatus] = useState('')
+  const [hashCopyStatus, setHashCopyStatus] = useState('')
   const [error, setError] = useState('')
   const [methodFilter, setMethodFilter] = useState(initialFilters.methodFilter)
   const [macroFilter, setMacroFilter] = useState(initialFilters.macroFilter)
@@ -271,23 +289,32 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, dateFrom, dateTo, elementQuery, targetSection])
 
   useEffect(() => {
-    if (targetSection !== 'auditoria-longitudinal' || !timeline) return
-    const section = document.getElementById('auditoria-longitudinal')
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      section.focus()
+    if (targetSection === 'auditoria-longitudinal' && timeline) {
+      const section = document.getElementById('auditoria-longitudinal')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+      }
+    } else if (targetSection === 'auditoria-proveniencia' && provenanceAudit) {
+      const section = document.getElementById('auditoria-proveniencia')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+      }
     }
-  }, [targetSection, timeline])
+  }, [targetSection, timeline, provenanceAudit])
 
   useEffect(() => {
     const controller = new AbortController()
     void Promise.all([
       api<Coverage[]>('/personal/evidence/coverage', { signal: controller.signal }),
       api<EvidenceTimeline>('/personal/evidence/timeline', { signal: controller.signal }),
+      api<ProvenanceAudit>('/personal/evidence/provenance-audit', { signal: controller.signal }),
     ])
-      .then(([cov, tl]) => {
+      .then(([cov, tl, audit]) => {
         setCoverage(cov)
         setTimeline(tl)
+        setProvenanceAudit(audit)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -981,6 +1008,115 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setTimelineExportStatus(`Linha do tempo CSV exportada (${filteredTimelineEntries.length} ${filteredTimelineEntries.length === 1 ? 'observação' : 'observações'}).`)
   }
 
+  const copyCanonicalHash = async () => {
+    if (!provenanceAudit) return
+    try {
+      await navigator.clipboard.writeText(provenanceAudit.canonical_sha256)
+      setHashCopyStatus('SHA-256 canônico copiado para a área de transferência.')
+    } catch {
+      setHashCopyStatus('Não foi possível copiar automaticamente; selecione o SHA-256 exibido.')
+    }
+  }
+
+  const exportProvenanceJson = () => {
+    if (!provenanceAudit) return
+    const exportedAt = new Date().toISOString()
+    const payload = {
+      schema: 'hirs-ultra.analysis.provenance-audit/v1',
+      exported_at: exportedAt,
+      provenance: {
+        endpoint: '/api/personal/evidence/provenance-audit',
+        audit_version: provenanceAudit.version,
+        audit_schema: provenanceAudit.schema,
+        ontology_release: provenanceAudit.ontology_release,
+        consent_version: provenanceAudit.consent_version,
+        consent_accepted_at: provenanceAudit.consent_accepted_at,
+        canonical_sha256: provenanceAudit.canonical_sha256,
+        inference: provenanceAudit.inference,
+        independence: provenanceAudit.independence,
+      },
+      scientific_abstention: PROVENANCE_ABSTENTION_NOTE,
+      summary: provenanceAudit.summary,
+      revision_audit: provenanceAudit.revision_audit.map((entry) => ({
+        ...entry,
+        label: nodeLabels.get(`${entry.node_id}:${entry.linked_revision}`) ?? entry.node_id,
+      })),
+      shared_sources: provenanceAudit.shared_sources.map((entry) => ({
+        ...entry,
+        node_labels: entry.node_ids.map((id) => {
+          const rev = provenanceAudit.revision_audit.find((r) => r.node_id === id)?.linked_revision
+          return (rev !== undefined ? nodeLabels.get(`${id}:${rev}`) : undefined) ?? id
+        }),
+      })),
+      protocol_provenance: provenanceAudit.protocol_provenance,
+    }
+    const stamp = exportedAt.slice(0, 10)
+    triggerDownload(
+      `hirs-auditoria-proveniencia-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setProvenanceExportStatus(`Pacote de auditoria de proveniência JSON exportado (SHA-256 ${provenanceAudit.canonical_sha256.slice(0, 12)}…).`)
+  }
+
+  const exportProvenanceCsv = () => {
+    if (!provenanceAudit) return
+    const exportedAt = new Date().toISOString()
+    const header = [
+      'section', 'item_id', 'label_or_method', 'recorded_version', 'current_version',
+      'status_or_note', 'link_count', 'related_nodes', 'context_or_methods', 'observed_range',
+    ]
+    const revisionRows = provenanceAudit.revision_audit.map((entry) => [
+      'revision_audit',
+      entry.node_id,
+      nodeLabels.get(`${entry.node_id}:${entry.linked_revision}`) ?? entry.node_id,
+      String(entry.linked_revision),
+      entry.current_revision !== null ? String(entry.current_revision) : '',
+      entry.status,
+      String(entry.link_count),
+      entry.node_id,
+      entry.methods.join(' | '),
+      `${entry.first_observed} .. ${entry.last_observed}`,
+    ])
+    const sharedRows = provenanceAudit.shared_sources.map((entry) => [
+      'shared_source',
+      entry.source_id,
+      entry.method,
+      entry.result_kind,
+      '',
+      entry.note,
+      String(entry.link_count),
+      entry.node_ids.join(' | '),
+      entry.context ?? 'Sem contexto declarado',
+      entry.observed_at,
+    ])
+    const protocolRows = provenanceAudit.protocol_provenance.map((entry) => [
+      'protocol_provenance',
+      entry.activity_id,
+      'caderno',
+      `${entry.recorded_activity_version ?? ''}/${entry.recorded_guide_version ?? ''}`,
+      `${entry.current_activity_version ?? ''}/${entry.current_guide_version ?? ''}`,
+      entry.status,
+      String(entry.link_count),
+      entry.node_ids.join(' | '),
+      '',
+      '',
+    ])
+    const lines = [
+      `# schema=hirs-ultra.analysis.provenance-audit/v1; exported_at=${exportedAt}; endpoint=/api/personal/evidence/provenance-audit; ontology_release=${provenanceAudit.ontology_release}; consent_version=${provenanceAudit.consent_version}; canonical_sha256=${provenanceAudit.canonical_sha256}; inference=${provenanceAudit.inference}; independence=${provenanceAudit.independence}`,
+      `# abstention=${PROVENANCE_ABSTENTION_NOTE}`,
+      header.join(','),
+      ...[...revisionRows, ...sharedRows, ...protocolRows].map((row) => row.map(escapeCsvCell).join(',')),
+    ]
+    const stamp = exportedAt.slice(0, 10)
+    triggerDownload(
+      `hirs-auditoria-proveniencia-${stamp}.csv`,
+      lines.join('\r\n') + '\r\n',
+      'text/csv;charset=utf-8',
+    )
+    setProvenanceExportStatus(`Pacote de auditoria de proveniência CSV exportado (SHA-256 ${provenanceAudit.canonical_sha256.slice(0, 12)}…).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -1116,6 +1252,21 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       {!coverage && !error && <p role="status">Carregando cobertura…</p>}
       {coverage && (
         <>
+          <nav className="section-jump-nav" aria-label="Seções da análise descritiva">
+            <a className="section-jump-link" href="#analise" onClick={(e) => { e.preventDefault(); setTargetSection(''); document.getElementById('analysis-page-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
+              Cobertura descritiva
+            </a>
+            {timeline && (
+              <a className="section-jump-link" href="#analise?secao=auditoria-longitudinal" onClick={(e) => { e.preventDefault(); setTargetSection('auditoria-longitudinal'); const el = document.getElementById('auditoria-longitudinal'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Auditoria longitudinal
+              </a>
+            )}
+            {provenanceAudit && (
+              <a className="section-jump-link" href="#analise?secao=auditoria-proveniencia" onClick={(e) => { e.preventDefault(); setTargetSection('auditoria-proveniencia'); const el = document.getElementById('auditoria-proveniencia'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Proveniência e reprodutibilidade
+              </a>
+            )}
+          </nav>
           <div className="filters" role="group" aria-label="Filtros da análise">
             <label>Método
               <select value={methodFilter} onChange={(event) => setMethodFilter(event.target.value)}>
@@ -1794,6 +1945,263 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
               <p id="longitudinal-audit-note" className="muted small">{LONGITUDINAL_ABSTENTION_NOTE}</p>
             </section>
           )}
+
+          {provenanceAudit && (() => {
+            const ps = provenanceAudit.summary
+            const structuralBars = [
+              { id: 'rev-vigente', label: 'Vínculos em revisão vigente', count: ps.active_revision_links },
+              { id: 'rev-anterior', label: 'Vínculos em revisão anterior', count: ps.superseded_revision_links },
+              { id: 'src-exclusiva', label: 'Fontes vinculadas a 1 elemento', count: ps.exclusive_sources },
+              { id: 'src-compartilhada', label: 'Fontes com origem comum (2+ elementos)', count: ps.shared_sources },
+              { id: 'proto-vigente', label: 'Protocolo em edição vigente', count: ps.links_matching_current_protocol },
+              { id: 'proto-anterior', label: 'Protocolo em edição anterior', count: ps.links_with_protocol_drift },
+            ]
+            const maxStruct = Math.max(1, ...structuralBars.map((b) => b.count))
+            const sortedRevisions = [...provenanceAudit.revision_audit].sort((a, b) => {
+              const la = nodeLabels.get(`${a.node_id}:${a.linked_revision}`) ?? a.node_id
+              const lb = nodeLabels.get(`${b.node_id}:${b.linked_revision}`) ?? b.node_id
+              return la.localeCompare(lb, 'pt-BR') || a.linked_revision - b.linked_revision
+            })
+            const sortedShared = [...provenanceAudit.shared_sources].sort((a, b) =>
+              a.method.localeCompare(b.method, 'pt-BR') || a.source_id.localeCompare(b.source_id, 'pt-BR'),
+            )
+            const sortedProtocols = [...provenanceAudit.protocol_provenance].sort((a, b) =>
+              a.activity_id.localeCompare(b.activity_id, 'pt-BR'),
+            )
+            return (
+              <section
+                className="section-card"
+                id="auditoria-proveniencia"
+                tabIndex={-1}
+                aria-labelledby="provenance-audit-title"
+                aria-describedby="provenance-audit-note"
+              >
+                <h2 id="provenance-audit-title">Auditoria de proveniência, revisões e reprodutibilidade</h2>
+                <p className="muted">
+                  Inventário determinístico derivado de <code>/api/personal/evidence/provenance-audit</code> (esquema <code>{provenanceAudit.schema}</code>, ontologia <code>{provenanceAudit.ontology_release}</code>, consentimento <code>{provenanceAudit.consent_version}</code>). Expõe revisões ontológicas, fontes com origem comum (não independência explícita) e versões de protocolo registradas.
+                </p>
+
+                <div className="provenance-hash-box" role="region" aria-label="Integridade determinística do inventário">
+                  <div className="provenance-hash-meta">
+                    <span className="muted small">SHA-256 canônico do inventário de proveniência (verificação de integridade, não é escore):</span>
+                    <code className="provenance-hash-value" data-testid="provenance-canonical-sha256">{provenanceAudit.canonical_sha256}</code>
+                  </div>
+                  <button type="button" className="button secondary" onClick={copyCanonicalHash}>
+                    Copiar SHA-256
+                  </button>
+                </div>
+                {hashCopyStatus && <p className="muted small" role="status">{hashCopyStatus}</p>}
+
+                <dl className="longitudinal-kpis">
+                  <div>
+                    <dt>Vínculos sob consentimento ativo</dt>
+                    <dd>{ps.total_consented_links}</dd>
+                  </div>
+                  <div>
+                    <dt>Revisão vigente / anterior</dt>
+                    <dd>{ps.active_revision_links} / {ps.superseded_revision_links}</dd>
+                  </div>
+                  <div>
+                    <dt>Fontes distintas (exclusivas / origem comum)</dt>
+                    <dd>{ps.distinct_sources} ({ps.exclusive_sources} / {ps.shared_sources})</dd>
+                  </div>
+                  <div>
+                    <dt>Vínculos em fontes com origem comum</dt>
+                    <dd>{ps.links_in_shared_sources}</dd>
+                  </div>
+                  <div>
+                    <dt>Protocolos registrados (vigentes / edição anterior)</dt>
+                    <dd>{ps.links_with_protocol_version} ({ps.links_matching_current_protocol} / {ps.links_with_protocol_drift})</dd>
+                  </div>
+                  <div>
+                    <dt>Vínculos sem contexto declarado</dt>
+                    <dd>{ps.links_missing_context}</dd>
+                  </div>
+                </dl>
+
+                <div className="analysis-chart-block">
+                  <h3 id="provenance-structure-chart-title">Distribuição estrutural de proveniência</h3>
+                  <svg
+                    className="analysis-svg-chart"
+                    role="img"
+                    aria-labelledby="provenance-structure-chart-title"
+                    aria-describedby="provenance-structure-chart-note"
+                    viewBox={`0 0 560 ${structuralBars.length * 42 + 16}`}
+                  >
+                    {structuralBars.map((bar, idx) => {
+                      const y = idx * 42 + 8
+                      const barWidth = Math.max(bar.count > 0 ? 10 : 0, Math.round((bar.count / maxStruct) * 240))
+                      return (
+                        <g key={bar.id} transform={`translate(0, ${y})`}>
+                          <text x="0" y="16" className="analysis-bar-label">{bar.label}</text>
+                          <rect x="260" y="4" width="240" height="18" rx="4" className="analysis-bar-track" />
+                          {barWidth > 0 && (
+                            <rect x="260" y="4" width={barWidth} height="18" rx="4" className="analysis-bar-fill" />
+                          )}
+                          <text x="510" y="17" className="analysis-bar-value">{bar.count}</text>
+                        </g>
+                      )
+                    })}
+                  </svg>
+                  <p id="provenance-structure-chart-note" className="muted small">
+                    Contagens estruturais brutas de revisão, compartilhamento de fonte e versão de protocolo. Não representam pontuação, validade, confiabilidade nem hierarquia científica.
+                  </p>
+                </div>
+
+                <div className="provenance-subsection">
+                  <h3>Fontes com origem comum (não independência explícita)</h3>
+                  {sortedShared.length === 0 ? (
+                    <p className="muted small">
+                      Nenhuma fonte vinculada a dois ou mais elementos distintos no conjunto atual. Mesmo quando cada fonte se vincula a um único elemento, a independência estatística entre observações permanece não estabelecida pela proveniência.
+                    </p>
+                  ) : (
+                    <>
+                      <p className="muted small">
+                        Quando a mesma observação (método + identificador de fonte) sustenta vínculos em dois ou mais elementos do Atlas, esses registros compartilham origem comum e não são observações independentes.
+                      </p>
+                      <div className="matrix-scroll" role="region" aria-label="Tabela de fontes com origem comum" tabIndex={0}>
+                        <table className="provenance-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Método e fonte</th>
+                              <th scope="col">Tipo</th>
+                              <th scope="col">Data / Contexto</th>
+                              <th scope="col">Elementos vinculados</th>
+                              <th scope="col">Situações</th>
+                              <th scope="col">Condição</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {sortedShared.map((entry) => (
+                              <tr key={`${entry.method}:${entry.source_id}`}>
+                                <td>
+                                  <strong>{methodLabel(entry.method)}</strong>
+                                  <div className="muted small"><code>{entry.source_id}</code></div>
+                                </td>
+                                <td>{resultKindLabel(entry.result_kind)}</td>
+                                <td>
+                                  <span>{entry.observed_at.slice(0, 10) || 'Sem data'}</span>
+                                  <div className="muted small">{entry.context ?? 'Sem contexto declarado'}</div>
+                                </td>
+                                <td>
+                                  <ul className="provenance-node-list">
+                                    {entry.node_ids.map((nid) => {
+                                      const rev = provenanceAudit.revision_audit.find((r) => r.node_id === nid)?.linked_revision
+                                      const text = (rev !== undefined ? nodeLabels.get(`${nid}:${rev}`) : undefined) ?? nid
+                                      return (
+                                        <li key={nid}>
+                                          <a href={atlasHref(nid)}>{text}</a>
+                                        </li>
+                                      )
+                                    })}
+                                  </ul>
+                                </td>
+                                <td>{entry.directions.join(', ')} ({entry.link_count})</td>
+                                <td><span className="provenance-status-badge warning">Origem comum (não independente)</span></td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div className="provenance-subsection">
+                  <h3>Auditoria de revisões ontológicas</h3>
+                  {sortedRevisions.length === 0 ? (
+                    <p className="muted small">Nenhum vínculo registrado sob o consentimento ativo.</p>
+                  ) : (
+                    <div className="matrix-scroll" role="region" aria-label="Tabela de auditoria de revisões ontológicas" tabIndex={0}>
+                      <table className="provenance-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Elemento (ordem alfabética)</th>
+                            <th scope="col">Revisão vinculada</th>
+                            <th scope="col">Revisão atual</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col">Vínculos</th>
+                            <th scope="col">Métodos</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sortedRevisions.map((entry) => {
+                            const nodeLabel = nodeLabels.get(`${entry.node_id}:${entry.linked_revision}`) ?? entry.node_id
+                            return (
+                              <tr key={`${entry.node_id}:${entry.linked_revision}`}>
+                                <td>
+                                  <a href={atlasHref(entry.node_id)}>{nodeLabel}</a>
+                                  <div className="muted small"><code>{entry.node_id}</code></div>
+                                </td>
+                                <td>v{entry.linked_revision}</td>
+                                <td>{entry.current_revision !== null ? `v${entry.current_revision}` : 'Indisponível'}</td>
+                                <td>
+                                  <span className={`provenance-status-badge ${entry.status === 'vigente' ? 'active' : 'warning'}`}>
+                                    {REVISION_STATUS_LABELS[entry.status] ?? entry.status}
+                                  </span>
+                                </td>
+                                <td>{entry.link_count}</td>
+                                <td>{entry.methods.map(methodLabel).join(', ')}</td>
+                              </tr>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                <div className="provenance-subsection">
+                  <h3>Proveniência de versões de protocolo</h3>
+                  {sortedProtocols.length === 0 ? (
+                    <p className="muted small">
+                      Nenhum vínculo de caderno com metadados de versão de protocolo HMAA registrado neste conjunto.
+                    </p>
+                  ) : (
+                    <div className="matrix-scroll" role="region" aria-label="Tabela de proveniência de versões de protocolo" tabIndex={0}>
+                      <table className="provenance-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Atividade</th>
+                            <th scope="col">Versão registrada</th>
+                            <th scope="col">Versão atual no catálogo</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col">Vínculos</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {sortedProtocols.map((entry) => (
+                            <tr key={`${entry.activity_id}:${entry.recorded_activity_version ?? 'none'}:${entry.recorded_guide_version ?? 'none'}`}>
+                              <td><code>{entry.activity_id}</code></td>
+                              <td>{entry.recorded_activity_version ?? '—'} / guia {entry.recorded_guide_version ?? '—'}</td>
+                              <td>{entry.current_activity_version ?? '—'} / guia {entry.current_guide_version ?? '—'}</td>
+                              <td>
+                                <span className={`provenance-status-badge ${entry.status === 'vigente' ? 'active' : 'warning'}`}>
+                                  {PROTOCOL_STATUS_LABELS[entry.status] ?? entry.status}
+                                </span>
+                              </td>
+                              <td>{entry.link_count}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação do pacote de auditoria de proveniência">
+                  <button type="button" className="button secondary" onClick={exportProvenanceJson}>
+                    Exportar pacote de proveniência (JSON)
+                  </button>
+                  <button type="button" className="button secondary" onClick={exportProvenanceCsv}>
+                    Exportar pacote de proveniência (CSV)
+                  </button>
+                </div>
+                {provenanceExportStatus && <p className="muted small" role="status">{provenanceExportStatus}</p>}
+                <p id="provenance-audit-note" className="muted small">{PROVENANCE_ABSTENTION_NOTE}</p>
+              </section>
+            )
+          })()}
 
           <section className="section-card" aria-labelledby="analysis-summary-title">
             <h2 id="analysis-summary-title">Resumo descritivo</h2>

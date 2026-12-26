@@ -4484,3 +4484,123 @@ test('análise longitudinal suporta filtro de datas de/ate, episódios declarado
   )
   expect(errors).toEqual([])
 })
+
+
+test('HIPA: auditoria de proveniência expõe SHA-256 canônico, origem comum não independente, revisões e exportação reproduzível JSON/CSV', async ({ page, request, baseURL }) => {
+  const headers = { Origin: baseURL! }
+  const post = (path: string, data: unknown) => request.post(path, { headers, data })
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
+
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HIPA proveniência', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  const sharedDpe = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa'
+  const exclusiveDiary = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb'
+
+  expect((await post('/api/dpe/import', {
+    id: sharedDpe,
+    channel: 'texto_colado',
+    context: 'estudo',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: {
+      kind: 'texto',
+      text: 'Observação sintética compartilhada entre dois elementos para auditoria de proveniência HIPA.',
+    },
+  })).status()).toBe(201)
+
+  expect((await post('/api/personal/entries', {
+    id: exclusiveDiary,
+    activity_id: 'trajetoria',
+    activity_version: '1.0.0',
+    context: 'trabalho',
+    narrative: 'Registro sintético exclusivo de diário para auditoria HIPA.',
+  })).status()).toBe(200)
+
+  // Vincula a mesma fonte DPE a dois elementos distintos (origem comum -> não independente)
+  for (const [node_id, direction] of [
+    ['rdoc-agencia', 'relacionada'],
+    ['rdoc-respostas-interrompidas', 'inconclusiva'],
+  ] as const) {
+    expect((await post('/api/personal/evidence', {
+      node_id,
+      node_version: 1,
+      source_id: sharedDpe,
+      method: 'dpe',
+      direction,
+      accepted: true,
+    })).status()).toBe(204)
+  }
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-agencia',
+    node_version: 1,
+    source_id: exclusiveDiary,
+    method: 'caderno',
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // Verifica contrato direto do endpoint /api/personal/evidence/provenance-audit
+  const auditResp1 = await request.get('/api/personal/evidence/provenance-audit', { headers })
+  expect(auditResp1.status()).toBe(200)
+  const auditJson1 = await auditResp1.json()
+  const auditResp2 = await request.get('/api/personal/evidence/provenance-audit', { headers })
+  expect(auditResp2.status()).toBe(200)
+  const auditJson2 = await auditResp2.json()
+  expect(auditJson1.canonical_sha256).toMatch(/^[a-f0-9]{64}$/)
+  expect(auditJson1.canonical_sha256).toBe(auditJson2.canonical_sha256)
+  expect(auditJson1.inference).toBe('abstencao_sem_modelo_de_medicao_autorizado')
+  expect(auditJson1.independence).toBe('nao_estabelecida_pela_proveniencia')
+  expect(auditJson1.summary.shared_sources).toBe(1)
+
+  // Navega diretamente para a seção #auditoria-proveniencia via URL
+  await page.goto('/#analise?secao=auditoria-proveniencia')
+  await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
+
+  const section = page.locator('#auditoria-proveniencia')
+  await expect(section).toBeVisible()
+  await expect(section.getByTestId('provenance-canonical-sha256')).toHaveText(auditJson1.canonical_sha256)
+  await expect(section).toContainText('Origem comum (não independente)')
+  await expect(section).toContainText(sharedDpe)
+  await expect(section).toContainText('Revisão vigente')
+  await expect(section).toContainText('não representa escore, qualidade psicométrica, independência entre observações, concordância nem diagnóstico')
+
+  // Valida exportação JSON reproduzível
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar pacote de proveniência (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-proveniencia-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const parsedBundle = JSON.parse(jsonText)
+  expect(parsedBundle.schema).toBe('hirs-ultra.analysis.provenance-audit/v1')
+  expect(parsedBundle.provenance.canonical_sha256).toBe(auditJson1.canonical_sha256)
+  expect(parsedBundle.provenance.inference).toBe('abstencao_sem_modelo_de_medicao_autorizado')
+  expect(parsedBundle.shared_sources).toHaveLength(1)
+
+  // Valida exportação CSV reproduzível
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar pacote de proveniência (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-proveniencia-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain(`canonical_sha256=${auditJson1.canonical_sha256}`)
+  expect(csvText).toContain('origem_comum_nao_independente')
+  expect(csvText).toContain('abstencao_sem_modelo_de_medicao_autorizado')
+
+  // Zero estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

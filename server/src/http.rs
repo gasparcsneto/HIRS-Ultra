@@ -103,6 +103,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
         .route("/personal/hmaa/operate", post(assessment_operate))
         .route("/personal/evidence/coverage", get(evidence_coverage))
         .route("/personal/evidence/timeline", get(evidence_timeline))
+        .route(
+            "/personal/evidence/provenance-audit",
+            get(evidence_provenance_audit),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -327,6 +331,17 @@ async fn evidence_timeline(
 ) -> Result<Json<evidence::EvidenceTimeline>, ApiError> {
     database(db, |store| {
         Ok(Json(store.evidence_timeline().map_err(personal_error)?))
+    })
+    .await
+}
+
+async fn evidence_provenance_audit(
+    State(db): State<Database>,
+) -> Result<Json<evidence::ProvenanceAudit>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store.evidence_provenance_audit().map_err(personal_error)?,
+        ))
     })
     .await
 }

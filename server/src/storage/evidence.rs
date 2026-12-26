@@ -1115,6 +1115,156 @@ pub struct EvidenceTimeline {
     entries: Vec<TimelineEntry>,
 }
 
+#[derive(Serialize)]
+pub struct ProvenanceAuditSummary {
+    total_consented_links: usize,
+    active_revision_links: usize,
+    superseded_revision_links: usize,
+    missing_catalog_node_links: usize,
+    distinct_sources: usize,
+    exclusive_sources: usize,
+    shared_sources: usize,
+    links_in_shared_sources: usize,
+    links_with_protocol_version: usize,
+    links_matching_current_protocol: usize,
+    links_with_protocol_drift: usize,
+    links_missing_context: usize,
+}
+
+#[derive(Serialize)]
+pub struct RevisionAuditEntry {
+    node_id: String,
+    linked_revision: i64,
+    current_revision: Option<i64>,
+    status: &'static str,
+    link_count: usize,
+    methods: Vec<String>,
+    first_observed: String,
+    last_observed: String,
+}
+
+#[derive(Serialize)]
+pub struct SharedSourceEntry {
+    method: String,
+    source_id: String,
+    result_kind: &'static str,
+    observed_at: String,
+    context: Option<String>,
+    link_count: usize,
+    distinct_nodes: usize,
+    node_ids: Vec<String>,
+    directions: Vec<String>,
+    note: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct ProtocolProvenanceEntry {
+    activity_id: String,
+    recorded_activity_version: Option<String>,
+    recorded_guide_version: Option<String>,
+    current_activity_version: Option<&'static str>,
+    current_guide_version: Option<&'static str>,
+    status: &'static str,
+    link_count: usize,
+    node_ids: Vec<String>,
+}
+
+#[derive(Serialize)]
+pub struct ProvenanceAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    canonical_sha256: String,
+    summary: ProvenanceAuditSummary,
+    revision_audit: Vec<RevisionAuditEntry>,
+    shared_sources: Vec<SharedSourceEntry>,
+    protocol_provenance: Vec<ProtocolProvenanceEntry>,
+}
+
+/// Pure safe Rust FIPS 180-4 SHA-256 hex digest for deterministic audit bundles.
+fn sha256_hex(data: &[u8]) -> String {
+    const K: [u32; 64] = [
+        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
+        0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe,
+        0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f,
+        0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7,
+        0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc,
+        0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b,
+        0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116,
+        0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7,
+        0xc67178f2,
+    ];
+    let mut h: [u32; 8] = [
+        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab,
+        0x5be0cd19,
+    ];
+    let bit_len = (data.len() as u64).wrapping_mul(8);
+    let mut padded = Vec::with_capacity((data.len() + 9).div_ceil(64) * 64);
+    padded.extend_from_slice(data);
+    padded.push(0x80);
+    while padded.len() % 64 != 56 {
+        padded.push(0);
+    }
+    padded.extend_from_slice(&bit_len.to_be_bytes());
+
+    for chunk in padded.chunks_exact(64) {
+        let mut w = [0u32; 64];
+        for (i, word) in chunk.chunks_exact(4).enumerate() {
+            w[i] = u32::from_be_bytes([word[0], word[1], word[2], word[3]]);
+        }
+        for i in 16..64 {
+            let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
+            let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
+            w[i] = w[i - 16]
+                .wrapping_add(s0)
+                .wrapping_add(w[i - 7])
+                .wrapping_add(s1);
+        }
+        let [mut a, mut b, mut c, mut d, mut e, mut f, mut g, mut hh] = h;
+        for i in 0..64 {
+            let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
+            let ch = (e & f) ^ ((!e) & g);
+            let temp1 = hh
+                .wrapping_add(s1)
+                .wrapping_add(ch)
+                .wrapping_add(K[i])
+                .wrapping_add(w[i]);
+            let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
+            let maj = (a & b) ^ (a & c) ^ (b & c);
+            let temp2 = s0.wrapping_add(maj);
+
+            hh = g;
+            g = f;
+            f = e;
+            e = d.wrapping_add(temp1);
+            d = c;
+            c = b;
+            b = a;
+            a = temp1.wrapping_add(temp2);
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+        h[5] = h[5].wrapping_add(f);
+        h[6] = h[6].wrapping_add(g);
+        h[7] = h[7].wrapping_add(hh);
+    }
+
+    let mut out = String::with_capacity(64);
+    for word in h {
+        use std::fmt::Write;
+        let _ = write!(&mut out, "{word:08x}");
+    }
+    out
+}
+
 pub(super) fn new_id() -> Result<String, StoreError> {
     let mut bytes = [0; 16];
     getrandom::fill(&mut bytes).map_err(|_| StoreError::Database)?;
@@ -1239,6 +1389,288 @@ impl Store {
         })
     }
 
+    pub fn evidence_provenance_audit(&self) -> Result<ProvenanceAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let all_links = links(&self.conn, None)?;
+        let consented: Vec<_> = all_links
+            .into_iter()
+            .filter(|link| {
+                link.consent_version == profile.consent_version
+                    && link.consent_accepted_at == profile.accepted_at
+            })
+            .collect();
+
+        let mut active_revision_links = 0usize;
+        let mut superseded_revision_links = 0usize;
+        let mut missing_catalog_node_links = 0usize;
+        let mut links_missing_context = 0usize;
+        let mut links_with_protocol_version = 0usize;
+        let mut links_matching_current_protocol = 0usize;
+        let mut links_with_protocol_drift = 0usize;
+
+        struct RevAcc {
+            current_revision: Option<i64>,
+            status: &'static str,
+            link_count: usize,
+            methods: BTreeSet<String>,
+            first_observed: String,
+            last_observed: String,
+        }
+        let mut rev_map: BTreeMap<(String, i64), RevAcc> = BTreeMap::new();
+
+        struct SourceAcc {
+            result_kind: &'static str,
+            observed_at: String,
+            context: Option<String>,
+            link_count: usize,
+            node_ids: BTreeSet<String>,
+            directions: BTreeSet<String>,
+        }
+        let mut source_map: BTreeMap<(String, String), SourceAcc> = BTreeMap::new();
+
+        struct ProtoAcc {
+            current_activity_version: Option<&'static str>,
+            current_guide_version: Option<&'static str>,
+            status: &'static str,
+            link_count: usize,
+            node_ids: BTreeSet<String>,
+        }
+        let mut proto_map: BTreeMap<(String, Option<String>, Option<String>), ProtoAcc> =
+            BTreeMap::new();
+
+        for link in &consented {
+            if link.observation.context.is_none() {
+                links_missing_context += 1;
+            }
+
+            let latest = latest_node(&link.node_id, None);
+            let current_revision = latest.and_then(|entry| entry["version"].as_i64());
+            let rev_status = match current_revision {
+                Some(curr) if curr == link.node_version => {
+                    active_revision_links += 1;
+                    "vigente"
+                }
+                Some(_) => {
+                    superseded_revision_links += 1;
+                    "revisao_anterior"
+                }
+                None => {
+                    missing_catalog_node_links += 1;
+                    "no_ausente_no_catalogo"
+                }
+            };
+
+            let rev_entry = rev_map
+                .entry((link.node_id.clone(), link.node_version))
+                .or_insert_with(|| RevAcc {
+                    current_revision,
+                    status: rev_status,
+                    link_count: 0,
+                    methods: BTreeSet::new(),
+                    first_observed: link.observation.observed_at.clone(),
+                    last_observed: link.observation.observed_at.clone(),
+                });
+            rev_entry.link_count += 1;
+            rev_entry.methods.insert(link.observation.method.clone());
+            if link.observation.observed_at < rev_entry.first_observed {
+                rev_entry.first_observed = link.observation.observed_at.clone();
+            }
+            if link.observation.observed_at > rev_entry.last_observed {
+                rev_entry.last_observed = link.observation.observed_at.clone();
+            }
+
+            let result_kind = link.observation.result_kind();
+            let src_entry = source_map
+                .entry((link.observation.method.clone(), link.observation.id.clone()))
+                .or_insert_with(|| SourceAcc {
+                    result_kind,
+                    observed_at: link.observation.observed_at.clone(),
+                    context: link.observation.context.clone(),
+                    link_count: 0,
+                    node_ids: BTreeSet::new(),
+                    directions: BTreeSet::new(),
+                });
+            src_entry.link_count += 1;
+            src_entry.node_ids.insert(link.node_id.clone());
+            src_entry.directions.insert(link.direction.clone());
+
+            if link.observation.method == "caderno" {
+                let recorded_act = link.observation.saved_versions.activity_version.clone();
+                let recorded_guide = link
+                    .observation
+                    .saved_versions
+                    .protocol_guide_version
+                    .clone();
+                let catalog_activity = crate::research::hmaa::activity(&link.observation.evidence);
+                if recorded_act.is_some() || recorded_guide.is_some() || catalog_activity.is_some()
+                {
+                    let current_act = catalog_activity.map(|a| a.edition);
+                    let current_guide = catalog_activity
+                        .and_then(|a| a.protocol.as_ref().map(|p| p.execution.version));
+                    let has_recorded = recorded_act.is_some() || recorded_guide.is_some();
+                    if has_recorded {
+                        links_with_protocol_version += 1;
+                    }
+                    let proto_status = match (current_act, current_guide) {
+                        (Some(ca), Some(cg))
+                            if recorded_act.as_deref() == Some(ca)
+                                && recorded_guide.as_deref() == Some(cg) =>
+                        {
+                            links_matching_current_protocol += 1;
+                            "vigente"
+                        }
+                        (Some(_), _) => {
+                            if has_recorded {
+                                links_with_protocol_drift += 1;
+                            }
+                            "edicao_anterior"
+                        }
+                        (None, _) => "sem_protocolo_catalogado",
+                    };
+                    let p_entry = proto_map
+                        .entry((
+                            link.observation.evidence.clone(),
+                            recorded_act,
+                            recorded_guide,
+                        ))
+                        .or_insert_with(|| ProtoAcc {
+                            current_activity_version: current_act,
+                            current_guide_version: current_guide,
+                            status: proto_status,
+                            link_count: 0,
+                            node_ids: BTreeSet::new(),
+                        });
+                    p_entry.link_count += 1;
+                    p_entry.node_ids.insert(link.node_id.clone());
+                }
+            }
+        }
+
+        let revision_audit: Vec<RevisionAuditEntry> = rev_map
+            .into_iter()
+            .map(|((node_id, linked_revision), acc)| RevisionAuditEntry {
+                node_id,
+                linked_revision,
+                current_revision: acc.current_revision,
+                status: acc.status,
+                link_count: acc.link_count,
+                methods: acc.methods.into_iter().collect(),
+                first_observed: acc.first_observed,
+                last_observed: acc.last_observed,
+            })
+            .collect();
+
+        let distinct_sources = source_map.len();
+        let mut shared_sources = Vec::new();
+        let mut links_in_shared_sources = 0usize;
+        for ((method, source_id), acc) in source_map {
+            if acc.node_ids.len() >= 2 {
+                links_in_shared_sources += acc.link_count;
+                let distinct_nodes = acc.node_ids.len();
+                shared_sources.push(SharedSourceEntry {
+                    method,
+                    source_id,
+                    result_kind: acc.result_kind,
+                    observed_at: acc.observed_at,
+                    context: acc.context,
+                    link_count: acc.link_count,
+                    distinct_nodes,
+                    node_ids: acc.node_ids.into_iter().collect(),
+                    directions: acc.directions.into_iter().collect(),
+                    note: "origem_comum_nao_independente",
+                });
+            }
+        }
+        let shared_sources_count = shared_sources.len();
+        let exclusive_sources = distinct_sources.saturating_sub(shared_sources_count);
+
+        let protocol_provenance: Vec<ProtocolProvenanceEntry> = proto_map
+            .into_iter()
+            .map(
+                |((activity_id, recorded_activity_version, recorded_guide_version), acc)| {
+                    ProtocolProvenanceEntry {
+                        activity_id,
+                        recorded_activity_version,
+                        recorded_guide_version,
+                        current_activity_version: acc.current_activity_version,
+                        current_guide_version: acc.current_guide_version,
+                        status: acc.status,
+                        link_count: acc.link_count,
+                        node_ids: acc.node_ids.into_iter().collect(),
+                    }
+                },
+            )
+            .collect();
+
+        let summary = ProvenanceAuditSummary {
+            total_consented_links: consented.len(),
+            active_revision_links,
+            superseded_revision_links,
+            missing_catalog_node_links,
+            distinct_sources,
+            exclusive_sources,
+            shared_sources: shared_sources_count,
+            links_in_shared_sources,
+            links_with_protocol_version,
+            links_matching_current_protocol,
+            links_with_protocol_drift,
+            links_missing_context,
+        };
+
+        let version = "1.0.0";
+        let schema = "hirs-ultra.evidence.provenance-audit/v1";
+        let ontology_release = &ONTOLOGY["release"];
+        let inference = "abstencao_sem_modelo_de_medicao_autorizado";
+        let independence = "nao_estabelecida_pela_proveniencia";
+
+        #[derive(Serialize)]
+        struct CanonicalPayload<'a> {
+            version: &'static str,
+            schema: &'static str,
+            ontology_release: &'static Value,
+            consent_version: &'a str,
+            consent_accepted_at: &'a str,
+            inference: &'static str,
+            independence: &'static str,
+            summary: &'a ProvenanceAuditSummary,
+            revision_audit: &'a [RevisionAuditEntry],
+            shared_sources: &'a [SharedSourceEntry],
+            protocol_provenance: &'a [ProtocolProvenanceEntry],
+        }
+        let canonical_bytes = serde_json::to_vec(&CanonicalPayload {
+            version,
+            schema,
+            ontology_release,
+            consent_version: &profile.consent_version,
+            consent_accepted_at: &profile.accepted_at,
+            inference,
+            independence,
+            summary: &summary,
+            revision_audit: &revision_audit,
+            shared_sources: &shared_sources,
+            protocol_provenance: &protocol_provenance,
+        })
+        .map_err(|_| StoreError::Database)?;
+        let canonical_sha256 = sha256_hex(&canonical_bytes);
+
+        Ok(ProvenanceAudit {
+            version,
+            schema,
+            ontology_release,
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            inference,
+            independence,
+            canonical_sha256,
+            summary,
+            revision_audit,
+            shared_sources,
+            protocol_provenance,
+        })
+    }
+
     pub fn evidence_dossier(&self, id: String) -> Result<Dossier, StoreError> {
         let node = latest_node(&id, None).ok_or(StoreError::InvalidSubmission)?;
         let consent = personal::profile(&self.conn)?
@@ -1351,5 +1783,22 @@ impl Store {
         self.conn
             .execute("DELETE FROM evidence_links WHERE id=?", [id.to_string()])?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod provenance_hash_tests {
+    use super::sha256_hex;
+
+    #[test]
+    fn sha256_matches_standard_nist_vectors() {
+        assert_eq!(
+            sha256_hex(b""),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            sha256_hex(b"abc"),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
     }
 }

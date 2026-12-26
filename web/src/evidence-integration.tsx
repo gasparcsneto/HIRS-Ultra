@@ -43,6 +43,66 @@ export interface EvidenceTimeline {
   result_kinds: Record<string, number>
   entries: TimelineEntry[]
 }
+export interface ProvenanceAuditSummary {
+  total_consented_links: number
+  active_revision_links: number
+  superseded_revision_links: number
+  missing_catalog_node_links: number
+  distinct_sources: number
+  exclusive_sources: number
+  shared_sources: number
+  links_in_shared_sources: number
+  links_with_protocol_version: number
+  links_matching_current_protocol: number
+  links_with_protocol_drift: number
+  links_missing_context: number
+}
+export interface RevisionAuditEntry {
+  node_id: string
+  linked_revision: number
+  current_revision: number | null
+  status: 'vigente' | 'revisao_anterior' | 'no_ausente_no_catalogo' | string
+  link_count: number
+  methods: string[]
+  first_observed: string
+  last_observed: string
+}
+export interface SharedSourceEntry {
+  method: string
+  source_id: string
+  result_kind: string
+  observed_at: string
+  context: string | null
+  link_count: number
+  distinct_nodes: number
+  node_ids: string[]
+  directions: string[]
+  note: string
+}
+export interface ProtocolProvenanceEntry {
+  activity_id: string
+  recorded_activity_version: string | null
+  recorded_guide_version: string | null
+  current_activity_version: string | null
+  current_guide_version: string | null
+  status: 'vigente' | 'edicao_anterior' | 'sem_protocolo_catalogado' | string
+  link_count: number
+  node_ids: string[]
+}
+export interface ProvenanceAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  consent_version: string
+  consent_accepted_at: string
+  inference: string
+  independence: string
+  canonical_sha256: string
+  summary: ProvenanceAuditSummary
+  revision_audit: RevisionAuditEntry[]
+  shared_sources: SharedSourceEntry[]
+  protocol_provenance: ProtocolProvenanceEntry[]
+}
 type StudyNode = {
   id: string; label: string; version: number; kind: string; operation: string | null
   guide: { method: string; context: string; window: string; limitation: string } | null

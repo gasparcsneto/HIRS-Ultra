@@ -5121,3 +5121,193 @@ async fn declared_agreement_groups_distinct_records_without_inferring_independen
             .contains(&marker)
     );
 }
+
+#[tokio::test]
+async fn evidence_provenance_audit_reports_revisions_shared_sources_and_deterministic_sha256() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Requires active personal consent.
+    let (status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/provenance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": "Auditoria sintética HIPA", "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let shared_dpe = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+    let exclusive_diary = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            json!({
+                "id": shared_dpe,
+                "channel": "texto_colado",
+                "context": "estudo",
+                "accepted": true,
+                "consent_version": "1.0.0",
+                "content": {
+                    "kind": "texto",
+                    "text": "Observação sintética de foco e planejamento para auditoria de proveniência."
+                }
+            }),
+        )
+        .await
+        .0,
+        StatusCode::CREATED
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": exclusive_diary,
+                "activity_id": "trajetoria",
+                "activity_version": "1.0.0",
+                "context": "trabalho",
+                "narrative": "Registro sintético exclusivo para auditoria de proveniência."
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Link the same DPE observation to two distinct ontology elements (shared origin -> non-independent).
+    for (node_id, direction) in [
+        ("rdoc-agencia", "relacionada"),
+        ("rdoc-respostas-interrompidas", "inconclusiva"),
+    ] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id": node_id,
+                    "node_version": 1,
+                    "source_id": shared_dpe,
+                    "method": "dpe",
+                    "direction": direction,
+                    "accepted": true
+                }),
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "rdoc-agencia",
+                "node_version": 1,
+                "source_id": exclusive_diary,
+                "method": "caderno",
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let (status1, audit1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/provenance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status1, StatusCode::OK);
+    let (status2, audit2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/provenance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status2, StatusCode::OK);
+
+    assert_eq!(audit1, audit2);
+    assert_eq!(audit1["schema"], "hirs-ultra.evidence.provenance-audit/v1");
+    assert_eq!(
+        audit1["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(audit1["independence"], "nao_estabelecida_pela_proveniencia");
+
+    let sha = audit1["canonical_sha256"].as_str().unwrap();
+    assert_eq!(sha.len(), 64);
+    assert!(
+        sha.chars()
+            .all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase())
+    );
+
+    assert_eq!(audit1["summary"]["total_consented_links"], 3);
+    assert_eq!(audit1["summary"]["active_revision_links"], 3);
+    assert_eq!(audit1["summary"]["superseded_revision_links"], 0);
+    assert_eq!(audit1["summary"]["distinct_sources"], 2);
+    assert_eq!(audit1["summary"]["exclusive_sources"], 1);
+    assert_eq!(audit1["summary"]["shared_sources"], 1);
+    assert_eq!(audit1["summary"]["links_in_shared_sources"], 2);
+
+    let shared = audit1["shared_sources"].as_array().unwrap();
+    assert_eq!(shared.len(), 1);
+    assert_eq!(shared[0]["source_id"], shared_dpe);
+    assert_eq!(shared[0]["method"], "dpe");
+    assert_eq!(shared[0]["distinct_nodes"], 2);
+    assert_eq!(shared[0]["note"], "origem_comum_nao_independente");
+    assert_eq!(
+        shared[0]["node_ids"],
+        json!(["rdoc-agencia", "rdoc-respostas-interrompidas"])
+    );
+
+    let revisions = audit1["revision_audit"].as_array().unwrap();
+    assert_eq!(revisions.len(), 2);
+    assert_eq!(revisions[0]["node_id"], "rdoc-agencia");
+    assert_eq!(revisions[0]["status"], "vigente");
+    assert_eq!(revisions[0]["link_count"], 2);
+    assert_eq!(revisions[1]["node_id"], "rdoc-respostas-interrompidas");
+    assert_eq!(revisions[1]["status"], "vigente");
+
+    // Revoking consent immediately blocks provenance audit access.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (revoked_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/provenance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(revoked_status, StatusCode::FORBIDDEN);
+}
