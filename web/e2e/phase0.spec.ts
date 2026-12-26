@@ -4804,3 +4804,137 @@ test('auditoria HIMC de cobertura multimétodo e prontidão instrumental exige c
   )
   expect(errors).toEqual([])
 })
+
+test('auditoria HICO de cobertura operacional exige consentimento, exibe macrodomínios, classes científicas, filtros de lacunas e exporta JSON/CSV', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('requestfailed', (request) => errors.push(`${request.url()}: ${request.failure()?.errorText}`))
+  await page.goto('/#atlas')
+  const origin = new URL(page.url()).origin
+  const post = (path: string, data: unknown) =>
+    page.request.post(path, { headers: { Origin: origin }, data })
+
+  // Revoga eventual consentimento prévio para garantir validação do bloqueio 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/operational-coverage')).status()).toBe(403)
+
+  // Ativa consentimento sintético
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HICO operacional',
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Cria fontes sintéticas (DPE + Caderno) e vínculos para exercitar multimétodo e método único
+  const dpeId = globalThis.crypto.randomUUID()
+  const entryId = globalThis.crypto.randomUUID()
+
+  expect((await post('/api/dpe/import', {
+    id: dpeId,
+    channel: 'texto_colado',
+    context: 'estudo',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: {
+      kind: 'texto',
+      text: `Registro digital sintético HICO ${globalThis.crypto.randomUUID()}`,
+    },
+  })).status()).toBe(201)
+
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: `Registro narrativo sintético HICO ${globalThis.crypto.randomUUID()}`,
+  })).status()).toBe(200)
+
+  for (const [nodeId, sourceId, method] of [
+    ['atus-episodio-categoria', dpeId, 'dpe'],
+    ['atus-episodio-categoria', entryId, 'caderno'],
+    ['bem-estar-mental', dpeId, 'dpe'],
+  ]) {
+    expect((await post('/api/personal/evidence', {
+      node_id: nodeId,
+      node_version: 1,
+      source_id: sourceId,
+      method,
+      direction: 'relacionada',
+      accepted: true,
+    })).status()).toBe(204)
+  }
+
+  // Valida contrato 200 da API
+  const apiRes = await page.request.get('/api/personal/evidence/operational-coverage')
+  expect(apiRes.status()).toBe(200)
+  const apiData = await apiRes.json()
+  expect(apiData.schema).toBe('hirs-ultra.evidence.operational-coverage/v1')
+  expect(apiData.inference).toBe('abstencao_sem_modelo_de_medicao_autorizado')
+  expect(apiData.gap_policy).toBe('ausencia_de_vinculo_nao_indica_ausencia_de_caracteristica')
+  expect(apiData.summary.observed_elements).toBe(2)
+  expect(apiData.summary.observed_multi_method_elements).toBe(1)
+  expect(apiData.summary.single_method_elements).toBe(1)
+  expect(apiData.by_macrodomain.length).toBeGreaterThan(0)
+  expect(apiData.by_scientific_class.length).toBeGreaterThan(0)
+
+  // Navegação direta para #analise?secao=cobertura-operacional com foco acessível na seção
+  await page.goto('/#analise?secao=cobertura-operacional')
+  const section = page.locator('#cobertura-operacional')
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(section).toContainText('Auditoria de cobertura operacional e lacunas investigáveis')
+  await expect(section).toContainText('Ausência de vínculo não indica ausência de característica')
+
+  // Filtros descritivos interativos na fila factual de lacunas + contador vivo
+  const gapCount = section.getByTestId('operational-gap-count')
+  await expect(gapCount).toContainText(`Exibindo ${apiData.investigable_gaps.length} de ${apiData.investigable_gaps.length}`)
+
+  await section.getByRole('button', { name: 'Método único', exact: true }).click()
+  await expect(gapCount).toContainText(`Exibindo 1 de ${apiData.investigable_gaps.length}`)
+  await expect(section).toContainText('bem-estar-mental')
+
+  const resetBtn = section.getByRole('button', { name: 'Restaurar recorte operacional' })
+  await expect(resetBtn).toBeVisible()
+  await resetBtn.click()
+  await expect(gapCount).toContainText(`Exibindo ${apiData.investigable_gaps.length} de ${apiData.investigable_gaps.length}`)
+  await expect(resetBtn).toHaveCount(0)
+
+  // Filtro por macrodomínio
+  await section.locator('#operational-macro-filter').selectOption('macro-45')
+  await expect(gapCount).not.toContainText(`Exibindo ${apiData.investigable_gaps.length} de `)
+  await section.getByRole('button', { name: 'Restaurar recorte operacional' }).click()
+
+  // Exportação reproduzível JSON
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar cobertura operacional (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-cobertura-operacional-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.operational-coverage/v1')
+  expect(exportedJson.gap_policy).toBe('ausencia_de_vinculo_nao_indica_ausencia_de_caracteristica')
+  expect(exportedJson.summary.observed_elements).toBe(2)
+
+  // Exportação reproduzível CSV
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar cobertura operacional (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-cobertura-operacional-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.operational-coverage/v1')
+  expect(csvText).toContain('# gap_policy: ausencia_de_vinculo_nao_indica_ausencia_de_caracteristica')
+  expect(csvText).toContain('bem-estar-mental')
+
+  // Zero estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

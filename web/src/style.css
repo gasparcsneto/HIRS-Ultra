@@ -1194,6 +1194,71 @@ dd { margin: 0; overflow-wrap: anywhere; }
   outline-offset: 4px;
 }
 
+#cobertura-operacional:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.operational-chart-scroll {
+  max-height: 420px;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--surface);
+}
+
+.operational-chart {
+  width: 100%;
+  min-width: 560px;
+  display: block;
+}
+
+.operational-chart-label {
+  font-size: 11px;
+  fill: var(--ink);
+}
+
+.operational-chart-count {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.operational-bar-observed {
+  fill: var(--accent);
+}
+
+.operational-bar-investigable {
+  fill: #64748b;
+}
+
+.operational-bar-unmapped {
+  fill: #cbd5e1;
+}
+
+.operational-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.operational-filters .button {
+  min-height: 44px;
+}
+
+.operational-gap-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--line);
+  background: var(--surface-alt, #f1f5f9);
+  color: var(--ink);
+}
+
 @media print {
   .sidebar,
   .mobile-nav,
@@ -1204,6 +1269,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .analysis-export-bar,
   .provenance-filter-bar,
   .readiness-filters,
+  .operational-filters,
   .provenance-verifier,
   .element-search-row,
   .button {

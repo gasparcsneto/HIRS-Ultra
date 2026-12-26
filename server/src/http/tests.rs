@@ -5537,3 +5537,228 @@ async fn evidence_readiness_audit_reports_descriptive_multimethod_coverage_and_b
     .await;
     assert_eq!(revoked_status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn evidence_operational_coverage_reports_macrodomains_scientific_classes_and_gaps() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Without active consent, operational coverage must return 403.
+    let (denied_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/operational-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(denied_status, StatusCode::FORBIDDEN);
+
+    // Grant active consent.
+    let (consent_status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/profile",
+        json!({
+            "alias": "Perfil sintético HICO",
+            "accepted": true,
+            "consent_version": "1.0.0"
+        }),
+    )
+    .await;
+    assert_eq!(consent_status, StatusCode::NO_CONTENT);
+
+    // Baseline operational coverage before any evidence link.
+    let (base_status, base_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/operational-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(base_status, StatusCode::OK);
+    assert_eq!(
+        base_body["schema"],
+        "hirs-ultra.evidence.operational-coverage/v1"
+    );
+    assert_eq!(base_body["version"], "1.0.0");
+    assert_eq!(
+        base_body["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(
+        base_body["independence"],
+        "nao_estabelecida_pela_proveniencia"
+    );
+    assert_eq!(
+        base_body["gap_policy"],
+        "ausencia_de_vinculo_nao_indica_ausencia_de_caracteristica"
+    );
+
+    let total_active = base_body["summary"]["active_atlas_elements"]
+        .as_u64()
+        .unwrap();
+    let with_protocols = base_body["summary"]["elements_with_catalog_protocols"]
+        .as_u64()
+        .unwrap();
+    let without_protocols = base_body["summary"]["elements_without_catalog_protocols"]
+        .as_u64()
+        .unwrap();
+    assert!(total_active > 0);
+    assert!(with_protocols > 0);
+    assert_eq!(with_protocols + without_protocols, total_active);
+    assert_eq!(base_body["summary"]["observed_elements"], 0);
+    assert_eq!(
+        base_body["summary"]["unobserved_investigable_elements"],
+        with_protocols
+    );
+    assert_eq!(
+        base_body["summary"]["unmapped_catalog_elements"],
+        without_protocols
+    );
+    assert_eq!(base_body["summary"]["single_method_elements"], 0);
+
+    // Verify alphabetical sorting of by_macrodomain, by_scientific_class, and investigable_gaps.
+    let macros = base_body["by_macrodomain"].as_array().unwrap();
+    assert!(!macros.is_empty());
+    let macro_ids: Vec<&str> = macros
+        .iter()
+        .map(|m| m["macrodomain_id"].as_str().unwrap())
+        .collect();
+    let mut sorted_macro_ids = macro_ids.clone();
+    sorted_macro_ids.sort();
+    assert_eq!(macro_ids, sorted_macro_ids);
+
+    let classes = base_body["by_scientific_class"].as_array().unwrap();
+    assert!(!classes.is_empty());
+    let class_ids: Vec<&str> = classes
+        .iter()
+        .map(|c| c["scientific_class"].as_str().unwrap())
+        .collect();
+    let mut sorted_class_ids = class_ids.clone();
+    sorted_class_ids.sort();
+    assert_eq!(class_ids, sorted_class_ids);
+
+    let base_gaps = base_body["investigable_gaps"].as_array().unwrap();
+    assert_eq!(base_gaps.len() as u64, total_active);
+    let gap_ids: Vec<&str> = base_gaps
+        .iter()
+        .map(|g| g["node_id"].as_str().unwrap())
+        .collect();
+    let mut sorted_gap_ids = gap_ids.clone();
+    sorted_gap_ids.sort();
+    assert_eq!(gap_ids, sorted_gap_ids);
+
+    // Add 2 methods to a cataloged node (atus-episodio-categoria -> multimethod, leaves gap queue)
+    // and 1 method to an unmapped node (bem-estar-mental -> cobertura_metodo_unico).
+    let dpe_id = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee";
+    let entry_id = "ffffffff-ffff-4fff-8fff-ffffffffffff";
+    let (dpe_status, _) = local(
+        &router,
+        Method::POST,
+        "/api/dpe/import",
+        json!({
+            "id": dpe_id,
+            "channel": "texto_colado",
+            "context": "estudo",
+            "accepted": true,
+            "consent_version": "1.0.0",
+            "content": {
+                "kind": "texto",
+                "text": "Registro digital sintético para verificação HICO."
+            }
+        }),
+    )
+    .await;
+    assert_eq!(dpe_status, StatusCode::CREATED);
+
+    let (entry_status, _) = local(
+        &router,
+        Method::POST,
+        "/api/personal/entries",
+        json!({
+            "id": entry_id,
+            "activity_id": "diario",
+            "activity_version": "1.0.0",
+            "narrative": "Registro narrativo sintético para verificação HICO."
+        }),
+    )
+    .await;
+    assert_eq!(entry_status, StatusCode::OK);
+
+    for (node_id, method, source_id) in [
+        ("atus-episodio-categoria", "dpe", dpe_id),
+        ("atus-episodio-categoria", "caderno", entry_id),
+        ("bem-estar-mental", "dpe", dpe_id),
+    ] {
+        let (link_status, _) = local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": node_id,
+                "node_version": 1,
+                "source_id": source_id,
+                "method": method,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await;
+        assert_eq!(link_status, StatusCode::NO_CONTENT);
+    }
+
+    let (after_status, after_body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/operational-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(after_status, StatusCode::OK);
+    assert_eq!(after_body["summary"]["observed_elements"], 2);
+    assert_eq!(after_body["summary"]["observed_single_method_elements"], 1);
+    assert_eq!(after_body["summary"]["observed_multi_method_elements"], 1);
+    assert_eq!(after_body["summary"]["single_method_elements"], 1);
+    assert_eq!(
+        after_body["summary"]["unobserved_investigable_elements"],
+        with_protocols - 1
+    );
+    assert_eq!(
+        after_body["summary"]["unmapped_catalog_elements"],
+        without_protocols - 1
+    );
+
+    let after_gaps = after_body["investigable_gaps"].as_array().unwrap();
+    assert_eq!(after_gaps.len() as u64, total_active - 1);
+    assert!(
+        !after_gaps
+            .iter()
+            .any(|g| g["node_id"] == "atus-episodio-categoria"),
+        "elemento multimétodo sai da fila de lacunas"
+    );
+    let bem_estar_gap = after_gaps
+        .iter()
+        .find(|g| g["node_id"] == "bem-estar-mental")
+        .expect("bem-estar-mental deve aparecer como cobertura_metodo_unico");
+    assert_eq!(bem_estar_gap["gap_category"], "cobertura_metodo_unico");
+    assert_eq!(bem_estar_gap["observed_methods"], json!(["dpe"]));
+
+    // Revoking consent immediately blocks operational coverage access.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (revoked_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/operational-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(revoked_status, StatusCode::FORBIDDEN);
+}

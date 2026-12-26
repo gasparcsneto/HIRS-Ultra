@@ -139,6 +139,61 @@ export interface ReadinessAudit {
   elements: ReadinessElementEntry[]
   method_pairs: MethodCooccurrenceEntry[]
 }
+export interface OperationalCoverageSummary {
+  active_atlas_elements: number
+  elements_with_catalog_protocols: number
+  elements_without_catalog_protocols: number
+  observed_elements: number
+  observed_single_method_elements: number
+  observed_multi_method_elements: number
+  unobserved_investigable_elements: number
+  single_method_elements: number
+  unmapped_catalog_elements: number
+}
+export interface MacrodomainOperationalCoverage {
+  macrodomain_id: string
+  label: string
+  total_elements: number
+  investigable_elements: number
+  observed_elements: number
+  multimethod_elements: number
+  unobserved_investigable_elements: number
+  unmapped_elements: number
+}
+export interface ScientificClassOperationalCoverage {
+  scientific_class: string
+  label: string
+  total_elements: number
+  investigable_elements: number
+  observed_elements: number
+  multimethod_elements: number
+  unobserved_investigable_elements: number
+  unmapped_elements: number
+}
+export interface OperationalGapEntry {
+  node_id: string
+  label: string
+  revision: number
+  macrodomains: string[]
+  scientific_class: string
+  gap_category: 'lacuna_sem_observacao_com_protocolo' | 'cobertura_metodo_unico' | 'sem_indicador_catalogado_hmaa' | string
+  observed_methods: string[]
+  catalog_protocol_count: number
+}
+export interface OperationalCoverageAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  consent_version: string
+  consent_accepted_at: string
+  inference: string
+  independence: string
+  gap_policy: string
+  summary: OperationalCoverageSummary
+  by_macrodomain: MacrodomainOperationalCoverage[]
+  by_scientific_class: ScientificClassOperationalCoverage[]
+  investigable_gaps: OperationalGapEntry[]
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

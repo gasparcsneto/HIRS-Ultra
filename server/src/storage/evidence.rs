@@ -1,5 +1,6 @@
 //! Explicit, local connections between ontology revisions and authorized observations.
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::sync::LazyLock;
 
 use rusqlite::{Connection, OptionalExtension, TransactionBehavior, params};
 use serde::{Deserialize, Serialize};
@@ -8,8 +9,8 @@ use uuid::Uuid;
 
 use super::{Store, StoreError, personal};
 use crate::catalog::{
-    CURATION, INSTRUMENT_LINEAGE, OBSERVATION_GUIDES, ONTOLOGY, REGISTRY, SKAE, SKAE_EXPANSION,
-    SKAE_OTA, TPAE,
+    CURATION, INSTRUMENT_LINEAGE, OBSERVATION_GUIDES, ONTOLOGY, REGISTRY, SCIENTIFIC_CLASSES, SKAE,
+    SKAE_EXPANSION, SKAE_OTA, TPAE,
 };
 use crate::research::hmaa::ACTIVITIES;
 
@@ -1230,6 +1231,211 @@ pub struct ReadinessAudit {
 }
 
 #[derive(Serialize)]
+pub struct OperationalCoverageSummary {
+    active_atlas_elements: usize,
+    elements_with_catalog_protocols: usize,
+    elements_without_catalog_protocols: usize,
+    observed_elements: usize,
+    observed_single_method_elements: usize,
+    observed_multi_method_elements: usize,
+    unobserved_investigable_elements: usize,
+    single_method_elements: usize,
+    unmapped_catalog_elements: usize,
+}
+
+#[derive(Serialize)]
+pub struct MacrodomainOperationalCoverage {
+    macrodomain_id: String,
+    label: String,
+    total_elements: usize,
+    investigable_elements: usize,
+    observed_elements: usize,
+    multimethod_elements: usize,
+    unobserved_investigable_elements: usize,
+    unmapped_elements: usize,
+}
+
+#[derive(Serialize)]
+pub struct ScientificClassOperationalCoverage {
+    scientific_class: String,
+    label: String,
+    total_elements: usize,
+    investigable_elements: usize,
+    observed_elements: usize,
+    multimethod_elements: usize,
+    unobserved_investigable_elements: usize,
+    unmapped_elements: usize,
+}
+
+#[derive(Serialize)]
+pub struct OperationalGapEntry {
+    node_id: String,
+    label: String,
+    revision: i64,
+    macrodomains: Vec<String>,
+    scientific_class: String,
+    gap_category: &'static str,
+    observed_methods: Vec<String>,
+    catalog_protocol_count: usize,
+}
+
+#[derive(Serialize)]
+pub struct OperationalCoverageAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    gap_policy: &'static str,
+    summary: OperationalCoverageSummary,
+    by_macrodomain: Vec<MacrodomainOperationalCoverage>,
+    by_scientific_class: Vec<ScientificClassOperationalCoverage>,
+    investigable_gaps: Vec<OperationalGapEntry>,
+}
+
+struct CatalogActiveElement {
+    node_id: String,
+    label: String,
+    revision: i64,
+    macrodomains: Vec<String>,
+    scientific_class: String,
+    catalog_protocol_count: usize,
+}
+
+struct OperationalCatalogIndex {
+    active_elements: Vec<CatalogActiveElement>,
+    macrodomain_labels: BTreeMap<String, String>,
+    scientific_class_labels: BTreeMap<String, String>,
+}
+
+static OPERATIONAL_CATALOG_INDEX: LazyLock<OperationalCatalogIndex> = LazyLock::new(|| {
+    let mut latest_nodes: BTreeMap<&str, (i64, &Value)> = BTreeMap::new();
+    if let Some(nodes) = ONTOLOGY["nodes"].as_array() {
+        for entry in nodes {
+            let Some(id) = entry["id"].as_str() else {
+                continue;
+            };
+            let revision = entry["version"].as_i64().unwrap_or(1);
+            if latest_nodes
+                .get(id)
+                .is_none_or(|(current, _)| revision > *current)
+            {
+                latest_nodes.insert(id, (revision, entry));
+            }
+        }
+    }
+    latest_nodes.retain(|_, (_, entry)| entry["status"] != "descontinuado");
+
+    let mut macrodomain_labels: BTreeMap<String, String> = BTreeMap::new();
+    for (&id, &(_, entry)) in &latest_nodes {
+        if entry["kind"].as_str() == Some("macrodominio") {
+            let label = entry["label"].as_str().unwrap_or(id).to_string();
+            macrodomain_labels.insert(id.to_string(), label);
+        }
+    }
+
+    let mut parents: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+    if let Some(relations) = ONTOLOGY["relations"].as_array() {
+        for edge in relations {
+            if !matches!(
+                edge["predicate"].as_str(),
+                Some("parte_de" | "operacionaliza")
+            ) {
+                continue;
+            }
+            let (Some(from), Some(to)) = (edge["from"]["id"].as_str(), edge["to"]["id"].as_str())
+            else {
+                continue;
+            };
+            let from_ver = edge["from"]["version"].as_i64();
+            let to_ver = edge["to"]["version"].as_i64();
+            if latest_nodes
+                .get(from)
+                .is_some_and(|(ver, _)| Some(*ver) == from_ver)
+                && latest_nodes
+                    .get(to)
+                    .is_some_and(|(ver, _)| Some(*ver) == to_ver)
+            {
+                parents.entry(from).or_default().push(to);
+            }
+        }
+    }
+
+    let mut protocol_counts: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
+    for activity in ACTIVITIES.iter() {
+        let Some(protocol) = activity.protocol.as_ref() else {
+            continue;
+        };
+        protocol_counts
+            .entry(protocol.atlas_node)
+            .or_default()
+            .insert(activity.id);
+        for output in protocol.current_outputs() {
+            protocol_counts
+                .entry(output.indicator)
+                .or_default()
+                .insert(activity.id);
+        }
+    }
+
+    let mut scientific_class_labels: BTreeMap<String, String> = BTreeMap::new();
+    if let Some(labels) = SCIENTIFIC_CLASSES["labels"].as_object() {
+        for (k, v) in labels {
+            if let Some(label) = v.as_str() {
+                scientific_class_labels.insert(k.clone(), label.to_string());
+            }
+        }
+    }
+
+    let mut active_elements = Vec::new();
+    for (&id, &(revision, entry)) in &latest_nodes {
+        if entry["kind"].as_str() == Some("macrodominio") {
+            continue;
+        }
+        let label = entry["label"].as_str().unwrap_or(id).to_string();
+        let mut seen = BTreeSet::new();
+        let mut queue = VecDeque::from([id]);
+        let mut macros = BTreeSet::new();
+        while let Some(curr) = queue.pop_front() {
+            if !seen.insert(curr) {
+                continue;
+            }
+            if macrodomain_labels.contains_key(curr) {
+                macros.insert(curr.to_string());
+                continue;
+            }
+            if let Some(next_parents) = parents.get(curr) {
+                for &parent in next_parents {
+                    queue.push_back(parent);
+                }
+            }
+        }
+        let scientific_class = crate::catalog::scientific_class(id, revision)
+            .and_then(|v| v["class"].as_str())
+            .unwrap_or("indeterminado")
+            .to_string();
+        let catalog_protocol_count = protocol_counts.get(id).map_or(0, BTreeSet::len);
+        active_elements.push(CatalogActiveElement {
+            node_id: id.to_string(),
+            label,
+            revision,
+            macrodomains: macros.into_iter().collect(),
+            scientific_class,
+            catalog_protocol_count,
+        });
+    }
+    active_elements.sort_by(|a, b| a.node_id.cmp(&b.node_id));
+
+    OperationalCatalogIndex {
+        active_elements,
+        macrodomain_labels,
+        scientific_class_labels,
+    }
+});
+
+#[derive(Serialize)]
 pub struct ProvenanceAudit {
     version: &'static str,
     schema: &'static str,
@@ -2051,6 +2257,197 @@ impl Store {
             },
             elements,
             method_pairs,
+        })
+    }
+
+    pub fn evidence_operational_coverage(&self) -> Result<OperationalCoverageAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let all_links = links(&self.conn, None)?;
+        let mut observed_by_node: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        for link in all_links {
+            if link.consent_version == profile.consent_version
+                && link.consent_accepted_at == profile.accepted_at
+            {
+                observed_by_node
+                    .entry(link.node_id)
+                    .or_default()
+                    .insert(link.observation.method);
+            }
+        }
+
+        let catalog = &*OPERATIONAL_CATALOG_INDEX;
+        let mut macro_acc: BTreeMap<String, MacrodomainOperationalCoverage> = catalog
+            .macrodomain_labels
+            .iter()
+            .map(|(id, label)| {
+                (
+                    id.clone(),
+                    MacrodomainOperationalCoverage {
+                        macrodomain_id: id.clone(),
+                        label: label.clone(),
+                        total_elements: 0,
+                        investigable_elements: 0,
+                        observed_elements: 0,
+                        multimethod_elements: 0,
+                        unobserved_investigable_elements: 0,
+                        unmapped_elements: 0,
+                    },
+                )
+            })
+            .collect();
+
+        let mut class_acc: BTreeMap<String, ScientificClassOperationalCoverage> = BTreeMap::new();
+
+        let mut elements_with_catalog_protocols = 0usize;
+        let mut elements_without_catalog_protocols = 0usize;
+        let mut observed_elements = 0usize;
+        let mut observed_single_method_elements = 0usize;
+        let mut observed_multi_method_elements = 0usize;
+        let mut unobserved_investigable_elements = 0usize;
+        let mut single_method_elements = 0usize;
+        let mut unmapped_catalog_elements = 0usize;
+        let mut investigable_gaps = Vec::new();
+
+        for element in &catalog.active_elements {
+            let observed_methods: Vec<String> = observed_by_node
+                .get(&element.node_id)
+                .map(|methods| methods.iter().cloned().collect())
+                .unwrap_or_default();
+            let observed_count = observed_methods.len();
+            let is_investigable = element.catalog_protocol_count > 0;
+            let is_observed = observed_count > 0;
+            let is_multimethod = observed_count >= 2;
+            let is_unobserved_investigable = !is_observed && is_investigable;
+            let is_unmapped = !is_investigable;
+
+            if is_investigable {
+                elements_with_catalog_protocols += 1;
+            } else {
+                elements_without_catalog_protocols += 1;
+            }
+            if is_observed {
+                observed_elements += 1;
+                if is_multimethod {
+                    observed_multi_method_elements += 1;
+                } else {
+                    observed_single_method_elements += 1;
+                }
+            }
+
+            for macro_id in &element.macrodomains {
+                if let Some(entry) = macro_acc.get_mut(macro_id) {
+                    entry.total_elements += 1;
+                    if is_investigable {
+                        entry.investigable_elements += 1;
+                    }
+                    if is_observed {
+                        entry.observed_elements += 1;
+                    }
+                    if is_multimethod {
+                        entry.multimethod_elements += 1;
+                    }
+                    if is_unobserved_investigable {
+                        entry.unobserved_investigable_elements += 1;
+                    }
+                    if is_unmapped {
+                        entry.unmapped_elements += 1;
+                    }
+                }
+            }
+
+            let class_label = catalog
+                .scientific_class_labels
+                .get(&element.scientific_class)
+                .cloned()
+                .unwrap_or_else(|| element.scientific_class.clone());
+            let class_entry = class_acc
+                .entry(element.scientific_class.clone())
+                .or_insert_with(|| ScientificClassOperationalCoverage {
+                    scientific_class: element.scientific_class.clone(),
+                    label: class_label,
+                    total_elements: 0,
+                    investigable_elements: 0,
+                    observed_elements: 0,
+                    multimethod_elements: 0,
+                    unobserved_investigable_elements: 0,
+                    unmapped_elements: 0,
+                });
+            class_entry.total_elements += 1;
+            if is_investigable {
+                class_entry.investigable_elements += 1;
+            }
+            if is_observed {
+                class_entry.observed_elements += 1;
+            }
+            if is_multimethod {
+                class_entry.multimethod_elements += 1;
+            }
+            if is_unobserved_investigable {
+                class_entry.unobserved_investigable_elements += 1;
+            }
+            if is_unmapped {
+                class_entry.unmapped_elements += 1;
+            }
+
+            let gap_category = if observed_count == 1 {
+                single_method_elements += 1;
+                Some("cobertura_metodo_unico")
+            } else if observed_count == 0 && is_investigable {
+                unobserved_investigable_elements += 1;
+                Some("lacuna_sem_observacao_com_protocolo")
+            } else if observed_count == 0 && !is_investigable {
+                unmapped_catalog_elements += 1;
+                Some("sem_indicador_catalogado_hmaa")
+            } else {
+                None
+            };
+
+            if let Some(gap_category) = gap_category {
+                investigable_gaps.push(OperationalGapEntry {
+                    node_id: element.node_id.clone(),
+                    label: element.label.clone(),
+                    revision: element.revision,
+                    macrodomains: element.macrodomains.clone(),
+                    scientific_class: element.scientific_class.clone(),
+                    gap_category,
+                    observed_methods,
+                    catalog_protocol_count: element.catalog_protocol_count,
+                });
+            }
+        }
+
+        let by_macrodomain: Vec<MacrodomainOperationalCoverage> = macro_acc
+            .into_values()
+            .filter(|entry| entry.total_elements > 0)
+            .collect();
+        let by_scientific_class: Vec<ScientificClassOperationalCoverage> =
+            class_acc.into_values().collect();
+
+        Ok(OperationalCoverageAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.operational-coverage/v1",
+            ontology_release: &ONTOLOGY["release"],
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            gap_policy: "ausencia_de_vinculo_nao_indica_ausencia_de_caracteristica",
+            summary: OperationalCoverageSummary {
+                active_atlas_elements: catalog.active_elements.len(),
+                elements_with_catalog_protocols,
+                elements_without_catalog_protocols,
+                observed_elements,
+                observed_single_method_elements,
+                observed_multi_method_elements,
+                unobserved_investigable_elements,
+                single_method_elements,
+                unmapped_catalog_elements,
+            },
+            by_macrodomain,
+            by_scientific_class,
+            investigable_gaps,
         })
     }
 }

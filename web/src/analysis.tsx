@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   analysisHref, atlasHref, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  type Coverage, type EvidenceTimeline, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -15,6 +15,16 @@ const methodLabel = (method: string) => methodLabels[method] ?? method
 
 type DirectionFilter = 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
 type RevisionStatusFilter = 'todas' | 'vigente' | 'revisao_anterior' | 'no_ausente_no_catalogo'
+type OperationalGapCategoryFilter = 'todas' | 'lacuna_sem_observacao_com_protocolo' | 'cobertura_metodo_unico' | 'sem_indicador_catalogado_hmaa'
+
+const OPERATIONAL_ABSTENTION_NOTE =
+  'Ausência de vínculo não indica ausência de característica; contagens estritamente descritivas sem pontuação, prioridade ou inferência.'
+
+const operationalGapCategoryLabels: Record<string, string> = {
+  lacuna_sem_observacao_com_protocolo: 'Sem observação (com protocolo HMAA)',
+  cobertura_metodo_unico: 'Observado em método único',
+  sem_indicador_catalogado_hmaa: 'Sem indicador HMAA catalogado',
+}
 
 type ProvenanceVerificationResult =
   | {
@@ -441,6 +451,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [readinessMultiplicityFilter, setReadinessMultiplicityFilter] = useState<'todos' | 'unico' | 'multiplo'>('todos')
   const [readinessProtocolFilter, setReadinessProtocolFilter] = useState<'todos' | 'com_protocolo' | 'sem_protocolo'>('todos')
   const [readinessBlockerFilter, setReadinessBlockerFilter] = useState<string>('todos')
+  const [operationalCoverage, setOperationalCoverage] = useState<OperationalCoverageAudit>()
+  const [operationalExportStatus, setOperationalExportStatus] = useState('')
+  const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
+  const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
+  const [operationalGapVisibleCount, setOperationalGapVisibleCount] = useState<number>(50)
   const [hashCopyStatus, setHashCopyStatus] = useState('')
   const [revisionStatusFilter, setRevisionStatusFilter] = useState<RevisionStatusFilter>('todas')
   const [onlySharedSourceElements, setOnlySharedSourceElements] = useState(false)
@@ -517,8 +532,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.scrollIntoView({ behavior: 'smooth', block: 'start' })
         section.focus()
       }
+    } else if (targetSection === 'cobertura-operacional' && operationalCoverage) {
+      const section = document.getElementById('cobertura-operacional')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -527,12 +549,14 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<EvidenceTimeline>('/personal/evidence/timeline', { signal: controller.signal }),
       api<ProvenanceAudit>('/personal/evidence/provenance-audit', { signal: controller.signal }),
       api<ReadinessAudit>('/personal/evidence/readiness-audit', { signal: controller.signal }),
+      api<OperationalCoverageAudit>('/personal/evidence/operational-coverage', { signal: controller.signal }),
     ])
-      .then(([cov, tl, audit, readiness]) => {
+      .then(([cov, tl, audit, readiness, operational]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
         setReadinessAudit(readiness)
+        setOperationalCoverage(operational)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -1460,6 +1484,127 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setReadinessExportStatus(`Pacote de prontidão multimétodo CSV exportado (${readinessAudit.summary.observed_elements} elementos observados).`)
   }
 
+  const exportOperationalCoverageJson = () => {
+    if (!operationalCoverage) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const payload = {
+      schema: 'hirs-ultra.analysis.operational-coverage/v1',
+      exported_at: new Date().toISOString(),
+      source_endpoint: '/api/personal/evidence/operational-coverage',
+      provenance: {
+        ontology_release: operationalCoverage.ontology_release,
+        consent_version: operationalCoverage.consent_version,
+        consent_accepted_at: operationalCoverage.consent_accepted_at,
+      },
+      inference: operationalCoverage.inference,
+      independence: operationalCoverage.independence,
+      gap_policy: operationalCoverage.gap_policy,
+      summary: operationalCoverage.summary,
+      by_macrodomain: operationalCoverage.by_macrodomain,
+      by_scientific_class: operationalCoverage.by_scientific_class,
+      investigable_gaps: operationalCoverage.investigable_gaps,
+    }
+    triggerDownload(
+      `hirs-auditoria-cobertura-operacional-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setOperationalExportStatus(
+      `Pacote de cobertura operacional JSON exportado (${operationalCoverage.summary.active_atlas_elements} elementos ativos, ${operationalCoverage.investigable_gaps.length} lacunas factuais).`,
+    )
+  }
+
+  const exportOperationalCoverageCsv = () => {
+    if (!operationalCoverage) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const header = [
+      'tipo_registro',
+      'identificador',
+      'rotulo',
+      'revisao',
+      'macrodominios',
+      'classe_cientifica',
+      'categoria_lacuna',
+      'metodos_observados',
+      'protocolos_hmaa',
+      'total_elementos',
+      'investigaveis',
+      'observados',
+      'multimetodo',
+      'lacunas_investigaveis',
+      'sem_protocolo_hmaa',
+    ]
+    const macroRows = operationalCoverage.by_macrodomain.map((entry) => [
+      'macrodominio',
+      entry.macrodomain_id,
+      entry.label,
+      '',
+      entry.macrodomain_id,
+      '',
+      '',
+      '',
+      '',
+      entry.total_elements,
+      entry.investigable_elements,
+      entry.observed_elements,
+      entry.multimethod_elements,
+      entry.unobserved_investigable_elements,
+      entry.unmapped_elements,
+    ])
+    const classRows = operationalCoverage.by_scientific_class.map((entry) => [
+      'classe_cientifica',
+      entry.scientific_class,
+      entry.label,
+      '',
+      '',
+      entry.scientific_class,
+      '',
+      '',
+      '',
+      entry.total_elements,
+      entry.investigable_elements,
+      entry.observed_elements,
+      entry.multimethod_elements,
+      entry.unobserved_investigable_elements,
+      entry.unmapped_elements,
+    ])
+    const gapRows = operationalCoverage.investigable_gaps.map((entry) => [
+      'lacuna_factual',
+      entry.node_id,
+      entry.label,
+      entry.revision,
+      entry.macrodomains.join(';'),
+      entry.scientific_class,
+      entry.gap_category,
+      entry.observed_methods.join(';'),
+      entry.catalog_protocol_count,
+      '',
+      '',
+      '',
+      '',
+      '',
+      '',
+    ])
+    const lines = [
+      '# schema: hirs-ultra.analysis.operational-coverage/v1',
+      `# ontology_release: ${operationalCoverage.ontology_release}`,
+      `# inference: ${operationalCoverage.inference}`,
+      `# independence: ${operationalCoverage.independence}`,
+      `# gap_policy: ${operationalCoverage.gap_policy}`,
+      `# exported_at: ${new Date().toISOString()}`,
+      header.map(escapeCsvCell).join(','),
+      ...[...macroRows, ...classRows, ...gapRows].map((row) => row.map(escapeCsvCell).join(',')),
+    ]
+    triggerDownload(
+      `hirs-auditoria-cobertura-operacional-${stamp}.csv`,
+      lines.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setOperationalExportStatus(
+      `Pacote de cobertura operacional CSV exportado (${operationalCoverage.summary.active_atlas_elements} elementos ativos, ${operationalCoverage.investigable_gaps.length} lacunas factuais).`,
+    )
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -1612,6 +1757,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {readinessAudit && (
               <a className="section-jump-link" href="#analise?secao=prontidao-multimetodo" onClick={(e) => { e.preventDefault(); setTargetSection('prontidao-multimetodo'); const el = document.getElementById('prontidao-multimetodo'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Prontidão multimétodo
+              </a>
+            )}
+            {operationalCoverage && (
+              <a className="section-jump-link" href="#analise?secao=cobertura-operacional" onClick={(e) => { e.preventDefault(); setTargetSection('cobertura-operacional'); const el = document.getElementById('cobertura-operacional'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Cobertura operacional
               </a>
             )}
           </nav>
@@ -3055,6 +3205,353 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                 </div>
 
                 <p id="readiness-audit-note" className="muted small">{READINESS_ABSTENTION_NOTE}</p>
+              </section>
+            )
+          })()}
+
+          {operationalCoverage && (() => {
+            const oSummary = operationalCoverage.summary
+            const oMacros = operationalCoverage.by_macrodomain
+            const oClasses = operationalCoverage.by_scientific_class
+            const oMaxMacro = Math.max(1, ...oMacros.map((entry) => entry.total_elements))
+            const oRowHeight = 26
+            const oChartHeight = oMacros.length * oRowHeight + 28
+            const filteredOperationalGaps = operationalCoverage.investigable_gaps.filter((entry) => {
+              if (operationalGapCategoryFilter !== 'todas' && entry.gap_category !== operationalGapCategoryFilter) return false
+              if (operationalMacroFilter !== 'todos' && !entry.macrodomains.includes(operationalMacroFilter)) return false
+              return true
+            })
+            const visibleOperationalGaps = filteredOperationalGaps.slice(0, operationalGapVisibleCount)
+            const hasOperationalFilters =
+              operationalGapCategoryFilter !== 'todas' || operationalMacroFilter !== 'todos'
+            const resetOperationalFilters = () => {
+              setOperationalGapCategoryFilter('todas')
+              setOperationalMacroFilter('todos')
+              setOperationalGapVisibleCount(50)
+            }
+            const macroLabelMap = new Map(oMacros.map((m) => [m.macrodomain_id, m.label]))
+            const classLabelMap = new Map(oClasses.map((c) => [c.scientific_class, c.label]))
+
+            return (
+              <section
+                className="section-card"
+                id="cobertura-operacional"
+                tabIndex={-1}
+                aria-labelledby="operational-coverage-title"
+                aria-describedby="operational-coverage-note"
+              >
+                <h2 id="operational-coverage-title">Auditoria de cobertura operacional e lacunas investigáveis</h2>
+                <p className="muted">
+                  Inventário descritivo derivado de <code>/api/personal/evidence/operational-coverage</code> (ontologia {operationalCoverage.ontology_release}): contagens factuais de elementos ativos por macrodomínio, classe científica e categoria de lacuna operacional, sem escore, nota de cobertura ou ordenação por prioridade.
+                </p>
+
+                <dl className="summary-grid">
+                  <div>
+                    <dt>Elementos ativos no Atlas</dt>
+                    <dd>{oSummary.active_atlas_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Com protocolo HMAA catalogado</dt>
+                    <dd>{oSummary.elements_with_catalog_protocols}</dd>
+                  </div>
+                  <div>
+                    <dt>Sem protocolo HMAA catalogado</dt>
+                    <dd>{oSummary.elements_without_catalog_protocols}</dd>
+                  </div>
+                  <div>
+                    <dt>Observados (1 método)</dt>
+                    <dd>{oSummary.observed_single_method_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Observados (2+ métodos)</dt>
+                    <dd>{oSummary.observed_multi_method_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Lacunas investigáveis sem observação</dt>
+                    <dd>{oSummary.unobserved_investigable_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Lacunas de método único</dt>
+                    <dd>{oSummary.single_method_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Sem indicador HMAA catalogado (não observados)</dt>
+                    <dd>{oSummary.unmapped_catalog_elements}</dd>
+                  </div>
+                </dl>
+
+                <div className="analysis-export-bar">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={exportOperationalCoverageJson}
+                  >
+                    Exportar cobertura operacional (JSON)
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={exportOperationalCoverageCsv}
+                  >
+                    Exportar cobertura operacional (CSV)
+                  </button>
+                  {operationalExportStatus && (
+                    <span className="muted small" role="status" aria-live="polite">
+                      {operationalExportStatus}
+                    </span>
+                  )}
+                </div>
+
+                <div className="readiness-subsection">
+                  <h3>Distribuição descritiva por macrodomínio (ordem alfabética)</h3>
+                  <p className="muted small">
+                    Barras proporcionais ao total de elementos ativos em cada macrodomínio: observados, investigáveis sem observação (com protocolo HMAA) e sem indicador HMAA catalogado.
+                  </p>
+                  <div className="operational-chart-scroll">
+                    <svg
+                      className="operational-chart"
+                      role="img"
+                      aria-label="Distribuição descritiva de elementos ativos por macrodomínio em ordem alfabética"
+                      viewBox={`0 0 680 ${oChartHeight}`}
+                    >
+                      <title>Cobertura operacional descritiva por macrodomínio</title>
+                      {oMacros.map((entry, idx) => {
+                        const y = 10 + idx * oRowHeight
+                        const barWidthMax = 360
+                        const observedW = Math.round((entry.observed_elements / oMaxMacro) * barWidthMax)
+                        const unobservedInvW = Math.round((entry.unobserved_investigable_elements / oMaxMacro) * barWidthMax)
+                        const unmappedNotObs = Math.max(
+                          0,
+                          entry.total_elements - entry.observed_elements - entry.unobserved_investigable_elements,
+                        )
+                        const unmappedW = Math.round((unmappedNotObs / oMaxMacro) * barWidthMax)
+                        const shortLabel = entry.label.length > 26 ? `${entry.label.slice(0, 25)}…` : entry.label
+                        return (
+                          <g key={entry.macrodomain_id} transform={`translate(0, ${y})`}>
+                            <text x="0" y="14" className="operational-chart-label">
+                              {entry.macrodomain_id} · {shortLabel}
+                            </text>
+                            <rect x="240" y="3" width={observedW} height="14" className="operational-bar-observed" />
+                            <rect x={240 + observedW} y="3" width={unobservedInvW} height="14" className="operational-bar-investigable" />
+                            <rect x={240 + observedW + unobservedInvW} y="3" width={unmappedW} height="14" className="operational-bar-unmapped" />
+                            <text x="610" y="14" className="operational-chart-count">
+                              {entry.observed_elements}/{entry.total_elements}
+                            </text>
+                          </g>
+                        )
+                      })}
+                    </svg>
+                  </div>
+                </div>
+
+                <div className="readiness-subsection">
+                  <h3>Cobertura operacional por macrodomínio (ordem alfabética)</h3>
+                  <div className="matrix-scroll">
+                    <table className="provenance-table readiness-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Macrodomínio</th>
+                          <th scope="col">Total de elementos</th>
+                          <th scope="col">Investigáveis (HMAA)</th>
+                          <th scope="col">Observados</th>
+                          <th scope="col">Multimétodo (2+)</th>
+                          <th scope="col">Investigáveis sem observação</th>
+                          <th scope="col">Sem protocolo HMAA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {oMacros.map((entry) => (
+                          <tr key={entry.macrodomain_id}>
+                            <td>
+                              <strong>{entry.label}</strong>
+                              <div className="muted small"><code>{entry.macrodomain_id}</code></div>
+                            </td>
+                            <td className="matrix-num">{entry.total_elements}</td>
+                            <td className="matrix-num">{entry.investigable_elements}</td>
+                            <td className="matrix-num">{entry.observed_elements}</td>
+                            <td className="matrix-num">{entry.multimethod_elements}</td>
+                            <td className="matrix-num">{entry.unobserved_investigable_elements}</td>
+                            <td className="matrix-num">{entry.unmapped_elements}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="readiness-subsection">
+                  <h3>Cobertura operacional por classe científica (ordem alfabética)</h3>
+                  <div className="matrix-scroll">
+                    <table className="provenance-table readiness-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Classe científica</th>
+                          <th scope="col">Total de elementos</th>
+                          <th scope="col">Investigáveis (HMAA)</th>
+                          <th scope="col">Observados</th>
+                          <th scope="col">Multimétodo (2+)</th>
+                          <th scope="col">Investigáveis sem observação</th>
+                          <th scope="col">Sem protocolo HMAA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {oClasses.map((entry) => (
+                          <tr key={entry.scientific_class}>
+                            <td>
+                              <strong>{entry.label}</strong>
+                              <div className="muted small"><code>{entry.scientific_class}</code></div>
+                            </td>
+                            <td className="matrix-num">{entry.total_elements}</td>
+                            <td className="matrix-num">{entry.investigable_elements}</td>
+                            <td className="matrix-num">{entry.observed_elements}</td>
+                            <td className="matrix-num">{entry.multimethod_elements}</td>
+                            <td className="matrix-num">{entry.unobserved_investigable_elements}</td>
+                            <td className="matrix-num">{entry.unmapped_elements}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div className="readiness-subsection">
+                  <h3>Fila factual alfabética de lacunas investigáveis</h3>
+                  <div className="operational-filters" role="group" aria-label="Filtros descritivos de lacunas operacionais">
+                    <div className="readiness-filter-group">
+                      <span className="readiness-filter-label">Categoria factual da lacuna</span>
+                      <div className="readiness-filter-controls">
+                        {([
+                          ['todas', 'Todas'],
+                          ['lacuna_sem_observacao_com_protocolo', 'Sem observação (HMAA)'],
+                          ['cobertura_metodo_unico', 'Método único'],
+                          ['sem_indicador_catalogado_hmaa', 'Sem indicador HMAA'],
+                        ] as const).map(([value, label]) => (
+                          <button
+                            key={value}
+                            type="button"
+                            className="button secondary"
+                            aria-pressed={operationalGapCategoryFilter === value}
+                            onClick={() => {
+                              setOperationalGapCategoryFilter(value)
+                              setOperationalGapVisibleCount(50)
+                            }}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="readiness-filter-group readiness-blocker-filter">
+                      <label htmlFor="operational-macro-filter" className="readiness-filter-label">
+                        Macrodomínio
+                      </label>
+                      <select
+                        id="operational-macro-filter"
+                        className="readiness-filter-select"
+                        value={operationalMacroFilter}
+                        onChange={(e) => {
+                          setOperationalMacroFilter(e.target.value)
+                          setOperationalGapVisibleCount(50)
+                        }}
+                      >
+                        <option value="todos">Todos os macrodomínios</option>
+                        {oMacros.map((macro) => (
+                          <option key={macro.macrodomain_id} value={macro.macrodomain_id}>
+                            {macro.macrodomain_id} — {macro.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {hasOperationalFilters && (
+                      <div className="readiness-filter-group">
+                        <button
+                          type="button"
+                          className="button secondary"
+                          onClick={resetOperationalFilters}
+                        >
+                          Restaurar recorte operacional
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  <p
+                    className="muted small readiness-filter-status"
+                    data-testid="operational-gap-count"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    Exibindo {filteredOperationalGaps.length} de {operationalCoverage.investigable_gaps.length}{' '}
+                    {operationalCoverage.investigable_gaps.length === 1 ? 'lacuna factual' : 'lacunas factuais'}
+                    {filteredOperationalGaps.length > visibleOperationalGaps.length
+                      ? ` (primeiras ${visibleOperationalGaps.length} em ordem alfabética)`
+                      : '.'}
+                  </p>
+
+                  <div className="matrix-scroll">
+                    <table className="provenance-table readiness-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Elemento</th>
+                          <th scope="col">Macrodomínios</th>
+                          <th scope="col">Classe científica</th>
+                          <th scope="col">Categoria factual</th>
+                          <th scope="col">Métodos observados</th>
+                          <th scope="col">Protocolos HMAA</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {visibleOperationalGaps.length === 0 ? (
+                          <tr className="readiness-empty-row">
+                            <td colSpan={6} className="muted small">
+                              Nenhuma lacuna factual corresponde ao recorte selecionado.
+                            </td>
+                          </tr>
+                        ) : visibleOperationalGaps.map((entry) => (
+                          <tr key={entry.node_id}>
+                            <td>
+                              <a href={atlasHref(entry.node_id)}><strong>{entry.label}</strong></a>
+                              <div className="muted small"><code>{entry.node_id}</code> · rev. {entry.revision}</div>
+                            </td>
+                            <td>
+                              {entry.macrodomains.map((macroId) => macroLabelMap.get(macroId) ?? macroId).join(', ')}
+                            </td>
+                            <td>
+                              {classLabelMap.get(entry.scientific_class) ?? entry.scientific_class}
+                            </td>
+                            <td>
+                              <span className="operational-gap-badge">
+                                {operationalGapCategoryLabels[entry.gap_category] ?? entry.gap_category}
+                              </span>
+                            </td>
+                            <td>
+                              {entry.observed_methods.length === 0
+                                ? <span className="muted small">Nenhum</span>
+                                : entry.observed_methods.map((method) => methodLabels[method] ?? method).join(', ')}
+                            </td>
+                            <td className="matrix-num">{entry.catalog_protocol_count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {filteredOperationalGaps.length > visibleOperationalGaps.length && (
+                    <div className="analysis-export-bar">
+                      <button
+                        type="button"
+                        className="button secondary"
+                        onClick={() => setOperationalGapVisibleCount((prev) => prev + 50)}
+                      >
+                        Mostrar mais 50 lacunas
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <p id="operational-coverage-note" className="muted small">{OPERATIONAL_ABSTENTION_NOTE}</p>
               </section>
             )
           })()}
