@@ -3,6 +3,58 @@ import { api, ApiError, type Foundation } from './api'
 import { planningReasons, readDashboardPlan, stopReasons, type Snapshot } from './assessment'
 import { atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
 
+type MacroScope = { id: string; label: string; links: number; covered: number; candidate_nodes: number }
+
+// Barras descritivas: características com vínculos de evidência entre as características candidatas do macrodomínio.
+function CoverageChart({ macros }: { macros: MacroScope[] }) {
+  const rows = macros.filter((scope) => scope.candidate_nodes > 0)
+  if (rows.length === 0) return null
+  return (
+    <figure className="chart-card">
+      <figcaption><h3>Cobertura por macrodomínio</h3></figcaption>
+      <ul className="chart-bars">
+        {rows.map((scope) => {
+          const width = Math.min(scope.covered / scope.candidate_nodes, 1) * 100
+          return <li key={scope.id}>
+            <a href={atlasHref(scope.id)}>{scope.label}</a>
+            <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+              <rect x="0" y="0" width={width} height="8" fill="var(--accent)" rx="1.5" opacity="0.85" />
+            </svg>
+            <span className="chart-count">{scope.covered} de {scope.candidate_nodes} características candidatas com vínculos · {scope.links} {scope.links === 1 ? 'vínculo' : 'vínculos'}</span>
+          </li>
+        })}
+      </ul>
+      <p className="muted small">Contagens descritivas de vínculos de evidência por macrodomínio ativo. Não representam escore, nível ou precisão psicométrica.</p>
+    </figure>
+  )
+}
+
+// Duas contagens de execução lado a lado, sem percentual nem meta.
+function ExecutionChart({ snapshot }: { snapshot: Snapshot }) {
+  const rows = [
+    { id: 'conclusoes', label: 'Conclusões sob o consentimento vigente', value: snapshot.completed_activities },
+    { id: 'tempo', label: 'Atividades com tempo declarado hoje', value: snapshot.budget.measured_activities },
+  ]
+  const max = Math.max(...rows.map((row) => row.value), 1)
+  return (
+    <figure className="chart-card">
+      <figcaption><h3>Execução registrada</h3></figcaption>
+      <ul className="chart-bars">
+        {rows.map((row) => <li key={row.id}>
+          <span>{row.label}</span>
+          <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+            <rect x="0" y="0" width={(row.value / max) * 100} height="8" fill="var(--accent)" rx="1.5" opacity="0.85" />
+          </svg>
+          <span className="chart-count">{row.value}</span>
+        </li>)}
+      </ul>
+      <p className="muted small">{snapshot.budget.measured_estimate_minutes} min estimados · {snapshot.budget.measured_actual_minutes} min declarados hoje. As contagens se referem à execução. A precisão psicométrica permanece indeterminada.</p>
+    </figure>
+  )
+}
+
 export function ParticipantDashboard({ foundation }: { foundation: Foundation }) {
   const [snapshot, setSnapshot] = useState<Snapshot | null>()
   const [evidence, setEvidence] = useState<Coverage[]>()
@@ -47,7 +99,7 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
     {snapshot === null && <section className="card panel">
       <h2>Começar pelo cadastro local</h2>
       <p>Use um apelido e revise o consentimento antes de registrar uma atividade.</p>
-      <a className="button" href="#pesquisa-pessoal">Abrir cadastro e consentimento</a>
+      <a className="button secondary" href="#pesquisa-pessoal">Abrir cadastro e consentimento</a>
     </section>}
     {configured && next && <section className="card panel next-activity" aria-labelledby="next-activity-title">
       <h2 id="next-activity-title">{snapshot.running ? 'Continue sua atividade' : 'Próxima atividade sugerida'}</h2>
@@ -59,6 +111,10 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
       </details>}
       <a className="button" href="#avaliacoes-modulares?ir=atividade">{snapshot.running ? 'Abrir atividade em andamento' : 'Ver atividade no plano'}</a>
     </section>}
+    {configured && snapshot && <div className="charts-row">
+      <CoverageChart macros={macros} />
+      <ExecutionChart snapshot={snapshot} />
+    </div>}
     {snapshot && <div className="participant-grid">
       <section className="card panel">
         <h2>{level?.name ?? 'Escolha a profundidade'}</h2>

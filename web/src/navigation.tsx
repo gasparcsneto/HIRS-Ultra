@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import {
   BookOpen, ChartNoAxesCombined, ClipboardList, Database, Ellipsis, FlaskConical, History, House,
-  Layers3, LibraryBig, Network, PanelLeftClose, PanelLeftOpen, ShieldCheck, X,
+  Layers3, LibraryBig, Network, PanelLeftClose, PanelLeftOpen, ShieldCheck, X, ChevronDown,
 } from 'lucide-react'
 
 const investigation = [
@@ -14,6 +14,7 @@ const investigation = [
 const activities = [
   { id: 'pesquisa-pessoal', label: 'Pesquisa pessoal', icon: BookOpen },
   { id: 'biblioteca', label: 'Biblioteca de atividades', icon: LibraryBig },
+  { id: 'analise', label: 'Análise', icon: ChartNoAxesCombined },
 ] as const
 
 const advanced = [
@@ -39,16 +40,42 @@ export function currentPage(route: string): Page {
   return navigation.find(({ id }) => id === path)?.id ?? 'painel'
 }
 
-function NavigationGroup({ title, items, page, collapsed, select }: {
-  title: string; items: readonly Destination[]; page: Page; collapsed?: boolean; select?: () => void
+function NavigationLinks({ items, page, collapsed, select }: {
+  items: readonly Destination[]; page: Page; collapsed?: boolean; select?: () => void
 }) {
+  return <div className="navigation-links">{items.map(({ id, label, icon: Icon }) =>
+    <a key={id} href={'#' + id} aria-label={label} title={collapsed ? label : undefined}
+      aria-current={id === page ? 'page' : undefined} onClick={select}>
+      <Icon aria-hidden="true" size={19} /><span>{label}</span>
+    </a>)}</div>
+}
+
+function NavigationGroup({ title, items, page, collapsed, select, collapsible = false }: {
+  title: string; items: readonly Destination[]; page: Page; collapsed?: boolean; select?: () => void
+  collapsible?: boolean
+}) {
+  // Os grupos começam abertos para manter todos os destinos alcançáveis por teclado e pelos testes.
+  const [open, setOpen] = useState(true)
+  const holdsCurrent = items.some(({ id }) => id === page)
+  if (!collapsible) {
+    return <div className="navigation-group" role="group" aria-label={title}>
+      <p aria-hidden="true">{title}</p>
+      <NavigationLinks items={items} page={page} collapsed={collapsed} select={select} />
+    </div>
+  }
+  if (collapsed) {
+    return <div className="navigation-group" role="group" aria-label={title}>
+      <NavigationLinks items={items} page={page} collapsed select={select} />
+    </div>
+  }
+  // O grupo da página atual permanece visível mesmo depois de ser recolhido.
+  const expanded = open || holdsCurrent
   return <div className="navigation-group" role="group" aria-label={title}>
-    <p aria-hidden="true">{title}</p>
-    <div className="navigation-links">{items.map(({ id, label, icon: Icon }) =>
-      <a key={id} href={'#' + id} aria-label={label} title={collapsed ? label : undefined}
-        aria-current={id === page ? 'page' : undefined} onClick={select}>
-        <Icon aria-hidden="true" size={19} /><span>{label}</span>
-      </a>)}</div>
+    <button type="button" className="group-toggle" onClick={() => setOpen(!expanded)} aria-expanded={expanded}>
+      <span>{title}</span>
+      <ChevronDown size={16} className={expanded ? 'open' : ''} aria-hidden="true" />
+    </button>
+    {expanded && <NavigationLinks items={items} page={page} select={select} />}
   </div>
 }
 
@@ -68,8 +95,8 @@ export function DesktopNavigation({ page, collapsed, onToggle }: {
       </button>
     </div>
     <nav id="menu-lateral" aria-label="Navegação principal">
-      <NavigationGroup title="Minha investigação" items={[...investigation, ...activities]} page={page} collapsed={collapsed} />
-      {advanced.map(({ title, pages }) => <NavigationGroup key={title} title={title} items={pages} page={page} collapsed={collapsed} />)}
+      <NavigationGroup title="Minha investigação" items={[...investigation, ...activities]} page={page} collapsed={collapsed} collapsible />
+      {advanced.map(({ title, pages }) => <NavigationGroup key={title} title={title} items={pages} page={page} collapsed={collapsed} collapsible />)}
     </nav>
   </aside>
 }

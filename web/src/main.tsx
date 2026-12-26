@@ -1,6 +1,7 @@
 import { atlasHref, EvidenceIntegration, normalizeAtlasSearch } from './evidence-integration'
 import { ModularAssessment, ProtocolLibrary } from './assessment'
 import { ParticipantDashboard } from './participant-dashboard'
+import { AdvancedAnalysis } from './analysis'
 import { DesktopNavigation, MobileNavigation, currentPage } from './navigation'
 import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
@@ -107,6 +108,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
           {foundation && session ? (
             <>
               {page === 'painel' && <ParticipantDashboard foundation={foundation} />}
+              {page === 'analise' && foundation && <AdvancedAnalysis foundation={foundation} />}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
               {page === 'pesquisa-pessoal' && <DeferredView pending="Carregando a pesquisa pessoal…" failure="Não foi possível carregar a pesquisa pessoal.">
