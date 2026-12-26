@@ -1170,6 +1170,66 @@ pub struct ProtocolProvenanceEntry {
 }
 
 #[derive(Serialize)]
+pub struct ReadinessAuditSummary {
+    active_atlas_elements: usize,
+    observed_elements: usize,
+    elements_single_method: usize,
+    elements_multi_method: usize,
+    elements_with_catalog_protocols: usize,
+    elements_without_catalog_protocols: usize,
+    elements_with_blockers: usize,
+    total_documented_blockers: usize,
+    distinct_method_pairs: usize,
+}
+
+#[derive(Serialize)]
+pub struct ReadinessCatalogProtocol {
+    activity_id: &'static str,
+    title: &'static str,
+    method: crate::research::hmaa::Method,
+    eligibility: &'static str,
+    edition: &'static str,
+    guide_version: &'static str,
+    execution_mode: &'static str,
+    atlas_node: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct ReadinessElementEntry {
+    node_id: String,
+    revision: i64,
+    observed_methods: Vec<String>,
+    distinct_observed_methods: usize,
+    distinct_sources: usize,
+    shared_source_links: usize,
+    catalog_protocols: Vec<ReadinessCatalogProtocol>,
+    documented_blockers: Vec<&'static str>,
+}
+
+#[derive(Serialize)]
+pub struct MethodCooccurrenceEntry {
+    method_a: String,
+    method_b: String,
+    element_count: usize,
+    note: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct ReadinessAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    readiness_policy: &'static str,
+    summary: ReadinessAuditSummary,
+    elements: Vec<ReadinessElementEntry>,
+    method_pairs: Vec<MethodCooccurrenceEntry>,
+}
+
+#[derive(Serialize)]
 pub struct ProvenanceAudit {
     version: &'static str,
     schema: &'static str,
@@ -1783,6 +1843,215 @@ impl Store {
         self.conn
             .execute("DELETE FROM evidence_links WHERE id=?", [id.to_string()])?;
         Ok(())
+    }
+
+    pub fn evidence_readiness_audit(&self) -> Result<ReadinessAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let all_links = links(&self.conn, None)?;
+        let consented: Vec<_> = all_links
+            .into_iter()
+            .filter(|link| {
+                link.consent_version == profile.consent_version
+                    && link.consent_accepted_at == profile.accepted_at
+            })
+            .collect();
+
+        let active_atlas_elements = ONTOLOGY["nodes"]
+            .as_array()
+            .map(|nodes| {
+                nodes
+                    .iter()
+                    .filter(|entry| {
+                        entry["status"] != "descontinuado" && entry["kind"] != "macrodominio"
+                    })
+                    .filter_map(|entry| entry["id"].as_str())
+                    .collect::<BTreeSet<_>>()
+                    .len()
+            })
+            .unwrap_or(0);
+
+        let mut source_nodes: BTreeMap<(String, String), BTreeSet<String>> = BTreeMap::new();
+        for link in &consented {
+            source_nodes
+                .entry((link.observation.method.clone(), link.observation.id.clone()))
+                .or_default()
+                .insert(link.node_id.clone());
+        }
+
+        struct ElementAcc {
+            revision: i64,
+            methods: BTreeSet<String>,
+            sources: BTreeSet<(String, String)>,
+            shared_source_links: usize,
+            has_missing_context: bool,
+            has_previous_revision: bool,
+        }
+
+        let mut element_map: BTreeMap<String, ElementAcc> = BTreeMap::new();
+        for link in &consented {
+            let Some(active_node) = node(&link.node_id, None) else {
+                continue;
+            };
+            let current_revision = active_node["version"].as_i64().unwrap_or(link.node_version);
+            let acc = element_map
+                .entry(link.node_id.clone())
+                .or_insert_with(|| ElementAcc {
+                    revision: current_revision,
+                    methods: BTreeSet::new(),
+                    sources: BTreeSet::new(),
+                    shared_source_links: 0,
+                    has_missing_context: false,
+                    has_previous_revision: false,
+                });
+            acc.methods.insert(link.observation.method.clone());
+            let source_key = (link.observation.method.clone(), link.observation.id.clone());
+            if source_nodes
+                .get(&source_key)
+                .is_some_and(|nodes| nodes.len() > 1)
+            {
+                acc.shared_source_links += 1;
+            }
+            acc.sources.insert(source_key);
+            if link.observation.context.is_none() {
+                acc.has_missing_context = true;
+            }
+            if link.node_version != current_revision {
+                acc.has_previous_revision = true;
+            }
+        }
+
+        let mut pair_counts: BTreeMap<(String, String), usize> = BTreeMap::new();
+        let mut elements_single_method = 0usize;
+        let mut elements_multi_method = 0usize;
+        let mut elements_with_catalog_protocols = 0usize;
+        let mut elements_without_catalog_protocols = 0usize;
+        let mut elements_with_blockers = 0usize;
+        let mut total_documented_blockers = 0usize;
+
+        let mut elements = Vec::with_capacity(element_map.len());
+        for (node_id, acc) in element_map {
+            let observed_methods: Vec<String> = acc.methods.into_iter().collect();
+            let distinct_observed_methods = observed_methods.len();
+            if distinct_observed_methods <= 1 {
+                elements_single_method += 1;
+            } else {
+                elements_multi_method += 1;
+                for i in 0..observed_methods.len() {
+                    for j in (i + 1)..observed_methods.len() {
+                        *pair_counts
+                            .entry((observed_methods[i].clone(), observed_methods[j].clone()))
+                            .or_insert(0) += 1;
+                    }
+                }
+            }
+
+            let mut catalog_protocols: Vec<ReadinessCatalogProtocol> =
+                crate::research::hmaa::ACTIVITIES
+                    .iter()
+                    .filter_map(|activity| {
+                        let protocol = activity.protocol.as_ref()?;
+                        let matches_node = protocol.atlas_node == node_id
+                            || protocol
+                                .current_outputs()
+                                .any(|output| output.indicator == node_id);
+                        matches_node.then_some(ReadinessCatalogProtocol {
+                            activity_id: activity.id,
+                            title: activity.title,
+                            method: activity.method,
+                            eligibility: activity.eligibility,
+                            edition: activity.edition,
+                            guide_version: protocol.execution.version,
+                            execution_mode: protocol.execution.mode,
+                            atlas_node: protocol.atlas_node,
+                        })
+                    })
+                    .collect();
+            catalog_protocols.sort_by(|a, b| a.activity_id.cmp(b.activity_id));
+            catalog_protocols.dedup_by(|a, b| a.activity_id == b.activity_id);
+
+            if catalog_protocols.is_empty() {
+                elements_without_catalog_protocols += 1;
+            } else {
+                elements_with_catalog_protocols += 1;
+            }
+
+            let mut documented_blockers = Vec::new();
+            if distinct_observed_methods < 2 {
+                documented_blockers.push("metodo_unico_observado");
+            }
+            if acc.shared_source_links > 0 {
+                documented_blockers.push("origem_comum_nao_independente");
+            }
+            if !catalog_protocols
+                .iter()
+                .any(|protocol| protocol.eligibility == "protocolo_calibrado_autorizado")
+            {
+                documented_blockers.push("sem_protocolo_calibrado_autorizado");
+            }
+            if catalog_protocols.is_empty() {
+                documented_blockers.push("sem_protocolo_catalogado_hmaa");
+            }
+            if acc.has_missing_context {
+                documented_blockers.push("sem_contexto_declarado");
+            }
+            if acc.has_previous_revision {
+                documented_blockers.push("revisao_anterior_presente");
+            }
+
+            if !documented_blockers.is_empty() {
+                elements_with_blockers += 1;
+                total_documented_blockers += documented_blockers.len();
+            }
+
+            elements.push(ReadinessElementEntry {
+                node_id,
+                revision: acc.revision,
+                observed_methods,
+                distinct_observed_methods,
+                distinct_sources: acc.sources.len(),
+                shared_source_links: acc.shared_source_links,
+                catalog_protocols,
+                documented_blockers,
+            });
+        }
+
+        let method_pairs: Vec<MethodCooccurrenceEntry> = pair_counts
+            .into_iter()
+            .map(
+                |((method_a, method_b), element_count)| MethodCooccurrenceEntry {
+                    method_a,
+                    method_b,
+                    element_count,
+                    note: "coocorrencia_descritiva_sem_inferencia_de_concordancia",
+                },
+            )
+            .collect();
+
+        Ok(ReadinessAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.readiness-audit/v1",
+            ontology_release: &ONTOLOGY["release"],
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            readiness_policy: "descritivo_sem_indice_ou_autorizacao_inferencial",
+            summary: ReadinessAuditSummary {
+                active_atlas_elements,
+                observed_elements: elements.len(),
+                elements_single_method,
+                elements_multi_method,
+                elements_with_catalog_protocols,
+                elements_without_catalog_protocols,
+                elements_with_blockers,
+                total_documented_blockers,
+                distinct_method_pairs: method_pairs.len(),
+            },
+            elements,
+            method_pairs,
+        })
     }
 }
 

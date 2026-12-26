@@ -89,6 +89,56 @@ export interface ProtocolProvenanceEntry {
   link_count: number
   node_ids: string[]
 }
+export interface ReadinessAuditSummary {
+  active_atlas_elements: number
+  observed_elements: number
+  elements_single_method: number
+  elements_multi_method: number
+  elements_with_catalog_protocols: number
+  elements_without_catalog_protocols: number
+  elements_with_blockers: number
+  total_documented_blockers: number
+  distinct_method_pairs: number
+}
+export interface ReadinessCatalogProtocol {
+  activity_id: string
+  title: string
+  method: string
+  eligibility: string
+  edition: string
+  guide_version: string
+  execution_mode: string
+  atlas_node: string
+}
+export interface ReadinessElementEntry {
+  node_id: string
+  revision: number
+  observed_methods: string[]
+  distinct_observed_methods: number
+  distinct_sources: number
+  shared_source_links: number
+  catalog_protocols: ReadinessCatalogProtocol[]
+  documented_blockers: string[]
+}
+export interface MethodCooccurrenceEntry {
+  method_a: string
+  method_b: string
+  element_count: number
+  note: string
+}
+export interface ReadinessAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  consent_version: string
+  consent_accepted_at: string
+  inference: string
+  independence: string
+  readiness_policy: string
+  summary: ReadinessAuditSummary
+  elements: ReadinessElementEntry[]
+  method_pairs: MethodCooccurrenceEntry[]
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

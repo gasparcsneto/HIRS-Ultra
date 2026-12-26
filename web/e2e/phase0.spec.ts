@@ -4641,3 +4641,123 @@ test('HIPA: auditoria de proveniência expõe SHA-256 canônico, origem comum n�
   )
   expect(errors).toEqual([])
 })
+
+
+test('auditoria HIMC de cobertura multimétodo e prontidão instrumental exige consentimento, exibe bloqueios e exporta JSON/CSV', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('requestfailed', (request) => errors.push(`${request.url()}: ${request.failure()?.errorText}`))
+
+  await page.goto('/#analise')
+  const origin = new URL(page.url()).origin
+  const post = (url: string, data: unknown) => page.request.post(url, { data, headers: { Origin: origin } })
+
+  // Garante ausência de consentimento ativo (caso teste anterior tenha deixado perfil aberto) e verifica 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/readiness-audit')).status()).toBe(403)
+
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HIMC prontidão', accepted: true, consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  const sharedDpe = globalThis.crypto.randomUUID()
+  const diaryEntry = globalThis.crypto.randomUUID()
+
+  expect((await post('/api/dpe/import', {
+    id: sharedDpe,
+    channel: 'texto_colado',
+    context: 'estudo',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: {
+      kind: 'texto',
+      text: 'Observação digital sintética compartilhada para verificação HIMC.',
+    },
+  })).status()).toBe(201)
+
+  expect((await post('/api/personal/entries', {
+    id: diaryEntry,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: 'Entrada sintética sem contexto para verificação de bloqueios HIMC.',
+  })).status()).toBe(200)
+
+  for (const [nodeId, sourceId, method] of [
+    ['atus-episodio-categoria', sharedDpe, 'dpe'],
+    ['atus-episodio-categoria', diaryEntry, 'caderno'],
+    ['hirs-condicao-luminosa', sharedDpe, 'dpe'],
+  ]) {
+    expect((await post('/api/personal/evidence', {
+      node_id: nodeId,
+      node_version: 1,
+      source_id: sourceId,
+      method,
+      direction: 'relacionada',
+      accepted: true,
+    })).status()).toBe(204)
+  }
+
+  const auditRes = await page.request.get('/api/personal/evidence/readiness-audit')
+  expect(auditRes.status()).toBe(200)
+  const auditJson = await auditRes.json()
+  expect(auditJson.schema).toBe('hirs-ultra.evidence.readiness-audit/v1')
+  expect(auditJson.inference).toBe('abstencao_sem_modelo_de_medicao_autorizado')
+  expect(auditJson.independence).toBe('nao_estabelecida_pela_proveniencia')
+  expect(auditJson.readiness_policy).toBe('descritivo_sem_indice_ou_autorizacao_inferencial')
+  expect(auditJson.summary.observed_elements).toBe(2)
+  expect(auditJson.summary.elements_single_method).toBe(1)
+  expect(auditJson.summary.elements_multi_method).toBe(1)
+  expect(auditJson.summary.distinct_method_pairs).toBe(1)
+  expect(auditJson.method_pairs[0].note).toBe('coocorrencia_descritiva_sem_inferencia_de_concordancia')
+
+  // Navegação direta para #analise?secao=prontidao-multimetodo a partir de outra rota com foco na seção
+  await page.goto('/#privacidade')
+  await page.goto('/#analise?secao=prontidao-multimetodo')
+  await expect(page.getByRole('heading', { level: 1, name: 'Análise' })).toBeVisible()
+  const section = page.locator('#prontidao-multimetodo')
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(section).toContainText('Auditoria de cobertura multimétodo e prontidão instrumental')
+  await expect(section).toContainText('atus-episodio-categoria')
+  await expect(section).toContainText('hirs-condicao-luminosa')
+  await expect(section).toContainText('Método único observado')
+  await expect(section).toContainText('Origem comum não independente')
+  await expect(section).toContainText('Sem protocolo calibrado autorizado')
+  await expect(section).toContainText('Coocorrência descritiva sem inferência de concordância')
+
+  // Exportação reproduzível JSON
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar auditoria de prontidão (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-prontidao-multimetodo-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.readiness-audit/v1')
+  expect(exportedJson.readiness_policy).toBe('descritivo_sem_indice_ou_autorizacao_inferencial')
+  expect(exportedJson.elements).toHaveLength(2)
+  expect(exportedJson.method_pairs).toHaveLength(1)
+
+  // Exportação reproduzível CSV
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar auditoria de prontidão (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-prontidao-multimetodo-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.readiness-audit/v1')
+  expect(csvText).toContain('atus-episodio-categoria')
+  expect(csvText).toContain('coocorrencia_descritiva_sem_inferencia_de_concordancia')
+
+  // Zero estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})

@@ -1091,6 +1091,40 @@ dd { margin: 0; overflow-wrap: anywhere; }
   background: color-mix(in srgb, #b45309 10%, var(--surface));
 }
 
+.readiness-chart-card {
+  margin: 14px 0;
+}
+
+.readiness-chart {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.readiness-subsection {
+  margin-top: 18px;
+}
+
+.readiness-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.readiness-table th,
+.readiness-table td {
+  vertical-align: top;
+}
+
+#prontidao-multimetodo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
 @media print {
   .sidebar,
   .mobile-nav,

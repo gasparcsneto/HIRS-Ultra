@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   analysisHref, atlasHref, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type ProvenanceAudit, type TimelineEntry,
+  type Coverage, type EvidenceTimeline, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -436,6 +436,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [timeline, setTimeline] = useState<EvidenceTimeline>()
   const [provenanceAudit, setProvenanceAudit] = useState<ProvenanceAudit>()
   const [provenanceExportStatus, setProvenanceExportStatus] = useState('')
+  const [readinessAudit, setReadinessAudit] = useState<ReadinessAudit>()
+  const [readinessExportStatus, setReadinessExportStatus] = useState('')
   const [hashCopyStatus, setHashCopyStatus] = useState('')
   const [revisionStatusFilter, setRevisionStatusFilter] = useState<RevisionStatusFilter>('todas')
   const [onlySharedSourceElements, setOnlySharedSourceElements] = useState(false)
@@ -506,8 +508,14 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.scrollIntoView({ behavior: 'smooth', block: 'start' })
         section.focus()
       }
+    } else if (targetSection === 'prontidao-multimetodo' && readinessAudit) {
+      const section = document.getElementById('prontidao-multimetodo')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+      }
     }
-  }, [targetSection, timeline, provenanceAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -515,11 +523,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<Coverage[]>('/personal/evidence/coverage', { signal: controller.signal }),
       api<EvidenceTimeline>('/personal/evidence/timeline', { signal: controller.signal }),
       api<ProvenanceAudit>('/personal/evidence/provenance-audit', { signal: controller.signal }),
+      api<ReadinessAudit>('/personal/evidence/readiness-audit', { signal: controller.signal }),
     ])
-      .then(([cov, tl, audit]) => {
+      .then(([cov, tl, audit, readiness]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
+        setReadinessAudit(readiness)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -1344,6 +1354,109 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setProvenanceExportStatus(`Pacote de auditoria de proveniência CSV exportado (SHA-256 ${provenanceAudit.canonical_sha256.slice(0, 12)}…).`)
   }
 
+  const READINESS_ABSTENTION_NOTE =
+    'Abstenção científica explícita: contagens de cobertura multimétodo, coocorrência de métodos e bloqueios estruturais são exclusivamente descritivas. Não constituem índice de prontidão, escore combinado, estimativa de precisão ou confiabilidade psicométrica, calibração nem autorização inferencial.'
+
+  const readinessBlockerLabels: Record<string, string> = {
+    metodo_unico_observado: 'Método único observado',
+    origem_comum_nao_independente: 'Origem comum não independente',
+    sem_protocolo_calibrado_autorizado: 'Sem protocolo calibrado autorizado',
+    sem_protocolo_catalogado_hmaa: 'Sem protocolo HMAA catalogado',
+    sem_contexto_declarado: 'Sem contexto declarado em ao menos um vínculo',
+    revisao_anterior_presente: 'Revisão anterior presente nos vínculos',
+  }
+
+  const hmaaMethodLabels: Record<string, string> = {
+    reflexao: 'Reflexão',
+    observacao: 'Observação',
+    estudo: 'Estudo',
+  }
+
+  const exportReadinessJson = () => {
+    if (!readinessAudit) return
+    const exportedAt = new Date().toISOString()
+    const payload = {
+      schema: 'hirs-ultra.analysis.readiness-audit/v1',
+      exported_at: exportedAt,
+      provenance: {
+        endpoint: '/api/personal/evidence/readiness-audit',
+        ontology_release: readinessAudit.ontology_release,
+        consent_version: readinessAudit.consent_version,
+        consent_accepted_at: readinessAudit.consent_accepted_at,
+      },
+      scientific_abstention: READINESS_ABSTENTION_NOTE,
+      inference: readinessAudit.inference,
+      independence: readinessAudit.independence,
+      readiness_policy: readinessAudit.readiness_policy,
+      summary: readinessAudit.summary,
+      elements: readinessAudit.elements,
+      method_pairs: readinessAudit.method_pairs,
+    }
+    const stamp = exportedAt.slice(0, 10)
+    triggerDownload(
+      `hirs-auditoria-prontidao-multimetodo-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setReadinessExportStatus(`Pacote de prontidão multimétodo JSON exportado (${readinessAudit.summary.observed_elements} elementos observados).`)
+  }
+
+  const exportReadinessCsv = () => {
+    if (!readinessAudit) return
+    const exportedAt = new Date().toISOString()
+    const header = [
+      'secao',
+      'elemento_ou_par',
+      'revisao',
+      'metodos_observados',
+      'contagem_metodos_ou_elementos',
+      'fontes_distintas',
+      'vinculos_origem_comum',
+      'protocolos_hmaa',
+      'bloqueios_estruturais_ou_nota',
+    ]
+    const elementRows = readinessAudit.elements.map((entry) => [
+      'elemento',
+      entry.node_id,
+      String(entry.revision),
+      entry.observed_methods.join('; '),
+      String(entry.distinct_observed_methods),
+      String(entry.distinct_sources),
+      String(entry.shared_source_links),
+      entry.catalog_protocols.map((p) => `${p.activity_id} (${p.eligibility} v${p.edition})`).join('; ') || 'sem_protocolo_catalogado',
+      entry.documented_blockers.join('; ') || 'nenhum',
+    ])
+    const pairRows = readinessAudit.method_pairs.map((pair) => [
+      'coocorrencia_metodos',
+      `${pair.method_a} + ${pair.method_b}`,
+      '',
+      `${pair.method_a}; ${pair.method_b}`,
+      String(pair.element_count),
+      '',
+      '',
+      '',
+      pair.note,
+    ])
+    const lines = [
+      `# schema: hirs-ultra.analysis.readiness-audit/v1`,
+      `# exported_at: ${exportedAt}`,
+      `# ontology_release: ${readinessAudit.ontology_release}`,
+      `# inference: ${readinessAudit.inference}`,
+      `# independence: ${readinessAudit.independence}`,
+      `# readiness_policy: ${readinessAudit.readiness_policy}`,
+      `# scientific_abstention: ${READINESS_ABSTENTION_NOTE}`,
+      header.join(','),
+      ...[...elementRows, ...pairRows].map((row) => row.map(escapeCsvCell).join(',')),
+    ]
+    const stamp = exportedAt.slice(0, 10)
+    triggerDownload(
+      `hirs-auditoria-prontidao-multimetodo-${stamp}.csv`,
+      lines.join('\r\n') + '\r\n',
+      'text/csv;charset=utf-8',
+    )
+    setReadinessExportStatus(`Pacote de prontidão multimétodo CSV exportado (${readinessAudit.summary.observed_elements} elementos observados).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -1491,6 +1604,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {provenanceAudit && (
               <a className="section-jump-link" href="#analise?secao=auditoria-proveniencia" onClick={(e) => { e.preventDefault(); setTargetSection('auditoria-proveniencia'); const el = document.getElementById('auditoria-proveniencia'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Proveniência e reprodutibilidade
+              </a>
+            )}
+            {readinessAudit && (
+              <a className="section-jump-link" href="#analise?secao=prontidao-multimetodo" onClick={(e) => { e.preventDefault(); setTargetSection('prontidao-multimetodo'); const el = document.getElementById('prontidao-multimetodo'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Prontidão multimétodo
               </a>
             )}
           </nav>
@@ -2600,6 +2718,206 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                 </details>
 
                 <p id="provenance-audit-note" className="muted small">{PROVENANCE_ABSTENTION_NOTE}</p>
+              </section>
+            )
+          })()}
+
+          {readinessAudit && (() => {
+            const rSummary = readinessAudit.summary
+            const rBars = [
+              { label: '1 método observado', value: rSummary.elements_single_method },
+              { label: '2+ métodos observados', value: rSummary.elements_multi_method },
+              { label: 'Com bloqueios estruturais documentados', value: rSummary.elements_with_blockers },
+            ]
+            const rMax = Math.max(1, ...rBars.map((bar) => bar.value))
+            const rChartHeight = rBars.length * 36 + 18
+            const nodeLabelById = (nodeId: string, revision: number) =>
+              nodeLabels.get(`${nodeId}:${revision}`) ?? nodeId
+
+            return (
+              <section
+                className="section-card"
+                id="prontidao-multimetodo"
+                tabIndex={-1}
+                aria-labelledby="readiness-audit-title"
+                aria-describedby="readiness-audit-note"
+              >
+                <h2 id="readiness-audit-title">Auditoria de cobertura multimétodo e prontidão instrumental</h2>
+                <p className="muted">
+                  Inventário estrutural derivado de <code>/api/personal/evidence/readiness-audit</code> (ontologia {readinessAudit.ontology_release}): contagens descritivas de multiplicidade de métodos, protocolos HMAA catalogados e bloqueios estruturais documentados, sem escore ou índice de prontidão.
+                </p>
+
+                <dl className="summary-grid">
+                  <div>
+                    <dt>Elementos ativos no Atlas</dt>
+                    <dd>{rSummary.active_atlas_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Elementos com evidência consentida</dt>
+                    <dd>{rSummary.observed_elements}</dd>
+                  </div>
+                  <div>
+                    <dt>Elementos com 1 método observado</dt>
+                    <dd>{rSummary.elements_single_method}</dd>
+                  </div>
+                  <div>
+                    <dt>Elementos com 2+ métodos observados</dt>
+                    <dd>{rSummary.elements_multi_method}</dd>
+                  </div>
+                  <div>
+                    <dt>Elementos com protocolo HMAA catalogado</dt>
+                    <dd>{rSummary.elements_with_catalog_protocols}</dd>
+                  </div>
+                  <div>
+                    <dt>Elementos sem protocolo HMAA catalogado</dt>
+                    <dd>{rSummary.elements_without_catalog_protocols}</dd>
+                  </div>
+                  <div>
+                    <dt>Bloqueios estruturais documentados</dt>
+                    <dd>{rSummary.total_documented_blockers}</dd>
+                  </div>
+                  <div>
+                    <dt>Pares distintos de métodos em coocorrência</dt>
+                    <dd>{rSummary.distinct_method_pairs}</dd>
+                  </div>
+                </dl>
+
+                <div className="chart-card readiness-chart-card">
+                  <h3 id="readiness-chart-title">Distribuição estrutural por multiplicidade de métodos e bloqueios</h3>
+                  <svg
+                    className="coverage-chart readiness-chart"
+                    viewBox={`0 0 640 ${rChartHeight}`}
+                    role="img"
+                    aria-label={`Distribuição descritiva dos elementos observados: ${rSummary.elements_single_method} com 1 método observado, ${rSummary.elements_multi_method} com 2 ou mais métodos observados e ${rSummary.elements_with_blockers} com bloqueios estruturais documentados.`}
+                  >
+                    <title>Distribuição estrutural de elementos observados por multiplicidade de métodos</title>
+                    <desc>Contagens descritivas puras sem escore combinado, confiabilidade ou inferência.</desc>
+                    {rBars.map((bar, index) => {
+                      const y = index * 36 + 10
+                      const barWidth = Math.round((bar.value / rMax) * 260)
+                      return (
+                        <g key={bar.label} transform={`translate(0, ${y})`}>
+                          <text x="0" y="16" className="chart-label">{bar.label}</text>
+                          <rect x="290" y="4" width="260" height="16" rx="4" className="bar-track" />
+                          <rect x="290" y="4" width={barWidth} height="16" rx="4" className="bar-accent" />
+                          <text x="562" y="16" className="chart-value">{bar.value}</text>
+                        </g>
+                      )
+                    })}
+                  </svg>
+                </div>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação da auditoria de prontidão multimétodo">
+                  <button type="button" className="button secondary" onClick={exportReadinessJson}>
+                    Exportar auditoria de prontidão (JSON)
+                  </button>
+                  <button type="button" className="button secondary" onClick={exportReadinessCsv}>
+                    Exportar auditoria de prontidão (CSV)
+                  </button>
+                </div>
+                {readinessExportStatus && (
+                  <p className="muted small" role="status">{readinessExportStatus}</p>
+                )}
+
+                <div className="readiness-subsection">
+                  <h3>Elementos observados, protocolos HMAA e bloqueios estruturais</h3>
+                  {readinessAudit.elements.length === 0 ? (
+                    <p className="muted small">Nenhum elemento ativo do Atlas possui vínculos de evidência consentidos no momento.</p>
+                  ) : (
+                    <div className="matrix-scroll">
+                      <table className="provenance-table readiness-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Elemento do Atlas</th>
+                            <th scope="col">Métodos observados</th>
+                            <th scope="col">Protocolos HMAA catalogados</th>
+                            <th scope="col">Bloqueios estruturais documentados</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {readinessAudit.elements.map((entry) => (
+                            <tr key={entry.node_id}>
+                              <th scope="row">
+                                <a href={atlasHref(entry.node_id)}>{nodeLabelById(entry.node_id, entry.revision)}</a>
+                                <div className="muted small">
+                                  <code>{entry.node_id}</code> · rev. {entry.revision} · {entry.distinct_sources} {entry.distinct_sources === 1 ? 'fonte' : 'fontes'}
+                                </div>
+                              </th>
+                              <td>
+                                <ul className="readiness-list">
+                                  {entry.observed_methods.map((method) => (
+                                    <li key={method}>
+                                      <span className="provenance-status-badge active">{methodLabels[method] ?? method}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </td>
+                              <td>
+                                {entry.catalog_protocols.length === 0 ? (
+                                  <span className="muted small">Sem protocolo HMAA catalogado</span>
+                                ) : (
+                                  <ul className="readiness-list">
+                                    {entry.catalog_protocols.map((protocol) => (
+                                      <li key={protocol.activity_id}>
+                                        <strong>{protocol.title}</strong>
+                                        <div className="muted small">
+                                          <code>{protocol.activity_id}</code> · {hmaaMethodLabels[protocol.method] ?? protocol.method} · {protocol.eligibility} · ed. {protocol.edition} ({protocol.execution_mode})
+                                        </div>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </td>
+                              <td>
+                                <ul className="readiness-list">
+                                  {entry.documented_blockers.map((blocker) => (
+                                    <li key={blocker}>
+                                      <span className="provenance-status-badge warning">
+                                        {readinessBlockerLabels[blocker] ?? blocker}
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                <div className="readiness-subsection">
+                  <h3>Coocorrência descritiva entre pares de métodos</h3>
+                  {readinessAudit.method_pairs.length === 0 ? (
+                    <p className="muted small">Nenhum par de métodos coocorreu no mesmo elemento ativo até o momento.</p>
+                  ) : (
+                    <div className="matrix-scroll">
+                      <table className="provenance-table readiness-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Método A</th>
+                            <th scope="col">Método B</th>
+                            <th scope="col">Elementos em coocorrência</th>
+                            <th scope="col">Estatuto metodológico</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {readinessAudit.method_pairs.map((pair) => (
+                            <tr key={`${pair.method_a}::${pair.method_b}`}>
+                              <td>{methodLabels[pair.method_a] ?? pair.method_a}</td>
+                              <td>{methodLabels[pair.method_b] ?? pair.method_b}</td>
+                              <td className="matrix-num">{pair.element_count}</td>
+                              <td className="muted small">Coocorrência descritiva sem inferência de concordância</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                <p id="readiness-audit-note" className="muted small">{READINESS_ABSTENTION_NOTE}</p>
               </section>
             )
           })()}

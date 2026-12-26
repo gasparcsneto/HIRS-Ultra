@@ -107,6 +107,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/provenance-audit",
             get(evidence_provenance_audit),
         )
+        .route(
+            "/personal/evidence/readiness-audit",
+            get(evidence_readiness_audit),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -341,6 +345,17 @@ async fn evidence_provenance_audit(
     database(db, |store| {
         Ok(Json(
             store.evidence_provenance_audit().map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_readiness_audit(
+    State(db): State<Database>,
+) -> Result<Json<evidence::ReadinessAudit>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store.evidence_readiness_audit().map_err(personal_error)?,
         ))
     })
     .await

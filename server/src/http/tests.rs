@@ -5311,3 +5311,229 @@ async fn evidence_provenance_audit_reports_revisions_shared_sources_and_determin
     .await;
     assert_eq!(revoked_status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn evidence_readiness_audit_reports_descriptive_multimethod_coverage_and_blockers() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Requires active personal consent.
+    let (status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/readiness-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": "Auditoria sintética HIMC", "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let shared_dpe = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    let exclusive_diary = "dddddddd-dddd-4ddd-8ddd-dddddddddddd";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            json!({
+                "id": shared_dpe,
+                "channel": "texto_colado",
+                "context": "estudo",
+                "accepted": true,
+                "consent_version": "1.0.0",
+                "content": {
+                    "kind": "texto",
+                    "text": "Observação digital sintética compartilhada para auditoria HIMC."
+                }
+            }),
+        )
+        .await
+        .0,
+        StatusCode::CREATED
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": exclusive_diary,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": "Registro sintético de caderno sem contexto para auditoria HIMC."
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Link shared DPE + diary (missing context) to atus-episodio-categoria (has HMAA protocol).
+    for (source_id, method) in [(shared_dpe, "dpe"), (exclusive_diary, "caderno")] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id": "atus-episodio-categoria",
+                    "node_version": 1,
+                    "source_id": source_id,
+                    "method": method,
+                    "direction": "relacionada",
+                    "accepted": true
+                }),
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+
+    // Link shared DPE (single method) to hirs-condicao-luminosa (has HMAA protocol).
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "hirs-condicao-luminosa",
+                "node_version": 1,
+                "source_id": shared_dpe,
+                "method": "dpe",
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let (status1, audit1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/readiness-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status1, StatusCode::OK);
+    let (status2, audit2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/readiness-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status2, StatusCode::OK);
+    assert_eq!(audit1, audit2);
+
+    assert_eq!(audit1["version"], "1.0.0");
+    assert_eq!(audit1["schema"], "hirs-ultra.evidence.readiness-audit/v1");
+    assert_eq!(
+        audit1["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(audit1["independence"], "nao_estabelecida_pela_proveniencia");
+    assert_eq!(
+        audit1["readiness_policy"],
+        "descritivo_sem_indice_ou_autorizacao_inferencial"
+    );
+
+    let summary = &audit1["summary"];
+    assert!(summary["active_atlas_elements"].as_u64().unwrap() > 100);
+    assert_eq!(summary["observed_elements"], 2);
+    assert_eq!(summary["elements_single_method"], 1);
+    assert_eq!(summary["elements_multi_method"], 1);
+    assert_eq!(summary["elements_with_catalog_protocols"], 2);
+    assert_eq!(summary["elements_without_catalog_protocols"], 0);
+    assert_eq!(summary["elements_with_blockers"], 2);
+    assert_eq!(summary["total_documented_blockers"], 6);
+    assert_eq!(summary["distinct_method_pairs"], 1);
+
+    let elements = audit1["elements"].as_array().unwrap();
+    assert_eq!(elements.len(), 2);
+    assert_eq!(elements[0]["node_id"], "atus-episodio-categoria");
+    assert_eq!(elements[0]["observed_methods"], json!(["caderno", "dpe"]));
+    assert_eq!(elements[0]["distinct_observed_methods"], 2);
+    assert_eq!(elements[0]["distinct_sources"], 2);
+    assert_eq!(elements[0]["shared_source_links"], 1);
+    assert!(
+        elements[0]["catalog_protocols"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|p| p["activity_id"] == "diario_episodio_relevante")
+    );
+    assert_eq!(
+        elements[0]["documented_blockers"],
+        json!([
+            "origem_comum_nao_independente",
+            "sem_protocolo_calibrado_autorizado",
+            "sem_contexto_declarado"
+        ])
+    );
+
+    assert_eq!(elements[1]["node_id"], "hirs-condicao-luminosa");
+    assert_eq!(elements[1]["observed_methods"], json!(["dpe"]));
+    assert_eq!(elements[1]["distinct_observed_methods"], 1);
+    assert_eq!(elements[1]["distinct_sources"], 1);
+    assert_eq!(elements[1]["shared_source_links"], 1);
+    assert!(
+        elements[1]["catalog_protocols"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|p| p["activity_id"] == "observar_condicoes_do_local")
+    );
+    assert_eq!(
+        elements[1]["documented_blockers"],
+        json!([
+            "metodo_unico_observado",
+            "origem_comum_nao_independente",
+            "sem_protocolo_calibrado_autorizado"
+        ])
+    );
+
+    let pairs = audit1["method_pairs"].as_array().unwrap();
+    assert_eq!(pairs.len(), 1);
+    assert_eq!(
+        pairs[0],
+        json!({
+            "method_a": "caderno",
+            "method_b": "dpe",
+            "element_count": 1,
+            "note": "coocorrencia_descritiva_sem_inferencia_de_concordancia"
+        })
+    );
+
+    // Revoking consent immediately blocks readiness audit access.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    let (revoked_status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/readiness-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(revoked_status, StatusCode::FORBIDDEN);
+}
