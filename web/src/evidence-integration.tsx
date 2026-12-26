@@ -16,6 +16,33 @@ export interface Coverage {
   first_observed: string
   last_observed: string
 }
+export interface TimelineEntry {
+  link_id: string
+  node_id: string
+  node_revision: number
+  direction: 'relacionada' | 'contraria' | 'inconclusiva' | string
+  method: string
+  result_kind: string
+  source_id: string
+  context: string | null
+  observed_at: string
+  linked_at: string
+  evidence: string
+}
+export interface EvidenceTimeline {
+  version: string
+  ontology_release: string
+  inference: string
+  independence: string
+  total_links: number
+  active_revision_links: number
+  omitted_previous_revisions: number
+  distinct_sources: number
+  distinct_observation_dates: number
+  missing_context_links: number
+  result_kinds: Record<string, number>
+  entries: TimelineEntry[]
+}
 type StudyNode = {
   id: string; label: string; version: number; kind: string; operation: string | null
   guide: { method: string; context: string; window: string; limitation: string } | null
@@ -43,6 +70,7 @@ export function analysisHref(params?: {
   contexto?: string
   direcao?: 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
   origem?: string
+  tipo?: string
   busca?: string
 }) {
   if (!params) return '#analise'
@@ -52,6 +80,7 @@ export function analysisHref(params?: {
   if (params.contexto && params.contexto !== 'todos') query.set('contexto', params.contexto)
   if (params.direcao && params.direcao !== 'todos') query.set('direcao', params.direcao)
   if (params.origem && params.origem !== 'todos') query.set('origem', params.origem)
+  if (params.tipo && params.tipo !== 'todos') query.set('tipo', params.tipo)
   if (params.busca && params.busca.trim()) query.set('busca', params.busca.trim())
   const encoded = query.toString()
   return encoded ? '#analise?' + encoded : '#analise'

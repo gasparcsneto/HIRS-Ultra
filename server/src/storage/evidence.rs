@@ -1084,6 +1084,37 @@ pub struct CoverageRow {
     last_observed: String,
 }
 
+#[derive(Serialize)]
+pub struct TimelineEntry {
+    link_id: String,
+    node_id: String,
+    node_revision: i64,
+    direction: String,
+    method: String,
+    result_kind: &'static str,
+    source_id: String,
+    context: Option<String>,
+    observed_at: String,
+    linked_at: String,
+    evidence: String,
+}
+
+#[derive(Serialize)]
+pub struct EvidenceTimeline {
+    version: &'static str,
+    ontology_release: &'static Value,
+    inference: &'static str,
+    independence: &'static str,
+    total_links: usize,
+    active_revision_links: usize,
+    omitted_previous_revisions: usize,
+    distinct_sources: usize,
+    distinct_observation_dates: usize,
+    missing_context_links: usize,
+    result_kinds: BTreeMap<String, usize>,
+    entries: Vec<TimelineEntry>,
+}
+
 pub(super) fn new_id() -> Result<String, StoreError> {
     let mut bytes = [0; 16];
     getrandom::fill(&mut bytes).map_err(|_| StoreError::Database)?;
@@ -1139,6 +1170,73 @@ impl Store {
             },
         )?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn evidence_timeline(&self) -> Result<EvidenceTimeline, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let all_links = links(&self.conn, None)?;
+        let consented: Vec<_> = all_links
+            .into_iter()
+            .filter(|link| {
+                link.consent_version == profile.consent_version
+                    && link.consent_accepted_at == profile.accepted_at
+            })
+            .collect();
+        let total_links = consented.len();
+        let mut entries = Vec::new();
+        let mut omitted_previous_revisions = 0usize;
+        let mut sources = BTreeSet::new();
+        let mut dates = BTreeSet::new();
+        let mut missing_context_links = 0usize;
+        let mut result_kinds: BTreeMap<String, usize> = BTreeMap::new();
+
+        for link in consented {
+            let active = node(&link.node_id, None)
+                .is_some_and(|entry| entry["version"] == link.node_version);
+            if !active {
+                omitted_previous_revisions += 1;
+                continue;
+            }
+            let result_kind = link.observation.result_kind();
+            *result_kinds.entry(result_kind.to_owned()).or_insert(0) += 1;
+            sources.insert((link.observation.method.clone(), link.observation.id.clone()));
+            if link.observation.observed_at.len() >= 10 {
+                dates.insert(link.observation.observed_at[..10].to_owned());
+            }
+            if link.observation.context.is_none() {
+                missing_context_links += 1;
+            }
+            entries.push(TimelineEntry {
+                link_id: link.id,
+                node_id: link.node_id,
+                node_revision: link.node_version,
+                direction: link.direction,
+                method: link.observation.method,
+                result_kind,
+                source_id: link.observation.id,
+                context: link.observation.context,
+                observed_at: link.observation.observed_at,
+                linked_at: link.linked_at,
+                evidence: link.observation.evidence,
+            });
+        }
+
+        Ok(EvidenceTimeline {
+            version: "1.0.0",
+            ontology_release: &ONTOLOGY["release"],
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            total_links,
+            active_revision_links: entries.len(),
+            omitted_previous_revisions,
+            distinct_sources: sources.len(),
+            distinct_observation_dates: dates.len(),
+            missing_context_links,
+            result_kinds,
+            entries,
+        })
     }
 
     pub fn evidence_dossier(&self, id: String) -> Result<Dossier, StoreError> {

@@ -1627,6 +1627,39 @@ async fn evidence_links_are_consent_bound_and_retracted_when_a_digital_source_is
     assert_eq!(coverage[0]["methods"], json!(["dpe"]));
     assert!(coverage[0]["active_revision"].as_bool().unwrap());
 
+    let (timeline_status, timeline) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/timeline",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(timeline_status, StatusCode::OK);
+    assert_eq!(timeline["version"], "1.0.0");
+    assert_eq!(
+        timeline["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(
+        timeline["independence"],
+        "nao_estabelecida_pela_proveniencia"
+    );
+    assert_eq!(timeline["total_links"], 1);
+    assert_eq!(timeline["active_revision_links"], 1);
+    assert_eq!(timeline["omitted_previous_revisions"], 0);
+    assert_eq!(timeline["distinct_sources"], 1);
+    assert_eq!(timeline["distinct_observation_dates"], 1);
+    assert_eq!(timeline["missing_context_links"], 0);
+    assert_eq!(timeline["result_kinds"]["observacao_descritiva"], 1);
+    assert_eq!(timeline["entries"][0]["node_id"], "rdoc-inibicao-resposta");
+    assert_eq!(timeline["entries"][0]["direction"], "contraria");
+    assert_eq!(timeline["entries"][0]["method"], "dpe");
+    assert_eq!(
+        timeline["entries"][0]["result_kind"],
+        "observacao_descritiva"
+    );
+    assert_eq!(timeline["entries"][0]["context"], "estudo");
+
     assert_eq!(dossier["links"][0]["observation"]["context"], "estudo");
     assert_eq!(
         dossier["judgment"],

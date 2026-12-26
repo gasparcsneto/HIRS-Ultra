@@ -672,40 +672,40 @@ dd { margin: 0; overflow-wrap: anywhere; }
   background: var(--surface);
 }
 .matrix-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.analysis-matrix {
+.analysis-matrix, .repetition-table {
   width: 100%;
   min-width: 34rem;
   border-collapse: collapse;
   font-size: .9rem;
 }
-.analysis-matrix caption {
+.analysis-matrix caption, .repetition-table caption {
   text-align: left;
   padding: .55rem .75rem;
   font-size: .84rem;
   color: var(--muted);
   border-bottom: 1px solid var(--line);
 }
-.analysis-matrix th,
-.analysis-matrix td {
+.analysis-matrix th, .repetition-table th,
+.analysis-matrix td, .repetition-table td {
   padding: .5rem .65rem;
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
 }
-.analysis-matrix thead th {
+.analysis-matrix thead th, .repetition-table thead th {
   font-weight: 650;
   background: var(--soft);
   white-space: nowrap;
 }
-.analysis-matrix tbody th {
+.analysis-matrix tbody th, .repetition-table tbody th {
   font-weight: 550;
   overflow-wrap: anywhere;
 }
-.analysis-matrix tbody tr:last-child th,
-.analysis-matrix tbody tr:last-child td { border-bottom: 0; }
-.analysis-matrix .matrix-present,
-.analysis-matrix .matrix-absent,
-.analysis-matrix .matrix-num { text-align: center; white-space: nowrap; }
+.analysis-matrix tbody tr:last-child th, .repetition-table tbody tr:last-child th,
+.analysis-matrix tbody tr:last-child td, .repetition-table tbody tr:last-child td { border-bottom: 0; }
+.analysis-matrix .matrix-present, .repetition-table .matrix-present,
+.analysis-matrix .matrix-absent, .repetition-table .matrix-absent,
+.analysis-matrix .matrix-num, .repetition-table .matrix-num { text-align: center; white-space: nowrap; }
 .matrix-badge {
   display: inline-block;
   padding: .15rem .5rem;
@@ -717,13 +717,13 @@ dd { margin: 0; overflow-wrap: anywhere; }
   border: 1px solid var(--accent);
 }
 
-.analysis-matrix tbody th a {
+.analysis-matrix tbody th a, .repetition-table tbody th a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   color: var(--accent);
 }
-.analysis-matrix tbody th a:focus-visible {
+.analysis-matrix tbody th a:focus-visible, .repetition-table tbody th a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: .25rem;
@@ -744,6 +744,94 @@ dd { margin: 0; overflow-wrap: anywhere; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+.longitudinal-summary {
+  margin-bottom: 1rem;
+}
+.longitudinal-subsection {
+  margin-top: 1.15rem;
+}
+.longitudinal-subsection h3 {
+  margin: 0 0 .35rem;
+  font-size: 1rem;
+}
+.occasion-tag {
+  display: inline-block;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 550;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.timeline-list {
+  list-style: none;
+  margin: .65rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .65rem;
+}
+.timeline-entry {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  padding: .75rem .85rem;
+  background: var(--surface, var(--bg));
+  overflow-wrap: anywhere;
+}
+.timeline-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .65rem;
+}
+.timeline-node-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.timeline-node-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: .25rem;
+}
+.direction-badge {
+  display: inline-block;
+  padding: .18rem .55rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+}
+.direction-relacionada {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.direction-contraria {
+  color: #991b1b;
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+.direction-inconclusiva {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #d97706;
+}
+.timeline-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .85rem;
+  margin: .2rem 0 .3rem;
+  font-size: .9rem;
+}
+.timeline-provenance {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 @media print {

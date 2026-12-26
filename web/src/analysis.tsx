@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
-import { analysisHref, atlasHref, observationDateOrigin, type Coverage } from './evidence-integration'
+import {
+  analysisHref, atlasHref, observationDateOrigin, resultKinds,
+  type Coverage, type EvidenceTimeline, type TimelineEntry,
+} from './evidence-integration'
 export { analysisHref }
 
 const methodLabels: Record<string, string> = {
@@ -29,6 +32,20 @@ const SCIENTIFIC_ABSTENTION =
 
 const ABSENCE_OF_EVIDENCE_NOTE =
   'Comparação descritiva entre o catálogo ativo do Atlas (revisão atual) e os elementos com vínculos registrados. Ausência de vínculo indica apenas ausência de registro no recorte atual — não significa ausência de característica, baixa intensidade, nem achado clínico ou diagnóstico.'
+
+const LONGITUDINAL_ABSTENTION_NOTE =
+  'Linha do tempo e contagens de ocasiões estritamente descritivas dos vínculos da revisão atual. Repetição de datas ou múltiplos tipos de registro não provam estabilidade, mudança psicológica, tendência longitudinal, independência entre fontes nem ganho de precisão psicométrica.'
+
+const RESULT_KIND_NON_HIERARCHY_NOTE =
+  'Tipos de registro refletem apenas a proveniência declarada do método na revisão atual. Não estabelecem hierarquia de evidência, peso psicométrico nem equivalência entre métodos.'
+
+const directionBadgeLabels: Record<string, string> = {
+  relacionada: 'Relacionada',
+  contraria: 'Contrária',
+  inconclusiva: 'Inconclusiva',
+}
+
+const resultKindLabel = (kind: string) => resultKinds[kind] ?? kind
 
 const MATRIX_NON_INDEPENDENCE_NOTE =
   'A presença de mais de um método no mesmo elemento indica apenas registros provenientes de fontes distintas na revisão atual. Não implica independência estatística, concordância, convergência nem maior confiança psicométrica.'
@@ -77,12 +94,34 @@ interface MonthCount {
   elements: number
 }
 
+interface ResultKindCount {
+  kind: string
+  label: string
+  observations: number
+}
+
+interface RepetitionAuditRow {
+  nodeId: string
+  label: string
+  revision: number
+  observations: number
+  distinctDates: number
+  distinctSources: number
+  methods: string[]
+  missingContext: number
+  firstObserved: string
+  lastObserved: string
+  spanDays: number
+  occasionBand: '1 ocasião' | '2 ocasiões' | '3+ ocasiões distintas'
+}
+
 interface AnalysisFilterState {
   methodFilter: string
   macroFilter: string
   contextFilter: string
   dateOriginFilter: string
   directionFilter: DirectionFilter
+  resultKindFilter: string
   elementQuery: string
 }
 
@@ -98,6 +137,7 @@ function parseAnalysisHash(hash: string): AnalysisFilterState {
     contextFilter: params.get('contexto') || 'todos',
     dateOriginFilter: params.get('origem') || 'todos',
     directionFilter,
+    resultKindFilter: params.get('tipo') || 'todos',
     elementQuery: params.get('busca') || '',
   }
 }
@@ -146,14 +186,18 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const initialHash = route ?? (typeof window !== 'undefined' ? window.location.hash : '#analise')
   const initialFilters = parseAnalysisHash(initialHash)
   const [coverage, setCoverage] = useState<Coverage[]>()
+  const [timeline, setTimeline] = useState<EvidenceTimeline>()
   const [error, setError] = useState('')
   const [methodFilter, setMethodFilter] = useState(initialFilters.methodFilter)
   const [macroFilter, setMacroFilter] = useState(initialFilters.macroFilter)
   const [contextFilter, setContextFilter] = useState(initialFilters.contextFilter)
   const [dateOriginFilter, setDateOriginFilter] = useState(initialFilters.dateOriginFilter)
   const [directionFilter, setDirectionFilter] = useState<DirectionFilter>(initialFilters.directionFilter)
+  const [resultKindFilter, setResultKindFilter] = useState(initialFilters.resultKindFilter)
   const [elementQuery, setElementQuery] = useState(initialFilters.elementQuery)
   const [exportStatus, setExportStatus] = useState('')
+  const [timelineExportStatus, setTimelineExportStatus] = useState('')
+  const [showAllTimeline, setShowAllTimeline] = useState(false)
 
   useEffect(() => {
     if (!route || !route.startsWith('#analise')) return
@@ -163,6 +207,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setContextFilter(parsed.contextFilter)
     setDateOriginFilter(parsed.dateOriginFilter)
     setDirectionFilter(parsed.directionFilter)
+    setResultKindFilter(parsed.resultKindFilter)
     setElementQuery(parsed.elementQuery)
   }, [route])
 
@@ -175,17 +220,24 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       contexto: contextFilter,
       direcao: directionFilter,
       origem: dateOriginFilter,
+      tipo: resultKindFilter,
       busca: elementQuery,
     })
     if (window.location.hash !== nextHash) {
       window.history.replaceState(null, '', nextHash)
     }
-  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, elementQuery])
+  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery])
 
   useEffect(() => {
     const controller = new AbortController()
-    void api<Coverage[]>('/personal/evidence/coverage', { signal: controller.signal })
-      .then(setCoverage)
+    void Promise.all([
+      api<Coverage[]>('/personal/evidence/coverage', { signal: controller.signal }),
+      api<EvidenceTimeline>('/personal/evidence/timeline', { signal: controller.signal }),
+    ])
+      .then(([cov, tl]) => {
+        setCoverage(cov)
+        setTimeline(tl)
+      })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
       })
@@ -359,8 +411,16 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     if (directionFilter === 'contraria' && row.contrary === 0) return false
     if (directionFilter === 'inconclusiva' && row.inconclusive === 0) return false
     if (directionFilter === 'relacionada' && relatedLinksOf(row) === 0) return false
+    if (resultKindFilter !== 'todos' && timeline) {
+      const hasMatchingKind = timeline.entries.some(
+        (entry) => entry.node_id === row.node_id
+          && entry.node_revision === row.revision
+          && entry.result_kind === resultKindFilter,
+      )
+      if (!hasMatchingKind) return false
+    }
     return true
-  }), [active, methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, macrosByNode])
+  }), [active, methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, timeline, macrosByNode])
 
   // Ordem estritamente alfabética pelo rótulo do catálogo, sem classificação ou escore.
   const visibleElements = useMemo(() => {
@@ -493,6 +553,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     || contextFilter !== 'todos'
     || dateOriginFilter !== 'todos'
     || directionFilter !== 'todos'
+    || resultKindFilter !== 'todos'
     || elementQuery.trim() !== ''
 
   const clearFilters = () => {
@@ -501,8 +562,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setContextFilter('todos')
     setDateOriginFilter('todos')
     setDirectionFilter('todos')
+    setResultKindFilter('todos')
     setElementQuery('')
   }
+
+  const toggleResultKind = (kind: string) =>
+    setResultKindFilter((current) => (current === kind ? 'todos' : kind))
 
   const toggleMethod = (method: string) =>
     setMethodFilter((current) => (current === method ? 'todos' : method))
@@ -538,11 +603,240 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     if (directionFilter !== 'todos') {
       chips.push({ key: 'direction', text: `Situação: ${directionLabels[directionFilter]}`, clear: () => setDirectionFilter('todos') })
     }
+    if (resultKindFilter !== 'todos') {
+      chips.push({ key: 'resultKind', text: `Tipo de registro: ${resultKindLabel(resultKindFilter)}`, clear: () => setResultKindFilter('todos') })
+    }
     if (elementQuery.trim() !== '') {
       chips.push({ key: 'query', text: `Busca: "${elementQuery.trim()}"`, clear: () => setElementQuery('') })
     }
     return chips
-  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, elementQuery, macroOptions, contextOptions])
+  }, [methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery, macroOptions, contextOptions])
+
+  const filteredTimelineEntries = useMemo<TimelineEntry[]>(() => {
+    if (!timeline) return []
+    const needle = elementQuery.trim().toLowerCase()
+    return timeline.entries.filter((entry) => {
+      if (methodFilter !== 'todos' && entry.method !== methodFilter) return false
+      if (macroFilter !== 'todos') {
+        const macros = macrosByNode.get(`${entry.node_id}:${entry.node_revision}`) ?? []
+        if (macroFilter === NO_MACRO_ID) {
+          if (macros.length > 0) return false
+        } else if (!macros.some((m) => m.id === macroFilter)) {
+          return false
+        }
+      }
+      if (contextFilter !== 'todos') {
+        if (contextFilter === NO_CONTEXT_ID) {
+          if (entry.context !== null) return false
+        } else if (entry.context !== contextFilter) {
+          return false
+        }
+      }
+      if (dateOriginFilter !== 'todos') {
+        const origin = observationDateOrigin(entry.observed_at) || NO_DATE_ORIGIN
+        if (origin !== dateOriginFilter) return false
+      }
+      if (directionFilter !== 'todos' && entry.direction !== directionFilter) return false
+      if (resultKindFilter !== 'todos' && entry.result_kind !== resultKindFilter) return false
+      if (needle) {
+        const nodeLabel = (nodeLabels.get(`${entry.node_id}:${entry.node_revision}`) ?? entry.node_id).toLowerCase()
+        if (
+          !nodeLabel.includes(needle)
+          && !entry.node_id.toLowerCase().includes(needle)
+          && !entry.evidence.toLowerCase().includes(needle)
+        ) {
+          return false
+        }
+      }
+      return true
+    })
+  }, [timeline, methodFilter, macroFilter, contextFilter, dateOriginFilter, directionFilter, resultKindFilter, elementQuery, macrosByNode, nodeLabels])
+
+  const byResultKind = useMemo<ResultKindCount[]>(() => {
+    const map = new Map<string, number>()
+    filteredTimelineEntries.forEach((entry) => {
+      map.set(entry.result_kind, (map.get(entry.result_kind) ?? 0) + 1)
+    })
+    return Array.from(map.entries())
+      .map(([kind, observations]) => ({ kind, label: resultKindLabel(kind), observations }))
+      .sort((a, b) => b.observations - a.observations || a.label.localeCompare(b.label, 'pt-BR'))
+  }, [filteredTimelineEntries])
+
+  const longitudinalSummary = useMemo(() => {
+    const sources = new Set<string>()
+    const dates = new Set<string>()
+    let missingContext = 0
+    for (const entry of filteredTimelineEntries) {
+      sources.add(`${entry.method}:${entry.source_id}`)
+      if (entry.observed_at.length >= 10) dates.add(entry.observed_at.slice(0, 10))
+      if (!entry.context) missingContext += 1
+    }
+    return {
+      observations: filteredTimelineEntries.length,
+      distinctSources: sources.size,
+      distinctDates: dates.size,
+      missingContext,
+    }
+  }, [filteredTimelineEntries])
+
+  const repetitionAudit = useMemo<RepetitionAuditRow[]>(() => {
+    const grouped = new Map<string, TimelineEntry[]>()
+    for (const entry of filteredTimelineEntries) {
+      const list = grouped.get(entry.node_id) ?? []
+      list.push(entry)
+      grouped.set(entry.node_id, list)
+    }
+    const rows: RepetitionAuditRow[] = []
+    for (const [nodeId, entries] of grouped) {
+      const revision = entries[0].node_revision
+      const nodeLabel = nodeLabels.get(`${nodeId}:${revision}`) ?? nodeId
+      const dates = new Set<string>()
+      const sources = new Set<string>()
+      const methods = new Set<string>()
+      let missingContext = 0
+      let earliest = entries[0].observed_at
+      let latest = entries[0].observed_at
+      let minMs = parseDayMs(earliest)
+      let maxMs = parseDayMs(latest)
+      for (const entry of entries) {
+        if (entry.observed_at.length >= 10) dates.add(entry.observed_at.slice(0, 10))
+        sources.add(`${entry.method}:${entry.source_id}`)
+        methods.add(entry.method)
+        if (!entry.context) missingContext += 1
+        const ms = parseDayMs(entry.observed_at)
+        if (ms < minMs) { minMs = ms; earliest = entry.observed_at }
+        if (ms > maxMs) { maxMs = ms; latest = entry.observed_at }
+      }
+      const distinctDates = dates.size
+      const spanDays = Number.isFinite(minMs) && Number.isFinite(maxMs) && maxMs >= minMs
+        ? Math.round((maxMs - minMs) / 86_400_000)
+        : 0
+      const occasionBand: RepetitionAuditRow['occasionBand'] =
+        distinctDates >= 3 ? '3+ ocasiões distintas' : distinctDates === 2 ? '2 ocasiões' : '1 ocasião'
+      rows.push({
+        nodeId,
+        label: nodeLabel,
+        revision,
+        observations: entries.length,
+        distinctDates,
+        distinctSources: sources.size,
+        methods: Array.from(methods).sort(),
+        missingContext,
+        firstObserved: earliest,
+        lastObserved: latest,
+        spanDays,
+        occasionBand,
+      })
+    }
+    return rows.sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.nodeId.localeCompare(b.nodeId))
+  }, [filteredTimelineEntries, nodeLabels])
+
+  const exportTimelineJson = () => {
+    if (!timeline) return
+    const exportedAt = new Date().toISOString()
+    const payload = {
+      schema: 'hirs-ultra.analysis.longitudinal-timeline/v1',
+      exported_at: exportedAt,
+      provenance: {
+        endpoint: '/api/personal/evidence/timeline',
+        timeline_version: timeline.version,
+        ontology_release: timeline.ontology_release,
+        inference: timeline.inference,
+        independence: timeline.independence,
+        total_active_links: timeline.active_revision_links,
+        omitted_previous_revisions: timeline.omitted_previous_revisions,
+      },
+      scientific_abstention: LONGITUDINAL_ABSTENTION_NOTE,
+      active_filters: {
+        method: methodFilter,
+        macrodomain: macroFilter,
+        context: contextFilter,
+        date_origin: dateOriginFilter,
+        direction: directionFilter,
+        result_kind: resultKindFilter,
+        element_query: elementQuery.trim() || null,
+      },
+      descriptive_summary: {
+        exported_observations: longitudinalSummary.observations,
+        distinct_sources: longitudinalSummary.distinctSources,
+        distinct_observation_dates: longitudinalSummary.distinctDates,
+        missing_context_observations: longitudinalSummary.missingContext,
+        result_kinds: Object.fromEntries(byResultKind.map((r) => [r.kind, r.observations])),
+      },
+      repetition_audit: repetitionAudit.map((row) => ({
+        node_id: row.nodeId,
+        label: row.label,
+        revision: row.revision,
+        observations: row.observations,
+        distinct_observation_dates: row.distinctDates,
+        occasion_band: row.occasionBand,
+        distinct_sources: row.distinctSources,
+        methods: row.methods,
+        missing_context_observations: row.missingContext,
+        first_observed: row.firstObserved,
+        last_observed: row.lastObserved,
+        observed_span_days: row.spanDays,
+      })),
+      entries: filteredTimelineEntries.map((entry) => ({
+        link_id: entry.link_id,
+        node_id: entry.node_id,
+        label: nodeLabels.get(`${entry.node_id}:${entry.node_revision}`) ?? entry.node_id,
+        node_revision: entry.node_revision,
+        observed_at: entry.observed_at,
+        date_origin: observationDateOrigin(entry.observed_at) || NO_DATE_ORIGIN,
+        linked_at: entry.linked_at,
+        method: entry.method,
+        result_kind: entry.result_kind,
+        direction: entry.direction,
+        context: entry.context,
+        source_id: entry.source_id,
+        evidence: entry.evidence,
+      })),
+    }
+    const stamp = exportedAt.slice(0, 10)
+    triggerDownload(
+      `hirs-linha-do-tempo-descritiva-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setTimelineExportStatus(`Linha do tempo JSON exportada (${filteredTimelineEntries.length} ${filteredTimelineEntries.length === 1 ? 'observação' : 'observações'}).`)
+  }
+
+  const exportTimelineCsv = () => {
+    if (!timeline) return
+    const exportedAt = new Date().toISOString()
+    const header = [
+      'link_id', 'node_id', 'label', 'node_revision', 'observed_at', 'date_origin',
+      'linked_at', 'method', 'result_kind', 'direction', 'context', 'source_id', 'evidence',
+    ]
+    const lines = [
+      `# schema=hirs-ultra.analysis.longitudinal-timeline/v1; exported_at=${exportedAt}; endpoint=/api/personal/evidence/timeline; ontology_release=${timeline.ontology_release}; inference=${timeline.inference}; independence=${timeline.independence}; omitted_previous_revisions=${timeline.omitted_previous_revisions}`,
+      `# abstention=${LONGITUDINAL_ABSTENTION_NOTE}`,
+      header.join(','),
+      ...filteredTimelineEntries.map((entry) => [
+        entry.link_id,
+        entry.node_id,
+        nodeLabels.get(`${entry.node_id}:${entry.node_revision}`) ?? entry.node_id,
+        entry.node_revision,
+        entry.observed_at,
+        observationDateOrigin(entry.observed_at) || NO_DATE_ORIGIN,
+        entry.linked_at,
+        entry.method,
+        entry.result_kind,
+        entry.direction,
+        entry.context ?? '',
+        entry.source_id,
+        entry.evidence,
+      ].map(escapeCsvCell).join(',')),
+    ]
+    const stamp = exportedAt.slice(0, 10)
+    triggerDownload(
+      `hirs-linha-do-tempo-descritiva-${stamp}.csv`,
+      lines.join('\r\n') + '\r\n',
+      'text/csv;charset=utf-8',
+    )
+    setTimelineExportStatus(`Linha do tempo CSV exportada (${filteredTimelineEntries.length} ${filteredTimelineEntries.length === 1 ? 'observação' : 'observações'}).`)
+  }
 
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
@@ -1112,6 +1406,155 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                 })}
               </ul>
               <p id="analysis-gaps-note" className="muted small">{ABSENCE_OF_EVIDENCE_NOTE}</p>
+            </section>
+          )}
+
+          {timeline && (
+            <section className="section-card" id="auditoria-longitudinal" aria-labelledby="longitudinal-audit-title" aria-describedby="longitudinal-audit-note">
+              <h2 id="longitudinal-audit-title">Auditoria longitudinal e multimétodo das observações</h2>
+              <p className="muted small">
+                Visão por observação vinculada na revisão atual do Atlas (<code>/api/personal/evidence/timeline</code>), sincronizada com os filtros acima.
+              </p>
+
+              <dl className="summary longitudinal-summary">
+                <dt>Observações vinculadas no recorte</dt>
+                <dd>{longitudinalSummary.observations}</dd>
+                <dt>Fontes distintas no recorte</dt>
+                <dd>{longitudinalSummary.distinctSources}</dd>
+                <dt>Datas distintas de observação</dt>
+                <dd>{longitudinalSummary.distinctDates}</dd>
+                <dt>Observações sem contexto declarado</dt>
+                <dd>{longitudinalSummary.missingContext}</dd>
+              </dl>
+
+              {byResultKind.length > 0 && (
+                <figure className="chart-card" aria-labelledby="chart-result-kind-title" aria-describedby="chart-result-kind-note">
+                  <figcaption><h3 id="chart-result-kind-title">Tipo de registro por proveniência declarada</h3></figcaption>
+                  <ul className="chart-bars">
+                    {byResultKind.map((entry) => {
+                      const activeBar = resultKindFilter === entry.kind
+                      return (
+                        <li key={entry.kind}>
+                          <button
+                            type="button"
+                            className="chart-bar-button"
+                            aria-pressed={activeBar}
+                            onClick={() => toggleResultKind(entry.kind)}
+                          >
+                            <span className="chart-bar-label">
+                              {entry.label}
+                              {activeBar && <span className="chart-bar-active-tag">Filtrado</span>}
+                            </span>
+                            <svg className="coverage-chart" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                              <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+                              <rect x="0" y="0" width={(entry.observations / Math.max(1, longitudinalSummary.observations)) * 100} height="8" className="bar-accent" rx="1.5" />
+                            </svg>
+                            <span className="chart-count">{entry.observations} de {longitudinalSummary.observations} {longitudinalSummary.observations === 1 ? 'observação' : 'observações'}</span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                  <p id="chart-result-kind-note" className="muted small">{RESULT_KIND_NON_HIERARCHY_NOTE}</p>
+                </figure>
+              )}
+
+              {repetitionAudit.length > 0 && (
+                <div className="longitudinal-subsection">
+                  <h3>Auditoria de repetições e ocasiões por elemento</h3>
+                  <p className="muted small">
+                    Ordem estritamente alfabética (sem ranking ou escore). O marco descritivo de 3+ ocasiões distintas registra apenas cobertura temporal de coleta; não indica estabilidade, mudança ou significância clínica.
+                  </p>
+                  <div className="matrix-scroll" role="region" aria-label="Auditoria descritiva de repetições por elemento" tabIndex={0}>
+                    <table className="repetition-table">
+                      <caption>Contagens descritivas de ocasiões, fontes e intervalo observado por elemento (ordem alfabética)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Elemento do Atlas</th>
+                          <th scope="col">Ocasiões distintas</th>
+                          <th scope="col">Observações</th>
+                          <th scope="col">Fontes distintas</th>
+                          <th scope="col">Sem contexto</th>
+                          <th scope="col">Intervalo observado</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {repetitionAudit.map((row) => (
+                          <tr key={row.nodeId}>
+                            <th scope="row">
+                              <a href={atlasHref(row.nodeId)}>{row.label}</a>
+                            </th>
+                            <td className="matrix-num">
+                              <span className="occasion-tag">{row.distinctDates} · {row.occasionBand}</span>
+                            </td>
+                            <td className="matrix-num">{row.observations}</td>
+                            <td className="matrix-num">{row.distinctSources}</td>
+                            <td className="matrix-num">{row.missingContext}</td>
+                            <td className="matrix-num">{row.spanDays === 0 ? 'Mesma data (0 dias)' : `${row.spanDays} ${row.spanDays === 1 ? 'dia' : 'dias'}`}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              <div className="longitudinal-subsection">
+                <h3>Linha do tempo descritiva das observações</h3>
+                {filteredTimelineEntries.length === 0 ? (
+                  <p role="status">Nenhuma observação vinculada corresponde aos filtros atuais.</p>
+                ) : (
+                  <>
+                    <ol className="timeline-list">
+                      {(showAllTimeline ? filteredTimelineEntries : filteredTimelineEntries.slice(0, 25)).map((entry) => {
+                        const nodeLabel = nodeLabels.get(`${entry.node_id}:${entry.node_revision}`) ?? entry.node_id
+                        const dateOrigin = observationDateOrigin(entry.observed_at) || NO_DATE_ORIGIN
+                        return (
+                          <li key={entry.link_id} className="timeline-entry">
+                            <div className="timeline-entry-head">
+                              <a href={atlasHref(entry.node_id)} className="timeline-node-link">{nodeLabel}</a>
+                              <span className={`direction-badge direction-${entry.direction}`}>
+                                {directionBadgeLabels[entry.direction] ?? entry.direction}
+                              </span>
+                            </div>
+                            <p className="timeline-meta">
+                              <span><strong>Data:</strong> {shortDate(entry.observed_at)} ({dateOrigin})</span>
+                              <span><strong>Método:</strong> {methodLabel(entry.method)}</span>
+                              <span><strong>Tipo:</strong> {resultKindLabel(entry.result_kind)}</span>
+                              <span><strong>Contexto:</strong> {entry.context ?? 'Sem contexto declarado'}</span>
+                            </p>
+                            <p className="muted small timeline-provenance">
+                              Registro: {entry.evidence} · Fonte {entry.source_id.slice(0, 8)} · Vinculada em {shortDate(entry.linked_at)} · Revisão {entry.node_revision}
+                            </p>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                    {filteredTimelineEntries.length > 25 && (
+                      <button
+                        type="button"
+                        className="button secondary"
+                        onClick={() => setShowAllTimeline((prev) => !prev)}
+                      >
+                        {showAllTimeline
+                          ? 'Recolher linha do tempo para as 25 mais recentes'
+                          : `Mostrar todas as ${filteredTimelineEntries.length} observações`}
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+
+              <div className="analysis-export-bar" role="group" aria-label="Exportação descritiva da linha do tempo">
+                <button type="button" className="button secondary" onClick={exportTimelineJson} disabled={filteredTimelineEntries.length === 0}>
+                  Exportar linha do tempo (JSON)
+                </button>
+                <button type="button" className="button secondary" onClick={exportTimelineCsv} disabled={filteredTimelineEntries.length === 0}>
+                  Exportar linha do tempo (CSV)
+                </button>
+              </div>
+              {timelineExportStatus && <p className="muted small" role="status">{timelineExportStatus}</p>}
+              <p id="longitudinal-audit-note" className="muted small">{LONGITUDINAL_ABSTENTION_NOTE}</p>
             </section>
           )}
 

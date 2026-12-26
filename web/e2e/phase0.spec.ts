@@ -4215,3 +4215,133 @@ test('análise sincroniza filtros na URL, navega do painel e do Atlas e exibe di
   )
   expect(errors).toEqual([])
 })
+
+test('análise exibe auditoria longitudinal, filtro por tipo de registro, repetições por ocasião e exportação JSON/CSV', async ({ page, request, baseURL }) => {
+  const errors: string[] = []
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+
+  const headers = { Origin: baseURL! }
+  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
+  expect((await request.post('/api/personal/profile', { headers, data: {
+    alias: 'Participante Longitudinal Sintético',
+    consent_version: '1.0.0',
+    accepted: true,
+  } })).status()).toBe(204)
+
+  const diaryId = crypto.randomUUID()
+  expect((await request.post('/api/personal/entries', { headers, data: {
+    id: diaryId,
+    activity_id: 'trajetoria',
+    activity_version: '1.0.0',
+    context: 'estudo',
+    narrative: 'Registro sintético de controle inibitório em estudo.',
+  } })).status()).toBe(200)
+
+  const extId1 = crypto.randomUUID()
+  const extId2 = crypto.randomUUID()
+  for (const [id, assessed_on] of [[extId1, '2026-04-02'], [extId2, '2026-04-12']] as const) {
+    expect((await request.post('/api/personal/assessments', { headers, data: {
+      id,
+      accepted: true,
+      consent_version: '1.0.0',
+      result: {
+        instrument: 'Avaliação externa sintética longitudinal',
+        edition: 'teste',
+        measure: 'Contagem',
+        reported_value: 10,
+        unit: 'unidades',
+        assessed_on,
+        professional_reference: 'Referência sintética',
+      },
+    } })).status()).toBe(200)
+  }
+
+  const dossier = await (await request.get('/api/personal/evidence/rdoc-inibicao-resposta')).json()
+  const rev = dossier.node.version
+
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: diaryId, method: 'caderno',
+    direction: 'relacionada', accepted: true,
+  } })).status()).toBe(204)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: extId1, method: 'avaliacao_externa',
+    direction: 'contraria', accepted: true,
+  } })).status()).toBe(204)
+  expect((await request.post('/api/personal/evidence', { headers, data: {
+    node_id: 'rdoc-inibicao-resposta', node_version: rev, source_id: extId2, method: 'avaliacao_externa',
+    direction: 'inconclusiva', accepted: true,
+  } })).status()).toBe(204)
+
+  // Verificar contrato do endpoint /api/personal/evidence/timeline
+  const timelineRes = await request.get('/api/personal/evidence/timeline')
+  expect(timelineRes.status()).toBe(200)
+  const timelineData = await timelineRes.json()
+  expect(timelineData.version).toBe('1.0.0')
+  expect(timelineData.inference).toBe('abstencao_sem_modelo_de_medicao_autorizado')
+  expect(timelineData.independence).toBe('nao_estabelecida_pela_proveniencia')
+  expect(timelineData.active_revision_links).toBe(3)
+  expect(timelineData.distinct_sources).toBe(3)
+  expect(timelineData.distinct_observation_dates).toBe(3)
+  expect(timelineData.missing_context_links).toBe(2)
+  expect(timelineData.result_kinds.observacao_descritiva).toBe(1)
+  expect(timelineData.result_kinds.resultado_externo_declarado).toBe(2)
+
+  await page.goto('/#analise')
+  const longitudinal = page.locator('#auditoria-longitudinal')
+  await expect(longitudinal).toBeVisible()
+  await expect(longitudinal.getByRole('heading', { name: 'Auditoria longitudinal e multimétodo das observações' })).toBeVisible()
+  await expect(longitudinal.getByText('3 · 3+ ocasiões distintas')).toBeVisible()
+  await expect(longitudinal.locator('.timeline-entry')).toHaveCount(3)
+
+  // Cross-filtering por tipo de registro via barra SVG + sincronização na URL (#analise?tipo=...)
+  const extKindButton = longitudinal.getByRole('button', { name: /Resultado externo com proveniência declarada/i })
+  await extKindButton.click()
+  await expect(extKindButton).toHaveAttribute('aria-pressed', 'true')
+  await expect.poll(() => page.evaluate(() => window.location.hash)).toContain('tipo=resultado_externo_declarado')
+  await expect(longitudinal.locator('.timeline-entry')).toHaveCount(2)
+  await expect(longitudinal.getByText('10 dias')).toBeVisible()
+
+  // Persistência no reload
+  await page.reload()
+  await expect(page.locator('#auditoria-longitudinal .timeline-entry')).toHaveCount(2)
+  await expect(page.locator('.active-filter-chips')).toContainText('Tipo de registro: Resultado externo com proveniência declarada')
+
+  // Exportação longitudinal JSON e CSV
+  const [tlJsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar linha do tempo (JSON)' }).click(),
+  ])
+  expect(tlJsonDownload.suggestedFilename()).toMatch(/^hirs-linha-do-tempo-descritiva-\d{4}-\d{2}-\d{2}\.json$/)
+  const tlJsonStream = await tlJsonDownload.createReadStream()
+  let tlJsonRaw = ''
+  if (tlJsonStream) {
+    for await (const chunk of tlJsonStream) tlJsonRaw += chunk.toString('utf8')
+  }
+  const tlSnapshot = JSON.parse(tlJsonRaw)
+  expect(tlSnapshot.schema).toBe('hirs-ultra.analysis.longitudinal-timeline/v1')
+  expect(tlSnapshot.provenance.endpoint).toBe('/api/personal/evidence/timeline')
+  expect(tlSnapshot.provenance.inference).toBe('abstencao_sem_modelo_de_medicao_autorizado')
+  expect(tlSnapshot.active_filters.result_kind).toBe('resultado_externo_declarado')
+  expect(tlSnapshot.entries).toHaveLength(2)
+
+  const [tlCsvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Exportar linha do tempo (CSV)' }).click(),
+  ])
+  expect(tlCsvDownload.suggestedFilename()).toMatch(/^hirs-linha-do-tempo-descritiva-\d{4}-\d{2}-\d{2}\.csv$/)
+  const tlCsvStream = await tlCsvDownload.createReadStream()
+  let tlCsvRaw = ''
+  if (tlCsvStream) {
+    for await (const chunk of tlCsvStream) tlCsvRaw += chunk.toString('utf8')
+  }
+  expect(tlCsvRaw).toContain('schema=hirs-ultra.analysis.longitudinal-timeline/v1')
+  expect(tlCsvRaw).toContain('resultado_externo_declarado')
+
+  // Sem estouro horizontal em 320x740 e zero erros
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+  expect(errors).toEqual([])
+})
