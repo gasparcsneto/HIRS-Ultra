@@ -455,6 +455,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [operationalExportStatus, setOperationalExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
+  const [operationalClassFilter, setOperationalClassFilter] = useState<string>('todas')
+  const [operationalGapQuery, setOperationalGapQuery] = useState<string>('')
   const [operationalGapVisibleCount, setOperationalGapVisibleCount] = useState<number>(50)
   const [hashCopyStatus, setHashCopyStatus] = useState('')
   const [revisionStatusFilter, setRevisionStatusFilter] = useState<RevisionStatusFilter>('todas')
@@ -3216,17 +3218,28 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             const oMaxMacro = Math.max(1, ...oMacros.map((entry) => entry.total_elements))
             const oRowHeight = 26
             const oChartHeight = oMacros.length * oRowHeight + 28
+            const normalizedOperationalQuery = operationalGapQuery.trim().toLocaleLowerCase('pt-BR')
             const filteredOperationalGaps = operationalCoverage.investigable_gaps.filter((entry) => {
               if (operationalGapCategoryFilter !== 'todas' && entry.gap_category !== operationalGapCategoryFilter) return false
               if (operationalMacroFilter !== 'todos' && !entry.macrodomains.includes(operationalMacroFilter)) return false
+              if (operationalClassFilter !== 'todas' && entry.scientific_class !== operationalClassFilter) return false
+              if (normalizedOperationalQuery !== '') {
+                const haystack = `${entry.node_id} ${entry.label}`.toLocaleLowerCase('pt-BR')
+                if (!haystack.includes(normalizedOperationalQuery)) return false
+              }
               return true
             })
             const visibleOperationalGaps = filteredOperationalGaps.slice(0, operationalGapVisibleCount)
             const hasOperationalFilters =
-              operationalGapCategoryFilter !== 'todas' || operationalMacroFilter !== 'todos'
+              operationalGapCategoryFilter !== 'todas' ||
+              operationalMacroFilter !== 'todos' ||
+              operationalClassFilter !== 'todas' ||
+              operationalGapQuery.trim() !== ''
             const resetOperationalFilters = () => {
               setOperationalGapCategoryFilter('todas')
               setOperationalMacroFilter('todos')
+              setOperationalClassFilter('todas')
+              setOperationalGapQuery('')
               setOperationalGapVisibleCount(50)
             }
             const macroLabelMap = new Map(oMacros.map((m) => [m.macrodomain_id, m.label]))
@@ -3462,6 +3475,48 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                           </option>
                         ))}
                       </select>
+                    </div>
+
+                    <div className="readiness-filter-group readiness-blocker-filter">
+                      <label htmlFor="operational-class-filter" className="readiness-filter-label">
+                        Classe científica
+                      </label>
+                      <select
+                        id="operational-class-filter"
+                        className="readiness-filter-select"
+                        value={operationalClassFilter}
+                        onChange={(e) => {
+                          setOperationalClassFilter(e.target.value)
+                          setOperationalGapVisibleCount(50)
+                        }}
+                      >
+                        <option value="todas">Todas as classes científicas</option>
+                        {[...oClasses]
+                          .sort((a, b) => a.scientific_class.localeCompare(b.scientific_class))
+                          .map((item) => (
+                            <option key={item.scientific_class} value={item.scientific_class}>
+                              {item.label} ({item.scientific_class})
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+
+                    <div className="readiness-filter-group readiness-blocker-filter">
+                      <label htmlFor="operational-gap-search" className="readiness-filter-label">
+                        Buscar lacuna por identificador ou rótulo
+                      </label>
+                      <input
+                        id="operational-gap-search"
+                        data-testid="operational-gap-search"
+                        type="search"
+                        className="operational-filter-input"
+                        placeholder="Ex.: bem-estar ou identificador"
+                        value={operationalGapQuery}
+                        onChange={(e) => {
+                          setOperationalGapQuery(e.target.value)
+                          setOperationalGapVisibleCount(50)
+                        }}
+                      />
                     </div>
 
                     {hasOperationalFilters && (

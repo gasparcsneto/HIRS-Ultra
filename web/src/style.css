@@ -1249,6 +1249,25 @@ dd { margin: 0; overflow-wrap: anywhere; }
   min-height: 44px;
 }
 
+.operational-filter-input {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.operational-filter-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .operational-gap-badge {
   display: inline-block;
   padding: 3px 8px;

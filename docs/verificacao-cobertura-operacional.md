@@ -27,8 +27,8 @@ Documento técnico de verificação da fase **HICO** (*Auditoria de Cobertura Op
 
 ## Interface e exportação reproduzível
 
-- **Seção dedicada:** `#analise?secao=cobertura-operacional` (acessível diretamente pela barra de seções da página Análise, com rolagem suave e foco acessível em `#cobertura-operacional`).
-- **Visualização e filtros descritivos:** gráfico SVG acessível por macrodomínio em ordem alfabética, tabelas por macrodomínio e por classe científica, e fila factual de lacunas com filtros interativos por categoria factual e macrodomínio, contador vivo (`data-testid="operational-gap-count"`) e restauração condicional do recorte.
+- **Seção dedicada e atalho contextual:** `#analise?secao=cobertura-operacional` (acessível diretamente pela barra de seções da página Análise e pelo atalho contextual *Abrir cobertura operacional na Análise* na página `#atlas`, com rolagem suave e foco acessível em `#cobertura-operacional`).
+- **Visualização e filtros descritivos:** gráfico SVG acessível por macrodomínio em ordem alfabética, tabelas por macrodomínio e por classe científica, e fila factual alfabética de lacunas com filtros interativos por categoria factual, macrodomínio, classe científica (`#operational-class-filter`) e busca textual por identificador ou rótulo (`data-testid="operational-gap-search"`), contador vivo (`data-testid="operational-gap-count"`), estado vazio acessível quando nenhum item corresponde ao recorte, ocultação dos controles em `@media print` e restauração condicional do recorte (*Restaurar recorte operacional*).
 - **Exportação cliente-side:** pacotes reproduzíveis JSON (`hirs-ultra.analysis.operational-coverage/v1`) e CSV contendo cabeçalhos de proveniência, versão da ontologia e política explícita de abstenção.
 
 ## Comandos de verificação sintética reproduzível

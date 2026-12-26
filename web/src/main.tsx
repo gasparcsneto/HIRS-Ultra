@@ -354,6 +354,11 @@ function Atlas({ foundation, route }: { foundation: Foundation; route: string })
   return (
     <>
       <Heading title="Human Identity Atlas">Macrodomínios candidatos da ontologia. A classificação pode mudar com a revisão de evidências.</Heading>
+      <p className="analysis-shortcut">
+        <a className="text-link" href={analysisHref({ secao: 'cobertura-operacional' })}>
+          Abrir cobertura operacional na Análise
+        </a>
+      </p>
       <EvidenceIntegration key={route} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
         initialNode={navigation.get('caracteristica') ?? ''} initialPerspective={navigation.get('perspectiva')}
         requestedReport={navigation.get('relatorio')} classLabels={coverage.labels} />

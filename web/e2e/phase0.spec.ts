@@ -4903,6 +4903,37 @@ test('auditoria HICO de cobertura operacional exige consentimento, exibe macrodo
   await section.locator('#operational-macro-filter').selectOption('macro-45')
   await expect(gapCount).not.toContainText(`Exibindo ${apiData.investigable_gaps.length} de `)
   await section.getByRole('button', { name: 'Restaurar recorte operacional' }).click()
+  await expect(gapCount).toContainText(`Exibindo ${apiData.investigable_gaps.length} de ${apiData.investigable_gaps.length}`)
+
+  // Filtro descritivo por classe científica (Bloco 2)
+  const firstGap = apiData.investigable_gaps[0]
+  await section.locator('#operational-class-filter').selectOption(firstGap.scientific_class)
+  const expectedClassCount = apiData.investigable_gaps.filter(
+    (entry: { scientific_class: string }) => entry.scientific_class === firstGap.scientific_class,
+  ).length
+  await expect(gapCount).toContainText(`Exibindo ${expectedClassCount} de ${apiData.investigable_gaps.length}`)
+
+  // Busca textual descritiva por identificador ou rótulo (Bloco 2)
+  const gapSearch = section.getByTestId('operational-gap-search')
+  const searchNeedle = firstGap.node_id.toLocaleLowerCase('pt-BR')
+  const expectedSearchCount = apiData.investigable_gaps.filter(
+    (entry: { scientific_class: string; node_id: string; label: string }) =>
+      entry.scientific_class === firstGap.scientific_class &&
+      `${entry.node_id} ${entry.label}`.toLocaleLowerCase('pt-BR').includes(searchNeedle),
+  ).length
+  await gapSearch.fill(firstGap.node_id)
+  await expect(gapCount).toContainText(`Exibindo ${expectedSearchCount} de ${apiData.investigable_gaps.length}`)
+  await expect(section).toContainText(firstGap.node_id)
+
+  // Estado vazio acessível quando nenhum item corresponde ao recorte
+  await gapSearch.fill('identificador-inexistente-hico-bloco2')
+  await expect(gapCount).toContainText(`Exibindo 0 de ${apiData.investigable_gaps.length}`)
+  await expect(section).toContainText('Nenhuma lacuna factual corresponde ao recorte selecionado.')
+
+  // Restauração completa do recorte operacional
+  await section.getByRole('button', { name: 'Restaurar recorte operacional' }).click()
+  await expect(gapCount).toContainText(`Exibindo ${apiData.investigable_gaps.length} de ${apiData.investigable_gaps.length}`)
+  await expect(gapSearch).toHaveValue('')
 
   // Exportação reproduzível JSON
   const [jsonDownload] = await Promise.all([
@@ -4930,6 +4961,15 @@ test('auditoria HICO de cobertura operacional exige consentimento, exibe macrodo
   expect(csvText).toContain('# schema: hirs-ultra.analysis.operational-coverage/v1')
   expect(csvText).toContain('# gap_policy: ausencia_de_vinculo_nao_indica_ausencia_de_caracteristica')
   expect(csvText).toContain('bem-estar-mental')
+
+  // Atalho contextual a partir de #atlas para #analise?secao=cobertura-operacional (Bloco 2)
+  await page.goto('/#atlas')
+  const atlasShortcut = page.getByRole('link', { name: 'Abrir cobertura operacional na Análise' })
+  await expect(atlasShortcut).toBeVisible()
+  await atlasShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=cobertura-operacional/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
 
   // Zero estouro horizontal em 320x740 e zero erros
   await page.setViewportSize({ width: 320, height: 740 })
