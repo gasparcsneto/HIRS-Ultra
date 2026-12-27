@@ -5820,3 +5820,192 @@ test('HIDS: auditoria de fontes digitais, proveniência de extratores e revogaç
   expect((await page.request.get('/api/personal/evidence/digital-sources-audit')).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+
+test('HIPN: auditoria de registros pessoais, versões de atividade e vínculos', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+
+await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  const origin = new URL(page.url()).origin
+  const post = (url: string, data: unknown) =>
+    page.request.post(url, { data, headers: { Origin: origin } })
+
+  // Garantir estado inicial sem consentimento ativo -> 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/personal-entries-audit')).status()).toBe(403)
+
+  const aliasSentinel = 'ApelidoSinteticoHIPNE2ENaoPodeVazar'
+  const narrativeSentinel1 = 'NarrativaPrivadaHIPNE2EUmaNaoPodeVazar'
+  const narrativeSentinel2 = 'NarrativaPrivadaHIPNE2EDoisNaoPodeVazar'
+
+  // Ativar consentimento sintético
+  expect((await post('/api/personal/profile', {
+    alias: aliasSentinel,
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Criar dois registros sintéticos em atividades e contextos distintos
+  const entryLinkedId = globalThis.crypto.randomUUID()
+  const entryUnlinkedId = globalThis.crypto.randomUUID()
+
+  expect((await post('/api/personal/entries', {
+    id: entryLinkedId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    context: 'estudo',
+    narrative: `${narrativeSentinel1} registro sintetico de estudo para auditoria HIPN`,
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/entries', {
+    id: entryUnlinkedId,
+    activity_id: 'trajetoria',
+    activity_version: '1.0.0',
+    context: 'trabalho',
+    narrative: `${narrativeSentinel2} registro sintetico de transicao para auditoria HIPN`,
+  })).status()).toBe(200)
+
+  // Vincular o primeiro registro (method = 'caderno') a um elemento do Atlas
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-controle-cognitivo',
+    node_version: 1,
+    source_id: entryLinkedId,
+    method: 'caderno',
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // Validar resposta HTTP 200 e zero vazamento de narrativa ou apelido
+  const auditResponse = await page.request.get('/api/personal/evidence/personal-entries-audit')
+  expect(auditResponse.status()).toBe(200)
+  const auditRaw = await auditResponse.text()
+  expect(auditRaw).not.toContain(aliasSentinel)
+  expect(auditRaw).not.toContain(narrativeSentinel1)
+  expect(auditRaw).not.toContain(narrativeSentinel2)
+
+  const audit = JSON.parse(auditRaw) as {
+    schema: string
+    epistemic_limits: {
+      narrative_text_exposed: number
+      alias_exposed: number
+      personality_inference_computed: number
+      sentiment_inference_computed: number
+      clinical_inference_computed: number
+      ranking_computed: number
+    }
+    profile_state: {
+      active_consent_version: string
+      consent_active: boolean
+    }
+    summary: {
+      total_entries: number
+      active_consent_entries: number
+      linked_entries: number
+      total_evidence_links: number
+      distinct_activities: number
+      distinct_activity_versions: number
+    }
+    inventory: { id: string; consent_alignment: string; linked_evidence_count: number; linked_targets: string[] }[]
+  }
+  expect(audit.schema).toBe('hirs-ultra.evidence.personal-entries-audit/v1')
+  expect(audit.epistemic_limits.narrative_text_exposed).toBe(0)
+  expect(audit.epistemic_limits.alias_exposed).toBe(0)
+  expect(audit.epistemic_limits.personality_inference_computed).toBe(0)
+  expect(audit.epistemic_limits.sentiment_inference_computed).toBe(0)
+  expect(audit.epistemic_limits.clinical_inference_computed).toBe(0)
+  expect(audit.epistemic_limits.ranking_computed).toBe(0)
+  expect(audit.profile_state.active_consent_version).toBe('1.0.0')
+  expect(audit.profile_state.consent_active).toBe(true)
+  expect(audit.summary.total_entries).toBeGreaterThanOrEqual(2)
+  expect(audit.summary.active_consent_entries).toBeGreaterThanOrEqual(2)
+  expect(audit.summary.linked_entries).toBeGreaterThanOrEqual(1)
+  expect(audit.summary.total_evidence_links).toBeGreaterThanOrEqual(1)
+  expect(audit.summary.distinct_activities).toBeGreaterThanOrEqual(2)
+  expect(audit.summary.distinct_activity_versions).toBeGreaterThanOrEqual(2)
+
+  // Navegar limpamente via /#atlas -> /?hipn=1#analise?secao=registros-pessoais
+  await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await page.goto('/?hipn=1#analise?secao=registros-pessoais')
+
+  const section = page.locator('#registros-pessoais')
+  await expect(section).toBeVisible()
+  await expect(section.getByRole('heading', { name: 'Registros pessoais, versões de atividade e vínculos' })).toBeVisible()
+
+  // Garantir zero vazamento no DOM renderizado
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel1)
+  expect(sectionText).not.toContain(narrativeSentinel2)
+
+  // Verificar gráfico SVG acessível
+  await expect(
+    section.getByRole('img', { name: 'Distribuição descritiva de registros pessoais por atividade e alinhamento de consentimento em ordem alfabética' }),
+  ).toBeVisible()
+
+  // Verificar filtros de alinhamento e atividade + restauração unificada
+  const alignmentSelect = section.getByLabel('Alinhamento de consentimento dos registros pessoais')
+  const activitySelect = section.getByLabel('Atividade dos registros pessoais')
+  const inventoryCount = section.getByTestId('personal-entries-inventory-count')
+
+  await alignmentSelect.selectOption('consentimento_vigente')
+  await expect(inventoryCount).toContainText(`de ${audit.inventory.length} registro(s) pessoal(is)`)
+
+  await activitySelect.selectOption('diario')
+  await expect(section).toContainText(entryLinkedId.slice(0, 8))
+  await expect(section).not.toContainText(entryUnlinkedId.slice(0, 8))
+
+  await section.getByRole('button', { name: 'Restaurar recorte de registros pessoais' }).click()
+  await expect(alignmentSelect).toHaveValue('todos')
+  await expect(activitySelect).toHaveValue('todos')
+  await expect(inventoryCount).toContainText(`Exibindo ${audit.inventory.length} de ${audit.inventory.length}`)
+
+  // Exportação JSON e CSV sem narrativa nem apelido
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar registros pessoais (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-registros-pessoais-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.personal-entries-audit/v1')
+  expect(exportedJson.epistemic_limits.narrative_text_exposed).toBe(0)
+  expect(exportedJson.epistemic_limits.alias_exposed).toBe(0)
+  expect(jsonText).not.toContain(aliasSentinel)
+  expect(jsonText).not.toContain(narrativeSentinel1)
+  expect(jsonText).not.toContain(narrativeSentinel2)
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar registros pessoais (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-registros-pessoais-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.personal-entries-audit/v1')
+  expect(csvText).toContain('# narrative_text_exposed: 0')
+  expect(csvText).toContain('# alias_exposed: 0')
+  expect(csvText).not.toContain(aliasSentinel)
+  expect(csvText).not.toContain(narrativeSentinel1)
+  expect(csvText).not.toContain(narrativeSentinel2)
+
+  // Zero estouro horizontal em 320x740
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
+  // Revogação bloqueia imediatamente com 403
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/personal-entries-audit')).status()).toBe(403)
+  expect(errors).toEqual([])
+})

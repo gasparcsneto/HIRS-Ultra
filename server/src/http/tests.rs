@@ -6770,3 +6770,312 @@ async fn evidence_digital_sources_audit_reports_provenance_revocation_links_and_
     assert_eq!(revoked_entry["linked_evidence_count"], 0);
     assert_eq!(revoked_entry["linked_targets"], json!([]));
 }
+
+#[tokio::test]
+async fn evidence_personal_entries_audit_reports_activity_versions_consent_alignment_links_and_abstention()
+ {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Without active personal consent, endpoint must return 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/personal-entries-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let alias_sentinel = "ApelidoPrivadoSinteticoHIPN999";
+    let prior_narrative_sentinel = "NarrativaAnteriorPrivadaHIPN888";
+    let active_narrative_sentinel_1 = "NarrativaVigentePrivadaHIPN777";
+    let active_narrative_sentinel_2 = "NarrativaContextosPrivadaHIPN666";
+
+    // Activate initial personal consent.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": alias_sentinel, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // 1) Entry recorded under prior consent session (before revoke + re-accept).
+    let prior_entry_id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": prior_entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "context": "estudo",
+                "narrative": format!("{prior_narrative_sentinel} relato descritivo de estudo")
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Revoke consent and verify 403 while revoked.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/personal-entries-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    // Wait briefly so SQLite's strftime('%Y-%m-%dT%H:%M:%fZ','now') strictly advances accepted_at.
+    tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+
+    // Re-activate consent.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": alias_sentinel, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // 2) Active consent entry linked to two distinct Atlas nodes.
+    let active_linked_id = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": active_linked_id,
+                "activity_id": "trajetoria",
+                "activity_version": "1.0.0",
+                "context": "trabalho",
+                "narrative": format!("{active_narrative_sentinel_1} relato de transicao profissional")
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // 3) Active consent entry without declared context and unlinked.
+    let active_unlinked_id = "cccccccc-cccc-4ccc-8ccc-cccccccccccc";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": active_unlinked_id,
+                "activity_id": "contextos",
+                "activity_version": "1.0.0",
+                "context": null,
+                "narrative": format!("{active_narrative_sentinel_2} comparacao sintetica de contextos")
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Link active_linked_id (method = "caderno") to two Atlas nodes (inserted out of alphabetical order).
+    for node_id in ["rdoc-inibicao-resposta", "rdoc-controle-cognitivo"] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id": node_id,
+                    "node_version": 1,
+                    "source_id": active_linked_id,
+                    "method": "caderno",
+                    "direction": "relacionada",
+                    "accepted": true
+                }),
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+
+    // Fetch HIPN audit endpoint.
+    let (status, body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/personal-entries-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        body["schema"],
+        "hirs-ultra.evidence.personal-entries-audit/v1"
+    );
+    assert_eq!(
+        body["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(body["independence"], "nao_estabelecida_pela_proveniencia");
+    assert!(body["generated_at"].as_str().is_some_and(|s| !s.is_empty()));
+
+    // Verify epistemic limits & zero exposure guardrails.
+    assert_eq!(body["epistemic_limits"]["narrative_text_exposed"], 0);
+    assert_eq!(body["epistemic_limits"]["alias_exposed"], 0);
+    assert_eq!(
+        body["epistemic_limits"]["personality_inference_computed"],
+        0
+    );
+    assert_eq!(body["epistemic_limits"]["sentiment_inference_computed"], 0);
+    assert_eq!(body["epistemic_limits"]["clinical_inference_computed"], 0);
+    assert_eq!(body["epistemic_limits"]["ranking_computed"], 0);
+
+    // Verify profile_state (never includes alias).
+    assert_eq!(body["profile_state"]["active_consent_version"], "1.0.0");
+    assert!(
+        body["profile_state"]["active_consent_accepted_at"]
+            .as_str()
+            .is_some_and(|s| !s.is_empty())
+    );
+    assert_eq!(body["profile_state"]["consent_active"], true);
+    assert!(body["profile_state"].get("alias").is_none());
+
+    // Strict privacy check: neither narrative text nor profile alias may appear anywhere in JSON.
+    let serialized = serde_json::to_string(&body).unwrap();
+    assert!(!serialized.contains(alias_sentinel));
+    assert!(!serialized.contains(prior_narrative_sentinel));
+    assert!(!serialized.contains(active_narrative_sentinel_1));
+    assert!(!serialized.contains(active_narrative_sentinel_2));
+    assert!(!serialized.contains("\"narrative\""));
+    assert!(!serialized.contains("\"alias\""));
+
+    // Verify summary counts.
+    assert_eq!(body["summary"]["total_entries"], 3);
+    assert_eq!(body["summary"]["active_consent_entries"], 2);
+    assert_eq!(body["summary"]["prior_consent_entries"], 1);
+    assert_eq!(body["summary"]["linked_entries"], 1);
+    assert_eq!(body["summary"]["unlinked_entries"], 2);
+    assert_eq!(body["summary"]["total_evidence_links"], 2);
+    assert_eq!(body["summary"]["distinct_activities"], 3);
+    assert_eq!(body["summary"]["distinct_activity_versions"], 3);
+    assert_eq!(body["summary"]["distinct_contexts"], 3);
+    assert_eq!(body["summary"]["distinct_consent_versions"], 1);
+
+    // Verify strict alphabetical ordering of all breakdown arrays.
+    let alignment_codes: Vec<&str> = body["by_consent_alignment"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["code"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        alignment_codes,
+        vec!["consentimento_anterior", "consentimento_vigente"]
+    );
+    assert_eq!(body["by_consent_alignment"][0]["count"], 1);
+    assert_eq!(body["by_consent_alignment"][1]["count"], 2);
+
+    let activity_labels: Vec<&str> = body["by_activity"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["label"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        activity_labels,
+        vec![
+            "Autorreflexão sobre contextos",
+            "Diário de pesquisa",
+            "Entrevista autobiográfica",
+        ]
+    );
+
+    let activity_version_codes: Vec<&str> = body["by_activity_version"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["code"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        activity_version_codes,
+        vec!["contextos@1.0.0", "diario@1.0.0", "trajetoria@1.0.0"]
+    );
+
+    let context_codes: Vec<&str> = body["by_context"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|row| row["code"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        context_codes,
+        vec!["cotidiano", "estudo", "sem_contexto", "trabalho"]
+    );
+    assert_eq!(body["by_context"][0]["count"], 0);
+    assert_eq!(body["by_context"][1]["count"], 1);
+    assert_eq!(body["by_context"][2]["count"], 1);
+    assert_eq!(body["by_context"][3]["count"], 1);
+
+    // Verify inventory entries and deduplicated alphabetical linked_targets.
+    let inventory = body["inventory"].as_array().unwrap();
+    assert_eq!(inventory.len(), 3);
+
+    let linked_item = inventory
+        .iter()
+        .find(|item| item["id"] == active_linked_id)
+        .unwrap();
+    assert_eq!(linked_item["activity_id"], "trajetoria");
+    assert_eq!(linked_item["activity_version"], "1.0.0");
+    assert_eq!(linked_item["context"], "trabalho");
+    assert_eq!(linked_item["consent_alignment"], "consentimento_vigente");
+    assert_eq!(linked_item["linked_evidence_count"], 2);
+    assert_eq!(
+        linked_item["linked_targets"],
+        json!(["rdoc-controle-cognitivo", "rdoc-inibicao-resposta"])
+    );
+    assert!(linked_item.get("narrative").is_none());
+
+    let prior_item = inventory
+        .iter()
+        .find(|item| item["id"] == prior_entry_id)
+        .unwrap();
+    assert_eq!(prior_item["consent_alignment"], "consentimento_anterior");
+    assert_eq!(prior_item["linked_evidence_count"], 0);
+
+    let unlinked_item = inventory
+        .iter()
+        .find(|item| item["id"] == active_unlinked_id)
+        .unwrap();
+    assert_eq!(unlinked_item["consent_alignment"], "consentimento_vigente");
+    assert!(unlinked_item["context"].is_null());
+    assert_eq!(unlinked_item["linked_evidence_count"], 0);
+}

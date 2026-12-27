@@ -471,6 +471,69 @@ export interface DigitalSourcesAudit {
 export function fetchDigitalSourcesAudit(signal?: AbortSignal): Promise<DigitalSourcesAudit> {
   return api<DigitalSourcesAudit>('/personal/evidence/digital-sources-audit', { signal })
 }
+export interface PersonalEntriesEpistemicLimits {
+  abstention_statement: string
+  narrative_text_exposed: number
+  alias_exposed: number
+  personality_inference_computed: number
+  sentiment_inference_computed: number
+  clinical_inference_computed: number
+  ranking_computed: number
+}
+export interface PersonalEntriesProfileState {
+  active_consent_version: string
+  active_consent_accepted_at: string
+  consent_active: boolean
+}
+export interface PersonalEntriesAuditSummary {
+  total_entries: number
+  active_consent_entries: number
+  prior_consent_entries: number
+  linked_entries: number
+  unlinked_entries: number
+  total_evidence_links: number
+  distinct_activities: number
+  distinct_activity_versions: number
+  distinct_contexts: number
+  distinct_consent_versions: number
+}
+export interface PersonalEntriesBreakdownEntry {
+  code: string
+  label: string
+  count: number
+}
+export interface PersonalEntryAuditItem {
+  id: string
+  activity_id: string
+  activity_version: string
+  context: string | null
+  consent_version: string
+  consent_accepted_at: string
+  consent_alignment: 'consentimento_vigente' | 'consentimento_anterior'
+  recorded_at: string
+  linked_evidence_count: number
+  linked_targets: string[]
+}
+export interface PersonalEntriesAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  generated_at: string
+  inference: string
+  independence: string
+  epistemic_limits: PersonalEntriesEpistemicLimits
+  profile_state: PersonalEntriesProfileState
+  summary: PersonalEntriesAuditSummary
+  by_consent_alignment: PersonalEntriesBreakdownEntry[]
+  by_activity: PersonalEntriesBreakdownEntry[]
+  by_activity_version: PersonalEntriesBreakdownEntry[]
+  by_context: PersonalEntriesBreakdownEntry[]
+  by_consent_version: PersonalEntriesBreakdownEntry[]
+  inventory: PersonalEntryAuditItem[]
+}
+export function fetchPersonalEntriesAudit(signal?: AbortSignal): Promise<PersonalEntriesAudit> {
+  return api<PersonalEntriesAudit>('/personal/evidence/personal-entries-audit', { signal })
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

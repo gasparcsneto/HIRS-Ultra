@@ -3926,6 +3926,256 @@ impl Store {
             inventory,
         })
     }
+
+    pub fn evidence_personal_entries_audit(&self) -> Result<PersonalEntriesAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+
+        let generated_at: String =
+            self.conn
+                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
+                    row.get(0)
+                })?;
+
+        // Collect active consented evidence links referencing personal entries (method = 'caderno').
+        let all_links = links(&self.conn, None)?;
+        let mut links_by_entry: BTreeMap<String, (usize, BTreeSet<String>)> = BTreeMap::new();
+        for link in all_links {
+            if link.consent_version != profile.consent_version
+                || link.consent_accepted_at != profile.accepted_at
+            {
+                continue;
+            }
+            if link.observation.method == "caderno" {
+                let entry = links_by_entry
+                    .entry(link.observation.id)
+                    .or_insert_with(|| (0, BTreeSet::new()));
+                entry.0 += 1;
+                entry.1.insert(link.node_id);
+            }
+        }
+
+        // Fixed canonical breakdowns (strictly alphabetical by code and label).
+        let mut alignment_counts: BTreeMap<&'static str, usize> =
+            BTreeMap::from([("consentimento_anterior", 0), ("consentimento_vigente", 0)]);
+        let mut context_counts: BTreeMap<String, usize> = BTreeMap::from([
+            ("cotidiano".to_string(), 0),
+            ("estudo".to_string(), 0),
+            ("sem_contexto".to_string(), 0),
+            ("trabalho".to_string(), 0),
+        ]);
+        let mut activity_counts: BTreeMap<String, usize> = BTreeMap::new();
+        let mut activity_version_counts: BTreeMap<(String, String), usize> = BTreeMap::new();
+        let mut consent_counts: BTreeMap<String, usize> = BTreeMap::new();
+        let mut seen_contexts: BTreeSet<String> = BTreeSet::new();
+
+        let mut active_consent_entries: usize = 0;
+        let mut prior_consent_entries: usize = 0;
+        let mut linked_entries: usize = 0;
+        let mut total_evidence_links: usize = 0;
+
+        let mut inventory: Vec<PersonalEntryAuditItem> = Vec::new();
+        {
+            // Never select narrative or alias; only structured metadata and provenance.
+            let mut stmt = self.conn.prepare(
+                "SELECT id, activity_id, activity_version, context,
+                        consent_version, consent_accepted_at, recorded_at
+                 FROM personal_entries
+                 WHERE profile_id = 1
+                 ORDER BY recorded_at DESC, id ASC",
+            )?;
+            let rows = stmt.query_map([], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, String>(2)?,
+                    row.get::<_, Option<String>>(3)?,
+                    row.get::<_, String>(4)?,
+                    row.get::<_, String>(5)?,
+                    row.get::<_, String>(6)?,
+                ))
+            })?;
+
+            for row in rows {
+                let (
+                    id,
+                    activity_id,
+                    activity_version,
+                    context,
+                    consent_version,
+                    consent_accepted_at,
+                    recorded_at,
+                ) = row?;
+
+                let consent_alignment = if consent_version == profile.consent_version
+                    && consent_accepted_at == profile.accepted_at
+                {
+                    active_consent_entries += 1;
+                    "consentimento_vigente"
+                } else {
+                    prior_consent_entries += 1;
+                    "consentimento_anterior"
+                };
+
+                *alignment_counts.entry(consent_alignment).or_default() += 1;
+                *activity_counts.entry(activity_id.clone()).or_default() += 1;
+                *activity_version_counts
+                    .entry((activity_id.clone(), activity_version.clone()))
+                    .or_default() += 1;
+
+                let context_key = context.as_deref().unwrap_or("sem_contexto").to_string();
+                seen_contexts.insert(context_key.clone());
+                *context_counts.entry(context_key).or_default() += 1;
+
+                *consent_counts.entry(consent_version.clone()).or_default() += 1;
+
+                let (linked_evidence_count, linked_targets) = links_by_entry
+                    .get(&id)
+                    .map(|(count, targets)| (*count, targets.iter().cloned().collect::<Vec<_>>()))
+                    .unwrap_or_else(|| (0, Vec::new()));
+
+                if linked_evidence_count > 0 {
+                    linked_entries += 1;
+                    total_evidence_links += linked_evidence_count;
+                }
+
+                inventory.push(PersonalEntryAuditItem {
+                    id,
+                    activity_id,
+                    activity_version,
+                    context,
+                    consent_version,
+                    consent_accepted_at,
+                    consent_alignment,
+                    recorded_at,
+                    linked_evidence_count,
+                    linked_targets,
+                });
+            }
+        }
+
+        let total_entries = inventory.len();
+        let unlinked_entries = total_entries.saturating_sub(linked_entries);
+
+        let by_consent_alignment: Vec<PersonalEntriesBreakdownEntry> = alignment_counts
+            .into_iter()
+            .map(|(code, count)| PersonalEntriesBreakdownEntry {
+                code: code.to_string(),
+                label: personal_entry_alignment_label(code).to_string(),
+                count,
+            })
+            .collect();
+
+        let mut by_activity: Vec<PersonalEntriesBreakdownEntry> = activity_counts
+            .into_iter()
+            .map(|(code, count)| PersonalEntriesBreakdownEntry {
+                label: personal_entry_activity_label(&code).to_string(),
+                code,
+                count,
+            })
+            .collect();
+        by_activity.sort_by(|a, b| {
+            a.label
+                .to_lowercase()
+                .cmp(&b.label.to_lowercase())
+                .then_with(|| a.code.cmp(&b.code))
+        });
+
+        let mut by_activity_version: Vec<PersonalEntriesBreakdownEntry> = activity_version_counts
+            .into_iter()
+            .map(|((activity_id, version), count)| {
+                let code = format!("{activity_id}@{version}");
+                let label = format!(
+                    "{} (v{version})",
+                    personal_entry_activity_label(&activity_id)
+                );
+                PersonalEntriesBreakdownEntry { code, label, count }
+            })
+            .collect();
+        by_activity_version.sort_by(|a, b| {
+            a.label
+                .to_lowercase()
+                .cmp(&b.label.to_lowercase())
+                .then_with(|| a.code.cmp(&b.code))
+        });
+
+        let by_context: Vec<PersonalEntriesBreakdownEntry> = context_counts
+            .into_iter()
+            .map(|(code, count)| PersonalEntriesBreakdownEntry {
+                label: digital_source_context_label(&code).to_string(),
+                code,
+                count,
+            })
+            .collect();
+
+        let by_consent_version: Vec<PersonalEntriesBreakdownEntry> = consent_counts
+            .into_iter()
+            .map(|(version, count)| PersonalEntriesBreakdownEntry {
+                code: version.clone(),
+                label: version,
+                count,
+            })
+            .collect();
+
+        Ok(PersonalEntriesAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.personal-entries-audit/v1",
+            ontology_release: &ONTOLOGY["release"],
+            generated_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            epistemic_limits: PersonalEntriesEpistemicLimits {
+                abstention_statement: "Auditoria estritamente descritiva de registros pessoais, versões de atividade, alinhamento de consentimento e vínculos de evidência sob consentimento ativo; mantém abstenção explícita de inferência conjunta, computa 0 inferências de personalidade, 0 inferências de sentimento ou afeto, 0 inferências clínicas, 0 rankings e nunca expõe texto narrativo nem apelido do perfil.",
+                narrative_text_exposed: 0,
+                alias_exposed: 0,
+                personality_inference_computed: 0,
+                sentiment_inference_computed: 0,
+                clinical_inference_computed: 0,
+                ranking_computed: 0,
+            },
+            profile_state: PersonalEntriesProfileState {
+                active_consent_version: profile.consent_version,
+                active_consent_accepted_at: profile.accepted_at,
+                consent_active: true,
+            },
+            summary: PersonalEntriesAuditSummary {
+                total_entries,
+                active_consent_entries,
+                prior_consent_entries,
+                linked_entries,
+                unlinked_entries,
+                total_evidence_links,
+                distinct_activities: by_activity.len(),
+                distinct_activity_versions: by_activity_version.len(),
+                distinct_contexts: seen_contexts.len(),
+                distinct_consent_versions: by_consent_version.len(),
+            },
+            by_consent_alignment,
+            by_activity,
+            by_activity_version,
+            by_context,
+            by_consent_version,
+            inventory,
+        })
+    }
+}
+
+fn personal_entry_alignment_label(code: &str) -> &'static str {
+    match code {
+        "consentimento_anterior" => "Consentimento anterior",
+        "consentimento_vigente" => "Consentimento vigente",
+        _ => "Outro alinhamento",
+    }
+}
+
+fn personal_entry_activity_label(activity_id: &str) -> &str {
+    match activity_id {
+        "contextos" => "Autorreflexão sobre contextos",
+        "diario" => "Diário de pesquisa",
+        "trajetoria" => "Entrevista autobiográfica",
+        other => other,
+    }
 }
 
 #[derive(Serialize)]
@@ -4233,6 +4483,78 @@ struct DigitalSourceAuditEntry {
     distinct_words: Option<i64>,
     nonempty_lines: Option<i64>,
     document_units: Option<i64>,
+    linked_evidence_count: usize,
+    linked_targets: Vec<String>,
+}
+
+#[derive(Serialize)]
+pub struct PersonalEntriesAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    generated_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    epistemic_limits: PersonalEntriesEpistemicLimits,
+    profile_state: PersonalEntriesProfileState,
+    summary: PersonalEntriesAuditSummary,
+    by_consent_alignment: Vec<PersonalEntriesBreakdownEntry>,
+    by_activity: Vec<PersonalEntriesBreakdownEntry>,
+    by_activity_version: Vec<PersonalEntriesBreakdownEntry>,
+    by_context: Vec<PersonalEntriesBreakdownEntry>,
+    by_consent_version: Vec<PersonalEntriesBreakdownEntry>,
+    inventory: Vec<PersonalEntryAuditItem>,
+}
+
+#[derive(Serialize)]
+struct PersonalEntriesEpistemicLimits {
+    abstention_statement: &'static str,
+    narrative_text_exposed: usize,
+    alias_exposed: usize,
+    personality_inference_computed: usize,
+    sentiment_inference_computed: usize,
+    clinical_inference_computed: usize,
+    ranking_computed: usize,
+}
+
+#[derive(Serialize)]
+struct PersonalEntriesProfileState {
+    active_consent_version: String,
+    active_consent_accepted_at: String,
+    consent_active: bool,
+}
+
+#[derive(Serialize)]
+struct PersonalEntriesAuditSummary {
+    total_entries: usize,
+    active_consent_entries: usize,
+    prior_consent_entries: usize,
+    linked_entries: usize,
+    unlinked_entries: usize,
+    total_evidence_links: usize,
+    distinct_activities: usize,
+    distinct_activity_versions: usize,
+    distinct_contexts: usize,
+    distinct_consent_versions: usize,
+}
+
+#[derive(Serialize)]
+struct PersonalEntriesBreakdownEntry {
+    code: String,
+    label: String,
+    count: usize,
+}
+
+#[derive(Serialize)]
+struct PersonalEntryAuditItem {
+    id: String,
+    activity_id: String,
+    activity_version: String,
+    context: Option<String>,
+    consent_version: String,
+    consent_accepted_at: String,
+    consent_alignment: &'static str,
+    recorded_at: String,
     linked_evidence_count: usize,
     linked_targets: Vec<String>,
 }

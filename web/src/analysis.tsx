@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, observationDateOrigin, resultKinds,
-  type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds,
+  type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -61,6 +61,22 @@ const digitalSourceContextLabels: Record<string, string> = {
   estudo: 'Estudo',
   sem_contexto: 'Sem contexto declarado',
   trabalho: 'Trabalho',
+}
+
+type PersonalEntryAlignmentFilter = 'todos' | 'consentimento_vigente' | 'consentimento_anterior'
+
+const PERSONAL_ENTRIES_ABSTENTION_NOTE =
+  'Auditoria estritamente descritiva de registros pessoais, versões de atividade, alinhamento de consentimento e vínculos de evidência: computa 0 inferências de personalidade, 0 inferências de sentimento ou afeto, 0 inferências clínicas, 0 rankings e nunca expõe texto narrativo nem apelido do perfil.'
+
+const personalEntryAlignmentLabels: Record<string, string> = {
+  consentimento_anterior: 'Consentimento anterior',
+  consentimento_vigente: 'Consentimento vigente',
+}
+
+const personalEntryActivityLabels: Record<string, string> = {
+  contextos: 'Autorreflexão sobre contextos',
+  diario: 'Diário de pesquisa',
+  trajetoria: 'Entrevista autobiográfica',
 }
 
 const digitalSourceThemeLabels: Record<string, string> = {
@@ -536,6 +552,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [digitalSourceContextFilter, setDigitalSourceContextFilter] = useState<string>('todos')
   const [digitalSourcesQuery, setDigitalSourcesQuery] = useState<string>('')
   const [digitalSourcesExportStatus, setDigitalSourcesExportStatus] = useState('')
+  const [personalEntriesAudit, setPersonalEntriesAudit] = useState<PersonalEntriesAudit>()
+  const [personalEntryAlignmentFilter, setPersonalEntryAlignmentFilter] = useState<PersonalEntryAlignmentFilter>('todos')
+  const [personalEntryActivityFilter, setPersonalEntryActivityFilter] = useState<string>('todos')
+  const [personalEntryDateFrom, setPersonalEntryDateFrom] = useState<string>('')
+  const [personalEntryDateTo, setPersonalEntryDateTo] = useState<string>('')
+  const [personalEntriesExportStatus, setPersonalEntriesExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
   const [operationalClassFilter, setOperationalClassFilter] = useState<string>('todas')
@@ -652,8 +674,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'registros-pessoais' && personalEntriesAudit) {
+      const section = document.getElementById('registros-pessoais')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -667,8 +696,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<ExternalAssessmentsAudit>('/personal/evidence/external-assessments-audit', { signal: controller.signal }),
       fetchInvestigationPlansAudit(controller.signal),
       fetchDigitalSourcesAudit(controller.signal),
+      fetchPersonalEntriesAudit(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -678,6 +708,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setExternalAssessmentsAudit(externalAudit)
         setInvestigationPlansAudit(plansAudit)
         setDigitalSourcesAudit(sourcesAudit)
+        setPersonalEntriesAudit(entriesAudit)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -2103,6 +2134,77 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setDigitalSourcesExportStatus(`Auditoria de fontes digitais exportada em CSV (${digitalSourcesAudit.summary.total_sources} fonte(s), 0 texto bruto exposto).`)
   }
 
+  const exportPersonalEntriesAuditJson = () => {
+    if (!personalEntriesAudit) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const bundle = {
+      schema: 'hirs-ultra.analysis.personal-entries-audit/v1',
+      exported_at: new Date().toISOString(),
+      provenance: {
+        endpoint: '/api/personal/evidence/personal-entries-audit',
+        source_schema: personalEntriesAudit.schema,
+        source_version: personalEntriesAudit.version,
+        ontology_release: personalEntriesAudit.ontology_release,
+        generated_at: personalEntriesAudit.generated_at,
+        inference: personalEntriesAudit.inference,
+        independence: personalEntriesAudit.independence,
+      },
+      epistemic_limits: personalEntriesAudit.epistemic_limits,
+      profile_state: personalEntriesAudit.profile_state,
+      summary: personalEntriesAudit.summary,
+      by_consent_alignment: personalEntriesAudit.by_consent_alignment,
+      by_activity: personalEntriesAudit.by_activity,
+      by_activity_version: personalEntriesAudit.by_activity_version,
+      by_context: personalEntriesAudit.by_context,
+      by_consent_version: personalEntriesAudit.by_consent_version,
+      inventory: personalEntriesAudit.inventory,
+    }
+    triggerDownload(
+      `hirs-auditoria-registros-pessoais-${stamp}.json`,
+      JSON.stringify(bundle, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setPersonalEntriesExportStatus(`Auditoria de registros pessoais exportada em JSON (${personalEntriesAudit.summary.total_entries} registro(s), 0 narrativa e 0 apelido expostos).`)
+  }
+
+  const exportPersonalEntriesAuditCsv = () => {
+    if (!personalEntriesAudit) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const linesOut: string[] = [
+      '# schema: hirs-ultra.analysis.personal-entries-audit/v1',
+      `# source_schema: ${personalEntriesAudit.schema}`,
+      `# ontology_release: ${personalEntriesAudit.ontology_release}`,
+      `# narrative_text_exposed: ${personalEntriesAudit.epistemic_limits.narrative_text_exposed}`,
+      `# alias_exposed: ${personalEntriesAudit.epistemic_limits.alias_exposed}`,
+      `# personality_inference_computed: ${personalEntriesAudit.epistemic_limits.personality_inference_computed}`,
+      `# sentiment_inference_computed: ${personalEntriesAudit.epistemic_limits.sentiment_inference_computed}`,
+      `# clinical_inference_computed: ${personalEntriesAudit.epistemic_limits.clinical_inference_computed}`,
+      `# ranking_computed: ${personalEntriesAudit.epistemic_limits.ranking_computed}`,
+      'id,activity_id,activity_version,context,consent_version,consent_accepted_at,consent_alignment,recorded_at,linked_evidence_count,linked_targets',
+    ]
+    const esc = (val: string) => `"${val.replace(/"/g, '""')}"`
+    for (const entry of personalEntriesAudit.inventory) {
+      linesOut.push([
+        esc(entry.id),
+        esc(entry.activity_id),
+        esc(entry.activity_version),
+        esc(entry.context ?? ''),
+        esc(entry.consent_version),
+        esc(entry.consent_accepted_at),
+        esc(entry.consent_alignment),
+        esc(entry.recorded_at),
+        String(entry.linked_evidence_count),
+        esc(entry.linked_targets.join(';')),
+      ].join(','))
+    }
+    triggerDownload(
+      `hirs-auditoria-registros-pessoais-${stamp}.csv`,
+      linesOut.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setPersonalEntriesExportStatus(`Auditoria de registros pessoais exportada em CSV (${personalEntriesAudit.summary.total_entries} registro(s), 0 narrativa e 0 apelido expostos).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -2280,6 +2382,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {digitalSourcesAudit && (
               <a className="section-jump-link" href="#analise?secao=fontes-digitais" onClick={(e) => { e.preventDefault(); setTargetSection('fontes-digitais'); const el = document.getElementById('fontes-digitais'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Fontes digitais
+              </a>
+            )}
+            {personalEntriesAudit && (
+              <a className="section-jump-link" href="#analise?secao=registros-pessoais" onClick={(e) => { e.preventDefault(); setTargetSection('registros-pessoais'); const el = document.getElementById('registros-pessoais'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Registros pessoais
               </a>
             )}
           </nav>
@@ -5710,6 +5817,311 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <p className="muted small">
                   Proveniência: <code>{digitalSourcesAudit.schema}</code> v{digitalSourcesAudit.version} (ontologia {digitalSourcesAudit.ontology_release}, consentimento {digitalSourcesAudit.consent_version}, gerado em {digitalSourcesAudit.generated_at}). Guardrails: {digitalSourcesAudit.epistemic_limits.personality_inference_computed} inferência(s) de personalidade, {digitalSourcesAudit.epistemic_limits.sentiment_inference_computed} de sentimento/afeto, {digitalSourcesAudit.epistemic_limits.lexical_scores_computed} escore(s) lexical(is), {digitalSourcesAudit.epistemic_limits.raw_text_exposed} texto(s) bruto(s) exposto(s), {digitalSourcesAudit.epistemic_limits.ranking_computed} ranking(s).
+                </p>
+              </section>
+            )
+          })()}
+
+          {personalEntriesAudit && (() => {
+            const personalEntryActivityOptions = [...personalEntriesAudit.by_activity].sort((a, b) =>
+              a.label.localeCompare(b.label, 'pt-BR') || a.code.localeCompare(b.code, 'pt-BR'),
+            )
+
+            const filteredPersonalEntries = personalEntriesAudit.inventory.filter((entry) => {
+              if (personalEntryAlignmentFilter !== 'todos' && entry.consent_alignment !== personalEntryAlignmentFilter) return false
+              if (personalEntryActivityFilter !== 'todos' && entry.activity_id !== personalEntryActivityFilter) return false
+              const entryDate = entry.recorded_at.slice(0, 10)
+              if (personalEntryDateFrom && entryDate < personalEntryDateFrom) return false
+              if (personalEntryDateTo && entryDate > personalEntryDateTo) return false
+              return true
+            })
+
+            const resetPersonalEntriesFilters = () => {
+              setPersonalEntryAlignmentFilter('todos')
+              setPersonalEntryActivityFilter('todos')
+              setPersonalEntryDateFrom('')
+              setPersonalEntryDateTo('')
+            }
+
+            const chartRows: { key: string; label: string; count: number; kind: 'atividade' | 'alinhamento' }[] = [
+              ...personalEntriesAudit.by_activity.map((row) => ({
+                key: `atividade-${row.code}`,
+                label: `Atividade: ${row.label}`,
+                count: row.count,
+                kind: 'atividade' as const,
+              })),
+              ...personalEntriesAudit.by_consent_alignment.map((row) => ({
+                key: `alinhamento-${row.code}`,
+                label: `Consentimento: ${row.label}`,
+                count: row.count,
+                kind: 'alinhamento' as const,
+              })),
+            ]
+            const maxChartCount = Math.max(1, ...chartRows.map((row) => row.count))
+            const chartHeight = Math.max(140, chartRows.length * 32 + 44)
+
+            return (
+              <section id="registros-pessoais" className="section-card" tabIndex={-1} aria-labelledby="personal-entries-audit-title">
+                <h2 id="personal-entries-audit-title">Registros pessoais, versões de atividade e vínculos</h2>
+                <p className="muted" role="note">
+                  {PERSONAL_ENTRIES_ABSTENTION_NOTE} ({personalEntriesAudit.epistemic_limits.abstention_statement})
+                </p>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação descritiva da auditoria de registros pessoais">
+                  <button type="button" className="button secondary" onClick={exportPersonalEntriesAuditJson}>
+                    Exportar registros pessoais (JSON)
+                  </button>
+                  <button type="button" className="button secondary" onClick={exportPersonalEntriesAuditCsv}>
+                    Exportar registros pessoais (CSV)
+                  </button>
+                </div>
+                {personalEntriesExportStatus && <p className="muted small" role="status">{personalEntriesExportStatus}</p>}
+
+                <dl className="summary">
+                  <dt>Registros pessoais</dt>
+                  <dd>{personalEntriesAudit.summary.total_entries}</dd>
+                  <dt>Consentimento vigente</dt>
+                  <dd>{personalEntriesAudit.summary.active_consent_entries}</dd>
+                  <dt>Consentimento anterior</dt>
+                  <dd>{personalEntriesAudit.summary.prior_consent_entries}</dd>
+                  <dt>Vinculados a evidências</dt>
+                  <dd>{personalEntriesAudit.summary.linked_entries} ({personalEntriesAudit.summary.total_evidence_links} vínculo(s))</dd>
+                  <dt>Atividades distintas</dt>
+                  <dd>{personalEntriesAudit.summary.distinct_activities}</dd>
+                  <dt>Versões de atividade</dt>
+                  <dd>{personalEntriesAudit.summary.distinct_activity_versions}</dd>
+                </dl>
+
+                <p className="muted small">
+                  Metadados descritivos de proveniência: {personalEntriesAudit.summary.unlinked_entries} registro(s) sem vínculo no Atlas · {personalEntriesAudit.summary.distinct_contexts} contexto(s) distinto(s) observado(s) · {personalEntriesAudit.summary.distinct_consent_versions} versão(ões) de consentimento distinta(s) · consentimento vigente <code>{personalEntriesAudit.profile_state.active_consent_version}</code> aceito em <code>{personalEntriesAudit.profile_state.active_consent_accepted_at}</code>.
+                </p>
+
+                <figure className="chart-card" aria-labelledby="personal-entries-chart-title" aria-describedby="personal-entries-chart-note">
+                  <figcaption><h3 id="personal-entries-chart-title">Distribuição descritiva por atividade e alinhamento de consentimento (ordem alfabética)</h3></figcaption>
+                  <svg
+                    className="personal-entries-chart-svg"
+                    role="img"
+                    aria-label="Distribuição descritiva de registros pessoais por atividade e alinhamento de consentimento em ordem alfabética"
+                    viewBox={`0 0 640 ${chartHeight}`}
+                    focusable="false"
+                  >
+                    <title>Registros pessoais por atividade e alinhamento de consentimento em ordem alfabética</title>
+                    {chartRows.map((row, idx) => {
+                      const y = 20 + idx * 32
+                      const barWidth = Math.round((row.count / maxChartCount) * 320)
+                      return (
+                        <g key={row.key} transform={`translate(0, ${y})`}>
+                          <text x="8" y="16" fontSize="12" fill="currentColor">{row.label}</text>
+                          <rect x="255" y="4" width="320" height="16" rx="3" fill="var(--line)" />
+                          {row.count > 0 && (
+                            <rect
+                              x="255"
+                              y="4"
+                              width={Math.max(4, barWidth)}
+                              height="16"
+                              rx="3"
+                              fill={row.kind === 'atividade' ? 'var(--accent)' : 'var(--accent-strong, var(--accent))'}
+                            />
+                          )}
+                          <text x="585" y="16" fontSize="12" fill="currentColor">{row.count}</text>
+                        </g>
+                      )
+                    })}
+                  </svg>
+                  <p id="personal-entries-chart-note" className="muted small">
+                    Barras horizontais estritamente descritivas em ordem alfabética por atividade e alinhamento de consentimento; sem ranking, sem inferência de personalidade, sem inferência clínica ou afetiva e sem exposição de narrativas ou apelido.
+                  </p>
+                </figure>
+
+                <h3>Detalhamento descritivo por dimensão (ordem alfabética)</h3>
+                <div className="personal-entries-breakdowns">
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Contagens por versão de atividade (ordem alfabética)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Versão de atividade</th>
+                          <th scope="col">Código</th>
+                          <th scope="col">Registros</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {personalEntriesAudit.by_activity_version.length === 0 ? (
+                          <tr><td colSpan={3} className="muted">Nenhum registro pessoal encontrado.</td></tr>
+                        ) : personalEntriesAudit.by_activity_version.map((row) => (
+                          <tr key={row.code}>
+                            <td>{row.label}</td>
+                            <td><code>{row.code}</code></td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Contagens por contexto declarado (ordem alfabética)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Contexto</th>
+                          <th scope="col">Código</th>
+                          <th scope="col">Registros</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {personalEntriesAudit.by_context.map((row) => (
+                          <tr key={row.code}>
+                            <td>{row.label}</td>
+                            <td><code>{row.code}</code></td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Contagens por versão de consentimento (ordem alfabética)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Versão de consentimento</th>
+                          <th scope="col">Registros</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {personalEntriesAudit.by_consent_version.length === 0 ? (
+                          <tr><td colSpan={2} className="muted">Nenhuma versão de consentimento registrada.</td></tr>
+                        ) : personalEntriesAudit.by_consent_version.map((row) => (
+                          <tr key={row.code}>
+                            <td><code>{row.label}</code></td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <h3>Inventário de registros pessoais (metadados estruturados)</h3>
+                <div className="personal-entries-filters" role="group" aria-label="Filtros do inventário de registros pessoais">
+                  <div>
+                    <label htmlFor="personal-entries-alignment-filter" className="muted small">Alinhamento de consentimento dos registros pessoais</label>
+                    <select
+                      id="personal-entries-alignment-filter"
+                      value={personalEntryAlignmentFilter}
+                      onChange={(e) => setPersonalEntryAlignmentFilter(e.target.value as PersonalEntryAlignmentFilter)}
+                    >
+                      <option value="todos">Todos os alinhamentos</option>
+                      <option value="consentimento_vigente">Consentimento vigente</option>
+                      <option value="consentimento_anterior">Consentimento anterior</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="personal-entries-activity-filter" className="muted small">Atividade dos registros pessoais</label>
+                    <select
+                      id="personal-entries-activity-filter"
+                      value={personalEntryActivityFilter}
+                      onChange={(e) => setPersonalEntryActivityFilter(e.target.value)}
+                    >
+                      <option value="todos">Todas as atividades</option>
+                      {personalEntryActivityOptions.map((row) => (
+                        <option key={row.code} value={row.code}>{row.label} ({row.count})</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="personal-entries-date-from" className="muted small">Registro pessoal a partir de</label>
+                    <input
+                      id="personal-entries-date-from"
+                      type="date"
+                      value={personalEntryDateFrom}
+                      onChange={(e) => setPersonalEntryDateFrom(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="personal-entries-date-to" className="muted small">Registro pessoal até</label>
+                    <input
+                      id="personal-entries-date-to"
+                      type="date"
+                      value={personalEntryDateTo}
+                      onChange={(e) => setPersonalEntryDateTo(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={resetPersonalEntriesFilters}
+                    >
+                      Restaurar recorte de registros pessoais
+                    </button>
+                  </div>
+                </div>
+
+                <p className="muted small" data-testid="personal-entries-inventory-count">
+                  Exibindo {filteredPersonalEntries.length} de {personalEntriesAudit.inventory.length} registro(s) pessoal(is) em ordem cronológica determinística (zero narrativas e zero apelido expostos).
+                </p>
+
+                {filteredPersonalEntries.length === 0 ? (
+                  <p className="muted">Nenhum registro pessoal corresponde aos filtros aplicados.</p>
+                ) : (
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Inventário de registros pessoais com versão de atividade, alinhamento de consentimento e vínculos</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Identificador e data</th>
+                          <th scope="col">Atividade e versão</th>
+                          <th scope="col">Contexto</th>
+                          <th scope="col">Consentimento</th>
+                          <th scope="col">Vínculos no Atlas</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredPersonalEntries.map((entry) => (
+                          <tr key={entry.id}>
+                            <td>
+                              <code>{entry.id.slice(0, 8)}</code>
+                              <div className="muted small">{entry.recorded_at}</div>
+                            </td>
+                            <td>
+                              {personalEntryActivityLabels[entry.activity_id] ?? entry.activity_id}
+                              <div className="muted small"><code>{entry.activity_id}@{entry.activity_version}</code></div>
+                            </td>
+                            <td>
+                              {entry.context ? (digitalSourceContextLabels[entry.context] ?? entry.context) : 'Sem contexto declarado'}
+                            </td>
+                            <td>
+                              <span className="personal-entries-badge">
+                                {personalEntryAlignmentLabels[entry.consent_alignment] ?? entry.consent_alignment}
+                              </span>
+                              <div className="muted small">Versão <code>{entry.consent_version}</code></div>
+                            </td>
+                            <td>
+                              {entry.linked_evidence_count}
+                              {entry.linked_targets.length > 0 && (
+                                <div className="muted small">
+                                  {entry.linked_targets.map((target) => (
+                                    <code key={target}>{target} </code>
+                                  ))}
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <p className="muted small">
+                  Proveniência: <code>{personalEntriesAudit.schema}</code> v{personalEntriesAudit.version} (ontologia {personalEntriesAudit.ontology_release}, consentimento ativo {personalEntriesAudit.profile_state.active_consent_version}, gerado em {personalEntriesAudit.generated_at}). Guardrails: {personalEntriesAudit.epistemic_limits.narrative_text_exposed} narrativa(s) exposta(s), {personalEntriesAudit.epistemic_limits.alias_exposed} apelido(s) exposto(s), {personalEntriesAudit.epistemic_limits.personality_inference_computed} inferência(s) de personalidade, {personalEntriesAudit.epistemic_limits.sentiment_inference_computed} de sentimento/afeto, {personalEntriesAudit.epistemic_limits.clinical_inference_computed} clínica(s), {personalEntriesAudit.epistemic_limits.ranking_computed} ranking(s).
                 </p>
               </section>
             )
