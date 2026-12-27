@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
-  type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, compareConsolidatedDossierSnapshots, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -719,6 +719,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [dossierVerifyError, setDossierVerifyError] = useState<string | null>(null)
   const [dossierSnapshotInput, setDossierSnapshotInput] = useState('')
   const [dossierVerifyExportStatus, setDossierVerifyExportStatus] = useState('')
+  const [offlineCliCopyStatus, setOfflineCliCopyStatus] = useState('')
+  const [snapshotPairInputA, setSnapshotPairInputA] = useState('')
+  const [snapshotPairInputB, setSnapshotPairInputB] = useState('')
+  const [snapshotPairDiff, setSnapshotPairDiff] = useState<SnapshotPairComparisonResult | null>(null)
+  const [snapshotPairError, setSnapshotPairError] = useState<string | null>(null)
   const [consentGovernanceAudit, setConsentGovernanceAudit] = useState<ConsentGovernanceAudit>()
   const [consentGovernanceExportStatus, setConsentGovernanceExportStatus] = useState('')
   const [consentGovernanceScopeFilter, setConsentGovernanceScopeFilter] = useState<string>('todos')
@@ -2538,6 +2543,83 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     if (status === 'modified') return 'Alterado'
     if (status === 'added_in_live') return 'Novo no banco atual'
     return 'Ausente no banco atual'
+  }
+
+  const OFFLINE_VERIFY_CLI_SNIPPET = [
+    'python3 scripts/verify_consolidated_dossier.py dossie.json',
+    'python3 scripts/verify_consolidated_dossier.py snapshot-a.json --diff snapshot-b.json --json',
+  ].join('\n')
+
+  const copyOfflineCliCommands = async () => {
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        await navigator.clipboard.writeText(OFFLINE_VERIFY_CLI_SNIPPET)
+        setOfflineCliCopyStatus('Comandos do verificador offline copiados para a área de transferência.')
+      } else {
+        setOfflineCliCopyStatus('Área de transferência indisponível neste navegador; selecione e copie o bloco de código acima.')
+      }
+    } catch {
+      setOfflineCliCopyStatus('Não foi possível copiar automaticamente; selecione e copie o bloco de código acima.')
+    }
+  }
+
+  const loadLiveAsSnapshotA = () => {
+    if (!consolidatedDossier) return
+    setSnapshotPairInputA(JSON.stringify(consolidatedDossier, null, 2))
+    setSnapshotPairError(null)
+  }
+
+  const handleSnapshotPairFile = (slot: 'A' | 'B') => async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    try {
+      const text = await file.text()
+      if (slot === 'A') setSnapshotPairInputA(text)
+      else setSnapshotPairInputB(text)
+      setSnapshotPairError(null)
+    } catch {
+      setSnapshotPairError(`Não foi possível ler o arquivo do Snapshot ${slot}.`)
+    } finally {
+      event.target.value = ''
+    }
+  }
+
+  const runLocalSnapshotPairDiff = () => {
+    const trimmedA = snapshotPairInputA.trim()
+    const trimmedB = snapshotPairInputB.trim()
+    if (!trimmedA || !trimmedB) {
+      setSnapshotPairDiff(null)
+      setSnapshotPairError('Informe o JSON do Snapshot A e do Snapshot B antes de comparar localmente.')
+      return
+    }
+    try {
+      const parsedA: unknown = JSON.parse(trimmedA)
+      const parsedB: unknown = JSON.parse(trimmedB)
+      const result = compareConsolidatedDossierSnapshots(parsedA, parsedB)
+      setSnapshotPairDiff(result)
+      setSnapshotPairError(null)
+    } catch (err) {
+      setSnapshotPairDiff(null)
+      setSnapshotPairError(
+        err instanceof Error
+          ? err.message
+          : 'JSON inválido em um dos snapshots. Verifique o formato exportado.',
+      )
+    }
+  }
+
+  const clearLocalSnapshotPairDiff = () => {
+    setSnapshotPairInputA('')
+    setSnapshotPairInputB('')
+    setSnapshotPairDiff(null)
+    setSnapshotPairError(null)
+  }
+
+  const pairDiffStatusLabel = (status: SnapshotPairComparisonResult['domain_diffs'][number]['status']) => {
+    if (status === 'unchanged') return 'Inalterado'
+    if (status === 'modified') return 'Alterado'
+    if (status === 'added') return 'Adicionado em B'
+    return 'Removido em B'
   }
 
     const exportConsolidatedDossierCsv = () => {
@@ -7134,6 +7216,179 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       )}
                     </div>
                   )}
+
+                  <details className="consolidated-dossier-offline-details" id="dossie-verificacao-offline">
+                    <summary>Verificação offline (CLI) e comparação local de dois snapshots (HIVO)</summary>
+                    <div className="consolidated-dossier-offline-body">
+                      <p className="muted small">
+                        Para auditar qualquer snapshot exportado fora do servidor (com paridade byte a byte de SHA-256 em Python 3 stdlib, sem dependências externas), execute:
+                      </p>
+                      <pre className="consolidated-dossier-cli-code"><code>{OFFLINE_VERIFY_CLI_SNIPPET}</code></pre>
+                      <div className="consolidated-dossier-verify-actions" role="group" aria-label="Ações do verificador offline CLI">
+                        <button type="button" className="button secondary" onClick={copyOfflineCliCommands}>
+                          Copiar comandos CLI
+                        </button>
+                      </div>
+                      {offlineCliCopyStatus && (
+                        <p className="muted small" role="status">{offlineCliCopyStatus}</p>
+                      )}
+
+                      <h4>Comparação local Snapshot A vs Snapshot B (somente leitura no navegador)</h4>
+                      <p className="muted small">
+                        Compara deltas descritivos (<code>B − A</code>) entre dois snapshots JSON exportados do dossiê consolidado diretamente no navegador, sem escrita no banco e sem inferência conjunta.
+                      </p>
+                      <div className="consolidated-dossier-verify-actions" role="group" aria-label="Carregar dossiê atual como Snapshot A">
+                        <button type="button" className="button secondary" onClick={loadLiveAsSnapshotA}>
+                          Usar dossiê atual como Snapshot A
+                        </button>
+                      </div>
+
+                      <div className="consolidated-dossier-pair-grid">
+                        <div className="consolidated-dossier-verify-input-wrap">
+                          <label htmlFor="consolidated-dossier-pair-a">Snapshot A (referência anterior)</label>
+                          <input
+                            id="consolidated-dossier-pair-a-file"
+                            className="consolidated-dossier-verify-file"
+                            type="file"
+                            accept="application/json,.json"
+                            aria-label="Carregar arquivo JSON do Snapshot A"
+                            onChange={handleSnapshotPairFile('A')}
+                          />
+                          <textarea
+                            id="consolidated-dossier-pair-a"
+                            className="consolidated-dossier-verify-textarea"
+                            rows={3}
+                            value={snapshotPairInputA}
+                            onChange={(e) => setSnapshotPairInputA(e.target.value)}
+                            placeholder='Cole o JSON do Snapshot A...'
+                            spellCheck={false}
+                          />
+                        </div>
+                        <div className="consolidated-dossier-verify-input-wrap">
+                          <label htmlFor="consolidated-dossier-pair-b">Snapshot B (estado comparado)</label>
+                          <input
+                            id="consolidated-dossier-pair-b-file"
+                            className="consolidated-dossier-verify-file"
+                            type="file"
+                            accept="application/json,.json"
+                            aria-label="Carregar arquivo JSON do Snapshot B"
+                            onChange={handleSnapshotPairFile('B')}
+                          />
+                          <textarea
+                            id="consolidated-dossier-pair-b"
+                            className="consolidated-dossier-verify-textarea"
+                            rows={3}
+                            value={snapshotPairInputB}
+                            onChange={(e) => setSnapshotPairInputB(e.target.value)}
+                            placeholder='Cole o JSON do Snapshot B...'
+                            spellCheck={false}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="consolidated-dossier-verify-actions" role="group" aria-label="Executar ou limpar comparação local entre dois snapshots">
+                        <button type="button" className="button secondary" onClick={runLocalSnapshotPairDiff}>
+                          Comparar Snapshot A vs Snapshot B (local)
+                        </button>
+                        <button type="button" className="button secondary" onClick={clearLocalSnapshotPairDiff}>
+                          Limpar comparação local
+                        </button>
+                      </div>
+
+                      {snapshotPairError && (
+                        <p className="error-message" role="alert">{snapshotPairError}</p>
+                      )}
+
+                      {snapshotPairDiff && (
+                        <div className="consolidated-dossier-verify-result" data-testid="consolidated-dossier-pair-diff-result">
+                          <p className="note" role="note">{snapshotPairDiff.abstention}</p>
+                          <div className="consolidated-dossier-kpis">
+                            <div className="card">
+                              <span className="muted small">SHA-256 mestre (A vs B)</span>
+                              <strong>{snapshotPairDiff.master_sha256_identical ? 'Idênticos' : 'Diferentes'}</strong>
+                            </div>
+                            <div className="card">
+                              <span className="muted small">Domínios alterados (B − A)</span>
+                              <strong>
+                                {snapshotPairDiff.domains_modified_count + snapshotPairDiff.domains_added_count + snapshotPairDiff.domains_removed_count} de {snapshotPairDiff.domain_diffs.length}
+                              </strong>
+                            </div>
+                            <div className="card">
+                              <span className="muted small">Tabelas alteradas (B − A)</span>
+                              <strong>{snapshotPairDiff.tables_modified_count} de {snapshotPairDiff.table_diffs.length}</strong>
+                            </div>
+                            <div className="card">
+                              <span className="muted small">Privacidade (narrative/alias)</span>
+                              <strong>
+                                {snapshotPairDiff.privacy_guards_intact_a && snapshotPairDiff.privacy_guards_intact_b
+                                  ? 'Íntegras em A e B'
+                                  : 'Violação detectada'}
+                              </strong>
+                            </div>
+                          </div>
+
+                          <dl className="consolidated-dossier-verify-hashes">
+                            <dt>SHA-256 mestre do Snapshot A</dt>
+                            <dd><code className="consolidated-dossier-sha-full">{snapshotPairDiff.snapshot_a_master_sha256}</code></dd>
+                            <dt>SHA-256 mestre do Snapshot B</dt>
+                            <dd><code className="consolidated-dossier-sha-full">{snapshotPairDiff.snapshot_b_master_sha256}</code></dd>
+                          </dl>
+
+                          <h5>Diferenças descritivas por domínio (B − A)</h5>
+                          <div className="matrix-scroll">
+                            <table className="data-table">
+                              <thead>
+                                <tr>
+                                  <th scope="col">Fase</th>
+                                  <th scope="col">Domínio</th>
+                                  <th scope="col">Δ Registros</th>
+                                  <th scope="col">Δ Vínculos</th>
+                                  <th scope="col">Δ Rev./Inat.</th>
+                                  <th scope="col">Situação</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {snapshotPairDiff.domain_diffs.map((diff) => (
+                                  <tr key={diff.domain_key}>
+                                    <td><code>{diff.phase_code}</code></td>
+                                    <td>{diff.label}</td>
+                                    <td>{formatSignedDelta(diff.record_count_delta)}</td>
+                                    <td>{formatSignedDelta(diff.evidence_link_count_delta)}</td>
+                                    <td>{formatSignedDelta(diff.revoked_or_inactive_count_delta)}</td>
+                                    <td>{pairDiffStatusLabel(diff.status)}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+
+                          <h5>Diferenças descritivas das tabelas SQLCipher (B − A)</h5>
+                          <div className="matrix-scroll">
+                            <table className="data-table">
+                              <thead>
+                                <tr>
+                                  <th scope="col">Tabela</th>
+                                  <th scope="col">Snapshot A</th>
+                                  <th scope="col">Snapshot B</th>
+                                  <th scope="col">Δ Linhas</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {snapshotPairDiff.table_diffs.map((td) => (
+                                  <tr key={td.table_name}>
+                                    <td><code>{td.table_name}</code></td>
+                                    <td>{td.row_count_a ?? '—'}</td>
+                                    <td>{td.row_count_b ?? '—'}</td>
+                                    <td>{formatSignedDelta(td.row_delta)}</td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </details>
                 </div>
 
                 <p className="muted small">

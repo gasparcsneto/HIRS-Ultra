@@ -5351,7 +5351,10 @@ struct CatalogCurationAuditEntry {
 
 #[cfg(test)]
 mod provenance_hash_tests {
-    use super::sha256_hex;
+    use super::{
+        ConsolidatedDomainDigestRef, ConsolidatedDomainHashPayload, ConsolidatedIntegrityHygiene,
+        ConsolidatedMasterHashPayload, ConsolidatedTableCountRef, sha256_hex,
+    };
 
     #[test]
     fn sha256_matches_standard_nist_vectors() {
@@ -5362,6 +5365,92 @@ mod provenance_hash_tests {
         assert_eq!(
             sha256_hex(b"abc"),
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+    }
+
+    #[test]
+    fn consolidated_dossier_canonical_hash_vector_matches_python_verifier() {
+        let d1 = ConsolidatedDomainHashPayload {
+            domain_key: "registros-pessoais",
+            phase_code: "HIPN",
+            label: "Registros pessoais e autorreflexões",
+            section_anchor: "#registros-pessoais",
+            tables: &["personal_entries"],
+            record_count: 2,
+            evidence_link_count: 1,
+            revoked_or_inactive_count: 0,
+            earliest_recorded_at: Some("2026-12-20T10:00:00Z"),
+            latest_recorded_at: Some("2026-12-21T15:30:00Z"),
+            has_records: true,
+            redacted_fields: &["personal_entries.narrative", "personal_profile.alias"],
+            source_audit_sha256: None,
+        };
+        let h1 = sha256_hex(&serde_json::to_vec(&d1).expect("serialize d1"));
+        assert_eq!(
+            h1,
+            "29cda10167d344e21653529f64d82f252f582ea6a9d425c171bb092b6abff447"
+        );
+
+        let audit_sha = "a".repeat(64);
+        let d2 = ConsolidatedDomainHashPayload {
+            domain_key: "governanca-consentimento",
+            phase_code: "HICG",
+            label: "Governança de consentimento e revogações",
+            section_anchor: "#governanca-consentimento",
+            tables: &["consent_events"],
+            record_count: 1,
+            evidence_link_count: 0,
+            revoked_or_inactive_count: 0,
+            earliest_recorded_at: Some("2026-12-20T09:00:00Z"),
+            latest_recorded_at: None,
+            has_records: true,
+            redacted_fields: &["personal_profile.alias"],
+            source_audit_sha256: Some(audit_sha.as_str()),
+        };
+        let h2 = sha256_hex(&serde_json::to_vec(&d2).expect("serialize d2"));
+        assert_eq!(
+            h2,
+            "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297"
+        );
+
+        let domain_refs = [
+            ConsolidatedDomainDigestRef {
+                domain_key: "registros-pessoais",
+                domain_sha256: h1.as_str(),
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "governanca-consentimento",
+                domain_sha256: h2.as_str(),
+            },
+        ];
+        let table_refs = [
+            ConsolidatedTableCountRef {
+                table_name: "consent_events",
+                row_count: 1,
+            },
+            ConsolidatedTableCountRef {
+                table_name: "personal_entries",
+                row_count: 2,
+            },
+        ];
+        let hygiene = ConsolidatedIntegrityHygiene {
+            active_consent_events: 1,
+            revoked_consent_events: 0,
+            evidence_links_total: 1,
+            orphan_evidence_links_count: 0,
+            personal_entries_narrative_exposed: false,
+            personal_profile_alias_exposed: false,
+        };
+        let master = ConsolidatedMasterHashPayload {
+            schema: "hirs-ultra.evidence.consolidated-dossier/v1",
+            domains: &domain_refs,
+            table_counts: &table_refs,
+            integrity_hygiene: &hygiene,
+        };
+        let hm = sha256_hex(&serde_json::to_vec(&master).expect("serialize master"));
+        assert_eq!(
+            hm,
+            "110bbee4a1fc2d0b18aa14ca4dd6e77ed4fbcf897ed4bfb37ad31ceec88eb96a"
         );
     }
 }

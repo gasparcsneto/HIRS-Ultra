@@ -1387,3 +1387,297 @@ function ScientificGraph({ graph, navigate, classLabels }: { graph: Graph; navig
       onClick={() => setLimit((current) => current + 12)}>Mostrar mais relações</button>}
   </details>
 }
+
+
+export interface ParsedConsolidatedSnapshot {
+  schema: string
+  generated_at: string | null
+  master_sha256: string
+  table_counts: ConsolidatedTableCount[]
+  integrity_hygiene: ConsolidatedIntegrityHygiene
+  domains: ConsolidatedDomainManifest[]
+}
+
+export interface SnapshotPairDomainDiff {
+  domain_key: string
+  phase_code: string
+  label: string
+  status: 'unchanged' | 'modified' | 'added' | 'removed'
+  domain_sha256_a: string | null
+  domain_sha256_b: string | null
+  source_audit_sha256_changed: boolean
+  record_count_a: number | null
+  record_count_b: number | null
+  record_count_delta: number
+  evidence_link_count_a: number | null
+  evidence_link_count_b: number | null
+  evidence_link_count_delta: number
+  revoked_or_inactive_count_a: number | null
+  revoked_or_inactive_count_b: number | null
+  revoked_or_inactive_count_delta: number
+}
+
+export interface SnapshotPairTableDiff {
+  table_name: string
+  row_count_a: number | null
+  row_count_b: number | null
+  row_delta: number
+  changed: boolean
+}
+
+export interface SnapshotPairHygieneDiff {
+  active_consent_events_delta: number
+  revoked_consent_events_delta: number
+  evidence_links_total_delta: number
+  orphan_evidence_links_delta: number
+  privacy_guards_intact_a: boolean
+  privacy_guards_intact_b: boolean
+  changed: boolean
+}
+
+export interface SnapshotPairComparisonResult {
+  snapshot_a_schema: string
+  snapshot_b_schema: string
+  snapshot_a_generated_at: string | null
+  snapshot_b_generated_at: string | null
+  snapshot_a_master_sha256: string
+  snapshot_b_master_sha256: string
+  master_sha256_identical: boolean
+  privacy_guards_intact_a: boolean
+  privacy_guards_intact_b: boolean
+  domains_unchanged_count: number
+  domains_modified_count: number
+  domains_added_count: number
+  domains_removed_count: number
+  tables_unchanged_count: number
+  tables_modified_count: number
+  domain_diffs: SnapshotPairDomainDiff[]
+  table_diffs: SnapshotPairTableDiff[]
+  hygiene_diff: SnapshotPairHygieneDiff
+  abstention: string
+}
+
+const CONSOLIDATED_API_SCHEMA = 'hirs-ultra.evidence.consolidated-dossier/v1'
+const CONSOLIDATED_UI_SCHEMA = 'hirs-ultra.analysis.consolidated-dossier/v1'
+
+export function parseConsolidatedDossierSnapshot(raw: unknown, label: string): ParsedConsolidatedSnapshot {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error(`${label}: esperado um objeto JSON de dossiê consolidado.`)
+  }
+  const obj = raw as Record<string, unknown>
+  const schema = typeof obj.schema === 'string' ? obj.schema : ''
+  const provenance =
+    obj.provenance && typeof obj.provenance === 'object' && !Array.isArray(obj.provenance)
+      ? (obj.provenance as Record<string, unknown>)
+      : null
+
+  if (schema === CONSOLIDATED_API_SCHEMA) {
+    // OK
+  } else if (schema === CONSOLIDATED_UI_SCHEMA) {
+    if (provenance && typeof provenance.source_schema === 'string' && provenance.source_schema !== CONSOLIDATED_API_SCHEMA) {
+      throw new Error(`${label}: provenance.source_schema inválido (${provenance.source_schema}).`)
+    }
+  } else {
+    throw new Error(`${label}: esquema não suportado ("${schema || 'ausente'}"). Use JSON da API ou exportado pela interface.`)
+  }
+
+  const rawMaster =
+    typeof obj.master_sha256 === 'string' && obj.master_sha256.trim()
+      ? obj.master_sha256.trim()
+      : provenance && typeof provenance.master_sha256 === 'string' && provenance.master_sha256.trim()
+        ? provenance.master_sha256.trim()
+        : ''
+  if (!rawMaster) {
+    throw new Error(`${label}: campo master_sha256 ausente.`)
+  }
+
+  const generatedAt =
+    typeof obj.generated_at === 'string'
+      ? obj.generated_at
+      : provenance && typeof provenance.generated_at === 'string'
+        ? provenance.generated_at
+        : null
+
+  if (!Array.isArray(obj.domains) || !Array.isArray(obj.table_counts)) {
+    throw new Error(`${label}: campos domains e table_counts devem ser listas.`)
+  }
+  if (!obj.integrity_hygiene || typeof obj.integrity_hygiene !== 'object' || Array.isArray(obj.integrity_hygiene)) {
+    throw new Error(`${label}: campo integrity_hygiene ausente.`)
+  }
+
+  return {
+    schema,
+    generated_at: generatedAt,
+    master_sha256: rawMaster,
+    table_counts: obj.table_counts as ConsolidatedTableCount[],
+    integrity_hygiene: obj.integrity_hygiene as ConsolidatedIntegrityHygiene,
+    domains: obj.domains as ConsolidatedDomainManifest[],
+  }
+}
+
+export function compareConsolidatedDossierSnapshots(
+  rawA: unknown,
+  rawB: unknown,
+): SnapshotPairComparisonResult {
+  const snapA = parseConsolidatedDossierSnapshot(rawA, 'Snapshot A')
+  const snapB = parseConsolidatedDossierSnapshot(rawB, 'Snapshot B')
+
+  const mapA = new Map<string, ConsolidatedDomainManifest>()
+  for (const d of snapA.domains) {
+    if (!mapA.has(d.domain_key)) mapA.set(d.domain_key, d)
+  }
+  const mapB = new Map<string, ConsolidatedDomainManifest>()
+  for (const d of snapB.domains) {
+    if (!mapB.has(d.domain_key)) mapB.set(d.domain_key, d)
+  }
+
+  const allDomainKeys = Array.from(new Set([...mapA.keys(), ...mapB.keys()])).sort()
+  const domainDiffs: SnapshotPairDomainDiff[] = []
+  let domainsUnchanged = 0
+  let domainsModified = 0
+  let domainsAdded = 0
+  let domainsRemoved = 0
+
+  for (const key of allDomainKeys) {
+    const a = mapA.get(key)
+    const b = mapB.get(key)
+    if (a && b) {
+      const recDelta = b.record_count - a.record_count
+      const linkDelta = b.evidence_link_count - a.evidence_link_count
+      const revDelta = b.revoked_or_inactive_count - a.revoked_or_inactive_count
+      const auditChanged = (a.source_audit_sha256 ?? null) !== (b.source_audit_sha256 ?? null)
+      const shaMatches = a.domain_sha256 === b.domain_sha256
+      const status =
+        shaMatches && recDelta === 0 && linkDelta === 0 && revDelta === 0 && !auditChanged
+          ? 'unchanged'
+          : 'modified'
+      if (status === 'unchanged') domainsUnchanged += 1
+      else domainsModified += 1
+      domainDiffs.push({
+        domain_key: key,
+        phase_code: b.phase_code,
+        label: b.label,
+        status,
+        domain_sha256_a: a.domain_sha256,
+        domain_sha256_b: b.domain_sha256,
+        source_audit_sha256_changed: auditChanged,
+        record_count_a: a.record_count,
+        record_count_b: b.record_count,
+        record_count_delta: recDelta,
+        evidence_link_count_a: a.evidence_link_count,
+        evidence_link_count_b: b.evidence_link_count,
+        evidence_link_count_delta: linkDelta,
+        revoked_or_inactive_count_a: a.revoked_or_inactive_count,
+        revoked_or_inactive_count_b: b.revoked_or_inactive_count,
+        revoked_or_inactive_count_delta: revDelta,
+      })
+    } else if (b) {
+      domainsAdded += 1
+      domainDiffs.push({
+        domain_key: key,
+        phase_code: b.phase_code,
+        label: b.label,
+        status: 'added',
+        domain_sha256_a: null,
+        domain_sha256_b: b.domain_sha256,
+        source_audit_sha256_changed: (b.source_audit_sha256 ?? null) !== null,
+        record_count_a: null,
+        record_count_b: b.record_count,
+        record_count_delta: b.record_count,
+        evidence_link_count_a: null,
+        evidence_link_count_b: b.evidence_link_count,
+        evidence_link_count_delta: b.evidence_link_count,
+        revoked_or_inactive_count_a: null,
+        revoked_or_inactive_count_b: b.revoked_or_inactive_count,
+        revoked_or_inactive_count_delta: b.revoked_or_inactive_count,
+      })
+    } else if (a) {
+      domainsRemoved += 1
+      domainDiffs.push({
+        domain_key: key,
+        phase_code: a.phase_code,
+        label: a.label,
+        status: 'removed',
+        domain_sha256_a: a.domain_sha256,
+        domain_sha256_b: null,
+        source_audit_sha256_changed: (a.source_audit_sha256 ?? null) !== null,
+        record_count_a: a.record_count,
+        record_count_b: null,
+        record_count_delta: -a.record_count,
+        evidence_link_count_a: a.evidence_link_count,
+        evidence_link_count_b: null,
+        evidence_link_count_delta: -a.evidence_link_count,
+        revoked_or_inactive_count_a: a.revoked_or_inactive_count,
+        revoked_or_inactive_count_b: null,
+        revoked_or_inactive_count_delta: -a.revoked_or_inactive_count,
+      })
+    }
+  }
+
+  const tablesA = new Map<string, number>()
+  for (const t of snapA.table_counts) tablesA.set(t.table_name, t.row_count)
+  const tablesB = new Map<string, number>()
+  for (const t of snapB.table_counts) tablesB.set(t.table_name, t.row_count)
+  const allTables = Array.from(new Set([...tablesA.keys(), ...tablesB.keys()])).sort()
+  const tableDiffs: SnapshotPairTableDiff[] = []
+  let tablesUnchanged = 0
+  let tablesModified = 0
+
+  for (const tableName of allTables) {
+    const ra = tablesA.has(tableName) ? (tablesA.get(tableName) ?? null) : null
+    const rb = tablesB.has(tableName) ? (tablesB.get(tableName) ?? null) : null
+    const delta = (rb ?? 0) - (ra ?? 0)
+    const changed = ra !== rb
+    if (changed) tablesModified += 1
+    else tablesUnchanged += 1
+    tableDiffs.push({
+      table_name: tableName,
+      row_count_a: ra,
+      row_count_b: rb,
+      row_delta: delta,
+      changed,
+    })
+  }
+
+  const ha = snapA.integrity_hygiene
+  const hb = snapB.integrity_hygiene
+  const privacyA = !ha.personal_entries_narrative_exposed && !ha.personal_profile_alias_exposed
+  const privacyB = !hb.personal_entries_narrative_exposed && !hb.personal_profile_alias_exposed
+  const hygieneDiff: SnapshotPairHygieneDiff = {
+    active_consent_events_delta: hb.active_consent_events - ha.active_consent_events,
+    revoked_consent_events_delta: hb.revoked_consent_events - ha.revoked_consent_events,
+    evidence_links_total_delta: hb.evidence_links_total - ha.evidence_links_total,
+    orphan_evidence_links_delta: hb.orphan_evidence_links_count - ha.orphan_evidence_links_count,
+    privacy_guards_intact_a: privacyA,
+    privacy_guards_intact_b: privacyB,
+    changed:
+      ha.active_consent_events !== hb.active_consent_events ||
+      ha.revoked_consent_events !== hb.revoked_consent_events ||
+      ha.evidence_links_total !== hb.evidence_links_total ||
+      ha.orphan_evidence_links_count !== hb.orphan_evidence_links_count ||
+      privacyA !== privacyB,
+  }
+
+  return {
+    snapshot_a_schema: snapA.schema,
+    snapshot_b_schema: snapB.schema,
+    snapshot_a_generated_at: snapA.generated_at,
+    snapshot_b_generated_at: snapB.generated_at,
+    snapshot_a_master_sha256: snapA.master_sha256,
+    snapshot_b_master_sha256: snapB.master_sha256,
+    master_sha256_identical: snapA.master_sha256 === snapB.master_sha256,
+    privacy_guards_intact_a: privacyA,
+    privacy_guards_intact_b: privacyB,
+    domains_unchanged_count: domainsUnchanged,
+    domains_modified_count: domainsModified,
+    domains_added_count: domainsAdded,
+    domains_removed_count: domainsRemoved,
+    tables_unchanged_count: tablesUnchanged,
+    tables_modified_count: tablesModified,
+    domain_diffs: domainDiffs,
+    table_diffs: tableDiffs,
+    hygiene_diff: hygieneDiff,
+    abstention:
+      'Comparação estritamente descritiva entre dois snapshots exportados (B − A) executada localmente no navegador, sem escrita no banco e sem inferência conjunta. Para recálculo criptográfico independente de cada SHA-256 fora do servidor, utilize o verificador offline Python (scripts/verify_consolidated_dossier.py).',
+  }
+}

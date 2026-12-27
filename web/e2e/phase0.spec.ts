@@ -6685,12 +6685,34 @@ test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de sn
   await expect(resultBox).toContainText('Alterado em relação ao banco atual')
   await expect(resultBox).toContainText('Divergente')
 
-  // 6) Responsividade em 320px sob DejaVu Sans (fallback do WebKit em Ubuntu 24.04)
+  // 5b) HIVO: bloco offline (CLI) e comparação local Snapshot A vs Snapshot B no navegador
+  const offlineDetails = verifyCard.locator('#dossie-verificacao-offline')
+  await offlineDetails.locator('summary').click()
+  await expect(offlineDetails).toContainText('python3 scripts/verify_consolidated_dossier.py dossie.json')
+  await expect(offlineDetails).toContainText('--diff snapshot-b.json')
+  await offlineDetails.getByRole('button', { name: 'Usar dossiê atual como Snapshot A', exact: true }).click()
+  const snapB = JSON.parse(JSON.stringify(snapshot))
+  const hipnB = snapB.domains.find((d: { domain_key: string }) => d.domain_key === 'registros-pessoais')
+  hipnB.record_count += 2
+  const peTableB = snapB.table_counts.find((t: { table_name: string }) => t.table_name === 'personal_entries')
+  if (peTableB) peTableB.row_count += 2
+  snapB.master_sha256 = 'b'.repeat(64)
+  await offlineDetails.locator('#consolidated-dossier-pair-b').fill(JSON.stringify(snapB))
+  await offlineDetails.getByRole('button', { name: 'Comparar Snapshot A vs Snapshot B (local)', exact: true }).click()
+  const pairDiffBox = offlineDetails.getByTestId('consolidated-dossier-pair-diff-result')
+  await expect(pairDiffBox).toContainText('Diferentes')
+  await expect(pairDiffBox).toContainText('Íntegras em A e B')
+  await expect(pairDiffBox).toContainText('+2')
+  const pairDiffText = await pairDiffBox.innerText()
+  expect(pairDiffText).not.toContain(aliasSentinel)
+  expect(pairDiffText).not.toContain(narrativeSentinel)
+
+  // 6) Responsividade em 320px sob DejaVu Sans (fallback do WebKit em Ubuntu 24.04), inclusive com HIVO aberto
   await page.setViewportSize({ width: 320, height: 800 })
   const overflow = await page.evaluate(() => {
     const prev = document.documentElement.style.fontFamily
     document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
-    const controls = Array.from(document.querySelectorAll('#dossie-verificacao button, #dossie-verificacao input, #dossie-verificacao textarea, #dossie-verificacao code')) as HTMLElement[]
+    const controls = Array.from(document.querySelectorAll('#dossie-verificacao button, #dossie-verificacao input, #dossie-verificacao textarea, #dossie-verificacao code, #dossie-verificacao pre')) as HTMLElement[]
     const prevControls = controls.map((el) => el.style.fontFamily)
     for (const el of controls) el.style.fontFamily = '"DejaVu Sans", sans-serif'
     const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth

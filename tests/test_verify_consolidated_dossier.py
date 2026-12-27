@@ -1,0 +1,282 @@
+"""Testes unitários e de paridade criptográfica Rust <-> Python para o verificador offline (HIVO)."""
+
+from __future__ import annotations
+
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.verify_consolidated_dossier import (
+    API_SCHEMA,
+    CLI_OUTPUT_SCHEMA,
+    UI_BUNDLE_SCHEMA,
+    SnapshotValidationError,
+    compare_snapshots,
+    compute_domain_sha256,
+    compute_master_sha256,
+    verify_snapshot,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CLI_SCRIPT = REPO_ROOT / "scripts" / "verify_consolidated_dossier.py"
+
+# Vetores canônicos validados simultaneamente no teste Rust:
+# server/src/storage/evidence.rs::provenance_hash_tests::consolidated_dossier_canonical_hash_vector_matches_python_verifier
+RUST_VECTOR_D1_SHA256 = "29cda10167d344e21653529f64d82f252f582ea6a9d425c171bb092b6abff447"
+RUST_VECTOR_D2_SHA256 = "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297"
+RUST_VECTOR_MASTER_SHA256 = "110bbee4a1fc2d0b18aa14ca4dd6e77ed4fbcf897ed4bfb37ad31ceec88eb96a"
+
+
+def build_canonical_api_snapshot() -> dict:
+    d1 = {
+        "domain_key": "registros-pessoais",
+        "phase_code": "HIPN",
+        "label": "Registros pessoais e autorreflexões",
+        "section_anchor": "#registros-pessoais",
+        "tables": ["personal_entries"],
+        "record_count": 2,
+        "evidence_link_count": 1,
+        "revoked_or_inactive_count": 0,
+        "earliest_recorded_at": "2026-12-20T10:00:00Z",
+        "latest_recorded_at": "2026-12-21T15:30:00Z",
+        "has_records": True,
+        "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+        "source_audit_sha256": None,
+        "domain_sha256": RUST_VECTOR_D1_SHA256,
+    }
+    d2 = {
+        "domain_key": "governanca-consentimento",
+        "phase_code": "HICG",
+        "label": "Governança de consentimento e revogações",
+        "section_anchor": "#governanca-consentimento",
+        "tables": ["consent_events"],
+        "record_count": 1,
+        "evidence_link_count": 0,
+        "revoked_or_inactive_count": 0,
+        "earliest_recorded_at": "2026-12-20T09:00:00Z",
+        "latest_recorded_at": None,
+        "has_records": True,
+        "redacted_fields": ["personal_profile.alias"],
+        "source_audit_sha256": "a" * 64,
+        "domain_sha256": RUST_VECTOR_D2_SHA256,
+    }
+    return {
+        "version": "1.0.0",
+        "schema": API_SCHEMA,
+        "ontology_release": "2026.1",
+        "generated_at": "2026-12-27T16:00:00Z",
+        "total_domains": 2,
+        "populated_domains": 2,
+        "empty_domains": 0,
+        "total_table_rows": 3,
+        "table_counts": [
+            {"table_name": "consent_events", "row_count": 1},
+            {"table_name": "personal_entries", "row_count": 2},
+        ],
+        "integrity_hygiene": {
+            "active_consent_events": 1,
+            "revoked_consent_events": 0,
+            "evidence_links_total": 1,
+            "orphan_evidence_links_count": 0,
+            "personal_entries_narrative_exposed": False,
+            "personal_profile_alias_exposed": False,
+        },
+        "domains": [d1, d2],
+        "master_sha256": RUST_VECTOR_MASTER_SHA256,
+        "abstention": "Abstenção descritiva sintética.",
+    }
+
+
+def resign_snapshot(snap: dict) -> dict:
+    """Recalcula todos os hashes de um snapshot sintético para gerar um segundo estado válido."""
+    cloned = copy.deepcopy(snap)
+    recomputed_pairs = []
+    for d in cloned["domains"]:
+        digest = compute_domain_sha256(d)
+        d["domain_sha256"] = digest
+        recomputed_pairs.append((d["domain_key"], digest))
+    master = compute_master_sha256(
+        recomputed_pairs, cloned["table_counts"], cloned["integrity_hygiene"]
+    )
+    if cloned["schema"] == UI_BUNDLE_SCHEMA and "provenance" in cloned:
+        cloned["provenance"]["master_sha256"] = master
+    else:
+        cloned["master_sha256"] = master
+    return cloned
+
+
+class VerifyConsolidatedDossierTests(unittest.TestCase):
+    def test_exact_rust_python_sha256_parity_api_payload(self) -> None:
+        snap = build_canonical_api_snapshot()
+        res = verify_snapshot(snap)
+        self.assertEqual(res["schema"], CLI_OUTPUT_SCHEMA)
+        self.assertTrue(res["self_integrity_valid"])
+        self.assertTrue(res["master_sha256_valid"])
+        self.assertTrue(res["all_domain_hashes_valid"])
+        self.assertTrue(res["privacy_guards_intact"])
+        self.assertEqual(res["recomputed_master_sha256"], RUST_VECTOR_MASTER_SHA256)
+        self.assertEqual(res["domains"][0]["recomputed_domain_sha256"], RUST_VECTOR_D1_SHA256)
+        self.assertEqual(res["domains"][1]["recomputed_domain_sha256"], RUST_VECTOR_D2_SHA256)
+
+    def test_valid_ui_exported_bundle_payload(self) -> None:
+        api_snap = build_canonical_api_snapshot()
+        bundle = {
+            "schema": UI_BUNDLE_SCHEMA,
+            "exported_at": "2026-12-27T16:10:00Z",
+            "provenance": {
+                "endpoint": "/api/personal/evidence/consolidated-dossier",
+                "source_schema": API_SCHEMA,
+                "master_sha256": api_snap["master_sha256"],
+                "generated_at": api_snap["generated_at"],
+            },
+            "integrity_hygiene": api_snap["integrity_hygiene"],
+            "table_counts": api_snap["table_counts"],
+            "domains": api_snap["domains"],
+        }
+        res = verify_snapshot(bundle)
+        self.assertTrue(res["self_integrity_valid"])
+        self.assertEqual(res["snapshot_schema"], UI_BUNDLE_SCHEMA)
+        self.assertEqual(res["recomputed_master_sha256"], RUST_VECTOR_MASTER_SHA256)
+
+    def test_detects_tampered_record_count(self) -> None:
+        snap = build_canonical_api_snapshot()
+        snap["domains"][0]["record_count"] = 999
+        res = verify_snapshot(snap)
+        self.assertFalse(res["self_integrity_valid"])
+        self.assertFalse(res["all_domain_hashes_valid"])
+        self.assertFalse(res["master_sha256_valid"])
+        self.assertFalse(res["domains"][0]["domain_sha256_valid"])
+        self.assertTrue(res["domains"][1]["domain_sha256_valid"])
+
+    def test_detects_tampered_master_sha256(self) -> None:
+        snap = build_canonical_api_snapshot()
+        snap["master_sha256"] = "0" * 64
+        res = verify_snapshot(snap)
+        self.assertFalse(res["self_integrity_valid"])
+        self.assertTrue(res["all_domain_hashes_valid"])
+        self.assertFalse(res["master_sha256_valid"])
+
+    def test_detects_tampered_source_audit_sha256(self) -> None:
+        snap = build_canonical_api_snapshot()
+        snap["domains"][1]["source_audit_sha256"] = "b" * 64
+        res = verify_snapshot(snap)
+        self.assertFalse(res["self_integrity_valid"])
+        self.assertFalse(res["domains"][1]["domain_sha256_valid"])
+        self.assertFalse(res["master_sha256_valid"])
+
+    def test_detects_duplicate_domain_key(self) -> None:
+        snap = build_canonical_api_snapshot()
+        snap["domains"].append(copy.deepcopy(snap["domains"][0]))
+        res = verify_snapshot(snap)
+        self.assertFalse(res["self_integrity_valid"])
+        self.assertEqual(res["duplicate_domain_keys"], ["registros-pessoais"])
+
+    def test_detects_privacy_hygiene_violation(self) -> None:
+        snap = build_canonical_api_snapshot()
+        snap["integrity_hygiene"]["personal_entries_narrative_exposed"] = True
+        snap = resign_snapshot(snap)
+        res = verify_snapshot(snap)
+        self.assertTrue(res["master_sha256_valid"])
+        self.assertFalse(res["privacy_guards_intact"])
+        self.assertFalse(res["self_integrity_valid"])
+
+    def test_rejects_unsupported_schema(self) -> None:
+        snap = build_canonical_api_snapshot()
+        snap["schema"] = "hirs-ultra.unknown/v99"
+        with self.assertRaises(SnapshotValidationError):
+            verify_snapshot(snap)
+
+    def test_diff_identical_and_modified_snapshots(self) -> None:
+        snap_a = build_canonical_api_snapshot()
+        same_diff = compare_snapshots(snap_a, copy.deepcopy(snap_a))
+        self.assertTrue(same_diff["both_self_integrity_valid"])
+        self.assertTrue(same_diff["master_sha256_identical"])
+        self.assertEqual(same_diff["domains_unchanged_count"], 2)
+        self.assertEqual(same_diff["domains_modified_count"], 0)
+        self.assertEqual(same_diff["tables_modified_count"], 0)
+
+        snap_b = copy.deepcopy(snap_a)
+        snap_b["domains"][0]["record_count"] = 5
+        snap_b["domains"][0]["evidence_link_count"] = 3
+        snap_b["table_counts"][1]["row_count"] = 5
+        snap_b["integrity_hygiene"]["evidence_links_total"] = 3
+        snap_b = resign_snapshot(snap_b)
+
+        mod_diff = compare_snapshots(snap_a, snap_b)
+        self.assertTrue(mod_diff["both_self_integrity_valid"])
+        self.assertFalse(mod_diff["master_sha256_identical"])
+        self.assertEqual(mod_diff["domains_unchanged_count"], 1)
+        self.assertEqual(mod_diff["domains_modified_count"], 1)
+        self.assertEqual(mod_diff["tables_modified_count"], 1)
+        hipn = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "registros-pessoais")
+        self.assertEqual(hipn["status"], "modified")
+        self.assertEqual(hipn["record_count_delta"], 3)
+        self.assertEqual(hipn["evidence_link_count_delta"], 2)
+        pe_table = next(t for t in mod_diff["table_diffs"] if t["table_name"] == "personal_entries")
+        self.assertEqual(pe_table["row_delta"], 3)
+        self.assertEqual(mod_diff["hygiene_diff"]["evidence_links_total_delta"], 2)
+
+    def test_cli_exit_codes_and_json_output(self) -> None:
+        snap_a = build_canonical_api_snapshot()
+        snap_tampered = copy.deepcopy(snap_a)
+        snap_tampered["domains"][0]["record_count"] = 42
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            valid_path = tmp / "valid.json"
+            tampered_path = tmp / "tampered.json"
+            malformed_path = tmp / "malformed.json"
+            valid_path.write_text(json.dumps(snap_a, ensure_ascii=False), encoding="utf-8")
+            tampered_path.write_text(json.dumps(snap_tampered, ensure_ascii=False), encoding="utf-8")
+            malformed_path.write_text("{not valid json", encoding="utf-8")
+
+            # Exit code 0 (valid + --json)
+            p_ok = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), str(valid_path), "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_ok.returncode, 0, msg=p_ok.stderr)
+            parsed_ok = json.loads(p_ok.stdout)
+            self.assertTrue(parsed_ok["self_integrity_valid"])
+            self.assertEqual(parsed_ok["recomputed_master_sha256"], RUST_VECTOR_MASTER_SHA256)
+
+            # Exit code 1 (tampered)
+            p_bad = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), str(tampered_path), "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_bad.returncode, 1)
+            parsed_bad = json.loads(p_bad.stdout)
+            self.assertFalse(parsed_bad["self_integrity_valid"])
+
+            # Exit code 1 (--diff with one tampered snapshot)
+            p_diff_bad = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), str(valid_path), "--diff", str(tampered_path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_diff_bad.returncode, 1)
+            self.assertIn("INTEGRIDADE COMPROMETIDA", p_diff_bad.stdout)
+
+            # Exit code 2 (malformed JSON)
+            p_err = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), str(malformed_path)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_err.returncode, 2)
+            self.assertIn("JSON inválido", p_err.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1696,6 +1696,67 @@ dd { margin: 0; overflow-wrap: anywhere; }
   overflow-wrap: anywhere;
 }
 
+.consolidated-dossier-offline-details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border, #d8dee9);
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.consolidated-dossier-offline-details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.consolidated-dossier-offline-body {
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.consolidated-dossier-cli-code {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--surface-alt, #f4f6f9);
+  border: 1px solid var(--border, #d8dee9);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.consolidated-dossier-cli-code code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.consolidated-dossier-pair-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.consolidated-dossier-pair-grid > div {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 @media print {
   .sidebar,
   .mobile-nav,
