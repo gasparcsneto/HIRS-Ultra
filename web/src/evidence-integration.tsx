@@ -400,6 +400,77 @@ export interface InvestigationPlansAudit {
 export function fetchInvestigationPlansAudit(signal?: AbortSignal): Promise<InvestigationPlansAudit> {
   return api<InvestigationPlansAudit>('/personal/evidence/investigation-plans-audit', { signal })
 }
+export interface DigitalSourcesEpistemicLimits {
+  abstention_statement: string
+  personality_inference_computed: number
+  sentiment_inference_computed: number
+  lexical_scores_computed: number
+  raw_text_exposed: number
+  ranking_computed: number
+}
+export interface DigitalSourcesAuditSummary {
+  total_sources: number
+  active_sources: number
+  unavailable_sources: number
+  revoked_sources: number
+  linked_sources: number
+  unlinked_sources: number
+  total_evidence_links: number
+  distinct_channels: number
+  distinct_extractors: number
+  distinct_consent_versions: number
+  total_characters: number
+  total_words: number
+  total_distinct_words: number
+  total_nonempty_lines: number
+  total_document_units: number
+}
+export interface DigitalSourcesBreakdownEntry {
+  code: string
+  label: string
+  count: number
+}
+export interface DigitalSourceAuditEntry {
+  id: string
+  status: 'ativa' | 'indisponivel' | 'revogada'
+  channel: string
+  context: string | null
+  theme: string | null
+  consent_version: string
+  extractor_version: string
+  recorded_at: string
+  revoked_at: string | null
+  missing_reason: string | null
+  characters: number | null
+  words: number | null
+  distinct_words: number | null
+  nonempty_lines: number | null
+  document_units: number | null
+  linked_evidence_count: number
+  linked_targets: string[]
+}
+export interface DigitalSourcesAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  consent_version: string
+  consent_accepted_at: string
+  generated_at: string
+  inference: string
+  independence: string
+  epistemic_limits: DigitalSourcesEpistemicLimits
+  summary: DigitalSourcesAuditSummary
+  by_status: DigitalSourcesBreakdownEntry[]
+  by_channel: DigitalSourcesBreakdownEntry[]
+  by_context: DigitalSourcesBreakdownEntry[]
+  by_theme: DigitalSourcesBreakdownEntry[]
+  by_extractor_version: DigitalSourcesBreakdownEntry[]
+  by_consent_version: DigitalSourcesBreakdownEntry[]
+  inventory: DigitalSourceAuditEntry[]
+}
+export function fetchDigitalSourcesAudit(signal?: AbortSignal): Promise<DigitalSourcesAudit> {
+  return api<DigitalSourcesAudit>('/personal/evidence/digital-sources-audit', { signal })
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

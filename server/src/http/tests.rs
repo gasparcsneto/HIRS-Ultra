@@ -6521,3 +6521,252 @@ async fn evidence_investigation_plans_audit_reports_plans_sessions_and_abstentio
     .await;
     assert_eq!(revoked_status, StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn evidence_digital_sources_audit_reports_provenance_revocation_links_and_abstention() {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Without active personal consent, endpoint must return 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/digital-sources-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    // Activate personal consent.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias":"Sintético HIDS","accepted":true,"consent_version":"1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // 1) Active texto_colado source with synthetic private sentinel (must never appear in audit output).
+    let active_id = "11111111-1111-4111-8111-111111111111";
+    let sentinel = "SentinelaPrivadaHIDS999";
+    let active_payload = json!({
+        "id": active_id,
+        "channel": "texto_colado",
+        "context": "estudo",
+        "theme": "aprendizagem",
+        "accepted": true,
+        "consent_version": "1.0.0",
+        "content": { "kind": "texto", "text": format!("{sentinel} registro descritivo de estudo\nsegunda linha sintetica") }
+    });
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", active_payload)
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+
+    // 2) Unavailable arquivo_txt source (missing_reason = 'indisponivel').
+    let unavailable_id = "22222222-2222-4222-8222-222222222222";
+    let unavailable_payload = json!({
+        "id": unavailable_id,
+        "channel": "arquivo_txt",
+        "context": "trabalho",
+        "theme": "projeto",
+        "accepted": true,
+        "consent_version": "1.0.0",
+        "content": { "kind": "indisponivel" }
+    });
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            unavailable_payload
+        )
+        .await
+        .0,
+        StatusCode::CREATED
+    );
+
+    // 3) Active arquivo_csv source that will be revoked.
+    let revoked_id = "33333333-3333-4333-8333-333333333333";
+    let revoked_payload = json!({
+        "id": revoked_id,
+        "channel": "arquivo_csv",
+        "context": "cotidiano",
+        "theme": "rotina",
+        "accepted": true,
+        "consent_version": "1.0.0",
+        "content": { "kind": "texto", "text": "texto\n\"registro sintetico um\"\nregistro dois" }
+    });
+    assert_eq!(
+        local(&router, Method::POST, "/api/dpe/import", revoked_payload)
+            .await
+            .0,
+        StatusCode::CREATED
+    );
+
+    // Link active_id to two distinct Atlas nodes to verify deduplicated, alphabetical linked_targets.
+    for node_id in ["rdoc-inibicao-resposta", "rdoc-controle-cognitivo"] {
+        assert_eq!(
+            local(
+                &router,
+                Method::POST,
+                "/api/personal/evidence",
+                json!({
+                    "node_id": node_id,
+                    "node_version": 1,
+                    "source_id": active_id,
+                    "method": "dpe",
+                    "direction": "relacionada",
+                    "accepted": true
+                }),
+            )
+            .await
+            .0,
+            StatusCode::NO_CONTENT
+        );
+    }
+
+    // Link revoked_id before revoking, then revoke it (trigger must retract its evidence link).
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "rdoc-inibicao-resposta",
+                "node_version": 1,
+                "source_id": revoked_id,
+                "method": "dpe",
+                "direction": "inconclusiva",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            &format!("/api/dpe/sources/{revoked_id}/revoke"),
+            json!({}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // Fetch HIDS audit endpoint.
+    let (status, body) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/digital-sources-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        body["schema"],
+        "hirs-ultra.evidence.digital-sources-audit/v1"
+    );
+    assert_eq!(
+        body["inference"],
+        "abstencao_sem_modelo_de_medicao_autorizado"
+    );
+    assert_eq!(body["independence"], "nao_estabelecida_pela_proveniencia");
+    assert!(body["generated_at"].as_str().is_some_and(|s| !s.is_empty()));
+
+    // Verify epistemic limits (zero inference / zero raw text exposure / zero ranking).
+    assert_eq!(
+        body["epistemic_limits"]["personality_inference_computed"],
+        0
+    );
+    assert_eq!(body["epistemic_limits"]["sentiment_inference_computed"], 0);
+    assert_eq!(body["epistemic_limits"]["lexical_scores_computed"], 0);
+    assert_eq!(body["epistemic_limits"]["raw_text_exposed"], 0);
+    assert_eq!(body["epistemic_limits"]["ranking_computed"], 0);
+    assert!(!body.to_string().contains(sentinel));
+
+    // Verify summary counts.
+    let summary = &body["summary"];
+    assert_eq!(summary["total_sources"], 3);
+    assert_eq!(summary["active_sources"], 1);
+    assert_eq!(summary["unavailable_sources"], 1);
+    assert_eq!(summary["revoked_sources"], 1);
+    assert_eq!(summary["linked_sources"], 1);
+    assert_eq!(summary["unlinked_sources"], 2);
+    assert_eq!(summary["total_evidence_links"], 2);
+    assert_eq!(summary["distinct_channels"], 3);
+    assert_eq!(summary["distinct_extractors"], 1);
+    assert_eq!(summary["distinct_consent_versions"], 1);
+    assert!(summary["total_characters"].as_i64().unwrap() > 0);
+    assert!(summary["total_words"].as_i64().unwrap() > 0);
+    assert!(summary["total_distinct_words"].as_i64().unwrap() > 0);
+    assert_eq!(summary["total_nonempty_lines"], 2);
+
+    // Verify strict alphabetical ordering of all breakdown arrays.
+    for key in [
+        "by_status",
+        "by_channel",
+        "by_context",
+        "by_theme",
+        "by_extractor_version",
+        "by_consent_version",
+    ] {
+        let codes: Vec<&str> = body[key]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|item| item["code"].as_str().unwrap())
+            .collect();
+        let mut sorted = codes.clone();
+        sorted.sort();
+        assert_eq!(
+            codes, sorted,
+            "breakdown {key} must be strictly alphabetical"
+        );
+    }
+
+    // Verify inventory entries and cross-linkage.
+    let inventory = body["inventory"].as_array().unwrap();
+    assert_eq!(inventory.len(), 3);
+    let active_entry = inventory.iter().find(|e| e["id"] == active_id).unwrap();
+    assert_eq!(active_entry["status"], "ativa");
+    assert_eq!(active_entry["channel"], "texto_colado");
+    assert_eq!(active_entry["context"], "estudo");
+    assert_eq!(active_entry["theme"], "aprendizagem");
+    assert_eq!(active_entry["linked_evidence_count"], 2);
+    assert_eq!(
+        active_entry["linked_targets"],
+        json!(["rdoc-controle-cognitivo", "rdoc-inibicao-resposta"])
+    );
+
+    let unavailable_entry = inventory
+        .iter()
+        .find(|e| e["id"] == unavailable_id)
+        .unwrap();
+    assert_eq!(unavailable_entry["status"], "indisponivel");
+    assert_eq!(unavailable_entry["missing_reason"], "indisponivel");
+    assert!(unavailable_entry["characters"].is_null());
+    assert_eq!(unavailable_entry["linked_evidence_count"], 0);
+
+    let revoked_entry = inventory.iter().find(|e| e["id"] == revoked_id).unwrap();
+    assert_eq!(revoked_entry["status"], "revogada");
+    assert!(revoked_entry["revoked_at"].as_str().is_some());
+    assert!(revoked_entry["characters"].is_null());
+    assert_eq!(revoked_entry["linked_evidence_count"], 0);
+    assert_eq!(revoked_entry["linked_targets"], json!([]));
+}

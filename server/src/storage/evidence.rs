@@ -3650,6 +3650,282 @@ impl Store {
             sessions,
         })
     }
+
+    pub fn evidence_digital_sources_audit(&self) -> Result<DigitalSourcesAudit, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+
+        let generated_at: String =
+            self.conn
+                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
+                    row.get(0)
+                })?;
+
+        // Collect active consented evidence links referencing digital sources (method = 'dpe').
+        let all_links = links(&self.conn, None)?;
+        let mut links_by_source: BTreeMap<String, (usize, BTreeSet<String>)> = BTreeMap::new();
+        for link in all_links {
+            if link.consent_version != profile.consent_version
+                || link.consent_accepted_at != profile.accepted_at
+            {
+                continue;
+            }
+            if link.observation.method == "dpe" {
+                let entry = links_by_source
+                    .entry(link.observation.id)
+                    .or_insert_with(|| (0, BTreeSet::new()));
+                entry.0 += 1;
+                entry.1.insert(link.node_id);
+            }
+        }
+
+        // Fixed canonical breakdowns (strictly alphabetical by code and label).
+        let mut status_counts: BTreeMap<&'static str, usize> =
+            BTreeMap::from([("ativa", 0), ("indisponivel", 0), ("revogada", 0)]);
+        let mut channel_counts: BTreeMap<String, usize> = BTreeMap::from([
+            ("arquivo_csv".to_string(), 0),
+            ("arquivo_json".to_string(), 0),
+            ("arquivo_txt".to_string(), 0),
+            ("texto_colado".to_string(), 0),
+        ]);
+        let mut context_counts: BTreeMap<String, usize> = BTreeMap::from([
+            ("cotidiano".to_string(), 0),
+            ("estudo".to_string(), 0),
+            ("sem_contexto".to_string(), 0),
+            ("trabalho".to_string(), 0),
+        ]);
+        let mut theme_counts: BTreeMap<String, usize> = BTreeMap::from([
+            ("aprendizagem".to_string(), 0),
+            ("comunicacao".to_string(), 0),
+            ("projeto".to_string(), 0),
+            ("rotina".to_string(), 0),
+            ("sem_tema".to_string(), 0),
+        ]);
+        let mut extractor_counts: BTreeMap<String, usize> = BTreeMap::new();
+        let mut consent_counts: BTreeMap<String, usize> = BTreeMap::new();
+        let mut seen_channels: BTreeSet<String> = BTreeSet::new();
+
+        let mut active_sources: usize = 0;
+        let mut unavailable_sources: usize = 0;
+        let mut revoked_sources: usize = 0;
+        let mut linked_sources: usize = 0;
+        let mut total_evidence_links: usize = 0;
+        let mut total_characters: i64 = 0;
+        let mut total_words: i64 = 0;
+        let mut total_distinct_words: i64 = 0;
+        let mut total_nonempty_lines: i64 = 0;
+        let mut total_document_units: i64 = 0;
+
+        let mut inventory: Vec<DigitalSourceAuditEntry> = Vec::new();
+        {
+            let mut stmt = self.conn.prepare(
+                "SELECT id, channel, context, consent_version, extractor_version,
+                        recorded_at, revoked_at, missing_reason,
+                        characters, words, distinct_words, nonempty_lines, document_units, theme
+                 FROM digital_sources
+                 ORDER BY recorded_at DESC, id ASC",
+            )?;
+            let rows = stmt.query_map([], |row| {
+                Ok((
+                    row.get::<_, String>(0)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, Option<String>>(2)?,
+                    row.get::<_, String>(3)?,
+                    row.get::<_, String>(4)?,
+                    row.get::<_, String>(5)?,
+                    row.get::<_, Option<String>>(6)?,
+                    row.get::<_, Option<String>>(7)?,
+                    row.get::<_, Option<i64>>(8)?,
+                    row.get::<_, Option<i64>>(9)?,
+                    row.get::<_, Option<i64>>(10)?,
+                    row.get::<_, Option<i64>>(11)?,
+                    row.get::<_, Option<i64>>(12)?,
+                    row.get::<_, Option<String>>(13)?,
+                ))
+            })?;
+
+            for row in rows {
+                let (
+                    id,
+                    channel,
+                    context,
+                    consent_version,
+                    extractor_version,
+                    recorded_at,
+                    revoked_at,
+                    missing_reason,
+                    characters,
+                    words,
+                    distinct_words,
+                    nonempty_lines,
+                    document_units,
+                    theme,
+                ) = row?;
+
+                let status: &'static str = if revoked_at.is_some() {
+                    revoked_sources += 1;
+                    "revogada"
+                } else if missing_reason.is_some() {
+                    unavailable_sources += 1;
+                    "indisponivel"
+                } else {
+                    active_sources += 1;
+                    total_characters += characters.unwrap_or(0);
+                    total_words += words.unwrap_or(0);
+                    total_distinct_words += distinct_words.unwrap_or(0);
+                    total_nonempty_lines += nonempty_lines.unwrap_or(0);
+                    total_document_units += document_units.unwrap_or(0);
+                    "ativa"
+                };
+
+                *status_counts.entry(status).or_default() += 1;
+                seen_channels.insert(channel.clone());
+                *channel_counts.entry(channel.clone()).or_default() += 1;
+
+                let context_key = context.as_deref().unwrap_or("sem_contexto").to_string();
+                *context_counts.entry(context_key).or_default() += 1;
+
+                let theme_key = theme.as_deref().unwrap_or("sem_tema").to_string();
+                *theme_counts.entry(theme_key).or_default() += 1;
+
+                *extractor_counts
+                    .entry(extractor_version.clone())
+                    .or_default() += 1;
+                *consent_counts.entry(consent_version.clone()).or_default() += 1;
+
+                let (linked_evidence_count, linked_targets) = links_by_source
+                    .get(&id)
+                    .map(|(count, targets)| (*count, targets.iter().cloned().collect::<Vec<_>>()))
+                    .unwrap_or_else(|| (0, Vec::new()));
+
+                if linked_evidence_count > 0 {
+                    linked_sources += 1;
+                    total_evidence_links += linked_evidence_count;
+                }
+
+                inventory.push(DigitalSourceAuditEntry {
+                    id,
+                    status,
+                    channel,
+                    context,
+                    theme,
+                    consent_version,
+                    extractor_version,
+                    recorded_at,
+                    revoked_at,
+                    missing_reason,
+                    characters,
+                    words,
+                    distinct_words,
+                    nonempty_lines,
+                    document_units,
+                    linked_evidence_count,
+                    linked_targets,
+                });
+            }
+        }
+
+        let total_sources = inventory.len();
+        let unlinked_sources = total_sources.saturating_sub(linked_sources);
+
+        let by_status = status_counts
+            .into_iter()
+            .map(|(code, count)| DigitalSourcesBreakdownEntry {
+                code: code.to_string(),
+                label: digital_source_status_label(code).to_string(),
+                count,
+            })
+            .collect();
+
+        let by_channel = channel_counts
+            .into_iter()
+            .map(|(code, count)| DigitalSourcesBreakdownEntry {
+                label: digital_source_channel_label(&code).to_string(),
+                code,
+                count,
+            })
+            .collect();
+
+        let by_context = context_counts
+            .into_iter()
+            .map(|(code, count)| DigitalSourcesBreakdownEntry {
+                label: digital_source_context_label(&code).to_string(),
+                code,
+                count,
+            })
+            .collect();
+
+        let by_theme = theme_counts
+            .into_iter()
+            .map(|(code, count)| DigitalSourcesBreakdownEntry {
+                label: digital_source_theme_label(&code).to_string(),
+                code,
+                count,
+            })
+            .collect();
+
+        let by_extractor_version: Vec<DigitalSourcesBreakdownEntry> = extractor_counts
+            .into_iter()
+            .map(|(version, count)| DigitalSourcesBreakdownEntry {
+                code: version.clone(),
+                label: version,
+                count,
+            })
+            .collect();
+
+        let by_consent_version: Vec<DigitalSourcesBreakdownEntry> = consent_counts
+            .into_iter()
+            .map(|(version, count)| DigitalSourcesBreakdownEntry {
+                code: version.clone(),
+                label: version,
+                count,
+            })
+            .collect();
+
+        Ok(DigitalSourcesAudit {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.digital-sources-audit/v1",
+            ontology_release: &ONTOLOGY["release"],
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            generated_at,
+            inference: "abstencao_sem_modelo_de_medicao_autorizado",
+            independence: "nao_estabelecida_pela_proveniencia",
+            epistemic_limits: DigitalSourcesEpistemicLimits {
+                abstention_statement: "Auditoria estritamente descritiva de fontes digitais, proveniência de extratores, versões de consentimento e revogação sob consentimento ativo; mantém abstenção explícita de inferência conjunta, computa 0 inferências de personalidade, 0 inferências de sentimento ou afeto, 0 escores lexicais ou psicométricos, 0 rankings e nunca expõe texto bruto ou conteúdo privado.",
+                personality_inference_computed: 0,
+                sentiment_inference_computed: 0,
+                lexical_scores_computed: 0,
+                raw_text_exposed: 0,
+                ranking_computed: 0,
+            },
+            summary: DigitalSourcesAuditSummary {
+                total_sources,
+                active_sources,
+                unavailable_sources,
+                revoked_sources,
+                linked_sources,
+                unlinked_sources,
+                total_evidence_links,
+                distinct_channels: seen_channels.len(),
+                distinct_extractors: by_extractor_version.len(),
+                distinct_consent_versions: by_consent_version.len(),
+                total_characters,
+                total_words,
+                total_distinct_words,
+                total_nonempty_lines,
+                total_document_units,
+            },
+            by_status,
+            by_channel,
+            by_context,
+            by_theme,
+            by_extractor_version,
+            by_consent_version,
+            inventory,
+        })
+    }
 }
 
 #[derive(Serialize)]
@@ -3841,4 +4117,122 @@ mod provenance_hash_tests {
             "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
         );
     }
+}
+
+fn digital_source_status_label(code: &str) -> &str {
+    match code {
+        "ativa" => "Ativa",
+        "indisponivel" => "Indisponível",
+        "revogada" => "Revogada",
+        other => other,
+    }
+}
+
+fn digital_source_channel_label(code: &str) -> &str {
+    match code {
+        "arquivo_csv" => "Arquivo CSV",
+        "arquivo_json" => "Arquivo JSON",
+        "arquivo_txt" => "Arquivo TXT",
+        "texto_colado" => "Texto colado",
+        other => other,
+    }
+}
+
+fn digital_source_context_label(code: &str) -> &str {
+    match code {
+        "cotidiano" => "Cotidiano",
+        "estudo" => "Estudo",
+        "sem_contexto" => "Sem contexto declarado",
+        "trabalho" => "Trabalho",
+        other => other,
+    }
+}
+
+fn digital_source_theme_label(code: &str) -> &str {
+    match code {
+        "aprendizagem" => "Aprendizagem",
+        "comunicacao" => "Comunicação",
+        "projeto" => "Projeto",
+        "rotina" => "Rotina",
+        "sem_tema" => "Sem tema declarado",
+        other => other,
+    }
+}
+
+#[derive(Serialize)]
+pub struct DigitalSourcesAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    consent_version: String,
+    consent_accepted_at: String,
+    generated_at: String,
+    inference: &'static str,
+    independence: &'static str,
+    epistemic_limits: DigitalSourcesEpistemicLimits,
+    summary: DigitalSourcesAuditSummary,
+    by_status: Vec<DigitalSourcesBreakdownEntry>,
+    by_channel: Vec<DigitalSourcesBreakdownEntry>,
+    by_context: Vec<DigitalSourcesBreakdownEntry>,
+    by_theme: Vec<DigitalSourcesBreakdownEntry>,
+    by_extractor_version: Vec<DigitalSourcesBreakdownEntry>,
+    by_consent_version: Vec<DigitalSourcesBreakdownEntry>,
+    inventory: Vec<DigitalSourceAuditEntry>,
+}
+
+#[derive(Serialize)]
+struct DigitalSourcesEpistemicLimits {
+    abstention_statement: &'static str,
+    personality_inference_computed: usize,
+    sentiment_inference_computed: usize,
+    lexical_scores_computed: usize,
+    raw_text_exposed: usize,
+    ranking_computed: usize,
+}
+
+#[derive(Serialize)]
+struct DigitalSourcesAuditSummary {
+    total_sources: usize,
+    active_sources: usize,
+    unavailable_sources: usize,
+    revoked_sources: usize,
+    linked_sources: usize,
+    unlinked_sources: usize,
+    total_evidence_links: usize,
+    distinct_channels: usize,
+    distinct_extractors: usize,
+    distinct_consent_versions: usize,
+    total_characters: i64,
+    total_words: i64,
+    total_distinct_words: i64,
+    total_nonempty_lines: i64,
+    total_document_units: i64,
+}
+
+#[derive(Serialize)]
+struct DigitalSourcesBreakdownEntry {
+    code: String,
+    label: String,
+    count: usize,
+}
+
+#[derive(Serialize)]
+struct DigitalSourceAuditEntry {
+    id: String,
+    status: &'static str,
+    channel: String,
+    context: Option<String>,
+    theme: Option<String>,
+    consent_version: String,
+    extractor_version: String,
+    recorded_at: String,
+    revoked_at: Option<String>,
+    missing_reason: Option<String>,
+    characters: Option<i64>,
+    words: Option<i64>,
+    distinct_words: Option<i64>,
+    nonempty_lines: Option<i64>,
+    document_units: Option<i64>,
+    linked_evidence_count: usize,
+    linked_targets: Vec<String>,
 }

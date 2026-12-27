@@ -5566,3 +5566,161 @@ test('HISP: auditoria de planos de investigação, sessões guiadas e reaproveit
   expect((await page.request.get('/api/personal/evidence/investigation-plans-audit')).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+test('HIDS: auditoria de fontes digitais, proveniência de extratores e revogação', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+  page.on('pageerror', (err) => errors.push(err.message))
+
+  await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  const origin = new URL(page.url()).origin
+  const post = (url: string, data: unknown) =>
+    page.request.post(url, { data, headers: { Origin: origin } })
+
+  // Revoga consentimento antes de checar 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/digital-sources-audit')).status()).toBe(403)
+
+  // Concede consentimento pessoal ativo
+  expect((await post('/api/personal/profile', {
+    alias: 'Perfil sintético HIDS fontes digitais',
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // 1) Fonte digital ativa com sentinela privada (não pode vazar)
+  const activeId = globalThis.crypto.randomUUID()
+  const privateSentinel = 'SentinelaPrivadaHIDSE2ENaoPodeVazar'
+  expect((await post('/api/dpe/import', {
+    id: activeId,
+    channel: 'texto_colado',
+    context: 'estudo',
+    theme: 'aprendizagem',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: { kind: 'texto', text: `${privateSentinel} registro descritivo de estudo\nsegunda linha sintetica` },
+  })).status()).toBe(201)
+
+  // 2) Fonte digital indisponível
+  const unavailableId = globalThis.crypto.randomUUID()
+  expect((await post('/api/dpe/import', {
+    id: unavailableId,
+    channel: 'arquivo_txt',
+    context: 'trabalho',
+    theme: 'projeto',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: { kind: 'indisponivel' },
+  })).status()).toBe(201)
+
+  // 3) Fonte digital revogada
+  const revokedId = globalThis.crypto.randomUUID()
+  expect((await post('/api/dpe/import', {
+    id: revokedId,
+    channel: 'arquivo_csv',
+    context: 'cotidiano',
+    theme: 'rotina',
+    accepted: true,
+    consent_version: '1.0.0',
+    content: { kind: 'texto', text: 'texto\n"registro sintetico um"\nregistro dois' },
+  })).status()).toBe(201)
+  expect((await post(`/api/dpe/sources/${revokedId}/revoke`, {})).status()).toBe(204)
+
+  // Vínculo de evidência da fonte ativa ao Atlas
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-inibicao-resposta',
+    node_version: 1,
+    source_id: activeId,
+    method: 'dpe',
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // Verifica contrato JSON da API
+  const auditResp = await page.request.get('/api/personal/evidence/digital-sources-audit')
+  expect(auditResp.status()).toBe(200)
+  const auditJson = await auditResp.json()
+  expect(auditJson.schema).toBe('hirs-ultra.evidence.digital-sources-audit/v1')
+  expect(auditJson.epistemic_limits.personality_inference_computed).toBe(0)
+  expect(auditJson.epistemic_limits.sentiment_inference_computed).toBe(0)
+  expect(auditJson.epistemic_limits.lexical_scores_computed).toBe(0)
+  expect(auditJson.epistemic_limits.raw_text_exposed).toBe(0)
+  expect(auditJson.epistemic_limits.ranking_computed).toBe(0)
+  expect(auditJson.summary.active_sources).toBeGreaterThanOrEqual(1)
+  expect(auditJson.summary.unavailable_sources).toBeGreaterThanOrEqual(1)
+  expect(auditJson.summary.revoked_sources).toBeGreaterThanOrEqual(1)
+  expect(auditJson.summary.linked_sources).toBeGreaterThanOrEqual(1)
+  expect(JSON.stringify(auditJson)).not.toContain(privateSentinel)
+
+  // Navega via /#atlas -> /?hids=1#analise?secao=fontes-digitais
+  await page.goto('/#atlas')
+  await page.goto('/?hids=1#analise?secao=fontes-digitais')
+
+  const section = page.locator('#fontes-digitais')
+  await expect(section).toBeVisible()
+  await expect(section.getByRole('heading', { name: 'Fontes digitais, extratores e revogação' })).toBeVisible()
+  await expect(section.getByRole('note')).toContainText('Auditoria estritamente descritiva de fontes digitais')
+
+  // KPIs e gráfico SVG acessível
+  await expect(section.locator('svg[role="img"]')).toBeVisible()
+  const inventoryCounter = section.getByTestId('digital-sources-inventory-count')
+  const totalCount = auditJson.inventory.length
+  await expect(inventoryCounter).toContainText(`Exibindo ${totalCount} de ${totalCount}`)
+
+  // Filtros de estado e canal + restauração
+  const statusSelect = section.locator('#digital-sources-status-filter')
+  const channelSelect = section.locator('#digital-sources-channel-filter')
+  const resetBtn = section.getByRole('button', { name: 'Restaurar recorte de fontes digitais' })
+  await expect(resetBtn).toBeDisabled()
+
+  await statusSelect.selectOption('revogada')
+  await expect(resetBtn).toBeEnabled()
+  await expect(inventoryCounter).toContainText(`Exibindo ${auditJson.summary.revoked_sources} de ${totalCount}`)
+
+  await channelSelect.selectOption('texto_colado')
+  await expect(inventoryCounter).toContainText(`Exibindo 0 de ${totalCount}`)
+
+  await resetBtn.click()
+  await expect(resetBtn).toBeDisabled()
+  await expect(inventoryCounter).toContainText(`Exibindo ${totalCount} de ${totalCount}`)
+
+  // Downloads JSON e CSV reproduzíveis (sem texto bruto)
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar fontes digitais (JSON)' }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-auditoria-fontes-digitais-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.digital-sources-audit/v1')
+  expect(exportedJson.epistemic_limits.raw_text_exposed).toBe(0)
+  expect(jsonText).not.toContain(privateSentinel)
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar fontes digitais (CSV)' }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-auditoria-fontes-digitais-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.digital-sources-audit/v1')
+  expect(csvText).toContain('# raw_text_exposed: 0')
+  expect(csvText).not.toContain(privateSentinel)
+
+  // Zero estouro horizontal em 320x740
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
+  // Revogação bloqueia imediatamente com 403
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/digital-sources-audit')).status()).toBe(403)
+  expect(errors).toEqual([])
+})

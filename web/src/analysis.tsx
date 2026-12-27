@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, fetchInvestigationPlansAudit, observationDateOrigin, resultKinds,
-  type Coverage, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, observationDateOrigin, resultKinds,
+  type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -36,6 +36,40 @@ type InvestigationReuseFilter = 'todas' | 'com_reaproveitamento' | 'sem_reaprove
 
 const INVESTIGATION_PLANS_ABSTENTION_NOTE =
   'Auditoria estritamente descritiva: contabiliza planos de investigação, sessões guiadas e reaproveitamento contextual mantendo autorização e consentimento separados, com 0 regras de parada adaptativa, 0 estimativas de precisão/confiabilidade e 0 recomendações clínicas.'
+
+type DigitalSourceStatusFilter = 'todos' | 'ativa' | 'indisponivel' | 'revogada'
+type DigitalSourceChannelFilter = 'todos' | 'arquivo_csv' | 'arquivo_json' | 'arquivo_txt' | 'texto_colado'
+
+const DIGITAL_SOURCES_ABSTENTION_NOTE =
+  'Auditoria estritamente descritiva de fontes digitais, proveniência de extratores, versões de consentimento e revogação: computa 0 inferências de personalidade, 0 inferências de sentimento ou afeto, 0 escores lexicais ou psicométricos, 0 rankings e nunca expõe texto bruto ou conteúdo privado.'
+
+const digitalSourceStatusLabels: Record<string, string> = {
+  ativa: 'Ativa',
+  indisponivel: 'Indisponível',
+  revogada: 'Revogada',
+}
+
+const digitalSourceChannelLabels: Record<string, string> = {
+  arquivo_csv: 'Arquivo CSV',
+  arquivo_json: 'Arquivo JSON',
+  arquivo_txt: 'Arquivo TXT',
+  texto_colado: 'Texto colado',
+}
+
+const digitalSourceContextLabels: Record<string, string> = {
+  cotidiano: 'Cotidiano',
+  estudo: 'Estudo',
+  sem_contexto: 'Sem contexto declarado',
+  trabalho: 'Trabalho',
+}
+
+const digitalSourceThemeLabels: Record<string, string> = {
+  aprendizagem: 'Aprendizagem',
+  comunicacao: 'Comunicação',
+  projeto: 'Projeto',
+  rotina: 'Rotina',
+  sem_tema: 'Sem tema declarado',
+}
 
 const OPERATIONAL_ABSTENTION_NOTE =
   'Ausência de vínculo não indica ausência de característica; contagens estritamente descritivas sem pontuação, prioridade ou inferência.'
@@ -493,6 +527,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [investigationReuseFilter, setInvestigationReuseFilter] = useState<InvestigationReuseFilter>('todas')
   const [investigationPlansQuery, setInvestigationPlansQuery] = useState<string>('')
   const [investigationPlansExportStatus, setInvestigationPlansExportStatus] = useState('')
+  const [digitalSourcesAudit, setDigitalSourcesAudit] = useState<DigitalSourcesAudit>()
+  const [digitalSourceStatusFilter, setDigitalSourceStatusFilter] = useState<DigitalSourceStatusFilter>('todos')
+  const [digitalSourceChannelFilter, setDigitalSourceChannelFilter] = useState<DigitalSourceChannelFilter>('todos')
+  const [digitalSourceDateFrom, setDigitalSourceDateFrom] = useState<string>('')
+  const [digitalSourceDateTo, setDigitalSourceDateTo] = useState<string>('')
+  const [digitalSourcesExportStatus, setDigitalSourcesExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
   const [operationalClassFilter, setOperationalClassFilter] = useState<string>('todas')
@@ -602,8 +642,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'fontes-digitais' && digitalSourcesAudit) {
+      const section = document.getElementById('fontes-digitais')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -616,8 +663,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       api<MultimethodCalibrationAudit>('/personal/evidence/multimethod-calibration', { signal: controller.signal }),
       api<ExternalAssessmentsAudit>('/personal/evidence/external-assessments-audit', { signal: controller.signal }),
       fetchInvestigationPlansAudit(controller.signal),
+      fetchDigitalSourcesAudit(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -626,6 +674,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setMultimethodCalibration(calibration)
         setExternalAssessmentsAudit(externalAudit)
         setInvestigationPlansAudit(plansAudit)
+        setDigitalSourcesAudit(sourcesAudit)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -1972,6 +2021,85 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setInvestigationPlansExportStatus(`Auditoria de planos de investigação exportada em CSV (${investigationPlansAudit.summary.recorded_plans} plano(s), ${investigationPlansAudit.summary.guided_sessions_total} sessão(ões)).`)
   }
 
+  const exportDigitalSourcesAuditJson = () => {
+    if (!digitalSourcesAudit) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const bundle = {
+      schema: 'hirs-ultra.analysis.digital-sources-audit/v1',
+      exported_at: new Date().toISOString(),
+      provenance: {
+        endpoint: '/api/personal/evidence/digital-sources-audit',
+        source_schema: digitalSourcesAudit.schema,
+        source_version: digitalSourcesAudit.version,
+        ontology_release: digitalSourcesAudit.ontology_release,
+        consent_version: digitalSourcesAudit.consent_version,
+        consent_accepted_at: digitalSourcesAudit.consent_accepted_at,
+        generated_at: digitalSourcesAudit.generated_at,
+        inference: digitalSourcesAudit.inference,
+        independence: digitalSourcesAudit.independence,
+      },
+      epistemic_limits: digitalSourcesAudit.epistemic_limits,
+      summary: digitalSourcesAudit.summary,
+      by_status: digitalSourcesAudit.by_status,
+      by_channel: digitalSourcesAudit.by_channel,
+      by_context: digitalSourcesAudit.by_context,
+      by_theme: digitalSourcesAudit.by_theme,
+      by_extractor_version: digitalSourcesAudit.by_extractor_version,
+      by_consent_version: digitalSourcesAudit.by_consent_version,
+      inventory: digitalSourcesAudit.inventory,
+    }
+    triggerDownload(
+      `hirs-auditoria-fontes-digitais-${stamp}.json`,
+      JSON.stringify(bundle, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setDigitalSourcesExportStatus(`Auditoria de fontes digitais exportada em JSON (${digitalSourcesAudit.summary.total_sources} fonte(s), 0 texto bruto exposto).`)
+  }
+
+  const exportDigitalSourcesAuditCsv = () => {
+    if (!digitalSourcesAudit) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const linesOut: string[] = [
+      '# schema: hirs-ultra.analysis.digital-sources-audit/v1',
+      `# source_schema: ${digitalSourcesAudit.schema}`,
+      `# ontology_release: ${digitalSourcesAudit.ontology_release}`,
+      `# personality_inference_computed: ${digitalSourcesAudit.epistemic_limits.personality_inference_computed}`,
+      `# sentiment_inference_computed: ${digitalSourcesAudit.epistemic_limits.sentiment_inference_computed}`,
+      `# lexical_scores_computed: ${digitalSourcesAudit.epistemic_limits.lexical_scores_computed}`,
+      `# raw_text_exposed: ${digitalSourcesAudit.epistemic_limits.raw_text_exposed}`,
+      `# ranking_computed: ${digitalSourcesAudit.epistemic_limits.ranking_computed}`,
+      'id,status,channel,context,theme,consent_version,extractor_version,recorded_at,revoked_at,missing_reason,characters,words,distinct_words,nonempty_lines,document_units,linked_evidence_count,linked_targets',
+    ]
+    const esc = (val: string) => `"${val.replace(/"/g, '""')}"`
+    for (const entry of digitalSourcesAudit.inventory) {
+      linesOut.push([
+        esc(entry.id),
+        esc(entry.status),
+        esc(entry.channel),
+        esc(entry.context ?? ''),
+        esc(entry.theme ?? ''),
+        esc(entry.consent_version),
+        esc(entry.extractor_version),
+        esc(entry.recorded_at),
+        esc(entry.revoked_at ?? ''),
+        esc(entry.missing_reason ?? ''),
+        entry.characters !== null ? String(entry.characters) : '',
+        entry.words !== null ? String(entry.words) : '',
+        entry.distinct_words !== null ? String(entry.distinct_words) : '',
+        entry.nonempty_lines !== null ? String(entry.nonempty_lines) : '',
+        entry.document_units !== null ? String(entry.document_units) : '',
+        String(entry.linked_evidence_count),
+        esc(entry.linked_targets.join(';')),
+      ].join(','))
+    }
+    triggerDownload(
+      `hirs-auditoria-fontes-digitais-${stamp}.csv`,
+      linesOut.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setDigitalSourcesExportStatus(`Auditoria de fontes digitais exportada em CSV (${digitalSourcesAudit.summary.total_sources} fonte(s), 0 texto bruto exposto).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -2144,6 +2272,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {investigationPlansAudit && (
               <a className="section-jump-link" href="#analise?secao=planos-investigacao" onClick={(e) => { e.preventDefault(); setTargetSection('planos-investigacao'); const el = document.getElementById('planos-investigacao'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Planos e sessões
+              </a>
+            )}
+            {digitalSourcesAudit && (
+              <a className="section-jump-link" href="#analise?secao=fontes-digitais" onClick={(e) => { e.preventDefault(); setTargetSection('fontes-digitais'); const el = document.getElementById('fontes-digitais'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Fontes digitais
               </a>
             )}
           </nav>
@@ -5154,6 +5287,353 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <p className="muted small">
                   Proveniência: <code>{investigationPlansAudit.schema}</code> v{investigationPlansAudit.version} (ontologia {investigationPlansAudit.ontology_release}, consentimento {investigationPlansAudit.consent_version}). Política: {investigationPlansAudit.stopping_policy}.
+                </p>
+              </section>
+            )
+          })()}
+
+
+          {digitalSourcesAudit && (() => {
+            const hasDigitalSourcesFilter =
+              digitalSourceStatusFilter !== 'todos'
+              || digitalSourceChannelFilter !== 'todos'
+              || digitalSourceDateFrom !== ''
+              || digitalSourceDateTo !== ''
+
+            const filteredDigitalSources = digitalSourcesAudit.inventory.filter((item) => {
+              if (digitalSourceStatusFilter !== 'todos' && item.status !== digitalSourceStatusFilter) return false
+              if (digitalSourceChannelFilter !== 'todos' && item.channel !== digitalSourceChannelFilter) return false
+              const itemDate = item.recorded_at.slice(0, 10)
+              if (digitalSourceDateFrom !== '' && itemDate < digitalSourceDateFrom) return false
+              if (digitalSourceDateTo !== '' && itemDate > digitalSourceDateTo) return false
+              return true
+            })
+
+            const chartRows = [
+              ...digitalSourcesAudit.by_channel.map((row) => ({ key: `canal-${row.code}`, label: `Canal: ${row.label}`, count: row.count, kind: 'canal' as const })),
+              ...digitalSourcesAudit.by_status.map((row) => ({ key: `estado-${row.code}`, label: `Estado: ${row.label}`, count: row.count, kind: 'estado' as const })),
+            ]
+            const maxChartCount = Math.max(1, ...chartRows.map((r) => r.count))
+            const chartHeight = Math.max(140, chartRows.length * 32 + 44)
+
+            return (
+              <section id="fontes-digitais" className="section-card" tabIndex={-1} aria-labelledby="digital-sources-audit-title">
+                <h2 id="digital-sources-audit-title">Fontes digitais, extratores e revogação</h2>
+                <p className="muted" role="note">
+                  {DIGITAL_SOURCES_ABSTENTION_NOTE} ({digitalSourcesAudit.epistemic_limits.abstention_statement})
+                </p>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação descritiva da auditoria de fontes digitais">
+                  <button type="button" className="button secondary" onClick={exportDigitalSourcesAuditJson}>
+                    Exportar fontes digitais (JSON)
+                  </button>
+                  <button type="button" className="button secondary" onClick={exportDigitalSourcesAuditCsv}>
+                    Exportar fontes digitais (CSV)
+                  </button>
+                </div>
+                {digitalSourcesExportStatus && <p className="muted small" role="status">{digitalSourcesExportStatus}</p>}
+
+                <dl className="summary">
+                  <dt>Fontes registradas</dt>
+                  <dd>{digitalSourcesAudit.summary.total_sources}</dd>
+                  <dt>Ativas</dt>
+                  <dd>{digitalSourcesAudit.summary.active_sources}</dd>
+                  <dt>Indisponíveis</dt>
+                  <dd>{digitalSourcesAudit.summary.unavailable_sources}</dd>
+                  <dt>Revogadas</dt>
+                  <dd>{digitalSourcesAudit.summary.revoked_sources}</dd>
+                  <dt>Vinculadas a evidências</dt>
+                  <dd>{digitalSourcesAudit.summary.linked_sources} ({digitalSourcesAudit.summary.total_evidence_links} vínculo(s))</dd>
+                  <dt>Versões de extrator</dt>
+                  <dd>{digitalSourcesAudit.summary.distinct_extractors}</dd>
+                </dl>
+
+                <p className="muted small">
+                  Somas descritivas em fontes ativas: {digitalSourcesAudit.summary.total_characters} caractere(s) · {digitalSourcesAudit.summary.total_words} palavra(s) · {digitalSourcesAudit.summary.total_distinct_words} palavra(s) distinta(s) · {digitalSourcesAudit.summary.total_nonempty_lines} linha(s) não vazia(s) · {digitalSourcesAudit.summary.total_document_units} unidade(s) documental(is). Versões de consentimento distintas: {digitalSourcesAudit.summary.distinct_consent_versions}.
+                </p>
+
+                <figure className="chart-card" aria-labelledby="digital-sources-chart-title" aria-describedby="digital-sources-chart-note">
+                  <figcaption><h3 id="digital-sources-chart-title">Distribuição descritiva por canal e estado (ordem alfabética)</h3></figcaption>
+                  <svg
+                    className="digital-sources-chart-svg"
+                    role="img"
+                    aria-label="Distribuição descritiva de fontes digitais por canal e estado em ordem alfabética"
+                    viewBox={`0 0 640 ${chartHeight}`}
+                    focusable="false"
+                  >
+                    <title>Fontes digitais por canal e estado em ordem alfabética</title>
+                    {chartRows.map((row, idx) => {
+                      const y = 20 + idx * 32
+                      const barWidth = Math.round((row.count / maxChartCount) * 340)
+                      return (
+                        <g key={row.key} transform={`translate(0, ${y})`}>
+                          <text x="8" y="16" fontSize="12" fill="currentColor">{row.label}</text>
+                          <rect x="230" y="4" width="340" height="16" rx="3" fill="var(--line)" />
+                          {row.count > 0 && (
+                            <rect
+                              x="230"
+                              y="4"
+                              width={Math.max(4, barWidth)}
+                              height="16"
+                              rx="3"
+                              fill={row.kind === 'canal' ? 'var(--accent)' : 'var(--accent-strong, var(--accent))'}
+                            />
+                          )}
+                          <text x="580" y="16" fontSize="12" fill="currentColor">{row.count}</text>
+                        </g>
+                      )
+                    })}
+                  </svg>
+                  <p id="digital-sources-chart-note" className="muted small">
+                    Barras horizontais estritamente descritivas em ordem alfabética por canal e estado; sem ranking, sem escores lexicais e sem inferência de personalidade ou afeto.
+                  </p>
+                </figure>
+
+                <h3>Detalhamento descritivo por dimensão (ordem alfabética)</h3>
+                <div className="digital-sources-breakdowns">
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Fontes digitais por canal e estado</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Dimensão</th>
+                          <th scope="col">Código</th>
+                          <th scope="col">Rótulo</th>
+                          <th scope="col">Fontes</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {digitalSourcesAudit.by_channel.map((row) => (
+                          <tr key={`ch-${row.code}`}>
+                            <td>Canal</td>
+                            <td><code>{row.code}</code></td>
+                            <td>{row.label}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                        {digitalSourcesAudit.by_status.map((row) => (
+                          <tr key={`st-${row.code}`}>
+                            <td>Estado</td>
+                            <td><code>{row.code}</code></td>
+                            <td>{row.label}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Fontes digitais por contexto e tema declarados</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Dimensão</th>
+                          <th scope="col">Código</th>
+                          <th scope="col">Rótulo</th>
+                          <th scope="col">Fontes</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {digitalSourcesAudit.by_context.map((row) => (
+                          <tr key={`ctx-${row.code}`}>
+                            <td>Contexto</td>
+                            <td><code>{row.code}</code></td>
+                            <td>{row.label}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                        {digitalSourcesAudit.by_theme.map((row) => (
+                          <tr key={`thm-${row.code}`}>
+                            <td>Tema</td>
+                            <td><code>{row.code}</code></td>
+                            <td>{row.label}</td>
+                            <td>{row.count}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Proveniência por versão de extrator e versão de consentimento</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Dimensão</th>
+                          <th scope="col">Versão</th>
+                          <th scope="col">Fontes</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {digitalSourcesAudit.by_extractor_version.length === 0 && digitalSourcesAudit.by_consent_version.length === 0 ? (
+                          <tr>
+                            <td colSpan={3} className="muted">Nenhuma fonte digital registrada ainda.</td>
+                          </tr>
+                        ) : (
+                          <>
+                            {digitalSourcesAudit.by_extractor_version.map((row) => (
+                              <tr key={`ext-${row.code}`}>
+                                <td>Extrator</td>
+                                <td><code>{row.label}</code></td>
+                                <td>{row.count}</td>
+                              </tr>
+                            ))}
+                            {digitalSourcesAudit.by_consent_version.map((row) => (
+                              <tr key={`con-${row.code}`}>
+                                <td>Consentimento</td>
+                                <td><code>{row.label}</code></td>
+                                <td>{row.count}</td>
+                              </tr>
+                            ))}
+                          </>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <h3>Recorte descritivo do inventário de fontes digitais</h3>
+                <div className="digital-sources-filters" role="group" aria-label="Filtros descritivos de fontes digitais">
+                  <div>
+                    <label htmlFor="digital-sources-status-filter" className="muted small">Estado da fonte digital</label>
+                    <select
+                      id="digital-sources-status-filter"
+                      value={digitalSourceStatusFilter}
+                      onChange={(e) => setDigitalSourceStatusFilter(e.target.value as DigitalSourceStatusFilter)}
+                    >
+                      <option value="todos">Todos os estados</option>
+                      <option value="ativa">Ativa</option>
+                      <option value="indisponivel">Indisponível</option>
+                      <option value="revogada">Revogada</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="digital-sources-channel-filter" className="muted small">Canal da fonte digital</label>
+                    <select
+                      id="digital-sources-channel-filter"
+                      value={digitalSourceChannelFilter}
+                      onChange={(e) => setDigitalSourceChannelFilter(e.target.value as DigitalSourceChannelFilter)}
+                    >
+                      <option value="todos">Todos os canais</option>
+                      <option value="arquivo_csv">Arquivo CSV</option>
+                      <option value="arquivo_json">Arquivo JSON</option>
+                      <option value="arquivo_txt">Arquivo TXT</option>
+                      <option value="texto_colado">Texto colado</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="digital-sources-date-from" className="muted small">Registro digital a partir de</label>
+                    <input
+                      id="digital-sources-date-from"
+                      type="date"
+                      value={digitalSourceDateFrom}
+                      onChange={(e) => setDigitalSourceDateFrom(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="digital-sources-date-to" className="muted small">Registro digital até</label>
+                    <input
+                      id="digital-sources-date-to"
+                      type="date"
+                      value={digitalSourceDateTo}
+                      onChange={(e) => setDigitalSourceDateTo(e.target.value)}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={!hasDigitalSourcesFilter}
+                    onClick={() => {
+                      setDigitalSourceStatusFilter('todos')
+                      setDigitalSourceChannelFilter('todos')
+                      setDigitalSourceDateFrom('')
+                      setDigitalSourceDateTo('')
+                    }}
+                  >
+                    Restaurar recorte de fontes digitais
+                  </button>
+                </div>
+
+                <h3>Inventário factual de fontes digitais</h3>
+                <p className="muted small" role="status" aria-live="polite" data-testid="digital-sources-inventory-count">
+                  Exibindo {filteredDigitalSources.length} de {digitalSourcesAudit.inventory.length} fonte(s) digital(is) registrada(s).
+                </p>
+                {filteredDigitalSources.length === 0 ? (
+                  <p className="muted">Nenhuma fonte digital corresponde ao recorte selecionado.</p>
+                ) : (
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <caption>Inventário factual de fontes digitais (registro mais recente primeiro, sem texto bruto)</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Estado / Registro</th>
+                          <th scope="col">Canal</th>
+                          <th scope="col">Contexto / Tema</th>
+                          <th scope="col">Extrator / Consentimento</th>
+                          <th scope="col">Contagens descritivas</th>
+                          <th scope="col">Vínculos de evidência</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {filteredDigitalSources.map((entry) => (
+                          <tr key={entry.id}>
+                            <td>
+                              <span className="digital-sources-badge">
+                                {digitalSourceStatusLabels[entry.status] ?? entry.status}
+                              </span>
+                              <div className="muted small">
+                                {entry.recorded_at.slice(0, 10)}
+                                {entry.revoked_at ? ` · revogada em ${entry.revoked_at.slice(0, 10)}` : ''}
+                                {entry.missing_reason ? ` · motivo: ${entry.missing_reason}` : ''}
+                              </div>
+                            </td>
+                            <td>
+                              {digitalSourceChannelLabels[entry.channel] ?? entry.channel}
+                              <div className="muted small"><code>{entry.channel}</code></div>
+                            </td>
+                            <td>
+                              {entry.context ? (digitalSourceContextLabels[entry.context] ?? entry.context) : 'Sem contexto declarado'}
+                              <div className="muted small">
+                                {entry.theme ? (digitalSourceThemeLabels[entry.theme] ?? entry.theme) : 'Sem tema declarado'}
+                              </div>
+                            </td>
+                            <td>
+                              <code>{entry.extractor_version}</code>
+                              <div className="muted small">Consentimento <code>{entry.consent_version}</code></div>
+                            </td>
+                            <td>
+                              {entry.status === 'ativa' ? (
+                                <span className="small">
+                                  {entry.characters ?? 0} car. · {entry.words ?? 0} pal. · {entry.distinct_words ?? 0} dist. · {entry.nonempty_lines ?? 0} lin. · {entry.document_units ?? 0} unid.
+                                </span>
+                              ) : (
+                                <span className="muted small">Sem contagens ({digitalSourceStatusLabels[entry.status] ?? entry.status})</span>
+                              )}
+                            </td>
+                            <td>
+                              {entry.linked_evidence_count}
+                              {entry.linked_targets.length > 0 && (
+                                <div className="muted small">
+                                  {entry.linked_targets.map((target) => (
+                                    <code key={target}>{target} </code>
+                                  ))}
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                <p className="muted small">
+                  Proveniência: <code>{digitalSourcesAudit.schema}</code> v{digitalSourcesAudit.version} (ontologia {digitalSourcesAudit.ontology_release}, consentimento {digitalSourcesAudit.consent_version}, gerado em {digitalSourcesAudit.generated_at}). Guardrails: {digitalSourcesAudit.epistemic_limits.personality_inference_computed} inferência(s) de personalidade, {digitalSourcesAudit.epistemic_limits.sentiment_inference_computed} de sentimento/afeto, {digitalSourcesAudit.epistemic_limits.lexical_scores_computed} escore(s) lexical(is), {digitalSourcesAudit.epistemic_limits.raw_text_exposed} texto(s) bruto(s) exposto(s), {digitalSourcesAudit.epistemic_limits.ranking_computed} ranking(s).
                 </p>
               </section>
             )
