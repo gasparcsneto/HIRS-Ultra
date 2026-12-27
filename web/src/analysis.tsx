@@ -94,6 +94,111 @@ function filterConsolidatedTables(
   })
 }
 
+type ConsentGovernanceActionFilter = 'todos' | 'aceitos' | 'revogados'
+
+const CONSENT_GOVERNANCE_SCOPE_LABELS: Record<string, string> = {
+  pesquisa_pessoal: 'Pesquisa pessoal',
+  protocolo_laboratorio: 'Protocolo de laboratório',
+}
+
+function consentGovernanceScopeLabel(scope: string) {
+  return CONSENT_GOVERNANCE_SCOPE_LABELS[scope] ?? scope
+}
+
+function normalizeConsentGovernanceQuery(value: string) {
+  return value.trim().toLocaleLowerCase('pt-BR')
+}
+
+function consentGovernanceHaystackMatches(parts: (string | number)[], query: string) {
+  if (query === '') return true
+  return parts.join(' ').toLocaleLowerCase('pt-BR').includes(query)
+}
+
+function consentGovernanceScopeOptions(audit: ConsentGovernanceAudit) {
+  const scopes = new Set<string>()
+  for (const item of audit.by_scope) scopes.add(item.scope)
+  for (const ev of audit.events) scopes.add(ev.scope)
+  return [...scopes].sort((a, b) => a.localeCompare(b, 'pt-BR'))
+}
+
+function consentGovernanceVersionOptions(audit: ConsentGovernanceAudit) {
+  const versions = new Set<string>()
+  for (const item of audit.by_version) versions.add(item.version)
+  for (const ev of audit.events) versions.add(ev.version)
+  return [...versions].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true }))
+}
+
+function filterConsentGovernanceEvents(
+  audit: ConsentGovernanceAudit,
+  scope: string,
+  action: ConsentGovernanceActionFilter,
+  version: string,
+  query: string,
+) {
+  return audit.events.filter((ev) => {
+    if (scope !== 'todos' && ev.scope !== scope) return false
+    if (action === 'aceitos' && ev.action !== 'aceito') return false
+    if (action === 'revogados' && ev.action !== 'revogado') return false
+    if (version !== 'todas' && ev.version !== version) return false
+    return consentGovernanceHaystackMatches(
+      [ev.event_id, ev.source_table, ev.scope, consentGovernanceScopeLabel(ev.scope), ev.action, ev.version, ev.recorded_at],
+      query,
+    )
+  })
+}
+
+function filterConsentGovernanceScopes(
+  audit: ConsentGovernanceAudit,
+  scope: string,
+  action: ConsentGovernanceActionFilter,
+  version: string,
+  query: string,
+) {
+  return audit.by_scope.filter((item) => {
+    if (scope !== 'todos' && item.scope !== scope) return false
+    if (action === 'aceitos' && item.granted_count <= 0) return false
+    if (action === 'revogados' && item.revoked_count <= 0) return false
+    if (version !== 'todas' && item.latest_version !== version && !item.versions_seen.includes(version)) return false
+    if (query === '') return true
+    const ownMetadata = consentGovernanceHaystackMatches(
+      [
+        item.scope,
+        consentGovernanceScopeLabel(item.scope),
+        item.current_status,
+        item.latest_version,
+        ...item.versions_seen,
+        item.first_event_at,
+        item.last_event_at,
+      ],
+      query,
+    )
+    if (ownMetadata) return true
+    // Identificador ou instante de evento: mantém o escopo quando algum de seus eventos corresponde.
+    return audit.events.some(
+      (ev) =>
+        ev.scope === item.scope &&
+        consentGovernanceHaystackMatches([ev.event_id, ev.recorded_at, ev.action, ev.version, ev.source_table], query),
+    )
+  })
+}
+
+function filterConsentGovernanceVersions(
+  audit: ConsentGovernanceAudit,
+  scope: string,
+  action: ConsentGovernanceActionFilter,
+  version: string,
+  query: string,
+  visibleEvents: ConsentGovernanceAudit['events'],
+) {
+  const unrestricted = scope === 'todos' && action === 'todos' && query === ''
+  return audit.by_version.filter((item) => {
+    if (version !== 'todas' && item.version !== version) return false
+    if (scope !== 'todos' && !item.scopes.includes(scope)) return false
+    if (unrestricted) return true
+    return visibleEvents.some((ev) => ev.version === item.version)
+  })
+}
+
 const DIGITAL_SOURCES_ABSTENTION_NOTE =
   'Auditoria estritamente descritiva de fontes digitais, proveniência de extratores, versões de consentimento e revogação: computa 0 inferências de personalidade, 0 inferências de sentimento ou afeto, 0 escores lexicais ou psicométricos, 0 rankings e nunca expõe texto bruto ou conteúdo privado.'
 
@@ -611,6 +716,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [consolidatedDossierExportStatus, setConsolidatedDossierExportStatus] = useState('')
   const [consentGovernanceAudit, setConsentGovernanceAudit] = useState<ConsentGovernanceAudit>()
   const [consentGovernanceExportStatus, setConsentGovernanceExportStatus] = useState('')
+  const [consentGovernanceScopeFilter, setConsentGovernanceScopeFilter] = useState<string>('todos')
+  const [consentGovernanceActionFilter, setConsentGovernanceActionFilter] = useState<ConsentGovernanceActionFilter>('todos')
+  const [consentGovernanceVersionFilter, setConsentGovernanceVersionFilter] = useState<string>('todas')
+  const [consentGovernanceQuery, setConsentGovernanceQuery] = useState('')
   const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
   const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
   const [consolidatedDossierQuery, setConsolidatedDossierQuery] = useState('')
@@ -2385,8 +2494,41 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setConsolidatedDossierExportStatus(`Dossiê consolidado exportado em CSV (${consolidatedDossier.total_domains} domínios, SHA-256 mestre ${consolidatedDossier.master_sha256.slice(0, 12)}…).`)
   }
 
+  const consentGovernanceSlice = () => {
+    if (!consentGovernanceAudit) return undefined
+    const query = normalizeConsentGovernanceQuery(consentGovernanceQuery)
+    const events = filterConsentGovernanceEvents(
+      consentGovernanceAudit,
+      consentGovernanceScopeFilter,
+      consentGovernanceActionFilter,
+      consentGovernanceVersionFilter,
+      query,
+    )
+    return {
+      query,
+      events,
+      scopes: filterConsentGovernanceScopes(
+        consentGovernanceAudit,
+        consentGovernanceScopeFilter,
+        consentGovernanceActionFilter,
+        consentGovernanceVersionFilter,
+        query,
+      ),
+      versions: filterConsentGovernanceVersions(
+        consentGovernanceAudit,
+        consentGovernanceScopeFilter,
+        consentGovernanceActionFilter,
+        consentGovernanceVersionFilter,
+        query,
+        events,
+      ),
+    }
+  }
+
   const exportConsentGovernanceJson = () => {
     if (!consentGovernanceAudit) return
+    const slice = consentGovernanceSlice()
+    if (!slice) return
     const stamp = new Date().toISOString().replace(/[:.]/g, '-')
     const payload = {
       schema: 'hirs-ultra.evidence.consent-governance-audit-export/v1',
@@ -2407,20 +2549,31 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       revoked_scopes_count: consentGovernanceAudit.revoked_scopes_count,
       earliest_event_at: consentGovernanceAudit.earliest_event_at,
       latest_event_at: consentGovernanceAudit.latest_event_at,
-      by_scope: consentGovernanceAudit.by_scope,
-      by_version: consentGovernanceAudit.by_version,
-      events: consentGovernanceAudit.events,
+      active_filters: {
+        scope: consentGovernanceScopeFilter,
+        action: consentGovernanceActionFilter,
+        version: consentGovernanceVersionFilter,
+        query: consentGovernanceQuery.trim(),
+      },
+      displayed_scopes: slice.scopes.length,
+      displayed_versions: slice.versions.length,
+      displayed_events: slice.events.length,
+      by_scope: slice.scopes,
+      by_version: slice.versions,
+      events: slice.events,
     }
     triggerDownload(
       `hirs-governanca-consentimento-${stamp}.json`,
       JSON.stringify(payload, null, 2),
       'application/json;charset=utf-8',
     )
-    setConsentGovernanceExportStatus(`Governança de consentimento exportada em JSON (${consentGovernanceAudit.total_events} eventos, SHA-256 ${consentGovernanceAudit.governance_sha256.slice(0, 12)}…).`)
+    setConsentGovernanceExportStatus(`Governança de consentimento exportada em JSON (${slice.events.length} de ${consentGovernanceAudit.total_events} eventos, SHA-256 ${consentGovernanceAudit.governance_sha256.slice(0, 12)}…).`)
   }
 
   const exportConsentGovernanceCsv = () => {
     if (!consentGovernanceAudit) return
+    const slice = consentGovernanceSlice()
+    if (!slice) return
     const stamp = new Date().toISOString().replace(/[:.]/g, '-')
     const esc = (value: string) => `"${value.replace(/"/g, '""')}"`
     const linesOut = [
@@ -2431,8 +2584,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       `# total_events: ${consentGovernanceAudit.total_events}`,
       `# consent_events_table_rows: ${consentGovernanceAudit.consent_events_table_rows}`,
       `# abstention: ${consentGovernanceAudit.abstention}`,
+      `# scope_filter: ${consentGovernanceScopeFilter}`,
+      `# action_filter: ${consentGovernanceActionFilter}`,
+      `# version_filter: ${consentGovernanceVersionFilter}`,
+      `# search_query: ${consentGovernanceQuery.trim()}`,
+      `# displayed_events: ${slice.events.length}`,
       'event_id,source_table,scope,action,version,recorded_at,linked_runs_count',
-      ...consentGovernanceAudit.events.map((ev) => [
+      ...slice.events.map((ev) => [
         esc(ev.event_id),
         esc(ev.source_table),
         esc(ev.scope),
@@ -2447,7 +2605,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       linesOut.join('\n'),
       'text/csv;charset=utf-8',
     )
-    setConsentGovernanceExportStatus(`Governança de consentimento exportada em CSV (${consentGovernanceAudit.total_events} eventos, SHA-256 ${consentGovernanceAudit.governance_sha256.slice(0, 12)}…).`)
+    setConsentGovernanceExportStatus(`Governança de consentimento exportada em CSV (${slice.events.length} de ${consentGovernanceAudit.total_events} eventos, SHA-256 ${consentGovernanceAudit.governance_sha256.slice(0, 12)}…).`)
   }
 
   const exportSnapshotJson = () => {
@@ -6718,12 +6876,34 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           })()}
 
           {consentGovernanceAudit && (() => {
-            const scopeLabels: Record<string, string> = {
-              pesquisa_pessoal: 'Pesquisa pessoal',
-              protocolo_laboratorio: 'Protocolo de laboratório',
-            }
-            const maxScopeEvents = Math.max(1, ...consentGovernanceAudit.by_scope.map((s) => s.total_events))
-            const chartHeight = Math.max(84, consentGovernanceAudit.by_scope.length * 46 + 24)
+            const scopeLabels = CONSENT_GOVERNANCE_SCOPE_LABELS
+            const normalizedGovernanceQuery = normalizeConsentGovernanceQuery(consentGovernanceQuery)
+            const visibleEvents = filterConsentGovernanceEvents(
+              consentGovernanceAudit,
+              consentGovernanceScopeFilter,
+              consentGovernanceActionFilter,
+              consentGovernanceVersionFilter,
+              normalizedGovernanceQuery,
+            )
+            const visibleScopes = filterConsentGovernanceScopes(
+              consentGovernanceAudit,
+              consentGovernanceScopeFilter,
+              consentGovernanceActionFilter,
+              consentGovernanceVersionFilter,
+              normalizedGovernanceQuery,
+            )
+            const visibleVersions = filterConsentGovernanceVersions(
+              consentGovernanceAudit,
+              consentGovernanceScopeFilter,
+              consentGovernanceActionFilter,
+              consentGovernanceVersionFilter,
+              normalizedGovernanceQuery,
+              visibleEvents,
+            )
+            const scopeOptions = consentGovernanceScopeOptions(consentGovernanceAudit)
+            const versionOptions = consentGovernanceVersionOptions(consentGovernanceAudit)
+            const maxScopeEvents = Math.max(1, ...visibleScopes.map((s) => s.total_events))
+            const chartHeight = Math.max(84, visibleScopes.length * 46 + 24)
             return (
               <section id="governanca-consentimento" className="section-card" tabIndex={-1} aria-labelledby="consent-governance-title">
                 <h2 id="consent-governance-title">Governança de consentimento, versões de termos e trilha de revogações (HICG)</h2>
@@ -6762,7 +6942,75 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   </div>
                 </div>
 
-                {consentGovernanceAudit.by_scope.length > 0 && (
+                <div className="consent-governance-filters" role="group" aria-label="Recorte descritivo da governança de consentimento">
+                  <div>
+                    <label htmlFor="consent-governance-scope-filter" className="muted small">Escopo de consentimento</label>
+                    <select
+                      id="consent-governance-scope-filter"
+                      value={consentGovernanceScopeFilter}
+                      onChange={(e) => setConsentGovernanceScopeFilter(e.target.value)}
+                    >
+                      <option value="todos">Todos os escopos</option>
+                      {scopeOptions.map((scope) => (
+                        <option key={scope} value={scope}>{scopeLabels[scope] ?? scope}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="consent-governance-action-filter" className="muted small">Ação de consentimento</label>
+                    <select
+                      id="consent-governance-action-filter"
+                      value={consentGovernanceActionFilter}
+                      onChange={(e) => setConsentGovernanceActionFilter(e.target.value as ConsentGovernanceActionFilter)}
+                    >
+                      <option value="todos">Todas as ações</option>
+                      <option value="aceitos">Somente concessões</option>
+                      <option value="revogados">Somente revogações</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="consent-governance-version-filter" className="muted small">Versão do termo de consentimento</label>
+                    <select
+                      id="consent-governance-version-filter"
+                      value={consentGovernanceVersionFilter}
+                      onChange={(e) => setConsentGovernanceVersionFilter(e.target.value)}
+                    >
+                      <option value="todas">Todas as versões</option>
+                      {versionOptions.map((version) => (
+                        <option key={version} value={version}>{version}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="consent-governance-search" className="muted small">Buscar na governança de consentimento</label>
+                    <input
+                      id="consent-governance-search"
+                      type="search"
+                      placeholder="Ex.: escopo, ação, versão, identificador ou instante"
+                      value={consentGovernanceQuery}
+                      onChange={(e) => setConsentGovernanceQuery(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={() => {
+                        setConsentGovernanceScopeFilter('todos')
+                        setConsentGovernanceActionFilter('todos')
+                        setConsentGovernanceVersionFilter('todas')
+                        setConsentGovernanceQuery('')
+                      }}
+                    >
+                      Restaurar recorte de governança de consentimento
+                    </button>
+                  </div>
+                </div>
+                <p className="muted small" role="status" id="consent-governance-slice-summary">
+                  Exibindo {visibleScopes.length} de {consentGovernanceAudit.by_scope.length} escopos · {visibleEvents.length} de {consentGovernanceAudit.events.length} eventos{normalizedGovernanceQuery !== '' ? ` para a busca “${consentGovernanceQuery.trim()}”` : ''} (somente metadados; zero narrativas e zero apelido).
+                </p>
+
+                {visibleScopes.length > 0 && (
                   <div className="consent-governance-chart-card">
                     <h3>Distribuição descritiva de eventos por escopo</h3>
                     <svg
@@ -6771,7 +7019,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       role="img"
                       aria-label="Gráfico descritivo de eventos de consentimento aceitos e revogados por escopo"
                     >
-                      {consentGovernanceAudit.by_scope.map((item, idx) => {
+                      {visibleScopes.map((item, idx) => {
                         const y = 14 + idx * 46
                         const barMax = 340
                         const grantedW = Math.round((item.granted_count / maxScopeEvents) * barMax)
@@ -6818,7 +7066,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </tr>
                     </thead>
                     <tbody>
-                      {consentGovernanceAudit.by_scope.map((item) => (
+                      {visibleScopes.length === 0 && (
+                        <tr>
+                          <td colSpan={8} className="muted">Nenhum escopo corresponde ao recorte atual.</td>
+                        </tr>
+                      )}
+                      {visibleScopes.map((item) => (
                         <tr key={item.scope}>
                           <td>
                             <strong>{scopeLabels[item.scope] ?? item.scope}</strong>{' '}
@@ -6850,7 +7103,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </tr>
                     </thead>
                     <tbody>
-                      {consentGovernanceAudit.by_version.map((ver) => (
+                      {visibleVersions.length === 0 && (
+                        <tr>
+                          <td colSpan={5} className="muted">Nenhuma versão de termo corresponde ao recorte atual.</td>
+                        </tr>
+                      )}
+                      {visibleVersions.map((ver) => (
                         <tr key={ver.version}>
                           <td><code>{ver.version}</code></td>
                           <td>{ver.total_events}</td>
@@ -6877,7 +7135,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </tr>
                     </thead>
                     <tbody>
-                      {consentGovernanceAudit.events.map((ev) => (
+                      {visibleEvents.length === 0 && (
+                        <tr>
+                          <td colSpan={6} className="muted">Nenhum evento corresponde ao recorte atual.</td>
+                        </tr>
+                      )}
+                      {visibleEvents.map((ev) => (
                         <tr key={ev.event_id}>
                           <td><code>{ev.event_id}</code></td>
                           <td>{scopeLabels[ev.scope] ?? ev.scope}</td>

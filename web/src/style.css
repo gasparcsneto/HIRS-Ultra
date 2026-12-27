@@ -1683,3 +1683,27 @@ dd { margin: 0; overflow-wrap: anywhere; }
   max-width: 640px;
   height: auto;
 }
+
+.consent-governance-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.consent-governance-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.consent-governance-filters .button,
+.consent-governance-filters select,
+.consent-governance-filters input[type="search"] {
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+}

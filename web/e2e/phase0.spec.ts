@@ -6395,8 +6395,8 @@ test('HICG: auditoria de governança de consentimento, versões de termos e tril
   await expect(section.getByRole('heading', { name: /Governança de consentimento/i })).toBeVisible()
   await expect(section.getByText(body1.governance_sha256, { exact: true })).toBeVisible()
   await expect(section.locator('svg[role="img"]')).toBeVisible()
-  await expect(section.getByText('Pesquisa pessoal').first()).toBeVisible()
-  await expect(section.getByText('Protocolo de laboratório').first()).toBeVisible()
+  await expect(section.locator('td').getByText('Pesquisa pessoal').first()).toBeVisible()
+  await expect(section.locator('td').getByText('Protocolo de laboratório').first()).toBeVisible()
 
   // Exportações JSON e CSV
   const jsonDownloadPromise = page.waitForEvent('download')
@@ -6408,6 +6408,119 @@ test('HICG: auditoria de governança de consentimento, versões de termos e tril
   await section.getByRole('button', { name: 'Exportar governança de consentimento (CSV)', exact: true }).click()
   const csvDownload = await csvDownloadPromise
   expect(csvDownload.suggestedFilename()).toMatch(/^hirs-governanca-consentimento-.*.csv$/)
+
+  // 6) Bloco 2: filtros de escopo, ação e versão, busca por metadados e restauração unificada
+  type HicgEvent = { event_id: string; scope: string; action: string; version: string; recorded_at: string; source_table: string }
+  type HicgScope = { scope: string; granted_count: number; revoked_count: number; latest_version: string; versions_seen: string[] }
+  const hicgEvents = body1.events as HicgEvent[]
+  const hicgScopes = body1.by_scope as HicgScope[]
+  const totalScopes = hicgScopes.length
+  const totalEvents = hicgEvents.length
+  const scopeFilter = section.getByLabel('Escopo de consentimento', { exact: true })
+  const actionFilter = section.getByLabel('Ação de consentimento', { exact: true })
+  const versionFilter = section.getByLabel('Versão do termo de consentimento', { exact: true })
+  const searchInput = section.getByLabel('Buscar na governança de consentimento', { exact: true })
+  const resetBtn = section.getByRole('button', { name: 'Restaurar recorte de governança de consentimento', exact: true })
+  const sliceSummary = section.locator('#consent-governance-slice-summary')
+  const fullSummary = `Exibindo ${totalScopes} de ${totalScopes} escopos · ${totalEvents} de ${totalEvents} eventos`
+  await expect(sliceSummary).toContainText(fullSummary)
+
+  await scopeFilter.selectOption('protocolo_laboratorio')
+  const labEvents = hicgEvents.filter((ev) => ev.scope === 'protocolo_laboratorio').length
+  await expect(sliceSummary).toContainText(`Exibindo 1 de ${totalScopes} escopos · ${labEvents} de ${totalEvents} eventos`)
+  await scopeFilter.selectOption('pesquisa_pessoal')
+  const personalEvents = hicgEvents.filter((ev) => ev.scope === 'pesquisa_pessoal').length
+  await expect(sliceSummary).toContainText(`Exibindo 1 de ${totalScopes} escopos · ${personalEvents} de ${totalEvents} eventos`)
+  await scopeFilter.selectOption('todos')
+  await expect(sliceSummary).toContainText(fullSummary)
+
+  const revokedEvents = hicgEvents.filter((ev) => ev.action === 'revogado').length
+  const scopesWithRevocation = hicgScopes.filter((item) => item.revoked_count > 0).length
+  await actionFilter.selectOption('revogados')
+  await expect(actionFilter.locator('option:checked')).toHaveText('Somente revogações')
+  await expect(sliceSummary).toContainText(`Exibindo ${scopesWithRevocation} de ${totalScopes} escopos · ${revokedEvents} de ${totalEvents} eventos`)
+  const grantedEvents = hicgEvents.filter((ev) => ev.action === 'aceito').length
+  const scopesWithGrant = hicgScopes.filter((item) => item.granted_count > 0).length
+  await actionFilter.selectOption('aceitos')
+  await expect(actionFilter.locator('option:checked')).toHaveText('Somente concessões')
+  await expect(sliceSummary).toContainText(`Exibindo ${scopesWithGrant} de ${totalScopes} escopos · ${grantedEvents} de ${totalEvents} eventos`)
+  await actionFilter.selectOption('todos')
+  await expect(sliceSummary).toContainText(fullSummary)
+
+  const firstVersion = hicgEvents[0].version
+  const versionEvents = hicgEvents.filter((ev) => ev.version === firstVersion).length
+  const versionScopes = hicgScopes.filter((item) => item.latest_version === firstVersion || item.versions_seen.includes(firstVersion)).length
+  await versionFilter.selectOption(firstVersion)
+  await expect(sliceSummary).toContainText(`Exibindo ${versionScopes} de ${totalScopes} escopos · ${versionEvents} de ${totalEvents} eventos`)
+  await versionFilter.selectOption('todas')
+  await expect(sliceSummary).toContainText(fullSummary)
+
+  await searchInput.fill('protocolo_laboratorio')
+  await expect(sliceSummary).toContainText(`Exibindo 1 de ${totalScopes} escopos · ${labEvents} de ${totalEvents} eventos`)
+  await searchInput.fill('revogado')
+  await expect(sliceSummary).toContainText(`· ${revokedEvents} de ${totalEvents} eventos`)
+  const sampleEventId = hicgEvents[0].event_id
+  await searchInput.fill(sampleEventId)
+  await expect(sliceSummary).toContainText(`· 1 de ${totalEvents} eventos`)
+  await searchInput.fill(secretNarrative)
+  await expect(sliceSummary).toContainText(`Exibindo 0 de ${totalScopes} escopos · 0 de ${totalEvents} eventos`)
+  await searchInput.fill(secretAlias)
+  await expect(sliceSummary).toContainText(`Exibindo 0 de ${totalScopes} escopos · 0 de ${totalEvents} eventos`)
+  // A sentinela só aparece como eco do texto digitado no próprio campo de busca e no resumo do recorte.
+  await expect(searchInput).toHaveValue(secretAlias)
+  for (const table of await section.locator('table').all()) {
+    await expect(table).not.toContainText(secretAlias)
+    await expect(table).not.toContainText(secretNarrative)
+  }
+  await expect(section.locator('svg[role="img"]')).toHaveCount(0)
+
+  // Exportação do recorte preserva o governance_sha256 do servidor
+  await searchInput.fill('protocolo_laboratorio')
+  const [sliceJsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar governança de consentimento (JSON)', exact: true }).click(),
+  ])
+  let sliceJsonText = ''
+  for await (const chunk of (await sliceJsonDownload.createReadStream())!) sliceJsonText += chunk.toString('utf8')
+  const sliceJson = JSON.parse(sliceJsonText)
+  expect(sliceJson.governance_sha256).toBe(body1.governance_sha256)
+  expect(sliceJson.active_filters.query).toBe('protocolo_laboratorio')
+  expect(sliceJson.events).toHaveLength(labEvents)
+  expect((sliceJson.events as HicgEvent[]).every((ev) => ev.scope === 'protocolo_laboratorio')).toBe(true)
+  expect(sliceJsonText).not.toContain(secretAlias)
+  expect(sliceJsonText).not.toContain(secretNarrative)
+
+  const [sliceCsvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar governança de consentimento (CSV)', exact: true }).click(),
+  ])
+  let sliceCsvText = ''
+  for await (const chunk of (await sliceCsvDownload.createReadStream())!) sliceCsvText += chunk.toString('utf8')
+  expect(sliceCsvText).toContain(`# governance_sha256: ${body1.governance_sha256}`)
+  expect(sliceCsvText).toContain('# search_query: protocolo_laboratorio')
+  expect(sliceCsvText).toContain(`# displayed_events: ${labEvents}`)
+  expect(sliceCsvText).not.toContain(secretAlias)
+  expect(sliceCsvText).not.toContain(secretNarrative)
+
+  await scopeFilter.selectOption('pesquisa_pessoal')
+  await actionFilter.selectOption('revogados')
+  await versionFilter.selectOption(firstVersion)
+  await resetBtn.click()
+  await expect(scopeFilter).toHaveValue('todos')
+  await expect(actionFilter).toHaveValue('todos')
+  await expect(versionFilter).toHaveValue('todas')
+  await expect(searchInput).toHaveValue('')
+  await expect(sliceSummary).toContainText(fullSummary)
+
+  // 7) Atalho contextual em #privacidade -> #analise?secao=governanca-consentimento
+  await page.evaluate(() => { window.location.hash = '#privacidade' })
+  await expect(page.getByRole('heading', { level: 1, name: 'Privacidade' })).toBeVisible()
+  const privacyShortcut = page.getByRole('link', { name: 'Abrir auditoria de consentimento', exact: true })
+  await expect(privacyShortcut).toBeVisible()
+  await privacyShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=governanca-consentimento$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
 
   // 5) Responsividade: zero estouro horizontal em 320px
   await page.setViewportSize({ width: 320, height: 800 })

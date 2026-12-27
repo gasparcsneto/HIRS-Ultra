@@ -500,6 +500,13 @@ function Privacy({ session, busy, updateConsent, eraseData }: {
           </a>
         </p>
       )}
+      {personalActive && (
+        <p className="analysis-shortcut">
+          <a className="text-link" href={analysisHref({ secao: 'governanca-consentimento' })}>
+            Abrir auditoria de consentimento
+          </a>
+        </p>
+      )}
       <section className="card panel">
         <h2>Consentimento</h2>
         <p>{session.consent_active ? 'Consentimento ativo. Revogue para impedir novas coletas.' : 'Sem consentimento ativo.'}</p>
