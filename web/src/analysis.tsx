@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, compareConsolidatedDossierSnapshots, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
-  type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, compareConsolidatedDossierSnapshots, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -730,6 +730,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [consentGovernanceActionFilter, setConsentGovernanceActionFilter] = useState<ConsentGovernanceActionFilter>('todos')
   const [consentGovernanceVersionFilter, setConsentGovernanceVersionFilter] = useState<string>('todas')
   const [consentGovernanceQuery, setConsentGovernanceQuery] = useState('')
+  const [structuralIntegrityAudit, setStructuralIntegrityAudit] = useState<StructuralIntegrityAudit>()
+  const [structuralCategoryFilter, setStructuralCategoryFilter] = useState<'todas' | StructuralIntegrityCategory>('todas')
+  const [structuralStatusFilter, setStructuralStatusFilter] = useState<'todos' | StructuralIntegrityStatus>('todos')
+  const [structuralQuery, setStructuralQuery] = useState('')
+  const [structuralExportStatus, setStructuralExportStatus] = useState('')
   const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
   const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
   const [consolidatedDossierQuery, setConsolidatedDossierQuery] = useState('')
@@ -878,11 +883,18 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'integridade-estrutural' && structuralIntegrityAudit) {
+      const section = document.getElementById('integridade-estrutural')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     } else if (targetSection === 'cobertura') {
       const heading = document.getElementById('analysis-page-title')
       heading?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier, consentGovernanceAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier, consentGovernanceAudit, structuralIntegrityAudit])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -899,8 +911,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchPersonalEntriesAudit(controller.signal),
       fetchConsolidatedDossier(controller.signal),
       fetchConsentGovernanceAudit(controller.signal),
+      fetchStructuralIntegrityAudit(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -913,6 +926,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setPersonalEntriesAudit(entriesAudit)
         setConsolidatedDossier(dossier)
         setConsentGovernanceAudit(governanceAudit)
+        setStructuralIntegrityAudit(structuralAudit)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -2785,6 +2799,116 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setConsentGovernanceExportStatus(`Governança de consentimento exportada em CSV (${slice.events.length} de ${consentGovernanceAudit.total_events} eventos, SHA-256 ${consentGovernanceAudit.governance_sha256.slice(0, 12)}…).`)
   }
 
+  const structuralCategoryLabels: Record<StructuralIntegrityCategory, string> = {
+    referential: 'Referencial',
+    temporal: 'Temporal',
+    schema_version: 'Versões de esquema',
+    privacy_hygiene: 'Higiene de privacidade',
+  }
+
+  const structuralStatusLabels: Record<StructuralIntegrityStatus, string> = {
+    ok: 'Sem achados',
+    finding: 'Com achados',
+    not_applicable: 'Não aplicável',
+  }
+
+  const filteredStructuralChecks = useMemo(() => {
+    if (!structuralIntegrityAudit) return []
+    const q = structuralQuery.trim().toLocaleLowerCase('pt-BR')
+    return structuralIntegrityAudit.checks.filter((check) => {
+      if (structuralCategoryFilter !== 'todas' && check.category !== structuralCategoryFilter) return false
+      if (structuralStatusFilter !== 'todos' && check.status !== structuralStatusFilter) return false
+      if (q !== '') {
+        const hay = [
+          check.check_key,
+          check.label,
+          check.category,
+          structuralCategoryLabels[check.category],
+          structuralStatusLabels[check.status],
+          check.detail,
+          ...check.tables_inspected,
+        ]
+          .join(' ')
+          .toLocaleLowerCase('pt-BR')
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+  }, [structuralIntegrityAudit, structuralCategoryFilter, structuralStatusFilter, structuralQuery])
+
+  const exportStructuralIntegrityJson = () => {
+    if (!structuralIntegrityAudit) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const payload = {
+      schema: 'hirs-ultra.analysis.structural-integrity-audit/v1',
+      source_schema: structuralIntegrityAudit.schema,
+      source_version: structuralIntegrityAudit.version,
+      ontology_release: structuralIntegrityAudit.ontology_release,
+      generated_at: structuralIntegrityAudit.generated_at,
+      exported_at: exportedAt,
+      structural_integrity_sha256: structuralIntegrityAudit.structural_integrity_sha256,
+      abstention: structuralIntegrityAudit.abstention,
+      tables_covered_count: structuralIntegrityAudit.tables_covered_count,
+      tables_covered: structuralIntegrityAudit.tables_covered,
+      total_checks: structuralIntegrityAudit.total_checks,
+      checks_ok: structuralIntegrityAudit.checks_ok,
+      checks_with_findings: structuralIntegrityAudit.checks_with_findings,
+      checks_not_applicable: structuralIntegrityAudit.checks_not_applicable,
+      total_findings_count: structuralIntegrityAudit.total_findings_count,
+      personal_entries_narrative_read: structuralIntegrityAudit.personal_entries_narrative_read,
+      personal_profile_alias_read: structuralIntegrityAudit.personal_profile_alias_read,
+      active_filters: {
+        category: structuralCategoryFilter,
+        status: structuralStatusFilter,
+        query: structuralQuery.trim(),
+      },
+      checks: filteredStructuralChecks,
+      version_diversity: structuralIntegrityAudit.version_diversity,
+    }
+    triggerDownload(
+      `hirs-integridade-estrutural-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setStructuralExportStatus(`Auditoria de integridade estrutural exportada em JSON (${filteredStructuralChecks.length} de ${structuralIntegrityAudit.total_checks} verificações, SHA-256 ${structuralIntegrityAudit.structural_integrity_sha256.slice(0, 12)}…).`)
+  }
+
+  const exportStructuralIntegrityCsv = () => {
+    if (!structuralIntegrityAudit) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
+    const linesOut = [
+      '# schema: hirs-ultra.analysis.structural-integrity-audit/v1',
+      `# source_schema: ${structuralIntegrityAudit.schema}`,
+      `# ontology_release: ${structuralIntegrityAudit.ontology_release}`,
+      `# structural_integrity_sha256: ${structuralIntegrityAudit.structural_integrity_sha256}`,
+      `# tables_covered_count: ${structuralIntegrityAudit.tables_covered_count}`,
+      `# total_checks: ${structuralIntegrityAudit.total_checks}`,
+      `# checks_with_findings: ${structuralIntegrityAudit.checks_with_findings}`,
+      `# total_findings_count: ${structuralIntegrityAudit.total_findings_count}`,
+      `# abstention: ${structuralIntegrityAudit.abstention}`,
+      'check_key,category,label,tables_inspected,status,inspected_count,finding_count,detail',
+      ...filteredStructuralChecks.map((check) => [
+        esc(check.check_key),
+        esc(check.category),
+        esc(check.label),
+        esc(check.tables_inspected.join(';')),
+        esc(check.status),
+        String(check.inspected_count),
+        String(check.finding_count),
+        esc(check.detail),
+      ].join(',')),
+    ]
+    triggerDownload(
+      `hirs-integridade-estrutural-${stamp}.csv`,
+      linesOut.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setStructuralExportStatus(`Auditoria de integridade estrutural exportada em CSV (${filteredStructuralChecks.length} de ${structuralIntegrityAudit.total_checks} verificações, SHA-256 ${structuralIntegrityAudit.structural_integrity_sha256.slice(0, 12)}…).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -2977,6 +3101,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {consentGovernanceAudit && (
               <a className="section-jump-link" href="#analise?secao=governanca-consentimento" onClick={(e) => { e.preventDefault(); setTargetSection('governanca-consentimento'); const el = document.getElementById('governanca-consentimento'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Governança de consentimento
+              </a>
+            )}
+            {structuralIntegrityAudit && (
+              <a className="section-jump-link" href="#analise?secao=integridade-estrutural" onClick={(e) => { e.preventDefault(); setTargetSection('integridade-estrutural'); const el = document.getElementById('integridade-estrutural'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Integridade estrutural
               </a>
             )}
           </nav>
@@ -7695,6 +7824,192 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
               </section>
             )
           })()}
+
+          {structuralIntegrityAudit && (
+            <section id="integridade-estrutural" className="section-card" tabIndex={-1} aria-labelledby="structural-integrity-title">
+              <h2 id="structural-integrity-title">Integridade estrutural, proveniência referencial e coerência temporal (HISI)</h2>
+              <p className="muted small" role="note">
+                {structuralIntegrityAudit.abstention}
+              </p>
+
+              <div className="structural-integrity-kpis" role="region" aria-label="Indicadores descritivos da integridade estrutural">
+                <div className="kpi-card">
+                  <span className="kpi-label">Verificações executadas</span>
+                  <strong className="kpi-value">{structuralIntegrityAudit.total_checks}</strong>
+                  <span className="muted small">
+                    {structuralIntegrityAudit.checks_not_applicable} não aplicáveis
+                  </span>
+                </div>
+                <div className="kpi-card">
+                  <span className="kpi-label">Sem achados</span>
+                  <strong className="kpi-value">{structuralIntegrityAudit.checks_ok}</strong>
+                  <span className="muted small">Invariantes consistentes</span>
+                </div>
+                <div className="kpi-card">
+                  <span className="kpi-label">Com achados estruturais</span>
+                  <strong className="kpi-value">{structuralIntegrityAudit.checks_with_findings}</strong>
+                  <span className="muted small">
+                    {structuralIntegrityAudit.total_findings_count} ocorrências registradas
+                  </span>
+                </div>
+                <div className="kpi-card">
+                  <span className="kpi-label">Tabelas auditadas</span>
+                  <strong className="kpi-value">{structuralIntegrityAudit.tables_covered_count}</strong>
+                  <span className="muted small">
+                    SQLCipher · alias/narrative: {structuralIntegrityAudit.personal_profile_alias_read || structuralIntegrityAudit.personal_entries_narrative_read ? 'consultados' : 'não consultados'}
+                  </span>
+                </div>
+                <div className="kpi-card structural-integrity-sha-card">
+                  <span className="kpi-label">SHA-256 estrutural</span>
+                  <code className="structural-integrity-sha-code" title={structuralIntegrityAudit.structural_integrity_sha256}>
+                    {structuralIntegrityAudit.structural_integrity_sha256.slice(0, 16)}…
+                  </code>
+                  <span className="muted small structural-integrity-sha-full">
+                    {structuralIntegrityAudit.structural_integrity_sha256}
+                  </span>
+                </div>
+              </div>
+
+              <div className="structural-integrity-filters" role="group" aria-label="Filtros descritivos da auditoria de integridade estrutural">
+                <div>
+                  <label htmlFor="structural-category-filter" className="muted small">Categoria</label>
+                  <select
+                    id="structural-category-filter"
+                    value={structuralCategoryFilter}
+                    onChange={(e) => setStructuralCategoryFilter(e.target.value as 'todas' | StructuralIntegrityCategory)}
+                  >
+                    <option value="todas">Todas</option>
+                    <option value="referential">Referencial</option>
+                    <option value="temporal">Temporal</option>
+                    <option value="schema_version">Versões de esquema</option>
+                    <option value="privacy_hygiene">Higiene de privacidade</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="structural-status-filter" className="muted small">Status estrutural</label>
+                  <select
+                    id="structural-status-filter"
+                    value={structuralStatusFilter}
+                    onChange={(e) => setStructuralStatusFilter(e.target.value as 'todos' | StructuralIntegrityStatus)}
+                  >
+                    <option value="todos">Todos</option>
+                    <option value="ok">Sem achados</option>
+                    <option value="finding">Com achados</option>
+                    <option value="not_applicable">Não aplicável</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="structural-search-input" className="muted small">Buscar verificação ou tabela</label>
+                  <input
+                    id="structural-search-input"
+                    type="search"
+                    value={structuralQuery}
+                    onChange={(e) => setStructuralQuery(e.target.value)}
+                    placeholder="Ex.: evidence_links, temporal..."
+                  />
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={() => {
+                      setStructuralCategoryFilter('todas')
+                      setStructuralStatusFilter('todos')
+                      setStructuralQuery('')
+                    }}
+                  >
+                    Limpar recorte estrutural
+                  </button>
+                </div>
+              </div>
+
+              <p className="muted small" role="status" data-testid="structural-integrity-count">
+                Exibindo {filteredStructuralChecks.length} de {structuralIntegrityAudit.total_checks} verificações estruturais.
+              </p>
+
+              <div className="table-scroll">
+                <h3>Invariantes estruturais cross-domain</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Verificação</th>
+                      <th>Categoria</th>
+                      <th>Tabelas</th>
+                      <th>Status</th>
+                      <th>Inspecionados</th>
+                      <th>Achados</th>
+                      <th>Detalhe factual</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredStructuralChecks.length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="muted">Nenhuma verificação estrutural corresponde ao recorte atual.</td>
+                      </tr>
+                    )}
+                    {filteredStructuralChecks.map((check) => (
+                      <tr key={check.check_key}>
+                        <td>
+                          <strong>{check.label}</strong>
+                          <div className="muted small"><code>{check.check_key}</code></div>
+                        </td>
+                        <td>{structuralCategoryLabels[check.category]}</td>
+                        <td className="small"><code>{check.tables_inspected.join(', ')}</code></td>
+                        <td>{structuralStatusLabels[check.status]}</td>
+                        <td>{check.inspected_count}</td>
+                        <td>{check.finding_count}</td>
+                        <td className="small">{check.detail}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="table-scroll">
+                <h3>Diversidade descritiva de versões de esquema</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Tabela</th>
+                      <th>Coluna</th>
+                      <th>Registros</th>
+                      <th>Versões distintas</th>
+                      <th>Versões observadas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {structuralIntegrityAudit.version_diversity.map((row) => (
+                      <tr key={`${row.table_name}.${row.column_name}`}>
+                        <td><code>{row.table_name}</code></td>
+                        <td><code>{row.column_name}</code></td>
+                        <td>{row.row_count}</td>
+                        <td>{row.distinct_versions_count}</td>
+                        <td className="small">
+                          {row.versions.length > 0 ? <code>{row.versions.join(', ')}</code> : <span className="muted">—</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="analysis-export-bar" role="group" aria-label="Exportação da auditoria de integridade estrutural">
+                <button type="button" className="button secondary" onClick={exportStructuralIntegrityJson}>
+                  Exportar integridade estrutural (JSON)
+                </button>
+                <button type="button" className="button secondary" onClick={exportStructuralIntegrityCsv}>
+                  Exportar integridade estrutural (CSV)
+                </button>
+              </div>
+              {structuralExportStatus && (
+                <p className="muted small" role="status">{structuralExportStatus}</p>
+              )}
+
+              <p className="muted small">
+                Proveniência: <code>{structuralIntegrityAudit.schema}</code> v{structuralIntegrityAudit.version} (ontologia {structuralIntegrityAudit.ontology_release}, gerado em {structuralIntegrityAudit.generated_at}, {structuralIntegrityAudit.tables_covered_count} tabelas SQLCipher auditadas).
+              </p>
+            </section>
+          )}
 
           <section className="section-card" aria-labelledby="analysis-summary-title">
             <h2 id="analysis-summary-title">Resumo descritivo</h2>

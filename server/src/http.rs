@@ -147,6 +147,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/consent-governance-audit",
             get(evidence_consent_governance_audit),
         )
+        .route(
+            "/personal/evidence/structural-integrity-audit",
+            get(evidence_structural_integrity_audit),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -509,6 +513,19 @@ async fn evidence_consent_governance_audit(
         Ok(Json(
             store
                 .evidence_consent_governance_audit()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_structural_integrity_audit(
+    State(db): State<Database>,
+) -> Result<Json<evidence::StructuralIntegrityAudit>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store
+                .evidence_structural_integrity_audit()
                 .map_err(personal_error)?,
         ))
     })

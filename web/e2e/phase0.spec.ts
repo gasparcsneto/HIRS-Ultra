@@ -6727,3 +6727,128 @@ test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de sn
   expect((await post('/api/personal/evidence/consolidated-dossier/verify', snapshot)).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+test('auditoria de integridade estrutural, proveniencia referencial e coerencia temporal (HISI)', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/')
+  const post = async (path: string, body: unknown) => {
+    const res = await page.request.post(path, {
+      data: body,
+      headers: { Origin: new URL(page.url()).origin },
+    })
+    return res
+  }
+
+  // 1) Garante estado sem consentimento ativo e valida pré-consentimento => 403 Forbidden
+  await post('/api/personal/revoke', {})
+  const preRes = await page.request.get('/api/personal/evidence/structural-integrity-audit')
+  expect(preRes.status()).toBe(403)
+
+  const aliasSentinel = 'SENTINELA_HISI_E2E_APELIDO_4041'
+  const narrativeSentinel = 'SENTINELA_HISI_E2E_NARRATIVA_8082'
+
+  // 2) Ativa consentimento pessoal e popula registros descritivos
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: '99999999-9999-4999-8999-999999999991',
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+
+  // 3) Valida API HISI (12 tabelas, SHA-256 determinístico, zero vazamento de alias/narrative)
+  const apiRes1 = await page.request.get('/api/personal/evidence/structural-integrity-audit')
+  expect(apiRes1.status()).toBe(200)
+  const audit1 = await apiRes1.json()
+  const rawAudit1 = JSON.stringify(audit1)
+  expect(audit1.schema).toBe('hirs-ultra.evidence.structural-integrity-audit/v1')
+  expect(audit1.tables_covered_count).toBe(12)
+  expect(audit1.personal_entries_narrative_read).toBe(false)
+  expect(audit1.personal_profile_alias_read).toBe(false)
+  expect(audit1.total_checks).toBe(12)
+  expect(audit1.checks_ok + audit1.checks_with_findings + audit1.checks_not_applicable).toBe(audit1.total_checks)
+  expect(audit1.checks.find((c: { check_key: string }) => c.check_key === 'priv_no_narrative_or_alias_queried')?.status).toBe('ok')
+  expect(audit1.structural_integrity_sha256).toMatch(/^[0-9a-f]{64}$/)
+  expect(rawAudit1).not.toContain(aliasSentinel)
+  expect(rawAudit1).not.toContain(narrativeSentinel)
+
+  const apiRes2 = await page.request.get('/api/personal/evidence/structural-integrity-audit')
+  expect(apiRes2.status()).toBe(200)
+  const audit2 = await apiRes2.json()
+  expect(audit2.structural_integrity_sha256).toBe(audit1.structural_integrity_sha256)
+
+  // 4) Navega para #analise?secao=integridade-estrutural e valida interface, filtros e exportações
+  await page.goto('/?hisi=1#analise?secao=integridade-estrutural')
+  const section = page.locator('#integridade-estrutural')
+  await expect(section).toBeVisible()
+  await expect(section).toContainText('Integridade estrutural, proveniência referencial e coerência temporal (HISI)')
+  await expect(section).toContainText(audit1.structural_integrity_sha256)
+  await expect(section.getByTestId('structural-integrity-count')).toContainText(`Exibindo ${audit1.total_checks} de ${audit1.total_checks}`)
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+
+  // Filtros de categoria, status, busca e reset
+  await section.locator('#structural-category-filter').selectOption('privacy_hygiene')
+  await expect(section.getByTestId('structural-integrity-count')).toContainText('Exibindo 1 de')
+  await expect(section).toContainText('priv_no_narrative_or_alias_queried')
+
+  await section.locator('#structural-category-filter').selectOption('todas')
+  await section.locator('#structural-status-filter').selectOption('ok')
+  await expect(section).toContainText('Sem achados')
+
+  await section.locator('#structural-search-input').fill('evidence_links')
+  await expect(section).toContainText('evidence_links')
+
+  await section.getByRole('button', { name: 'Limpar recorte estrutural', exact: true }).click()
+  await expect(section.getByTestId('structural-integrity-count')).toContainText(`Exibindo ${audit1.total_checks} de ${audit1.total_checks}`)
+
+  // Exportação JSON e CSV
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar integridade estrutural (JSON)', exact: true }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-integridade-estrutural-.*\.json$/)
+  let jsonText = ''
+  for await (const chunk of (await jsonDownload.createReadStream())!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.structural-integrity-audit/v1')
+  expect(exportedJson.structural_integrity_sha256).toBe(audit1.structural_integrity_sha256)
+  expect(exportedJson.tables_covered_count).toBe(12)
+  expect(jsonText).not.toContain(aliasSentinel)
+  expect(jsonText).not.toContain(narrativeSentinel)
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar integridade estrutural (CSV)', exact: true }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-integridade-estrutural-.*\.csv$/)
+  let csvText = ''
+  for await (const chunk of (await csvDownload.createReadStream())!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.structural-integrity-audit/v1')
+  expect(csvText).toContain('priv_no_narrative_or_alias_queried')
+  expect(csvText).not.toContain(aliasSentinel)
+  expect(csvText).not.toContain(narrativeSentinel)
+
+  // 5) Responsividade 320px sob DejaVu Sans
+  await page.setViewportSize({ width: 320, height: 800 })
+  const overflow = await page.evaluate(() => {
+    const prev = document.documentElement.style.fontFamily
+    document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const controls = Array.from(document.querySelectorAll('#integridade-estrutural select, #integridade-estrutural input, #integridade-estrutural button, #integridade-estrutural code')) as HTMLElement[]
+    const prevControls = controls.map((el) => el.style.fontFamily)
+    for (const el of controls) el.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    document.documentElement.style.fontFamily = prev
+    controls.forEach((el, idx) => { el.style.fontFamily = prevControls[idx] })
+    return diff
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  // 6) Pós-revogação => 403 Forbidden
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/structural-integrity-audit')).status()).toBe(403)
+  expect(errors).toEqual([])
+})

@@ -1681,3 +1681,54 @@ export function compareConsolidatedDossierSnapshots(
       'Comparação estritamente descritiva entre dois snapshots exportados (B − A) executada localmente no navegador, sem escrita no banco e sem inferência conjunta. Para recálculo criptográfico independente de cada SHA-256 fora do servidor, utilize o verificador offline Python (scripts/verify_consolidated_dossier.py).',
   }
 }
+
+export type StructuralIntegrityCategory =
+  | 'referential'
+  | 'temporal'
+  | 'schema_version'
+  | 'privacy_hygiene'
+
+export type StructuralIntegrityStatus = 'ok' | 'finding' | 'not_applicable'
+
+export type StructuralIntegrityCheck = {
+  check_key: string
+  category: StructuralIntegrityCategory
+  label: string
+  tables_inspected: string[]
+  status: StructuralIntegrityStatus
+  inspected_count: number
+  finding_count: number
+  detail: string
+}
+
+export type VersionDiversitySummary = {
+  table_name: string
+  column_name: string
+  row_count: number
+  distinct_versions_count: number
+  versions: string[]
+}
+
+export type StructuralIntegrityAudit = {
+  version: string
+  schema: string
+  ontology_release: string
+  generated_at: string
+  tables_covered_count: number
+  tables_covered: string[]
+  total_checks: number
+  checks_ok: number
+  checks_with_findings: number
+  checks_not_applicable: number
+  total_findings_count: number
+  personal_entries_narrative_read: boolean
+  personal_profile_alias_read: boolean
+  checks: StructuralIntegrityCheck[]
+  version_diversity: VersionDiversitySummary[]
+  structural_integrity_sha256: string
+  abstention: string
+}
+
+export function fetchStructuralIntegrityAudit(signal?: AbortSignal) {
+  return api<StructuralIntegrityAudit>('/personal/evidence/structural-integrity-audit', { signal })
+}

@@ -5156,6 +5156,534 @@ impl Store {
             abstention: "Abstenção explícita de inferência conjunta: a trilha de governança de consentimento é exclusivamente um registro descritivo de eventos de aceitação/revogação e versões de termos armazenados localmente. Este relatório não implica certificação jurídica, nota de conformidade ou privacidade, escore de confiança, ranking nem inferência sobre intenções ou traços do participante.",
         })
     }
+
+    pub fn evidence_structural_integrity_audit(
+        &self,
+    ) -> Result<StructuralIntegrityAudit, StoreError> {
+        let _profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+
+        let generated_at: String =
+            self.conn
+                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
+                    row.get(0)
+                })?;
+
+        let count_query = |sql: &str| -> Result<usize, StoreError> {
+            let n: i64 = self.conn.query_row(sql, [], |row| row.get(0))?;
+            Ok(usize::try_from(n).unwrap_or(0))
+        };
+
+        let status_for = |inspected: usize, findings: usize| -> &'static str {
+            if inspected == 0 {
+                "not_applicable"
+            } else if findings == 0 {
+                "ok"
+            } else {
+                "finding"
+            }
+        };
+
+        let mut checks: Vec<StructuralIntegrityCheck> = Vec::with_capacity(12);
+
+        // 1) Referential: evidence_links -> hiie_sources targets
+        let links_total = count_query("SELECT COUNT(*) FROM evidence_links")?;
+        let orphan_links = count_query(
+            "SELECT COUNT(*) FROM evidence_links el
+             WHERE NOT EXISTS (
+                 SELECT 1 FROM hiie_sources hs
+                 WHERE hs.method = el.method AND hs.id = el.source_id
+             )",
+        )?;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ref_evidence_links_targets",
+            category: "referential",
+            label: "Vínculos de evidência apontando para observações existentes",
+            tables_inspected: vec![
+                "evidence_links",
+                "digital_sources",
+                "personal_entries",
+                "professional_results",
+                "research_sessions",
+            ],
+            status: status_for(links_total, orphan_links),
+            inspected_count: links_total,
+            finding_count: orphan_links,
+            detail: if links_total == 0 {
+                "Nenhum vínculo registrado em evidence_links para verificação referencial.".to_string()
+            } else if orphan_links == 0 {
+                format!("Todos os {links_total} vínculos em evidence_links referenciam observações válidas na visão hiie_sources.")
+            } else {
+                format!("{orphan_links} de {links_total} vínculos em evidence_links não correspondem a observações ativas em hiie_sources.")
+            },
+        });
+
+        // 2) Referential: evidence_links -> known ontology nodes (id, version)
+        let known_nodes: BTreeSet<(String, i64)> = ONTOLOGY["nodes"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|entry| {
+                let id = entry["id"].as_str()?.to_string();
+                let ver = entry["version"].as_i64()?;
+                Some((id, ver))
+            })
+            .collect();
+        let mut unknown_ontology_links: usize = 0;
+        {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT node_id, node_version FROM evidence_links")?;
+            let rows = stmt.query_map([], |row| {
+                Ok((row.get::<_, String>(0)?, row.get::<_, i64>(1)?))
+            })?;
+            for row in rows {
+                let pair = row?;
+                if !known_nodes.contains(&pair) {
+                    unknown_ontology_links += 1;
+                }
+            }
+        }
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ref_evidence_links_ontology_nodes",
+            category: "referential",
+            label: "Vínculos de evidência referenciando nós conhecidos da ontologia",
+            tables_inspected: vec!["evidence_links"],
+            status: status_for(links_total, unknown_ontology_links),
+            inspected_count: links_total,
+            finding_count: unknown_ontology_links,
+            detail: if links_total == 0 {
+                "Nenhum vínculo registrado em evidence_links para validação ontológica.".to_string()
+            } else if unknown_ontology_links == 0 {
+                format!("Todos os {links_total} vínculos correspondem a pares (node_id, node_version) conhecidos na ontologia ativa.")
+            } else {
+                format!("{unknown_ontology_links} de {links_total} vínculos apontam para pares (node_id, node_version) ausentes na ontologia carregada.")
+            },
+        });
+
+        // 3) Referential: runs -> consent_events
+        let runs_total = count_query("SELECT COUNT(*) FROM runs")?;
+        let orphan_runs = count_query(
+            "SELECT COUNT(*) FROM runs r
+             LEFT JOIN consent_events ce ON ce.id = r.consent_event_id
+             WHERE ce.id IS NULL",
+        )?;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ref_runs_consent_events",
+            category: "referential",
+            label: "Execuções laboratoriais vinculadas a evento de consentimento existente",
+            tables_inspected: vec!["runs", "consent_events"],
+            status: status_for(runs_total, orphan_runs),
+            inspected_count: runs_total,
+            finding_count: orphan_runs,
+            detail: if runs_total == 0 {
+                "Nenhuma execução registrada em runs para verificação de chave estrangeira.".to_string()
+            } else if orphan_runs == 0 {
+                format!("Todas as {runs_total} execuções em runs apontam para eventos existentes em consent_events.")
+            } else {
+                format!("{orphan_runs} de {runs_total} execuções em runs referenciam consent_event_id ausente em consent_events.")
+            },
+        });
+
+        // 4) Referential: hmaa_drafts -> hmaa_events
+        let drafts_total = count_query("SELECT COUNT(*) FROM hmaa_drafts")?;
+        let orphan_drafts = count_query(
+            "SELECT COUNT(*) FROM hmaa_drafts d
+             LEFT JOIN hmaa_events e ON e.id = d.start_id
+             WHERE e.id IS NULL",
+        )?;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ref_hmaa_drafts_events",
+            category: "referential",
+            label: "Rascunhos HMAA vinculados a evento de início existente",
+            tables_inspected: vec!["hmaa_drafts", "hmaa_events"],
+            status: status_for(drafts_total, orphan_drafts),
+            inspected_count: drafts_total,
+            finding_count: orphan_drafts,
+            detail: if drafts_total == 0 {
+                "Nenhum rascunho registrado em hmaa_drafts para verificação referencial.".to_string()
+            } else if orphan_drafts == 0 {
+                format!("Todos os {drafts_total} rascunhos em hmaa_drafts referenciam eventos existentes em hmaa_events.")
+            } else {
+                format!("{orphan_drafts} de {drafts_total} rascunhos em hmaa_drafts referenciam start_id ausente em hmaa_events.")
+            },
+        });
+
+        // 5) Referential: hmaa_sessions -> hmaa_plan
+        let hmaa_sessions_total = count_query("SELECT COUNT(*) FROM hmaa_sessions")?;
+        let orphan_hmaa_sessions = count_query(
+            "SELECT COUNT(*) FROM hmaa_sessions s
+             LEFT JOIN hmaa_plan p ON p.profile_id = s.profile_id
+             WHERE p.profile_id IS NULL",
+        )?;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ref_hmaa_sessions_plan",
+            category: "referential",
+            label: "Sessões HMAA vinculadas a plano existente",
+            tables_inspected: vec!["hmaa_sessions", "hmaa_plan"],
+            status: status_for(hmaa_sessions_total, orphan_hmaa_sessions),
+            inspected_count: hmaa_sessions_total,
+            finding_count: orphan_hmaa_sessions,
+            detail: if hmaa_sessions_total == 0 {
+                "Nenhuma sessão registrada em hmaa_sessions para verificação referencial.".to_string()
+            } else if orphan_hmaa_sessions == 0 {
+                format!("Todas as {hmaa_sessions_total} sessões em hmaa_sessions correspondem a um plano em hmaa_plan.")
+            } else {
+                format!("{orphan_hmaa_sessions} de {hmaa_sessions_total} sessões em hmaa_sessions não possuem plano correspondente em hmaa_plan.")
+            },
+        });
+
+        // 6) Referential: hmaa_events.evidence_id -> evidence_links.id
+        let hmaa_events_with_evidence =
+            count_query("SELECT COUNT(*) FROM hmaa_events WHERE evidence_id IS NOT NULL")?;
+        let orphan_hmaa_events_evidence = count_query(
+            "SELECT COUNT(*) FROM hmaa_events e
+             LEFT JOIN evidence_links el ON el.id = e.evidence_id
+             WHERE e.evidence_id IS NOT NULL AND el.id IS NULL",
+        )?;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ref_hmaa_events_evidence_links",
+            category: "referential",
+            label: "Eventos HMAA com evidência vinculada apontando para link existente",
+            tables_inspected: vec!["hmaa_events", "evidence_links"],
+            status: status_for(hmaa_events_with_evidence, orphan_hmaa_events_evidence),
+            inspected_count: hmaa_events_with_evidence,
+            finding_count: orphan_hmaa_events_evidence,
+            detail: if hmaa_events_with_evidence == 0 {
+                "Nenhum evento em hmaa_events possui evidence_id preenchido para verificação referencial.".to_string()
+            } else if orphan_hmaa_events_evidence == 0 {
+                format!("Todos os {hmaa_events_with_evidence} eventos HMAA com evidence_id apontam para registros existentes em evidence_links.")
+            } else {
+                format!("{orphan_hmaa_events_evidence} de {hmaa_events_with_evidence} eventos HMAA referenciam evidence_id ausente em evidence_links.")
+            },
+        });
+
+        // 7) Temporal: inverted timestamp pairs across research_sessions, digital_sources, personal_profile
+        let rs_closed_total =
+            count_query("SELECT COUNT(*) FROM research_sessions WHERE closed_at IS NOT NULL")?;
+        let rs_inverted = count_query(
+            "SELECT COUNT(*) FROM research_sessions WHERE closed_at IS NOT NULL AND closed_at < created_at",
+        )?;
+        let ds_revoked_total =
+            count_query("SELECT COUNT(*) FROM digital_sources WHERE revoked_at IS NOT NULL")?;
+        let ds_inverted = count_query(
+            "SELECT COUNT(*) FROM digital_sources WHERE revoked_at IS NOT NULL AND revoked_at < recorded_at",
+        )?;
+        let pp_revoked_total =
+            count_query("SELECT COUNT(*) FROM personal_profile WHERE revoked_at IS NOT NULL")?;
+        let pp_inverted = count_query(
+            "SELECT COUNT(*) FROM personal_profile WHERE revoked_at IS NOT NULL AND revoked_at < accepted_at",
+        )?;
+        let pair_inspected = rs_closed_total + ds_revoked_total + pp_revoked_total;
+        let pair_inverted = rs_inverted + ds_inverted + pp_inverted;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "temp_inverted_timestamps",
+            category: "temporal",
+            label: "Ordem cronológica entre pares de carimbos temporais",
+            tables_inspected: vec!["research_sessions", "digital_sources", "personal_profile"],
+            status: status_for(pair_inspected, pair_inverted),
+            inspected_count: pair_inspected,
+            finding_count: pair_inverted,
+            detail: if pair_inspected == 0 {
+                "Nenhum par de carimbos de encerramento/revogação presente para verificação de ordem cronológica.".to_string()
+            } else if pair_inverted == 0 {
+                format!("Todos os {pair_inspected} pares temporais inspecionados (closed_at>=created_at e revoked_at>=recorded_at/accepted_at) preservam ordem cronológica.")
+            } else {
+                format!("{pair_inverted} de {pair_inspected} pares temporais apresentam inversão cronológica (research_sessions: {rs_inverted}, digital_sources: {ds_inverted}, personal_profile: {pp_inverted}).")
+            },
+        });
+
+        // 8) Temporal: non-empty mandatory timestamps across all 11 timestamped tables
+        let timestamp_tables: [(&str, &str); 11] = [
+            ("consent_events", "occurred_at"),
+            ("runs", "recorded_at"),
+            ("digital_sources", "recorded_at"),
+            ("personal_profile", "accepted_at"),
+            ("personal_entries", "recorded_at"),
+            ("research_sessions", "created_at"),
+            ("professional_results", "imported_at"),
+            ("evidence_links", "linked_at"),
+            ("hmaa_events", "happened_at"),
+            ("hmaa_sessions", "opened_at"),
+            ("hmaa_drafts", "updated_at"),
+        ];
+        let mut ts_inspected: usize = 0;
+        let mut ts_missing: usize = 0;
+        for (table, col) in timestamp_tables {
+            let total = count_query(&format!("SELECT COUNT(*) FROM {table}"))?;
+            let empty = count_query(&format!(
+                "SELECT COUNT(*) FROM {table} WHERE {col} IS NULL OR TRIM({col}) = ''"
+            ))?;
+            ts_inspected += total;
+            ts_missing += empty;
+        }
+        checks.push(StructuralIntegrityCheck {
+            check_key: "temp_missing_timestamps",
+            category: "temporal",
+            label: "Presença de carimbos temporais obrigatórios nas tabelas temporais",
+            tables_inspected: vec![
+                "consent_events",
+                "runs",
+                "digital_sources",
+                "personal_profile",
+                "personal_entries",
+                "research_sessions",
+                "professional_results",
+                "evidence_links",
+                "hmaa_events",
+                "hmaa_sessions",
+                "hmaa_drafts",
+            ],
+            status: status_for(ts_inspected, ts_missing),
+            inspected_count: ts_inspected,
+            finding_count: ts_missing,
+            detail: if ts_inspected == 0 {
+                "Nenhum registro temporal presente nas 11 tabelas temporais auditadas.".to_string()
+            } else if ts_missing == 0 {
+                format!("Todos os {ts_inspected} registros nas 11 tabelas temporais possuem carimbo temporal preenchido.")
+            } else {
+                format!("{ts_missing} de {ts_inspected} registros apresentam carimbo temporal nulo ou vazio.")
+            },
+        });
+
+        // 9) Temporal: observations recorded earlier than earliest consent event
+        let earliest_consent_at: Option<String> = self
+            .conn
+            .query_row(
+                "SELECT MIN(ts) FROM (
+                    SELECT occurred_at AS ts FROM consent_events WHERE TRIM(occurred_at) != ''
+                    UNION ALL
+                    SELECT accepted_at AS ts FROM personal_profile WHERE TRIM(accepted_at) != ''
+                )",
+                [],
+                |row| row.get(0),
+            )
+            .optional()?
+            .flatten();
+        let obs_tables: [(&str, &str); 5] = [
+            ("digital_sources", "recorded_at"),
+            ("personal_entries", "recorded_at"),
+            ("professional_results", "imported_at"),
+            ("research_sessions", "created_at"),
+            ("evidence_links", "linked_at"),
+        ];
+        let mut obs_inspected: usize = 0;
+        let mut obs_before_consent: usize = 0;
+        if let Some(ref earliest) = earliest_consent_at {
+            for (table, col) in obs_tables {
+                let total = count_query(&format!("SELECT COUNT(*) FROM {table}"))?;
+                let before: i64 = self.conn.query_row(
+                    &format!("SELECT COUNT(*) FROM {table} WHERE TRIM({col}) != '' AND {col} < ?1"),
+                    [earliest],
+                    |row| row.get(0),
+                )?;
+                obs_inspected += total;
+                obs_before_consent += usize::try_from(before).unwrap_or(0);
+            }
+        }
+        checks.push(StructuralIntegrityCheck {
+            check_key: "temp_observations_before_earliest_consent",
+            category: "temporal",
+            label: "Observações registradas antes do primeiro evento de consentimento",
+            tables_inspected: vec![
+                "consent_events",
+                "personal_profile",
+                "digital_sources",
+                "personal_entries",
+                "professional_results",
+                "research_sessions",
+                "evidence_links",
+            ],
+            status: if earliest_consent_at.is_none() || obs_inspected == 0 {
+                "not_applicable"
+            } else if obs_before_consent == 0 {
+                "ok"
+            } else {
+                "finding"
+            },
+            inspected_count: obs_inspected,
+            finding_count: obs_before_consent,
+            detail: match earliest_consent_at {
+                None => "Nenhum evento de consentimento encontrado como referência cronológica.".to_string(),
+                Some(ref earliest) if obs_inspected == 0 => {
+                    format!("Nenhuma observação registrada para comparação com o primeiro consentimento ({earliest}).")
+                }
+                Some(ref earliest) if obs_before_consent == 0 => {
+                    format!("Todas as {obs_inspected} observações têm carimbo igual ou posterior ao primeiro consentimento registrado ({earliest}).")
+                }
+                Some(ref earliest) => {
+                    format!("{obs_before_consent} de {obs_inspected} observações apresentam carimbo anterior ao primeiro consentimento registrado ({earliest}); contagem estritamente factual sem inferência causal.")
+                }
+            },
+        });
+
+        // Helper for descriptive version diversity
+        let collect_versions = |table: &'static str,
+                                column: &'static str|
+         -> Result<(VersionDiversitySummary, usize), StoreError> {
+            let row_count = count_query(&format!("SELECT COUNT(*) FROM {table}"))?;
+            let blank_count = count_query(&format!(
+                "SELECT COUNT(*) FROM {table} WHERE {column} IS NULL OR TRIM({column}) = ''"
+            ))?;
+            let mut stmt = self.conn.prepare(&format!(
+                "SELECT DISTINCT {column} FROM {table} WHERE {column} IS NOT NULL AND TRIM({column}) != '' ORDER BY {column} ASC"
+            ))?;
+            let versions: Vec<String> = stmt
+                .query_map([], |row| row.get(0))?
+                .collect::<Result<Vec<_>, _>>()?;
+            let distinct_versions_count = versions.len();
+            Ok((
+                VersionDiversitySummary {
+                    table_name: table,
+                    column_name: column,
+                    row_count,
+                    distinct_versions_count,
+                    versions,
+                },
+                blank_count,
+            ))
+        };
+
+        let (v_ce, blank_ce) = collect_versions("consent_events", "protocol_version")?;
+        let (v_pp, blank_pp) = collect_versions("personal_profile", "consent_version")?;
+        let (v_pe, blank_pe) = collect_versions("personal_entries", "activity_version")?;
+        let (v_ds, blank_ds) = collect_versions("digital_sources", "extractor_version")?;
+        let (v_runs, blank_runs) = collect_versions("runs", "scoring_version")?;
+        let (v_pr, blank_pr) = collect_versions("professional_results", "import_consent_version")?;
+        let (v_hd, blank_hd) = collect_versions("hmaa_drafts", "guide_version")?;
+
+        // 10) Schema version: consent versions diversity
+        let consent_ver_inspected = v_ce.row_count + v_pp.row_count;
+        let consent_ver_blank = blank_ce + blank_pp;
+        let consent_distinct_union: BTreeSet<&str> = v_ce
+            .versions
+            .iter()
+            .chain(v_pp.versions.iter())
+            .map(String::as_str)
+            .collect();
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ver_consent_versions_diversity",
+            category: "schema_version",
+            label: "Diversidade de versões de consentimento registradas",
+            tables_inspected: vec!["consent_events", "personal_profile"],
+            status: status_for(consent_ver_inspected, consent_ver_blank),
+            inspected_count: consent_ver_inspected,
+            finding_count: consent_ver_blank,
+            detail: if consent_ver_inspected == 0 {
+                "Nenhum registro de versão de consentimento disponível.".to_string()
+            } else if consent_ver_blank == 0 {
+                format!("{} versões distintas de consentimento observadas em {} registros (consent_events: {}, personal_profile: {}).", consent_distinct_union.len(), consent_ver_inspected, v_ce.distinct_versions_count, v_pp.distinct_versions_count)
+            } else {
+                format!("{consent_ver_blank} de {consent_ver_inspected} registros apresentam versão de consentimento vazia.")
+            },
+        });
+
+        // 11) Schema version: activity, extractor, scoring, import & guide versions
+        let schema_ver_inspected =
+            v_pe.row_count + v_ds.row_count + v_runs.row_count + v_pr.row_count + v_hd.row_count;
+        let schema_ver_blank = blank_pe + blank_ds + blank_runs + blank_pr + blank_hd;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "ver_activity_and_extractor_versions",
+            category: "schema_version",
+            label: "Diversidade de versões de atividades, extratores e protocolos",
+            tables_inspected: vec![
+                "personal_entries",
+                "digital_sources",
+                "runs",
+                "professional_results",
+                "hmaa_drafts",
+            ],
+            status: status_for(schema_ver_inspected, schema_ver_blank),
+            inspected_count: schema_ver_inspected,
+            finding_count: schema_ver_blank,
+            detail: if schema_ver_inspected == 0 {
+                "Nenhum registro de atividade, extrator, execução, avaliação externa ou rascunho para inventário de versões.".to_string()
+            } else if schema_ver_blank == 0 {
+                format!("Versões válidas em todos os {schema_ver_inspected} registros (atividades: {}, extratores: {}, runs: {}, avaliações: {}, guias: {}).", v_pe.distinct_versions_count, v_ds.distinct_versions_count, v_runs.distinct_versions_count, v_pr.distinct_versions_count, v_hd.distinct_versions_count)
+            } else {
+                format!("{schema_ver_blank} de {schema_ver_inspected} registros possuem versão de atividade/extrator/protocolo vazia.")
+            },
+        });
+
+        // 12) Privacy hygiene: explicit structural guarantee that alias and narrative were never queried
+        let personal_entries_narrative_read = false;
+        let personal_profile_alias_read = false;
+        checks.push(StructuralIntegrityCheck {
+            check_key: "priv_no_narrative_or_alias_queried",
+            category: "privacy_hygiene",
+            label: "Isolamento estrutural de campos sensíveis (alias e narrative não consultados)",
+            tables_inspected: vec!["personal_profile", "personal_entries"],
+            status: "ok",
+            inspected_count: 2,
+            finding_count: 0,
+            detail: "Nenhuma coluna textual privada (personal_profile.alias ou personal_entries.narrative) foi consultada ou serializada nesta auditoria estrutural.".to_string(),
+        });
+
+        let version_diversity = vec![v_ce, v_pp, v_pe, v_ds, v_runs, v_pr, v_hd];
+        let tables_covered = vec![
+            "consent_events",
+            "runs",
+            "digital_sources",
+            "personal_profile",
+            "personal_entries",
+            "research_sessions",
+            "professional_results",
+            "evidence_links",
+            "hmaa_plan",
+            "hmaa_events",
+            "hmaa_sessions",
+            "hmaa_drafts",
+        ];
+        let tables_covered_count = tables_covered.len();
+        let total_checks = checks.len();
+        let checks_ok = checks.iter().filter(|c| c.status == "ok").count();
+        let checks_with_findings = checks.iter().filter(|c| c.status == "finding").count();
+        let checks_not_applicable = checks
+            .iter()
+            .filter(|c| c.status == "not_applicable")
+            .count();
+        let total_findings_count: usize = checks.iter().map(|c| c.finding_count).sum();
+
+        let schema = "hirs-ultra.evidence.structural-integrity-audit/v1";
+        let hash_payload = StructuralIntegrityHashPayload {
+            schema,
+            tables_covered_count,
+            tables_covered: &tables_covered,
+            total_checks,
+            checks_ok,
+            checks_with_findings,
+            checks_not_applicable,
+            total_findings_count,
+            personal_entries_narrative_read,
+            personal_profile_alias_read,
+            checks: &checks,
+            version_diversity: &version_diversity,
+        };
+        let canonical_bytes =
+            serde_json::to_vec(&hash_payload).map_err(|_| StoreError::Database)?;
+        let structural_integrity_sha256 = sha256_hex(&canonical_bytes);
+
+        Ok(StructuralIntegrityAudit {
+            version: "1.0.0",
+            schema,
+            ontology_release: &ONTOLOGY["release"],
+            generated_at,
+            tables_covered_count,
+            tables_covered,
+            total_checks,
+            checks_ok,
+            checks_with_findings,
+            checks_not_applicable,
+            total_findings_count,
+            personal_entries_narrative_read,
+            personal_profile_alias_read,
+            checks,
+            version_diversity,
+            structural_integrity_sha256,
+            abstention: "Abstenção explícita de inferência conjunta: as verificações estruturais, referenciais, temporais e de diversidade de versões auditam exclusivamente a consistência técnica do banco local SQLCipher. Nenhum resultado desta auditoria implica confiabilidade psicométrica, validade clínica, índice composto de qualidade ou saúde, ranking, diagnóstico ou inferência conjunta entre domínios.",
+        })
+    }
 }
 
 fn personal_entry_alignment_label(code: &str) -> &'static str {
@@ -5930,5 +6458,63 @@ pub struct ConsentGovernanceAudit {
     by_version: Vec<ConsentGovernanceVersionSummary>,
     events: Vec<ConsentGovernanceEventItem>,
     governance_sha256: String,
+    abstention: &'static str,
+}
+
+#[derive(Serialize)]
+struct StructuralIntegrityHashPayload<'a> {
+    schema: &'static str,
+    tables_covered_count: usize,
+    tables_covered: &'a [&'static str],
+    total_checks: usize,
+    checks_ok: usize,
+    checks_with_findings: usize,
+    checks_not_applicable: usize,
+    total_findings_count: usize,
+    personal_entries_narrative_read: bool,
+    personal_profile_alias_read: bool,
+    checks: &'a [StructuralIntegrityCheck],
+    version_diversity: &'a [VersionDiversitySummary],
+}
+
+#[derive(Serialize)]
+pub struct StructuralIntegrityCheck {
+    check_key: &'static str,
+    category: &'static str,
+    label: &'static str,
+    tables_inspected: Vec<&'static str>,
+    status: &'static str,
+    inspected_count: usize,
+    finding_count: usize,
+    detail: String,
+}
+
+#[derive(Serialize)]
+pub struct VersionDiversitySummary {
+    table_name: &'static str,
+    column_name: &'static str,
+    row_count: usize,
+    distinct_versions_count: usize,
+    versions: Vec<String>,
+}
+
+#[derive(Serialize)]
+pub struct StructuralIntegrityAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    generated_at: String,
+    tables_covered_count: usize,
+    tables_covered: Vec<&'static str>,
+    total_checks: usize,
+    checks_ok: usize,
+    checks_with_findings: usize,
+    checks_not_applicable: usize,
+    total_findings_count: usize,
+    personal_entries_narrative_read: bool,
+    personal_profile_alias_read: bool,
+    checks: Vec<StructuralIntegrityCheck>,
+    version_diversity: Vec<VersionDiversitySummary>,
+    structural_integrity_sha256: String,
     abstention: &'static str,
 }

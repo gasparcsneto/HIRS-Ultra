@@ -1773,6 +1773,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .investigation-plans-filters,
   .digital-sources-filters,
   .personal-entries-filters,
+  .consent-governance-filters,
+  .structural-integrity-filters,
   .provenance-verifier,
   .element-search-row,
   .button {
@@ -1860,5 +1862,52 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .consent-governance-filters input[type="search"] {
   min-height: 44px;
   max-width: 100%;
+  box-sizing: border-box;
+}
+
+.structural-integrity-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.structural-integrity-sha-card {
+  min-width: 0;
+}
+
+.structural-integrity-sha-code,
+.structural-integrity-sha-full {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.structural-integrity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.structural-integrity-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.structural-integrity-filters .button,
+.structural-integrity-filters select,
+.structural-integrity-filters input[type="search"] {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
   box-sizing: border-box;
 }

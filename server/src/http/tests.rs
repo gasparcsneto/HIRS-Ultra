@@ -7903,3 +7903,212 @@ async fn evidence_consolidated_dossier_verify_enforces_consent_detects_tampering
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn evidence_structural_integrity_audit_checks_invariants_findings_privacy_and_revocation() {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    // 1) Pre-consent => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/structural-integrity-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let sentinel_alias = "SENTINELA_HISI_APELIDO_771122";
+    let sentinel_narrative = "SENTINELA_HISI_NARRATIVA_883344";
+
+    // 2) Activate personal consent and populate clean records.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": sentinel_alias, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({"protocol_version": PROTOCOL_VERSION, "accepted": true}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": "55555555-5555-4555-8555-555555555555",
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": sentinel_narrative
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // 3) Clean state GET => 200 OK, zero findings, deterministic SHA-256, zero PII leakage.
+    let (status1, body1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/structural-integrity-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status1, StatusCode::OK);
+    let raw1 = body1.to_string();
+    assert!(!raw1.contains(sentinel_alias));
+    assert!(!raw1.contains(sentinel_narrative));
+    assert_eq!(
+        body1["schema"],
+        "hirs-ultra.evidence.structural-integrity-audit/v1"
+    );
+    assert_eq!(body1["tables_covered_count"], 12);
+    assert_eq!(body1["personal_entries_narrative_read"], false);
+    assert_eq!(body1["personal_profile_alias_read"], false);
+    assert_eq!(body1["checks_with_findings"], 0);
+    assert_eq!(body1["total_findings_count"], 0);
+
+    let sha1 = body1["structural_integrity_sha256"]
+        .as_str()
+        .expect("sha256 string");
+    assert_eq!(sha1.len(), 64);
+
+    let (status2, body2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/structural-integrity-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status2, StatusCode::OK);
+    assert_eq!(body2["structural_integrity_sha256"], sha1);
+
+    let abstention = body1["abstention"].as_str().unwrap();
+    assert!(abstention.contains("Abstenção explícita de inferência conjunta"));
+    assert!(abstention.contains("nunca") || abstention.contains("Nenhum resultado"));
+
+    // 4) Inject synthetic structural anomalies directly via SQLCipher to verify detection:
+    //    (a) orphan evidence_link with unknown ontology node_id and missing source_id
+    //    (b) research_session with inverted closed_at < created_at
+    //    (c) personal_entry timestamped before earliest consent event
+    {
+        let conn = open_keyed_connection(
+            &data_dir.join("hirs.sqlite3"),
+            &key(),
+            rusqlite::OpenFlags::default(),
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO evidence_links(id, profile_id, node_id, node_version, method, source_id, direction, linked_at, consent_version, consent_accepted_at)
+             VALUES ('66666666-6666-4666-8666-666666666666', 1, 'no_inexistente_hisi', 99, 'caderno', 'fonte-inexistente-hisi', 'relacionada', '2026-06-01T12:00:00.000Z', '1.0.0', '2026-06-01T12:00:00.000Z')",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO research_sessions(id, profile_id, kind, title, status, created_at, closed_at)
+             VALUES ('77777777-7777-4777-8777-777777777777', 1, 'observacao', 'Sessao invertida sintetica', 'encerrada', '2026-06-02T12:00:00.000Z', '2026-06-01T12:00:00.000Z')",
+            [],
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO personal_entries(id, profile_id, activity_id, activity_version, consent_version, consent_accepted_at, narrative, recorded_at)
+             VALUES ('88888888-8888-4888-8888-888888888888', 1, 'diario', '1.0.0', '1.0.0', '2026-06-01T12:00:00.000Z', 'Texto sintetico pre-consentimento', '2020-01-01T00:00:00.000Z')",
+            [],
+        )
+        .unwrap();
+    }
+
+    let (status3, body3) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/structural-integrity-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status3, StatusCode::OK);
+    let raw3 = body3.to_string();
+    assert!(!raw3.contains(sentinel_alias));
+    assert!(!raw3.contains(sentinel_narrative));
+    assert!(!raw3.contains("Texto sintetico pre-consentimento"));
+
+    let sha3 = body3["structural_integrity_sha256"].as_str().unwrap();
+    assert_ne!(sha3, sha1);
+    assert!(body3["checks_with_findings"].as_u64().unwrap() >= 4);
+    assert!(body3["total_findings_count"].as_u64().unwrap() >= 4);
+
+    let checks = body3["checks"].as_array().unwrap();
+    let find_check = |key: &str| {
+        checks
+            .iter()
+            .find(|c| c["check_key"] == key)
+            .unwrap_or_else(|| panic!("missing check {key}"))
+    };
+    assert_eq!(
+        find_check("ref_evidence_links_targets")["status"],
+        "finding"
+    );
+    assert_eq!(find_check("ref_evidence_links_targets")["finding_count"], 1);
+    assert_eq!(
+        find_check("ref_evidence_links_ontology_nodes")["status"],
+        "finding"
+    );
+    assert_eq!(
+        find_check("ref_evidence_links_ontology_nodes")["finding_count"],
+        1
+    );
+    assert_eq!(find_check("temp_inverted_timestamps")["status"], "finding");
+    assert_eq!(find_check("temp_inverted_timestamps")["finding_count"], 1);
+    assert_eq!(
+        find_check("temp_observations_before_earliest_consent")["status"],
+        "finding"
+    );
+    assert!(
+        find_check("temp_observations_before_earliest_consent")["finding_count"]
+            .as_u64()
+            .unwrap()
+            >= 1
+    );
+    assert_eq!(
+        find_check("priv_no_narrative_or_alias_queried")["status"],
+        "ok"
+    );
+
+    // 5) Post-revocation => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/structural-integrity-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}
