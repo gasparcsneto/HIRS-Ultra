@@ -6219,6 +6219,64 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await section.getByRole('button', { name: 'Abrir seção Registros pessoais e versões de atividade', exact: true }).click()
   await expect(page.locator('#registros-pessoais')).toBeVisible()
 
+  // Bloco 2: filtros, busca por metadados e restauração unificada
+  await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
+  await expect(section).toBeVisible()
+  const statusFilter = section.getByLabel('Situação dos domínios consolidados', { exact: true })
+  const linksFilter = section.getByLabel('Vínculos no dossiê consolidado', { exact: true })
+  const searchInput = section.getByLabel('Buscar no dossiê consolidado', { exact: true })
+  const resetBtn = section.getByRole('button', { name: 'Restaurar recorte do dossiê consolidado', exact: true })
+  const sliceSummary = section.getByText(/Exibindo \d+ de 10 domínios/)
+  await expect(sliceSummary).toContainText('Exibindo 10 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
+
+  const populated = dossier1.domains.filter((domain: { has_records: boolean }) => domain.has_records).length
+  const empty = dossier1.domains.filter((domain: { has_records: boolean }) => !domain.has_records).length
+  await statusFilter.selectOption('povoados')
+  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 10 domínios`)
+  await statusFilter.selectOption('vazios')
+  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 10 domínios`)
+  await statusFilter.selectOption('todos')
+
+  const withLinks = dossier1.domains.filter((domain: { evidence_link_count: number }) => domain.evidence_link_count > 0).length
+  await linksFilter.selectOption('com_vinculos')
+  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 10 domínios`)
+  await linksFilter.selectOption('todos')
+
+  await searchInput.fill('HIPN')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 10 domínios')
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('HIPN')
+  await searchInput.fill('personal_entries')
+  await expect(section.locator('.consolidated-dossier-hygiene-grid')).toContainText('personal_entries')
+  await expect(sliceSummary).not.toContainText('Exibindo 0 de 12 tabelas')
+
+  await searchInput.fill(narrativeSentinel)
+  await expect(sliceSummary).toContainText('Exibindo 0 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
+  await searchInput.fill(aliasSentinel)
+  await expect(sliceSummary).toContainText('Exibindo 0 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
+
+  await statusFilter.selectOption('povoados')
+  await linksFilter.selectOption('com_vinculos')
+  await searchInput.fill('HIPN')
+  await resetBtn.click()
+  await expect(statusFilter).toHaveValue('todos')
+  await expect(linksFilter).toHaveValue('todos')
+  await expect(searchInput).toHaveValue('')
+  await expect(sliceSummary).toContainText('Exibindo 10 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
+
+  // Atalho contextual em #painel -> #analise?secao=dossie-consolidado
+  await page.evaluate(() => { window.location.hash = '#painel' })
+  await expect(page.getByRole('heading', { level: 1, name: 'Minha investigação' })).toBeVisible()
+  const panelShortcut = page.getByRole('link', { name: 'Abrir dossiê consolidado', exact: true })
+  await expect(panelShortcut).toBeVisible()
+  await panelShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=dossie-consolidado$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+
   // Exportação JSON e CSV do dossiê consolidado
   const [jsonDownload] = await Promise.all([
     page.waitForEvent('download'),

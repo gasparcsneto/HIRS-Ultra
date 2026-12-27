@@ -100,6 +100,13 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
       <p>Planeje atividades autorizadas e acompanhe os registros do seu laboratório.</p>
     </div>
     {error && <p className="alert" role="alert">{error}</p>}
+    {snapshot && (
+      <p className="analysis-shortcut">
+        <a className="text-link" href={analysisHref({ secao: 'dossie-consolidado' })}>
+          Abrir dossiê consolidado
+        </a>
+      </p>
+    )}
     {snapshot === undefined && !error && <p role="status">Carregando a investigação…</p>}
     {snapshot === null && <section className="card panel">
       <h2>Começar pelo cadastro local</h2>

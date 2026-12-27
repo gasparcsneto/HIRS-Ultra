@@ -34,6 +34,18 @@ O dossiê consolida exclusivamente metadados estruturais, contagens exatas nas *
 - **Exportações reprodutíveis**: botões `Exportar dossiê consolidado (JSON)` e `Exportar dossiê consolidado (CSV)`.
 - **Responsividade**: layout sem estouro horizontal em viewport `320px`.
 
+## Escopo do Bloco 2
+
+O Bloco 2 amplia o recorte descritivo da seção `#dossie-consolidado` com filtros interativos, busca restrita a metadados, restauração unificada e um atalho contextual a partir de `#painel` (`web/src/participant-dashboard.tsx`). Nenhum filtro lê `personal_entries.narrative`, `personal_profile.alias` ou texto livre.
+
+- `#consolidated-dossier-status-filter` (rótulo acessível `Situação dos domínios consolidados`): `todos` (`Todos os domínios`), `povoados` (`Com registros`), `vazios` (`Sem registros`) e `com_revogacoes` (`Com revogações ou inativos`).
+- `#consolidated-dossier-links-filter` (rótulo acessível `Vínculos no dossiê consolidado`): `todos` (`Todos os vínculos`), `com_vinculos` (`Com vínculos de evidência`) e `sem_vinculos` (`Sem vínculos de evidência`).
+- `#consolidated-dossier-search` (rótulo acessível `Buscar no dossiê consolidado`): busca textual somente em metadados (`phase_code`, `domain_key`, `label`, `section_anchor`, `tables` e `table_name`). Aplica-se ao manifesto de domínios, ao gráfico SVG e ao inventário das 12 tabelas.
+- Resumo do recorte: `Exibindo X de 10 domínios · Exibindo Y de 12 tabelas`.
+- Botão unificado `Restaurar recorte do dossiê consolidado`: restaura os três controles aos valores padrão.
+- As exportações `Exportar dossiê consolidado (JSON)` e `Exportar dossiê consolidado (CSV)` refletem o recorte filtrado e preservam o `master_sha256` determinístico devolvido pelo servidor.
+- Atalho contextual em `#painel`: link `Abrir dossiê consolidado` para `#analise?secao=dossie-consolidado`, exibido quando há consentimento ativo.
+
 ## Comandos de Verificação
 
 ```bash

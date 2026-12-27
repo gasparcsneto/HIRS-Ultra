@@ -40,6 +40,60 @@ const INVESTIGATION_PLANS_ABSTENTION_NOTE =
 type DigitalSourceStatusFilter = 'todos' | 'ativa' | 'indisponivel' | 'revogada'
 type DigitalSourceChannelFilter = 'todos' | 'arquivo_csv' | 'arquivo_json' | 'arquivo_txt' | 'texto_colado'
 
+type ConsolidatedStatusFilter = 'todos' | 'povoados' | 'vazios' | 'com_revogacoes'
+type ConsolidatedLinksFilter = 'todos' | 'com_vinculos' | 'sem_vinculos'
+
+function normalizeConsolidatedQuery(value: string) {
+  return value.trim().toLocaleLowerCase('pt-BR')
+}
+
+function consolidatedDomainMatchesQuery(domain: ConsolidatedDossier['domains'][number], query: string) {
+  if (query === '') return true
+  const haystack = [domain.phase_code, domain.domain_key, domain.label, domain.section_anchor, ...domain.tables]
+    .join(' ')
+    .toLocaleLowerCase('pt-BR')
+  return haystack.includes(query)
+}
+
+function filterConsolidatedDomains(
+  dossier: ConsolidatedDossier,
+  status: ConsolidatedStatusFilter,
+  links: ConsolidatedLinksFilter,
+  query: string,
+) {
+  return dossier.domains.filter((domain) => {
+    if (status === 'povoados' && !domain.has_records) return false
+    if (status === 'vazios' && domain.has_records) return false
+    if (status === 'com_revogacoes' && domain.revoked_or_inactive_count <= 0) return false
+    if (links === 'com_vinculos' && domain.evidence_link_count <= 0) return false
+    if (links === 'sem_vinculos' && domain.evidence_link_count > 0) return false
+    return consolidatedDomainMatchesQuery(domain, query)
+  })
+}
+
+function filterConsolidatedTables(
+  dossier: ConsolidatedDossier,
+  status: ConsolidatedStatusFilter,
+  links: ConsolidatedLinksFilter,
+  query: string,
+) {
+  const domainsMatchingQuery = dossier.domains.filter((domain) => consolidatedDomainMatchesQuery(domain, query))
+  return dossier.table_counts.filter((table) => {
+    const listedBy = dossier.domains.filter((domain) => domain.tables.includes(table.table_name))
+    if (query !== '') {
+      const nameMatch = table.table_name.toLocaleLowerCase('pt-BR').includes(query)
+      const domainMatch = domainsMatchingQuery.some((domain) => domain.tables.includes(table.table_name))
+      if (!nameMatch && !domainMatch) return false
+    }
+    if (status === 'povoados' && table.row_count <= 0) return false
+    if (status === 'vazios' && table.row_count > 0) return false
+    if (status === 'com_revogacoes' && !listedBy.some((domain) => domain.revoked_or_inactive_count > 0)) return false
+    if (links === 'com_vinculos' && !listedBy.some((domain) => domain.evidence_link_count > 0) && !(table.table_name === 'evidence_links' && table.row_count > 0)) return false
+    if (links === 'sem_vinculos' && (listedBy.some((domain) => domain.evidence_link_count > 0) || (table.table_name === 'evidence_links' && table.row_count > 0))) return false
+    return true
+  })
+}
+
 const DIGITAL_SOURCES_ABSTENTION_NOTE =
   'Auditoria estritamente descritiva de fontes digitais, proveniência de extratores, versões de consentimento e revogação: computa 0 inferências de personalidade, 0 inferências de sentimento ou afeto, 0 escores lexicais ou psicométricos, 0 rankings e nunca expõe texto bruto ou conteúdo privado.'
 
@@ -555,6 +609,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [personalEntriesAudit, setPersonalEntriesAudit] = useState<PersonalEntriesAudit>()
   const [consolidatedDossier, setConsolidatedDossier] = useState<ConsolidatedDossier>()
   const [consolidatedDossierExportStatus, setConsolidatedDossierExportStatus] = useState('')
+  const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
+  const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
+  const [consolidatedDossierQuery, setConsolidatedDossierQuery] = useState('')
   const [personalEntryAlignmentFilter, setPersonalEntryAlignmentFilter] = useState<PersonalEntryAlignmentFilter>('todos')
   const [personalEntryActivityFilter, setPersonalEntryActivityFilter] = useState<string>('todos')
   const [personalEntryDateFrom, setPersonalEntryDateFrom] = useState<string>('')
@@ -2250,8 +2307,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       empty_domains: consolidatedDossier.empty_domains,
       total_table_rows: consolidatedDossier.total_table_rows,
       integrity_hygiene: consolidatedDossier.integrity_hygiene,
-      table_counts: consolidatedDossier.table_counts,
-      domains: consolidatedDossier.domains,
+      active_filters: {
+        status: consolidatedStatusFilter,
+        links: consolidatedLinksFilter,
+        query: consolidatedDossierQuery.trim(),
+      },
+      displayed_domains: filterConsolidatedDomains(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizeConsolidatedQuery(consolidatedDossierQuery)).length,
+      displayed_tables: filterConsolidatedTables(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizeConsolidatedQuery(consolidatedDossierQuery)).length,
+      table_counts: filterConsolidatedTables(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizeConsolidatedQuery(consolidatedDossierQuery)),
+      domains: filterConsolidatedDomains(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizeConsolidatedQuery(consolidatedDossierQuery)),
     }
     triggerDownload(
       `hirs-dossie-consolidado-${stamp}.json`,
@@ -2272,10 +2336,15 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       `# total_table_rows: ${consolidatedDossier.total_table_rows}`,
       `# personal_entries_narrative_exposed: ${consolidatedDossier.integrity_hygiene.personal_entries_narrative_exposed}`,
       `# personal_profile_alias_exposed: ${consolidatedDossier.integrity_hygiene.personal_profile_alias_exposed}`,
+      `# status_filter: ${consolidatedStatusFilter}`,
+      `# links_filter: ${consolidatedLinksFilter}`,
+      `# search_query: ${consolidatedDossierQuery.trim()}`,
       'domain_key,phase_code,label,section_anchor,tables,record_count,evidence_link_count,revoked_or_inactive_count,earliest_recorded_at,latest_recorded_at,has_records,redacted_fields,domain_sha256',
     ]
     const esc = (val: string) => `"${val.replace(/"/g, '""')}"`
-    for (const domain of consolidatedDossier.domains) {
+    const exportedDomains = filterConsolidatedDomains(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizeConsolidatedQuery(consolidatedDossierQuery))
+    const exportedTables = filterConsolidatedTables(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizeConsolidatedQuery(consolidatedDossierQuery))
+    for (const domain of exportedDomains) {
       linesOut.push([
         esc(domain.domain_key),
         esc(domain.phase_code),
@@ -2291,6 +2360,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         esc(domain.redacted_fields.join(';')),
         esc(domain.domain_sha256),
       ].join(','))
+    }
+    linesOut.push('')
+    linesOut.push('table_name,row_count')
+    for (const table of exportedTables) {
+      linesOut.push([esc(table.table_name), String(table.row_count)].join(','))
     }
     triggerDownload(
       `hirs-dossie-consolidado-${stamp}.csv`,
@@ -6296,9 +6370,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           })()}
 
           {consolidatedDossier && (() => {
-            const maxDomainCount = Math.max(1, ...consolidatedDossier.domains.map((d) => d.record_count))
+            const normalizedConsolidatedQuery = normalizeConsolidatedQuery(consolidatedDossierQuery)
+            const visibleDomains = filterConsolidatedDomains(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizedConsolidatedQuery)
+            const visibleTables = filterConsolidatedTables(consolidatedDossier, consolidatedStatusFilter, consolidatedLinksFilter, normalizedConsolidatedQuery)
+            const maxDomainCount = Math.max(1, ...visibleDomains.map((d) => d.record_count))
             const chartRowHeight = 32
-            const chartHeight = consolidatedDossier.domains.length * chartRowHeight + 20
+            const chartHeight = Math.max(1, visibleDomains.length) * chartRowHeight + 20
             return (
               <section id="dossie-consolidado" className="section-card" tabIndex={-1} aria-labelledby="consolidated-dossier-title">
                 <div className="section-header-row">
@@ -6338,6 +6415,60 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   </div>
                 </div>
 
+                <div className="consolidated-dossier-filters" role="group" aria-label="Recorte descritivo do dossiê consolidado">
+                  <div>
+                    <label htmlFor="consolidated-dossier-status-filter" className="muted small">Situação dos domínios consolidados</label>
+                    <select
+                      id="consolidated-dossier-status-filter"
+                      value={consolidatedStatusFilter}
+                      onChange={(e) => setConsolidatedStatusFilter(e.target.value as ConsolidatedStatusFilter)}
+                    >
+                      <option value="todos">Todos os domínios</option>
+                      <option value="povoados">Com registros</option>
+                      <option value="vazios">Sem registros</option>
+                      <option value="com_revogacoes">Com revogações ou inativos</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="consolidated-dossier-links-filter" className="muted small">Vínculos no dossiê consolidado</label>
+                    <select
+                      id="consolidated-dossier-links-filter"
+                      value={consolidatedLinksFilter}
+                      onChange={(e) => setConsolidatedLinksFilter(e.target.value as ConsolidatedLinksFilter)}
+                    >
+                      <option value="todos">Todos os vínculos</option>
+                      <option value="com_vinculos">Com vínculos de evidência</option>
+                      <option value="sem_vinculos">Sem vínculos de evidência</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label htmlFor="consolidated-dossier-search" className="muted small">Buscar no dossiê consolidado</label>
+                    <input
+                      id="consolidated-dossier-search"
+                      type="search"
+                      placeholder="Ex.: fase, domínio, rótulo ou tabela"
+                      value={consolidatedDossierQuery}
+                      onChange={(e) => setConsolidatedDossierQuery(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={() => {
+                        setConsolidatedStatusFilter('todos')
+                        setConsolidatedLinksFilter('todos')
+                        setConsolidatedDossierQuery('')
+                      }}
+                    >
+                      Restaurar recorte do dossiê consolidado
+                    </button>
+                  </div>
+                </div>
+                <p className="muted small" role="status">
+                  Exibindo {visibleDomains.length} de {consolidatedDossier.domains.length} domínios · Exibindo {visibleTables.length} de {consolidatedDossier.table_counts.length} tabelas{normalizedConsolidatedQuery !== '' ? ` para a busca “${consolidatedDossierQuery.trim()}”` : ''} (somente metadados; zero narrativas e zero apelido).
+                </p>
+
                 <div className="chart-card consolidated-dossier-chart-card">
                   <h3>Contagem descritiva de registros por domínio de auditoria</h3>
                   <p className="muted small">
@@ -6349,7 +6480,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                     role="img"
                     aria-label="Gráfico descritivo de barras horizontais mostrando a contagem exata de registros por domínio de auditoria"
                   >
-                    {consolidatedDossier.domains.map((domain, idx) => {
+                    {visibleDomains.map((domain, idx) => {
                       const y = 10 + idx * chartRowHeight
                       const barMaxWidth = 340
                       const barWidth = domain.record_count === 0 ? 2 : Math.max(8, Math.round((domain.record_count / maxDomainCount) * barMaxWidth))
@@ -6386,6 +6517,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       )
                     })}
                   </svg>
+                  {visibleDomains.length === 0 && (
+                    <p className="muted small">Nenhum domínio corresponde ao recorte atual.</p>
+                  )}
                 </div>
 
                 <h3>Manifesto por domínio de auditoria</h3>
@@ -6404,7 +6538,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                       </tr>
                     </thead>
                     <tbody>
-                      {consolidatedDossier.domains.map((domain) => (
+                      {visibleDomains.map((domain) => (
                         <tr key={domain.domain_key}>
                           <td><code>{domain.phase_code}</code></td>
                           <td>
@@ -6454,7 +6588,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                           </tr>
                         </thead>
                         <tbody>
-                          {consolidatedDossier.table_counts.map((tc) => (
+                          {visibleTables.map((tc) => (
                             <tr key={tc.table_name}>
                               <td><code>{tc.table_name}</code></td>
                               <td>{tc.row_count}</td>

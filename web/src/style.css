@@ -1514,6 +1514,30 @@ dd { margin: 0; overflow-wrap: anywhere; }
   margin-bottom: 16px;
 }
 
+.consolidated-dossier-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.consolidated-dossier-filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.consolidated-dossier-filters .button,
+.consolidated-dossier-filters select,
+.consolidated-dossier-filters input[type="search"] {
+  min-height: 44px;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
 .consolidated-dossier-kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
