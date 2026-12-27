@@ -5576,6 +5576,7 @@ test('HIDS: auditoria de fontes digitais, proveniência de extratores e revogaç
 
   await page.goto('/#atlas')
   await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  await page.waitForLoadState('networkidle')
   const origin = new URL(page.url()).origin
   const post = (url: string, data: unknown) =>
     page.request.post(url, { data, headers: { Origin: origin } })
@@ -5657,6 +5658,7 @@ test('HIDS: auditoria de fontes digitais, proveniência de extratores e revogaç
 
   // Navega via /#atlas -> /?hids=1#analise?secao=fontes-digitais
   await page.goto('/#atlas')
+  await page.waitForLoadState('networkidle')
   await page.goto('/?hids=1#analise?secao=fontes-digitais')
 
   const section = page.locator('#fontes-digitais')
@@ -5685,6 +5687,100 @@ test('HIDS: auditoria de fontes digitais, proveniência de extratores e revogaç
 
   await resetBtn.click()
   await expect(resetBtn).toBeDisabled()
+  await expect(inventoryCounter).toContainText(`Exibindo ${totalCount} de ${totalCount}`)
+
+  // Bloco 2: filtros por versão de extrator e contexto (ordem alfabética) + busca textual
+  type HidsInventoryItem = {
+    id: string
+    status: string
+    channel: string
+    context: string | null
+    theme: string | null
+    extractor_version: string
+    consent_version: string
+    linked_targets: string[]
+  }
+  const hidsInventory = auditJson.inventory as HidsInventoryItem[]
+  const extractorSelect = section.locator('#digital-sources-extractor-filter')
+  const contextSelect = section.locator('#digital-sources-context-filter')
+  const searchInput = section.locator('#digital-sources-search')
+  await expect(section.getByLabel('Versão de extrator das fontes digitais')).toBeVisible()
+  await expect(section.getByLabel('Âmbito contextual das fontes digitais')).toBeVisible()
+  await expect(section.getByLabel('Buscar no recorte de fontes digitais')).toBeVisible()
+
+  const optionValues = async (select: typeof extractorSelect) =>
+    (await select.locator('option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))).slice(1)
+  const sortedByLabel = (rows: Array<{ code: string; label: string }>) =>
+    [...rows].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.code.localeCompare(b.code, 'pt-BR')).map((row) => row.code)
+  expect(await optionValues(extractorSelect)).toEqual(sortedByLabel(auditJson.by_extractor_version))
+  expect(await optionValues(contextSelect)).toEqual(sortedByLabel(auditJson.by_context))
+
+  const extractorCode = hidsInventory.find((item) => item.id === activeId)!.extractor_version
+  const extractorExpected = hidsInventory.filter((item) => item.extractor_version === extractorCode).length
+  await extractorSelect.selectOption(extractorCode)
+  await expect(resetBtn).toBeEnabled()
+  await expect(inventoryCounter).toContainText(`Exibindo ${extractorExpected} de ${totalCount}`)
+  await resetBtn.click()
+  await expect(extractorSelect).toHaveValue('todos')
+
+  const contextExpected = hidsInventory.filter((item) => (item.context ?? 'sem_contexto') === 'estudo').length
+  expect(contextExpected).toBeGreaterThanOrEqual(1)
+  await contextSelect.selectOption('estudo')
+  await expect(resetBtn).toBeEnabled()
+  await expect(inventoryCounter).toContainText(`Exibindo ${contextExpected} de ${totalCount}`)
+
+  // Busca textual sem distinção de maiúsculas/minúsculas por identificador e por vínculo
+  const idExpected = hidsInventory.filter((item) =>
+    [item.id, item.channel, item.context ?? 'sem_contexto', item.theme ?? 'sem_tema', item.extractor_version, item.consent_version, item.status, ...item.linked_targets]
+      .join(' ').toLowerCase().includes(activeId.toLowerCase()),
+  ).length
+  await searchInput.fill(activeId.toUpperCase())
+  await expect(inventoryCounter).toContainText(`Exibindo ${idExpected} de ${totalCount}`)
+  await expect(inventoryCounter).toContainText(`para a busca`)
+
+  await searchInput.fill('RDOC-INIBICAO-RESPOSTA')
+  const linkExpected = hidsInventory.filter((item) =>
+    [item.id, item.channel, item.context ?? 'sem_contexto', item.theme ?? 'sem_tema', item.extractor_version, item.consent_version, item.status, ...item.linked_targets]
+      .join(' ').toLowerCase().includes('rdoc-inibicao-resposta'),
+  ).length
+  expect(linkExpected).toBeGreaterThanOrEqual(1)
+  await expect(inventoryCounter).toContainText(`Exibindo ${linkExpected} de ${totalCount}`)
+
+  // A busca nunca alcança texto bruto
+  await searchInput.fill(privateSentinel)
+  await expect(inventoryCounter).toContainText(`Exibindo 0 de ${totalCount}`)
+
+  // Restauração unificada de todos os filtros HIDS em um clique
+  await statusSelect.selectOption('ativa')
+  await channelSelect.selectOption('texto_colado')
+  await extractorSelect.selectOption(extractorCode)
+  await contextSelect.selectOption('estudo')
+  await searchInput.fill('estudo')
+  await section.locator('#digital-sources-date-from').fill('2000-01-01')
+  await section.locator('#digital-sources-date-to').fill('2099-12-31')
+  await expect(resetBtn).toBeEnabled()
+  await resetBtn.click()
+  await expect(resetBtn).toBeDisabled()
+  await expect(statusSelect).toHaveValue('todos')
+  await expect(channelSelect).toHaveValue('todos')
+  await expect(extractorSelect).toHaveValue('todos')
+  await expect(contextSelect).toHaveValue('todos')
+  await expect(searchInput).toHaveValue('')
+  await expect(section.locator('#digital-sources-date-from')).toHaveValue('')
+  await expect(section.locator('#digital-sources-date-to')).toHaveValue('')
+  await expect(inventoryCounter).toContainText(`Exibindo ${totalCount} de ${totalCount}`)
+  await expect(inventoryCounter).not.toContainText('para a busca')
+
+  // Atalho contextual em #dados-digitais -> #analise?secao=fontes-digitais
+  // Navegação apenas por hash (sem recarregar o documento) até #dados-digitais
+  await page.evaluate(() => { window.location.hash = '#dados-digitais' })
+  await expect(page.getByRole('heading', { level: 1, name: 'Observações digitais' })).toBeVisible()
+  const digitalShortcut = page.getByRole('link', { name: 'Abrir auditoria de fontes digitais na Análise' })
+  await expect(digitalShortcut).toBeVisible()
+  await digitalShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=fontes-digitais$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
   await expect(inventoryCounter).toContainText(`Exibindo ${totalCount} de ${totalCount}`)
 
   // Downloads JSON e CSV reproduzíveis (sem texto bruto)

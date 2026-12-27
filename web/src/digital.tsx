@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import fieldCatalogue from '../../catalog/dpe-indicator-fields.json'
 import { api, send, type Foundation } from './api'
-import { atlasHref } from './evidence-integration'
+import { analysisHref, atlasHref } from './evidence-integration'
 
 type Channel = 'arquivo_txt' | 'arquivo_json' | 'arquivo_csv' | 'texto_colado'
 type Observation = {
@@ -140,6 +140,11 @@ export function DigitalSources({ protocol }: { protocol: Foundation['digital_con
       <h1>Observações digitais</h1>
       <p>Importe voluntariamente um texto para observar contagens, contexto declarado e histórico local.</p>
     </div>
+    <p className="analysis-shortcut">
+      <a className="text-link" href={analysisHref({ secao: 'fontes-digitais' })}>
+        Abrir auditoria de fontes digitais na Análise
+      </a>
+    </p>
     {error && <div className="alert" role="alert">{error}</div>}
     <form className="card panel" onSubmit={submit} onChange={(event) => {
       setRetryId(undefined)

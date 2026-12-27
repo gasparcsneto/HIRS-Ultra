@@ -532,6 +532,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [digitalSourceChannelFilter, setDigitalSourceChannelFilter] = useState<DigitalSourceChannelFilter>('todos')
   const [digitalSourceDateFrom, setDigitalSourceDateFrom] = useState<string>('')
   const [digitalSourceDateTo, setDigitalSourceDateTo] = useState<string>('')
+  const [digitalSourceExtractorFilter, setDigitalSourceExtractorFilter] = useState<string>('todos')
+  const [digitalSourceContextFilter, setDigitalSourceContextFilter] = useState<string>('todos')
+  const [digitalSourcesQuery, setDigitalSourcesQuery] = useState<string>('')
   const [digitalSourcesExportStatus, setDigitalSourcesExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
@@ -5294,15 +5297,45 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
 
           {digitalSourcesAudit && (() => {
+            const sortDigitalSourcesBreakdown = (rows: DigitalSourcesAudit['by_context']) =>
+              [...rows].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.code.localeCompare(b.code, 'pt-BR'))
+            const digitalSourceExtractorOptions = sortDigitalSourcesBreakdown(digitalSourcesAudit.by_extractor_version)
+            const digitalSourceContextOptions = sortDigitalSourcesBreakdown(digitalSourcesAudit.by_context)
+            const normalizedDigitalSourcesQuery = digitalSourcesQuery.trim().toLocaleLowerCase('pt-BR')
+            const matchesDigitalSourcesQuery = (item: DigitalSourcesAudit['inventory'][number]) => {
+              if (normalizedDigitalSourcesQuery === '') return true
+              const haystack = [
+                item.id,
+                item.channel,
+                digitalSourceChannelLabels[item.channel] ?? '',
+                item.context ?? 'sem_contexto',
+                item.context ? (digitalSourceContextLabels[item.context] ?? '') : digitalSourceContextLabels.sem_contexto,
+                item.theme ?? 'sem_tema',
+                item.theme ? (digitalSourceThemeLabels[item.theme] ?? '') : digitalSourceThemeLabels.sem_tema,
+                item.extractor_version,
+                item.consent_version,
+                item.status,
+                digitalSourceStatusLabels[item.status] ?? '',
+                ...item.linked_targets,
+              ].join(' ').toLocaleLowerCase('pt-BR')
+              return haystack.includes(normalizedDigitalSourcesQuery)
+            }
+
             const hasDigitalSourcesFilter =
               digitalSourceStatusFilter !== 'todos'
               || digitalSourceChannelFilter !== 'todos'
+              || digitalSourceExtractorFilter !== 'todos'
+              || digitalSourceContextFilter !== 'todos'
+              || normalizedDigitalSourcesQuery !== ''
               || digitalSourceDateFrom !== ''
               || digitalSourceDateTo !== ''
 
             const filteredDigitalSources = digitalSourcesAudit.inventory.filter((item) => {
               if (digitalSourceStatusFilter !== 'todos' && item.status !== digitalSourceStatusFilter) return false
               if (digitalSourceChannelFilter !== 'todos' && item.channel !== digitalSourceChannelFilter) return false
+              if (digitalSourceExtractorFilter !== 'todos' && item.extractor_version !== digitalSourceExtractorFilter) return false
+              if (digitalSourceContextFilter !== 'todos' && (item.context ?? 'sem_contexto') !== digitalSourceContextFilter) return false
+              if (!matchesDigitalSourcesQuery(item)) return false
               const itemDate = item.recorded_at.slice(0, 10)
               if (digitalSourceDateFrom !== '' && itemDate < digitalSourceDateFrom) return false
               if (digitalSourceDateTo !== '' && itemDate > digitalSourceDateTo) return false
@@ -5525,6 +5558,46 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   </div>
 
                   <div>
+                    <label htmlFor="digital-sources-extractor-filter" className="muted small">Versão de extrator das fontes digitais</label>
+                    <select
+                      id="digital-sources-extractor-filter"
+                      value={digitalSourceExtractorFilter}
+                      onChange={(e) => setDigitalSourceExtractorFilter(e.target.value)}
+                    >
+                      <option value="todos">Todas as versões de extrator</option>
+                      {digitalSourceExtractorOptions.map((row) => (
+                        <option key={row.code} value={row.code}>{row.label} ({row.count})</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="digital-sources-context-filter" className="muted small">Âmbito contextual das fontes digitais</label>
+                    <select
+                      id="digital-sources-context-filter"
+                      value={digitalSourceContextFilter}
+                      onChange={(e) => setDigitalSourceContextFilter(e.target.value)}
+                    >
+                      <option value="todos">Todos os contextos declarados</option>
+                      {digitalSourceContextOptions.map((row) => (
+                        <option key={row.code} value={row.code}>{row.label} ({row.count})</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="digital-sources-search" className="muted small">Buscar no recorte de fontes digitais</label>
+                    <input
+                      id="digital-sources-search"
+                      data-testid="digital-sources-search"
+                      type="search"
+                      placeholder="Ex.: identificador, canal, contexto, tema, extrator, consentimento, estado ou vínculo"
+                      value={digitalSourcesQuery}
+                      onChange={(e) => setDigitalSourcesQuery(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
                     <label htmlFor="digital-sources-date-from" className="muted small">Registro digital a partir de</label>
                     <input
                       id="digital-sources-date-from"
@@ -5551,6 +5624,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                     onClick={() => {
                       setDigitalSourceStatusFilter('todos')
                       setDigitalSourceChannelFilter('todos')
+                      setDigitalSourceExtractorFilter('todos')
+                      setDigitalSourceContextFilter('todos')
+                      setDigitalSourcesQuery('')
                       setDigitalSourceDateFrom('')
                       setDigitalSourceDateTo('')
                     }}
@@ -5561,7 +5637,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <h3>Inventário factual de fontes digitais</h3>
                 <p className="muted small" role="status" aria-live="polite" data-testid="digital-sources-inventory-count">
-                  Exibindo {filteredDigitalSources.length} de {digitalSourcesAudit.inventory.length} fonte(s) digital(is) registrada(s).
+                  Exibindo {filteredDigitalSources.length} de {digitalSourcesAudit.inventory.length} fonte(s) digital(is) registrada(s){normalizedDigitalSourcesQuery !== '' ? ` para a busca “${digitalSourcesQuery.trim()}”` : ''}.
                 </p>
                 {filteredDigitalSources.length === 0 ? (
                   <p className="muted">Nenhuma fonte digital corresponde ao recorte selecionado.</p>

@@ -29,6 +29,18 @@ A fase **HIDS** entrega uma auditoria estritamente descritiva das fontes digitai
 - Tabelas de detalhamento (canal/estado, contexto/tema, extrator/consentimento) e inventário factual.
 - Exportação cliente-side em JSON (`hirs-ultra.analysis.digital-sources-audit/v1`) e CSV (`hirs-auditoria-fontes-digitais-*.json` / `.csv`) com cabeçalhos de proveniência e guardrails zerados.
 
+## Escopo do Bloco 2
+
+O Bloco 2 amplia o recorte descritivo da seção `#fontes-digitais` com filtros interativos adicionais e adiciona um atalho contextual a partir de `#dados-digitais` (`web/src/digital.tsx`). Todos os recortes permanecem estritamente descritivos, em ordem alfabética e sem exposição de texto bruto.
+
+- `#digital-sources-extractor-filter` (rótulo acessível `Versão de extrator das fontes digitais`): seletor preenchido a partir de `by_extractor_version`, em ordem alfabética por rótulo e código, com a opção inicial `Todas as versões de extrator`.
+- `#digital-sources-context-filter` (rótulo acessível `Âmbito contextual das fontes digitais`): seletor preenchido a partir de `by_context`, em ordem alfabética por rótulo e código, com a opção inicial `Todos os contextos declarados`; fontes sem contexto declarado correspondem ao código `sem_contexto`.
+- `#digital-sources-search` (rótulo acessível `Buscar no recorte de fontes digitais`): busca textual sem distinção de maiúsculas/minúsculas sobre identificador, canal, contexto, tema, versão de extrator, versão de consentimento, estado e vínculos (`linked_targets`), usando apenas metadados estruturados (nunca texto bruto).
+- Os filtros combinam-se com os do Bloco 1 (estado, canal e intervalo de datas) e o contador `digital-sources-inventory-count` reflete o recorte resultante, indicando o termo quando há busca ativa.
+- O botão unificado `Restaurar recorte de fontes digitais` restaura em um único clique todos os filtros HIDS (estado, canal, versão de extrator, contexto, busca, data inicial e data final) e volta a exibir o inventário completo.
+- Atalho contextual em `#dados-digitais`: link `Abrir auditoria de fontes digitais na Análise` que navega para `#analise?secao=fontes-digitais`, rolando até a seção `#fontes-digitais` e aplicando foco nela.
+- Todos os rótulos acessíveis de comboboxes, campos e botões da seção permanecem distintos de `Método` e de `Limpar filtros`.
+
 ## Comandos de verificação sintética reproduzível
 
 ```bash
