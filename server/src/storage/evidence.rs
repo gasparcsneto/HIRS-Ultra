@@ -4335,7 +4335,8 @@ impl Store {
                             evidence_link_count: usize,
                             revoked_or_inactive_count: usize,
                             bounds: (Option<String>, Option<String>),
-                            mut redacted_fields: Vec<&'static str>|
+                            mut redacted_fields: Vec<&'static str>,
+                            source_audit_sha256: Option<String>|
          -> Result<ConsolidatedDomainManifest, StoreError> {
             tables.sort_unstable();
             redacted_fields.sort_unstable();
@@ -4353,6 +4354,7 @@ impl Store {
                 latest_recorded_at: bounds.1.as_deref(),
                 has_records,
                 redacted_fields: &redacted_fields,
+                source_audit_sha256: source_audit_sha256.as_deref(),
             };
             let canonical_bytes = serde_json::to_vec(&payload).map_err(|_| StoreError::Database)?;
             let domain_sha256 = sha256_hex(&canonical_bytes);
@@ -4369,9 +4371,13 @@ impl Store {
                 latest_recorded_at: bounds.1,
                 has_records,
                 redacted_fields,
+                source_audit_sha256,
                 domain_sha256,
             })
         };
+
+        // HICG source audit: descriptive governance trail and its canonical governance_sha256.
+        let consent_governance = self.evidence_consent_governance_audit()?;
 
         let mut domains = vec![
             build_domain(
@@ -4385,6 +4391,7 @@ impl Store {
                 0,
                 evidence_links_bounds.clone(),
                 vec![],
+                None,
             )?,
             build_domain(
                 "trajetoria",
@@ -4407,6 +4414,7 @@ impl Store {
                     professional_results_bounds.clone(),
                 ]),
                 vec!["personal_entries.narrative", "runs.answers_json"],
+                None,
             )?,
             build_domain(
                 "proveniencia",
@@ -4419,6 +4427,7 @@ impl Store {
                 0,
                 combine_bounds(&[evidence_links_bounds.clone(), runs_bounds.clone()]),
                 vec!["runs.answers_json"],
+                None,
             )?,
             build_domain(
                 "prontidao",
@@ -4431,6 +4440,7 @@ impl Store {
                 0,
                 combine_bounds(&[runs_bounds.clone(), evidence_links_bounds.clone()]),
                 vec!["runs.answers_json"],
+                None,
             )?,
             build_domain(
                 "cobertura-operacional",
@@ -4443,6 +4453,7 @@ impl Store {
                 hmaa_plan_inactive,
                 combine_bounds(&[evidence_links_bounds.clone(), hmaa_plan_bounds.clone()]),
                 vec!["hmaa_plan.settings_json"],
+                None,
             )?,
             build_domain(
                 "calibracao",
@@ -4455,6 +4466,7 @@ impl Store {
                 0,
                 combine_bounds(&[runs_bounds, evidence_links_bounds]),
                 vec!["runs.answers_json"],
+                None,
             )?,
             build_domain(
                 "avaliacoes-externas",
@@ -4467,6 +4479,7 @@ impl Store {
                 0,
                 professional_results_bounds,
                 vec![],
+                None,
             )?,
             build_domain(
                 "planos-investigacao",
@@ -4495,6 +4508,7 @@ impl Store {
                     research_sessions_bounds,
                 ]),
                 vec!["hmaa_drafts.answers_json", "hmaa_plan.settings_json"],
+                None,
             )?,
             build_domain(
                 "fontes-digitais",
@@ -4507,6 +4521,7 @@ impl Store {
                 digital_sources_inactive,
                 digital_sources_bounds,
                 vec![],
+                None,
             )?,
             build_domain(
                 "registros-pessoais",
@@ -4519,6 +4534,23 @@ impl Store {
                 personal_profile_revoked,
                 personal_entries_bounds,
                 vec!["personal_entries.narrative", "personal_profile.alias"],
+                None,
+            )?,
+            build_domain(
+                "governanca-consentimento",
+                "HICG",
+                "Governança de consentimento, versões de termos e trilha de revogações",
+                "governanca-consentimento",
+                vec!["consent_events", "personal_profile"],
+                consent_governance.total_events,
+                0,
+                consent_governance.revoked_events,
+                (
+                    consent_governance.earliest_event_at.clone(),
+                    consent_governance.latest_event_at.clone(),
+                ),
+                vec!["personal_profile.alias"],
+                Some(consent_governance.governance_sha256.clone()),
             )?,
         ];
         domains.sort_by(|a, b| a.domain_key.cmp(b.domain_key));
@@ -5177,6 +5209,7 @@ struct ConsolidatedDomainHashPayload<'a> {
     latest_recorded_at: Option<&'a str>,
     has_records: bool,
     redacted_fields: &'a [&'static str],
+    source_audit_sha256: Option<&'a str>,
 }
 
 #[derive(Serialize)]
@@ -5223,6 +5256,7 @@ pub struct ConsolidatedDomainManifest {
     latest_recorded_at: Option<String>,
     has_records: bool,
     redacted_fields: Vec<&'static str>,
+    source_audit_sha256: Option<String>,
     domain_sha256: String,
 }
 

@@ -6137,7 +6137,7 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
     if (message.type() === 'error') errors.push(message.text())
   })
 
-  await page.goto('/#atlas')
+  await page.goto('/#atlas', { waitUntil: 'networkidle' })
   await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
   await page.waitForLoadState('networkidle')
   const origin = new URL(page.url()).origin
@@ -6186,8 +6186,8 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const dossier2 = await res2.json()
 
   expect(dossier1.schema).toBe('hirs-ultra.evidence.consolidated-dossier/v1')
-  expect(dossier1.total_domains).toBe(10)
-  expect(dossier1.domains).toHaveLength(10)
+  expect(dossier1.total_domains).toBe(11)
+  expect(dossier1.domains).toHaveLength(11)
   expect(dossier1.table_counts).toHaveLength(12)
   expect(dossier1.master_sha256).toHaveLength(64)
   expect(dossier1.master_sha256).toBe(dossier2.master_sha256)
@@ -6198,6 +6198,21 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const rawApiText = JSON.stringify(dossier1)
   expect(rawApiText).not.toContain(aliasSentinel)
   expect(rawApiText).not.toContain(narrativeSentinel)
+
+  // HICG integrada como 11º domínio, com proveniência governance_sha256
+  const hicgDomain = dossier1.domains.find((domain: { phase_code: string }) => domain.phase_code === 'HICG')
+  expect(hicgDomain).toBeTruthy()
+  expect(hicgDomain.domain_key).toBe('governanca-consentimento')
+  expect(hicgDomain.section_anchor).toBe('governanca-consentimento')
+  expect(hicgDomain.tables).toEqual(['consent_events', 'personal_profile'])
+  const governanceRes = await page.request.get('/api/personal/evidence/consent-governance-audit')
+  expect(governanceRes.status()).toBe(200)
+  const governance = await governanceRes.json()
+  expect(hicgDomain.source_audit_sha256).toBe(governance.governance_sha256)
+  expect(hicgDomain.record_count).toBe(governance.total_events)
+  for (const domain of dossier1.domains) {
+    if (domain.phase_code !== 'HICG') expect(domain.source_audit_sha256).toBeNull()
+  }
 
   // Navegar para #analise?secao=dossie-consolidado
   await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
@@ -6219,6 +6234,20 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await section.getByRole('button', { name: 'Abrir seção Registros pessoais e versões de atividade', exact: true }).click()
   await expect(page.locator('#registros-pessoais')).toBeVisible()
 
+  // Barra SVG da HICG navega até #governanca-consentimento
+  await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
+  await expect(section).toBeVisible()
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('HICG')
+  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(11)
+  const hicgBar = chart.getByRole('button', { name: /^Ir para HICG — / })
+  await expect(hicgBar).toHaveCount(1)
+  await hicgBar.click()
+  await expect(page.locator('#governanca-consentimento')).toBeVisible()
+  await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
+  await expect(section).toBeVisible()
+  await section.getByRole('button', { name: 'Abrir seção Governança de consentimento, versões de termos e trilha de revogações', exact: true }).click()
+  await expect(page.locator('#governanca-consentimento')).toBeVisible()
+
   // Bloco 2: filtros, busca por metadados e restauração unificada
   await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
   await expect(section).toBeVisible()
@@ -6226,35 +6255,41 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const linksFilter = section.getByLabel('Vínculos no dossiê consolidado', { exact: true })
   const searchInput = section.getByLabel('Buscar no dossiê consolidado', { exact: true })
   const resetBtn = section.getByRole('button', { name: 'Restaurar recorte do dossiê consolidado', exact: true })
-  const sliceSummary = section.getByText(/Exibindo \d+ de 10 domínios/)
-  await expect(sliceSummary).toContainText('Exibindo 10 de 10 domínios')
+  const sliceSummary = section.getByText(/Exibindo \d+ de 11 domínios/)
+  await expect(sliceSummary).toContainText('Exibindo 11 de 11 domínios')
   await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
 
   const populated = dossier1.domains.filter((domain: { has_records: boolean }) => domain.has_records).length
   const empty = dossier1.domains.filter((domain: { has_records: boolean }) => !domain.has_records).length
   await statusFilter.selectOption('povoados')
-  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 10 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 11 domínios`)
   await statusFilter.selectOption('vazios')
-  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 10 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 11 domínios`)
   await statusFilter.selectOption('todos')
 
   const withLinks = dossier1.domains.filter((domain: { evidence_link_count: number }) => domain.evidence_link_count > 0).length
   await linksFilter.selectOption('com_vinculos')
-  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 10 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 11 domínios`)
   await linksFilter.selectOption('todos')
 
   await searchInput.fill('HIPN')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 11 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HIPN')
+  await searchInput.fill('HICG')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 11 domínios')
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('governanca-consentimento')
+  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
+  await searchInput.fill('consent_events')
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('HICG')
   await searchInput.fill('personal_entries')
   await expect(section.locator('.consolidated-dossier-hygiene-grid')).toContainText('personal_entries')
   await expect(sliceSummary).not.toContainText('Exibindo 0 de 12 tabelas')
 
   await searchInput.fill(narrativeSentinel)
-  await expect(sliceSummary).toContainText('Exibindo 0 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 11 domínios')
   await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
   await searchInput.fill(aliasSentinel)
-  await expect(sliceSummary).toContainText('Exibindo 0 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 11 domínios')
   await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
 
   await statusFilter.selectOption('povoados')
@@ -6264,7 +6299,7 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(statusFilter).toHaveValue('todos')
   await expect(linksFilter).toHaveValue('todos')
   await expect(searchInput).toHaveValue('')
-  await expect(sliceSummary).toContainText('Exibindo 10 de 10 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 11 de 11 domínios')
   await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
 
   // Atalho contextual em #painel -> #analise?secao=dossie-consolidado
@@ -6289,8 +6324,9 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const exportedJson = JSON.parse(jsonText)
   expect(exportedJson.schema).toBe('hirs-ultra.analysis.consolidated-dossier/v1')
   expect(exportedJson.provenance.master_sha256).toBe(dossier1.master_sha256)
-  expect(exportedJson.domains).toHaveLength(10)
+  expect(exportedJson.domains).toHaveLength(11)
   expect(exportedJson.table_counts).toHaveLength(12)
+  expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HICG' && domain.source_audit_sha256 === governance.governance_sha256)).toBe(true)
   expect(jsonText).not.toContain(aliasSentinel)
   expect(jsonText).not.toContain(narrativeSentinel)
 
@@ -6306,6 +6342,8 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   expect(csvText).toContain(`# master_sha256: ${dossier1.master_sha256}`)
   expect(csvText).toContain('# personal_entries_narrative_exposed: false')
   expect(csvText).toContain('# personal_profile_alias_exposed: false')
+  expect(csvText).toContain('"governanca-consentimento","HICG"')
+  expect(csvText).toContain('consent_events;personal_profile')
   expect(csvText).not.toContain(aliasSentinel)
   expect(csvText).not.toContain(narrativeSentinel)
 

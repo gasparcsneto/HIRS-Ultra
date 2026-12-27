@@ -7118,7 +7118,7 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         StatusCode::NO_CONTENT
     );
 
-    // Empty database (aside from personal_profile) => 200 OK with 10 domains & 12 tables.
+    // Empty database (aside from personal_profile) => 200 OK with 11 domains & 12 tables.
     let (status_empty, body_empty) = local(
         &router,
         Method::GET,
@@ -7131,10 +7131,11 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         body_empty["schema"],
         "hirs-ultra.evidence.consolidated-dossier/v1"
     );
-    assert_eq!(body_empty["total_domains"], 10);
-    assert_eq!(body_empty["populated_domains"], 0);
+    assert_eq!(body_empty["total_domains"], 11);
+    // HICG counts the active personal-profile consent acceptance as a governance event.
+    assert_eq!(body_empty["populated_domains"], 1);
     assert_eq!(body_empty["empty_domains"], 10);
-    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 10);
+    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 11);
     assert_eq!(body_empty["table_counts"].as_array().unwrap().len(), 12);
     assert_eq!(body_empty["total_table_rows"], 1);
     let empty_master_sha = body_empty["master_sha256"].as_str().unwrap().to_string();
@@ -7262,9 +7263,10 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
     assert_eq!(sha1, sha2);
     assert_ne!(sha1, empty_master_sha);
 
-    // Verify 10 sorted domains & 12 sorted table_counts.
+    // Verify 11 sorted domains & 12 sorted table_counts.
     let domains = body1["domains"].as_array().unwrap();
-    assert_eq!(domains.len(), 10);
+    assert_eq!(domains.len(), 11);
+    assert_eq!(body1["total_domains"], 11);
     let domain_keys: Vec<&str> = domains
         .iter()
         .map(|d| d["domain_key"].as_str().unwrap())
@@ -7277,6 +7279,7 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
             "cobertura",
             "cobertura-operacional",
             "fontes-digitais",
+            "governanca-consentimento",
             "planos-investigacao",
             "prontidao",
             "proveniencia",
@@ -7347,9 +7350,110 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         false
     );
 
+    // HICG as the 11th domain: metadata, consent_events linkage and governance_sha256 provenance.
+    let hicg = domains
+        .iter()
+        .find(|d| d["domain_key"] == "governanca-consentimento")
+        .unwrap();
+    assert_eq!(hicg["phase_code"], "HICG");
+    assert_eq!(hicg["section_anchor"], "governanca-consentimento");
+    assert_eq!(
+        hicg["tables"],
+        json!(["consent_events", "personal_profile"])
+    );
+    assert_eq!(hicg["evidence_link_count"], 0);
+    assert_eq!(hicg["domain_sha256"].as_str().unwrap().len(), 64);
+    let (_, governance) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consent-governance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(hicg["source_audit_sha256"], governance["governance_sha256"]);
+    assert_eq!(hicg["record_count"], governance["total_events"]);
+    assert_eq!(
+        hicg["revoked_or_inactive_count"],
+        governance["revoked_events"]
+    );
+    assert_eq!(hicg["has_records"], true);
+    for domain in domains {
+        if domain["phase_code"] != "HICG" {
+            assert!(domain["source_audit_sha256"].is_null());
+        }
+    }
+    let master_before_consent_change = body1["master_sha256"].as_str().unwrap().to_string();
+    let hicg_sha_before = hicg["domain_sha256"].as_str().unwrap().to_string();
+
+    // Recording a laboratory protocol consent event changes governance_sha256,
+    // the HICG domain digest and, deterministically, the master digest.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({"accepted": true, "protocol_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    let (_, body_after) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    let (_, governance_after) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consent-governance-audit",
+        Value::Null,
+    )
+    .await;
+    let hicg_after = body_after["domains"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["domain_key"] == "governanca-consentimento")
+        .unwrap()
+        .clone();
+    assert_ne!(
+        governance_after["governance_sha256"],
+        governance["governance_sha256"]
+    );
+    assert_eq!(
+        hicg_after["source_audit_sha256"],
+        governance_after["governance_sha256"]
+    );
+    assert_ne!(
+        hicg_after["domain_sha256"].as_str().unwrap(),
+        hicg_sha_before
+    );
+    assert_ne!(
+        body_after["master_sha256"].as_str().unwrap(),
+        master_before_consent_change
+    );
+    let (_, body_after_repeat) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        body_after_repeat["master_sha256"],
+        body_after["master_sha256"]
+    );
+    assert_eq!(body_after_repeat["domains"].as_array().unwrap().len(), 11);
+
     let raw_json = serde_json::to_string(&body1).unwrap();
     assert!(!raw_json.contains(alias_sentinel));
     assert!(!raw_json.contains(narrative_sentinel));
+    let raw_after = serde_json::to_string(&body_after).unwrap();
+    assert!(!raw_after.contains(alias_sentinel));
+    assert!(!raw_after.contains(narrative_sentinel));
 
     // Verify explicit abstention notice.
     let abstention = body1["abstention"].as_str().unwrap();

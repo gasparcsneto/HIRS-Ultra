@@ -559,6 +559,7 @@ export interface ConsolidatedDomainManifest {
   latest_recorded_at: string | null
   has_records: boolean
   redacted_fields: string[]
+  source_audit_sha256: string | null
   domain_sha256: string
 }
 export interface ConsolidatedDossier {
