@@ -139,6 +139,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/consolidated-dossier",
             get(evidence_consolidated_dossier),
         )
+        .route(
+            "/personal/evidence/consent-governance-audit",
+            get(evidence_consent_governance_audit),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -474,6 +478,19 @@ async fn evidence_consolidated_dossier(
         Ok(Json(
             store
                 .evidence_consolidated_dossier()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_consent_governance_audit(
+    State(db): State<Database>,
+) -> Result<Json<evidence::ConsentGovernanceAudit>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store
+                .evidence_consent_governance_audit()
                 .map_err(personal_error)?,
         ))
     })

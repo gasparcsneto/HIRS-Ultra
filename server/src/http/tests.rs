@@ -7356,3 +7356,202 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
     assert!(abstention.contains("abstenção explícita de inferência conjunta"));
     assert!(abstention.contains("nunca representa escore composto"));
 }
+
+#[tokio::test]
+async fn evidence_consent_governance_audit_requires_consent_and_tracks_versions_and_revocations() {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    // 1) Without personal consent => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/consent-governance-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let secret_alias = "SENTINELA_HICG_APELIDO_987654";
+    let secret_narrative = "SENTINELA_HICG_NARRATIVA_123456";
+
+    // 2) Activate personal consent and add an entry with secret narrative to verify zero PII leakage.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": secret_alias, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": "44444444-4444-4444-8444-444444444444",
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": secret_narrative
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Record protocol consent grant, then revocation via /api/consent.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({"protocol_version": PROTOCOL_VERSION, "accepted": true}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({"protocol_version": PROTOCOL_VERSION, "accepted": false}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // Insert an historical version grant directly in consent_events to exercise multi-version aggregation.
+    {
+        let conn = open_keyed_connection(
+            &data_dir.join("hirs.sqlite3"),
+            &key(),
+            rusqlite::OpenFlags::default(),
+        )
+        .unwrap();
+        conn.execute(
+            "INSERT INTO consent_events(protocol_version, action, occurred_at) VALUES ('0.9.0-historico', 'aceito', '2026-01-01T00:00:00.000Z')",
+            [],
+        )
+        .unwrap();
+    }
+
+    // 3) First GET => 200 OK.
+    let (status1, body1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consent-governance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status1, StatusCode::OK);
+    let raw1 = body1.to_string();
+    assert!(!raw1.contains(secret_alias));
+    assert!(!raw1.contains(secret_narrative));
+
+    // 4) Second consecutive GET => exact same deterministic governance_sha256.
+    let (status2, body2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consent-governance-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status2, StatusCode::OK);
+
+    assert_eq!(
+        body1["schema"],
+        "hirs-ultra.evidence.consent-governance-audit/v1"
+    );
+    assert_eq!(body1["governance_sha256"].as_str().unwrap().len(), 64);
+    assert_eq!(body1["governance_sha256"], body2["governance_sha256"]);
+
+    // Verify exact counts across consent_events (3 rows) + personal_profile (1 active event) = 4 total events.
+    assert_eq!(body1["consent_events_table_rows"], 3);
+    assert_eq!(body1["total_events"], 4);
+    assert_eq!(body1["distinct_scopes"], 2);
+    assert_eq!(body1["distinct_versions"], 2);
+    assert_eq!(body1["granted_events"], 3);
+    assert_eq!(body1["revoked_events"], 1);
+    assert_eq!(body1["active_scopes_count"], 1);
+    assert_eq!(body1["revoked_scopes_count"], 1);
+    assert_eq!(body1["earliest_event_at"], "2026-01-01T00:00:00.000Z");
+    assert!(body1["latest_event_at"].as_str().is_some());
+
+    // Verify by_scope breakdown.
+    let by_scope = body1["by_scope"].as_array().unwrap();
+    assert_eq!(by_scope.len(), 2);
+    let pessoal = by_scope
+        .iter()
+        .find(|s| s["scope"] == "pesquisa_pessoal")
+        .unwrap();
+    assert_eq!(pessoal["current_status"], "ativo");
+    assert_eq!(pessoal["total_events"], 1);
+    assert_eq!(pessoal["granted_count"], 1);
+    assert_eq!(pessoal["revoked_count"], 0);
+    assert_eq!(pessoal["latest_version"], "1.0.0");
+
+    let protocolo = by_scope
+        .iter()
+        .find(|s| s["scope"] == "protocolo_laboratorio")
+        .unwrap();
+    assert_eq!(protocolo["current_status"], "revogado");
+    assert_eq!(protocolo["total_events"], 3);
+    assert_eq!(protocolo["granted_count"], 2);
+    assert_eq!(protocolo["revoked_count"], 1);
+    assert_eq!(protocolo["latest_version"], PROTOCOL_VERSION);
+    assert_eq!(protocolo["versions_seen"].as_array().unwrap().len(), 2);
+
+    // Verify by_version breakdown.
+    let by_version = body1["by_version"].as_array().unwrap();
+    assert_eq!(by_version.len(), 2);
+    let hist = by_version
+        .iter()
+        .find(|v| v["version"] == "0.9.0-historico")
+        .unwrap();
+    assert_eq!(hist["total_events"], 1);
+    assert_eq!(hist["granted_count"], 1);
+    assert_eq!(hist["revoked_count"], 0);
+
+    // Verify chronological events list & explicit abstention.
+    let events = body1["events"].as_array().unwrap();
+    assert_eq!(events.len(), 4);
+    assert_eq!(events[0]["version"], "0.9.0-historico");
+    assert_eq!(events[0]["action"], "aceito");
+    assert!(
+        body1["abstention"]
+            .as_str()
+            .unwrap()
+            .contains("Abstenção explícita")
+    );
+
+    // 5) Revoking personal consent => 403 Forbidden again.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/consent-governance-audit",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}

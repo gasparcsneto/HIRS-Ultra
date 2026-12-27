@@ -579,6 +579,57 @@ export interface ConsolidatedDossier {
 export function fetchConsolidatedDossier(signal?: AbortSignal): Promise<ConsolidatedDossier> {
   return api<ConsolidatedDossier>('/personal/evidence/consolidated-dossier', { signal })
 }
+export interface ConsentGovernanceScopeSummary {
+  scope: string
+  current_status: 'ativo' | 'revogado'
+  total_events: number
+  granted_count: number
+  revoked_count: number
+  latest_version: string
+  versions_seen: string[]
+  first_event_at: string
+  last_event_at: string
+}
+export interface ConsentGovernanceVersionSummary {
+  version: string
+  total_events: number
+  granted_count: number
+  revoked_count: number
+  scopes: string[]
+}
+export interface ConsentGovernanceEventItem {
+  event_id: string
+  source_table: string
+  scope: string
+  action: 'aceito' | 'revogado' | string
+  version: string
+  recorded_at: string
+  linked_runs_count: number
+}
+export interface ConsentGovernanceAudit {
+  version: string
+  schema: string
+  ontology_release: string
+  generated_at: string
+  consent_events_table_rows: number
+  total_events: number
+  distinct_scopes: number
+  distinct_versions: number
+  granted_events: number
+  revoked_events: number
+  active_scopes_count: number
+  revoked_scopes_count: number
+  earliest_event_at: string | null
+  latest_event_at: string | null
+  by_scope: ConsentGovernanceScopeSummary[]
+  by_version: ConsentGovernanceVersionSummary[]
+  events: ConsentGovernanceEventItem[]
+  governance_sha256: string
+  abstention: string
+}
+export function fetchConsentGovernanceAudit(signal?: AbortSignal): Promise<ConsentGovernanceAudit> {
+  return api<ConsentGovernanceAudit>('/personal/evidence/consent-governance-audit', { signal })
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

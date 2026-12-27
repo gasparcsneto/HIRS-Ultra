@@ -6320,3 +6320,98 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   expect((await page.request.get('/api/personal/evidence/consolidated-dossier')).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+test('HICG: auditoria de governança de consentimento, versões de termos e trilha de revogações', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('requestfailed', (request) => errors.push(`${request.url()}: ${request.failure()?.errorText}`))
+
+  await page.goto('/#atlas', { waitUntil: 'networkidle' })
+  const origin = new URL(page.url()).origin
+  const post = (path: string, data: unknown) =>
+    page.request.post(path, { headers: { Origin: origin }, data })
+
+  // 1) Revoga consentimento pessoal para validar bloqueio 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/consent-governance-audit')).status()).toBe(403)
+
+  // 2) Ativa consentimento pessoal com sentinelas que nunca podem vazar
+  const secretAlias = `SENTINELA-HICG-ALIAS-${globalThis.crypto.randomUUID()}`
+  const secretNarrative = `SENTINELA-HICG-NARRATIVA-${globalThis.crypto.randomUUID()}`
+  expect((await post('/api/personal/profile', {
+    alias: secretAlias,
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  expect((await post('/api/personal/entries', {
+    id: globalThis.crypto.randomUUID(),
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: secretNarrative,
+  })).status()).toBe(200)
+
+  // Consulta protocolo vigente e registra aceitação seguida de revogação em consent_events
+  const foundationRes = await page.request.get('/api/foundation')
+  expect(foundationRes.status()).toBe(200)
+  const foundationBody = await foundationRes.json()
+  const protocolVersion = foundationBody.protocol.version as string
+
+  // Garante transição aceito -> revogado no escopo de protocolo de laboratório
+  await post('/api/consent', { protocol_version: protocolVersion, accepted: false })
+  expect((await post('/api/consent', { protocol_version: protocolVersion, accepted: true })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: protocolVersion, accepted: false })).status()).toBe(204)
+
+  // 3) Valida contrato 200 e determinismo de governance_sha256 em duas leituras consecutivas
+  const res1 = await page.request.get('/api/personal/evidence/consent-governance-audit')
+  expect(res1.status()).toBe(200)
+  const text1 = await res1.text()
+  expect(text1).not.toContain(secretAlias)
+  expect(text1).not.toContain(secretNarrative)
+  const body1 = JSON.parse(text1)
+
+  const res2 = await page.request.get('/api/personal/evidence/consent-governance-audit')
+  expect(res2.status()).toBe(200)
+  const body2 = await res2.json()
+
+  expect(body1.schema).toBe('hirs-ultra.evidence.consent-governance-audit/v1')
+  expect(body1.governance_sha256).toHaveLength(64)
+  expect(body1.governance_sha256).toBe(body2.governance_sha256)
+  expect(body1.distinct_scopes).toBeGreaterThanOrEqual(2)
+  expect(body1.active_scopes_count).toBe(1)
+  expect(body1.revoked_scopes_count).toBe(1)
+  expect(body1.granted_events).toBeGreaterThanOrEqual(2)
+  expect(body1.revoked_events).toBeGreaterThanOrEqual(1)
+  expect(body1.total_events).toBe(body1.events.length)
+  expect(body1.by_scope.length).toBe(body1.distinct_scopes)
+  expect(body1.by_version.length).toBe(body1.distinct_versions)
+  expect(body1.abstention).toContain('Abstenção explícita')
+
+  // 4) Navega para #analise?secao=governanca-consentimento e valida interface
+  await page.goto('/?hicg=1#analise?secao=governanca-consentimento')
+  const section = page.locator('#governanca-consentimento')
+  await expect(section).toBeVisible()
+  await expect(section.getByRole('heading', { name: /Governança de consentimento/i })).toBeVisible()
+  await expect(section.getByText(body1.governance_sha256, { exact: true })).toBeVisible()
+  await expect(section.locator('svg[role="img"]')).toBeVisible()
+  await expect(section.getByText('Pesquisa pessoal').first()).toBeVisible()
+  await expect(section.getByText('Protocolo de laboratório').first()).toBeVisible()
+
+  // Exportações JSON e CSV
+  const jsonDownloadPromise = page.waitForEvent('download')
+  await section.getByRole('button', { name: 'Exportar governança de consentimento (JSON)', exact: true }).click()
+  const jsonDownload = await jsonDownloadPromise
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-governanca-consentimento-.*.json$/)
+
+  const csvDownloadPromise = page.waitForEvent('download')
+  await section.getByRole('button', { name: 'Exportar governança de consentimento (CSV)', exact: true }).click()
+  const csvDownload = await csvDownloadPromise
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-governanca-consentimento-.*.csv$/)
+
+  // 5) Responsividade: zero estouro horizontal em 320px
+  await page.setViewportSize({ width: 320, height: 800 })
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+  expect(overflow).toBeLessThanOrEqual(0)
+  expect(errors).toEqual([])
+})

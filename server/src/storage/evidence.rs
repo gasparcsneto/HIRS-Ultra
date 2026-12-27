@@ -4561,6 +4561,208 @@ impl Store {
             abstention: "Consolidação estritamente descritiva de manifestos de domínio, contagens estruturais das 12 tabelas SQLCipher e resumos SHA-256 para fins exclusivos de auditoria e reprodutibilidade. Este dossiê mantém abstenção explícita de inferência conjunta entre métodos e nunca representa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade, ranking ou diagnóstico.",
         })
     }
+
+    pub fn evidence_consent_governance_audit(&self) -> Result<ConsentGovernanceAudit, StoreError> {
+        let _profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+
+        let generated_at: String =
+            self.conn
+                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
+                    row.get(0)
+                })?;
+
+        let mut events: Vec<ConsentGovernanceEventItem> = Vec::new();
+
+        // 1) All recorded rows from consent_events (protocolo_laboratorio scope) with linked runs count.
+        let mut stmt = self.conn.prepare(
+            "SELECT ce.id, ce.protocol_version, ce.action, ce.occurred_at,
+                    (SELECT COUNT(*) FROM runs r WHERE r.consent_event_id = ce.id) AS linked_runs_count
+             FROM consent_events ce
+             ORDER BY ce.occurred_at ASC, ce.id ASC",
+        )?;
+        let consent_event_rows = stmt.query_map([], |row| {
+            let id: i64 = row.get(0)?;
+            let version: String = row.get(1)?;
+            let action: String = row.get(2)?;
+            let recorded_at: String = row.get(3)?;
+            let linked_runs: i64 = row.get(4)?;
+            Ok(ConsentGovernanceEventItem {
+                event_id: format!("consent_events:{id}"),
+                source_table: "consent_events",
+                scope: "protocolo_laboratorio",
+                action,
+                version,
+                recorded_at,
+                linked_runs_count: usize::try_from(linked_runs).unwrap_or(0),
+            })
+        })?;
+        let mut consent_events_table_rows: usize = 0;
+        for row in consent_event_rows {
+            events.push(row?);
+            consent_events_table_rows += 1;
+        }
+
+        // 2) Active/revoked personal research consent metadata from personal_profile (NEVER reading alias).
+        let profile_consent: Option<(String, String, Option<String>)> = self
+            .conn
+            .query_row(
+                "SELECT consent_version, accepted_at, revoked_at FROM personal_profile WHERE id = 1",
+                [],
+                |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+            )
+            .optional()?;
+        if let Some((consent_version, accepted_at, revoked_at)) = profile_consent {
+            events.push(ConsentGovernanceEventItem {
+                event_id: "personal_profile:accepted".to_string(),
+                source_table: "personal_profile",
+                scope: "pesquisa_pessoal",
+                action: "aceito".to_string(),
+                version: consent_version.clone(),
+                recorded_at: accepted_at,
+                linked_runs_count: 0,
+            });
+            if let Some(revoked) = revoked_at {
+                events.push(ConsentGovernanceEventItem {
+                    event_id: "personal_profile:revoked".to_string(),
+                    source_table: "personal_profile",
+                    scope: "pesquisa_pessoal",
+                    action: "revogado".to_string(),
+                    version: consent_version,
+                    recorded_at: revoked,
+                    linked_runs_count: 0,
+                });
+            }
+        }
+
+        // Deterministic chronological ordering by (recorded_at, event_id).
+        events.sort_by(|a, b| {
+            a.recorded_at
+                .cmp(&b.recorded_at)
+                .then_with(|| a.event_id.cmp(&b.event_id))
+        });
+
+        let total_events = events.len();
+        let granted_events = events.iter().filter(|e| e.action == "aceito").count();
+        let revoked_events = events.iter().filter(|e| e.action == "revogado").count();
+        let earliest_event_at = events.first().map(|e| e.recorded_at.clone());
+        let latest_event_at = events.last().map(|e| e.recorded_at.clone());
+
+        // Aggregate per scope (sorted alphabetically by scope).
+        let mut scope_map: BTreeMap<&'static str, Vec<&ConsentGovernanceEventItem>> =
+            BTreeMap::new();
+        for ev in &events {
+            scope_map.entry(ev.scope).or_default().push(ev);
+        }
+
+        let mut by_scope: Vec<ConsentGovernanceScopeSummary> = Vec::with_capacity(scope_map.len());
+        let mut active_scopes_count: usize = 0;
+        let mut revoked_scopes_count: usize = 0;
+        for (scope, list) in scope_map {
+            let granted_count = list.iter().filter(|e| e.action == "aceito").count();
+            let revoked_count = list.iter().filter(|e| e.action == "revogado").count();
+            let latest = list.last().expect("scope group is non-empty");
+            let first = list.first().expect("scope group is non-empty");
+            let current_status = if latest.action == "aceito" {
+                active_scopes_count += 1;
+                "ativo"
+            } else {
+                revoked_scopes_count += 1;
+                "revogado"
+            };
+            let mut versions_seen: Vec<String> = list
+                .iter()
+                .map(|e| e.version.clone())
+                .collect::<BTreeSet<_>>()
+                .into_iter()
+                .collect();
+            versions_seen.sort();
+            by_scope.push(ConsentGovernanceScopeSummary {
+                scope,
+                current_status,
+                total_events: list.len(),
+                granted_count,
+                revoked_count,
+                latest_version: latest.version.clone(),
+                versions_seen,
+                first_event_at: first.recorded_at.clone(),
+                last_event_at: latest.recorded_at.clone(),
+            });
+        }
+
+        // Aggregate per version (sorted alphabetically by version).
+        let mut version_map: BTreeMap<String, Vec<&ConsentGovernanceEventItem>> = BTreeMap::new();
+        for ev in &events {
+            version_map.entry(ev.version.clone()).or_default().push(ev);
+        }
+
+        let mut by_version: Vec<ConsentGovernanceVersionSummary> =
+            Vec::with_capacity(version_map.len());
+        for (version, list) in version_map {
+            let granted_count = list.iter().filter(|e| e.action == "aceito").count();
+            let revoked_count = list.iter().filter(|e| e.action == "revogado").count();
+            let scopes: Vec<&'static str> = list
+                .iter()
+                .map(|e| e.scope)
+                .collect::<BTreeSet<_>>()
+                .into_iter()
+                .collect();
+            by_version.push(ConsentGovernanceVersionSummary {
+                version,
+                total_events: list.len(),
+                granted_count,
+                revoked_count,
+                scopes,
+            });
+        }
+
+        let distinct_scopes = by_scope.len();
+        let distinct_versions = by_version.len();
+        let schema = "hirs-ultra.evidence.consent-governance-audit/v1";
+
+        let hash_payload = ConsentGovernanceHashPayload {
+            schema,
+            consent_events_table_rows,
+            total_events,
+            distinct_scopes,
+            distinct_versions,
+            granted_events,
+            revoked_events,
+            active_scopes_count,
+            revoked_scopes_count,
+            earliest_event_at: earliest_event_at.as_deref(),
+            latest_event_at: latest_event_at.as_deref(),
+            by_scope: &by_scope,
+            by_version: &by_version,
+            events: &events,
+        };
+        let canonical_bytes =
+            serde_json::to_vec(&hash_payload).map_err(|_| StoreError::Database)?;
+        let governance_sha256 = sha256_hex(&canonical_bytes);
+
+        Ok(ConsentGovernanceAudit {
+            version: "1.0.0",
+            schema,
+            ontology_release: &ONTOLOGY["release"],
+            generated_at,
+            consent_events_table_rows,
+            total_events,
+            distinct_scopes,
+            distinct_versions,
+            granted_events,
+            revoked_events,
+            active_scopes_count,
+            revoked_scopes_count,
+            earliest_event_at,
+            latest_event_at,
+            by_scope,
+            by_version,
+            events,
+            governance_sha256,
+            abstention: "Abstenção explícita de inferência conjunta: a trilha de governança de consentimento é exclusivamente um registro descritivo de eventos de aceitação/revogação e versões de termos armazenados localmente. Este relatório não implica certificação jurídica, nota de conformidade ou privacidade, escore de confiança, ranking nem inferência sobre intenções ou traços do participante.",
+        })
+    }
 }
 
 fn personal_entry_alignment_label(code: &str) -> &'static str {
@@ -5038,5 +5240,79 @@ pub struct ConsolidatedDossier {
     integrity_hygiene: ConsolidatedIntegrityHygiene,
     domains: Vec<ConsolidatedDomainManifest>,
     master_sha256: String,
+    abstention: &'static str,
+}
+
+#[derive(Serialize)]
+struct ConsentGovernanceHashPayload<'a> {
+    schema: &'static str,
+    consent_events_table_rows: usize,
+    total_events: usize,
+    distinct_scopes: usize,
+    distinct_versions: usize,
+    granted_events: usize,
+    revoked_events: usize,
+    active_scopes_count: usize,
+    revoked_scopes_count: usize,
+    earliest_event_at: Option<&'a str>,
+    latest_event_at: Option<&'a str>,
+    by_scope: &'a [ConsentGovernanceScopeSummary],
+    by_version: &'a [ConsentGovernanceVersionSummary],
+    events: &'a [ConsentGovernanceEventItem],
+}
+
+#[derive(Serialize)]
+pub struct ConsentGovernanceScopeSummary {
+    scope: &'static str,
+    current_status: &'static str,
+    total_events: usize,
+    granted_count: usize,
+    revoked_count: usize,
+    latest_version: String,
+    versions_seen: Vec<String>,
+    first_event_at: String,
+    last_event_at: String,
+}
+
+#[derive(Serialize)]
+pub struct ConsentGovernanceVersionSummary {
+    version: String,
+    total_events: usize,
+    granted_count: usize,
+    revoked_count: usize,
+    scopes: Vec<&'static str>,
+}
+
+#[derive(Serialize)]
+pub struct ConsentGovernanceEventItem {
+    event_id: String,
+    source_table: &'static str,
+    scope: &'static str,
+    action: String,
+    version: String,
+    recorded_at: String,
+    linked_runs_count: usize,
+}
+
+#[derive(Serialize)]
+pub struct ConsentGovernanceAudit {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    generated_at: String,
+    consent_events_table_rows: usize,
+    total_events: usize,
+    distinct_scopes: usize,
+    distinct_versions: usize,
+    granted_events: usize,
+    revoked_events: usize,
+    active_scopes_count: usize,
+    revoked_scopes_count: usize,
+    earliest_event_at: Option<String>,
+    latest_event_at: Option<String>,
+    by_scope: Vec<ConsentGovernanceScopeSummary>,
+    by_version: Vec<ConsentGovernanceVersionSummary>,
+    events: Vec<ConsentGovernanceEventItem>,
+    governance_sha256: String,
     abstention: &'static str,
 }

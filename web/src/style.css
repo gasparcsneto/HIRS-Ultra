@@ -1653,3 +1653,33 @@ dd { margin: 0; overflow-wrap: anywhere; }
     overflow: visible !important;
   }
 }
+
+.consent-governance-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.consent-governance-sha-card {
+  min-width: 0;
+}
+
+.consent-governance-sha-code,
+.consent-governance-sha-full {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.consent-governance-chart-card {
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.consent-governance-svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
