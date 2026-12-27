@@ -7079,3 +7079,280 @@ async fn evidence_personal_entries_audit_reports_activity_versions_consent_align
     assert!(unlinked_item["context"].is_null());
     assert_eq!(unlinked_item["linked_evidence_count"], 0);
 }
+
+#[tokio::test]
+async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministic_sha256_without_pii()
+ {
+    let root = private_test_root();
+    let router = app(
+        Store::open(&root.path().join("data"), &key()).unwrap(),
+        &root,
+    );
+
+    // Absent consent => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/consolidated-dossier",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let alias_sentinel = "SENTINELA_HICP_APELIDO_PRIVADO_9842";
+    let narrative_sentinel = "SENTINELA_HICP_NARRATIVA_PRIVADA_7719";
+
+    // Activate profile consent.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": alias_sentinel, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // Empty database (aside from personal_profile) => 200 OK with 10 domains & 12 tables.
+    let (status_empty, body_empty) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status_empty, StatusCode::OK);
+    assert_eq!(
+        body_empty["schema"],
+        "hirs-ultra.evidence.consolidated-dossier/v1"
+    );
+    assert_eq!(body_empty["total_domains"], 10);
+    assert_eq!(body_empty["populated_domains"], 0);
+    assert_eq!(body_empty["empty_domains"], 10);
+    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 10);
+    assert_eq!(body_empty["table_counts"].as_array().unwrap().len(), 12);
+    assert_eq!(body_empty["total_table_rows"], 1);
+    let empty_master_sha = body_empty["master_sha256"].as_str().unwrap().to_string();
+    assert_eq!(empty_master_sha.len(), 64);
+
+    // Revoke consent => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", json!({}))
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/consolidated-dossier",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    // Re-activate consent and populate synthetic records across multiple tables.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": alias_sentinel, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // Personal entry with sentinel narrative.
+    let entry_id = "11111111-1111-4111-8111-111111111111";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "context": "estudo",
+                "narrative": format!("{narrative_sentinel} texto confidencial nao exposivel")
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // Link evidence to an Atlas node.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "rdoc-controle-cognitivo",
+                "node_version": 1,
+                "method": "caderno",
+                "source_id": entry_id,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // Digital source (HIDS).
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/dpe/import",
+            json!({
+                "id": "22222222-2222-4222-8222-222222222222",
+                "channel": "texto_colado",
+                "accepted": true,
+                "context": "estudo",
+                "consent_version": "1.0.0",
+                "content": {
+                    "kind": "texto",
+                    "text": "Texto sintetico para auditoria consolidada de fontes digitais."
+                }
+            }),
+        )
+        .await
+        .0,
+        StatusCode::CREATED
+    );
+
+    // Two consecutive GET requests on unchanged DB state must yield identical master_sha256.
+    let (status1, body1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status1, StatusCode::OK);
+
+    tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+
+    let (status2, body2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status2, StatusCode::OK);
+
+    let sha1 = body1["master_sha256"].as_str().unwrap();
+    let sha2 = body2["master_sha256"].as_str().unwrap();
+    assert_eq!(sha1.len(), 64);
+    assert_eq!(sha1, sha2);
+    assert_ne!(sha1, empty_master_sha);
+
+    // Verify 10 sorted domains & 12 sorted table_counts.
+    let domains = body1["domains"].as_array().unwrap();
+    assert_eq!(domains.len(), 10);
+    let domain_keys: Vec<&str> = domains
+        .iter()
+        .map(|d| d["domain_key"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        domain_keys,
+        vec![
+            "avaliacoes-externas",
+            "calibracao",
+            "cobertura",
+            "cobertura-operacional",
+            "fontes-digitais",
+            "planos-investigacao",
+            "prontidao",
+            "proveniencia",
+            "registros-pessoais",
+            "trajetoria",
+        ]
+    );
+
+    let tables = body1["table_counts"].as_array().unwrap();
+    assert_eq!(tables.len(), 12);
+    let table_names: Vec<&str> = tables
+        .iter()
+        .map(|t| t["table_name"].as_str().unwrap())
+        .collect();
+    assert_eq!(
+        table_names,
+        vec![
+            "consent_events",
+            "digital_sources",
+            "evidence_links",
+            "hmaa_drafts",
+            "hmaa_events",
+            "hmaa_plan",
+            "hmaa_sessions",
+            "personal_entries",
+            "personal_profile",
+            "professional_results",
+            "research_sessions",
+            "runs",
+        ]
+    );
+
+    let table_sum: u64 = tables
+        .iter()
+        .map(|t| t["row_count"].as_u64().unwrap())
+        .sum();
+    assert_eq!(body1["total_table_rows"].as_u64().unwrap(), table_sum);
+    assert_eq!(table_sum, 4); // personal_profile + personal_entries + evidence_links + digital_sources
+
+    // Verify specific domain counts.
+    let hipn = domains
+        .iter()
+        .find(|d| d["domain_key"] == "registros-pessoais")
+        .unwrap();
+    assert_eq!(hipn["phase_code"], "HIPN");
+    assert_eq!(hipn["record_count"], 1);
+    assert_eq!(hipn["evidence_link_count"], 1);
+    assert_eq!(hipn["has_records"], true);
+    assert_eq!(hipn["domain_sha256"].as_str().unwrap().len(), 64);
+
+    let hids = domains
+        .iter()
+        .find(|d| d["domain_key"] == "fontes-digitais")
+        .unwrap();
+    assert_eq!(hids["phase_code"], "HIDS");
+    assert_eq!(hids["record_count"], 1);
+    assert_eq!(hids["has_records"], true);
+
+    // Verify integrity hygiene & zero PII leakage.
+    assert_eq!(body1["integrity_hygiene"]["evidence_links_total"], 1);
+    assert_eq!(body1["integrity_hygiene"]["orphan_evidence_links_count"], 0);
+    assert_eq!(
+        body1["integrity_hygiene"]["personal_entries_narrative_exposed"],
+        false
+    );
+    assert_eq!(
+        body1["integrity_hygiene"]["personal_profile_alias_exposed"],
+        false
+    );
+
+    let raw_json = serde_json::to_string(&body1).unwrap();
+    assert!(!raw_json.contains(alias_sentinel));
+    assert!(!raw_json.contains(narrative_sentinel));
+
+    // Verify explicit abstention notice.
+    let abstention = body1["abstention"].as_str().unwrap();
+    assert!(abstention.contains("abstenção explícita de inferência conjunta"));
+    assert!(abstention.contains("nunca representa escore composto"));
+}

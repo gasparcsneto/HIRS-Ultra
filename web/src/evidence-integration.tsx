@@ -534,6 +534,51 @@ export interface PersonalEntriesAudit {
 export function fetchPersonalEntriesAudit(signal?: AbortSignal): Promise<PersonalEntriesAudit> {
   return api<PersonalEntriesAudit>('/personal/evidence/personal-entries-audit', { signal })
 }
+export interface ConsolidatedTableCount {
+  table_name: string
+  row_count: number
+}
+export interface ConsolidatedIntegrityHygiene {
+  active_consent_events: number
+  revoked_consent_events: number
+  evidence_links_total: number
+  orphan_evidence_links_count: number
+  personal_entries_narrative_exposed: boolean
+  personal_profile_alias_exposed: boolean
+}
+export interface ConsolidatedDomainManifest {
+  domain_key: string
+  phase_code: string
+  label: string
+  section_anchor: string
+  tables: string[]
+  record_count: number
+  evidence_link_count: number
+  revoked_or_inactive_count: number
+  earliest_recorded_at: string | null
+  latest_recorded_at: string | null
+  has_records: boolean
+  redacted_fields: string[]
+  domain_sha256: string
+}
+export interface ConsolidatedDossier {
+  version: string
+  schema: string
+  ontology_release: string
+  generated_at: string
+  total_domains: number
+  populated_domains: number
+  empty_domains: number
+  total_table_rows: number
+  table_counts: ConsolidatedTableCount[]
+  integrity_hygiene: ConsolidatedIntegrityHygiene
+  domains: ConsolidatedDomainManifest[]
+  master_sha256: string
+  abstention: string
+}
+export function fetchConsolidatedDossier(signal?: AbortSignal): Promise<ConsolidatedDossier> {
+  return api<ConsolidatedDossier>('/personal/evidence/consolidated-dossier', { signal })
+}
 export interface ProvenanceAudit {
   version: string
   schema: string

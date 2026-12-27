@@ -4159,6 +4159,408 @@ impl Store {
             inventory,
         })
     }
+
+    pub fn evidence_consolidated_dossier(&self) -> Result<ConsolidatedDossier, StoreError> {
+        let _profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+
+        let generated_at: String =
+            self.conn
+                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
+                    row.get(0)
+                })?;
+
+        let count_query = |sql: &str| -> Result<usize, StoreError> {
+            let n: i64 = self.conn.query_row(sql, [], |row| row.get(0))?;
+            Ok(usize::try_from(n).unwrap_or(0))
+        };
+        let min_max_query = |sql: &str| -> Result<(Option<String>, Option<String>), StoreError> {
+            let (earliest, latest): (Option<String>, Option<String>) =
+                self.conn
+                    .query_row(sql, [], |row| Ok((row.get(0)?, row.get(1)?)))?;
+            Ok((earliest, latest))
+        };
+        let combine_bounds =
+            |bounds: &[(Option<String>, Option<String>)]| -> (Option<String>, Option<String>) {
+                let earliest = bounds
+                    .iter()
+                    .filter_map(|(lo, _)| lo.as_ref())
+                    .min()
+                    .cloned();
+                let latest = bounds
+                    .iter()
+                    .filter_map(|(_, hi)| hi.as_ref())
+                    .max()
+                    .cloned();
+                (earliest, latest)
+            };
+
+        // Exact row counts across all 12 SQLCipher tables (strictly alphabetical).
+        let consent_events_rows = count_query("SELECT COUNT(*) FROM consent_events")?;
+        let digital_sources_rows = count_query("SELECT COUNT(*) FROM digital_sources")?;
+        let evidence_links_rows = count_query("SELECT COUNT(*) FROM evidence_links")?;
+        let hmaa_drafts_rows = count_query("SELECT COUNT(*) FROM hmaa_drafts")?;
+        let hmaa_events_rows = count_query("SELECT COUNT(*) FROM hmaa_events")?;
+        let hmaa_plan_rows = count_query("SELECT COUNT(*) FROM hmaa_plan")?;
+        let hmaa_sessions_rows = count_query("SELECT COUNT(*) FROM hmaa_sessions")?;
+        let personal_entries_rows = count_query("SELECT COUNT(*) FROM personal_entries")?;
+        let personal_profile_rows = count_query("SELECT COUNT(*) FROM personal_profile")?;
+        let professional_results_rows = count_query("SELECT COUNT(*) FROM professional_results")?;
+        let research_sessions_rows = count_query("SELECT COUNT(*) FROM research_sessions")?;
+        let runs_rows = count_query("SELECT COUNT(*) FROM runs")?;
+
+        let table_counts = vec![
+            ConsolidatedTableCount {
+                table_name: "consent_events",
+                row_count: consent_events_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "digital_sources",
+                row_count: digital_sources_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "evidence_links",
+                row_count: evidence_links_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "hmaa_drafts",
+                row_count: hmaa_drafts_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "hmaa_events",
+                row_count: hmaa_events_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "hmaa_plan",
+                row_count: hmaa_plan_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "hmaa_sessions",
+                row_count: hmaa_sessions_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "personal_entries",
+                row_count: personal_entries_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "personal_profile",
+                row_count: personal_profile_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "professional_results",
+                row_count: professional_results_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "research_sessions",
+                row_count: research_sessions_rows,
+            },
+            ConsolidatedTableCount {
+                table_name: "runs",
+                row_count: runs_rows,
+            },
+        ];
+        let total_table_rows: usize = table_counts.iter().map(|t| t.row_count).sum();
+
+        // Method-specific evidence link counts (using exact evidence_links.method values).
+        let links_dpe = count_query("SELECT COUNT(*) FROM evidence_links WHERE method = 'dpe'")?;
+        let links_caderno =
+            count_query("SELECT COUNT(*) FROM evidence_links WHERE method = 'caderno'")?;
+        let links_avaliacao_externa =
+            count_query("SELECT COUNT(*) FROM evidence_links WHERE method = 'avaliacao_externa'")?;
+        let links_sessao =
+            count_query("SELECT COUNT(*) FROM evidence_links WHERE method = 'sessao'")?;
+
+        // Revoked / inactive descriptive counts.
+        let digital_sources_inactive = count_query(
+            "SELECT COUNT(*) FROM digital_sources WHERE revoked_at IS NOT NULL OR missing_reason IS NOT NULL",
+        )?;
+        let hmaa_plan_inactive =
+            count_query("SELECT COUNT(*) FROM hmaa_plan WHERE status != 'ativo'")?;
+        let research_sessions_stopped =
+            count_query("SELECT COUNT(*) FROM research_sessions WHERE stopped IS NOT NULL")?;
+        let personal_profile_revoked =
+            count_query("SELECT COUNT(*) FROM personal_profile WHERE revoked_at IS NOT NULL")?;
+
+        // Temporal bounds across tables (metadata timestamps only; never narrative or alias).
+        let evidence_links_bounds =
+            min_max_query("SELECT MIN(linked_at), MAX(linked_at) FROM evidence_links")?;
+        let runs_bounds = min_max_query("SELECT MIN(recorded_at), MAX(recorded_at) FROM runs")?;
+        let hmaa_sessions_bounds =
+            min_max_query("SELECT MIN(opened_at), MAX(opened_at) FROM hmaa_sessions")?;
+        let personal_entries_bounds =
+            min_max_query("SELECT MIN(recorded_at), MAX(recorded_at) FROM personal_entries")?;
+        let professional_results_bounds =
+            min_max_query("SELECT MIN(imported_at), MAX(imported_at) FROM professional_results")?;
+        let hmaa_plan_bounds = min_max_query(
+            "SELECT MIN(consent_accepted_at), MAX(consent_accepted_at) FROM hmaa_plan",
+        )?;
+        let hmaa_events_bounds =
+            min_max_query("SELECT MIN(happened_at), MAX(happened_at) FROM hmaa_events")?;
+        let hmaa_drafts_bounds =
+            min_max_query("SELECT MIN(updated_at), MAX(updated_at) FROM hmaa_drafts")?;
+        let research_sessions_bounds =
+            min_max_query("SELECT MIN(created_at), MAX(created_at) FROM research_sessions")?;
+        let digital_sources_bounds =
+            min_max_query("SELECT MIN(recorded_at), MAX(recorded_at) FROM digital_sources")?;
+
+        // Integrity & consent hygiene counts.
+        let active_consent_events =
+            count_query("SELECT COUNT(*) FROM consent_events WHERE action = 'aceito'")?;
+        let revoked_consent_events =
+            count_query("SELECT COUNT(*) FROM consent_events WHERE action = 'revogado'")?;
+        let orphan_evidence_links_count = count_query(
+            "SELECT COUNT(*) FROM evidence_links el
+             WHERE NOT EXISTS (
+                 SELECT 1 FROM hiie_sources hs
+                 WHERE hs.method = el.method AND hs.id = el.source_id
+             )",
+        )?;
+
+        let integrity_hygiene = ConsolidatedIntegrityHygiene {
+            active_consent_events,
+            revoked_consent_events,
+            evidence_links_total: evidence_links_rows,
+            orphan_evidence_links_count,
+            personal_entries_narrative_exposed: false,
+            personal_profile_alias_exposed: false,
+        };
+
+        let build_domain = |domain_key: &'static str,
+                            phase_code: &'static str,
+                            label: &'static str,
+                            section_anchor: &'static str,
+                            mut tables: Vec<&'static str>,
+                            record_count: usize,
+                            evidence_link_count: usize,
+                            revoked_or_inactive_count: usize,
+                            bounds: (Option<String>, Option<String>),
+                            mut redacted_fields: Vec<&'static str>|
+         -> Result<ConsolidatedDomainManifest, StoreError> {
+            tables.sort_unstable();
+            redacted_fields.sort_unstable();
+            let has_records = record_count > 0;
+            let payload = ConsolidatedDomainHashPayload {
+                domain_key,
+                phase_code,
+                label,
+                section_anchor,
+                tables: &tables,
+                record_count,
+                evidence_link_count,
+                revoked_or_inactive_count,
+                earliest_recorded_at: bounds.0.as_deref(),
+                latest_recorded_at: bounds.1.as_deref(),
+                has_records,
+                redacted_fields: &redacted_fields,
+            };
+            let canonical_bytes = serde_json::to_vec(&payload).map_err(|_| StoreError::Database)?;
+            let domain_sha256 = sha256_hex(&canonical_bytes);
+            Ok(ConsolidatedDomainManifest {
+                domain_key,
+                phase_code,
+                label,
+                section_anchor,
+                tables,
+                record_count,
+                evidence_link_count,
+                revoked_or_inactive_count,
+                earliest_recorded_at: bounds.0,
+                latest_recorded_at: bounds.1,
+                has_records,
+                redacted_fields,
+                domain_sha256,
+            })
+        };
+
+        let mut domains = vec![
+            build_domain(
+                "cobertura",
+                "HIAV",
+                "Cobertura descritiva de evidências",
+                "cobertura",
+                vec!["evidence_links"],
+                evidence_links_rows,
+                evidence_links_rows,
+                0,
+                evidence_links_bounds.clone(),
+                vec![],
+            )?,
+            build_domain(
+                "trajetoria",
+                "HILT",
+                "Auditoria longitudinal e trajetórias",
+                "auditoria-longitudinal",
+                vec![
+                    "hmaa_sessions",
+                    "personal_entries",
+                    "professional_results",
+                    "runs",
+                ],
+                runs_rows + hmaa_sessions_rows + personal_entries_rows + professional_results_rows,
+                evidence_links_rows,
+                0,
+                combine_bounds(&[
+                    runs_bounds.clone(),
+                    hmaa_sessions_bounds.clone(),
+                    personal_entries_bounds.clone(),
+                    professional_results_bounds.clone(),
+                ]),
+                vec!["personal_entries.narrative", "runs.answers_json"],
+            )?,
+            build_domain(
+                "proveniencia",
+                "HIPA",
+                "Proveniência e reprodutibilidade",
+                "auditoria-proveniencia",
+                vec!["evidence_links", "runs"],
+                evidence_links_rows + runs_rows,
+                evidence_links_rows,
+                0,
+                combine_bounds(&[evidence_links_bounds.clone(), runs_bounds.clone()]),
+                vec!["runs.answers_json"],
+            )?,
+            build_domain(
+                "prontidao",
+                "HIMC",
+                "Prontidão multimétodo",
+                "prontidao-multimetodo",
+                vec!["evidence_links", "runs"],
+                runs_rows + evidence_links_rows,
+                evidence_links_rows,
+                0,
+                combine_bounds(&[runs_bounds.clone(), evidence_links_bounds.clone()]),
+                vec!["runs.answers_json"],
+            )?,
+            build_domain(
+                "cobertura-operacional",
+                "HICO",
+                "Cobertura operacional de protocolos",
+                "cobertura-operacional",
+                vec!["evidence_links", "hmaa_plan"],
+                evidence_links_rows + hmaa_plan_rows,
+                evidence_links_rows,
+                hmaa_plan_inactive,
+                combine_bounds(&[evidence_links_bounds.clone(), hmaa_plan_bounds.clone()]),
+                vec!["hmaa_plan.settings_json"],
+            )?,
+            build_domain(
+                "calibracao",
+                "HICA",
+                "Calibração multimétodo",
+                "calibracao-multimetodo",
+                vec!["evidence_links", "runs"],
+                runs_rows + evidence_links_rows,
+                evidence_links_rows,
+                0,
+                combine_bounds(&[runs_bounds, evidence_links_bounds]),
+                vec!["runs.answers_json"],
+            )?,
+            build_domain(
+                "avaliacoes-externas",
+                "HIEA",
+                "Avaliações externas e curadoria",
+                "avaliacoes-externas",
+                vec!["evidence_links", "professional_results"],
+                professional_results_rows,
+                links_avaliacao_externa,
+                0,
+                professional_results_bounds,
+                vec![],
+            )?,
+            build_domain(
+                "planos-investigacao",
+                "HISP",
+                "Planos de investigação e sessões guiadas",
+                "planos-investigacao",
+                vec![
+                    "hmaa_drafts",
+                    "hmaa_events",
+                    "hmaa_plan",
+                    "hmaa_sessions",
+                    "research_sessions",
+                ],
+                hmaa_plan_rows
+                    + hmaa_events_rows
+                    + hmaa_sessions_rows
+                    + hmaa_drafts_rows
+                    + research_sessions_rows,
+                links_sessao,
+                hmaa_plan_inactive + research_sessions_stopped,
+                combine_bounds(&[
+                    hmaa_plan_bounds,
+                    hmaa_events_bounds,
+                    hmaa_sessions_bounds,
+                    hmaa_drafts_bounds,
+                    research_sessions_bounds,
+                ]),
+                vec!["hmaa_drafts.answers_json", "hmaa_plan.settings_json"],
+            )?,
+            build_domain(
+                "fontes-digitais",
+                "HIDS",
+                "Fontes digitais e extração",
+                "fontes-digitais",
+                vec!["digital_sources", "evidence_links"],
+                digital_sources_rows,
+                links_dpe,
+                digital_sources_inactive,
+                digital_sources_bounds,
+                vec![],
+            )?,
+            build_domain(
+                "registros-pessoais",
+                "HIPN",
+                "Registros pessoais e versões de atividade",
+                "registros-pessoais",
+                vec!["evidence_links", "personal_entries", "personal_profile"],
+                personal_entries_rows,
+                links_caderno,
+                personal_profile_revoked,
+                personal_entries_bounds,
+                vec!["personal_entries.narrative", "personal_profile.alias"],
+            )?,
+        ];
+        domains.sort_by(|a, b| a.domain_key.cmp(b.domain_key));
+
+        let total_domains = domains.len();
+        let populated_domains = domains.iter().filter(|d| d.has_records).count();
+        let empty_domains = total_domains.saturating_sub(populated_domains);
+
+        let domain_digests: Vec<ConsolidatedDomainDigestRef<'_>> = domains
+            .iter()
+            .map(|d| ConsolidatedDomainDigestRef {
+                domain_key: d.domain_key,
+                domain_sha256: &d.domain_sha256,
+            })
+            .collect();
+
+        // Master canonical digest strictly excludes generated_at so repeated reads on unchanged DB state match.
+        let master_payload = ConsolidatedMasterHashPayload {
+            schema: "hirs-ultra.evidence.consolidated-dossier/v1",
+            domains: &domain_digests,
+            table_counts: &table_counts,
+            integrity_hygiene: &integrity_hygiene,
+        };
+        let master_bytes = serde_json::to_vec(&master_payload).map_err(|_| StoreError::Database)?;
+        let master_sha256 = sha256_hex(&master_bytes);
+
+        Ok(ConsolidatedDossier {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.consolidated-dossier/v1",
+            ontology_release: &ONTOLOGY["release"],
+            generated_at,
+            total_domains,
+            populated_domains,
+            empty_domains,
+            total_table_rows,
+            table_counts,
+            integrity_hygiene,
+            domains,
+            master_sha256,
+            abstention: "Consolidação estritamente descritiva de manifestos de domínio, contagens estruturais das 12 tabelas SQLCipher e resumos SHA-256 para fins exclusivos de auditoria e reprodutibilidade. Este dossiê mantém abstenção explícita de inferência conjunta entre métodos e nunca representa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade, ranking ou diagnóstico.",
+        })
+    }
 }
 
 fn personal_entry_alignment_label(code: &str) -> &'static str {
@@ -4557,4 +4959,84 @@ struct PersonalEntryAuditItem {
     recorded_at: String,
     linked_evidence_count: usize,
     linked_targets: Vec<String>,
+}
+
+#[derive(Serialize)]
+struct ConsolidatedDomainHashPayload<'a> {
+    domain_key: &'static str,
+    phase_code: &'static str,
+    label: &'static str,
+    section_anchor: &'static str,
+    tables: &'a [&'static str],
+    record_count: usize,
+    evidence_link_count: usize,
+    revoked_or_inactive_count: usize,
+    earliest_recorded_at: Option<&'a str>,
+    latest_recorded_at: Option<&'a str>,
+    has_records: bool,
+    redacted_fields: &'a [&'static str],
+}
+
+#[derive(Serialize)]
+struct ConsolidatedDomainDigestRef<'a> {
+    domain_key: &'static str,
+    domain_sha256: &'a str,
+}
+
+#[derive(Serialize)]
+struct ConsolidatedMasterHashPayload<'a> {
+    schema: &'static str,
+    domains: &'a [ConsolidatedDomainDigestRef<'a>],
+    table_counts: &'a [ConsolidatedTableCount],
+    integrity_hygiene: &'a ConsolidatedIntegrityHygiene,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedTableCount {
+    table_name: &'static str,
+    row_count: usize,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedIntegrityHygiene {
+    active_consent_events: usize,
+    revoked_consent_events: usize,
+    evidence_links_total: usize,
+    orphan_evidence_links_count: usize,
+    personal_entries_narrative_exposed: bool,
+    personal_profile_alias_exposed: bool,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedDomainManifest {
+    domain_key: &'static str,
+    phase_code: &'static str,
+    label: &'static str,
+    section_anchor: &'static str,
+    tables: Vec<&'static str>,
+    record_count: usize,
+    evidence_link_count: usize,
+    revoked_or_inactive_count: usize,
+    earliest_recorded_at: Option<String>,
+    latest_recorded_at: Option<String>,
+    has_records: bool,
+    redacted_fields: Vec<&'static str>,
+    domain_sha256: String,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedDossier {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    generated_at: String,
+    total_domains: usize,
+    populated_domains: usize,
+    empty_domains: usize,
+    total_table_rows: usize,
+    table_counts: Vec<ConsolidatedTableCount>,
+    integrity_hygiene: ConsolidatedIntegrityHygiene,
+    domains: Vec<ConsolidatedDomainManifest>,
+    master_sha256: String,
+    abstention: &'static str,
 }

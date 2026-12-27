@@ -1514,6 +1514,70 @@ dd { margin: 0; overflow-wrap: anywhere; }
   margin-bottom: 16px;
 }
 
+.consolidated-dossier-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.consolidated-dossier-sha-card {
+  min-width: 0;
+}
+
+.consolidated-dossier-sha-code,
+.consolidated-dossier-sha-full {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.consolidated-dossier-chart-card {
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.consolidated-dossier-svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+}
+
+.consolidated-dossier-bar-row {
+  cursor: pointer;
+}
+
+.consolidated-dossier-bar-row:focus {
+  outline: 2px solid var(--accent, #2563eb);
+  outline-offset: 2px;
+}
+
+.consolidated-dossier-bar-label,
+.consolidated-dossier-bar-count {
+  font-size: 12px;
+  fill: currentColor;
+}
+
+.consolidated-dossier-bar-active {
+  fill: var(--accent, #2563eb);
+}
+
+.consolidated-dossier-bar-empty {
+  fill: var(--border, #cbd5e1);
+}
+
+.consolidated-dossier-tables-cell {
+  overflow-wrap: anywhere;
+}
+
+.consolidated-dossier-hygiene-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
 @media print {
   .sidebar,
   .mobile-nav,

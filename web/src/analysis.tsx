@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds,
-  type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds,
+  type ConsolidatedDossier, type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -553,6 +553,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [digitalSourcesQuery, setDigitalSourcesQuery] = useState<string>('')
   const [digitalSourcesExportStatus, setDigitalSourcesExportStatus] = useState('')
   const [personalEntriesAudit, setPersonalEntriesAudit] = useState<PersonalEntriesAudit>()
+  const [consolidatedDossier, setConsolidatedDossier] = useState<ConsolidatedDossier>()
+  const [consolidatedDossierExportStatus, setConsolidatedDossierExportStatus] = useState('')
   const [personalEntryAlignmentFilter, setPersonalEntryAlignmentFilter] = useState<PersonalEntryAlignmentFilter>('todos')
   const [personalEntryActivityFilter, setPersonalEntryActivityFilter] = useState<string>('todos')
   const [personalEntryDateFrom, setPersonalEntryDateFrom] = useState<string>('')
@@ -684,8 +686,18 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'dossie-consolidado' && consolidatedDossier) {
+      const section = document.getElementById('dossie-consolidado')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
+    } else if (targetSection === 'cobertura') {
+      const heading = document.getElementById('analysis-page-title')
+      heading?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -700,8 +712,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchInvestigationPlansAudit(controller.signal),
       fetchDigitalSourcesAudit(controller.signal),
       fetchPersonalEntriesAudit(controller.signal),
+      fetchConsolidatedDossier(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -712,6 +725,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setInvestigationPlansAudit(plansAudit)
         setDigitalSourcesAudit(sourcesAudit)
         setPersonalEntriesAudit(entriesAudit)
+        setConsolidatedDossier(dossier)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -2208,6 +2222,84 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setPersonalEntriesExportStatus(`Auditoria de registros pessoais exportada em CSV (${personalEntriesAudit.summary.total_entries} registro(s), 0 narrativa e 0 apelido expostos).`)
   }
 
+  const jumpToAuditSection = (anchor: string) => {
+    setTargetSection(anchor)
+    const targetId = anchor === 'cobertura' ? 'analysis-page-title' : anchor
+    const el = document.getElementById(targetId)
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (anchor !== 'cobertura') el?.focus()
+  }
+
+  const exportConsolidatedDossierJson = () => {
+    if (!consolidatedDossier) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const bundle = {
+      schema: 'hirs-ultra.analysis.consolidated-dossier/v1',
+      exported_at: new Date().toISOString(),
+      provenance: {
+        endpoint: '/api/personal/evidence/consolidated-dossier',
+        source_schema: consolidatedDossier.schema,
+        source_version: consolidatedDossier.version,
+        ontology_release: consolidatedDossier.ontology_release,
+        generated_at: consolidatedDossier.generated_at,
+        master_sha256: consolidatedDossier.master_sha256,
+      },
+      abstention: consolidatedDossier.abstention,
+      total_domains: consolidatedDossier.total_domains,
+      populated_domains: consolidatedDossier.populated_domains,
+      empty_domains: consolidatedDossier.empty_domains,
+      total_table_rows: consolidatedDossier.total_table_rows,
+      integrity_hygiene: consolidatedDossier.integrity_hygiene,
+      table_counts: consolidatedDossier.table_counts,
+      domains: consolidatedDossier.domains,
+    }
+    triggerDownload(
+      `hirs-dossie-consolidado-${stamp}.json`,
+      JSON.stringify(bundle, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setConsolidatedDossierExportStatus(`Dossiê consolidado exportado em JSON (${consolidatedDossier.total_domains} domínios, SHA-256 mestre ${consolidatedDossier.master_sha256.slice(0, 12)}…).`)
+  }
+
+  const exportConsolidatedDossierCsv = () => {
+    if (!consolidatedDossier) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const linesOut: string[] = [
+      '# schema: hirs-ultra.analysis.consolidated-dossier/v1',
+      `# source_schema: ${consolidatedDossier.schema}`,
+      `# ontology_release: ${consolidatedDossier.ontology_release}`,
+      `# master_sha256: ${consolidatedDossier.master_sha256}`,
+      `# total_table_rows: ${consolidatedDossier.total_table_rows}`,
+      `# personal_entries_narrative_exposed: ${consolidatedDossier.integrity_hygiene.personal_entries_narrative_exposed}`,
+      `# personal_profile_alias_exposed: ${consolidatedDossier.integrity_hygiene.personal_profile_alias_exposed}`,
+      'domain_key,phase_code,label,section_anchor,tables,record_count,evidence_link_count,revoked_or_inactive_count,earliest_recorded_at,latest_recorded_at,has_records,redacted_fields,domain_sha256',
+    ]
+    const esc = (val: string) => `"${val.replace(/"/g, '""')}"`
+    for (const domain of consolidatedDossier.domains) {
+      linesOut.push([
+        esc(domain.domain_key),
+        esc(domain.phase_code),
+        esc(domain.label),
+        esc(domain.section_anchor),
+        esc(domain.tables.join(';')),
+        String(domain.record_count),
+        String(domain.evidence_link_count),
+        String(domain.revoked_or_inactive_count),
+        esc(domain.earliest_recorded_at ?? ''),
+        esc(domain.latest_recorded_at ?? ''),
+        String(domain.has_records),
+        esc(domain.redacted_fields.join(';')),
+        esc(domain.domain_sha256),
+      ].join(','))
+    }
+    triggerDownload(
+      `hirs-dossie-consolidado-${stamp}.csv`,
+      linesOut.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setConsolidatedDossierExportStatus(`Dossiê consolidado exportado em CSV (${consolidatedDossier.total_domains} domínios, SHA-256 mestre ${consolidatedDossier.master_sha256.slice(0, 12)}…).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -2390,6 +2482,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {personalEntriesAudit && (
               <a className="section-jump-link" href="#analise?secao=registros-pessoais" onClick={(e) => { e.preventDefault(); setTargetSection('registros-pessoais'); const el = document.getElementById('registros-pessoais'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Registros pessoais
+              </a>
+            )}
+            {consolidatedDossier && (
+              <a className="section-jump-link" href="#analise?secao=dossie-consolidado" onClick={(e) => { e.preventDefault(); setTargetSection('dossie-consolidado'); const el = document.getElementById('dossie-consolidado'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Dossiê consolidado
               </a>
             )}
           </nav>
@@ -6193,6 +6290,213 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <p className="muted small">
                   Proveniência: <code>{personalEntriesAudit.schema}</code> v{personalEntriesAudit.version} (ontologia {personalEntriesAudit.ontology_release}, consentimento ativo {personalEntriesAudit.profile_state.active_consent_version}, gerado em {personalEntriesAudit.generated_at}). Guardrails: {personalEntriesAudit.epistemic_limits.narrative_text_exposed} narrativa(s) exposta(s), {personalEntriesAudit.epistemic_limits.alias_exposed} apelido(s) exposto(s), {personalEntriesAudit.epistemic_limits.personality_inference_computed} inferência(s) de personalidade, {personalEntriesAudit.epistemic_limits.sentiment_inference_computed} de sentimento/afeto, {personalEntriesAudit.epistemic_limits.clinical_inference_computed} clínica(s), {personalEntriesAudit.epistemic_limits.ranking_computed} ranking(s).
+                </p>
+              </section>
+            )
+          })()}
+
+          {consolidatedDossier && (() => {
+            const maxDomainCount = Math.max(1, ...consolidatedDossier.domains.map((d) => d.record_count))
+            const chartRowHeight = 32
+            const chartHeight = consolidatedDossier.domains.length * chartRowHeight + 20
+            return (
+              <section id="dossie-consolidado" className="section-card" tabIndex={-1} aria-labelledby="consolidated-dossier-title">
+                <div className="section-header-row">
+                  <div>
+                    <h2 id="consolidated-dossier-title">Dossiê consolidado de auditoria descritiva</h2>
+                    <p className="muted">
+                      Manifesto canônico SHA-256 por domínio de auditoria e inventário estrutural das 12 tabelas SQLCipher sob consentimento ativo.
+                    </p>
+                  </div>
+                </div>
+
+                <p className="epistemic-banner" role="note">
+                  {consolidatedDossier.abstention}
+                </p>
+
+                <div className="consolidated-dossier-kpis" aria-label="Indicadores descritivos do dossiê consolidado">
+                  <div className="kpi-card">
+                    <span className="kpi-label">Domínios auditados</span>
+                    <strong className="kpi-value">{consolidatedDossier.total_domains}</strong>
+                  </div>
+                  <div className="kpi-card">
+                    <span className="kpi-label">Domínios com registros</span>
+                    <strong className="kpi-value">{consolidatedDossier.populated_domains}</strong>
+                  </div>
+                  <div className="kpi-card">
+                    <span className="kpi-label">Total de linhas (12 tabelas)</span>
+                    <strong className="kpi-value">{consolidatedDossier.total_table_rows}</strong>
+                  </div>
+                  <div className="kpi-card consolidated-dossier-sha-card">
+                    <span className="kpi-label">Manifesto SHA-256 mestre</span>
+                    <strong className="kpi-value consolidated-dossier-sha-code" title={consolidatedDossier.master_sha256}>
+                      <code>{consolidatedDossier.master_sha256.slice(0, 16)}…</code>
+                    </strong>
+                    <span className="muted small consolidated-dossier-sha-full">
+                      <code>{consolidatedDossier.master_sha256}</code>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="chart-card consolidated-dossier-chart-card">
+                  <h3>Contagem descritiva de registros por domínio de auditoria</h3>
+                  <p className="muted small">
+                    Selecione ou acione qualquer barra de domínio para navegar diretamente até a seção correspondente em Análise.
+                  </p>
+                  <svg
+                    className="consolidated-dossier-svg"
+                    viewBox={`0 0 640 ${chartHeight}`}
+                    role="img"
+                    aria-label="Gráfico descritivo de barras horizontais mostrando a contagem exata de registros por domínio de auditoria"
+                  >
+                    {consolidatedDossier.domains.map((domain, idx) => {
+                      const y = 10 + idx * chartRowHeight
+                      const barMaxWidth = 340
+                      const barWidth = domain.record_count === 0 ? 2 : Math.max(8, Math.round((domain.record_count / maxDomainCount) * barMaxWidth))
+                      return (
+                        <g
+                          key={domain.domain_key}
+                          className="consolidated-dossier-bar-row"
+                          role="button"
+                          tabIndex={0}
+                          aria-label={`Ir para ${domain.phase_code} — ${domain.label} (${domain.record_count} registros)`}
+                          onClick={() => jumpToAuditSection(domain.section_anchor)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              jumpToAuditSection(domain.section_anchor)
+                            }
+                          }}
+                        >
+                          <text x="6" y={y + 18} className="consolidated-dossier-bar-label">
+                            {domain.phase_code} · {domain.domain_key}
+                          </text>
+                          <rect
+                            x="230"
+                            y={y + 5}
+                            width={barWidth}
+                            height="18"
+                            rx="3"
+                            className={domain.has_records ? 'consolidated-dossier-bar-active' : 'consolidated-dossier-bar-empty'}
+                          />
+                          <text x={238 + barWidth} y={y + 18} className="consolidated-dossier-bar-count">
+                            {domain.record_count}
+                          </text>
+                        </g>
+                      )
+                    })}
+                  </svg>
+                </div>
+
+                <h3>Manifesto por domínio de auditoria</h3>
+                <div className="matrix-scroll">
+                  <table className="data-table consolidated-dossier-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Fase</th>
+                        <th scope="col">Domínio</th>
+                        <th scope="col">Tabelas SQLCipher</th>
+                        <th scope="col">Registros</th>
+                        <th scope="col">Vínculos</th>
+                        <th scope="col">Intervalo temporal</th>
+                        <th scope="col">SHA-256 do domínio</th>
+                        <th scope="col">Ação</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {consolidatedDossier.domains.map((domain) => (
+                        <tr key={domain.domain_key}>
+                          <td><code>{domain.phase_code}</code></td>
+                          <td>
+                            <strong>{domain.label}</strong>
+                            <div className="muted small"><code>{domain.domain_key}</code></div>
+                          </td>
+                          <td className="consolidated-dossier-tables-cell">
+                            {domain.tables.map((t) => (
+                              <code key={t}>{t} </code>
+                            ))}
+                          </td>
+                          <td>{domain.record_count}</td>
+                          <td>{domain.evidence_link_count}</td>
+                          <td className="small">
+                            {domain.earliest_recorded_at
+                              ? `${domain.earliest_recorded_at.slice(0, 10)} → ${(domain.latest_recorded_at ?? domain.earliest_recorded_at).slice(0, 10)}`
+                              : 'Sem registros'}
+                          </td>
+                          <td>
+                            <code title={domain.domain_sha256}>{domain.domain_sha256.slice(0, 12)}…</code>
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="button secondary small"
+                              aria-label={`Abrir seção ${domain.label}`}
+                              onClick={() => jumpToAuditSection(domain.section_anchor)}
+                            >
+                              Abrir seção
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="consolidated-dossier-hygiene-grid">
+                  <div className="card">
+                    <h3>Inventário das 12 tabelas SQLCipher</h3>
+                    <div className="matrix-scroll">
+                      <table className="data-table">
+                        <thead>
+                          <tr>
+                            <th scope="col">Tabela</th>
+                            <th scope="col">Linhas</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {consolidatedDossier.table_counts.map((tc) => (
+                            <tr key={tc.table_name}>
+                              <td><code>{tc.table_name}</code></td>
+                              <td>{tc.row_count}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div className="card">
+                    <h3>Higiene referencial e salvaguardas de privacidade</h3>
+                    <dl>
+                      <dt>Eventos de consentimento aceitos</dt>
+                      <dd>{consolidatedDossier.integrity_hygiene.active_consent_events}</dd>
+                      <dt>Eventos de consentimento revogados</dt>
+                      <dd>{consolidatedDossier.integrity_hygiene.revoked_consent_events}</dd>
+                      <dt>Total de vínculos de evidência</dt>
+                      <dd>{consolidatedDossier.integrity_hygiene.evidence_links_total}</dd>
+                      <dt>Vínculos órfãos (sem fonte ativa em hiie_sources)</dt>
+                      <dd>{consolidatedDossier.integrity_hygiene.orphan_evidence_links_count}</dd>
+                      <dt>Exposição de personal_entries.narrative</dt>
+                      <dd>{consolidatedDossier.integrity_hygiene.personal_entries_narrative_exposed ? 'Sim' : 'Não (0 narrativas expostas)'}</dd>
+                      <dt>Exposição de personal_profile.alias</dt>
+                      <dd>{consolidatedDossier.integrity_hygiene.personal_profile_alias_exposed ? 'Sim' : 'Não (0 apelidos expostos)'}</dd>
+                    </dl>
+                  </div>
+                </div>
+
+                <div className="analysis-export-bar" role="group" aria-label="Exportação do dossiê consolidado">
+                  <button type="button" className="button secondary" onClick={exportConsolidatedDossierJson}>
+                    Exportar dossiê consolidado (JSON)
+                  </button>
+                  <button type="button" className="button secondary" onClick={exportConsolidatedDossierCsv}>
+                    Exportar dossiê consolidado (CSV)
+                  </button>
+                </div>
+                {consolidatedDossierExportStatus && (
+                  <p className="muted small" role="status">{consolidatedDossierExportStatus}</p>
+                )}
+
+                <p className="muted small">
+                  Proveniência: <code>{consolidatedDossier.schema}</code> v{consolidatedDossier.version} (ontologia {consolidatedDossier.ontology_release}, gerado em {consolidatedDossier.generated_at}, domínios populados {consolidatedDossier.populated_domains}/{consolidatedDossier.total_domains}).
                 </p>
               </section>
             )

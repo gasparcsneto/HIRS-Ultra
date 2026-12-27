@@ -6128,3 +6128,137 @@ await page.goto('/#atlas')
   expect((await page.request.get('/api/personal/evidence/personal-entries-audit')).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+
+test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e exportação JSON/CSV', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+
+  await page.goto('/#atlas')
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  const origin = new URL(page.url()).origin
+  const post = (url: string, data: unknown) =>
+    page.request.post(url, { data, headers: { Origin: origin } })
+
+  // Garantir estado inicial sem consentimento ativo -> 403
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/consolidated-dossier')).status()).toBe(403)
+
+  const aliasSentinel = 'ApelidoSinteticoHICPE2ENaoPodeVazar'
+  const narrativeSentinel = 'NarrativaPrivadaHICPE2ENaoPodeVazar'
+
+  // Ativar consentimento sintético
+  expect((await post('/api/personal/profile', {
+    alias: aliasSentinel,
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  // Criar registro pessoal com narrativa sentinela + vínculo de evidência
+  const entryId = globalThis.crypto.randomUUID()
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    context: 'estudo',
+    narrative: `${narrativeSentinel} registro sintetico para auditoria consolidada HICP`,
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/evidence', {
+    node_id: 'rdoc-controle-cognitivo',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // Duas leituras consecutivas sobre estado inalterado devem produzir o mesmo master_sha256
+  const res1 = await page.request.get('/api/personal/evidence/consolidated-dossier')
+  expect(res1.status()).toBe(200)
+  const dossier1 = await res1.json()
+  const res2 = await page.request.get('/api/personal/evidence/consolidated-dossier')
+  expect(res2.status()).toBe(200)
+  const dossier2 = await res2.json()
+
+  expect(dossier1.schema).toBe('hirs-ultra.evidence.consolidated-dossier/v1')
+  expect(dossier1.total_domains).toBe(10)
+  expect(dossier1.domains).toHaveLength(10)
+  expect(dossier1.table_counts).toHaveLength(12)
+  expect(dossier1.master_sha256).toHaveLength(64)
+  expect(dossier1.master_sha256).toBe(dossier2.master_sha256)
+  expect(dossier1.integrity_hygiene.personal_entries_narrative_exposed).toBe(false)
+  expect(dossier1.integrity_hygiene.personal_profile_alias_exposed).toBe(false)
+  expect(dossier1.integrity_hygiene.orphan_evidence_links_count).toBe(0)
+
+  const rawApiText = JSON.stringify(dossier1)
+  expect(rawApiText).not.toContain(aliasSentinel)
+  expect(rawApiText).not.toContain(narrativeSentinel)
+
+  // Navegar para #analise?secao=dossie-consolidado
+  await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
+  const section = page.locator('#dossie-consolidado')
+  await expect(section).toBeVisible()
+  await expect(section.getByRole('heading', { level: 2, name: 'Dossiê consolidado de auditoria descritiva' })).toBeVisible()
+  await expect(section).toContainText(dossier1.master_sha256)
+  await expect(section).toContainText('abstenção explícita de inferência conjunta')
+  await expect(section).not.toContainText(aliasSentinel)
+  await expect(section).not.toContainText(narrativeSentinel)
+
+  // Gráfico SVG descritivo e tabela do manifesto de domínios
+  const chart = section.getByRole('img', {
+    name: 'Gráfico descritivo de barras horizontais mostrando a contagem exata de registros por domínio de auditoria',
+  })
+  await expect(chart).toBeVisible()
+
+  // Botão de salto direto para uma seção de domínio (HIPN)
+  await section.getByRole('button', { name: 'Abrir seção Registros pessoais e versões de atividade', exact: true }).click()
+  await expect(page.locator('#registros-pessoais')).toBeVisible()
+
+  // Exportação JSON e CSV do dossiê consolidado
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar dossiê consolidado (JSON)', exact: true }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-dossie-consolidado-\d{4}-\d{2}-\d{2}\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonText = ''
+  for await (const chunk of jsonStream!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.consolidated-dossier/v1')
+  expect(exportedJson.provenance.master_sha256).toBe(dossier1.master_sha256)
+  expect(exportedJson.domains).toHaveLength(10)
+  expect(exportedJson.table_counts).toHaveLength(12)
+  expect(jsonText).not.toContain(aliasSentinel)
+  expect(jsonText).not.toContain(narrativeSentinel)
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar dossiê consolidado (CSV)', exact: true }).click(),
+  ])
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-dossie-consolidado-\d{4}-\d{2}-\d{2}\.csv$/)
+  const csvStream = await csvDownload.createReadStream()
+  let csvText = ''
+  for await (const chunk of csvStream!) csvText += chunk.toString('utf8')
+  expect(csvText).toContain('# schema: hirs-ultra.analysis.consolidated-dossier/v1')
+  expect(csvText).toContain(`# master_sha256: ${dossier1.master_sha256}`)
+  expect(csvText).toContain('# personal_entries_narrative_exposed: false')
+  expect(csvText).toContain('# personal_profile_alias_exposed: false')
+  expect(csvText).not.toContain(aliasSentinel)
+  expect(csvText).not.toContain(narrativeSentinel)
+
+  // Zero estouro horizontal em 320x740
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
+  // Revogação bloqueia imediatamente com 403
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/consolidated-dossier')).status()).toBe(403)
+  expect(errors).toEqual([])
+})
