@@ -7044,6 +7044,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                             }
                           }}
                         >
+                          <rect x="0" y={y} width="640" height={chartRowHeight} fill="transparent" />
                           <text x="6" y={y + 18} className="consolidated-dossier-bar-label">
                             {domain.phase_code} · {domain.domain_key}
                           </text>

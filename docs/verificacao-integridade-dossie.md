@@ -18,7 +18,7 @@ O objetivo é permitir que o pesquisador:
   - `master_sha256_valid`, `all_domain_hashes_valid`, `privacy_guards_intact`, `self_integrity_valid`, `matches_live_master_sha256`;
   - `duplicate_domain_keys`, `duplicate_table_names`;
   - `domains_unchanged_count`, `domains_modified_count`, `domains_added_in_live_count`, `domains_missing_from_live_count`, `tables_unchanged_count`, `tables_modified_count`;
-  - `domain_diffs`: comparação ordenada por `domain_key` com validade do `domain_sha256` do snapshot, correspondência com o banco atual, mudança de `source_audit_sha256` (como o `governance_sha256` da HICG), deltas assinados de `record_count`, `evidence_link_count` e `revoked_or_inactive_count`, e situação (`unchanged`, `modified`, `added_in_live`, `removed_in_live`);
+  - `domain_diffs`: comparação ordenada por `domain_key` com validade do `domain_sha256` do snapshot, correspondência com o banco atual, mudança de `source_audit_sha256` (como o `governance_sha256` da HICG e o `structural_integrity_sha256` da HISI), deltas assinados de `record_count`, `evidence_link_count` e `revoked_or_inactive_count`, e situação (`unchanged`, `modified`, `added_in_live`, `removed_in_live`);
   - `table_diffs`: deltas assinados de linhas nas 12 tabelas SQLCipher;
   - `hygiene_diff`: deltas de eventos de consentimento, vínculos de evidência, vínculos órfãos e confirmação das salvaguardas de privacidade;
   - `abstention`: declaração explícita de abstenção científica.

@@ -28,7 +28,8 @@ CLI_SCRIPT = REPO_ROOT / "scripts" / "verify_consolidated_dossier.py"
 # server/src/storage/evidence.rs::provenance_hash_tests::consolidated_dossier_canonical_hash_vector_matches_python_verifier
 RUST_VECTOR_D1_SHA256 = "29cda10167d344e21653529f64d82f252f582ea6a9d425c171bb092b6abff447"
 RUST_VECTOR_D2_SHA256 = "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297"
-RUST_VECTOR_MASTER_SHA256 = "110bbee4a1fc2d0b18aa14ca4dd6e77ed4fbcf897ed4bfb37ad31ceec88eb96a"
+RUST_VECTOR_D3_SHA256 = "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91"
+RUST_VECTOR_MASTER_SHA256 = "b27d19cc05695bc912299bed7fef15f909413e8d01336f895cd8d616d60d5280"
 
 
 def build_canonical_api_snapshot() -> dict:
@@ -64,13 +65,42 @@ def build_canonical_api_snapshot() -> dict:
         "source_audit_sha256": "a" * 64,
         "domain_sha256": RUST_VECTOR_D2_SHA256,
     }
+    d3 = {
+        "domain_key": "integridade-estrutural",
+        "phase_code": "HISI",
+        "label": "Integridade estrutural, proveniência referencial e coerência temporal",
+        "section_anchor": "integridade-estrutural",
+        "tables": [
+            "consent_events",
+            "digital_sources",
+            "evidence_links",
+            "hmaa_drafts",
+            "hmaa_events",
+            "hmaa_plan",
+            "hmaa_sessions",
+            "personal_entries",
+            "personal_profile",
+            "professional_results",
+            "research_sessions",
+            "runs",
+        ],
+        "record_count": 12,
+        "evidence_link_count": 1,
+        "revoked_or_inactive_count": 0,
+        "earliest_recorded_at": None,
+        "latest_recorded_at": None,
+        "has_records": True,
+        "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+        "source_audit_sha256": "b" * 64,
+        "domain_sha256": RUST_VECTOR_D3_SHA256,
+    }
     return {
         "version": "1.0.0",
         "schema": API_SCHEMA,
         "ontology_release": "2026.1",
         "generated_at": "2026-12-27T16:00:00Z",
-        "total_domains": 2,
-        "populated_domains": 2,
+        "total_domains": 3,
+        "populated_domains": 3,
         "empty_domains": 0,
         "total_table_rows": 3,
         "table_counts": [
@@ -85,7 +115,7 @@ def build_canonical_api_snapshot() -> dict:
             "personal_entries_narrative_exposed": False,
             "personal_profile_alias_exposed": False,
         },
-        "domains": [d1, d2],
+        "domains": [d1, d2, d3],
         "master_sha256": RUST_VECTOR_MASTER_SHA256,
         "abstention": "Abstenção descritiva sintética.",
     }
@@ -121,6 +151,7 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertEqual(res["recomputed_master_sha256"], RUST_VECTOR_MASTER_SHA256)
         self.assertEqual(res["domains"][0]["recomputed_domain_sha256"], RUST_VECTOR_D1_SHA256)
         self.assertEqual(res["domains"][1]["recomputed_domain_sha256"], RUST_VECTOR_D2_SHA256)
+        self.assertEqual(res["domains"][2]["recomputed_domain_sha256"], RUST_VECTOR_D3_SHA256)
 
     def test_valid_ui_exported_bundle_payload(self) -> None:
         api_snap = build_canonical_api_snapshot()
@@ -162,11 +193,18 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
 
     def test_detects_tampered_source_audit_sha256(self) -> None:
         snap = build_canonical_api_snapshot()
-        snap["domains"][1]["source_audit_sha256"] = "b" * 64
+        snap["domains"][1]["source_audit_sha256"] = "c" * 64
         res = verify_snapshot(snap)
         self.assertFalse(res["self_integrity_valid"])
         self.assertFalse(res["domains"][1]["domain_sha256_valid"])
         self.assertFalse(res["master_sha256_valid"])
+
+        snap_hisi = build_canonical_api_snapshot()
+        snap_hisi["domains"][2]["source_audit_sha256"] = "d" * 64
+        res_hisi = verify_snapshot(snap_hisi)
+        self.assertFalse(res_hisi["self_integrity_valid"])
+        self.assertFalse(res_hisi["domains"][2]["domain_sha256_valid"])
+        self.assertFalse(res_hisi["master_sha256_valid"])
 
     def test_detects_duplicate_domain_key(self) -> None:
         snap = build_canonical_api_snapshot()
@@ -195,13 +233,14 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         same_diff = compare_snapshots(snap_a, copy.deepcopy(snap_a))
         self.assertTrue(same_diff["both_self_integrity_valid"])
         self.assertTrue(same_diff["master_sha256_identical"])
-        self.assertEqual(same_diff["domains_unchanged_count"], 2)
+        self.assertEqual(same_diff["domains_unchanged_count"], 3)
         self.assertEqual(same_diff["domains_modified_count"], 0)
         self.assertEqual(same_diff["tables_modified_count"], 0)
 
         snap_b = copy.deepcopy(snap_a)
         snap_b["domains"][0]["record_count"] = 5
         snap_b["domains"][0]["evidence_link_count"] = 3
+        snap_b["domains"][2]["source_audit_sha256"] = "e" * 64
         snap_b["table_counts"][1]["row_count"] = 5
         snap_b["integrity_hygiene"]["evidence_links_total"] = 3
         snap_b = resign_snapshot(snap_b)
@@ -210,7 +249,10 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertTrue(mod_diff["both_self_integrity_valid"])
         self.assertFalse(mod_diff["master_sha256_identical"])
         self.assertEqual(mod_diff["domains_unchanged_count"], 1)
-        self.assertEqual(mod_diff["domains_modified_count"], 1)
+        self.assertEqual(mod_diff["domains_modified_count"], 2)
+        hisi_diff = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "integridade-estrutural")
+        self.assertEqual(hisi_diff["status"], "modified")
+        self.assertTrue(hisi_diff["source_audit_sha256_changed"])
         self.assertEqual(mod_diff["tables_modified_count"], 1)
         hipn = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "registros-pessoais")
         self.assertEqual(hipn["status"], "modified")

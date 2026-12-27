@@ -6212,8 +6212,8 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const dossier2 = await res2.json()
 
   expect(dossier1.schema).toBe('hirs-ultra.evidence.consolidated-dossier/v1')
-  expect(dossier1.total_domains).toBe(11)
-  expect(dossier1.domains).toHaveLength(11)
+  expect(dossier1.total_domains).toBe(12)
+  expect(dossier1.domains).toHaveLength(12)
   expect(dossier1.table_counts).toHaveLength(12)
   expect(dossier1.master_sha256).toHaveLength(64)
   expect(dossier1.master_sha256).toBe(dossier2.master_sha256)
@@ -6236,8 +6236,22 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const governance = await governanceRes.json()
   expect(hicgDomain.source_audit_sha256).toBe(governance.governance_sha256)
   expect(hicgDomain.record_count).toBe(governance.total_events)
+  // HISI integrada como 12º domínio, com proveniência structural_integrity_sha256
+  const hisiDomain = dossier1.domains.find((domain: { phase_code: string }) => domain.phase_code === 'HISI')
+  expect(hisiDomain).toBeTruthy()
+  expect(hisiDomain.domain_key).toBe('integridade-estrutural')
+  expect(hisiDomain.section_anchor).toBe('integridade-estrutural')
+  expect(hisiDomain.tables).toHaveLength(12)
+  const structuralRes = await page.request.get('/api/personal/evidence/structural-integrity-audit')
+  expect(structuralRes.status()).toBe(200)
+  const structural = await structuralRes.json()
+  expect(hisiDomain.source_audit_sha256).toBe(structural.structural_integrity_sha256)
+  expect(hisiDomain.record_count).toBe(structural.total_checks)
+
   for (const domain of dossier1.domains) {
-    if (domain.phase_code !== 'HICG') expect(domain.source_audit_sha256).toBeNull()
+    if (domain.phase_code !== 'HICG' && domain.phase_code !== 'HISI') {
+      expect(domain.source_audit_sha256).toBeNull()
+    }
   }
 
   // Navegar para #analise?secao=dossie-consolidado
@@ -6264,11 +6278,18 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
   await expect(section).toBeVisible()
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HICG')
-  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(11)
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('HISI')
+  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(12)
   const hicgBar = chart.getByRole('button', { name: /^Ir para HICG — / })
   await expect(hicgBar).toHaveCount(1)
   await hicgBar.click()
   await expect(page.locator('#governanca-consentimento')).toBeVisible()
+  await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
+  await expect(section).toBeVisible()
+  const hisiBar = chart.getByRole('button', { name: /^Ir para HISI — / })
+  await expect(hisiBar).toHaveCount(1)
+  await hisiBar.click()
+  await expect(page.locator('#integridade-estrutural')).toBeVisible()
   await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
   await expect(section).toBeVisible()
   await section.getByRole('button', { name: 'Abrir seção Governança de consentimento, versões de termos e trilha de revogações', exact: true }).click()
@@ -6281,29 +6302,33 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const linksFilter = section.getByLabel('Vínculos no dossiê consolidado', { exact: true })
   const searchInput = section.getByLabel('Buscar no dossiê consolidado', { exact: true })
   const resetBtn = section.getByRole('button', { name: 'Restaurar recorte do dossiê consolidado', exact: true })
-  const sliceSummary = section.getByText(/Exibindo \d+ de 11 domínios/)
-  await expect(sliceSummary).toContainText('Exibindo 11 de 11 domínios')
+  const sliceSummary = section.getByText(/Exibindo \d+ de 12 domínios/)
+  await expect(sliceSummary).toContainText('Exibindo 12 de 12 domínios')
   await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
 
   const populated = dossier1.domains.filter((domain: { has_records: boolean }) => domain.has_records).length
   const empty = dossier1.domains.filter((domain: { has_records: boolean }) => !domain.has_records).length
   await statusFilter.selectOption('povoados')
-  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 11 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 12 domínios`)
   await statusFilter.selectOption('vazios')
-  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 11 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 12 domínios`)
   await statusFilter.selectOption('todos')
 
   const withLinks = dossier1.domains.filter((domain: { evidence_link_count: number }) => domain.evidence_link_count > 0).length
   await linksFilter.selectOption('com_vinculos')
-  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 11 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 12 domínios`)
   await linksFilter.selectOption('todos')
 
   await searchInput.fill('HIPN')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 11 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 12 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HIPN')
   await searchInput.fill('HICG')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 11 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 12 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('governanca-consentimento')
+  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
+  await searchInput.fill('HISI')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 12 domínios')
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('integridade-estrutural')
   await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
   await searchInput.fill('consent_events')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HICG')
@@ -6312,10 +6337,10 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(sliceSummary).not.toContainText('Exibindo 0 de 12 tabelas')
 
   await searchInput.fill(narrativeSentinel)
-  await expect(sliceSummary).toContainText('Exibindo 0 de 11 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 12 domínios')
   await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
   await searchInput.fill(aliasSentinel)
-  await expect(sliceSummary).toContainText('Exibindo 0 de 11 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 12 domínios')
   await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
 
   await statusFilter.selectOption('povoados')
@@ -6325,7 +6350,7 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(statusFilter).toHaveValue('todos')
   await expect(linksFilter).toHaveValue('todos')
   await expect(searchInput).toHaveValue('')
-  await expect(sliceSummary).toContainText('Exibindo 11 de 11 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 12 de 12 domínios')
   await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
 
   // Atalho contextual em #painel -> #analise?secao=dossie-consolidado
@@ -6350,9 +6375,10 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const exportedJson = JSON.parse(jsonText)
   expect(exportedJson.schema).toBe('hirs-ultra.analysis.consolidated-dossier/v1')
   expect(exportedJson.provenance.master_sha256).toBe(dossier1.master_sha256)
-  expect(exportedJson.domains).toHaveLength(11)
+  expect(exportedJson.domains).toHaveLength(12)
   expect(exportedJson.table_counts).toHaveLength(12)
   expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HICG' && domain.source_audit_sha256 === governance.governance_sha256)).toBe(true)
+  expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HISI' && domain.source_audit_sha256 === structural.structural_integrity_sha256)).toBe(true)
   expect(jsonText).not.toContain(aliasSentinel)
   expect(jsonText).not.toContain(narrativeSentinel)
 
@@ -6654,7 +6680,7 @@ test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de sn
   await expect(resultBox).toBeVisible()
   await expect(resultBox).toContainText('Válido (SHA-256)')
   await expect(resultBox).toContainText('Idêntico ao banco atual')
-  await expect(resultBox).toContainText('0 de 11')
+  await expect(resultBox).toContainText('0 de 12')
   await expect(resultBox).toContainText('0 de 12')
   await expect(resultBox).toContainText('abstenção explícita de inferência conjunta')
   await expect(resultBox).not.toContainText(aliasSentinel)
@@ -6694,6 +6720,9 @@ test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de sn
   const snapB = JSON.parse(JSON.stringify(snapshot))
   const hipnB = snapB.domains.find((d: { domain_key: string }) => d.domain_key === 'registros-pessoais')
   hipnB.record_count += 2
+  const hisiB = snapB.domains.find((d: { domain_key: string }) => d.domain_key === 'integridade-estrutural')
+  expect(hisiB).toBeTruthy()
+  hisiB.source_audit_sha256 = 'c'.repeat(64)
   const peTableB = snapB.table_counts.find((t: { table_name: string }) => t.table_name === 'personal_entries')
   if (peTableB) peTableB.row_count += 2
   snapB.master_sha256 = 'b'.repeat(64)

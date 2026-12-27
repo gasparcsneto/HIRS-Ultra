@@ -50,3 +50,7 @@ A auditoria cobre integralmente as 12 tabelas locais:
 ## Hash Canônico e Exportação
 
 O campo `structural_integrity_sha256` é calculado em SHA-256 sobre a serialização JSON canônica de todas as métricas, verificações e diversidade de versões, excluindo `generated_at`, garantindo determinismo entre leituras consecutivas do mesmo estado do banco. A interface permite filtrar por categoria, status e busca textual e exportar o recorte em JSON (`hirs-ultra.analysis.structural-integrity-audit/v1`) e CSV.
+
+## Integração no Dossiê Consolidado, HIVC e HIVO
+
+A auditoria **HISI** integra o Dossiê Consolidado (`GET /api/personal/evidence/consolidated-dossier`, `#dossie-consolidado`) como o **12º domínio** (`domain_key: "integridade-estrutural"`, `phase_code: "HISI"`), propagando `structural_integrity_sha256` em `source_audit_sha256` para o cálculo canônico de `domain_sha256` e `master_sha256`, com verificação criptográfica completa no servidor (**HIVC**) e no CLI offline em Python (**HIVO**).

@@ -7118,7 +7118,7 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         StatusCode::NO_CONTENT
     );
 
-    // Empty database (aside from personal_profile) => 200 OK with 11 domains & 12 tables.
+    // Empty database (aside from personal_profile) => 200 OK with 12 domains & 12 tables.
     let (status_empty, body_empty) = local(
         &router,
         Method::GET,
@@ -7131,11 +7131,11 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         body_empty["schema"],
         "hirs-ultra.evidence.consolidated-dossier/v1"
     );
-    assert_eq!(body_empty["total_domains"], 11);
-    // HICG counts the active personal-profile consent acceptance as a governance event.
-    assert_eq!(body_empty["populated_domains"], 1);
+    assert_eq!(body_empty["total_domains"], 12);
+    // HICG counts active consent acceptance and HISI always evaluates its 12 structural invariants.
+    assert_eq!(body_empty["populated_domains"], 2);
     assert_eq!(body_empty["empty_domains"], 10);
-    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 11);
+    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 12);
     assert_eq!(body_empty["table_counts"].as_array().unwrap().len(), 12);
     assert_eq!(body_empty["total_table_rows"], 1);
     let empty_master_sha = body_empty["master_sha256"].as_str().unwrap().to_string();
@@ -7265,8 +7265,8 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
 
     // Verify 11 sorted domains & 12 sorted table_counts.
     let domains = body1["domains"].as_array().unwrap();
-    assert_eq!(domains.len(), 11);
-    assert_eq!(body1["total_domains"], 11);
+    assert_eq!(domains.len(), 12);
+    assert_eq!(body1["total_domains"], 12);
     let domain_keys: Vec<&str> = domains
         .iter()
         .map(|d| d["domain_key"].as_str().unwrap())
@@ -7280,6 +7280,7 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
             "cobertura-operacional",
             "fontes-digitais",
             "governanca-consentimento",
+            "integridade-estrutural",
             "planos-investigacao",
             "prontidao",
             "proveniencia",
@@ -7377,13 +7378,39 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         governance["revoked_events"]
     );
     assert_eq!(hicg["has_records"], true);
+    // HISI as the 12th domain: 12 SQLCipher tables, 12 checks and structural_integrity_sha256 provenance.
+    let hisi = domains
+        .iter()
+        .find(|d| d["domain_key"] == "integridade-estrutural")
+        .unwrap();
+    assert_eq!(hisi["phase_code"], "HISI");
+    assert_eq!(hisi["section_anchor"], "integridade-estrutural");
+    assert_eq!(hisi["tables"].as_array().unwrap().len(), 12);
+    assert_eq!(hisi["evidence_link_count"], 1);
+    assert_eq!(hisi["revoked_or_inactive_count"], 0);
+    assert_eq!(hisi["has_records"], true);
+    assert_eq!(hisi["domain_sha256"].as_str().unwrap().len(), 64);
+    let (_, structural) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/structural-integrity-audit",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        hisi["source_audit_sha256"],
+        structural["structural_integrity_sha256"]
+    );
+    assert_eq!(hisi["record_count"], structural["total_checks"]);
+
     for domain in domains {
-        if domain["phase_code"] != "HICG" {
+        if domain["phase_code"] != "HICG" && domain["phase_code"] != "HISI" {
             assert!(domain["source_audit_sha256"].is_null());
         }
     }
     let master_before_consent_change = body1["master_sha256"].as_str().unwrap().to_string();
     let hicg_sha_before = hicg["domain_sha256"].as_str().unwrap().to_string();
+    let hisi_sha_before = hisi["domain_sha256"].as_str().unwrap().to_string();
 
     // Recording a laboratory protocol consent event changes governance_sha256,
     // the HICG domain digest and, deterministically, the master digest.
@@ -7442,11 +7469,33 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         Value::Null,
     )
     .await;
+    let (_, structural_after) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/structural-integrity-audit",
+        Value::Null,
+    )
+    .await;
+    let hisi_after = body_after["domains"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["domain_key"] == "integridade-estrutural")
+        .unwrap()
+        .clone();
+    assert_eq!(
+        hisi_after["source_audit_sha256"],
+        structural_after["structural_integrity_sha256"]
+    );
+    assert_ne!(
+        hisi_after["domain_sha256"].as_str().unwrap(),
+        hisi_sha_before
+    );
     assert_eq!(
         body_after_repeat["master_sha256"],
         body_after["master_sha256"]
     );
-    assert_eq!(body_after_repeat["domains"].as_array().unwrap().len(), 11);
+    assert_eq!(body_after_repeat["domains"].as_array().unwrap().len(), 12);
 
     let raw_json = serde_json::to_string(&body1).unwrap();
     assert!(!raw_json.contains(alias_sentinel));
@@ -7754,7 +7803,7 @@ async fn evidence_consolidated_dossier_verify_enforces_consent_detects_tampering
     assert_eq!(verify_body["all_domain_hashes_valid"], true);
     assert_eq!(verify_body["privacy_guards_intact"], true);
     assert_eq!(verify_body["matches_live_master_sha256"], true);
-    assert_eq!(verify_body["domains_unchanged_count"], 11);
+    assert_eq!(verify_body["domains_unchanged_count"], 12);
     assert_eq!(verify_body["domains_modified_count"], 0);
     assert_eq!(verify_body["tables_unchanged_count"], 12);
     assert_eq!(verify_body["tables_modified_count"], 0);
@@ -7821,6 +7870,35 @@ async fn evidence_consolidated_dossier_verify_enforces_consent_detects_tampering
     assert_eq!(hipn_diff["domain_sha256_valid"], false);
     assert_eq!(hipn_diff["status"], "modified");
 
+    // 5b) Tamper detection on HISI source_audit_sha256 without updating hashes.
+    let mut tampered_hisi = snapshot.clone();
+    let hisi_mut = tampered_hisi["domains"]
+        .as_array_mut()
+        .unwrap()
+        .iter_mut()
+        .find(|d| d["domain_key"] == "integridade-estrutural")
+        .unwrap();
+    hisi_mut["source_audit_sha256"] = json!("0".repeat(64));
+    let (hisi_tamper_status, hisi_tamper_body) = local(
+        &router,
+        Method::POST,
+        "/api/personal/evidence/consolidated-dossier/verify",
+        tampered_hisi,
+    )
+    .await;
+    assert_eq!(hisi_tamper_status, StatusCode::OK);
+    assert_eq!(hisi_tamper_body["self_integrity_valid"], false);
+    assert_eq!(hisi_tamper_body["all_domain_hashes_valid"], false);
+    assert_eq!(hisi_tamper_body["master_sha256_valid"], false);
+    let hisi_tamper_diff = hisi_tamper_body["domain_diffs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["domain_key"] == "integridade-estrutural")
+        .unwrap();
+    assert_eq!(hisi_tamper_diff["domain_sha256_valid"], false);
+    assert_eq!(hisi_tamper_diff["source_audit_sha256_changed"], true);
+
     // 6) Live structural diff: add a second personal entry, then verify the earlier valid snapshot.
     assert_eq!(
         local(
@@ -7860,6 +7938,14 @@ async fn evidence_consolidated_dossier_verify_enforces_consent_detects_tampering
         .unwrap();
     assert_eq!(live_hipn_diff["status"], "modified");
     assert_eq!(live_hipn_diff["record_count_delta"], 1);
+    let live_hisi_diff = diff_body["domain_diffs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["domain_key"] == "integridade-estrutural")
+        .unwrap();
+    assert_eq!(live_hisi_diff["status"], "modified");
+    assert_eq!(live_hisi_diff["source_audit_sha256_changed"], true);
     let personal_table_diff = diff_body["table_diffs"]
         .as_array()
         .unwrap()

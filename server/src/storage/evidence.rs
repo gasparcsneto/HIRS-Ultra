@@ -4378,6 +4378,8 @@ impl Store {
 
         // HICG source audit: descriptive governance trail and its canonical governance_sha256.
         let consent_governance = self.evidence_consent_governance_audit()?;
+        // HISI source audit: cross-domain structural integrity, referential provenance and temporal coherence.
+        let structural_integrity = self.evidence_structural_integrity_audit()?;
 
         let mut domains = vec![
             build_domain(
@@ -4551,6 +4553,19 @@ impl Store {
                 ),
                 vec!["personal_profile.alias"],
                 Some(consent_governance.governance_sha256.clone()),
+            )?,
+            build_domain(
+                "integridade-estrutural",
+                "HISI",
+                "Integridade estrutural, proveniência referencial e coerência temporal",
+                "integridade-estrutural",
+                structural_integrity.tables_covered.clone(),
+                structural_integrity.total_checks,
+                evidence_links_rows,
+                0,
+                (None, None),
+                vec!["personal_entries.narrative", "personal_profile.alias"],
+                Some(structural_integrity.structural_integrity_sha256.clone()),
             )?,
         ];
         domains.sort_by(|a, b| a.domain_key.cmp(b.domain_key));
@@ -5941,6 +5956,41 @@ mod provenance_hash_tests {
             "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297"
         );
 
+        let hisi_sha = "b".repeat(64);
+        let d3 = ConsolidatedDomainHashPayload {
+            domain_key: "integridade-estrutural",
+            phase_code: "HISI",
+            label: "Integridade estrutural, proveniência referencial e coerência temporal",
+            section_anchor: "integridade-estrutural",
+            tables: &[
+                "consent_events",
+                "digital_sources",
+                "evidence_links",
+                "hmaa_drafts",
+                "hmaa_events",
+                "hmaa_plan",
+                "hmaa_sessions",
+                "personal_entries",
+                "personal_profile",
+                "professional_results",
+                "research_sessions",
+                "runs",
+            ],
+            record_count: 12,
+            evidence_link_count: 1,
+            revoked_or_inactive_count: 0,
+            earliest_recorded_at: None,
+            latest_recorded_at: None,
+            has_records: true,
+            redacted_fields: &["personal_entries.narrative", "personal_profile.alias"],
+            source_audit_sha256: Some(hisi_sha.as_str()),
+        };
+        let h3 = sha256_hex(&serde_json::to_vec(&d3).expect("serialize d3"));
+        assert_eq!(
+            h3,
+            "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91"
+        );
+
         let domain_refs = [
             ConsolidatedDomainDigestRef {
                 domain_key: "registros-pessoais",
@@ -5949,6 +5999,10 @@ mod provenance_hash_tests {
             ConsolidatedDomainDigestRef {
                 domain_key: "governanca-consentimento",
                 domain_sha256: h2.as_str(),
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "integridade-estrutural",
+                domain_sha256: h3.as_str(),
             },
         ];
         let table_refs = [
@@ -5978,7 +6032,7 @@ mod provenance_hash_tests {
         let hm = sha256_hex(&serde_json::to_vec(&master).expect("serialize master"));
         assert_eq!(
             hm,
-            "110bbee4a1fc2d0b18aa14ca4dd6e77ed4fbcf897ed4bfb37ad31ceec88eb96a"
+            "b27d19cc05695bc912299bed7fef15f909413e8d01336f895cd8d616d60d5280"
         );
     }
 }
