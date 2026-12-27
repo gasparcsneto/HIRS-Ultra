@@ -7659,3 +7659,247 @@ async fn evidence_consent_governance_audit_requires_consent_and_tracks_versions_
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn evidence_consolidated_dossier_verify_enforces_consent_detects_tampering_and_diffs_live_state()
+ {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    let minimal_payload = json!({
+        "schema": "hirs-ultra.evidence.consolidated-dossier/v1",
+        "master_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "table_counts": [],
+        "integrity_hygiene": {
+            "active_consent_events": 0,
+            "revoked_consent_events": 0,
+            "evidence_links_total": 0,
+            "orphan_evidence_links_count": 0,
+            "personal_entries_narrative_exposed": false,
+            "personal_profile_alias_exposed": false
+        },
+        "domains": []
+    });
+
+    // 1) Without personal consent => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence/consolidated-dossier/verify",
+            minimal_payload.clone(),
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let sentinel_alias = "SENTINELA_HIVC_APELIDO_771122";
+    let sentinel_narrative = "SENTINELA_HIVC_NARRATIVA_882233";
+
+    // 2) Activate personal consent and add an entry with sentinel values to verify zero PII leakage.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": sentinel_alias, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": "55555555-5555-4555-8555-555555555555",
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": sentinel_narrative
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // 3) Fetch live consolidated dossier and self-verify it.
+    let (status, snapshot) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+
+    let (verify_status, verify_body) = local(
+        &router,
+        Method::POST,
+        "/api/personal/evidence/consolidated-dossier/verify",
+        snapshot.clone(),
+    )
+    .await;
+    assert_eq!(verify_status, StatusCode::OK);
+    assert_eq!(
+        verify_body["schema"],
+        "hirs-ultra.evidence.consolidated-dossier-verification/v1"
+    );
+    assert_eq!(verify_body["self_integrity_valid"], true);
+    assert_eq!(verify_body["master_sha256_valid"], true);
+    assert_eq!(verify_body["all_domain_hashes_valid"], true);
+    assert_eq!(verify_body["privacy_guards_intact"], true);
+    assert_eq!(verify_body["matches_live_master_sha256"], true);
+    assert_eq!(verify_body["domains_unchanged_count"], 11);
+    assert_eq!(verify_body["domains_modified_count"], 0);
+    assert_eq!(verify_body["tables_unchanged_count"], 12);
+    assert_eq!(verify_body["tables_modified_count"], 0);
+    assert_eq!(verify_body["hygiene_diff"]["changed"], false);
+
+    let raw_verify = verify_body.to_string();
+    assert!(!raw_verify.contains(sentinel_alias));
+    assert!(!raw_verify.contains(sentinel_narrative));
+    let abstention = verify_body["abstention"].as_str().unwrap();
+    assert!(abstention.contains("abstenção explícita de inferência conjunta"));
+    assert!(abstention.contains("escore composto"));
+
+    // 4) UI-exported bundle shape (hirs-ultra.analysis.consolidated-dossier/v1) is also verified cleanly.
+    let ui_bundle = json!({
+        "schema": "hirs-ultra.analysis.consolidated-dossier/v1",
+        "exported_at": "2026-12-27T16:00:00Z",
+        "provenance": {
+            "source_schema": snapshot["schema"],
+            "master_sha256": snapshot["master_sha256"],
+            "generated_at": snapshot["generated_at"]
+        },
+        "table_counts": snapshot["table_counts"],
+        "integrity_hygiene": snapshot["integrity_hygiene"],
+        "domains": snapshot["domains"]
+    });
+    let (ui_status, ui_verify) = local(
+        &router,
+        Method::POST,
+        "/api/personal/evidence/consolidated-dossier/verify",
+        ui_bundle,
+    )
+    .await;
+    assert_eq!(ui_status, StatusCode::OK);
+    assert_eq!(ui_verify["self_integrity_valid"], true);
+    assert_eq!(ui_verify["matches_live_master_sha256"], true);
+
+    // 5) Tamper detection: alter record_count of registros-pessoais without updating hashes.
+    let mut tampered = snapshot.clone();
+    let domains_mut = tampered["domains"].as_array_mut().unwrap();
+    let hipn_domain = domains_mut
+        .iter_mut()
+        .find(|d| d["domain_key"] == "registros-pessoais")
+        .unwrap();
+    hipn_domain["record_count"] = json!(99);
+
+    let (tamper_status, tamper_body) = local(
+        &router,
+        Method::POST,
+        "/api/personal/evidence/consolidated-dossier/verify",
+        tampered,
+    )
+    .await;
+    assert_eq!(tamper_status, StatusCode::OK);
+    assert_eq!(tamper_body["self_integrity_valid"], false);
+    assert_eq!(tamper_body["all_domain_hashes_valid"], false);
+    assert_eq!(tamper_body["master_sha256_valid"], false);
+    assert_eq!(tamper_body["matches_live_master_sha256"], false);
+    let hipn_diff = tamper_body["domain_diffs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["domain_key"] == "registros-pessoais")
+        .unwrap();
+    assert_eq!(hipn_diff["domain_sha256_valid"], false);
+    assert_eq!(hipn_diff["status"], "modified");
+
+    // 6) Live structural diff: add a second personal entry, then verify the earlier valid snapshot.
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": "66666666-6666-4666-8666-666666666666",
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": "Segundo registro descritivo para teste de diff estrutural."
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    let (diff_status, diff_body) = local(
+        &router,
+        Method::POST,
+        "/api/personal/evidence/consolidated-dossier/verify",
+        snapshot.clone(),
+    )
+    .await;
+    assert_eq!(diff_status, StatusCode::OK);
+    assert_eq!(diff_body["self_integrity_valid"], true);
+    assert_eq!(diff_body["master_sha256_valid"], true);
+    assert_eq!(diff_body["all_domain_hashes_valid"], true);
+    assert_eq!(diff_body["matches_live_master_sha256"], false);
+    assert!(diff_body["domains_modified_count"].as_u64().unwrap() >= 1);
+    let live_hipn_diff = diff_body["domain_diffs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["domain_key"] == "registros-pessoais")
+        .unwrap();
+    assert_eq!(live_hipn_diff["status"], "modified");
+    assert_eq!(live_hipn_diff["record_count_delta"], 1);
+    let personal_table_diff = diff_body["table_diffs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|t| t["table_name"] == "personal_entries")
+        .unwrap();
+    assert_eq!(personal_table_diff["row_delta"], 1);
+    assert_eq!(personal_table_diff["changed"], true);
+
+    // 7) Unsupported schema => 422 Unprocessable Entity.
+    let mut bad_schema = snapshot.clone();
+    bad_schema["schema"] = json!("hirs-ultra.unknown/v99");
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence/consolidated-dossier/verify",
+            bad_schema,
+        )
+        .await
+        .0,
+        StatusCode::UNPROCESSABLE_ENTITY
+    );
+
+    // 8) Post-revocation => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null,)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence/consolidated-dossier/verify",
+            snapshot,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}

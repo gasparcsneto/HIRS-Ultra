@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds,
-  type ConsentGovernanceAudit, type ConsolidatedDossier, type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
+  analysisHref, atlasHref, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -714,6 +714,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [personalEntriesAudit, setPersonalEntriesAudit] = useState<PersonalEntriesAudit>()
   const [consolidatedDossier, setConsolidatedDossier] = useState<ConsolidatedDossier>()
   const [consolidatedDossierExportStatus, setConsolidatedDossierExportStatus] = useState('')
+  const [dossierVerification, setDossierVerification] = useState<ConsolidatedDossierVerification | null>(null)
+  const [dossierVerifyBusy, setDossierVerifyBusy] = useState(false)
+  const [dossierVerifyError, setDossierVerifyError] = useState<string | null>(null)
+  const [dossierSnapshotInput, setDossierSnapshotInput] = useState('')
+  const [dossierVerifyExportStatus, setDossierVerifyExportStatus] = useState('')
   const [consentGovernanceAudit, setConsentGovernanceAudit] = useState<ConsentGovernanceAudit>()
   const [consentGovernanceExportStatus, setConsentGovernanceExportStatus] = useState('')
   const [consentGovernanceScopeFilter, setConsentGovernanceScopeFilter] = useState<string>('todos')
@@ -2445,7 +2450,97 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setConsolidatedDossierExportStatus(`Dossiê consolidado exportado em JSON (${consolidatedDossier.total_domains} domínios, SHA-256 mestre ${consolidatedDossier.master_sha256.slice(0, 12)}…).`)
   }
 
-  const exportConsolidatedDossierCsv = () => {
+  const executeDossierVerification = async (payload: unknown) => {
+    setDossierVerifyBusy(true)
+    setDossierVerifyError(null)
+    setDossierVerifyExportStatus('')
+    try {
+      const result = await verifyConsolidatedDossier(payload)
+      setDossierVerification(result)
+    } catch (err) {
+      setDossierVerification(null)
+      setDossierVerifyError(err instanceof Error ? err.message : 'Falha ao verificar o snapshot do dossiê consolidado.')
+    } finally {
+      setDossierVerifyBusy(false)
+    }
+  }
+
+  const runSelfVerifyConsolidatedDossier = async () => {
+    if (!consolidatedDossier) return
+    await executeDossierVerification(consolidatedDossier)
+  }
+
+  const runSnapshotVerifyConsolidatedDossier = async () => {
+    const trimmed = dossierSnapshotInput.trim()
+    if (!trimmed) {
+      setDossierVerifyError('Cole um JSON de dossiê consolidado ou carregue um arquivo .json antes de verificar.')
+      return
+    }
+    try {
+      const parsed: unknown = JSON.parse(trimmed)
+      await executeDossierVerification(parsed)
+    } catch {
+      setDossierVerification(null)
+      setDossierVerifyError('JSON inválido. Verifique a sintaxe do snapshot colado ou exportado.')
+    }
+  }
+
+  const handleSnapshotFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    try {
+      const text = await file.text()
+      setDossierSnapshotInput(text)
+      const parsed: unknown = JSON.parse(text)
+      await executeDossierVerification(parsed)
+    } catch {
+      setDossierVerification(null)
+      setDossierVerifyError('Não foi possível ler o arquivo como JSON válido de dossiê consolidado.')
+    } finally {
+      event.target.value = ''
+    }
+  }
+
+  const exportDossierVerificationJson = () => {
+    if (!dossierVerification) return
+    const stamp = new Date().toISOString().slice(0, 10)
+    const report = {
+      schema: 'hirs-ultra.analysis.consolidated-dossier-verification/v1',
+      exported_at: new Date().toISOString(),
+      provenance: {
+        endpoint: '/api/personal/evidence/consolidated-dossier/verify',
+        source_schema: dossierVerification.schema,
+        source_version: dossierVerification.version,
+        ontology_release: dossierVerification.ontology_release,
+        verified_at: dossierVerification.verified_at,
+      },
+      verification: dossierVerification,
+    }
+    triggerDownload(
+      `hirs-verificacao-dossie-${stamp}.json`,
+      JSON.stringify(report, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setDossierVerifyExportStatus(`Relatório de verificação exportado em JSON (SHA-256 mestre recalculado ${dossierVerification.recomputed_master_sha256.slice(0, 12)}…).`)
+  }
+
+  const clearDossierVerification = () => {
+    setDossierVerification(null)
+    setDossierVerifyError(null)
+    setDossierSnapshotInput('')
+    setDossierVerifyExportStatus('')
+  }
+
+  const formatSignedDelta = (delta: number) => (delta > 0 ? `+${delta}` : String(delta))
+
+  const verificationStatusLabel = (status: ConsolidatedDossierVerification['domain_diffs'][number]['status']) => {
+    if (status === 'unchanged') return 'Inalterado'
+    if (status === 'modified') return 'Alterado'
+    if (status === 'added_in_live') return 'Novo no banco atual'
+    return 'Ausente no banco atual'
+  }
+
+    const exportConsolidatedDossierCsv = () => {
     if (!consolidatedDossier) return
     const stamp = new Date().toISOString().slice(0, 10)
     const linesOut: string[] = [
@@ -6867,6 +6962,179 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                 {consolidatedDossierExportStatus && (
                   <p className="muted small" role="status">{consolidatedDossierExportStatus}</p>
                 )}
+
+                <div className="card consolidated-dossier-verify-card" id="dossie-verificacao" aria-labelledby="consolidated-dossier-verify-title">
+                  <h3 id="consolidated-dossier-verify-title">Verificação criptográfica e comparação de snapshot (HIVC)</h3>
+                  <p className="muted small">
+                    Recalcula deterministicamente o <code>domain_sha256</code> de cada domínio e o <code>master_sha256</code> de um dossiê consolidado exportado (JSON da API ou da interface) e compara apenas contagens estruturais e higiene referencial contra o banco SQLCipher atual — sem armazenar o snapshot, sem ler narrativas ou apelidos e sem inferência conjunta.
+                  </p>
+                  <div className="consolidated-dossier-verify-actions" role="group" aria-label="Ações de verificação do dossiê consolidado">
+                    <button
+                      type="button"
+                      className="button primary"
+                      onClick={runSelfVerifyConsolidatedDossier}
+                      disabled={dossierVerifyBusy}
+                    >
+                      {dossierVerifyBusy ? 'Verificando…' : 'Verificar estado atual (auto-auditoria)'}
+                    </button>
+                    <label className="consolidated-dossier-verify-file-label" htmlFor="consolidated-dossier-verify-file">
+                      <span>Carregar arquivo JSON de dossiê consolidado</span>
+                      <input
+                        id="consolidated-dossier-verify-file"
+                        className="consolidated-dossier-verify-file"
+                        type="file"
+                        accept="application/json,.json"
+                        onChange={handleSnapshotFileChange}
+                        disabled={dossierVerifyBusy}
+                      />
+                    </label>
+                  </div>
+
+                  <div className="consolidated-dossier-verify-input-wrap">
+                    <label htmlFor="consolidated-dossier-verify-input">Colar JSON de snapshot do dossiê consolidado</label>
+                    <textarea
+                      id="consolidated-dossier-verify-input"
+                      className="consolidated-dossier-verify-textarea"
+                      rows={4}
+                      value={dossierSnapshotInput}
+                      onChange={(e) => setDossierSnapshotInput(e.target.value)}
+                      placeholder='{"schema":"hirs-ultra.evidence.consolidated-dossier/v1", ...}'
+                      spellCheck={false}
+                    />
+                  </div>
+
+                  <div className="consolidated-dossier-verify-actions" role="group" aria-label="Executar ou limpar verificação de snapshot">
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={runSnapshotVerifyConsolidatedDossier}
+                      disabled={dossierVerifyBusy}
+                    >
+                      Verificar e comparar com o banco atual
+                    </button>
+                    <button
+                      type="button"
+                      className="button secondary"
+                      onClick={clearDossierVerification}
+                      disabled={dossierVerifyBusy && !dossierVerification && !dossierSnapshotInput}
+                    >
+                      Limpar verificação
+                    </button>
+                  </div>
+
+                  {dossierVerifyError && (
+                    <p className="error-message" role="alert">{dossierVerifyError}</p>
+                  )}
+
+                  {dossierVerification && (
+                    <div className="consolidated-dossier-verify-result" data-testid="consolidated-dossier-verification-result">
+                      <p className="note" role="note">{dossierVerification.abstention}</p>
+                      <div className="consolidated-dossier-kpis">
+                        <div className="card">
+                          <span className="muted small">Integridade do snapshot</span>
+                          <strong>{dossierVerification.self_integrity_valid ? 'Válido (SHA-256)' : 'Divergente / Adulterado'}</strong>
+                        </div>
+                        <div className="card">
+                          <span className="muted small">Correspondência com o banco atual</span>
+                          <strong>{dossierVerification.matches_live_master_sha256 ? 'Idêntico ao banco atual' : 'Alterado em relação ao banco atual'}</strong>
+                        </div>
+                        <div className="card">
+                          <span className="muted small">Domínios alterados</span>
+                          <strong>
+                            {dossierVerification.domains_modified_count + dossierVerification.domains_added_in_live_count + dossierVerification.domains_missing_from_live_count} de {dossierVerification.live_domain_count}
+                          </strong>
+                        </div>
+                        <div className="card">
+                          <span className="muted small">Tabelas alteradas</span>
+                          <strong>{dossierVerification.tables_modified_count} de {dossierVerification.live_table_count}</strong>
+                        </div>
+                      </div>
+
+                      <dl className="consolidated-dossier-verify-hashes">
+                        <dt>SHA-256 mestre declarado no snapshot</dt>
+                        <dd><code className="consolidated-dossier-sha-full">{dossierVerification.claimed_master_sha256}</code></dd>
+                        <dt>SHA-256 mestre recalculado do snapshot</dt>
+                        <dd>
+                          <code className="consolidated-dossier-sha-full">{dossierVerification.recomputed_master_sha256}</code>{' '}
+                          <span className="muted small">({dossierVerification.master_sha256_valid ? 'válido' : 'divergente'})</span>
+                        </dd>
+                        <dt>SHA-256 mestre do banco atual</dt>
+                        <dd><code className="consolidated-dossier-sha-full">{dossierVerification.live_master_sha256}</code></dd>
+                        <dt>Salvaguardas de privacidade (narrative/alias)</dt>
+                        <dd>{dossierVerification.privacy_guards_intact ? 'Íntegras (0 narrativas e 0 apelidos expostos)' : 'Violação detectada no snapshot'}</dd>
+                      </dl>
+
+                      <h4>Comparação descritiva por domínio ({dossierVerification.domain_diffs.length})</h4>
+                      <div className="matrix-scroll">
+                        <table className="data-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Fase</th>
+                              <th scope="col">Domínio</th>
+                              <th scope="col">SHA-256 do snapshot</th>
+                              <th scope="col">Δ Registros</th>
+                              <th scope="col">Δ Vínculos</th>
+                              <th scope="col">Δ Rev./Inat.</th>
+                              <th scope="col">Situação</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {dossierVerification.domain_diffs.map((diff) => (
+                              <tr key={diff.domain_key}>
+                                <td><code>{diff.phase_code}</code></td>
+                                <td>{diff.label}</td>
+                                <td>
+                                  {diff.domain_sha256_valid === null
+                                    ? 'Ausente'
+                                    : diff.domain_sha256_valid
+                                      ? 'Válido'
+                                      : 'Divergente'}
+                                </td>
+                                <td>{formatSignedDelta(diff.record_count_delta)}</td>
+                                <td>{formatSignedDelta(diff.evidence_link_count_delta)}</td>
+                                <td>{formatSignedDelta(diff.revoked_or_inactive_count_delta)}</td>
+                                <td>{verificationStatusLabel(diff.status)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <h4>Comparação descritiva das tabelas SQLCipher ({dossierVerification.table_diffs.length})</h4>
+                      <div className="matrix-scroll">
+                        <table className="data-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Tabela</th>
+                              <th scope="col">Snapshot</th>
+                              <th scope="col">Banco atual</th>
+                              <th scope="col">Δ Linhas</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {dossierVerification.table_diffs.map((td) => (
+                              <tr key={td.table_name}>
+                                <td><code>{td.table_name}</code></td>
+                                <td>{td.snapshot_row_count ?? '—'}</td>
+                                <td>{td.live_row_count ?? '—'}</td>
+                                <td>{formatSignedDelta(td.row_delta)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="analysis-export-bar" role="group" aria-label="Exportação do relatório de verificação">
+                        <button type="button" className="button secondary" onClick={exportDossierVerificationJson}>
+                          Exportar relatório de verificação (JSON)
+                        </button>
+                      </div>
+                      {dossierVerifyExportStatus && (
+                        <p className="muted small" role="status">{dossierVerifyExportStatus}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
 
                 <p className="muted small">
                   Proveniência: <code>{consolidatedDossier.schema}</code> v{consolidatedDossier.version} (ontologia {consolidatedDossier.ontology_release}, gerado em {consolidatedDossier.generated_at}, domínios populados {consolidatedDossier.populated_domains}/{consolidatedDossier.total_domains}).

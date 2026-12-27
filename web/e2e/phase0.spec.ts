@@ -6592,3 +6592,116 @@ test('HICG: auditoria de governança de consentimento, versões de termos e tril
   expect(overflow).toBeLessThanOrEqual(0)
   expect(errors).toEqual([])
 })
+
+test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de snapshot no dossiê consolidado', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/#atlas', { waitUntil: 'networkidle' })
+  await expect(page.getByRole('heading', { level: 1, name: 'Human Identity Atlas' })).toBeVisible()
+  const origin = new URL(page.url()).origin
+  const post = (url: string, data: unknown) =>
+    page.request.post(url, { data, headers: { Origin: origin } })
+
+  // 1) Sem consentimento ativo => 403
+  await post('/api/personal/revoke', {})
+  expect((await post('/api/personal/evidence/consolidated-dossier/verify', {
+    schema: 'hirs-ultra.evidence.consolidated-dossier/v1',
+    master_sha256: '0000000000000000000000000000000000000000000000000000000000000000',
+    table_counts: [],
+    integrity_hygiene: {
+      active_consent_events: 0,
+      revoked_consent_events: 0,
+      evidence_links_total: 0,
+      orphan_evidence_links_count: 0,
+      personal_entries_narrative_exposed: false,
+      personal_profile_alias_exposed: false,
+    },
+    domains: [],
+  })).status()).toBe(403)
+
+  const aliasSentinel = 'ApelidoSinteticoHIVCE2ENaoPodeVazar'
+  const narrativeSentinel = 'NarrativaPrivadaHIVCE2ENaoPodeVazar'
+
+  // 2) Ativar consentimento sintético e registrar entrada pessoal
+  expect((await post('/api/personal/profile', {
+    alias: aliasSentinel,
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  const entryId = globalThis.crypto.randomUUID()
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    context: 'estudo',
+    narrative: `${narrativeSentinel} registro sintetico para verificacao HIVC`,
+  })).status()).toBe(200)
+
+  const dossierRes = await page.request.get('/api/personal/evidence/consolidated-dossier')
+  expect(dossierRes.status()).toBe(200)
+  const snapshot = await dossierRes.json()
+
+  // 3) Navegar para #analise?secao=dossie-consolidado e executar auto-auditoria
+  await page.goto('/?hivc=1#analise?secao=dossie-consolidado')
+  const section = page.locator('#dossie-consolidado')
+  await expect(section).toBeVisible()
+  const verifyCard = section.locator('#dossie-verificacao')
+  await expect(verifyCard).toBeVisible()
+
+  await verifyCard.getByRole('button', { name: 'Verificar estado atual (auto-auditoria)', exact: true }).click()
+  const resultBox = verifyCard.getByTestId('consolidated-dossier-verification-result')
+  await expect(resultBox).toBeVisible()
+  await expect(resultBox).toContainText('Válido (SHA-256)')
+  await expect(resultBox).toContainText('Idêntico ao banco atual')
+  await expect(resultBox).toContainText('0 de 11')
+  await expect(resultBox).toContainText('0 de 12')
+  await expect(resultBox).toContainText('abstenção explícita de inferência conjunta')
+  await expect(resultBox).not.toContainText(aliasSentinel)
+  await expect(resultBox).not.toContainText(narrativeSentinel)
+
+  // 4) Exportação JSON do relatório de verificação
+  const [verifyDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    resultBox.getByRole('button', { name: 'Exportar relatório de verificação (JSON)', exact: true }).click(),
+  ])
+  expect(verifyDownload.suggestedFilename()).toMatch(/^hirs-verificacao-dossie-\d{4}-\d{2}-\d{2}\.json$/)
+  let verifyJsonText = ''
+  for await (const chunk of (await verifyDownload.createReadStream())!) verifyJsonText += chunk.toString('utf8')
+  const verifyReport = JSON.parse(verifyJsonText)
+  expect(verifyReport.schema).toBe('hirs-ultra.analysis.consolidated-dossier-verification/v1')
+  expect(verifyReport.verification.self_integrity_valid).toBe(true)
+  expect(verifyReport.verification.matches_live_master_sha256).toBe(true)
+  expect(verifyJsonText).not.toContain(aliasSentinel)
+  expect(verifyJsonText).not.toContain(narrativeSentinel)
+
+  // 5) Detecção de adulteração via JSON colado
+  const tampered = JSON.parse(JSON.stringify(snapshot))
+  const hipnDomain = tampered.domains.find((d: { domain_key: string }) => d.domain_key === 'registros-pessoais')
+  hipnDomain.record_count = 999
+  await verifyCard.locator('#consolidated-dossier-verify-input').fill(JSON.stringify(tampered))
+  await verifyCard.getByRole('button', { name: 'Verificar e comparar com o banco atual', exact: true }).click()
+  await expect(resultBox).toContainText('Divergente / Adulterado')
+  await expect(resultBox).toContainText('Alterado em relação ao banco atual')
+  await expect(resultBox).toContainText('Divergente')
+
+  // 6) Responsividade em 320px sob DejaVu Sans (fallback do WebKit em Ubuntu 24.04)
+  await page.setViewportSize({ width: 320, height: 800 })
+  const overflow = await page.evaluate(() => {
+    const prev = document.documentElement.style.fontFamily
+    document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const controls = Array.from(document.querySelectorAll('#dossie-verificacao button, #dossie-verificacao input, #dossie-verificacao textarea, #dossie-verificacao code')) as HTMLElement[]
+    const prevControls = controls.map((el) => el.style.fontFamily)
+    for (const el of controls) el.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    document.documentElement.style.fontFamily = prev
+    controls.forEach((el, idx) => { el.style.fontFamily = prevControls[idx] })
+    return diff
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  // 7) Pós-revogação => 403 Forbidden
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await post('/api/personal/evidence/consolidated-dossier/verify', snapshot)).status()).toBe(403)
+  expect(errors).toEqual([])
+})

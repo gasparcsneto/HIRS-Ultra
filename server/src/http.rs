@@ -140,6 +140,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             get(evidence_consolidated_dossier),
         )
         .route(
+            "/personal/evidence/consolidated-dossier/verify",
+            post(verify_consolidated_dossier).layer(DefaultBodyLimit::max(64 * 1024)),
+        )
+        .route(
             "/personal/evidence/consent-governance-audit",
             get(evidence_consent_governance_audit),
         )
@@ -478,6 +482,20 @@ async fn evidence_consolidated_dossier(
         Ok(Json(
             store
                 .evidence_consolidated_dossier()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn verify_consolidated_dossier(
+    State(db): State<Database>,
+    Json(snapshot): Json<evidence::ConsolidatedDossierSnapshotInput>,
+) -> Result<Json<evidence::ConsolidatedDossierVerification>, ApiError> {
+    database(db, move |store| {
+        Ok(Json(
+            store
+                .verify_consolidated_dossier(snapshot)
                 .map_err(personal_error)?,
         ))
     })

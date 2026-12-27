@@ -580,6 +580,86 @@ export interface ConsolidatedDossier {
 export function fetchConsolidatedDossier(signal?: AbortSignal): Promise<ConsolidatedDossier> {
   return api<ConsolidatedDossier>('/personal/evidence/consolidated-dossier', { signal })
 }
+export interface ConsolidatedDomainVerificationDiff {
+  domain_key: string
+  phase_code: string
+  label: string
+  section_anchor: string
+  status: 'unchanged' | 'modified' | 'added_in_live' | 'removed_in_live'
+  snapshot_present: boolean
+  live_present: boolean
+  claimed_domain_sha256: string | null
+  recomputed_domain_sha256: string | null
+  live_domain_sha256: string | null
+  domain_sha256_valid: boolean | null
+  domain_sha256_matches_live: boolean
+  source_audit_sha256_changed: boolean
+  snapshot_record_count: number | null
+  live_record_count: number | null
+  record_count_delta: number
+  snapshot_evidence_link_count: number | null
+  live_evidence_link_count: number | null
+  evidence_link_count_delta: number
+  snapshot_revoked_or_inactive_count: number | null
+  live_revoked_or_inactive_count: number | null
+  revoked_or_inactive_count_delta: number
+}
+export interface ConsolidatedTableVerificationDiff {
+  table_name: string
+  snapshot_row_count: number | null
+  live_row_count: number | null
+  row_delta: number
+  changed: boolean
+}
+export interface ConsolidatedHygieneVerificationDiff {
+  active_consent_events_delta: number
+  revoked_consent_events_delta: number
+  evidence_links_total_delta: number
+  orphan_evidence_links_delta: number
+  snapshot_privacy_guards_intact: boolean
+  live_privacy_guards_intact: boolean
+  changed: boolean
+}
+export interface ConsolidatedDossierVerification {
+  version: string
+  schema: string
+  ontology_release: string
+  verified_at: string
+  snapshot_schema: string
+  snapshot_generated_at: string | null
+  claimed_master_sha256: string
+  recomputed_master_sha256: string
+  live_master_sha256: string
+  master_sha256_valid: boolean
+  all_domain_hashes_valid: boolean
+  privacy_guards_intact: boolean
+  self_integrity_valid: boolean
+  matches_live_master_sha256: boolean
+  duplicate_domain_keys: string[]
+  duplicate_table_names: string[]
+  snapshot_domain_count: number
+  live_domain_count: number
+  snapshot_table_count: number
+  live_table_count: number
+  domains_unchanged_count: number
+  domains_modified_count: number
+  domains_added_in_live_count: number
+  domains_missing_from_live_count: number
+  tables_unchanged_count: number
+  tables_modified_count: number
+  domain_diffs: ConsolidatedDomainVerificationDiff[]
+  table_diffs: ConsolidatedTableVerificationDiff[]
+  hygiene_diff: ConsolidatedHygieneVerificationDiff
+  abstention: string
+}
+export function verifyConsolidatedDossier(snapshot: unknown, signal?: AbortSignal): Promise<ConsolidatedDossierVerification> {
+  return api<ConsolidatedDossierVerification>('/personal/evidence/consolidated-dossier/verify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(snapshot),
+    signal,
+  })
+}
 export interface ConsentGovernanceScopeSummary {
   scope: string
   current_status: 'ativo' | 'revogado'

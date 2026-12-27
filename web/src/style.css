@@ -1619,6 +1619,83 @@ dd { margin: 0; overflow-wrap: anywhere; }
   margin: 16px 0;
 }
 
+.consolidated-dossier-verify-card {
+  margin-top: 16px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.consolidated-dossier-verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+  margin: 12px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.consolidated-dossier-verify-actions .button {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+}
+
+.consolidated-dossier-verify-file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 0.9rem;
+}
+
+.consolidated-dossier-verify-file {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.consolidated-dossier-verify-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.consolidated-dossier-verify-textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.consolidated-dossier-verify-result {
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.consolidated-dossier-verify-hashes {
+  margin: 12px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.consolidated-dossier-verify-hashes dd {
+  margin-left: 0;
+  margin-bottom: 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 @media print {
   .sidebar,
   .mobile-nav,

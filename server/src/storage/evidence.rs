@@ -4568,10 +4568,17 @@ impl Store {
             .collect();
 
         // Master canonical digest strictly excludes generated_at so repeated reads on unchanged DB state match.
+        let table_count_refs: Vec<ConsolidatedTableCountRef<'_>> = table_counts
+            .iter()
+            .map(|t| ConsolidatedTableCountRef {
+                table_name: t.table_name,
+                row_count: t.row_count,
+            })
+            .collect();
         let master_payload = ConsolidatedMasterHashPayload {
             schema: "hirs-ultra.evidence.consolidated-dossier/v1",
             domains: &domain_digests,
-            table_counts: &table_counts,
+            table_counts: &table_count_refs,
             integrity_hygiene: &integrity_hygiene,
         };
         let master_bytes = serde_json::to_vec(&master_payload).map_err(|_| StoreError::Database)?;
@@ -4591,6 +4598,360 @@ impl Store {
             domains,
             master_sha256,
             abstention: "Consolidação estritamente descritiva de manifestos de domínio, contagens estruturais das 12 tabelas SQLCipher e resumos SHA-256 para fins exclusivos de auditoria e reprodutibilidade. Este dossiê mantém abstenção explícita de inferência conjunta entre métodos e nunca representa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade, ranking ou diagnóstico.",
+        })
+    }
+
+    pub fn verify_consolidated_dossier(
+        &self,
+        snapshot: ConsolidatedDossierSnapshotInput,
+    ) -> Result<ConsolidatedDossierVerification, StoreError> {
+        let live = self.evidence_consolidated_dossier()?;
+
+        match snapshot.schema.as_str() {
+            "hirs-ultra.evidence.consolidated-dossier/v1" => {}
+            "hirs-ultra.analysis.consolidated-dossier/v1" => {
+                if let Some(source_schema) = snapshot
+                    .provenance
+                    .as_ref()
+                    .and_then(|p| p.source_schema.as_deref())
+                    && source_schema != "hirs-ultra.evidence.consolidated-dossier/v1"
+                {
+                    return Err(StoreError::InvalidSubmission);
+                }
+            }
+            _ => return Err(StoreError::InvalidSubmission),
+        }
+
+        let claimed_master_sha256 = snapshot
+            .master_sha256
+            .as_deref()
+            .or_else(|| {
+                snapshot
+                    .provenance
+                    .as_ref()
+                    .and_then(|p| p.master_sha256.as_deref())
+            })
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .ok_or(StoreError::InvalidSubmission)?
+            .to_string();
+
+        let snapshot_generated_at = snapshot.generated_at.clone().or_else(|| {
+            snapshot
+                .provenance
+                .as_ref()
+                .and_then(|p| p.generated_at.clone())
+        });
+
+        let mut seen_domains = BTreeSet::new();
+        let mut duplicate_domain_keys = Vec::new();
+        let mut recomputed_domains: Vec<(String, String, bool)> =
+            Vec::with_capacity(snapshot.domains.len());
+
+        for domain in &snapshot.domains {
+            if !seen_domains.insert(domain.domain_key.clone()) {
+                duplicate_domain_keys.push(domain.domain_key.clone());
+            }
+            let table_refs: Vec<&str> = domain.tables.iter().map(String::as_str).collect();
+            let redacted_refs: Vec<&str> =
+                domain.redacted_fields.iter().map(String::as_str).collect();
+            let payload = ConsolidatedDomainHashPayload {
+                domain_key: domain.domain_key.as_str(),
+                phase_code: domain.phase_code.as_str(),
+                label: domain.label.as_str(),
+                section_anchor: domain.section_anchor.as_str(),
+                tables: &table_refs,
+                record_count: domain.record_count,
+                evidence_link_count: domain.evidence_link_count,
+                revoked_or_inactive_count: domain.revoked_or_inactive_count,
+                earliest_recorded_at: domain.earliest_recorded_at.as_deref(),
+                latest_recorded_at: domain.latest_recorded_at.as_deref(),
+                has_records: domain.has_records,
+                redacted_fields: &redacted_refs,
+                source_audit_sha256: domain.source_audit_sha256.as_deref(),
+            };
+            let canonical_bytes = serde_json::to_vec(&payload).map_err(|_| StoreError::Database)?;
+            let recomputed = sha256_hex(&canonical_bytes);
+            let valid = recomputed == domain.domain_sha256;
+            recomputed_domains.push((domain.domain_key.clone(), recomputed, valid));
+        }
+
+        let mut seen_tables = BTreeSet::new();
+        let mut duplicate_table_names = Vec::new();
+        for tc in &snapshot.table_counts {
+            if !seen_tables.insert(tc.table_name.clone()) {
+                duplicate_table_names.push(tc.table_name.clone());
+            }
+        }
+
+        let domain_digests: Vec<ConsolidatedDomainDigestRef<'_>> = recomputed_domains
+            .iter()
+            .map(
+                |(domain_key, recomputed_sha, _)| ConsolidatedDomainDigestRef {
+                    domain_key: domain_key.as_str(),
+                    domain_sha256: recomputed_sha.as_str(),
+                },
+            )
+            .collect();
+        let snap_table_refs: Vec<ConsolidatedTableCountRef<'_>> = snapshot
+            .table_counts
+            .iter()
+            .map(|t| ConsolidatedTableCountRef {
+                table_name: t.table_name.as_str(),
+                row_count: t.row_count,
+            })
+            .collect();
+
+        let master_payload = ConsolidatedMasterHashPayload {
+            schema: "hirs-ultra.evidence.consolidated-dossier/v1",
+            domains: &domain_digests,
+            table_counts: &snap_table_refs,
+            integrity_hygiene: &snapshot.integrity_hygiene,
+        };
+        let master_bytes = serde_json::to_vec(&master_payload).map_err(|_| StoreError::Database)?;
+        let recomputed_master_sha256 = sha256_hex(&master_bytes);
+
+        let all_domain_hashes_valid = !snapshot.domains.is_empty()
+            && duplicate_domain_keys.is_empty()
+            && recomputed_domains.iter().all(|(_, _, valid)| *valid);
+        let master_sha256_valid = recomputed_master_sha256 == claimed_master_sha256;
+        let snapshot_privacy_guards_intact = !snapshot
+            .integrity_hygiene
+            .personal_entries_narrative_exposed
+            && !snapshot.integrity_hygiene.personal_profile_alias_exposed;
+        let live_privacy_guards_intact = !live.integrity_hygiene.personal_entries_narrative_exposed
+            && !live.integrity_hygiene.personal_profile_alias_exposed;
+        let self_integrity_valid = all_domain_hashes_valid
+            && master_sha256_valid
+            && snapshot_privacy_guards_intact
+            && duplicate_domain_keys.is_empty()
+            && duplicate_table_names.is_empty();
+        let matches_live_master_sha256 = self_integrity_valid
+            && claimed_master_sha256 == live.master_sha256
+            && recomputed_master_sha256 == live.master_sha256;
+
+        let live_domain_map: BTreeMap<&str, &ConsolidatedDomainManifest> =
+            live.domains.iter().map(|d| (d.domain_key, d)).collect();
+        let mut snap_domain_map: BTreeMap<&str, (&ConsolidatedDomainManifestInput, &str, bool)> =
+            BTreeMap::new();
+        for (domain, (_, recomputed_sha, valid)) in
+            snapshot.domains.iter().zip(recomputed_domains.iter())
+        {
+            snap_domain_map
+                .entry(domain.domain_key.as_str())
+                .or_insert((domain, recomputed_sha.as_str(), *valid));
+        }
+
+        let all_domain_keys: BTreeSet<&str> = live_domain_map
+            .keys()
+            .copied()
+            .chain(snap_domain_map.keys().copied())
+            .collect();
+
+        let mut domain_diffs = Vec::with_capacity(all_domain_keys.len());
+        let mut domains_unchanged_count = 0usize;
+        let mut domains_modified_count = 0usize;
+        let mut domains_added_in_live_count = 0usize;
+        let mut domains_missing_from_live_count = 0usize;
+
+        for key in all_domain_keys {
+            match (snap_domain_map.get(key), live_domain_map.get(key)) {
+                (Some((snap_d, recomputed_sha, valid)), Some(live_d)) => {
+                    let domain_sha256_matches_live = snap_d.domain_sha256 == live_d.domain_sha256
+                        && *recomputed_sha == live_d.domain_sha256;
+                    let source_audit_sha256_changed =
+                        snap_d.source_audit_sha256 != live_d.source_audit_sha256;
+                    let record_count_delta =
+                        live_d.record_count as i64 - snap_d.record_count as i64;
+                    let evidence_link_count_delta =
+                        live_d.evidence_link_count as i64 - snap_d.evidence_link_count as i64;
+                    let revoked_or_inactive_count_delta = live_d.revoked_or_inactive_count as i64
+                        - snap_d.revoked_or_inactive_count as i64;
+                    let status = if domain_sha256_matches_live && *valid {
+                        domains_unchanged_count += 1;
+                        "unchanged"
+                    } else {
+                        domains_modified_count += 1;
+                        "modified"
+                    };
+                    domain_diffs.push(ConsolidatedDomainVerificationDiff {
+                        domain_key: key.to_string(),
+                        phase_code: live_d.phase_code.to_string(),
+                        label: live_d.label.to_string(),
+                        section_anchor: live_d.section_anchor.to_string(),
+                        status,
+                        snapshot_present: true,
+                        live_present: true,
+                        claimed_domain_sha256: Some(snap_d.domain_sha256.clone()),
+                        recomputed_domain_sha256: Some((*recomputed_sha).to_string()),
+                        live_domain_sha256: Some(live_d.domain_sha256.clone()),
+                        domain_sha256_valid: Some(*valid),
+                        domain_sha256_matches_live,
+                        source_audit_sha256_changed,
+                        snapshot_record_count: Some(snap_d.record_count),
+                        live_record_count: Some(live_d.record_count),
+                        record_count_delta,
+                        snapshot_evidence_link_count: Some(snap_d.evidence_link_count),
+                        live_evidence_link_count: Some(live_d.evidence_link_count),
+                        evidence_link_count_delta,
+                        snapshot_revoked_or_inactive_count: Some(snap_d.revoked_or_inactive_count),
+                        live_revoked_or_inactive_count: Some(live_d.revoked_or_inactive_count),
+                        revoked_or_inactive_count_delta,
+                    });
+                }
+                (None, Some(live_d)) => {
+                    domains_added_in_live_count += 1;
+                    domain_diffs.push(ConsolidatedDomainVerificationDiff {
+                        domain_key: key.to_string(),
+                        phase_code: live_d.phase_code.to_string(),
+                        label: live_d.label.to_string(),
+                        section_anchor: live_d.section_anchor.to_string(),
+                        status: "added_in_live",
+                        snapshot_present: false,
+                        live_present: true,
+                        claimed_domain_sha256: None,
+                        recomputed_domain_sha256: None,
+                        live_domain_sha256: Some(live_d.domain_sha256.clone()),
+                        domain_sha256_valid: None,
+                        domain_sha256_matches_live: false,
+                        source_audit_sha256_changed: live_d.source_audit_sha256.is_some(),
+                        snapshot_record_count: None,
+                        live_record_count: Some(live_d.record_count),
+                        record_count_delta: live_d.record_count as i64,
+                        snapshot_evidence_link_count: None,
+                        live_evidence_link_count: Some(live_d.evidence_link_count),
+                        evidence_link_count_delta: live_d.evidence_link_count as i64,
+                        snapshot_revoked_or_inactive_count: None,
+                        live_revoked_or_inactive_count: Some(live_d.revoked_or_inactive_count),
+                        revoked_or_inactive_count_delta: live_d.revoked_or_inactive_count as i64,
+                    });
+                }
+                (Some((snap_d, recomputed_sha, valid)), None) => {
+                    domains_missing_from_live_count += 1;
+                    domain_diffs.push(ConsolidatedDomainVerificationDiff {
+                        domain_key: key.to_string(),
+                        phase_code: snap_d.phase_code.clone(),
+                        label: snap_d.label.clone(),
+                        section_anchor: snap_d.section_anchor.clone(),
+                        status: "removed_in_live",
+                        snapshot_present: true,
+                        live_present: false,
+                        claimed_domain_sha256: Some(snap_d.domain_sha256.clone()),
+                        recomputed_domain_sha256: Some((*recomputed_sha).to_string()),
+                        live_domain_sha256: None,
+                        domain_sha256_valid: Some(*valid),
+                        domain_sha256_matches_live: false,
+                        source_audit_sha256_changed: snap_d.source_audit_sha256.is_some(),
+                        snapshot_record_count: Some(snap_d.record_count),
+                        live_record_count: None,
+                        record_count_delta: -(snap_d.record_count as i64),
+                        snapshot_evidence_link_count: Some(snap_d.evidence_link_count),
+                        live_evidence_link_count: None,
+                        evidence_link_count_delta: -(snap_d.evidence_link_count as i64),
+                        snapshot_revoked_or_inactive_count: Some(snap_d.revoked_or_inactive_count),
+                        live_revoked_or_inactive_count: None,
+                        revoked_or_inactive_count_delta: -(snap_d.revoked_or_inactive_count as i64),
+                    });
+                }
+                (None, None) => {}
+            }
+        }
+
+        let live_table_map: BTreeMap<&str, usize> = live
+            .table_counts
+            .iter()
+            .map(|t| (t.table_name, t.row_count))
+            .collect();
+        let mut snap_table_map: BTreeMap<&str, usize> = BTreeMap::new();
+        for t in &snapshot.table_counts {
+            snap_table_map
+                .entry(t.table_name.as_str())
+                .or_insert(t.row_count);
+        }
+        let all_table_names: BTreeSet<&str> = live_table_map
+            .keys()
+            .copied()
+            .chain(snap_table_map.keys().copied())
+            .collect();
+
+        let mut table_diffs = Vec::with_capacity(all_table_names.len());
+        let mut tables_unchanged_count = 0usize;
+        let mut tables_modified_count = 0usize;
+
+        for table_name in all_table_names {
+            let snap_count = snap_table_map.get(table_name).copied();
+            let live_count = live_table_map.get(table_name).copied();
+            let row_delta = live_count.unwrap_or(0) as i64 - snap_count.unwrap_or(0) as i64;
+            let changed = snap_count != live_count;
+            if changed {
+                tables_modified_count += 1;
+            } else {
+                tables_unchanged_count += 1;
+            }
+            table_diffs.push(ConsolidatedTableVerificationDiff {
+                table_name: table_name.to_string(),
+                snapshot_row_count: snap_count,
+                live_row_count: live_count,
+                row_delta,
+                changed,
+            });
+        }
+
+        let active_consent_events_delta = live.integrity_hygiene.active_consent_events as i64
+            - snapshot.integrity_hygiene.active_consent_events as i64;
+        let revoked_consent_events_delta = live.integrity_hygiene.revoked_consent_events as i64
+            - snapshot.integrity_hygiene.revoked_consent_events as i64;
+        let evidence_links_total_delta = live.integrity_hygiene.evidence_links_total as i64
+            - snapshot.integrity_hygiene.evidence_links_total as i64;
+        let orphan_evidence_links_delta = live.integrity_hygiene.orphan_evidence_links_count as i64
+            - snapshot.integrity_hygiene.orphan_evidence_links_count as i64;
+        let hygiene_changed = active_consent_events_delta != 0
+            || revoked_consent_events_delta != 0
+            || evidence_links_total_delta != 0
+            || orphan_evidence_links_delta != 0
+            || snapshot_privacy_guards_intact != live_privacy_guards_intact;
+
+        let hygiene_diff = ConsolidatedHygieneVerificationDiff {
+            active_consent_events_delta,
+            revoked_consent_events_delta,
+            evidence_links_total_delta,
+            orphan_evidence_links_delta,
+            snapshot_privacy_guards_intact,
+            live_privacy_guards_intact,
+            changed: hygiene_changed,
+        };
+
+        Ok(ConsolidatedDossierVerification {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.consolidated-dossier-verification/v1",
+            ontology_release: &ONTOLOGY["release"],
+            verified_at: live.generated_at,
+            snapshot_schema: snapshot.schema,
+            snapshot_generated_at,
+            claimed_master_sha256,
+            recomputed_master_sha256,
+            live_master_sha256: live.master_sha256,
+            master_sha256_valid,
+            all_domain_hashes_valid,
+            privacy_guards_intact: snapshot_privacy_guards_intact && live_privacy_guards_intact,
+            self_integrity_valid,
+            matches_live_master_sha256,
+            duplicate_domain_keys,
+            duplicate_table_names,
+            snapshot_domain_count: snapshot.domains.len(),
+            live_domain_count: live.domains.len(),
+            snapshot_table_count: snapshot.table_counts.len(),
+            live_table_count: live.table_counts.len(),
+            domains_unchanged_count,
+            domains_modified_count,
+            domains_added_in_live_count,
+            domains_missing_from_live_count,
+            tables_unchanged_count,
+            tables_modified_count,
+            domain_diffs,
+            table_diffs,
+            hygiene_diff,
+            abstention: "Verificação criptográfica SHA-256 e comparação estrutural estritamente descritiva entre metadados de snapshots do dossiê consolidado. Divergências de hash ou variações de contagem atestam exclusivamente integridade estrutural e diferenças quantitativas entre estados do banco local, mantendo abstenção explícita de inferência conjunta e nunca implicando evolução clínica, confiabilidade, validade, escore composto, ranking ou diagnóstico.",
         })
     }
 
@@ -5197,32 +5558,38 @@ struct PersonalEntryAuditItem {
 
 #[derive(Serialize)]
 struct ConsolidatedDomainHashPayload<'a> {
-    domain_key: &'static str,
-    phase_code: &'static str,
-    label: &'static str,
-    section_anchor: &'static str,
-    tables: &'a [&'static str],
+    domain_key: &'a str,
+    phase_code: &'a str,
+    label: &'a str,
+    section_anchor: &'a str,
+    tables: &'a [&'a str],
     record_count: usize,
     evidence_link_count: usize,
     revoked_or_inactive_count: usize,
     earliest_recorded_at: Option<&'a str>,
     latest_recorded_at: Option<&'a str>,
     has_records: bool,
-    redacted_fields: &'a [&'static str],
+    redacted_fields: &'a [&'a str],
     source_audit_sha256: Option<&'a str>,
 }
 
 #[derive(Serialize)]
 struct ConsolidatedDomainDigestRef<'a> {
-    domain_key: &'static str,
+    domain_key: &'a str,
     domain_sha256: &'a str,
+}
+
+#[derive(Serialize)]
+struct ConsolidatedTableCountRef<'a> {
+    table_name: &'a str,
+    row_count: usize,
 }
 
 #[derive(Serialize)]
 struct ConsolidatedMasterHashPayload<'a> {
     schema: &'static str,
     domains: &'a [ConsolidatedDomainDigestRef<'a>],
-    table_counts: &'a [ConsolidatedTableCount],
+    table_counts: &'a [ConsolidatedTableCountRef<'a>],
     integrity_hygiene: &'a ConsolidatedIntegrityHygiene,
 }
 
@@ -5232,7 +5599,7 @@ pub struct ConsolidatedTableCount {
     row_count: usize,
 }
 
-#[derive(Serialize)]
+#[derive(Deserialize, Serialize)]
 pub struct ConsolidatedIntegrityHygiene {
     active_consent_events: usize,
     revoked_consent_events: usize,
@@ -5240,6 +5607,132 @@ pub struct ConsolidatedIntegrityHygiene {
     orphan_evidence_links_count: usize,
     personal_entries_narrative_exposed: bool,
     personal_profile_alias_exposed: bool,
+}
+
+#[derive(Deserialize)]
+pub struct ConsolidatedDossierProvenanceInput {
+    source_schema: Option<String>,
+    master_sha256: Option<String>,
+    generated_at: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct ConsolidatedTableCountInput {
+    table_name: String,
+    row_count: usize,
+}
+
+#[derive(Deserialize)]
+pub struct ConsolidatedDomainManifestInput {
+    domain_key: String,
+    phase_code: String,
+    label: String,
+    section_anchor: String,
+    tables: Vec<String>,
+    record_count: usize,
+    evidence_link_count: usize,
+    revoked_or_inactive_count: usize,
+    earliest_recorded_at: Option<String>,
+    latest_recorded_at: Option<String>,
+    has_records: bool,
+    redacted_fields: Vec<String>,
+    #[serde(default)]
+    source_audit_sha256: Option<String>,
+    domain_sha256: String,
+}
+
+#[derive(Deserialize)]
+pub struct ConsolidatedDossierSnapshotInput {
+    schema: String,
+    #[serde(default)]
+    generated_at: Option<String>,
+    #[serde(default)]
+    master_sha256: Option<String>,
+    #[serde(default)]
+    provenance: Option<ConsolidatedDossierProvenanceInput>,
+    table_counts: Vec<ConsolidatedTableCountInput>,
+    integrity_hygiene: ConsolidatedIntegrityHygiene,
+    domains: Vec<ConsolidatedDomainManifestInput>,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedDomainVerificationDiff {
+    domain_key: String,
+    phase_code: String,
+    label: String,
+    section_anchor: String,
+    status: &'static str,
+    snapshot_present: bool,
+    live_present: bool,
+    claimed_domain_sha256: Option<String>,
+    recomputed_domain_sha256: Option<String>,
+    live_domain_sha256: Option<String>,
+    domain_sha256_valid: Option<bool>,
+    domain_sha256_matches_live: bool,
+    source_audit_sha256_changed: bool,
+    snapshot_record_count: Option<usize>,
+    live_record_count: Option<usize>,
+    record_count_delta: i64,
+    snapshot_evidence_link_count: Option<usize>,
+    live_evidence_link_count: Option<usize>,
+    evidence_link_count_delta: i64,
+    snapshot_revoked_or_inactive_count: Option<usize>,
+    live_revoked_or_inactive_count: Option<usize>,
+    revoked_or_inactive_count_delta: i64,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedTableVerificationDiff {
+    table_name: String,
+    snapshot_row_count: Option<usize>,
+    live_row_count: Option<usize>,
+    row_delta: i64,
+    changed: bool,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedHygieneVerificationDiff {
+    active_consent_events_delta: i64,
+    revoked_consent_events_delta: i64,
+    evidence_links_total_delta: i64,
+    orphan_evidence_links_delta: i64,
+    snapshot_privacy_guards_intact: bool,
+    live_privacy_guards_intact: bool,
+    changed: bool,
+}
+
+#[derive(Serialize)]
+pub struct ConsolidatedDossierVerification {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    verified_at: String,
+    snapshot_schema: String,
+    snapshot_generated_at: Option<String>,
+    claimed_master_sha256: String,
+    recomputed_master_sha256: String,
+    live_master_sha256: String,
+    master_sha256_valid: bool,
+    all_domain_hashes_valid: bool,
+    privacy_guards_intact: bool,
+    self_integrity_valid: bool,
+    matches_live_master_sha256: bool,
+    duplicate_domain_keys: Vec<String>,
+    duplicate_table_names: Vec<String>,
+    snapshot_domain_count: usize,
+    live_domain_count: usize,
+    snapshot_table_count: usize,
+    live_table_count: usize,
+    domains_unchanged_count: usize,
+    domains_modified_count: usize,
+    domains_added_in_live_count: usize,
+    domains_missing_from_live_count: usize,
+    tables_unchanged_count: usize,
+    tables_modified_count: usize,
+    domain_diffs: Vec<ConsolidatedDomainVerificationDiff>,
+    table_diffs: Vec<ConsolidatedTableVerificationDiff>,
+    hygiene_diff: ConsolidatedHygieneVerificationDiff,
+    abstention: &'static str,
 }
 
 #[derive(Serialize)]
