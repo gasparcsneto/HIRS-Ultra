@@ -4160,11 +4160,61 @@ impl Store {
         })
     }
 
-    pub fn evidence_consolidated_dossier(&self) -> Result<ConsolidatedDossier, StoreError> {
-        let _profile = personal::profile(&self.conn)?
-            .filter(|profile| profile.active)
-            .ok_or(StoreError::ConsentRequired)?;
+    #[allow(clippy::too_many_arguments)]
+    fn build_consolidated_domain(
+        domain_key: &'static str,
+        phase_code: &'static str,
+        label: &'static str,
+        section_anchor: &'static str,
+        mut tables: Vec<&'static str>,
+        record_count: usize,
+        evidence_link_count: usize,
+        revoked_or_inactive_count: usize,
+        bounds: (Option<String>, Option<String>),
+        mut redacted_fields: Vec<&'static str>,
+        source_audit_sha256: Option<String>,
+    ) -> Result<ConsolidatedDomainManifest, StoreError> {
+        tables.sort_unstable();
+        redacted_fields.sort_unstable();
+        let has_records = record_count > 0;
+        let payload = ConsolidatedDomainHashPayload {
+            domain_key,
+            phase_code,
+            label,
+            section_anchor,
+            tables: &tables,
+            record_count,
+            evidence_link_count,
+            revoked_or_inactive_count,
+            earliest_recorded_at: bounds.0.as_deref(),
+            latest_recorded_at: bounds.1.as_deref(),
+            has_records,
+            redacted_fields: &redacted_fields,
+            source_audit_sha256: source_audit_sha256.as_deref(),
+        };
+        let canonical_bytes = serde_json::to_vec(&payload).map_err(|_| StoreError::Database)?;
+        let domain_sha256 = sha256_hex(&canonical_bytes);
+        Ok(ConsolidatedDomainManifest {
+            domain_key,
+            phase_code,
+            label,
+            section_anchor,
+            tables,
+            record_count,
+            evidence_link_count,
+            revoked_or_inactive_count,
+            earliest_recorded_at: bounds.0,
+            latest_recorded_at: bounds.1,
+            has_records,
+            redacted_fields,
+            source_audit_sha256,
+            domain_sha256,
+        })
+    }
 
+    /// Builds the 12 core data/structural consolidated domains (HIAV..HISI) without HIAC,
+    /// avoiding circular recursion when HIAC bridges the 12 core domains to the Atlas ontology.
+    fn build_core_consolidated_domains(&self) -> Result<CoreConsolidatedDossierData, StoreError> {
         let generated_at: String =
             self.conn
                 .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
@@ -4326,63 +4376,13 @@ impl Store {
             personal_profile_alias_exposed: false,
         };
 
-        let build_domain = |domain_key: &'static str,
-                            phase_code: &'static str,
-                            label: &'static str,
-                            section_anchor: &'static str,
-                            mut tables: Vec<&'static str>,
-                            record_count: usize,
-                            evidence_link_count: usize,
-                            revoked_or_inactive_count: usize,
-                            bounds: (Option<String>, Option<String>),
-                            mut redacted_fields: Vec<&'static str>,
-                            source_audit_sha256: Option<String>|
-         -> Result<ConsolidatedDomainManifest, StoreError> {
-            tables.sort_unstable();
-            redacted_fields.sort_unstable();
-            let has_records = record_count > 0;
-            let payload = ConsolidatedDomainHashPayload {
-                domain_key,
-                phase_code,
-                label,
-                section_anchor,
-                tables: &tables,
-                record_count,
-                evidence_link_count,
-                revoked_or_inactive_count,
-                earliest_recorded_at: bounds.0.as_deref(),
-                latest_recorded_at: bounds.1.as_deref(),
-                has_records,
-                redacted_fields: &redacted_fields,
-                source_audit_sha256: source_audit_sha256.as_deref(),
-            };
-            let canonical_bytes = serde_json::to_vec(&payload).map_err(|_| StoreError::Database)?;
-            let domain_sha256 = sha256_hex(&canonical_bytes);
-            Ok(ConsolidatedDomainManifest {
-                domain_key,
-                phase_code,
-                label,
-                section_anchor,
-                tables,
-                record_count,
-                evidence_link_count,
-                revoked_or_inactive_count,
-                earliest_recorded_at: bounds.0,
-                latest_recorded_at: bounds.1,
-                has_records,
-                redacted_fields,
-                source_audit_sha256,
-                domain_sha256,
-            })
-        };
-
         // HICG source audit: descriptive governance trail and its canonical governance_sha256.
         let consent_governance = self.evidence_consent_governance_audit()?;
         // HISI source audit: cross-domain structural integrity, referential provenance and temporal coherence.
         let structural_integrity = self.evidence_structural_integrity_audit()?;
 
         let mut domains = vec![
-            build_domain(
+            Self::build_consolidated_domain(
                 "cobertura",
                 "HIAV",
                 "Cobertura descritiva de evidências",
@@ -4395,7 +4395,7 @@ impl Store {
                 vec![],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "trajetoria",
                 "HILT",
                 "Auditoria longitudinal e trajetórias",
@@ -4418,7 +4418,7 @@ impl Store {
                 vec!["personal_entries.narrative", "runs.answers_json"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "proveniencia",
                 "HIPA",
                 "Proveniência e reprodutibilidade",
@@ -4431,7 +4431,7 @@ impl Store {
                 vec!["runs.answers_json"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "prontidao",
                 "HIMC",
                 "Prontidão multimétodo",
@@ -4444,7 +4444,7 @@ impl Store {
                 vec!["runs.answers_json"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "cobertura-operacional",
                 "HICO",
                 "Cobertura operacional de protocolos",
@@ -4457,7 +4457,7 @@ impl Store {
                 vec!["hmaa_plan.settings_json"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "calibracao",
                 "HICA",
                 "Calibração multimétodo",
@@ -4466,11 +4466,11 @@ impl Store {
                 runs_rows + evidence_links_rows,
                 evidence_links_rows,
                 0,
-                combine_bounds(&[runs_bounds, evidence_links_bounds]),
+                combine_bounds(&[runs_bounds, evidence_links_bounds.clone()]),
                 vec!["runs.answers_json"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "avaliacoes-externas",
                 "HIEA",
                 "Avaliações externas e curadoria",
@@ -4483,7 +4483,7 @@ impl Store {
                 vec![],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "planos-investigacao",
                 "HISP",
                 "Planos de investigação e sessões guiadas",
@@ -4512,7 +4512,7 @@ impl Store {
                 vec!["hmaa_drafts.answers_json", "hmaa_plan.settings_json"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "fontes-digitais",
                 "HIDS",
                 "Fontes digitais e extração",
@@ -4525,7 +4525,7 @@ impl Store {
                 vec![],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "registros-pessoais",
                 "HIPN",
                 "Registros pessoais e versões de atividade",
@@ -4538,7 +4538,7 @@ impl Store {
                 vec!["personal_entries.narrative", "personal_profile.alias"],
                 None,
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "governanca-consentimento",
                 "HICG",
                 "Governança de consentimento, versões de termos e trilha de revogações",
@@ -4554,7 +4554,7 @@ impl Store {
                 vec!["personal_profile.alias"],
                 Some(consent_governance.governance_sha256.clone()),
             )?,
-            build_domain(
+            Self::build_consolidated_domain(
                 "integridade-estrutural",
                 "HISI",
                 "Integridade estrutural, proveniência referencial e coerência temporal",
@@ -4570,6 +4570,45 @@ impl Store {
         ];
         domains.sort_by(|a, b| a.domain_key.cmp(b.domain_key));
 
+        Ok(CoreConsolidatedDossierData {
+            generated_at,
+            total_table_rows,
+            table_counts,
+            integrity_hygiene,
+            core_domains: domains,
+            evidence_links_bounds,
+        })
+    }
+
+    pub fn evidence_consolidated_dossier(&self) -> Result<ConsolidatedDossier, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+
+        let core = self.build_core_consolidated_domains()?;
+        let atlas_coverage = self.evidence_atlas_domain_coverage_from_core(
+            profile.consent_version,
+            profile.accepted_at,
+            core.generated_at.clone(),
+            &core.core_domains,
+        )?;
+
+        let mut domains = core.core_domains;
+        domains.push(Self::build_consolidated_domain(
+            "cobertura-atlas-dominios",
+            "HIAC",
+            "Mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios",
+            "cobertura-atlas-dominios",
+            vec!["evidence_links"],
+            atlas_coverage.summary.total_atlas_nodes,
+            atlas_coverage.summary.total_evidence_links,
+            0,
+            core.evidence_links_bounds,
+            vec!["personal_entries.narrative", "personal_profile.alias"],
+            Some(atlas_coverage.atlas_coverage_sha256.clone()),
+        )?);
+        domains.sort_by(|a, b| a.domain_key.cmp(b.domain_key));
+
         let total_domains = domains.len();
         let populated_domains = domains.iter().filter(|d| d.has_records).count();
         let empty_domains = total_domains.saturating_sub(populated_domains);
@@ -4583,7 +4622,8 @@ impl Store {
             .collect();
 
         // Master canonical digest strictly excludes generated_at so repeated reads on unchanged DB state match.
-        let table_count_refs: Vec<ConsolidatedTableCountRef<'_>> = table_counts
+        let table_count_refs: Vec<ConsolidatedTableCountRef<'_>> = core
+            .table_counts
             .iter()
             .map(|t| ConsolidatedTableCountRef {
                 table_name: t.table_name,
@@ -4594,7 +4634,7 @@ impl Store {
             schema: "hirs-ultra.evidence.consolidated-dossier/v1",
             domains: &domain_digests,
             table_counts: &table_count_refs,
-            integrity_hygiene: &integrity_hygiene,
+            integrity_hygiene: &core.integrity_hygiene,
         };
         let master_bytes = serde_json::to_vec(&master_payload).map_err(|_| StoreError::Database)?;
         let master_sha256 = sha256_hex(&master_bytes);
@@ -4603,13 +4643,13 @@ impl Store {
             version: "1.0.0",
             schema: "hirs-ultra.evidence.consolidated-dossier/v1",
             ontology_release: &ONTOLOGY["release"],
-            generated_at,
+            generated_at: core.generated_at,
             total_domains,
             populated_domains,
             empty_domains,
-            total_table_rows,
-            table_counts,
-            integrity_hygiene,
+            total_table_rows: core.total_table_rows,
+            table_counts: core.table_counts,
+            integrity_hygiene: core.integrity_hygiene,
             domains,
             master_sha256,
             abstention: "Consolidação estritamente descritiva de manifestos de domínio, contagens estruturais das 12 tabelas SQLCipher e resumos SHA-256 para fins exclusivos de auditoria e reprodutibilidade. Este dossiê mantém abstenção explícita de inferência conjunta entre métodos e nunca representa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade, ranking ou diagnóstico.",
@@ -5708,13 +5748,22 @@ impl Store {
         let profile = personal::profile(&self.conn)?
             .filter(|profile| profile.active)
             .ok_or(StoreError::ConsentRequired)?;
-        let generated_at: String =
-            self.conn
-                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
-                    row.get(0)
-                })?;
-        let consolidated = self.evidence_consolidated_dossier()?;
+        let core = self.build_core_consolidated_domains()?;
+        self.evidence_atlas_domain_coverage_from_core(
+            profile.consent_version,
+            profile.accepted_at,
+            core.generated_at,
+            &core.core_domains,
+        )
+    }
 
+    fn evidence_atlas_domain_coverage_from_core(
+        &self,
+        consent_version: String,
+        consent_accepted_at: String,
+        generated_at: String,
+        core_domains: &[ConsolidatedDomainManifest],
+    ) -> Result<AtlasDomainCoverage, StoreError> {
         // Read metadata-only link pairs (node_id, method) from evidence_links.
         // Never touches personal_entries.narrative or personal_profile.alias.
         let mut links_by_node: BTreeMap<String, (usize, BTreeSet<String>)> = BTreeMap::new();
@@ -5830,12 +5879,11 @@ impl Store {
             });
         }
 
-        // Build domain_bridge over all 12 consolidated audit domains (sorted by domain_key).
-        let mut domain_bridge: Vec<AtlasDomainBridgeEntry> =
-            Vec::with_capacity(consolidated.domains.len());
+        // Build domain_bridge over all 12 core consolidated audit domains (sorted by domain_key).
+        let mut domain_bridge: Vec<AtlasDomainBridgeEntry> = Vec::with_capacity(core_domains.len());
         let mut domains_by_perspective: BTreeMap<String, BTreeSet<&'static str>> = BTreeMap::new();
 
-        for dom in &consolidated.domains {
+        for dom in core_domains {
             let covered_set: BTreeSet<String> = match dom.phase_code {
                 "HIDS" => perspectives_by_method
                     .get("dpe")
@@ -5910,8 +5958,11 @@ impl Store {
             nodes_without_links,
             total_evidence_links,
             distinct_source_methods_linked: all_methods.len(),
-            consolidated_domains_total: consolidated.total_domains,
-            consolidated_domains_with_records: consolidated.populated_domains,
+            consolidated_domains_total: core_domains.len(),
+            consolidated_domains_with_records: core_domains
+                .iter()
+                .filter(|d| d.has_records)
+                .count(),
         };
 
         let privacy_hygiene = AtlasCoveragePrivacyHygiene {
@@ -5941,8 +5992,8 @@ impl Store {
             schema,
             ontology_release: &ONTOLOGY["release"],
             generated_at,
-            consent_version: profile.consent_version,
-            consent_accepted_at: profile.accepted_at,
+            consent_version,
+            consent_accepted_at,
             summary,
             perspectives,
             nodes,
@@ -5952,6 +6003,15 @@ impl Store {
             abstention,
         })
     }
+}
+
+struct CoreConsolidatedDossierData {
+    generated_at: String,
+    total_table_rows: usize,
+    table_counts: Vec<ConsolidatedTableCount>,
+    integrity_hygiene: ConsolidatedIntegrityHygiene,
+    core_domains: Vec<ConsolidatedDomainManifest>,
+    evidence_links_bounds: (Option<String>, Option<String>),
 }
 
 #[derive(Serialize)]
@@ -6326,6 +6386,28 @@ mod provenance_hash_tests {
             "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91"
         );
 
+        let hiac_sha = "c".repeat(64);
+        let d4 = ConsolidatedDomainHashPayload {
+            domain_key: "cobertura-atlas-dominios",
+            phase_code: "HIAC",
+            label: "Mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios",
+            section_anchor: "cobertura-atlas-dominios",
+            tables: &["evidence_links"],
+            record_count: 4509,
+            evidence_link_count: 1,
+            revoked_or_inactive_count: 0,
+            earliest_recorded_at: Some("2026-12-20T10:00:00Z"),
+            latest_recorded_at: Some("2026-12-21T15:30:00Z"),
+            has_records: true,
+            redacted_fields: &["personal_entries.narrative", "personal_profile.alias"],
+            source_audit_sha256: Some(hiac_sha.as_str()),
+        };
+        let h4 = sha256_hex(&serde_json::to_vec(&d4).expect("serialize d4"));
+        assert_eq!(
+            h4,
+            "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443"
+        );
+
         let domain_refs = [
             ConsolidatedDomainDigestRef {
                 domain_key: "registros-pessoais",
@@ -6338,6 +6420,10 @@ mod provenance_hash_tests {
             ConsolidatedDomainDigestRef {
                 domain_key: "integridade-estrutural",
                 domain_sha256: h3.as_str(),
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "cobertura-atlas-dominios",
+                domain_sha256: h4.as_str(),
             },
         ];
         let table_refs = [
@@ -6367,7 +6453,7 @@ mod provenance_hash_tests {
         let hm = sha256_hex(&serde_json::to_vec(&master).expect("serialize master"));
         assert_eq!(
             hm,
-            "b27d19cc05695bc912299bed7fef15f909413e8d01336f895cd8d616d60d5280"
+            "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125"
         );
     }
 }

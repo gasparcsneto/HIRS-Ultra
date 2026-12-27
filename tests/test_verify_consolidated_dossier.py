@@ -29,7 +29,8 @@ CLI_SCRIPT = REPO_ROOT / "scripts" / "verify_consolidated_dossier.py"
 RUST_VECTOR_D1_SHA256 = "29cda10167d344e21653529f64d82f252f582ea6a9d425c171bb092b6abff447"
 RUST_VECTOR_D2_SHA256 = "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297"
 RUST_VECTOR_D3_SHA256 = "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91"
-RUST_VECTOR_MASTER_SHA256 = "b27d19cc05695bc912299bed7fef15f909413e8d01336f895cd8d616d60d5280"
+RUST_VECTOR_D4_SHA256 = "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443"
+RUST_VECTOR_MASTER_SHA256 = "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125"
 
 
 def build_canonical_api_snapshot() -> dict:
@@ -94,13 +95,29 @@ def build_canonical_api_snapshot() -> dict:
         "source_audit_sha256": "b" * 64,
         "domain_sha256": RUST_VECTOR_D3_SHA256,
     }
+    d4 = {
+        "domain_key": "cobertura-atlas-dominios",
+        "phase_code": "HIAC",
+        "label": "Mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios",
+        "section_anchor": "cobertura-atlas-dominios",
+        "tables": ["evidence_links"],
+        "record_count": 4509,
+        "evidence_link_count": 1,
+        "revoked_or_inactive_count": 0,
+        "earliest_recorded_at": "2026-12-20T10:00:00Z",
+        "latest_recorded_at": "2026-12-21T15:30:00Z",
+        "has_records": True,
+        "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+        "source_audit_sha256": "c" * 64,
+        "domain_sha256": RUST_VECTOR_D4_SHA256,
+    }
     return {
         "version": "1.0.0",
         "schema": API_SCHEMA,
         "ontology_release": "2026.1",
         "generated_at": "2026-12-27T16:00:00Z",
-        "total_domains": 3,
-        "populated_domains": 3,
+        "total_domains": 4,
+        "populated_domains": 4,
         "empty_domains": 0,
         "total_table_rows": 3,
         "table_counts": [
@@ -115,7 +132,7 @@ def build_canonical_api_snapshot() -> dict:
             "personal_entries_narrative_exposed": False,
             "personal_profile_alias_exposed": False,
         },
-        "domains": [d1, d2, d3],
+        "domains": [d1, d2, d3, d4],
         "master_sha256": RUST_VECTOR_MASTER_SHA256,
         "abstention": "Abstenção descritiva sintética.",
     }
@@ -206,6 +223,13 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertFalse(res_hisi["domains"][2]["domain_sha256_valid"])
         self.assertFalse(res_hisi["master_sha256_valid"])
 
+        snap_hiac = build_canonical_api_snapshot()
+        snap_hiac["domains"][3]["source_audit_sha256"] = "f" * 64
+        res_hiac = verify_snapshot(snap_hiac)
+        self.assertFalse(res_hiac["self_integrity_valid"])
+        self.assertFalse(res_hiac["domains"][3]["domain_sha256_valid"])
+        self.assertFalse(res_hiac["master_sha256_valid"])
+
     def test_detects_duplicate_domain_key(self) -> None:
         snap = build_canonical_api_snapshot()
         snap["domains"].append(copy.deepcopy(snap["domains"][0]))
@@ -233,7 +257,7 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         same_diff = compare_snapshots(snap_a, copy.deepcopy(snap_a))
         self.assertTrue(same_diff["both_self_integrity_valid"])
         self.assertTrue(same_diff["master_sha256_identical"])
-        self.assertEqual(same_diff["domains_unchanged_count"], 3)
+        self.assertEqual(same_diff["domains_unchanged_count"], 4)
         self.assertEqual(same_diff["domains_modified_count"], 0)
         self.assertEqual(same_diff["tables_modified_count"], 0)
 
@@ -241,6 +265,8 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         snap_b["domains"][0]["record_count"] = 5
         snap_b["domains"][0]["evidence_link_count"] = 3
         snap_b["domains"][2]["source_audit_sha256"] = "e" * 64
+        snap_b["domains"][3]["source_audit_sha256"] = "f" * 64
+        snap_b["domains"][3]["evidence_link_count"] = 3
         snap_b["table_counts"][1]["row_count"] = 5
         snap_b["integrity_hygiene"]["evidence_links_total"] = 3
         snap_b = resign_snapshot(snap_b)
@@ -249,10 +275,14 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertTrue(mod_diff["both_self_integrity_valid"])
         self.assertFalse(mod_diff["master_sha256_identical"])
         self.assertEqual(mod_diff["domains_unchanged_count"], 1)
-        self.assertEqual(mod_diff["domains_modified_count"], 2)
+        self.assertEqual(mod_diff["domains_modified_count"], 3)
         hisi_diff = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "integridade-estrutural")
         self.assertEqual(hisi_diff["status"], "modified")
         self.assertTrue(hisi_diff["source_audit_sha256_changed"])
+        hiac_diff = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "cobertura-atlas-dominios")
+        self.assertEqual(hiac_diff["status"], "modified")
+        self.assertTrue(hiac_diff["source_audit_sha256_changed"])
+        self.assertEqual(hiac_diff["evidence_link_count_delta"], 2)
         self.assertEqual(mod_diff["tables_modified_count"], 1)
         hipn = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "registros-pessoais")
         self.assertEqual(hipn["status"], "modified")

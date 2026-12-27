@@ -24,3 +24,7 @@ A fase **HIAC** adiciona um mapa puramente descritivo que conecta a ontologia vi
 
 - Seção dedicada `#cobertura-atlas-dominios` com âncora de navegação `Cobertura Atlas ↔ 12 domínios`.
 - 5 KPIs factuais, gráfico de barras horizontais SVG interativo por perspectiva (clicar em uma barra filtra os nós para aquela perspectiva), filtros por perspectiva, status de cobertura e busca por nó/método, botão `Limpar recorte Atlas`, tabelas descritivas (perspectivas, ponte dos 12 domínios e nós filtrados) e exportação em JSON (`hirs-ultra.analysis.atlas-domain-coverage/v1`) e CSV.
+
+## Integração no Dossiê Consolidado (13º domínio)
+
+A auditoria **HIAC** integra o Dossiê Consolidado (`GET /api/personal/evidence/consolidated-dossier`, `#dossie-consolidado`) como o **13º domínio** (`domain_key: "cobertura-atlas-dominios"`, `phase_code: "HIAC"`), propagando `atlas_coverage_sha256` em `source_audit_sha256` para o cálculo canônico de `domain_sha256` e `master_sha256`, com verificação criptográfica completa no servidor (**HIVC**) e no CLI offline em Python (**HIVO**). Internamente, a ponte `domain_bridge` da HIAC permanece sobre os **12 domínios centrais** (`HIAV`..`HISI`), sem recursão circular.
