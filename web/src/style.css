@@ -1422,6 +1422,13 @@ dd { margin: 0; overflow-wrap: anywhere; }
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.digital-sources-filters select,
+.digital-sources-filters input {
+  min-width: 0;
 }
 
 .digital-sources-filters .button,
@@ -1474,14 +1481,24 @@ dd { margin: 0; overflow-wrap: anywhere; }
   display: flex;
   flex-direction: column;
   gap: 4px;
+  /* O <select> de versão tem min-content largo ("Autorreflexão sobre contextos (v1.0.0) (n)");
+     sem min-width: 0 o item flex não encolhe abaixo dele e estoura 320px em fontes mais largas. */
+  min-width: 0;
+  max-width: 100%;
 }
 
 .personal-entries-filters .button,
 .personal-entries-filters select,
-.personal-entries-filters input[type="date"] {
+.personal-entries-filters input {
   min-height: 44px;
+  min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.personal-entries-filters select,
+.personal-entries-filters input {
+  width: 100%;
 }
 
 .personal-entries-filters .button:focus-visible,

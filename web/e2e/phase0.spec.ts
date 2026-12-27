@@ -6123,6 +6123,32 @@ await page.goto('/#atlas')
     await page.evaluate(() => document.documentElement.clientWidth),
   )
 
+  // Regressão 320px com fonte larga: no WebKit do Ubuntu 24.04 (DejaVu Sans como fallback de
+  // system-ui) a opção "Autorreflexão sobre contextos (v1.0.0) (n)" do filtro de versão tem
+  // min-content maior que a coluna disponível. Simula essa fonte e exige zero estouro.
+  expect((await post('/api/personal/entries', {
+    id: globalThis.crypto.randomUUID(),
+    activity_id: 'contextos',
+    activity_version: '1.0.0',
+    context: 'cotidiano',
+    narrative: 'Registro sintético de autorreflexão para regressão de layout HIPN',
+  })).status()).toBe(200)
+  await page.reload()
+  await expect(section).toBeVisible()
+  await expect(
+    section.locator('#personal-entries-version-filter option', { hasText: 'Autorreflexão sobre contextos (v1.0.0)' }),
+  ).toHaveCount(1)
+  await page.evaluate(() => {
+    for (const el of document.querySelectorAll<HTMLElement | SVGElement>('html, body, body *')) {
+      el.style.setProperty('font-family', "'DejaVu Sans'", 'important')
+    }
+  })
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toContain('DejaVu Sans')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
   // Revogação bloqueia imediatamente com 403
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect((await page.request.get('/api/personal/evidence/personal-entries-audit')).status()).toBe(403)
