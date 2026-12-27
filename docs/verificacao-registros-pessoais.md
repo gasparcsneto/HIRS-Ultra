@@ -27,6 +27,18 @@ Este documento registra o protocolo de verificação sintética da seção **Reg
   - Botão unificado `Restaurar recorte de registros pessoais`.
 - **Exportações descritivas**: botões `Exportar registros pessoais (JSON)` e `Exportar registros pessoais (CSV)`, contendo apenas metadados estruturados (zero narrativas e zero apelido).
 
+## Escopo do Bloco 2
+
+O Bloco 2 amplia o recorte descritivo da seção `#registros-pessoais` com filtros interativos adicionais e adiciona um atalho contextual a partir de `#historico` (`web/src/personal.tsx`). Todos os recortes permanecem estritamente descritivos, em ordem alfabética e sem exposição de texto narrativo ou apelido.
+
+- `#personal-entries-version-filter` (rótulo acessível `Versão de atividade dos registros pessoais`): seletor preenchido a partir de `by_activity_version`, em ordem alfabética por rótulo e código, com a opção inicial `Todas as versões de atividade`. Cada opção usa o código `atividade@versão` (por exemplo, `diario@1.0.0`).
+- `#personal-entries-context-filter` (rótulo acessível `Âmbito contextual dos registros pessoais`): seletor preenchido a partir de `by_context`, em ordem alfabética por rótulo e código, com a opção inicial `Todos os contextos declarados`; registros sem contexto declarado correspondem ao código `sem_contexto`.
+- `#personal-entries-search` (rótulo acessível `Buscar no recorte de registros pessoais`): busca textual sem distinção de maiúsculas/minúsculas sobre identificador, atividade, versão de atividade, contexto, versão de consentimento, alinhamento de consentimento e vínculos (`linked_targets`), usando apenas metadados estruturados. A busca nunca alcança `narrative` nem `alias`: procurar por um texto narrativo ou pelo apelido resulta em 0 registros.
+- Os filtros combinam-se com os do Bloco 1 (alinhamento de consentimento, atividade e intervalo de datas) e o contador `personal-entries-inventory-count` reflete o recorte resultante, indicando o termo quando há busca ativa.
+- O botão unificado `Restaurar recorte de registros pessoais` restaura em um único clique todos os filtros HIPN (alinhamento, atividade, versão de atividade, contexto, busca, data inicial e data final) e volta a exibir o inventário completo.
+- Atalho contextual em `#historico`: link `Abrir auditoria de registros pessoais na Análise` que navega para `#analise?secao=registros-pessoais`, rolando até a seção `#registros-pessoais` e aplicando foco nela (exibido quando há consentimento pessoal ativo).
+- Todos os rótulos acessíveis de comboboxes, campos e botões da seção permanecem distintos de `Método`, `Contexto` e `Limpar filtros`.
+
 ## Comandos de verificação sintética reproduzível
 
 ```bash

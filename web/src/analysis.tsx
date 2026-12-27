@@ -557,6 +557,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [personalEntryActivityFilter, setPersonalEntryActivityFilter] = useState<string>('todos')
   const [personalEntryDateFrom, setPersonalEntryDateFrom] = useState<string>('')
   const [personalEntryDateTo, setPersonalEntryDateTo] = useState<string>('')
+  const [personalEntryVersionFilter, setPersonalEntryVersionFilter] = useState<string>('todos')
+  const [personalEntryContextFilter, setPersonalEntryContextFilter] = useState<string>('todos')
+  const [personalEntriesQuery, setPersonalEntriesQuery] = useState<string>('')
   const [personalEntriesExportStatus, setPersonalEntriesExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
@@ -5823,13 +5826,38 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           })()}
 
           {personalEntriesAudit && (() => {
-            const personalEntryActivityOptions = [...personalEntriesAudit.by_activity].sort((a, b) =>
-              a.label.localeCompare(b.label, 'pt-BR') || a.code.localeCompare(b.code, 'pt-BR'),
-            )
+            const sortPersonalEntriesBreakdown = (rows: PersonalEntriesAudit['by_activity']) =>
+              [...rows].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.code.localeCompare(b.code, 'pt-BR'))
+            const personalEntryActivityOptions = sortPersonalEntriesBreakdown(personalEntriesAudit.by_activity)
+            const personalEntryVersionOptions = sortPersonalEntriesBreakdown(personalEntriesAudit.by_activity_version)
+            const personalEntryContextOptions = sortPersonalEntriesBreakdown(personalEntriesAudit.by_context)
+            const normalizedPersonalEntriesQuery = personalEntriesQuery.trim().toLocaleLowerCase('pt-BR')
+            // Busca restrita a metadados estruturados: nunca alcança narrativa nem apelido.
+            const matchesPersonalEntriesQuery = (entry: PersonalEntriesAudit['inventory'][number]) => {
+              if (normalizedPersonalEntriesQuery === '') return true
+              const contextCode = entry.context ?? 'sem_contexto'
+              const haystack = [
+                entry.id,
+                entry.activity_id,
+                personalEntryActivityLabels[entry.activity_id] ?? '',
+                entry.activity_version,
+                `${entry.activity_id}@${entry.activity_version}`,
+                contextCode,
+                digitalSourceContextLabels[contextCode] ?? '',
+                entry.consent_version,
+                entry.consent_alignment,
+                personalEntryAlignmentLabels[entry.consent_alignment] ?? '',
+                ...entry.linked_targets,
+              ].join(' ').toLocaleLowerCase('pt-BR')
+              return haystack.includes(normalizedPersonalEntriesQuery)
+            }
 
             const filteredPersonalEntries = personalEntriesAudit.inventory.filter((entry) => {
               if (personalEntryAlignmentFilter !== 'todos' && entry.consent_alignment !== personalEntryAlignmentFilter) return false
               if (personalEntryActivityFilter !== 'todos' && entry.activity_id !== personalEntryActivityFilter) return false
+              if (personalEntryVersionFilter !== 'todos' && `${entry.activity_id}@${entry.activity_version}` !== personalEntryVersionFilter) return false
+              if (personalEntryContextFilter !== 'todos' && (entry.context ?? 'sem_contexto') !== personalEntryContextFilter) return false
+              if (!matchesPersonalEntriesQuery(entry)) return false
               const entryDate = entry.recorded_at.slice(0, 10)
               if (personalEntryDateFrom && entryDate < personalEntryDateFrom) return false
               if (personalEntryDateTo && entryDate > personalEntryDateTo) return false
@@ -5839,6 +5867,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             const resetPersonalEntriesFilters = () => {
               setPersonalEntryAlignmentFilter('todos')
               setPersonalEntryActivityFilter('todos')
+              setPersonalEntryVersionFilter('todos')
+              setPersonalEntryContextFilter('todos')
+              setPersonalEntriesQuery('')
               setPersonalEntryDateFrom('')
               setPersonalEntryDateTo('')
             }
@@ -6034,6 +6065,46 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                   </div>
 
                   <div>
+                    <label htmlFor="personal-entries-version-filter" className="muted small">Versão de atividade dos registros pessoais</label>
+                    <select
+                      id="personal-entries-version-filter"
+                      value={personalEntryVersionFilter}
+                      onChange={(e) => setPersonalEntryVersionFilter(e.target.value)}
+                    >
+                      <option value="todos">Todas as versões de atividade</option>
+                      {personalEntryVersionOptions.map((row) => (
+                        <option key={row.code} value={row.code}>{row.label} ({row.count})</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="personal-entries-context-filter" className="muted small">Âmbito contextual dos registros pessoais</label>
+                    <select
+                      id="personal-entries-context-filter"
+                      value={personalEntryContextFilter}
+                      onChange={(e) => setPersonalEntryContextFilter(e.target.value)}
+                    >
+                      <option value="todos">Todos os contextos declarados</option>
+                      {personalEntryContextOptions.map((row) => (
+                        <option key={row.code} value={row.code}>{row.label} ({row.count})</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="personal-entries-search" className="muted small">Buscar no recorte de registros pessoais</label>
+                    <input
+                      id="personal-entries-search"
+                      data-testid="personal-entries-search"
+                      type="search"
+                      placeholder="Ex.: identificador, atividade, versão, contexto, consentimento ou vínculo"
+                      value={personalEntriesQuery}
+                      onChange={(e) => setPersonalEntriesQuery(e.target.value)}
+                    />
+                  </div>
+
+                  <div>
                     <label htmlFor="personal-entries-date-from" className="muted small">Registro pessoal a partir de</label>
                     <input
                       id="personal-entries-date-from"
@@ -6065,7 +6136,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                 </div>
 
                 <p className="muted small" data-testid="personal-entries-inventory-count">
-                  Exibindo {filteredPersonalEntries.length} de {personalEntriesAudit.inventory.length} registro(s) pessoal(is) em ordem cronológica determinística (zero narrativas e zero apelido expostos).
+                  Exibindo {filteredPersonalEntries.length} de {personalEntriesAudit.inventory.length} registro(s) pessoal(is) em ordem cronológica determinística{normalizedPersonalEntriesQuery !== '' ? ` para a busca “${personalEntriesQuery.trim()}”` : ''} (zero narrativas e zero apelido expostos).
                 </p>
 
                 {filteredPersonalEntries.length === 0 ? (

@@ -5950,8 +5950,8 @@ await page.goto('/#atlas')
   ).toBeVisible()
 
   // Verificar filtros de alinhamento e atividade + restauração unificada
-  const alignmentSelect = section.getByLabel('Alinhamento de consentimento dos registros pessoais')
-  const activitySelect = section.getByLabel('Atividade dos registros pessoais')
+  const alignmentSelect = section.getByLabel('Alinhamento de consentimento dos registros pessoais', { exact: true })
+  const activitySelect = section.getByLabel('Atividade dos registros pessoais', { exact: true })
   const inventoryCount = section.getByTestId('personal-entries-inventory-count')
 
   await alignmentSelect.selectOption('consentimento_vigente')
@@ -5965,6 +5965,125 @@ await page.goto('/#atlas')
   await expect(alignmentSelect).toHaveValue('todos')
   await expect(activitySelect).toHaveValue('todos')
   await expect(inventoryCount).toContainText(`Exibindo ${audit.inventory.length} de ${audit.inventory.length}`)
+
+  // Bloco 2: filtros por versão de atividade e contexto (ordem alfabética) + busca textual
+  type HipnInventoryItem = {
+    id: string
+    activity_id: string
+    activity_version: string
+    context: string | null
+    consent_version: string
+    consent_alignment: string
+    linked_targets: string[]
+  }
+  type HipnBreakdown = { code: string; label: string; count: number }
+  const hipnAudit = audit as unknown as {
+    inventory: HipnInventoryItem[]
+    by_activity_version: HipnBreakdown[]
+    by_context: HipnBreakdown[]
+  }
+  const hipnInventory = hipnAudit.inventory
+  const totalEntries = hipnInventory.length
+  const versionSelect = section.locator('#personal-entries-version-filter')
+  const contextSelect = section.locator('#personal-entries-context-filter')
+  const searchInput = section.locator('#personal-entries-search')
+  const resetBtn = section.getByRole('button', { name: 'Restaurar recorte de registros pessoais' })
+  await expect(section.getByLabel('Versão de atividade dos registros pessoais')).toBeVisible()
+  await expect(section.getByLabel('Âmbito contextual dos registros pessoais')).toBeVisible()
+  await expect(section.getByLabel('Buscar no recorte de registros pessoais')).toBeVisible()
+
+  const optionValues = async (select: typeof versionSelect) =>
+    (await select.locator('option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))).slice(1)
+  const sortedByLabel = (rows: HipnBreakdown[]) =>
+    [...rows].sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.code.localeCompare(b.code, 'pt-BR')).map((row) => row.code)
+  expect(await optionValues(versionSelect)).toEqual(sortedByLabel(hipnAudit.by_activity_version))
+  expect(await optionValues(contextSelect)).toEqual(sortedByLabel(hipnAudit.by_context))
+
+  const linkedEntry = hipnInventory.find((entry) => entry.id === entryLinkedId)!
+  const versionCode = `${linkedEntry.activity_id}@${linkedEntry.activity_version}`
+  const versionExpected = hipnInventory.filter((entry) => `${entry.activity_id}@${entry.activity_version}` === versionCode).length
+  await versionSelect.selectOption(versionCode)
+  await expect(inventoryCount).toContainText(`Exibindo ${versionExpected} de ${totalEntries}`)
+  await expect(section).toContainText(entryLinkedId.slice(0, 8))
+
+  const contextExpected = hipnInventory.filter((entry) => (entry.context ?? 'sem_contexto') === 'trabalho').length
+  expect(contextExpected).toBeGreaterThanOrEqual(1)
+  await contextSelect.selectOption('trabalho')
+  const versionAndContextExpected = hipnInventory.filter((entry) =>
+    `${entry.activity_id}@${entry.activity_version}` === versionCode && (entry.context ?? 'sem_contexto') === 'trabalho',
+  ).length
+  await expect(inventoryCount).toContainText(`Exibindo ${versionAndContextExpected} de ${totalEntries}`)
+  await resetBtn.click()
+  await expect(versionSelect).toHaveValue('todos')
+  await expect(contextSelect).toHaveValue('todos')
+
+  await contextSelect.selectOption('trabalho')
+  await expect(inventoryCount).toContainText(`Exibindo ${contextExpected} de ${totalEntries}`)
+  await expect(section).toContainText(entryUnlinkedId.slice(0, 8))
+  await expect(section).not.toContainText(entryLinkedId.slice(0, 8))
+  await resetBtn.click()
+
+  // Busca textual sem distinção de maiúsculas/minúsculas por identificador e por vínculo
+  const haystack = (entry: HipnInventoryItem) =>
+    [
+      entry.id,
+      entry.activity_id,
+      entry.activity_version,
+      `${entry.activity_id}@${entry.activity_version}`,
+      entry.context ?? 'sem_contexto',
+      entry.consent_version,
+      entry.consent_alignment,
+      ...entry.linked_targets,
+    ].join(' ').toLowerCase()
+  const idExpected = hipnInventory.filter((entry) => haystack(entry).includes(entryLinkedId.toLowerCase())).length
+  expect(idExpected).toBe(1)
+  await searchInput.fill(entryLinkedId.toUpperCase())
+  await expect(inventoryCount).toContainText(`Exibindo ${idExpected} de ${totalEntries}`)
+  await expect(inventoryCount).toContainText('para a busca')
+  await expect(section).toContainText(entryLinkedId.slice(0, 8))
+  await expect(section).not.toContainText(entryUnlinkedId.slice(0, 8))
+
+  const linkExpected = hipnInventory.filter((entry) => haystack(entry).includes('rdoc-controle-cognitivo')).length
+  expect(linkExpected).toBeGreaterThanOrEqual(1)
+  await searchInput.fill('RDOC-CONTROLE-COGNITIVO')
+  await expect(inventoryCount).toContainText(`Exibindo ${linkExpected} de ${totalEntries}`)
+
+  // A busca nunca alcança narrativa nem apelido
+  await searchInput.fill(narrativeSentinel1)
+  await expect(inventoryCount).toContainText(`Exibindo 0 de ${totalEntries}`)
+  await searchInput.fill(aliasSentinel)
+  await expect(inventoryCount).toContainText(`Exibindo 0 de ${totalEntries}`)
+
+  // Restauração unificada de todos os filtros HIPN em um clique
+  await alignmentSelect.selectOption('consentimento_vigente')
+  await activitySelect.selectOption('diario')
+  await versionSelect.selectOption(versionCode)
+  await contextSelect.selectOption('estudo')
+  await searchInput.fill('estudo')
+  await section.locator('#personal-entries-date-from').fill('2000-01-01')
+  await section.locator('#personal-entries-date-to').fill('2099-12-31')
+  await resetBtn.click()
+  await expect(alignmentSelect).toHaveValue('todos')
+  await expect(activitySelect).toHaveValue('todos')
+  await expect(versionSelect).toHaveValue('todos')
+  await expect(contextSelect).toHaveValue('todos')
+  await expect(searchInput).toHaveValue('')
+  await expect(section.locator('#personal-entries-date-from')).toHaveValue('')
+  await expect(section.locator('#personal-entries-date-to')).toHaveValue('')
+  await expect(inventoryCount).toContainText(`Exibindo ${totalEntries} de ${totalEntries}`)
+  await expect(inventoryCount).not.toContainText('para a busca')
+
+  // Atalho contextual em #historico -> #analise?secao=registros-pessoais
+  // Navegação apenas por hash (sem recarregar o documento) até #historico
+  await page.evaluate(() => { window.location.hash = '#historico' })
+  await expect(page.getByRole('heading', { level: 1, name: 'Histórico e acompanhamento' })).toBeVisible()
+  const personalShortcut = page.getByRole('link', { name: 'Abrir auditoria de registros pessoais na Análise' })
+  await expect(personalShortcut).toBeVisible()
+  await personalShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=registros-pessoais$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(inventoryCount).toContainText(`Exibindo ${totalEntries} de ${totalEntries}`)
 
   // Exportação JSON e CSV sem narrativa nem apelido
   const [jsonDownload] = await Promise.all([

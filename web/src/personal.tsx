@@ -107,6 +107,13 @@ export function PersonalResearch({ protocol, historyOnly = false }: { protocol: 
         </a>
       </p>
     )}
+    {historyOnly && notebook?.profile?.active && (
+      <p className="analysis-shortcut">
+        <a className="text-link" href={analysisHref({ secao: 'registros-pessoais' })}>
+          Abrir auditoria de registros pessoais na Análise
+        </a>
+      </p>
+    )}
     {historyOnly && notebook && !notebook.profile && <p>O histórico aparece após o cadastro local. <a href="#pesquisa-pessoal">Abrir cadastro</a></p>}
     {!historyOnly && notebook && !notebook.profile?.active && <form className="card panel" onSubmit={register}>
       <h2>{notebook.profile ? 'Renovar consentimento' : 'Cadastro local'}</h2>
