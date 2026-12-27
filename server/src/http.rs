@@ -151,6 +151,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/structural-integrity-audit",
             get(evidence_structural_integrity_audit),
         )
+        .route(
+            "/personal/evidence/atlas-domain-coverage",
+            get(evidence_atlas_domain_coverage),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -526,6 +530,19 @@ async fn evidence_structural_integrity_audit(
         Ok(Json(
             store
                 .evidence_structural_integrity_audit()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_atlas_domain_coverage(
+    State(db): State<Database>,
+) -> Result<Json<evidence::AtlasDomainCoverage>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store
+                .evidence_atlas_domain_coverage()
                 .map_err(personal_error)?,
         ))
     })

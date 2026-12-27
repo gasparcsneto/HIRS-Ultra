@@ -1732,3 +1732,73 @@ export type StructuralIntegrityAudit = {
 export function fetchStructuralIntegrityAudit(signal?: AbortSignal) {
   return api<StructuralIntegrityAudit>('/personal/evidence/structural-integrity-audit', { signal })
 }
+
+export type AtlasNodeCoverageStatus = 'com_vinculos' | 'sem_vinculos'
+
+export type AtlasDomainCoverageSummary = {
+  total_atlas_perspectives: number
+  perspectives_with_links: number
+  perspectives_without_links: number
+  total_atlas_nodes: number
+  nodes_with_links: number
+  nodes_without_links: number
+  total_evidence_links: number
+  distinct_source_methods_linked: number
+  consolidated_domains_total: number
+  consolidated_domains_with_records: number
+}
+
+export type AtlasPerspectiveCoverage = {
+  perspective_key: string
+  perspective_label: string
+  total_nodes: number
+  nodes_with_links: number
+  nodes_without_links: number
+  evidence_link_count: number
+  distinct_methods: string[]
+  related_domain_codes: string[]
+}
+
+export type AtlasNodeCoverage = {
+  node_id: string
+  node_label: string
+  perspective_key: string
+  evidence_link_count: number
+  distinct_methods: string[]
+  has_links: boolean
+  coverage_status: AtlasNodeCoverageStatus
+}
+
+export type AtlasDomainBridgeEntry = {
+  phase_code: string
+  domain_key: string
+  section_anchor: string
+  record_count: number
+  evidence_link_count: number
+  covered_perspectives: string[]
+}
+
+export type AtlasCoveragePrivacyHygiene = {
+  personal_entries_narrative_read: boolean
+  personal_profile_alias_read: boolean
+}
+
+export type AtlasDomainCoverage = {
+  version: string
+  schema: string
+  ontology_release: string
+  generated_at: string
+  consent_version: string
+  consent_accepted_at: string
+  summary: AtlasDomainCoverageSummary
+  perspectives: AtlasPerspectiveCoverage[]
+  nodes: AtlasNodeCoverage[]
+  domain_bridge: AtlasDomainBridgeEntry[]
+  privacy_hygiene: AtlasCoveragePrivacyHygiene
+  atlas_coverage_sha256: string
+  abstention: string
+}
+
+export function fetchAtlasDomainCoverage(signal?: AbortSignal) {
+  return api<AtlasDomainCoverage>('/personal/evidence/atlas-domain-coverage', { signal })
+}

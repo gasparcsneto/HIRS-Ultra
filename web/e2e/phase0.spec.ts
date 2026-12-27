@@ -6881,3 +6881,130 @@ test('auditoria de integridade estrutural, proveniencia referencial e coerencia 
   expect((await page.request.get('/api/personal/evidence/structural-integrity-audit')).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+test('mapa descritivo de cobertura ontologica Atlas <-> 12 dominios (HIAC)', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/')
+  const post = async (path: string, body: unknown) => {
+    const res = await page.request.post(path, {
+      data: body,
+      headers: { Origin: new URL(page.url()).origin },
+    })
+    return res
+  }
+
+  // 1) Garante estado sem consentimento ativo e valida pré-consentimento => 403 Forbidden
+  await post('/api/personal/revoke', {})
+  const preRes = await page.request.get('/api/personal/evidence/atlas-domain-coverage')
+  expect(preRes.status()).toBe(403)
+
+  const aliasSentinel = 'SENTINELA_HIAC_E2E_APELIDO_5152'
+  const narrativeSentinel = 'SENTINELA_HIAC_E2E_NARRATIVA_9192'
+  const entryId = '77777777-7777-4777-8777-777777777777'
+
+  // 2) Ativa consentimento, cria registro pessoal e vincula ao nó bem-estar-mental (macro-45)
+  expect((await post('/api/personal/profile', {
+    alias: aliasSentinel,
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // 3) Valida contrato 200 da API, determinismo SHA-256 e isolamento de PII
+  const apiRes1 = await page.request.get('/api/personal/evidence/atlas-domain-coverage')
+  expect(apiRes1.status()).toBe(200)
+  const data1 = await apiRes1.json()
+  const raw1 = JSON.stringify(data1)
+  expect(raw1).not.toContain(aliasSentinel)
+  expect(raw1).not.toContain(narrativeSentinel)
+  expect(data1.schema).toBe('hirs-ultra.evidence.atlas-domain-coverage/v1')
+  expect(data1.summary.total_atlas_perspectives).toBe(50)
+  expect(data1.summary.total_atlas_nodes).toBeGreaterThan(4000)
+  expect(data1.summary.nodes_with_links).toBeGreaterThanOrEqual(1)
+  expect(data1.summary.perspectives_with_links).toBeGreaterThanOrEqual(1)
+  expect(data1.summary.consolidated_domains_total).toBe(12)
+  expect(data1.domain_bridge).toHaveLength(12)
+  expect(data1.privacy_hygiene.personal_entries_narrative_read).toBe(false)
+  expect(data1.privacy_hygiene.personal_profile_alias_read).toBe(false)
+  expect(data1.atlas_coverage_sha256).toMatch(/^[0-9a-f]{64}$/)
+
+  const apiRes2 = await page.request.get('/api/personal/evidence/atlas-domain-coverage')
+  expect(apiRes2.status()).toBe(200)
+  const data2 = await apiRes2.json()
+  expect(data2.atlas_coverage_sha256).toBe(data1.atlas_coverage_sha256)
+
+  // 4) Renderização em #analise?secao=cobertura-atlas-dominios, foco acessível e gráfico SVG interativo
+  await page.goto('/?hiac=1#analise?secao=cobertura-atlas-dominios')
+  const section = page.locator('#cobertura-atlas-dominios')
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(section).toContainText('Mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios')
+  await expect(section).toContainText('Abstenção explícita de inferência conjunta')
+  await expect(section.getByTestId('atlas-coverage-sha256')).toHaveText(data1.atlas_coverage_sha256)
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+
+  // Clicar na barra SVG de macro-45 filtra a tabela de nós para essa perspectiva
+  const macro45Bar = section.getByRole('button', { name: /^Filtrar nós por perspectiva macro-45 — / })
+  await expect(macro45Bar).toHaveCount(1)
+  await macro45Bar.click()
+  await expect(section.locator('#atlas-coverage-perspective-filter')).toHaveValue('macro-45')
+  await expect(section.getByTestId('atlas-coverage-nodes-table')).toContainText('bem-estar-mental')
+
+  // Filtros combinados (status + busca) e botão único Limpar recorte Atlas
+  await section.locator('#atlas-coverage-status-filter').selectOption('com_vinculos')
+  await section.locator('#atlas-coverage-search').fill('bem-estar-mental')
+  await expect(section.getByTestId('atlas-coverage-nodes-table')).toContainText('bem-estar-mental')
+  await expect(section.getByTestId('atlas-coverage-slice-summary')).toContainText('Recorte atual: 1 de')
+
+  await section.getByRole('button', { name: 'Limpar recorte Atlas', exact: true }).click()
+  await expect(section.locator('#atlas-coverage-perspective-filter')).toHaveValue('todas')
+  await expect(section.locator('#atlas-coverage-status-filter')).toHaveValue('todos')
+  await expect(section.locator('#atlas-coverage-search')).toHaveValue('')
+
+  // 5) Exportações JSON e CSV
+  const jsonDownloadPromise = page.waitForEvent('download')
+  await section.getByRole('button', { name: 'Exportar cobertura Atlas ↔ 12 domínios (JSON)', exact: true }).click()
+  const jsonDownload = await jsonDownloadPromise
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-cobertura-atlas-dominios-.*\.json$/)
+
+  const csvDownloadPromise = page.waitForEvent('download')
+  await section.getByRole('button', { name: 'Exportar cobertura Atlas ↔ 12 domínios (CSV)', exact: true }).click()
+  const csvDownload = await csvDownloadPromise
+  expect(csvDownload.suggestedFilename()).toMatch(/^hirs-cobertura-atlas-dominios-.*\.csv$/)
+
+  // 6) Validação mobile 320px sob DejaVu Sans (sem overflow horizontal)
+  await page.setViewportSize({ width: 320, height: 640 })
+  const overflow = await page.evaluate(() => {
+    const prev = document.documentElement.style.fontFamily
+    const controls = Array.from(document.querySelectorAll<HTMLElement>('button, input, select, textarea'))
+    const prevControls = controls.map((el) => el.style.fontFamily)
+    document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
+    controls.forEach((el) => { el.style.fontFamily = '"DejaVu Sans", sans-serif' })
+    const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    document.documentElement.style.fontFamily = prev
+    controls.forEach((el, idx) => { el.style.fontFamily = prevControls[idx] })
+    return diff
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  // 7) Pós-revogação => 403 Forbidden
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/atlas-domain-coverage')).status()).toBe(403)
+  expect(errors).toEqual([])
+})

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, compareConsolidatedDossierSnapshots, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
-  type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
+  analysisHref, atlasHref, compareConsolidatedDossierSnapshots, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  type AtlasDomainCoverage, type AtlasNodeCoverageStatus, type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
 
@@ -735,6 +735,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [structuralStatusFilter, setStructuralStatusFilter] = useState<'todos' | StructuralIntegrityStatus>('todos')
   const [structuralQuery, setStructuralQuery] = useState('')
   const [structuralExportStatus, setStructuralExportStatus] = useState('')
+  const [atlasDomainCoverage, setAtlasDomainCoverage] = useState<AtlasDomainCoverage>()
+  const [atlasPerspectiveFilter, setAtlasPerspectiveFilter] = useState<string>('todas')
+  const [atlasStatusFilter, setAtlasStatusFilter] = useState<'todos' | AtlasNodeCoverageStatus>('todos')
+  const [atlasQuery, setAtlasQuery] = useState('')
+  const [atlasExportStatus, setAtlasExportStatus] = useState('')
   const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
   const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
   const [consolidatedDossierQuery, setConsolidatedDossierQuery] = useState('')
@@ -890,11 +895,18 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'cobertura-atlas-dominios' && atlasDomainCoverage) {
+      const section = document.getElementById('cobertura-atlas-dominios')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     } else if (targetSection === 'cobertura') {
       const heading = document.getElementById('analysis-page-title')
       heading?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier, consentGovernanceAudit, structuralIntegrityAudit])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier, consentGovernanceAudit, structuralIntegrityAudit, atlasDomainCoverage])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -912,8 +924,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchConsolidatedDossier(controller.signal),
       fetchConsentGovernanceAudit(controller.signal),
       fetchStructuralIntegrityAudit(controller.signal),
+      fetchAtlasDomainCoverage(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -927,6 +940,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setConsolidatedDossier(dossier)
         setConsentGovernanceAudit(governanceAudit)
         setStructuralIntegrityAudit(structuralAudit)
+        setAtlasDomainCoverage(atlasCoverage)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -2909,6 +2923,121 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setStructuralExportStatus(`Auditoria de integridade estrutural exportada em CSV (${filteredStructuralChecks.length} de ${structuralIntegrityAudit.total_checks} verificações, SHA-256 ${structuralIntegrityAudit.structural_integrity_sha256.slice(0, 12)}…).`)
   }
 
+  const atlasPerspectiveLabelByKey = useMemo(() => {
+    const map = new Map<string, string>()
+    if (!atlasDomainCoverage) return map
+    for (const p of atlasDomainCoverage.perspectives) {
+      map.set(p.perspective_key, p.perspective_label)
+    }
+    return map
+  }, [atlasDomainCoverage])
+
+  const atlasChartPerspectives = useMemo(() => {
+    if (!atlasDomainCoverage) return []
+    return [...atlasDomainCoverage.perspectives]
+      .sort((a, b) =>
+        b.evidence_link_count - a.evidence_link_count
+        || b.nodes_with_links - a.nodes_with_links
+        || b.total_nodes - a.total_nodes
+        || a.perspective_key.localeCompare(b.perspective_key),
+      )
+      .slice(0, 16)
+  }, [atlasDomainCoverage])
+
+  const filteredAtlasPerspectives = useMemo(() => {
+    if (!atlasDomainCoverage) return []
+    if (atlasPerspectiveFilter === 'todas') return atlasDomainCoverage.perspectives
+    return atlasDomainCoverage.perspectives.filter((p) => p.perspective_key === atlasPerspectiveFilter)
+  }, [atlasDomainCoverage, atlasPerspectiveFilter])
+
+  const filteredAtlasNodes = useMemo(() => {
+    if (!atlasDomainCoverage) return []
+    const q = atlasQuery.trim().toLocaleLowerCase('pt-BR')
+    return atlasDomainCoverage.nodes
+      .filter((node) => {
+        if (atlasPerspectiveFilter !== 'todas' && node.perspective_key !== atlasPerspectiveFilter) return false
+        if (atlasStatusFilter !== 'todos' && node.coverage_status !== atlasStatusFilter) return false
+        if (!q) return true
+        return (
+          node.node_id.toLocaleLowerCase('pt-BR').includes(q)
+          || node.node_label.toLocaleLowerCase('pt-BR').includes(q)
+          || node.perspective_key.toLocaleLowerCase('pt-BR').includes(q)
+          || node.distinct_methods.some((m) => m.toLocaleLowerCase('pt-BR').includes(q))
+        )
+      })
+      .sort((a, b) =>
+        b.evidence_link_count - a.evidence_link_count
+        || a.node_id.localeCompare(b.node_id),
+      )
+  }, [atlasDomainCoverage, atlasPerspectiveFilter, atlasStatusFilter, atlasQuery])
+
+  const visibleAtlasNodes = useMemo(() => filteredAtlasNodes.slice(0, 120), [filteredAtlasNodes])
+
+  const exportAtlasDomainCoverageJson = () => {
+    if (!atlasDomainCoverage) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const payload = {
+      schema: 'hirs-ultra.analysis.atlas-domain-coverage/v1',
+      source_schema: atlasDomainCoverage.schema,
+      exported_at: exportedAt,
+      ontology_release: atlasDomainCoverage.ontology_release,
+      atlas_coverage_sha256: atlasDomainCoverage.atlas_coverage_sha256,
+      privacy_hygiene: atlasDomainCoverage.privacy_hygiene,
+      abstention: atlasDomainCoverage.abstention,
+      active_filters: {
+        perspective: atlasPerspectiveFilter,
+        coverage_status: atlasStatusFilter,
+        query: atlasQuery.trim(),
+      },
+      summary: atlasDomainCoverage.summary,
+      perspectives: filteredAtlasPerspectives,
+      domain_bridge: atlasDomainCoverage.domain_bridge,
+      filtered_nodes_count: filteredAtlasNodes.length,
+      nodes: filteredAtlasNodes,
+    }
+    triggerDownload(
+      `hirs-cobertura-atlas-dominios-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setAtlasExportStatus(`Mapa de cobertura Atlas ↔ 12 domínios exportado em JSON (${filteredAtlasNodes.length} nós no recorte, SHA-256 ${atlasDomainCoverage.atlas_coverage_sha256.slice(0, 12)}…).`)
+  }
+
+  const exportAtlasDomainCoverageCsv = () => {
+    if (!atlasDomainCoverage) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
+    const linesOut = [
+      '# schema: hirs-ultra.analysis.atlas-domain-coverage/v1',
+      `# source_schema: ${atlasDomainCoverage.schema}`,
+      `# ontology_release: ${atlasDomainCoverage.ontology_release}`,
+      `# atlas_coverage_sha256: ${atlasDomainCoverage.atlas_coverage_sha256}`,
+      `# total_atlas_perspectives: ${atlasDomainCoverage.summary.total_atlas_perspectives}`,
+      `# total_atlas_nodes: ${atlasDomainCoverage.summary.total_atlas_nodes}`,
+      `# nodes_with_links: ${atlasDomainCoverage.summary.nodes_with_links}`,
+      `# total_evidence_links: ${atlasDomainCoverage.summary.total_evidence_links}`,
+      `# abstention: ${atlasDomainCoverage.abstention}`,
+      'node_id,node_label,perspective_key,perspective_label,coverage_status,evidence_link_count,distinct_methods',
+      ...filteredAtlasNodes.map((node) => [
+        esc(node.node_id),
+        esc(node.node_label),
+        esc(node.perspective_key),
+        esc(atlasPerspectiveLabelByKey.get(node.perspective_key) ?? node.perspective_key),
+        esc(node.coverage_status),
+        String(node.evidence_link_count),
+        esc(node.distinct_methods.join(';')),
+      ].join(',')),
+    ]
+    triggerDownload(
+      `hirs-cobertura-atlas-dominios-${stamp}.csv`,
+      linesOut.join('\n'),
+      'text/csv;charset=utf-8',
+    )
+    setAtlasExportStatus(`Mapa de cobertura Atlas ↔ 12 domínios exportado em CSV (${filteredAtlasNodes.length} nós no recorte, SHA-256 ${atlasDomainCoverage.atlas_coverage_sha256.slice(0, 12)}…).`)
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -3106,6 +3235,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {structuralIntegrityAudit && (
               <a className="section-jump-link" href="#analise?secao=integridade-estrutural" onClick={(e) => { e.preventDefault(); setTargetSection('integridade-estrutural'); const el = document.getElementById('integridade-estrutural'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Integridade estrutural
+              </a>
+            )}
+            {atlasDomainCoverage && (
+              <a className="section-jump-link" href="#analise?secao=cobertura-atlas-dominios" onClick={(e) => { e.preventDefault(); setTargetSection('cobertura-atlas-dominios'); const el = document.getElementById('cobertura-atlas-dominios'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Cobertura Atlas ↔ 12 domínios
               </a>
             )}
           </nav>
@@ -8008,6 +8142,312 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
               <p className="muted small">
                 Proveniência: <code>{structuralIntegrityAudit.schema}</code> v{structuralIntegrityAudit.version} (ontologia {structuralIntegrityAudit.ontology_release}, gerado em {structuralIntegrityAudit.generated_at}, {structuralIntegrityAudit.tables_covered_count} tabelas SQLCipher auditadas).
+              </p>
+            </section>
+          )}
+
+          {atlasDomainCoverage && (
+            <section id="cobertura-atlas-dominios" className="section-card" tabIndex={-1} aria-labelledby="atlas-domain-coverage-title">
+              <h2 id="atlas-domain-coverage-title">Mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios</h2>
+              <p className="muted">
+                Inventário puramente descritivo conectando as <strong>{atlasDomainCoverage.summary.total_atlas_perspectives}</strong> perspectivas (macrodomínios) e os <strong>{atlasDomainCoverage.summary.total_atlas_nodes}</strong> nós ativos da ontologia do Atlas aos vínculos em <code>evidence_links</code> e aos <strong>{atlasDomainCoverage.summary.consolidated_domains_total}</strong> domínios consolidados do dossiê.
+              </p>
+
+              <div className="abstention-banner" role="note" aria-label="Abstenção científica da cobertura Atlas ↔ 12 domínios">
+                <strong>Abstenção científica explícita:</strong> {atlasDomainCoverage.abstention}
+              </div>
+
+              <div className="atlas-coverage-kpis" role="region" aria-label="Indicadores descritivos de cobertura Atlas ↔ 12 domínios">
+                <div className="card">
+                  <div className="muted small">Perspectivas com vínculos</div>
+                  <strong>{atlasDomainCoverage.summary.perspectives_with_links} / {atlasDomainCoverage.summary.total_atlas_perspectives}</strong>
+                </div>
+                <div className="card">
+                  <div className="muted small">Nós com vínculos</div>
+                  <strong>{atlasDomainCoverage.summary.nodes_with_links} / {atlasDomainCoverage.summary.total_atlas_nodes}</strong>
+                </div>
+                <div className="card">
+                  <div className="muted small">Vínculos de evidência</div>
+                  <strong>{atlasDomainCoverage.summary.total_evidence_links}</strong>
+                </div>
+                <div className="card">
+                  <div className="muted small">Métodos distintos vinculados</div>
+                  <strong>{atlasDomainCoverage.summary.distinct_source_methods_linked}</strong>
+                </div>
+                <div className="card">
+                  <div className="muted small">Domínios consolidados com registros</div>
+                  <strong>{atlasDomainCoverage.summary.consolidated_domains_with_records} / {atlasDomainCoverage.summary.consolidated_domains_total}</strong>
+                </div>
+              </div>
+
+              <div className="card atlas-coverage-sha-card">
+                <div className="muted small">Digest SHA-256 canônico da cobertura Atlas ↔ 12 domínios (exclui <code>generated_at</code>)</div>
+                <code className="atlas-coverage-sha-code" data-testid="atlas-coverage-sha256">{atlasDomainCoverage.atlas_coverage_sha256}</code>
+                <p className="muted small">
+                  Higiene de privacidade: <code>personal_entries.narrative</code> = {atlasDomainCoverage.privacy_hygiene.personal_entries_narrative_read ? 'lido' : 'não lido'} · <code>personal_profile.alias</code> = {atlasDomainCoverage.privacy_hygiene.personal_profile_alias_read ? 'lido' : 'não lido'}.
+                </p>
+              </div>
+
+              <div className="card atlas-coverage-chart-card">
+                <h3>Perspectivas do Atlas (principais por vínculos e volume de nós — clique em uma barra para filtrar)</h3>
+                {(() => {
+                  const rowHeight = 28
+                  const chartHeight = Math.max(1, atlasChartPerspectives.length) * rowHeight + 16
+                  const maxNodes = Math.max(1, ...atlasChartPerspectives.map((p) => p.total_nodes))
+                  return (
+                    <svg
+                      className="atlas-coverage-svg"
+                      viewBox={`0 0 640 ${chartHeight}`}
+                      role="group"
+                      aria-label="Gráfico descritivo de cobertura por perspectiva do Atlas"
+                    >
+                      {atlasChartPerspectives.map((p, idx) => {
+                        const y = idx * rowHeight + 8
+                        const trackWidth = Math.max(8, Math.round((p.total_nodes / maxNodes) * 260))
+                        const linkedWidth = p.nodes_with_links > 0
+                          ? Math.max(6, Math.round((p.nodes_with_links / maxNodes) * 260))
+                          : 0
+                        const isSelected = atlasPerspectiveFilter === p.perspective_key
+                        const shortLabel = p.perspective_label.length > 22
+                          ? `${p.perspective_label.slice(0, 21)}…`
+                          : p.perspective_label
+                        return (
+                          <g
+                            key={p.perspective_key}
+                            className="atlas-coverage-bar-row"
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Filtrar nós por perspectiva ${p.perspective_key} — ${p.perspective_label} (${p.evidence_link_count} vínculos, ${p.nodes_with_links} de ${p.total_nodes} nós)`}
+                            onClick={() => setAtlasPerspectiveFilter(p.perspective_key)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault()
+                                setAtlasPerspectiveFilter(p.perspective_key)
+                              }
+                            }}
+                          >
+                            <rect x="0" y={y} width="640" height={rowHeight} fill="transparent" />
+                            <text x="6" y={y + 18} className="atlas-coverage-bar-label">
+                              {p.perspective_key} · {shortLabel}
+                            </text>
+                            <rect
+                              x="230"
+                              y={y + 5}
+                              width={trackWidth}
+                              height="16"
+                              rx="3"
+                              className="atlas-coverage-bar-track"
+                            />
+                            {linkedWidth > 0 && (
+                              <rect
+                                x="230"
+                                y={y + 5}
+                                width={linkedWidth}
+                                height="16"
+                                rx="3"
+                                className={isSelected ? 'atlas-coverage-bar-selected' : 'atlas-coverage-bar-linked'}
+                              />
+                            )}
+                            <text x="500" y={y + 18} className="atlas-coverage-bar-count">
+                              {p.nodes_with_links}/{p.total_nodes} nós · {p.evidence_link_count} v.
+                            </text>
+                          </g>
+                        )
+                      })}
+                    </svg>
+                  )
+                })()}
+              </div>
+
+              <div className="atlas-coverage-filters" role="group" aria-label="Filtros da cobertura Atlas ↔ 12 domínios">
+                <div>
+                  <label htmlFor="atlas-coverage-perspective-filter">Perspectiva</label>
+                  <select
+                    id="atlas-coverage-perspective-filter"
+                    value={atlasPerspectiveFilter}
+                    onChange={(e) => setAtlasPerspectiveFilter(e.target.value)}
+                  >
+                    <option value="todas">Todas ({atlasDomainCoverage.summary.total_atlas_perspectives})</option>
+                    {atlasDomainCoverage.perspectives.map((p) => (
+                      <option key={p.perspective_key} value={p.perspective_key}>
+                        {p.perspective_key} — {p.perspective_label} ({p.nodes_with_links}/{p.total_nodes})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="atlas-coverage-status-filter">Status de cobertura</label>
+                  <select
+                    id="atlas-coverage-status-filter"
+                    value={atlasStatusFilter}
+                    onChange={(e) => setAtlasStatusFilter(e.target.value as 'todos' | AtlasNodeCoverageStatus)}
+                  >
+                    <option value="todos">Todos</option>
+                    <option value="com_vinculos">Com vínculos</option>
+                    <option value="sem_vinculos">Sem vínculos</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="atlas-coverage-search">Buscar nó ou método</label>
+                  <input
+                    id="atlas-coverage-search"
+                    type="search"
+                    value={atlasQuery}
+                    onChange={(e) => setAtlasQuery(e.target.value)}
+                    placeholder="Ex.: bem-estar, caderno, macro-45…"
+                  />
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={() => {
+                      setAtlasPerspectiveFilter('todas')
+                      setAtlasStatusFilter('todos')
+                      setAtlasQuery('')
+                    }}
+                  >
+                    Limpar recorte Atlas
+                  </button>
+                </div>
+              </div>
+
+              <p className="muted small" data-testid="atlas-coverage-slice-summary">
+                Recorte atual: <strong>{filteredAtlasNodes.length}</strong> de {atlasDomainCoverage.summary.total_atlas_nodes} nós ontológicos ({filteredAtlasPerspectives.length} de {atlasDomainCoverage.summary.total_atlas_perspectives} perspectivas listadas).
+                {filteredAtlasNodes.length > visibleAtlasNodes.length ? ` Exibindo os primeiros ${visibleAtlasNodes.length} nós (ordenados por número de vínculos).` : ''}
+              </p>
+
+              <div className="table-scroll">
+                <h3>Perspectivas do Atlas</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Perspectiva</th>
+                      <th>Total de nós</th>
+                      <th>Com vínculos</th>
+                      <th>Sem vínculos</th>
+                      <th>Vínculos</th>
+                      <th>Métodos distintos</th>
+                      <th>Domínios relacionados</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredAtlasPerspectives.map((p) => (
+                      <tr key={p.perspective_key}>
+                        <td>
+                          <strong>{p.perspective_label}</strong>
+                          <div className="muted small"><code>{p.perspective_key}</code></div>
+                        </td>
+                        <td>{p.total_nodes}</td>
+                        <td>{p.nodes_with_links}</td>
+                        <td>{p.nodes_without_links}</td>
+                        <td>{p.evidence_link_count}</td>
+                        <td className="small">
+                          {p.distinct_methods.length > 0 ? <code>{p.distinct_methods.join(', ')}</code> : <span className="muted">—</span>}
+                        </td>
+                        <td className="small">
+                          {p.related_domain_codes.length > 0 ? <code>{p.related_domain_codes.join(', ')}</code> : <span className="muted">—</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="table-scroll">
+                <h3>Ponte dos 12 domínios consolidados</h3>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Fase</th>
+                      <th>Domínio</th>
+                      <th>Registros</th>
+                      <th>Vínculos</th>
+                      <th>Perspectivas cobertas</th>
+                      <th>Seção</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {atlasDomainCoverage.domain_bridge.map((dom) => (
+                      <tr key={dom.domain_key}>
+                        <td><code>{dom.phase_code}</code></td>
+                        <td><code>{dom.domain_key}</code></td>
+                        <td>{dom.record_count}</td>
+                        <td>{dom.evidence_link_count}</td>
+                        <td className="small">
+                          {dom.covered_perspectives.length > 0 ? <code>{dom.covered_perspectives.join(', ')}</code> : <span className="muted">—</span>}
+                        </td>
+                        <td className="small">
+                          <a
+                            className="text-link"
+                            href={`#analise?secao=${dom.section_anchor}`}
+                            onClick={(e) => {
+                              e.preventDefault()
+                              setTargetSection(dom.section_anchor)
+                              const el = document.getElementById(dom.section_anchor)
+                              el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                              el?.focus()
+                            }}
+                          >
+                            #{dom.section_anchor}
+                          </a>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="table-scroll">
+                <h3>Nós ontológicos filtrados</h3>
+                <table data-testid="atlas-coverage-nodes-table">
+                  <thead>
+                    <tr>
+                      <th>Nó ontológico</th>
+                      <th>Perspectiva</th>
+                      <th>Status</th>
+                      <th>Vínculos</th>
+                      <th>Métodos distintos</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {visibleAtlasNodes.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="muted">Nenhum nó ontológico corresponde ao recorte atual.</td>
+                      </tr>
+                    )}
+                    {visibleAtlasNodes.map((node) => (
+                      <tr key={node.node_id}>
+                        <td>
+                          <strong>{node.node_label}</strong>
+                          <div className="muted small"><code>{node.node_id}</code></div>
+                        </td>
+                        <td className="small"><code>{node.perspective_key}</code></td>
+                        <td>{node.coverage_status === 'com_vinculos' ? 'Com vínculos' : 'Sem vínculos'}</td>
+                        <td>{node.evidence_link_count}</td>
+                        <td className="small">
+                          {node.distinct_methods.length > 0 ? <code>{node.distinct_methods.join(', ')}</code> : <span className="muted">—</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="analysis-export-bar" role="group" aria-label="Exportação da cobertura Atlas ↔ 12 domínios">
+                <button type="button" className="button secondary" onClick={exportAtlasDomainCoverageJson}>
+                  Exportar cobertura Atlas ↔ 12 domínios (JSON)
+                </button>
+                <button type="button" className="button secondary" onClick={exportAtlasDomainCoverageCsv}>
+                  Exportar cobertura Atlas ↔ 12 domínios (CSV)
+                </button>
+              </div>
+              {atlasExportStatus && (
+                <p className="muted small" role="status">{atlasExportStatus}</p>
+              )}
+
+              <p className="muted small">
+                Proveniência: <code>{atlasDomainCoverage.schema}</code> v{atlasDomainCoverage.version} (ontologia {atlasDomainCoverage.ontology_release}, gerado em {atlasDomainCoverage.generated_at}).
               </p>
             </section>
           )}

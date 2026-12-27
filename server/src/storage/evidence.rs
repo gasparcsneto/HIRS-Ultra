@@ -5699,6 +5699,341 @@ impl Store {
             abstention: "Abstenção explícita de inferência conjunta: as verificações estruturais, referenciais, temporais e de diversidade de versões auditam exclusivamente a consistência técnica do banco local SQLCipher. Nenhum resultado desta auditoria implica confiabilidade psicométrica, validade clínica, índice composto de qualidade ou saúde, ranking, diagnóstico ou inferência conjunta entre domínios.",
         })
     }
+
+    /// HIAC: purely descriptive ontological coverage map bridging the active Atlas
+    /// perspectives (macrodomains) and nodes with evidence_links and the 12 consolidated domains.
+    /// Never reads personal_entries.narrative or personal_profile.alias, and abstains from
+    /// any psychometric score, trait inference, ranking, or clinical interpretation.
+    pub fn evidence_atlas_domain_coverage(&self) -> Result<AtlasDomainCoverage, StoreError> {
+        let profile = personal::profile(&self.conn)?
+            .filter(|profile| profile.active)
+            .ok_or(StoreError::ConsentRequired)?;
+        let generated_at: String =
+            self.conn
+                .query_row("SELECT strftime('%Y-%m-%dT%H:%M:%fZ','now')", [], |row| {
+                    row.get(0)
+                })?;
+        let consolidated = self.evidence_consolidated_dossier()?;
+
+        // Read metadata-only link pairs (node_id, method) from evidence_links.
+        // Never touches personal_entries.narrative or personal_profile.alias.
+        let mut links_by_node: BTreeMap<String, (usize, BTreeSet<String>)> = BTreeMap::new();
+        let mut all_methods: BTreeSet<String> = BTreeSet::new();
+        let mut total_evidence_links = 0usize;
+        {
+            let mut stmt = self
+                .conn
+                .prepare("SELECT node_id, method FROM evidence_links ORDER BY node_id, method")?;
+            let rows = stmt.query_map([], |row| {
+                Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
+            })?;
+            for row in rows {
+                let (node_id, method) = row?;
+                total_evidence_links += 1;
+                all_methods.insert(method.clone());
+                let entry = links_by_node.entry(node_id).or_default();
+                entry.0 += 1;
+                entry.1.insert(method);
+            }
+        }
+
+        let catalog = &*OPERATIONAL_CATALOG_INDEX;
+        struct PerspAcc {
+            label: String,
+            total_nodes: usize,
+            nodes_with_links: usize,
+            nodes_without_links: usize,
+            evidence_link_count: usize,
+            distinct_methods: BTreeSet<String>,
+        }
+        let mut persp_acc: BTreeMap<String, PerspAcc> = catalog
+            .macrodomain_labels
+            .iter()
+            .map(|(key, label)| {
+                (
+                    key.clone(),
+                    PerspAcc {
+                        label: label.clone(),
+                        total_nodes: 0,
+                        nodes_with_links: 0,
+                        nodes_without_links: 0,
+                        evidence_link_count: 0,
+                        distinct_methods: BTreeSet::new(),
+                    },
+                )
+            })
+            .collect();
+
+        let mut nodes: Vec<AtlasNodeCoverage> = Vec::with_capacity(catalog.active_elements.len());
+        let mut nodes_with_links = 0usize;
+        let mut nodes_without_links = 0usize;
+        let mut perspectives_by_method: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+        let mut all_linked_perspectives: BTreeSet<String> = BTreeSet::new();
+
+        for element in &catalog.active_elements {
+            let perspective_key = element
+                .macrodomains
+                .first()
+                .cloned()
+                .unwrap_or_else(|| "sem_macrodominio".to_string());
+            let (link_count, methods_vec) = match links_by_node.get(&element.node_id) {
+                Some((count, methods)) => (*count, methods.iter().cloned().collect::<Vec<_>>()),
+                None => (0, Vec::new()),
+            };
+            let has_links = link_count > 0;
+            if has_links {
+                nodes_with_links += 1;
+                all_linked_perspectives.insert(perspective_key.clone());
+                for m in &methods_vec {
+                    perspectives_by_method
+                        .entry(m.clone())
+                        .or_default()
+                        .insert(perspective_key.clone());
+                }
+            } else {
+                nodes_without_links += 1;
+            }
+
+            let acc = persp_acc
+                .entry(perspective_key.clone())
+                .or_insert_with(|| PerspAcc {
+                    label: perspective_key.clone(),
+                    total_nodes: 0,
+                    nodes_with_links: 0,
+                    nodes_without_links: 0,
+                    evidence_link_count: 0,
+                    distinct_methods: BTreeSet::new(),
+                });
+            acc.total_nodes += 1;
+            if has_links {
+                acc.nodes_with_links += 1;
+                acc.evidence_link_count += link_count;
+                for m in &methods_vec {
+                    acc.distinct_methods.insert(m.clone());
+                }
+            } else {
+                acc.nodes_without_links += 1;
+            }
+
+            nodes.push(AtlasNodeCoverage {
+                node_id: element.node_id.clone(),
+                node_label: element.label.clone(),
+                perspective_key,
+                evidence_link_count: link_count,
+                distinct_methods: methods_vec,
+                has_links,
+                coverage_status: if has_links {
+                    "com_vinculos"
+                } else {
+                    "sem_vinculos"
+                },
+            });
+        }
+
+        // Build domain_bridge over all 12 consolidated audit domains (sorted by domain_key).
+        let mut domain_bridge: Vec<AtlasDomainBridgeEntry> =
+            Vec::with_capacity(consolidated.domains.len());
+        let mut domains_by_perspective: BTreeMap<String, BTreeSet<&'static str>> = BTreeMap::new();
+
+        for dom in &consolidated.domains {
+            let covered_set: BTreeSet<String> = match dom.phase_code {
+                "HIDS" => perspectives_by_method
+                    .get("dpe")
+                    .cloned()
+                    .unwrap_or_default(),
+                "HIPN" => perspectives_by_method
+                    .get("caderno")
+                    .cloned()
+                    .unwrap_or_default(),
+                "HIEA" => perspectives_by_method
+                    .get("avaliacao_externa")
+                    .cloned()
+                    .unwrap_or_default(),
+                "HISP" => perspectives_by_method
+                    .get("sessao")
+                    .cloned()
+                    .unwrap_or_default(),
+                "HICG" => BTreeSet::new(),
+                _ => all_linked_perspectives.clone(),
+            };
+            for pkey in &covered_set {
+                domains_by_perspective
+                    .entry(pkey.clone())
+                    .or_default()
+                    .insert(dom.phase_code);
+            }
+            domain_bridge.push(AtlasDomainBridgeEntry {
+                phase_code: dom.phase_code,
+                domain_key: dom.domain_key,
+                section_anchor: dom.section_anchor,
+                record_count: dom.record_count,
+                evidence_link_count: dom.evidence_link_count,
+                covered_perspectives: covered_set.into_iter().collect(),
+            });
+        }
+
+        let perspectives: Vec<AtlasPerspectiveCoverage> = persp_acc
+            .into_iter()
+            .filter(|(_, acc)| acc.total_nodes > 0)
+            .map(|(key, acc)| {
+                let related_domain_codes = domains_by_perspective
+                    .get(&key)
+                    .map(|set| set.iter().copied().collect())
+                    .unwrap_or_default();
+                AtlasPerspectiveCoverage {
+                    perspective_key: key,
+                    perspective_label: acc.label,
+                    total_nodes: acc.total_nodes,
+                    nodes_with_links: acc.nodes_with_links,
+                    nodes_without_links: acc.nodes_without_links,
+                    evidence_link_count: acc.evidence_link_count,
+                    distinct_methods: acc.distinct_methods.into_iter().collect(),
+                    related_domain_codes,
+                }
+            })
+            .collect();
+
+        let total_atlas_perspectives = perspectives.len();
+        let perspectives_with_links = perspectives
+            .iter()
+            .filter(|p| p.nodes_with_links > 0)
+            .count();
+        let perspectives_without_links =
+            total_atlas_perspectives.saturating_sub(perspectives_with_links);
+
+        let summary = AtlasDomainCoverageSummary {
+            total_atlas_perspectives,
+            perspectives_with_links,
+            perspectives_without_links,
+            total_atlas_nodes: nodes.len(),
+            nodes_with_links,
+            nodes_without_links,
+            total_evidence_links,
+            distinct_source_methods_linked: all_methods.len(),
+            consolidated_domains_total: consolidated.total_domains,
+            consolidated_domains_with_records: consolidated.populated_domains,
+        };
+
+        let privacy_hygiene = AtlasCoveragePrivacyHygiene {
+            personal_entries_narrative_read: false,
+            personal_profile_alias_read: false,
+        };
+
+        let schema = "hirs-ultra.evidence.atlas-domain-coverage/v1";
+        let abstention = "Abstenção explícita de inferência conjunta: as contagens de vínculos por perspectiva (macrodomínio), nós ontológicos vinculados ou sem vínculos e pontes entre os 12 domínios consolidados refletem exclusivamente a cobertura atual dos registros locais. Nenhum número neste mapa indica presença ou ausência de traço psicológico, intensidade, confiabilidade psicométrica, índice composto, ranking ou interpretação clínica.";
+
+        let hash_payload = AtlasDomainCoverageHashPayload {
+            schema,
+            ontology_release: &ONTOLOGY["release"],
+            summary: &summary,
+            perspectives: &perspectives,
+            nodes: &nodes,
+            domain_bridge: &domain_bridge,
+            privacy_hygiene: &privacy_hygiene,
+            abstention,
+        };
+        let canonical_bytes =
+            serde_json::to_vec(&hash_payload).map_err(|_| StoreError::Database)?;
+        let atlas_coverage_sha256 = sha256_hex(&canonical_bytes);
+
+        Ok(AtlasDomainCoverage {
+            version: "1.0.0",
+            schema,
+            ontology_release: &ONTOLOGY["release"],
+            generated_at,
+            consent_version: profile.consent_version,
+            consent_accepted_at: profile.accepted_at,
+            summary,
+            perspectives,
+            nodes,
+            domain_bridge,
+            privacy_hygiene,
+            atlas_coverage_sha256,
+            abstention,
+        })
+    }
+}
+
+#[derive(Serialize)]
+pub struct AtlasDomainCoverageSummary {
+    total_atlas_perspectives: usize,
+    perspectives_with_links: usize,
+    perspectives_without_links: usize,
+    total_atlas_nodes: usize,
+    nodes_with_links: usize,
+    nodes_without_links: usize,
+    total_evidence_links: usize,
+    distinct_source_methods_linked: usize,
+    consolidated_domains_total: usize,
+    consolidated_domains_with_records: usize,
+}
+
+#[derive(Serialize)]
+pub struct AtlasPerspectiveCoverage {
+    perspective_key: String,
+    perspective_label: String,
+    total_nodes: usize,
+    nodes_with_links: usize,
+    nodes_without_links: usize,
+    evidence_link_count: usize,
+    distinct_methods: Vec<String>,
+    related_domain_codes: Vec<&'static str>,
+}
+
+#[derive(Serialize)]
+pub struct AtlasNodeCoverage {
+    node_id: String,
+    node_label: String,
+    perspective_key: String,
+    evidence_link_count: usize,
+    distinct_methods: Vec<String>,
+    has_links: bool,
+    coverage_status: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct AtlasDomainBridgeEntry {
+    phase_code: &'static str,
+    domain_key: &'static str,
+    section_anchor: &'static str,
+    record_count: usize,
+    evidence_link_count: usize,
+    covered_perspectives: Vec<String>,
+}
+
+#[derive(Serialize)]
+pub struct AtlasCoveragePrivacyHygiene {
+    personal_entries_narrative_read: bool,
+    personal_profile_alias_read: bool,
+}
+
+#[derive(Serialize)]
+struct AtlasDomainCoverageHashPayload<'a> {
+    schema: &'static str,
+    ontology_release: &'static Value,
+    summary: &'a AtlasDomainCoverageSummary,
+    perspectives: &'a [AtlasPerspectiveCoverage],
+    nodes: &'a [AtlasNodeCoverage],
+    domain_bridge: &'a [AtlasDomainBridgeEntry],
+    privacy_hygiene: &'a AtlasCoveragePrivacyHygiene,
+    abstention: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct AtlasDomainCoverage {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    generated_at: String,
+    consent_version: String,
+    consent_accepted_at: String,
+    summary: AtlasDomainCoverageSummary,
+    perspectives: Vec<AtlasPerspectiveCoverage>,
+    nodes: Vec<AtlasNodeCoverage>,
+    domain_bridge: Vec<AtlasDomainBridgeEntry>,
+    privacy_hygiene: AtlasCoveragePrivacyHygiene,
+    atlas_coverage_sha256: String,
+    abstention: &'static str,
 }
 
 fn personal_entry_alignment_label(code: &str) -> &'static str {

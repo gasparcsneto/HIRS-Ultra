@@ -8198,3 +8198,215 @@ async fn evidence_structural_integrity_audit_checks_invariants_findings_privacy_
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn evidence_atlas_domain_coverage_reports_perspectives_nodes_domain_bridge_sha256_and_privacy()
+ {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    // 1) Pre-consent => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/atlas-domain-coverage",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    let sentinel_alias = "SENTINELA_HIAC_APELIDO_992211";
+    let sentinel_narrative = "SENTINELA_HIAC_NARRATIVA_664433";
+    let entry_id = "66666666-6666-4666-8666-666666666666";
+
+    // 2) Activate personal consent and create one personal entry (no links yet).
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": sentinel_alias, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": sentinel_narrative
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // 3) Empty-links state => 200 OK, 50 perspectives, 0 linked nodes, 12 domains, deterministic SHA-256, zero PII.
+    let (status1, body1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/atlas-domain-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status1, StatusCode::OK);
+    let raw1 = body1.to_string();
+    assert!(!raw1.contains(sentinel_alias));
+    assert!(!raw1.contains(sentinel_narrative));
+    assert_eq!(
+        body1["schema"],
+        "hirs-ultra.evidence.atlas-domain-coverage/v1"
+    );
+    assert_eq!(
+        body1["privacy_hygiene"]["personal_entries_narrative_read"],
+        false
+    );
+    assert_eq!(
+        body1["privacy_hygiene"]["personal_profile_alias_read"],
+        false
+    );
+
+    let total_persp = body1["summary"]["total_atlas_perspectives"]
+        .as_u64()
+        .unwrap();
+    let total_nodes = body1["summary"]["total_atlas_nodes"].as_u64().unwrap();
+    assert_eq!(total_persp, 50);
+    assert!(total_nodes > 4000);
+    assert_eq!(body1["summary"]["perspectives_with_links"], 0);
+    assert_eq!(body1["summary"]["perspectives_without_links"], total_persp);
+    assert_eq!(body1["summary"]["nodes_with_links"], 0);
+    assert_eq!(body1["summary"]["nodes_without_links"], total_nodes);
+    assert_eq!(body1["summary"]["total_evidence_links"], 0);
+    assert_eq!(body1["summary"]["distinct_source_methods_linked"], 0);
+    assert_eq!(body1["summary"]["consolidated_domains_total"], 12);
+    assert_eq!(body1["perspectives"].as_array().unwrap().len(), 50);
+    assert_eq!(body1["nodes"].as_array().unwrap().len() as u64, total_nodes);
+    assert_eq!(body1["domain_bridge"].as_array().unwrap().len(), 12);
+
+    let sha1 = body1["atlas_coverage_sha256"].as_str().expect("sha256");
+    assert_eq!(sha1.len(), 64);
+    let (status2, body2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/atlas-domain-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status2, StatusCode::OK);
+    assert_eq!(body2["atlas_coverage_sha256"], sha1);
+
+    // 4) Link the personal entry to a live Atlas node ("bem-estar-mental" in macro-45).
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "bem-estar-mental",
+                "node_version": 1,
+                "method": "caderno",
+                "source_id": entry_id,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let (status3, body3) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/atlas-domain-coverage",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status3, StatusCode::OK);
+    let raw3 = body3.to_string();
+    assert!(!raw3.contains(sentinel_alias));
+    assert!(!raw3.contains(sentinel_narrative));
+    assert_eq!(body3["summary"]["perspectives_with_links"], 1);
+    assert_eq!(
+        body3["summary"]["perspectives_without_links"],
+        total_persp - 1
+    );
+    assert_eq!(body3["summary"]["nodes_with_links"], 1);
+    assert_eq!(body3["summary"]["nodes_without_links"], total_nodes - 1);
+    assert_eq!(body3["summary"]["total_evidence_links"], 1);
+    assert_eq!(body3["summary"]["distinct_source_methods_linked"], 1);
+
+    let linked_node = body3["nodes"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|n| n["node_id"] == "bem-estar-mental")
+        .expect("bem-estar-mental node");
+    assert_eq!(linked_node["perspective_key"], "macro-45");
+    assert_eq!(linked_node["evidence_link_count"], 1);
+    assert_eq!(linked_node["has_links"], true);
+    assert_eq!(linked_node["coverage_status"], "com_vinculos");
+    assert_eq!(linked_node["distinct_methods"], json!(["caderno"]));
+
+    let macro45 = body3["perspectives"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|p| p["perspective_key"] == "macro-45")
+        .expect("macro-45 perspective");
+    assert_eq!(macro45["nodes_with_links"], 1);
+    assert_eq!(macro45["evidence_link_count"], 1);
+    assert_eq!(macro45["distinct_methods"], json!(["caderno"]));
+    let related = macro45["related_domain_codes"].as_array().unwrap();
+    assert!(related.iter().any(|c| c == "HIPN"));
+    assert!(related.iter().any(|c| c == "HIAV"));
+    assert!(!related.iter().any(|c| c == "HICG"));
+
+    let hipn_bridge = body3["domain_bridge"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["phase_code"] == "HIPN")
+        .expect("HIPN bridge");
+    assert_eq!(hipn_bridge["covered_perspectives"], json!(["macro-45"]));
+    let hicg_bridge = body3["domain_bridge"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|d| d["phase_code"] == "HICG")
+        .expect("HICG bridge");
+    assert_eq!(hicg_bridge["covered_perspectives"], json!([]));
+
+    let sha3 = body3["atlas_coverage_sha256"].as_str().expect("sha3");
+    assert_ne!(sha3, sha1);
+
+    // 5) Post-revocation => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/atlas-domain-coverage",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}
