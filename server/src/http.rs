@@ -155,6 +155,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/atlas-domain-coverage",
             get(evidence_atlas_domain_coverage),
         )
+        .route(
+            "/personal/evidence/archival-dossier-manifest",
+            get(evidence_archival_dossier_manifest),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -543,6 +547,19 @@ async fn evidence_atlas_domain_coverage(
         Ok(Json(
             store
                 .evidence_atlas_domain_coverage()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_archival_dossier_manifest(
+    State(db): State<Database>,
+) -> Result<Json<evidence::ArchivalDossierManifest>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store
+                .evidence_archival_dossier_manifest()
                 .map_err(personal_error)?,
         ))
     })

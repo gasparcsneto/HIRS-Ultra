@@ -2014,3 +2014,69 @@ dd { margin: 0; overflow-wrap: anywhere; }
   width: 100%;
   box-sizing: border-box;
 }
+
+.archival-manifest-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.archival-manifest-kpis > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.archival-manifest-sha-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.archival-sha-code {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  font-size: 0.78rem;
+}
+
+.archival-manifest-actions {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.archival-manifest-actions .button,
+.archival-manifest-cli .button {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.archival-manifest-cli {
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.archival-manifest-code-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.archival-manifest-code-wrap pre,
+.archival-manifest-code-wrap code {
+  min-width: 0;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

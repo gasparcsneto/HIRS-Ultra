@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, compareConsolidatedDossierSnapshots, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  analysisHref, atlasHref, buildPrintableArchivalHtml, compareConsolidatedDossierSnapshots, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  type ArchivalDossierManifest,
   type AtlasDomainCoverage, type AtlasNodeCoverageStatus, type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
@@ -740,6 +741,8 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [atlasStatusFilter, setAtlasStatusFilter] = useState<'todos' | AtlasNodeCoverageStatus>('todos')
   const [atlasQuery, setAtlasQuery] = useState('')
   const [atlasExportStatus, setAtlasExportStatus] = useState('')
+  const [archivalManifest, setArchivalManifest] = useState<ArchivalDossierManifest>()
+  const [archivalExportStatus, setArchivalExportStatus] = useState('')
   const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
   const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
   const [consolidatedDossierQuery, setConsolidatedDossierQuery] = useState('')
@@ -902,11 +905,18 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'pacote-arquivavel' && archivalManifest) {
+      const section = document.getElementById('pacote-arquivavel')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     } else if (targetSection === 'cobertura') {
       const heading = document.getElementById('analysis-page-title')
       heading?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier, consentGovernanceAudit, structuralIntegrityAudit, atlasDomainCoverage])
+  }, [targetSection, timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration, externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit, consolidatedDossier, consentGovernanceAudit, structuralIntegrityAudit, atlasDomainCoverage, archivalManifest])
 
   useEffect(() => {
     const controller = new AbortController()
@@ -925,8 +935,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchConsentGovernanceAudit(controller.signal),
       fetchStructuralIntegrityAudit(controller.signal),
       fetchAtlasDomainCoverage(controller.signal),
+      fetchArchivalDossierManifest(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -941,6 +952,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setConsentGovernanceAudit(governanceAudit)
         setStructuralIntegrityAudit(structuralAudit)
         setAtlasDomainCoverage(atlasCoverage)
+        setArchivalManifest(archival)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -3038,6 +3050,51 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setAtlasExportStatus(`Mapa de cobertura Atlas ↔ 12 domínios exportado em CSV (${filteredAtlasNodes.length} nós no recorte, SHA-256 ${atlasDomainCoverage.atlas_coverage_sha256.slice(0, 12)}…).`)
   }
 
+  const exportArchivalBundleJson = () => {
+    if (!archivalManifest) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const bundle = {
+      schema: 'hirs-ultra.analysis.archival-dossier-bundle/v1',
+      version: '1.0.0',
+      exported_at: exportedAt,
+      ontology_release: archivalManifest.ontology_release,
+      manifest: archivalManifest,
+    }
+    triggerDownload(
+      `hirs-pacote-arquivavel-${stamp}.json`,
+      JSON.stringify(bundle, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setArchivalExportStatus(`Pacote arquivável JSON exportado (${archivalManifest.total_domains} domínios, manifesto SHA-256 ${archivalManifest.manifest_sha256.slice(0, 12)}…).`)
+  }
+
+  const exportArchivalPrintableHtml = () => {
+    if (!archivalManifest) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const htmlDoc = buildPrintableArchivalHtml(archivalManifest, exportedAt)
+    triggerDownload(
+      `hirs-relatorio-arquivavel-${stamp}.html`,
+      htmlDoc,
+      'text/html;charset=utf-8',
+    )
+    setArchivalExportStatus(`Relatório imprimível offline HTML exportado (${archivalManifest.total_domains} domínios, manifesto SHA-256 ${archivalManifest.manifest_sha256.slice(0, 12)}…).`)
+  }
+
+  const copyArchivalCliCommands = async () => {
+    const commands = [
+      'python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json',
+      'python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --html-report relatorio-arquivavel.html',
+    ].join('\n')
+    try {
+      await navigator.clipboard.writeText(commands)
+      setArchivalExportStatus('Comandos CLI de verificação arquivável copiados.')
+    } catch {
+      setArchivalExportStatus('Não foi possível acessar a área de transferência; copie os comandos diretamente do bloco acima.')
+    }
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -3240,6 +3297,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {atlasDomainCoverage && (
               <a className="section-jump-link" href="#analise?secao=cobertura-atlas-dominios" onClick={(e) => { e.preventDefault(); setTargetSection('cobertura-atlas-dominios'); const el = document.getElementById('cobertura-atlas-dominios'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Cobertura Atlas ↔ 12 domínios
+              </a>
+            )}
+            {archivalManifest && (
+              <a className="section-jump-link" href="#analise?secao=pacote-arquivavel" onClick={(e) => { e.preventDefault(); setTargetSection('pacote-arquivavel'); const el = document.getElementById('pacote-arquivavel'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Pacote arquivável
               </a>
             )}
           </nav>
@@ -8448,6 +8510,98 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
               <p className="muted small">
                 Proveniência: <code>{atlasDomainCoverage.schema}</code> v{atlasDomainCoverage.version} (ontologia {atlasDomainCoverage.ontology_release}, gerado em {atlasDomainCoverage.generated_at}).
+              </p>
+            </section>
+          )}
+
+          {archivalManifest && (
+            <section id="pacote-arquivavel" className="section-card" tabIndex={-1} aria-labelledby="archival-manifest-title">
+              <div className="section-head">
+                <div>
+                  <h2 id="archival-manifest-title">Pacote arquivável imprimível e manifesto SHA-256 (HIAE)</h2>
+                  <p className="muted small">
+                    Empacotamento estritamente descritivo dos {archivalManifest.total_domains} domínios consolidados e das {archivalManifest.total_tables} tabelas SQLCipher com manifesto criptográfico verificável offline.
+                  </p>
+                </div>
+              </div>
+
+              <div className="archival-manifest-kpis">
+                <div className="card">
+                  <div className="muted small">Domínios no manifesto</div>
+                  <strong data-testid="archival-kpi-domains">{archivalManifest.total_domains}</strong>
+                  <div className="muted small">{archivalManifest.populated_domains} populados · {archivalManifest.empty_domains} vazios</div>
+                </div>
+                <div className="card">
+                  <div className="muted small">Tabelas SQLCipher</div>
+                  <strong data-testid="archival-kpi-tables">{archivalManifest.total_tables}</strong>
+                </div>
+                <div className="card">
+                  <div className="muted small">Digests de componentes</div>
+                  <strong data-testid="archival-kpi-components">{archivalManifest.component_digests.length}</strong>
+                </div>
+                <div className="card archival-manifest-sha-card">
+                  <div className="muted small">Manifesto SHA-256</div>
+                  <code className="archival-sha-code" data-testid="archival-manifest-sha256">{archivalManifest.manifest_sha256}</code>
+                </div>
+              </div>
+
+              <div className="table-scroll">
+                <h3>Digests de componentes no manifesto</h3>
+                <table data-testid="archival-component-digests-table">
+                  <thead>
+                    <tr>
+                      <th>Componente</th>
+                      <th>Fase</th>
+                      <th>SHA-256 canônico</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {archivalManifest.component_digests.map((comp) => (
+                      <tr key={comp.component_key}>
+                        <td><code>{comp.component_key}</code></td>
+                        <td>{comp.phase_code}</td>
+                        <td><code className="archival-sha-code">{comp.sha256}</code></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <p className="muted small">
+                Garantias de privacidade: <code>personal_entries.narrative</code> lido = <strong>{String(archivalManifest.privacy_guarantees.personal_entries_narrative_read)}</strong>, <code>personal_profile.alias</code> lido = <strong>{String(archivalManifest.privacy_guarantees.personal_profile_alias_read)}</strong> (campos redigidos: <code>{archivalManifest.privacy_guarantees.redacted_fields.join(', ')}</code>).
+              </p>
+
+              <div className="analysis-export-bar archival-manifest-actions" role="group" aria-label="Exportação do pacote arquivável">
+                <button type="button" className="button secondary" onClick={exportArchivalBundleJson}>
+                  Exportar pacote arquivável (JSON + manifesto SHA-256)
+                </button>
+                <button type="button" className="button secondary" onClick={exportArchivalPrintableHtml}>
+                  Exportar relatório imprimível offline (HTML)
+                </button>
+              </div>
+
+              <div className="card archival-manifest-cli">
+                <h3>Verificação offline e geração de relatório HTML via CLI (Python stdlib)</h3>
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>{
+`python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json
+python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --html-report relatorio-arquivavel.html`
+                  }</code></pre>
+                </div>
+                <div className="analysis-export-bar">
+                  <button type="button" className="button secondary" onClick={() => void copyArchivalCliCommands()}>
+                    Copiar comandos de verificação arquivável
+                  </button>
+                </div>
+              </div>
+
+              {archivalExportStatus && (
+                <p className="muted small" role="status">{archivalExportStatus}</p>
+              )}
+
+              <p className="muted small">{archivalManifest.abstention}</p>
+              <p className="muted small">
+                Proveniência: <code>{archivalManifest.schema}</code> v{archivalManifest.version} (ontologia {archivalManifest.ontology_release}, gerado em {archivalManifest.generated_at}).
               </p>
             </section>
           )}

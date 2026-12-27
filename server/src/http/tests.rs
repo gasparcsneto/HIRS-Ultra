@@ -8504,3 +8504,193 @@ async fn evidence_atlas_domain_coverage_reports_perspectives_nodes_domain_bridge
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn evidence_archival_dossier_manifest_requires_consent_computes_deterministic_manifest_sha256_and_protects_pii()
+ {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    // 1) Pre-consent => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/archival-dossier-manifest",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    // 2) Active consent with PII sentinels (alias & narrative must never appear in manifest).
+    let alias_sentinel = "SENTINELA_HIAE_HTTP_APELIDO_7171";
+    let narrative_sentinel = "SENTINELA_HIAE_HTTP_NARRATIVA_8282";
+    let entry_id = "88888888-8888-4888-8888-888888888888";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({"alias": alias_sentinel, "accepted": true, "consent_version": "1.0.0"}),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": narrative_sentinel
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "bem-estar-mental",
+                "node_version": 1,
+                "method": "caderno",
+                "source_id": entry_id,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // 3) Fetch archival manifest twice => deterministic manifest_sha256, 13 domains, 12 tables, 4 component digests.
+    let (s1, m1) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/archival-dossier-manifest",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s1, StatusCode::OK);
+    let (s2, m2) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/archival-dossier-manifest",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(s2, StatusCode::OK);
+
+    assert_eq!(m1["version"], "1.0.0");
+    assert_eq!(
+        m1["schema"],
+        "hirs-ultra.evidence.archival-dossier-manifest/v1"
+    );
+    assert_eq!(m1["total_domains"], 13);
+    assert_eq!(m1["total_tables"], 12);
+    assert_eq!(m1["domains"].as_array().unwrap().len(), 13);
+    assert_eq!(m1["table_counts"].as_array().unwrap().len(), 12);
+    assert_eq!(
+        m1["privacy_guarantees"]["personal_entries_narrative_read"],
+        false
+    );
+    assert_eq!(
+        m1["privacy_guarantees"]["personal_profile_alias_read"],
+        false
+    );
+    assert_eq!(
+        m1["privacy_guarantees"]["redacted_fields"],
+        json!(["personal_entries.narrative", "personal_profile.alias"])
+    );
+
+    let manifest_sha_1 = m1["manifest_sha256"].as_str().expect("manifest_sha256");
+    let manifest_sha_2 = m2["manifest_sha256"].as_str().expect("manifest_sha256 2");
+    assert_eq!(manifest_sha_1.len(), 64);
+    assert_eq!(manifest_sha_1, manifest_sha_2);
+
+    // Cross-check 4 component digests against live endpoints.
+    let (_, dossier) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consolidated-dossier",
+        Value::Null,
+    )
+    .await;
+    let (_, gov) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/consent-governance-audit",
+        Value::Null,
+    )
+    .await;
+    let (_, hisi) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/structural-integrity-audit",
+        Value::Null,
+    )
+    .await;
+    let (_, hiac) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/atlas-domain-coverage",
+        Value::Null,
+    )
+    .await;
+
+    let components = m1["component_digests"]
+        .as_array()
+        .expect("component_digests");
+    assert_eq!(components.len(), 4);
+    assert_eq!(
+        components[0]["component_key"],
+        "consolidated_dossier_master"
+    );
+    assert_eq!(components[0]["phase_code"], "HICP");
+    assert_eq!(components[0]["sha256"], dossier["master_sha256"]);
+    assert_eq!(components[1]["component_key"], "hicg_governance");
+    assert_eq!(components[1]["phase_code"], "HICG");
+    assert_eq!(components[1]["sha256"], gov["governance_sha256"]);
+    assert_eq!(components[2]["component_key"], "hisi_structural_integrity");
+    assert_eq!(components[2]["phase_code"], "HISI");
+    assert_eq!(components[2]["sha256"], hisi["structural_integrity_sha256"]);
+    assert_eq!(components[3]["component_key"], "hiac_atlas_coverage");
+    assert_eq!(components[3]["phase_code"], "HIAC");
+    assert_eq!(components[3]["sha256"], hiac["atlas_coverage_sha256"]);
+
+    let serialized = serde_json::to_string(&m1).expect("serialize m1");
+    assert!(!serialized.contains(alias_sentinel));
+    assert!(!serialized.contains(narrative_sentinel));
+    assert!(m1["abstention"].as_str().unwrap().contains("abstenção"));
+
+    // 4) Post-revocation => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/archival-dossier-manifest",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}

@@ -4656,6 +4656,114 @@ impl Store {
         })
     }
 
+    pub fn evidence_archival_dossier_manifest(
+        &self,
+    ) -> Result<ArchivalDossierManifest, StoreError> {
+        let dossier = self.evidence_consolidated_dossier()?;
+
+        let hicg_sha = dossier
+            .domains
+            .iter()
+            .find(|d| d.domain_key == "governanca-consentimento")
+            .and_then(|d| d.source_audit_sha256.clone())
+            .ok_or(StoreError::Database)?;
+        let hisi_sha = dossier
+            .domains
+            .iter()
+            .find(|d| d.domain_key == "integridade-estrutural")
+            .and_then(|d| d.source_audit_sha256.clone())
+            .ok_or(StoreError::Database)?;
+        let hiac_sha = dossier
+            .domains
+            .iter()
+            .find(|d| d.domain_key == "cobertura-atlas-dominios")
+            .and_then(|d| d.source_audit_sha256.clone())
+            .ok_or(StoreError::Database)?;
+
+        let component_digests = vec![
+            ArchivalComponentDigest {
+                component_key: "consolidated_dossier_master",
+                phase_code: "HICP",
+                sha256: dossier.master_sha256.clone(),
+            },
+            ArchivalComponentDigest {
+                component_key: "hicg_governance",
+                phase_code: "HICG",
+                sha256: hicg_sha,
+            },
+            ArchivalComponentDigest {
+                component_key: "hisi_structural_integrity",
+                phase_code: "HISI",
+                sha256: hisi_sha,
+            },
+            ArchivalComponentDigest {
+                component_key: "hiac_atlas_coverage",
+                phase_code: "HIAC",
+                sha256: hiac_sha,
+            },
+        ];
+
+        let privacy_guarantees = ArchivalPrivacyGuarantees {
+            personal_entries_narrative_read: false,
+            personal_profile_alias_read: false,
+            redacted_fields: vec!["personal_entries.narrative", "personal_profile.alias"],
+        };
+
+        let total_tables = dossier.table_counts.len();
+        let table_count_refs: Vec<ConsolidatedTableCountRef<'_>> = dossier
+            .table_counts
+            .iter()
+            .map(|t| ConsolidatedTableCountRef {
+                table_name: t.table_name,
+                row_count: t.row_count,
+            })
+            .collect();
+        let domain_digests: Vec<ConsolidatedDomainDigestRef<'_>> = dossier
+            .domains
+            .iter()
+            .map(|d| ConsolidatedDomainDigestRef {
+                domain_key: d.domain_key,
+                domain_sha256: &d.domain_sha256,
+            })
+            .collect();
+
+        // Canonical manifest digest strictly excludes generated_at so repeated reads on unchanged DB state match.
+        let hash_payload = ArchivalManifestHashPayload {
+            schema: "hirs-ultra.evidence.archival-dossier-manifest/v1",
+            version: "1.0.0",
+            total_domains: dossier.total_domains,
+            populated_domains: dossier.populated_domains,
+            empty_domains: dossier.empty_domains,
+            total_tables,
+            master_sha256: &dossier.master_sha256,
+            component_digests: &component_digests,
+            table_counts: &table_count_refs,
+            domains: &domain_digests,
+            privacy_guarantees: &privacy_guarantees,
+        };
+        let manifest_bytes = serde_json::to_vec(&hash_payload).map_err(|_| StoreError::Database)?;
+        let manifest_sha256 = sha256_hex(&manifest_bytes);
+
+        Ok(ArchivalDossierManifest {
+            version: "1.0.0",
+            schema: "hirs-ultra.evidence.archival-dossier-manifest/v1",
+            ontology_release: dossier.ontology_release,
+            generated_at: dossier.generated_at,
+            total_domains: dossier.total_domains,
+            populated_domains: dossier.populated_domains,
+            empty_domains: dossier.empty_domains,
+            total_tables,
+            master_sha256: dossier.master_sha256,
+            component_digests,
+            table_counts: dossier.table_counts,
+            integrity_hygiene: dossier.integrity_hygiene,
+            domains: dossier.domains,
+            privacy_guarantees,
+            manifest_sha256,
+            abstention: "Manifesto arquivável estritamente descritivo que certifica exclusivamente a integridade estrutural e criptográfica (SHA-256) do snapshot local dos 13 domínios e das 12 tabelas SQLCipher no momento da exportação. Mantém abstenção explícita de inferência conjunta e nunca implica escore psicométrico, validade, confiabilidade, ranking ou interpretação clínica.",
+        })
+    }
+
     pub fn verify_consolidated_dossier(
         &self,
         snapshot: ConsolidatedDossierSnapshotInput,
@@ -6290,6 +6398,7 @@ struct CatalogCurationAuditEntry {
 #[cfg(test)]
 mod provenance_hash_tests {
     use super::{
+        ArchivalComponentDigest, ArchivalManifestHashPayload, ArchivalPrivacyGuarantees,
         ConsolidatedDomainDigestRef, ConsolidatedDomainHashPayload, ConsolidatedIntegrityHygiene,
         ConsolidatedMasterHashPayload, ConsolidatedTableCountRef, sha256_hex,
     };
@@ -6454,6 +6563,85 @@ mod provenance_hash_tests {
         assert_eq!(
             hm,
             "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125"
+        );
+    }
+
+    #[test]
+    fn archival_dossier_manifest_canonical_hash_vector_matches_python_verifier() {
+        let master_sha = "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125";
+        let component_digests = vec![
+            ArchivalComponentDigest {
+                component_key: "consolidated_dossier_master",
+                phase_code: "HICP",
+                sha256: master_sha.to_string(),
+            },
+            ArchivalComponentDigest {
+                component_key: "hicg_governance",
+                phase_code: "HICG",
+                sha256: "a".repeat(64),
+            },
+            ArchivalComponentDigest {
+                component_key: "hisi_structural_integrity",
+                phase_code: "HISI",
+                sha256: "b".repeat(64),
+            },
+            ArchivalComponentDigest {
+                component_key: "hiac_atlas_coverage",
+                phase_code: "HIAC",
+                sha256: "c".repeat(64),
+            },
+        ];
+        let table_refs = [
+            ConsolidatedTableCountRef {
+                table_name: "consent_events",
+                row_count: 1,
+            },
+            ConsolidatedTableCountRef {
+                table_name: "personal_entries",
+                row_count: 2,
+            },
+        ];
+        let domain_refs = [
+            ConsolidatedDomainDigestRef {
+                domain_key: "registros-pessoais",
+                domain_sha256: "29cda10167d344e21653529f64d82f252f582ea6a9d425c171bb092b6abff447",
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "governanca-consentimento",
+                domain_sha256: "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297",
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "integridade-estrutural",
+                domain_sha256: "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91",
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "cobertura-atlas-dominios",
+                domain_sha256: "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443",
+            },
+        ];
+        let privacy = ArchivalPrivacyGuarantees {
+            personal_entries_narrative_read: false,
+            personal_profile_alias_read: false,
+            redacted_fields: vec!["personal_entries.narrative", "personal_profile.alias"],
+        };
+        let payload = ArchivalManifestHashPayload {
+            schema: "hirs-ultra.evidence.archival-dossier-manifest/v1",
+            version: "1.0.0",
+            total_domains: 4,
+            populated_domains: 4,
+            empty_domains: 0,
+            total_tables: 2,
+            master_sha256: master_sha,
+            component_digests: &component_digests,
+            table_counts: &table_refs,
+            domains: &domain_refs,
+            privacy_guarantees: &privacy,
+        };
+        let digest =
+            sha256_hex(&serde_json::to_vec(&payload).expect("serialize archival manifest"));
+        assert_eq!(
+            digest,
+            "0583238014fc1154b3224ea45b542b09a226a3cc71ccf982493ecb36468738e4"
         );
     }
 }
@@ -6859,6 +7047,55 @@ pub struct ConsolidatedDossier {
     integrity_hygiene: ConsolidatedIntegrityHygiene,
     domains: Vec<ConsolidatedDomainManifest>,
     master_sha256: String,
+    abstention: &'static str,
+}
+
+#[derive(Serialize)]
+pub struct ArchivalComponentDigest {
+    component_key: &'static str,
+    phase_code: &'static str,
+    sha256: String,
+}
+
+#[derive(Serialize)]
+pub struct ArchivalPrivacyGuarantees {
+    personal_entries_narrative_read: bool,
+    personal_profile_alias_read: bool,
+    redacted_fields: Vec<&'static str>,
+}
+
+#[derive(Serialize)]
+struct ArchivalManifestHashPayload<'a> {
+    schema: &'static str,
+    version: &'static str,
+    total_domains: usize,
+    populated_domains: usize,
+    empty_domains: usize,
+    total_tables: usize,
+    master_sha256: &'a str,
+    component_digests: &'a [ArchivalComponentDigest],
+    table_counts: &'a [ConsolidatedTableCountRef<'a>],
+    domains: &'a [ConsolidatedDomainDigestRef<'a>],
+    privacy_guarantees: &'a ArchivalPrivacyGuarantees,
+}
+
+#[derive(Serialize)]
+pub struct ArchivalDossierManifest {
+    version: &'static str,
+    schema: &'static str,
+    ontology_release: &'static Value,
+    generated_at: String,
+    total_domains: usize,
+    populated_domains: usize,
+    empty_domains: usize,
+    total_tables: usize,
+    master_sha256: String,
+    component_digests: Vec<ArchivalComponentDigest>,
+    table_counts: Vec<ConsolidatedTableCount>,
+    integrity_hygiene: ConsolidatedIntegrityHygiene,
+    domains: Vec<ConsolidatedDomainManifest>,
+    privacy_guarantees: ArchivalPrivacyGuarantees,
+    manifest_sha256: String,
     abstention: &'static str,
 }
 

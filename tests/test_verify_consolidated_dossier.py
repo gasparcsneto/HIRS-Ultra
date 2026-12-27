@@ -31,6 +31,7 @@ RUST_VECTOR_D2_SHA256 = "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e34
 RUST_VECTOR_D3_SHA256 = "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91"
 RUST_VECTOR_D4_SHA256 = "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443"
 RUST_VECTOR_MASTER_SHA256 = "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125"
+RUST_VECTOR_MANIFEST_SHA256 = "0583238014fc1154b3224ea45b542b09a226a3cc71ccf982493ecb36468738e4"
 
 
 def build_canonical_api_snapshot() -> dict:
@@ -348,6 +349,147 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
             )
             self.assertEqual(p_err.returncode, 2)
             self.assertIn("JSON inválido", p_err.stderr)
+
+
+    def _build_canonical_archival_manifest(self) -> dict:
+        base = build_canonical_api_snapshot()
+        return {
+            "version": "1.0.0",
+            "schema": "hirs-ultra.evidence.archival-dossier-manifest/v1",
+            "ontology_release": base["ontology_release"],
+            "generated_at": base["generated_at"],
+            "total_domains": len(base["domains"]),
+            "populated_domains": len(base["domains"]),
+            "empty_domains": 0,
+            "total_tables": len(base["table_counts"]),
+            "master_sha256": RUST_VECTOR_MASTER_SHA256,
+            "component_digests": [
+                {
+                    "component_key": "consolidated_dossier_master",
+                    "phase_code": "HICP",
+                    "sha256": RUST_VECTOR_MASTER_SHA256,
+                },
+                {
+                    "component_key": "hicg_governance",
+                    "phase_code": "HICG",
+                    "sha256": "a" * 64,
+                },
+                {
+                    "component_key": "hisi_structural_integrity",
+                    "phase_code": "HISI",
+                    "sha256": "b" * 64,
+                },
+                {
+                    "component_key": "hiac_atlas_coverage",
+                    "phase_code": "HIAC",
+                    "sha256": "c" * 64,
+                },
+            ],
+            "table_counts": base["table_counts"],
+            "integrity_hygiene": base["integrity_hygiene"],
+            "domains": base["domains"],
+            "privacy_guarantees": {
+                "personal_entries_narrative_read": False,
+                "personal_profile_alias_read": False,
+                "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+            },
+            "manifest_sha256": RUST_VECTOR_MANIFEST_SHA256,
+            "abstention": "Manifesto arquivável estritamente descritivo.",
+        }
+
+    def test_archival_manifest_matches_rust_canonical_hash_vector(self) -> None:
+        manifest = self._build_canonical_archival_manifest()
+        result = verify_snapshot(manifest)
+        self.assertTrue(result["is_archival_manifest"])
+        self.assertTrue(result["self_integrity_valid"])
+        self.assertTrue(result["manifest_sha256_valid"])
+        self.assertTrue(result["component_digests_valid"])
+        self.assertTrue(result["privacy_guarantees_valid"])
+        self.assertEqual(result["recomputed_manifest_sha256"], RUST_VECTOR_MANIFEST_SHA256)
+
+    def test_archival_manifest_detects_manifest_sha_and_component_tampering(self) -> None:
+        manifest = self._build_canonical_archival_manifest()
+        tampered_sha = copy.deepcopy(manifest)
+        tampered_sha["manifest_sha256"] = "0" * 64
+        res_sha = verify_snapshot(tampered_sha)
+        self.assertFalse(res_sha["manifest_sha256_valid"])
+        self.assertFalse(res_sha["self_integrity_valid"])
+
+        tampered_comp = copy.deepcopy(manifest)
+        tampered_comp["component_digests"][2]["sha256"] = "f" * 64
+        res_comp = verify_snapshot(tampered_comp)
+        self.assertFalse(res_comp["component_digests_valid"])
+        self.assertFalse(res_comp["manifest_sha256_valid"])
+        self.assertFalse(res_comp["self_integrity_valid"])
+
+    def test_archival_ui_bundle_verification(self) -> None:
+        manifest = self._build_canonical_archival_manifest()
+        bundle = {
+            "schema": "hirs-ultra.analysis.archival-dossier-bundle/v1",
+            "version": "1.0.0",
+            "exported_at": "2026-12-27T21:00:00Z",
+            "ontology_release": manifest["ontology_release"],
+            "manifest": manifest,
+        }
+        result = verify_snapshot(bundle)
+        self.assertTrue(result["is_archival_manifest"])
+        self.assertTrue(result["self_integrity_valid"])
+        self.assertTrue(result["manifest_sha256_valid"])
+        self.assertEqual(result["snapshot_schema"], "hirs-ultra.analysis.archival-dossier-bundle/v1")
+
+    def test_cli_html_report_generation_is_self_contained_and_escaped(self) -> None:
+        manifest = self._build_canonical_archival_manifest()
+        # Inject HTML-sensitive characters in label to verify escaping (domain_sha256 will diverge -> exit 1)
+        escaped_manifest = copy.deepcopy(manifest)
+        escaped_manifest["domains"][0]["label"] = "Registros <script>alert(1)</script> & notas"
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            valid_path = tmp / "manifest.json"
+            valid_html = tmp / "report-valid.html"
+            esc_path = tmp / "manifest-esc.json"
+            esc_html = tmp / "report-esc.html"
+            valid_path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+            esc_path.write_text(json.dumps(escaped_manifest, ensure_ascii=False), encoding="utf-8")
+
+            p_ok = subprocess.run(
+                [
+                    sys.executable,
+                    str(CLI_SCRIPT),
+                    str(valid_path),
+                    "--html-report",
+                    str(valid_html),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_ok.returncode, 0, msg=p_ok.stderr)
+            html_text = valid_html.read_text(encoding="utf-8")
+            self.assertTrue(html_text.startswith("<!DOCTYPE html>"))
+            self.assertIn(RUST_VECTOR_MANIFEST_SHA256, html_text)
+            self.assertIn(RUST_VECTOR_MASTER_SHA256, html_text)
+            self.assertIn("@media print", html_text)
+            self.assertNotIn("<script", html_text.lower())
+            self.assertNotIn("http://", html_text.lower())
+            self.assertNotIn("https://", html_text.lower())
+
+            p_bad = subprocess.run(
+                [
+                    sys.executable,
+                    str(CLI_SCRIPT),
+                    str(esc_path),
+                    "--html-report",
+                    str(esc_html),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p_bad.returncode, 1)
+            esc_html_text = esc_html.read_text(encoding="utf-8")
+            self.assertNotIn("<script>alert(1)</script>", esc_html_text)
+            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", esc_html_text)
 
 
 if __name__ == "__main__":

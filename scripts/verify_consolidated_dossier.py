@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import json
 import sys
 from pathlib import Path
@@ -28,6 +29,8 @@ from typing import Any
 
 API_SCHEMA = "hirs-ultra.evidence.consolidated-dossier/v1"
 UI_BUNDLE_SCHEMA = "hirs-ultra.analysis.consolidated-dossier/v1"
+ARCHIVAL_MANIFEST_SCHEMA = "hirs-ultra.evidence.archival-dossier-manifest/v1"
+ARCHIVAL_BUNDLE_SCHEMA = "hirs-ultra.analysis.archival-dossier-bundle/v1"
 CLI_OUTPUT_SCHEMA = "hirs-ultra.cli.consolidated-dossier-verification/v1"
 
 ABSTENTION_TEXT = (
@@ -145,27 +148,95 @@ def compute_master_sha256(
     return sha256_hex(canonical_json_bytes(payload))
 
 
+def compute_manifest_sha256(
+    *,
+    version: str,
+    total_domains: int,
+    populated_domains: int,
+    empty_domains: int,
+    total_tables: int,
+    master_sha256: str,
+    component_digests: list[dict[str, Any]],
+    table_counts: list[dict[str, Any]],
+    recomputed_domains: list[tuple[str, str]],
+    privacy_guarantees: dict[str, Any],
+) -> str:
+    """Recalcula manifest_sha256 seguindo exatamente a ordem de campos de ArchivalManifestHashPayload."""
+    payload = {
+        "schema": ARCHIVAL_MANIFEST_SCHEMA,
+        "version": version,
+        "total_domains": total_domains,
+        "populated_domains": populated_domains,
+        "empty_domains": empty_domains,
+        "total_tables": total_tables,
+        "master_sha256": master_sha256,
+        "component_digests": [
+            {
+                "component_key": cd["component_key"],
+                "phase_code": cd["phase_code"],
+                "sha256": cd["sha256"],
+            }
+            for cd in component_digests
+        ],
+        "table_counts": [
+            {"table_name": tc["table_name"], "row_count": tc["row_count"]}
+            for tc in table_counts
+        ],
+        "domains": [
+            {"domain_key": key, "domain_sha256": digest}
+            for key, digest in recomputed_domains
+        ],
+        "privacy_guarantees": {
+            "personal_entries_narrative_read": privacy_guarantees["personal_entries_narrative_read"],
+            "personal_profile_alias_read": privacy_guarantees["personal_profile_alias_read"],
+            "redacted_fields": privacy_guarantees["redacted_fields"],
+        },
+    }
+    return sha256_hex(canonical_json_bytes(payload))
+
+
 def parse_snapshot(raw: Any) -> dict[str, Any]:
-    """Valida e normaliza um snapshot de dossiê consolidado (API v1 ou pacote exportado pela UI v1)."""
-    obj = _require_dict(raw, "root")
-    schema = _require_str(obj.get("schema"), "schema")
-    provenance = obj.get("provenance")
-    if provenance is not None:
-        provenance = _require_dict(provenance, "provenance")
+    """Valida e normaliza um snapshot de dossiê consolidado ou manifesto arquivável (API v1 ou UI v1)."""
+    root_obj = _require_dict(raw, "root")
+    schema = _require_str(root_obj.get("schema"), "schema")
+    is_archival = False
+    obj = root_obj
 
     if schema == API_SCHEMA:
         pass
     elif schema == UI_BUNDLE_SCHEMA:
-        if provenance is not None and provenance.get("source_schema") is not None:
-            source_schema = _require_str(provenance.get("source_schema"), "provenance.source_schema")
-            if source_schema != API_SCHEMA:
+        provenance_check = root_obj.get("provenance")
+        if provenance_check is not None:
+            provenance_check = _require_dict(provenance_check, "provenance")
+            if provenance_check.get("source_schema") is not None:
+                source_schema = _require_str(
+                    provenance_check.get("source_schema"), "provenance.source_schema"
+                )
+                if source_schema != API_SCHEMA:
+                    raise SnapshotValidationError(
+                        f"provenance.source_schema inválido: '{source_schema}' (esperado '{API_SCHEMA}')."
+                    )
+    elif schema == ARCHIVAL_MANIFEST_SCHEMA:
+        is_archival = True
+    elif schema == ARCHIVAL_BUNDLE_SCHEMA:
+        is_archival = True
+        manifest_inner = root_obj.get("manifest")
+        if manifest_inner is not None:
+            obj = _require_dict(manifest_inner, "manifest")
+            inner_schema = _require_str(obj.get("schema"), "manifest.schema")
+            if inner_schema != ARCHIVAL_MANIFEST_SCHEMA:
                 raise SnapshotValidationError(
-                    f"provenance.source_schema inválido: '{source_schema}' (esperado '{API_SCHEMA}')."
+                    f"manifest.schema inválido: '{inner_schema}' (esperado '{ARCHIVAL_MANIFEST_SCHEMA}')."
                 )
     else:
         raise SnapshotValidationError(
-            f"Esquema não suportado: '{schema}'. Esperado '{API_SCHEMA}' ou '{UI_BUNDLE_SCHEMA}'."
+            f"Esquema não suportado: '{schema}'. Esperado '{API_SCHEMA}', '{UI_BUNDLE_SCHEMA}', "
+            f"'{ARCHIVAL_MANIFEST_SCHEMA}' ou '{ARCHIVAL_BUNDLE_SCHEMA}'."
         )
+
+    provenance = obj.get("provenance")
+    if provenance is not None:
+        provenance = _require_dict(provenance, "provenance")
 
     master_raw = obj.get("master_sha256")
     if master_raw is None and provenance is not None:
@@ -256,6 +327,59 @@ def parse_snapshot(raw: Any) -> dict[str, Any]:
             }
         )
 
+    archival_meta: dict[str, Any] | None = None
+    if is_archival:
+        version = _require_str(obj.get("version"), "version")
+        total_domains = _require_non_neg_int(obj.get("total_domains"), "total_domains")
+        populated_domains = _require_non_neg_int(obj.get("populated_domains"), "populated_domains")
+        empty_domains = _require_non_neg_int(obj.get("empty_domains"), "empty_domains")
+        total_tables = _require_non_neg_int(obj.get("total_tables"), "total_tables")
+        claimed_manifest_sha256 = _require_str(obj.get("manifest_sha256"), "manifest_sha256").strip()
+        if not claimed_manifest_sha256:
+            raise SnapshotValidationError("Campo obrigatório 'manifest_sha256' ausente ou vazio.")
+
+        comp_raw = _require_list(obj.get("component_digests"), "component_digests")
+        component_digests: list[dict[str, Any]] = []
+        for idx, entry in enumerate(comp_raw):
+            cd = _require_dict(entry, f"component_digests[{idx}]")
+            component_digests.append(
+                {
+                    "component_key": _require_str(
+                        cd.get("component_key"), f"component_digests[{idx}].component_key"
+                    ),
+                    "phase_code": _require_str(
+                        cd.get("phase_code"), f"component_digests[{idx}].phase_code"
+                    ),
+                    "sha256": _require_str(cd.get("sha256"), f"component_digests[{idx}].sha256"),
+                }
+            )
+
+        pg_raw = _require_dict(obj.get("privacy_guarantees"), "privacy_guarantees")
+        privacy_guarantees = {
+            "personal_entries_narrative_read": _require_bool(
+                pg_raw.get("personal_entries_narrative_read"),
+                "privacy_guarantees.personal_entries_narrative_read",
+            ),
+            "personal_profile_alias_read": _require_bool(
+                pg_raw.get("personal_profile_alias_read"),
+                "privacy_guarantees.personal_profile_alias_read",
+            ),
+            "redacted_fields": _require_str_list(
+                pg_raw.get("redacted_fields"), "privacy_guarantees.redacted_fields"
+            ),
+        }
+
+        archival_meta = {
+            "version": version,
+            "total_domains": total_domains,
+            "populated_domains": populated_domains,
+            "empty_domains": empty_domains,
+            "total_tables": total_tables,
+            "claimed_manifest_sha256": claimed_manifest_sha256,
+            "component_digests": component_digests,
+            "privacy_guarantees": privacy_guarantees,
+        }
+
     return {
         "schema": schema,
         "generated_at": generated_at,
@@ -263,6 +387,8 @@ def parse_snapshot(raw: Any) -> dict[str, Any]:
         "table_counts": table_counts,
         "integrity_hygiene": integrity_hygiene,
         "domains": domains,
+        "is_archival_manifest": is_archival,
+        "archival_meta": archival_meta,
     }
 
 
@@ -323,18 +449,95 @@ def verify_snapshot(raw: Any) -> dict[str, Any]:
         hygiene["personal_entries_narrative_exposed"] is False
         and hygiene["personal_profile_alias_exposed"] is False
     )
+    archival_meta = snap["archival_meta"]
+    is_archival_manifest = bool(snap["is_archival_manifest"] and archival_meta is not None)
+    claimed_manifest_sha256: str | None = None
+    recomputed_manifest_sha256: str | None = None
+    manifest_sha256_valid: bool | None = None
+    component_digests_valid: bool | None = None
+    component_digests_out: list[dict[str, Any]] | None = None
+    privacy_guarantees_out: dict[str, Any] | None = None
+    privacy_guarantees_valid: bool | None = None
+
+    if is_archival_manifest and archival_meta is not None:
+        claimed_manifest_sha256 = archival_meta["claimed_manifest_sha256"]
+        recomputed_manifest_sha256 = compute_manifest_sha256(
+            version=archival_meta["version"],
+            total_domains=archival_meta["total_domains"],
+            populated_domains=archival_meta["populated_domains"],
+            empty_domains=archival_meta["empty_domains"],
+            total_tables=archival_meta["total_tables"],
+            master_sha256=recomputed_master,
+            component_digests=archival_meta["component_digests"],
+            table_counts=snap["table_counts"],
+            recomputed_domains=recomputed_pairs,
+            privacy_guarantees=archival_meta["privacy_guarantees"],
+        )
+        manifest_sha256_valid = recomputed_manifest_sha256 == claimed_manifest_sha256
+
+        domain_source_map = {d["domain_key"]: d["source_audit_sha256"] for d in domain_checks}
+        expected_components = {
+            "consolidated_dossier_master": ("HICP", recomputed_master),
+            "hicg_governance": ("HICG", domain_source_map.get("governanca-consentimento")),
+            "hisi_structural_integrity": ("HISI", domain_source_map.get("integridade-estrutural")),
+            "hiac_atlas_coverage": ("HIAC", domain_source_map.get("cobertura-atlas-dominios")),
+        }
+        seen_components: set[str] = set()
+        component_digests_out = []
+        all_comp_ok = True
+        for cd in archival_meta["component_digests"]:
+            ckey = cd["component_key"]
+            expected = expected_components.get(ckey)
+            is_dup = ckey in seen_components
+            seen_components.add(ckey)
+            comp_ok = (
+                not is_dup
+                and expected is not None
+                and cd["phase_code"] == expected[0]
+                and expected[1] is not None
+                and cd["sha256"] == expected[1]
+            )
+            if not comp_ok:
+                all_comp_ok = False
+            component_digests_out.append(
+                {
+                    "component_key": ckey,
+                    "phase_code": cd["phase_code"],
+                    "sha256": cd["sha256"],
+                    "valid": comp_ok,
+                }
+            )
+        if set(expected_components.keys()) != seen_components:
+            all_comp_ok = False
+        component_digests_valid = all_comp_ok
+
+        pg = archival_meta["privacy_guarantees"]
+        privacy_guarantees_out = pg
+        redacted_set = set(pg["redacted_fields"])
+        privacy_guarantees_valid = (
+            pg["personal_entries_narrative_read"] is False
+            and pg["personal_profile_alias_read"] is False
+            and "personal_entries.narrative" in redacted_set
+            and "personal_profile.alias" in redacted_set
+        )
+        privacy_guards_intact = privacy_guards_intact and privacy_guarantees_valid
+
     self_integrity_valid = (
         all_domain_hashes_valid
         and master_sha256_valid
         and privacy_guards_intact
         and len(duplicate_domain_keys) == 0
         and len(duplicate_table_names) == 0
+        and (manifest_sha256_valid is not False)
+        and (component_digests_valid is not False)
+        and (privacy_guarantees_valid is not False)
     )
 
-    return {
+    out: dict[str, Any] = {
         "schema": CLI_OUTPUT_SCHEMA,
         "snapshot_schema": snap["schema"],
         "snapshot_generated_at": snap["generated_at"],
+        "is_archival_manifest": is_archival_manifest,
         "claimed_master_sha256": snap["claimed_master_sha256"],
         "recomputed_master_sha256": recomputed_master,
         "master_sha256_valid": master_sha256_valid,
@@ -350,6 +553,19 @@ def verify_snapshot(raw: Any) -> dict[str, Any]:
         "integrity_hygiene": hygiene,
         "abstention": ABSTENTION_TEXT,
     }
+    if is_archival_manifest:
+        out.update(
+            {
+                "claimed_manifest_sha256": claimed_manifest_sha256,
+                "recomputed_manifest_sha256": recomputed_manifest_sha256,
+                "manifest_sha256_valid": manifest_sha256_valid,
+                "component_digests_valid": component_digests_valid,
+                "component_digests": component_digests_out,
+                "privacy_guarantees": privacy_guarantees_out,
+                "privacy_guarantees_valid": privacy_guarantees_valid,
+            }
+        )
+    return out
 
 
 def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
@@ -565,6 +781,16 @@ def _format_human_single(result: dict[str, Any], path_label: str) -> str:
         f"Tabelas inventariadas: {result['table_count']}",
         f"Salvaguardas de privacidade (narrative/alias): {'íntegras' if result['privacy_guards_intact'] else 'VIOLADAS'}",
     ]
+    if result.get("is_archival_manifest"):
+        lines.append(f"Manifesto SHA-256 declarado : {result['claimed_manifest_sha256']}")
+        lines.append(
+            f"Manifesto SHA-256 recalculado: {result['recomputed_manifest_sha256']} "
+            f"({'válido' if result['manifest_sha256_valid'] else 'DIVERGENTE'})"
+        )
+        lines.append(
+            f"Digests de componentes: {len(result.get('component_digests') or [])} "
+            f"({'todos válidos' if result['component_digests_valid'] else 'COM DIVERGÊNCIA'})"
+        )
     if result["duplicate_domain_keys"]:
         lines.append(f"Domínios duplicados: {', '.join(result['duplicate_domain_keys'])}")
     if result["duplicate_table_names"]:
@@ -622,6 +848,124 @@ def _format_human_diff(result: dict[str, Any], path_a: str, path_b: str) -> str:
     return "\n".join(lines)
 
 
+def render_html_report(result: dict[str, Any], source_label: str) -> str:
+    """Gera relatório arquivável imprimível autocontido em HTML (zero recursos externos, zero scripts)."""
+    esc = lambda s: html.escape(str(s), quote=True)
+    status_label = "VÁLIDO (integridade SHA-256 confirmada)" if result["self_integrity_valid"] else "DIVERGENTE / ADULTERADO"
+    status_class = "ok" if result["self_integrity_valid"] else "bad"
+
+    manifest_rows = ""
+    if result.get("is_archival_manifest"):
+        manifest_rows = (
+            f"<tr><th>Manifesto SHA-256 declarado</th><td><code>{esc(result.get('claimed_manifest_sha256') or '—')}</code></td></tr>"
+            f"<tr><th>Manifesto SHA-256 recalculado</th><td><code>{esc(result.get('recomputed_manifest_sha256') or '—')}</code> "
+            f"({'válido' if result.get('manifest_sha256_valid') else 'DIVERGENTE'})</td></tr>"
+        )
+
+    component_section = ""
+    if result.get("is_archival_manifest") and result.get("component_digests"):
+        comp_trs = "".join(
+            "<tr>"
+            f"<td><code>{esc(c['component_key'])}</code></td>"
+            f"<td>{esc(c['phase_code'])}</td>"
+            f"<td><code>{esc(c['sha256'])}</code></td>"
+            f"<td>{'Válido' if c['valid'] else 'Divergente'}</td>"
+            "</tr>"
+            for c in result["component_digests"]
+        )
+        component_section = (
+            "<section>"
+            "<h2>Digests de componentes</h2>"
+            "<table><thead><tr><th>Componente</th><th>Fase</th><th>SHA-256</th><th>Situação</th></tr></thead>"
+            f"<tbody>{comp_trs}</tbody></table>"
+            "</section>"
+        )
+
+    domain_trs = "".join(
+        "<tr>"
+        f"<td>{esc(d['phase_code'])}</td>"
+        f"<td><code>{esc(d['domain_key'])}</code><div class=\"sub\">{esc(d['label'])}</div></td>"
+        f"<td>{esc(d['record_count'])}</td>"
+        f"<td>{esc(d['evidence_link_count'])}</td>"
+        f"<td><code>{esc(d['recomputed_domain_sha256'])}</code></td>"
+        f"<td>{'Válido' if d['domain_sha256_valid'] else 'Divergente'}</td>"
+        "</tr>"
+        for d in result["domains"]
+    )
+
+    table_trs = "".join(
+        "<tr>"
+        f"<td><code>{esc(t['table_name'])}</code></td>"
+        f"<td>{esc(t['row_count'])}</td>"
+        "</tr>"
+        for t in result["table_counts"]
+    )
+
+    hygiene = result["integrity_hygiene"]
+    privacy_status = "Íntegras (narrative e alias nunca lidos ou expostos)" if result["privacy_guards_intact"] else "VIOLADAS"
+
+    return (
+        "<!DOCTYPE html>\n"
+        "<html lang=\"pt-BR\">\n"
+        "<head>\n"
+        "<meta charset=\"utf-8\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        "<title>HIRS Ultra — Relatório Arquivável Verificável Offline</title>\n"
+        "<style>\n"
+        "body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}\n"
+        "h1,h2{color:#0f172a;margin:0 0 8px 0;}\n"
+        "h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}\n"
+        ".badge{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600;font-size:0.9rem;}\n"
+        ".badge.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;}\n"
+        ".badge.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}\n"
+        "table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}\n"
+        "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}\n"
+        "th{background:#f8fafc;}\n"
+        "code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;word-break:break-all;}\n"
+        ".sub{color:#475569;font-size:0.8rem;}\n"
+        ".abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}\n"
+        "@media print{body{margin:12mm;} section{break-inside:avoid;}}\n"
+        "</style>\n"
+        "</head>\n"
+        "<body>\n"
+        "<header>"
+        "<h1>HIRS Ultra — Relatório Arquivável Descritivo Offline</h1>"
+        f"<p><span class=\"badge {status_class}\">{esc(status_label)}</span></p>"
+        "</header>"
+        "<section>"
+        "<h2>Resumo de verificação criptográfica</h2>"
+        "<table><tbody>"
+        f"<tr><th>Arquivo verificado</th><td><code>{esc(source_label)}</code></td></tr>"
+        f"<tr><th>Esquema</th><td><code>{esc(result['snapshot_schema'])}</code></td></tr>"
+        f"<tr><th>Gerado em</th><td>{esc(result.get('snapshot_generated_at') or '—')}</td></tr>"
+        f"{manifest_rows}"
+        f"<tr><th>Master SHA-256 declarado</th><td><code>{esc(result['claimed_master_sha256'])}</code></td></tr>"
+        f"<tr><th>Master SHA-256 recalculado</th><td><code>{esc(result['recomputed_master_sha256'])}</code> "
+        f"({'válido' if result['master_sha256_valid'] else 'DIVERGENTE'})</td></tr>"
+        f"<tr><th>Domínios verificados</th><td>{esc(result['domain_count'])}</td></tr>"
+        f"<tr><th>Tabelas SQLCipher</th><td>{esc(result['table_count'])}</td></tr>"
+        f"<tr><th>Salvaguardas de privacidade</th><td>{esc(privacy_status)}</td></tr>"
+        f"<tr><th>Eventos de consentimento (ativos / revogados)</th><td>{esc(hygiene['active_consent_events'])} / {esc(hygiene['revoked_consent_events'])}</td></tr>"
+        f"<tr><th>Vínculos de evidência (total / órfãos)</th><td>{esc(hygiene['evidence_links_total'])} / {esc(hygiene['orphan_evidence_links_count'])}</td></tr>"
+        "</tbody></table>"
+        "</section>"
+        f"{component_section}"
+        "<section>"
+        f"<h2>Domínios consolidados ({esc(result['domain_count'])})</h2>"
+        "<table><thead><tr><th>Fase</th><th>Domínio</th><th>Registros</th><th>Vínculos</th><th>SHA-256 recalculado</th><th>Situação</th></tr></thead>"
+        f"<tbody>{domain_trs}</tbody></table>"
+        "</section>"
+        "<section>"
+        f"<h2>Contagens das tabelas SQLCipher ({esc(result['table_count'])})</h2>"
+        "<table><thead><tr><th>Tabela</th><th>Linhas</th></tr></thead>"
+        f"<tbody>{table_trs}</tbody></table>"
+        "</section>"
+        f"<section class=\"abstention\"><strong>Abstenção científica explícita:</strong> {esc(result['abstention'])}</section>"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
 def _load_json_file(path: Path) -> Any:
     try:
         text = path.read_text(encoding="utf-8")
@@ -653,11 +997,20 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Emite resultado estruturado em JSON (esquema hirs-ultra.cli.consolidated-dossier-verification/v1).",
     )
+    parser.add_argument(
+        "--html-report",
+        type=Path,
+        default=None,
+        metavar="REPORT_HTML",
+        help="Grava um relatório arquivável imprimível autocontido em HTML (zero recursos externos).",
+    )
     args = parser.parse_args(argv)
 
     try:
         raw_a = _load_json_file(args.snapshot)
         if args.diff is not None:
+            if args.html_report is not None:
+                raise SnapshotValidationError("--html-report não pode ser combinado com --diff.")
             raw_b = _load_json_file(args.diff)
             result = compare_snapshots(raw_a, raw_b)
             ok = result["both_self_integrity_valid"]
@@ -669,6 +1022,15 @@ def main(argv: list[str] | None = None) -> int:
 
         result = verify_snapshot(raw_a)
         ok = result["self_integrity_valid"]
+        if args.html_report is not None:
+            html_content = render_html_report(result, str(args.snapshot))
+            try:
+                args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                args.html_report.write_text(html_content, encoding="utf-8")
+            except OSError as exc:
+                raise SnapshotValidationError(
+                    f"Não foi possível gravar relatório HTML em '{args.html_report}': {exc}"
+                ) from exc
         if args.json:
             print(json.dumps(result, ensure_ascii=False, indent=2))
         else:

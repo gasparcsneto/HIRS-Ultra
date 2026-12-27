@@ -7036,3 +7036,128 @@ test('mapa descritivo de cobertura ontologica Atlas <-> 12 dominios (HIAC)', asy
   expect((await page.request.get('/api/personal/evidence/atlas-domain-coverage')).status()).toBe(403)
   expect(errors).toEqual([])
 })
+
+
+test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE)', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+
+  const post = (url: string, data: unknown) =>
+    page.request.post(url, { data, headers: { Origin: 'http://127.0.0.1:3419' } })
+
+  // 1) Pré-consentimento => 403 Forbidden (garantindo estado limpo com revogação prévia)
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/archival-dossier-manifest')).status()).toBe(403)
+
+  // 2) Ativa consentimento com sentinelas de PII e cria registro + vínculo
+  const aliasSentinel = 'SENTINELA_HIAE_E2E_APELIDO_6162'
+  const narrativeSentinel = 'SENTINELA_HIAE_E2E_NARRATIVA_7172'
+  const entryId = '88888888-8888-4888-8888-888888888888'
+  expect((await post('/api/personal/profile', {
+    alias: aliasSentinel,
+    accepted: true,
+    consent_version: '1.0.0',
+  })).status()).toBe(204)
+
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // 3) Valida API HIAE (13 domínios, 12 tabelas, 4 component digests, manifest_sha256 determinístico, zero PII)
+  const res1 = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
+  expect(res1.status()).toBe(200)
+  const m1 = await res1.json()
+  const res2 = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
+  expect(res2.status()).toBe(200)
+  const m2 = await res2.json()
+
+  expect(m1.schema).toBe('hirs-ultra.evidence.archival-dossier-manifest/v1')
+  expect(m1.total_domains).toBe(13)
+  expect(m1.total_tables).toBe(12)
+  expect(m1.component_digests).toHaveLength(4)
+  expect(m1.manifest_sha256).toHaveLength(64)
+  expect(m1.manifest_sha256).toBe(m2.manifest_sha256)
+  expect(m1.privacy_guarantees.personal_entries_narrative_read).toBe(false)
+  expect(m1.privacy_guarantees.personal_profile_alias_read).toBe(false)
+  const apiText = JSON.stringify(m1)
+  expect(apiText).not.toContain(aliasSentinel)
+  expect(apiText).not.toContain(narrativeSentinel)
+
+  // 4) Renderização em #analise?secao=pacote-arquivavel
+  await page.goto('/?hiae=1#analise?secao=pacote-arquivavel')
+  const section = page.locator('#pacote-arquivavel')
+  await expect(section).toBeVisible()
+  await expect(section.getByTestId('archival-kpi-domains')).toHaveText('13')
+  await expect(section.getByTestId('archival-kpi-tables')).toHaveText('12')
+  await expect(section.getByTestId('archival-kpi-components')).toHaveText('4')
+  await expect(section.getByTestId('archival-manifest-sha256')).toHaveText(m1.manifest_sha256)
+  await expect(section.getByTestId('archival-component-digests-table')).toContainText('consolidated_dossier_master')
+  await expect(section.getByTestId('archival-component-digests-table')).toContainText('hiac_atlas_coverage')
+
+  // 5) Download do pacote arquivável JSON + relatório imprimível offline HTML
+  const jsonDownloadPromise = page.waitForEvent('download')
+  await section.getByRole('button', { name: 'Exportar pacote arquivável (JSON + manifesto SHA-256)', exact: true }).click()
+  const jsonDownload = await jsonDownloadPromise
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-pacote-arquivavel-.*\.json$/)
+  const jsonStream = await jsonDownload.createReadStream()
+  let jsonRaw = ''
+  if (jsonStream) {
+    for await (const chunk of jsonStream) jsonRaw += chunk.toString('utf8')
+  }
+  const bundle = JSON.parse(jsonRaw)
+  expect(bundle.schema).toBe('hirs-ultra.analysis.archival-dossier-bundle/v1')
+  expect(bundle.manifest.manifest_sha256).toBe(m1.manifest_sha256)
+  expect(bundle.manifest.domains).toHaveLength(13)
+  expect(jsonRaw).not.toContain(aliasSentinel)
+  expect(jsonRaw).not.toContain(narrativeSentinel)
+
+  const htmlDownloadPromise = page.waitForEvent('download')
+  await section.getByRole('button', { name: 'Exportar relatório imprimível offline (HTML)', exact: true }).click()
+  const htmlDownload = await htmlDownloadPromise
+  expect(htmlDownload.suggestedFilename()).toMatch(/^hirs-relatorio-arquivavel-.*\.html$/)
+  const htmlStream = await htmlDownload.createReadStream()
+  let htmlRaw = ''
+  if (htmlStream) {
+    for await (const chunk of htmlStream) htmlRaw += chunk.toString('utf8')
+  }
+  expect(htmlRaw.startsWith('<!DOCTYPE html>')).toBe(true)
+  expect(htmlRaw).toContain(m1.manifest_sha256)
+  expect(htmlRaw).toContain('cobertura-atlas-dominios')
+  expect(htmlRaw.toLowerCase()).not.toContain('<script')
+  expect(htmlRaw.toLowerCase()).not.toContain('http://')
+  expect(htmlRaw.toLowerCase()).not.toContain('https://')
+  expect(htmlRaw).not.toContain(aliasSentinel)
+  expect(htmlRaw).not.toContain(narrativeSentinel)
+
+  // 6) Validação mobile 320px sob DejaVu Sans (sem overflow horizontal)
+  await page.setViewportSize({ width: 320, height: 640 })
+  const overflow = await page.evaluate(() => {
+    const prev = document.documentElement.style.fontFamily
+    const controls = Array.from(document.querySelectorAll<HTMLElement>('button, input, select, textarea'))
+    const prevControls = controls.map((el) => el.style.fontFamily)
+    document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
+    controls.forEach((el) => { el.style.fontFamily = '"DejaVu Sans", sans-serif' })
+    const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    document.documentElement.style.fontFamily = prev
+    controls.forEach((el, idx) => { el.style.fontFamily = prevControls[idx] })
+    return diff
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  // 7) Pós-revogação => 403 Forbidden
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect((await page.request.get('/api/personal/evidence/archival-dossier-manifest')).status()).toBe(403)
+  expect(errors).toEqual([])
+})

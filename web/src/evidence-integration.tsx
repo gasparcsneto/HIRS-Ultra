@@ -1802,3 +1802,128 @@ export type AtlasDomainCoverage = {
 export function fetchAtlasDomainCoverage(signal?: AbortSignal) {
   return api<AtlasDomainCoverage>('/personal/evidence/atlas-domain-coverage', { signal })
 }
+
+
+export type ArchivalComponentDigest = {
+  component_key: string
+  phase_code: string
+  sha256: string
+}
+
+export type ArchivalPrivacyGuarantees = {
+  personal_entries_narrative_read: boolean
+  personal_profile_alias_read: boolean
+  redacted_fields: string[]
+}
+
+export type ArchivalDossierManifest = {
+  version: string
+  schema: string
+  ontology_release: string
+  generated_at: string
+  total_domains: number
+  populated_domains: number
+  empty_domains: number
+  total_tables: number
+  master_sha256: string
+  component_digests: ArchivalComponentDigest[]
+  table_counts: ConsolidatedTableCount[]
+  integrity_hygiene: ConsolidatedIntegrityHygiene
+  domains: ConsolidatedDomainManifest[]
+  privacy_guarantees: ArchivalPrivacyGuarantees
+  manifest_sha256: string
+  abstention: string
+}
+
+export function fetchArchivalDossierManifest(signal?: AbortSignal) {
+  return api<ArchivalDossierManifest>('/personal/evidence/archival-dossier-manifest', { signal })
+}
+
+function escapeArchivalHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+export function buildPrintableArchivalHtml(manifest: ArchivalDossierManifest, exportedAt: string): string {
+  const esc = escapeArchivalHtml
+  const compRows = manifest.component_digests
+    .map(
+      (c) =>
+        `<tr><td><code>${esc(c.component_key)}</code></td><td>${esc(c.phase_code)}</td><td><code>${esc(c.sha256)}</code></td></tr>`,
+    )
+    .join('')
+  const domainRows = manifest.domains
+    .map(
+      (d) =>
+        `<tr><td>${esc(d.phase_code)}</td><td><code>${esc(d.domain_key)}</code><div class="sub">${esc(d.label)}</div></td><td>${esc(d.record_count)}</td><td>${esc(d.evidence_link_count)}</td><td><code>${esc(d.domain_sha256)}</code></td></tr>`,
+    )
+    .join('')
+  const tableRows = manifest.table_counts
+    .map((t) => `<tr><td><code>${esc(t.table_name)}</code></td><td>${esc(t.row_count)}</td></tr>`)
+    .join('')
+  const privacyOk =
+    !manifest.privacy_guarantees.personal_entries_narrative_read &&
+    !manifest.privacy_guarantees.personal_profile_alias_read
+
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>HIRS Ultra — Relatório Arquivável Descritivo Offline</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}',
+    'h1,h2{color:#0f172a;margin:0 0 8px 0;}',
+    'h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}',
+    'table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}',
+    'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}',
+    'th{background:#f8fafc;}',
+    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;word-break:break-all;}',
+    '.sub{color:#475569;font-size:0.8rem;}',
+    '.abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}',
+    '@media print{body{margin:12mm;} section{break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<header>',
+    '<h1>HIRS Ultra — Relatório Arquivável Descritivo Offline (HIAE)</h1>',
+    `<p class="sub">Exportado em ${esc(exportedAt)} | Ontologia ${esc(manifest.ontology_release)} | Esquema <code>${esc(manifest.schema)}</code> v${esc(manifest.version)}</p>`,
+    '</header>',
+    '<section>',
+    '<h2>Resumo do manifesto SHA-256</h2>',
+    '<table><tbody>',
+    `<tr><th>Manifesto SHA-256</th><td><code>${esc(manifest.manifest_sha256)}</code></td></tr>`,
+    `<tr><th>Master SHA-256</th><td><code>${esc(manifest.master_sha256)}</code></td></tr>`,
+    `<tr><th>Gerado pelo servidor em</th><td>${esc(manifest.generated_at)}</td></tr>`,
+    `<tr><th>Domínios no manifesto</th><td>${esc(manifest.total_domains)} (${esc(manifest.populated_domains)} populados / ${esc(manifest.empty_domains)} vazios)</td></tr>`,
+    `<tr><th>Tabelas SQLCipher</th><td>${esc(manifest.total_tables)}</td></tr>`,
+    `<tr><th>Salvaguardas de privacidade</th><td>${privacyOk ? 'Íntegras (personal_entries.narrative e personal_profile.alias nunca lidos)' : 'ATENÇÃO: revisão necessária'}</td></tr>`,
+    `<tr><th>Campos redigidos</th><td><code>${esc(manifest.privacy_guarantees.redacted_fields.join(', '))}</code></td></tr>`,
+    '</tbody></table>',
+    '</section>',
+    '<section>',
+    `<h2>Digests de componentes (${esc(manifest.component_digests.length)})</h2>`,
+    '<table><thead><tr><th>Componente</th><th>Fase</th><th>SHA-256</th></tr></thead>',
+    `<tbody>${compRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    `<h2>Domínios consolidados (${esc(manifest.domains.length)})</h2>`,
+    '<table><thead><tr><th>Fase</th><th>Domínio</th><th>Registros</th><th>Vínculos</th><th>SHA-256 do domínio</th></tr></thead>',
+    `<tbody>${domainRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    `<h2>Contagens das tabelas SQLCipher (${esc(manifest.table_counts.length)})</h2>`,
+    '<table><thead><tr><th>Tabela</th><th>Linhas</th></tr></thead>',
+    `<tbody>${tableRows}</tbody></table>`,
+    '</section>',
+    `<section class="abstention"><strong>Abstenção científica explícita:</strong> ${esc(manifest.abstention)}</section>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}
