@@ -285,6 +285,11 @@ export function ModularAssessment() {
         Abrir calibração multimétodo na Análise
       </a>
     </p>
+    <p className="analysis-shortcut">
+      <a className="text-link" href={analysisHref({ secao: 'planos-investigacao' })}>
+        Abrir auditoria de planos e sessões na Análise
+      </a>
+    </p>
     {prepare && draft?.focus === reportScope && draft.focus !== snapshot?.settings.focus &&
       <p className="notice">Foco selecionado a partir da biblioteca. Confira o nível e salve para atualizar o plano.</p>}
     {error && <p className="alert" role="alert">{error}</p>}

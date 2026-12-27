@@ -5468,6 +5468,66 @@ test('HISP: auditoria de planos de investigação, sessões guiadas e reaproveit
   await expect(plansCounter).toContainText('Exibindo 3 de 3')
   await expect(sessionsCounter).toContainText('Exibindo 3 de 3')
 
+  // Bloco 2: seletor alfabético de protocolo registrado, busca textual, reaproveitamento e restauração unificada
+  const protocolSelect = section.getByLabel('Protocolo registrado')
+  await expect(protocolSelect).toHaveAttribute('id', 'investigation-protocol-filter')
+  await expect(protocolSelect).toHaveValue('todos')
+  const protocolOptionLabels = await protocolSelect.locator('option').allTextContents()
+  const recordedProtocolLabels = protocolOptionLabels.slice(1)
+  expect(recordedProtocolLabels.length).toBeGreaterThanOrEqual(3)
+  expect(recordedProtocolLabels).toEqual([...recordedProtocolLabels].sort((a, b) => a.localeCompare(b, 'pt-BR')))
+  await protocolSelect.selectOption('sessao:observacao')
+  await expect(plansCounter).toContainText('Exibindo 1 de 3')
+  await expect(sessionsCounter).toContainText('Exibindo 1 de 3')
+  await expect(section).toContainText('Sessão Alfa Observação HISP E2E')
+  await expect(section).not.toContainText('Sessão Beta Avaliação HISP E2E')
+
+  const reuseSelect = section.getByLabel('Reaproveitamento contextual', { exact: true })
+  await expect(reuseSelect).toHaveAttribute('id', 'investigation-reuse-filter')
+  await reuseSelect.selectOption('com_reaproveitamento')
+  await expect(sessionsCounter).toContainText('Exibindo 0 de 3')
+  await expect(section).toContainText('Nenhuma sessão corresponde ao recorte selecionado.')
+  await reuseSelect.selectOption('sem_reaproveitamento')
+  await expect(sessionsCounter).toContainText('Exibindo 1 de 3')
+
+  const plansSearch = section.getByLabel('Buscar plano, protocolo ou contexto')
+  await expect(plansSearch).toHaveAttribute('id', 'investigation-plans-search')
+  await plansSearch.fill('beta avaliação')
+  await expect(plansCounter).toContainText('Exibindo 0 de 3')
+  await plansSearch.fill('OBSERVAÇÃO')
+  await expect(plansCounter).toContainText('Exibindo 1 de 3 plano(s) de investigação registrado(s) para a busca “OBSERVAÇÃO”.')
+  await expect(sessionsCounter).toContainText('Exibindo 1 de 3 sessão(ões) registrada(s) para a busca “OBSERVAÇÃO”.')
+
+  await section.getByRole('button', { name: 'Aguarda autorização' }).click()
+  await section.getByRole('button', { name: 'Restaurar recorte de planos e sessões' }).click()
+  await expect(protocolSelect).toHaveValue('todos')
+  await expect(reuseSelect).toHaveValue('todas')
+  await expect(plansSearch).toHaveValue('')
+  await expect(section.getByRole('button', { name: 'Aguarda autorização' })).toHaveAttribute('aria-pressed', 'false')
+  await expect(plansCounter).toContainText('Exibindo 3 de 3 plano(s) de investigação registrado(s).')
+  await expect(sessionsCounter).toContainText('Exibindo 3 de 3 sessão(ões) registrada(s).')
+  await expect(section.getByRole('button', { name: 'Restaurar recorte de planos e sessões' })).toBeDisabled()
+
+  await plansSearch.fill('termo sintético inexistente hisp')
+  await expect(plansCounter).toContainText('Exibindo 0 de 3')
+  await expect(sessionsCounter).toContainText('Exibindo 0 de 3')
+  await expect(section).toContainText('Nenhum plano de investigação corresponde ao recorte selecionado.')
+  await section.getByRole('button', { name: 'Restaurar recorte de planos e sessões' }).click()
+  await expect(plansSearch).toHaveValue('')
+  await expect(plansCounter).toContainText('Exibindo 3 de 3')
+
+  // Atalho contextual em #avaliacoes-modulares -> #analise?secao=planos-investigacao
+  await page.goto('/?hisp-modulares=1#avaliacoes-modulares')
+  await expect(page.getByRole('heading', { level: 1, name: 'Avaliações modulares' })).toBeVisible()
+  await expect(page.getByText('Carregando avaliações modulares…')).toBeHidden()
+  const plansShortcut = page.getByRole('link', { name: 'Abrir auditoria de planos e sessões na Análise' })
+  await expect(plansShortcut).toBeVisible()
+  await plansShortcut.click()
+  await expect(page).toHaveURL(/#analise\?secao=planos-investigacao$/)
+  await expect(section).toBeVisible()
+  await expect(section).toBeFocused()
+  await expect(plansCounter).toContainText('Exibindo 3 de 3')
+
   // Downloads JSON e CSV reproduzíveis
   const [jsonDownload] = await Promise.all([
     page.waitForEvent('download'),

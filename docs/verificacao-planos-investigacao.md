@@ -27,6 +27,17 @@ Este documento descreve o contrato técnico, as regras de abstenção científic
 
 - **Seção dedicada:** `#analise?secao=planos-investigacao` acessível pela barra de seções da página Análise, com rolagem suave e foco acessível em `#planos-investigacao`.
 - **Visualização e filtros descritivos:** gráfico SVG acessível por protocolo em ordem alfabética (concluídas vs. ativas/interrompidas), tabela agregada `by_protocol`, inventários factuais `plans` e `sessions`, filtros descritivos de autorização de plano e estado de sessão, contadores vivos (`data-testid="investigation-plans-count"` e `data-testid="investigation-sessions-count"`), botão de restauração (`Restaurar recorte de planos e sessões`), alvos de toque `>= 44px`, foco visível (`:focus-visible`) e ocultação dos controles em `@media print`.
+
+## Bloco 2 — recorte descritivo ampliado e atalho contextual
+
+- **Seletor alfabético de protocolo registrado:** `#investigation-protocol-filter` (rótulo `Protocolo registrado`, distinto de `Método`) lista os protocolos efetivamente registrados em ordem alfabética `pt-BR` (pelo rótulo, com desempate pelo identificador) e recorta simultaneamente o inventário de planos e o inventário de sessões guiadas.
+- **Busca textual descritiva:** `#investigation-plans-search` (rótulo acessível `Buscar plano, protocolo ou contexto`) compara, sem diferenciar maiúsculas e em `pt-BR`, títulos de planos, identificadores e rótulos de protocolo, origens (`plan_source` / `session_source`), escopos, estados, modo de temporalidade e contextos declarados nas duas tabelas. Os contadores vivos (`investigation-plans-count` e `investigation-sessions-count`) informam o termo buscado. A busca opera apenas sobre metadados estruturados já expostos pela auditoria; narrativas privadas continuam fora da resposta.
+- **Filtro de reaproveitamento contextual:** `#investigation-reuse-filter` (rótulo `Reaproveitamento contextual`; opções `todas`, `com_reaproveitamento`, `sem_reaproveitamento`) recorta o inventário de sessões guiadas e de pesquisa pelo indicador factual `contextual_reuse`, sem inferir efeito, ganho ou recomendação.
+- **Restauração unificada:** o botão `Restaurar recorte de planos e sessões` (nunca `Limpar filtros`) volta aos padrões a autorização do plano, o estado da sessão, o protocolo registrado, o reaproveitamento contextual e a busca textual; permanece desabilitado quando nenhum recorte está ativo.
+- **Atalho contextual em `#avaliacoes-modulares`:** link descritivo `Abrir auditoria de planos e sessões na Análise` em `web/src/assessment.tsx`, no mesmo estilo do atalho de calibração multimétodo, apontando para `analysisHref({ secao: 'planos-investigacao' })`.
+- **E2E sintético:** o teste HISP em `web/e2e/phase0.spec.ts` cobre o seletor de protocolo, a busca textual, o filtro de reaproveitamento, a restauração unificada e o atalho contextual até `#analise?secao=planos-investigacao`.
+- **Inalterado:** separação entre autorização e consentimento, abstenção explícita (`0` parada adaptativa, `0` recomendações clínicas, `0` escores, rankings ou diagnósticos) e não exposição de narrativas privadas.
+
 - **Exportação cliente-side:** pacotes reproduzíveis JSON (`hirs-ultra.analysis.investigation-plans-audit/v1`) e CSV (`hirs-auditoria-planos-investigacao-*.json` / `.csv`) com cabeçalhos de proveniência e política explícita de abstenção.
 
 ## Comandos de verificação sintética reproduzível

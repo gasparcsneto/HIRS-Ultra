@@ -32,6 +32,7 @@ const EXTERNAL_CURATION_PAGE_SIZE = 15
 
 type InvestigationPlanAuthFilter = 'todos' | 'autorizado_em_escopo_descritivo' | 'aguarda_autorizacao'
 type InvestigationSessionStatusFilter = 'todas' | 'ativa' | 'concluida' | 'interrompida'
+type InvestigationReuseFilter = 'todas' | 'com_reaproveitamento' | 'sem_reaproveitamento'
 
 const INVESTIGATION_PLANS_ABSTENTION_NOTE =
   'Auditoria estritamente descritiva: contabiliza planos de investigação, sessões guiadas e reaproveitamento contextual mantendo autorização e consentimento separados, com 0 regras de parada adaptativa, 0 estimativas de precisão/confiabilidade e 0 recomendações clínicas.'
@@ -488,6 +489,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [investigationPlansAudit, setInvestigationPlansAudit] = useState<InvestigationPlansAudit>()
   const [planAuthFilter, setPlanAuthFilter] = useState<InvestigationPlanAuthFilter>('todos')
   const [sessionStatusFilter, setSessionStatusFilter] = useState<InvestigationSessionStatusFilter>('todas')
+  const [investigationProtocolFilter, setInvestigationProtocolFilter] = useState<string>('todos')
+  const [investigationReuseFilter, setInvestigationReuseFilter] = useState<InvestigationReuseFilter>('todas')
+  const [investigationPlansQuery, setInvestigationPlansQuery] = useState<string>('')
   const [investigationPlansExportStatus, setInvestigationPlansExportStatus] = useState('')
   const [operationalGapCategoryFilter, setOperationalGapCategoryFilter] = useState<OperationalGapCategoryFilter>('todas')
   const [operationalMacroFilter, setOperationalMacroFilter] = useState<string>('todos')
@@ -4751,15 +4755,44 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
           })()}
 
           {investigationPlansAudit && (() => {
+            const normalizedInvestigationQuery = investigationPlansQuery.trim().toLocaleLowerCase('pt-BR')
+            const protocolLabelById = new Map<string, string>()
+            for (const row of investigationPlansAudit.by_protocol) protocolLabelById.set(row.protocol_id, row.protocol_label)
+            for (const plan of investigationPlansAudit.plans) if (!protocolLabelById.has(plan.protocol_id)) protocolLabelById.set(plan.protocol_id, plan.protocol_label)
+            for (const session of investigationPlansAudit.sessions) if (!protocolLabelById.has(session.protocol_id)) protocolLabelById.set(session.protocol_id, session.protocol_label)
+            const registeredInvestigationProtocols = Array.from(protocolLabelById.entries())
+              .map(([id, label]) => ({ id, label }))
+              .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR') || a.id.localeCompare(b.id, 'pt-BR'))
+            const matchesInvestigationQuery = (parts: Array<string | null | undefined>) =>
+              normalizedInvestigationQuery === '' ||
+              parts.filter((part): part is string => Boolean(part)).join(' ').toLocaleLowerCase('pt-BR').includes(normalizedInvestigationQuery)
             const filteredPlans = investigationPlansAudit.plans.filter((item) => {
               if (planAuthFilter !== 'todos' && item.authorization_state !== planAuthFilter) return false
+              if (investigationProtocolFilter !== 'todos' && item.protocol_id !== investigationProtocolFilter) return false
+              if (!matchesInvestigationQuery([item.title, item.protocol_id, item.protocol_label, item.plan_source, item.status, item.declared_context, item.temporality_mode])) return false
               return true
             })
             const filteredSessions = investigationPlansAudit.sessions.filter((item) => {
               if (sessionStatusFilter !== 'todas' && item.status !== sessionStatusFilter) return false
+              if (investigationProtocolFilter !== 'todos' && item.protocol_id !== investigationProtocolFilter) return false
+              if (investigationReuseFilter === 'com_reaproveitamento' && !item.contextual_reuse) return false
+              if (investigationReuseFilter === 'sem_reaproveitamento' && item.contextual_reuse) return false
+              if (!matchesInvestigationQuery([item.protocol_id, item.protocol_label, item.session_source, item.scope_id, item.status, item.declared_context])) return false
               return true
             })
-            const hasActivePlanFilters = planAuthFilter !== 'todos' || sessionStatusFilter !== 'todas'
+            const hasActivePlanFilters =
+              planAuthFilter !== 'todos' ||
+              sessionStatusFilter !== 'todas' ||
+              investigationProtocolFilter !== 'todos' ||
+              investigationReuseFilter !== 'todas' ||
+              investigationPlansQuery.trim() !== ''
+            const resetInvestigationFilters = () => {
+              setPlanAuthFilter('todos')
+              setSessionStatusFilter('todas')
+              setInvestigationProtocolFilter('todos')
+              setInvestigationReuseFilter('todas')
+              setInvestigationPlansQuery('')
+            }
             const protoRows = investigationPlansAudit.by_protocol
             const maxProtoSessions = Math.max(1, ...protoRows.map((row) => Math.max(row.sessions_count, row.plans_count)))
             const chartHeight = Math.max(120, protoRows.length * 40 + 48)
@@ -4968,14 +5001,59 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
                     </button>
                   </div>
 
+                  <div className="readiness-filter-group readiness-blocker-filter">
+                    <label htmlFor="investigation-protocol-filter" className="readiness-filter-label">
+                      Protocolo registrado
+                    </label>
+                    <select
+                      id="investigation-protocol-filter"
+                      className="readiness-filter-select"
+                      value={investigationProtocolFilter}
+                      onChange={(e) => setInvestigationProtocolFilter(e.target.value)}
+                    >
+                      <option value="todos">Todos os protocolos registrados</option>
+                      {registeredInvestigationProtocols.map((protocol) => (
+                        <option key={protocol.id} value={protocol.id}>{protocol.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="readiness-filter-group readiness-blocker-filter">
+                    <label htmlFor="investigation-reuse-filter" className="readiness-filter-label">
+                      Reaproveitamento contextual
+                    </label>
+                    <select
+                      id="investigation-reuse-filter"
+                      className="readiness-filter-select"
+                      value={investigationReuseFilter}
+                      onChange={(e) => setInvestigationReuseFilter(e.target.value as InvestigationReuseFilter)}
+                    >
+                      <option value="todas">Todas as sessões quanto ao reaproveitamento</option>
+                      <option value="com_reaproveitamento">Com reaproveitamento contextual</option>
+                      <option value="sem_reaproveitamento">Sem reaproveitamento contextual</option>
+                    </select>
+                  </div>
+
+                  <div className="readiness-filter-group readiness-blocker-filter">
+                    <label htmlFor="investigation-plans-search" className="readiness-filter-label">
+                      Buscar plano, protocolo ou contexto
+                    </label>
+                    <input
+                      id="investigation-plans-search"
+                      data-testid="investigation-plans-search"
+                      type="search"
+                      className="operational-filter-input"
+                      placeholder="Ex.: título do plano, protocolo, origem ou contexto declarado"
+                      value={investigationPlansQuery}
+                      onChange={(e) => setInvestigationPlansQuery(e.target.value)}
+                    />
+                  </div>
+
                   <button
                     type="button"
                     className="button secondary"
                     disabled={!hasActivePlanFilters}
-                    onClick={() => {
-                      setPlanAuthFilter('todos')
-                      setSessionStatusFilter('todas')
-                    }}
+                    onClick={resetInvestigationFilters}
                   >
                     Restaurar recorte de planos e sessões
                   </button>
@@ -4983,7 +5061,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <h3>Inventário factual de planos de investigação</h3>
                 <p className="muted small" role="status" aria-live="polite" data-testid="investigation-plans-count">
-                  Exibindo {filteredPlans.length} de {investigationPlansAudit.plans.length} plano(s) de investigação registrado(s).
+                  Exibindo {filteredPlans.length} de {investigationPlansAudit.plans.length} plano(s) de investigação registrado(s){normalizedInvestigationQuery !== '' ? ` para a busca “${investigationPlansQuery.trim()}”` : ''}.
                 </p>
                 {filteredPlans.length === 0 ? (
                   <p className="muted">Nenhum plano de investigação corresponde ao recorte selecionado.</p>
@@ -5031,7 +5109,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
                 <h3>Inventário factual de sessões guiadas e de pesquisa</h3>
                 <p className="muted small" role="status" aria-live="polite" data-testid="investigation-sessions-count">
-                  Exibindo {filteredSessions.length} de {investigationPlansAudit.sessions.length} sessão(ões) registrada(s).
+                  Exibindo {filteredSessions.length} de {investigationPlansAudit.sessions.length} sessão(ões) registrada(s){normalizedInvestigationQuery !== '' ? ` para a busca “${investigationPlansQuery.trim()}”` : ''}.
                 </p>
                 {filteredSessions.length === 0 ? (
                   <p className="muted">Nenhuma sessão corresponde ao recorte selecionado.</p>
