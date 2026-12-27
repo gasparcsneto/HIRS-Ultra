@@ -7376,8 +7376,8 @@ async fn evidence_consent_governance_audit_requires_consent_and_tracks_versions_
         StatusCode::FORBIDDEN
     );
 
-    let secret_alias = "SENTINELA_HICG_APELIDO_987654";
-    let secret_narrative = "SENTINELA_HICG_NARRATIVA_123456";
+    let sentinel_alias = "SENTINELA_HICG_APELIDO_987654";
+    let sentinel_narrative = "SENTINELA_HICG_NARRATIVA_123456";
 
     // 2) Activate personal consent and add an entry with secret narrative to verify zero PII leakage.
     assert_eq!(
@@ -7385,7 +7385,7 @@ async fn evidence_consent_governance_audit_requires_consent_and_tracks_versions_
             &router,
             Method::POST,
             "/api/personal/profile",
-            json!({"alias": secret_alias, "accepted": true, "consent_version": "1.0.0"}),
+            json!({"alias": sentinel_alias, "accepted": true, "consent_version": "1.0.0"}),
         )
         .await
         .0,
@@ -7400,7 +7400,7 @@ async fn evidence_consent_governance_audit_requires_consent_and_tracks_versions_
                 "id": "44444444-4444-4444-8444-444444444444",
                 "activity_id": "diario",
                 "activity_version": "1.0.0",
-                "narrative": secret_narrative
+                "narrative": sentinel_narrative
             }),
         )
         .await
@@ -7457,8 +7457,8 @@ async fn evidence_consent_governance_audit_requires_consent_and_tracks_versions_
     .await;
     assert_eq!(status1, StatusCode::OK);
     let raw1 = body1.to_string();
-    assert!(!raw1.contains(secret_alias));
-    assert!(!raw1.contains(secret_narrative));
+    assert!(!raw1.contains(sentinel_alias));
+    assert!(!raw1.contains(sentinel_narrative));
 
     // 4) Second consecutive GET => exact same deterministic governance_sha256.
     let (status2, body2) = local(
