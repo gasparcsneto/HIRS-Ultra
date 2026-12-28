@@ -2173,3 +2173,47 @@ dd { margin: 0; overflow-wrap: anywhere; }
     grid-template-columns: 1fr;
   }
 }
+
+/* HIAS — Auditoria descritiva de série multi-snapshot local (mobile 320px safe) */
+#serie-snapshots {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#serie-snapshots .table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.snapshot-series-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.snapshot-series-list {
+  margin: 10px 0 0 0;
+  padding-left: 18px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.snapshot-series-chart {
+  margin: 14px 0 0 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.snapshot-series-chart svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, buildPrintableArchivalHtml, buildPrintableSnapshotDiffHtml, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  analysisHref, atlasHref, auditLocalSnapshotSeries, buildPrintableArchivalHtml, buildPrintableSnapshotDiffHtml, buildPrintableSnapshotSeriesHtml, buildSnapshotSeriesSvg, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
   type ArchivalDossierManifest,
   type LocalSnapshotDiffReport,
+  type SnapshotSeriesAuditReport,
   type AtlasDomainCoverage, type AtlasNodeCoverageStatus, type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
@@ -658,6 +659,9 @@ function escapeCsvCell(value: string | number): string {
   return text
 }
 
+type HiasSeriesItem = { id: string; label: string; raw: unknown }
+const HIAS_CLI_COMMAND = 'python3 scripts/verify_consolidated_dossier.py --series snapshot-1.json snapshot-2.json snapshot-3.json --html-report series-report.html'
+
 function triggerDownload(filename: string, content: string, mimeType: string) {
   const blob = new Blob([content], { type: mimeType })
   const url = URL.createObjectURL(blob)
@@ -753,6 +757,14 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [hideDiffStatus, setHideDiffStatus] = useState('')
   const hideInputARef = useRef<HTMLInputElement | null>(null)
   const hideInputBRef = useRef<HTMLInputElement | null>(null)
+  const [hiasItems, setHiasItems] = useState<HiasSeriesItem[]>([])
+  const [hiasReport, setHiasReport] = useState<SnapshotSeriesAuditReport | null>(null)
+  const [hiasBusy, setHiasBusy] = useState(false)
+  const [hiasError, setHiasError] = useState('')
+  const [hiasStatus, setHiasStatus] = useState('')
+  const hiasItemsRef = useRef<HiasSeriesItem[]>([])
+  const hiasNextIdRef = useRef(1)
+  const hiasInputRef = useRef<HTMLInputElement | null>(null)
   const [archivalExportStatus, setArchivalExportStatus] = useState('')
   const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
   const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
@@ -918,6 +930,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       }
     } else if (targetSection === 'pacote-arquivavel' && archivalManifest) {
       const section = document.getElementById('pacote-arquivavel')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
+    } else if (targetSection === 'serie-snapshots' && (archivalManifest || consolidatedDossier)) {
+      const section = document.getElementById('serie-snapshots')
       if (section) {
         section.scrollIntoView({ behavior: 'smooth', block: 'start' })
         section.focus()
@@ -3254,6 +3273,103 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
+  const recomputeSeriesAudit = async (items: HiasSeriesItem[]) => {
+    if (items.length < 2) {
+      setHiasReport(null)
+      if (items.length === 1) setHiasStatus('1 snapshot na série local. Adicione ao menos mais um snapshot para auditar a série.')
+      return
+    }
+    setHiasBusy(true)
+    setHiasError('')
+    try {
+      const report = await auditLocalSnapshotSeries(items.map((item) => ({ label: item.label, raw: item.raw })))
+      setHiasReport(report)
+      setHiasStatus(
+        report.all_snapshots_valid
+          ? `Auditoria local da série concluída: ${report.snapshot_count} snapshots, ${report.valid_snapshot_count}/${report.snapshot_count} com integridade SHA-256 verificada, ${report.transition_count} transições.`
+          : `Auditoria concluída, mas ${report.invalid_snapshot_count} snapshot(s) da série apresentaram divergência de SHA-256 ou salvaguarda.`,
+      )
+    } catch (err) {
+      setHiasReport(null)
+      setHiasError(err instanceof Error ? err.message : 'Falha ao auditar a série de snapshots localmente.')
+    } finally {
+      setHiasBusy(false)
+    }
+  }
+
+  const handleHiasFilesSelected = async (files: FileList | null) => {
+    if (!files || files.length === 0) return
+    setHiasError('')
+    const added: HiasSeriesItem[] = []
+    const failures: string[] = []
+    for (const file of Array.from(files)) {
+      try {
+        const parsed: unknown = JSON.parse(await file.text())
+        added.push({ id: `hias-${hiasNextIdRef.current++}`, label: file.name, raw: parsed })
+      } catch (err) {
+        failures.push(`${file.name}: ${err instanceof Error ? err.message : 'JSON inválido'}`)
+      }
+    }
+    const next = [...hiasItemsRef.current, ...added]
+    hiasItemsRef.current = next
+    setHiasItems(next)
+    if (failures.length > 0) setHiasError(`Falha ao ler arquivo(s) da série — ${failures.join('; ')}`)
+    await recomputeSeriesAudit(next)
+  }
+
+  const addCurrentDossierToSeries = async () => {
+    const live = archivalManifest ?? consolidatedDossier
+    if (!live) return
+    const label = archivalManifest ? 'Manifesto arquivável atual (HIAE)' : 'Dossiê consolidado atual (HICP)'
+    const next = [...hiasItemsRef.current, { id: `hias-${hiasNextIdRef.current++}`, label, raw: live }]
+    hiasItemsRef.current = next
+    setHiasItems(next)
+    setHiasError('')
+    await recomputeSeriesAudit(next)
+  }
+
+  const clearSnapshotSeries = () => {
+    hiasItemsRef.current = []
+    setHiasItems([])
+    setHiasReport(null)
+    setHiasError('')
+    setHiasStatus('Série de snapshots limpa.')
+    if (hiasInputRef.current) hiasInputRef.current.value = ''
+  }
+
+  const exportSnapshotSeriesJson = () => {
+    if (!hiasReport) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-serie-snapshots-${stamp}.json`,
+      JSON.stringify({ ...hiasReport, exported_at: exportedAt }, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setHiasStatus('Auditoria de série exportada em JSON (hirs-ultra.analysis.snapshot-series-audit/v1).')
+  }
+
+  const exportSnapshotSeriesHtml = () => {
+    if (!hiasReport) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-serie-snapshots-${stamp}.html`,
+      buildPrintableSnapshotSeriesHtml(hiasReport, exportedAt),
+      'text/html;charset=utf-8',
+    )
+    setHiasStatus('Relatório de série imprimível offline exportado em HTML.')
+  }
+
+  const copySnapshotSeriesCliCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(HIAS_CLI_COMMAND)
+      setHiasStatus('Comando CLI de auditoria de série offline copiado.')
+    } catch {
+      setHiasStatus('Não foi possível acessar a área de transferência; copie o comando diretamente do bloco acima.')
+    }
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -3466,6 +3582,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {(archivalManifest || consolidatedDossier) && (
               <a className="section-jump-link" href="#analise?secao=comparador-snapshots" onClick={(e) => { e.preventDefault(); setTargetSection('comparador-snapshots'); const el = document.getElementById('comparador-snapshots'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Comparador de snapshots
+              </a>
+            )}
+            {(archivalManifest || consolidatedDossier) && (
+              <a className="section-jump-link" href="#analise?secao=serie-snapshots" onClick={(e) => { e.preventDefault(); setTargetSection('serie-snapshots'); const el = document.getElementById('serie-snapshots'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Série de snapshots
               </a>
             )}
           </nav>
@@ -9013,6 +9134,200 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               </p>
             </section>
           )}
+
+            {(archivalManifest || consolidatedDossier) && (
+            <section id="serie-snapshots" className="section-card" tabIndex={-1} aria-labelledby="snapshot-series-title">
+              <div className="section-head">
+                <div>
+                  <h2 id="snapshot-series-title">Auditoria descritiva de série multi-snapshot local (HIAS)</h2>
+                  <p className="muted small">
+                    Carregue dois ou mais arquivos JSON locais (dossiê consolidado HICP ou pacote/manifesto arquivável HIAE) e, opcionalmente, o dossiê atual. O navegador recalcula o SHA-256 de cada snapshot via WebCrypto, ordena a série cronologicamente por <code>snapshot_generated_at</code> e descreve as transições consecutivas e a variação líquida — sem enviar arquivos ao servidor e sem leitura de narrativas ou apelidos.
+                  </p>
+                </div>
+              </div>
+
+              <div className="snapshot-series-inputs">
+                <div className="card snapshot-comparator-input-card">
+                  <label htmlFor="snapshot-series-input"><strong>Carregar snapshots da série (JSON)</strong></label>
+                  <input
+                    ref={hiasInputRef}
+                    id="snapshot-series-input"
+                    type="file"
+                    multiple
+                    accept=".json,application/json"
+                    onChange={(e) => void handleHiasFilesSelected(e.target.files)}
+                  />
+                  <span className="muted small" data-testid="snapshot-series-loaded-count">
+                    {hiasItems.length === 0 ? 'Nenhum snapshot na série local.' : `${hiasItems.length} snapshot(s) na série local (ordem de inclusão).`}
+                  </span>
+                </div>
+              </div>
+
+              <div className="snapshot-comparator-actions" role="group" aria-label="Ações da série de snapshots">
+                <button
+                  type="button"
+                  className="button secondary"
+                  onClick={() => void addCurrentDossierToSeries()}
+                  disabled={hiasBusy}
+                >
+                  Adicionar dossiê atual à série
+                </button>
+                <button
+                  type="button"
+                  className="button secondary"
+                  onClick={clearSnapshotSeries}
+                >
+                  Limpar série de snapshots
+                </button>
+              </div>
+
+              {hiasError && <p className="alert" role="alert" data-testid="snapshot-series-error">{hiasError}</p>}
+              {hiasStatus && <p className="muted small" role="status" data-testid="snapshot-series-status">{hiasStatus}</p>}
+
+              {hiasItems.length > 0 && (
+                <ul className="snapshot-series-list" data-testid="snapshot-series-items">
+                  {hiasItems.map((item, idx) => (
+                    <li key={item.id}><code>#{idx + 1}</code> {item.label}</li>
+                  ))}
+                </ul>
+              )}
+
+              {hiasReport && (
+                <>
+                  <div className="snapshot-comparator-kpis snapshot-series-kpis">
+                    <div className="card">
+                      <div className="muted small">Snapshots na série</div>
+                      <strong data-testid="snapshot-series-kpi-count">{hiasReport.snapshot_count}</strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Integridade SHA-256</div>
+                      <strong data-testid="snapshot-series-kpi-integrity">{hiasReport.valid_snapshot_count}/{hiasReport.snapshot_count} válidos</strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Transições com mudança</div>
+                      <strong data-testid="snapshot-series-kpi-changed">{hiasReport.changed_transition_count}/{hiasReport.transition_count}</strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Variação líquida de linhas</div>
+                      <strong data-testid="snapshot-series-kpi-net">{hiasReport.net_total_row_delta > 0 ? `+${hiasReport.net_total_row_delta}` : hiasReport.net_total_row_delta}</strong>
+                    </div>
+                  </div>
+
+                  <div className="table-scroll">
+                    <h3>Snapshots ordenados cronologicamente ({hiasReport.snapshot_count})</h3>
+                    <table data-testid="snapshot-series-snapshots-table">
+                      <thead>
+                        <tr>
+                          <th>Posição</th>
+                          <th>Origem</th>
+                          <th>Gerado em</th>
+                          <th>Integridade</th>
+                          <th>Master SHA-256</th>
+                          <th>Linhas</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {hiasReport.snapshots.map((s) => (
+                          <tr key={`${s.position}-${s.input_index}`}>
+                            <td>S{s.position}</td>
+                            <td>{s.label}</td>
+                            <td>{s.generated_at ?? '—'}</td>
+                            <td>{s.self_integrity_valid ? 'Válido' : 'Inválido'}</td>
+                            <td><code className="archival-sha-code">{s.master_sha256.slice(0, 16)}…</code></td>
+                            <td>{s.total_table_rows}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <h3>Transições consecutivas ({hiasReport.transition_count})</h3>
+                    <table data-testid="snapshot-series-transitions-table">
+                      <thead>
+                        <tr>
+                          <th>Transição</th>
+                          <th>Master idêntico</th>
+                          <th>Domínios alterados</th>
+                          <th>Tabelas alteradas</th>
+                          <th>Δ linhas</th>
+                          <th>Tabelas com variação</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {hiasReport.transitions.map((t) => (
+                          <tr key={`${t.from_position}-${t.to_position}`}>
+                            <td>S{t.from_position} → S{t.to_position}</td>
+                            <td>{t.identical_master_sha256 ? 'Sim' : 'Não'}</td>
+                            <td>{t.changed_domain_count}</td>
+                            <td>{t.changed_table_count}</td>
+                            <td>{t.total_row_delta > 0 ? `+${t.total_row_delta}` : t.total_row_delta}</td>
+                            <td>{t.table_deltas.filter((tb) => tb.changed).map((tb) => `${tb.table_name} ${tb.row_delta > 0 ? '+' : ''}${tb.row_delta}`).join(', ') || '—'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <h3>Matriz de linhas das tabelas SQLCipher — S1 → S{hiasReport.net_span.to_position}</h3>
+                    <table data-testid="snapshot-series-matrix-table">
+                      <thead>
+                        <tr>
+                          <th>Tabela</th>
+                          <th>1º snapshot</th>
+                          <th>Último snapshot</th>
+                          <th>Δ líquido</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {hiasReport.net_span.table_deltas.map((t) => (
+                          <tr key={t.table_name}>
+                            <td><code>{t.table_name}</code></td>
+                            <td>{t.first_row_count ?? '—'}</td>
+                            <td>{t.last_row_count ?? '—'}</td>
+                            <td>{t.net_delta > 0 ? `+${t.net_delta}` : t.net_delta}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <figure className="snapshot-series-chart" data-testid="snapshot-series-chart">
+                    <figcaption className="muted small">Total descritivo de linhas SQLCipher por snapshot (S1 … S{hiasReport.snapshot_count})</figcaption>
+                    <div dangerouslySetInnerHTML={{ __html: buildSnapshotSeriesSvg(hiasReport.snapshots) }} />
+                  </figure>
+
+                  <p className="muted small" data-testid="snapshot-series-abstention">
+                    <strong>Abstenção científica explícita:</strong> {hiasReport.abstention}
+                  </p>
+
+                  <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Exportação da auditoria de série">
+                    <button type="button" className="button secondary" onClick={exportSnapshotSeriesJson}>
+                      Exportar auditoria de série (JSON)
+                    </button>
+                    <button type="button" className="button secondary" onClick={exportSnapshotSeriesHtml}>
+                      Exportar relatório de série imprimível (HTML)
+                    </button>
+                  </div>
+                </>
+              )}
+
+              <div className="card snapshot-comparator-cli">
+                <div className="muted small">Auditoria de série offline equivalente via CLI Python (zero dependências externas):</div>
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>{HIAS_CLI_COMMAND}</code></pre>
+                </div>
+                <button type="button" className="button secondary" onClick={() => void copySnapshotSeriesCliCommand()}>
+                  Copiar comando CLI de série offline
+                </button>
+              </div>
+
+              <p className="muted small">
+                <strong>Abstenção científica explícita:</strong> Esta seção realiza exclusivamente uma auditoria descritiva estrutural, de contagens e de hashes SHA-256 ao longo de uma série de snapshots locais. Variações observadas nunca implicam tendência, evolução clínica, melhora, piora, escore psicométrico ou diagnóstico.
+              </p>
+            </section>
+            )}
 
           <section className="section-card" aria-labelledby="analysis-summary-title">
             <h2 id="analysis-summary-title">Resumo descritivo</h2>

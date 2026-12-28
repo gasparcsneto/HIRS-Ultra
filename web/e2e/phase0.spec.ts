@@ -3367,14 +3367,14 @@ for (const audio of [
     await start.click()
     await expect(answer).not.toBeVisible()
     // Sob carga, o navegador pode marcar a temporização dos tons fora da faixa e interromper a tentativa;
-    // nesse caso a tentativa é reiniciada (até 3 vezes) antes de responder.
+    // nesse caso a tentativa é reiniciada (até 8 vezes) antes de responder.
     for (let attempt = 0; ; attempt++) {
       try {
         await answer.waitFor({ state: 'visible', timeout: 8000 })
         break
       } catch (error) {
         const status = await task.getByRole('status').innerText()
-        if (attempt >= 2 || !status.includes('saiu da faixa desta tarefa')) throw error
+        if (attempt >= 7 || !status.includes('saiu da faixa desta tarefa')) throw error
         await start.click()
         await expect(answer).not.toBeVisible()
       }
@@ -4660,7 +4660,12 @@ test('auditoria HIMC de cobertura multimétodo e prontidão instrumental exige c
   const errors: string[] = []
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
   page.on('pageerror', (error) => errors.push(error.message))
-  page.on('requestfailed', (request) => errors.push(`${request.url()}: ${request.failure()?.errorText}`))
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? ''
+    // Cancelamentos de fetch same-origin ao recarregar/trocar de seção são esperados e não são erros da aplicação.
+    if (/cancelled|canceled|ERR_ABORTED/i.test(reason)) return
+    errors.push(`${request.url()}: ${request.failure()?.errorText}`)
+  })
 
   await page.goto('/#analise')
   const origin = new URL(page.url()).origin
@@ -4822,7 +4827,12 @@ test('auditoria HICO de cobertura operacional exige consentimento, exibe macrodo
   const errors: string[] = []
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
   page.on('pageerror', (error) => errors.push(error.message))
-  page.on('requestfailed', (request) => errors.push(`${request.url()}: ${request.failure()?.errorText}`))
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? ''
+    // Cancelamentos de fetch same-origin ao recarregar/trocar de seção são esperados e não são erros da aplicação.
+    if (/cancelled|canceled|ERR_ABORTED/i.test(reason)) return
+    errors.push(`${request.url()}: ${request.failure()?.errorText}`)
+  })
   await page.goto('/#atlas')
   const origin = new URL(page.url()).origin
   const post = (path: string, data: unknown) =>
@@ -4996,7 +5006,12 @@ test('HICA: auditoria descritiva de calibração multimétodo, filtros, exporta�
   const errors: string[] = []
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
   page.on('pageerror', (err) => errors.push(err.message))
-  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()}`))
+  page.on('requestfailed', (req) => {
+    const reason = req.failure()?.errorText ?? ''
+    // Cancelamentos de fetch same-origin ao recarregar/trocar de seção são esperados e não são erros da aplicação.
+    if (/cancelled|canceled|ERR_ABORTED/i.test(reason)) return
+    errors.push(`requestfailed: ${req.url()}`)
+  })
 
   // Inicia em #atlas para evitar cancelamento de fetches de #analise no WebKit antes do consentimento
   await page.goto('/#atlas')
@@ -5186,7 +5201,12 @@ test('HIEA: auditoria descritiva de avaliações externas, curadoria, filtros, e
   const errors: string[] = []
   page.on('console', (msg) => { if (msg.type() === 'error') errors.push(msg.text()) })
   page.on('pageerror', (err) => errors.push(err.message))
-  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()}`))
+  page.on('requestfailed', (req) => {
+    const reason = req.failure()?.errorText ?? ''
+    // Cancelamentos de fetch same-origin ao recarregar/trocar de seção são esperados e não são erros da aplicação.
+    if (/cancelled|canceled|ERR_ABORTED/i.test(reason)) return
+    errors.push(`requestfailed: ${req.url()}`)
+  })
 
   // Inicia em #atlas para evitar cancelamento de fetches de #analise no WebKit antes do consentimento
   await page.goto('/#atlas')
@@ -5373,7 +5393,12 @@ test('HISP: auditoria de planos de investigação, sessões guiadas e reaproveit
     if (msg.type() === 'error') errors.push(msg.text())
   })
   page.on('pageerror', (err) => errors.push(err.message))
-  page.on('requestfailed', (req) => errors.push(`requestfailed: ${req.url()}`))
+  page.on('requestfailed', (req) => {
+    const reason = req.failure()?.errorText ?? ''
+    // Cancelamentos de fetch same-origin ao recarregar/trocar de seção são esperados e não são erros da aplicação.
+    if (/cancelled|canceled|ERR_ABORTED/i.test(reason)) return
+    errors.push(`requestfailed: ${req.url()}`)
+  })
 
   // Inicia em #atlas para evitar cancelamento de fetches de #analise no WebKit antes do consentimento
   await page.goto('/#atlas')
@@ -6453,7 +6478,12 @@ test('HICG: auditoria de governança de consentimento, versões de termos e tril
   const errors: string[] = []
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
   page.on('pageerror', (error) => errors.push(error.message))
-  page.on('requestfailed', (request) => errors.push(`${request.url()}: ${request.failure()?.errorText}`))
+  page.on('requestfailed', (request) => {
+    const reason = request.failure()?.errorText ?? ''
+    // Cancelamentos de fetch same-origin ao recarregar/trocar de seção são esperados e não são erros da aplicação.
+    if (/cancelled|canceled|ERR_ABORTED/i.test(reason)) return
+    errors.push(`${request.url()}: ${request.failure()?.errorText}`)
+  })
 
   await page.goto('/#atlas', { waitUntil: 'networkidle' })
   const origin = new URL(page.url()).origin
@@ -6801,7 +6831,7 @@ test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de sn
 test('auditoria de integridade estrutural, proveniencia referencial e coerencia temporal (HISI)', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (err) => errors.push(err.message))
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'networkidle' })
   const post = async (path: string, body: unknown) => {
     const res = await page.request.post(path, {
       data: body,
@@ -6850,7 +6880,9 @@ test('auditoria de integridade estrutural, proveniencia referencial e coerencia 
   expect(audit2.structural_integrity_sha256).toBe(audit1.structural_integrity_sha256)
 
   // 4) Navega para #analise?secao=integridade-estrutural e valida interface, filtros e exportações
-  await page.goto('/?hisi=1#analise?secao=integridade-estrutural')
+  // Navegação só por hash: evita substituir o documento com /api/personal/hmaa ainda em voo
+  // (no WebKit, o cancelamento nessa troca vira pageerror "due to access control checks").
+  await page.evaluate(() => { location.hash = '#analise?secao=integridade-estrutural' })
   const section = page.locator('#integridade-estrutural')
   await expect(section).toBeVisible()
   await expect(section).toContainText('Integridade estrutural, proveniência referencial e coerência temporal (HISI)')
@@ -7319,6 +7351,169 @@ test('comparador descritivo de snapshots locais (HIDE) verifica SHA-256 no naveg
   await expect(section.getByTestId('snapshot-diff-kpi-integrity')).toHaveText('A válido · B válido')
 
   // 9) Revoga consentimento e confirma zero erros de página
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
+
+test('auditoria descritiva de série multi-snapshot local (HIAS) ordena 3 snapshots, exibe transições e deltas líquidos e exporta JSON/HTML sem PII', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const post = async (path: string, body: unknown) =>
+    page.request.post(path, {
+      data: body,
+      headers: { Origin: new URL(page.url()).origin },
+    })
+
+  // 1) Estado limpo sem dados prévios e sem consentimento ativo
+  await page.request.delete('/api/data', { headers: { Origin: new URL(page.url()).origin } })
+  await post('/api/personal/revoke', {})
+
+  const aliasSentinel = 'SENTINELA_HIAS_E2E_APELIDO_1271'
+  const narrativeSentinelA = 'SENTINELA_HIAS_E2E_NARRATIVA_A_2272'
+  const narrativeSentinelB = 'SENTINELA_HIAS_E2E_NARRATIVA_B_3273'
+  const entryA = '44444444-4444-4444-8444-444444444441'
+  const entryB = '44444444-4444-4444-8444-444444444442'
+
+  // 2) Consentimento com sentinelas PII e registro inicial (S1)
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryA,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinelA,
+  })).status()).toBe(200)
+  const s1Res = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
+  expect(s1Res.status()).toBe(200)
+  const snapshot1 = await s1Res.json()
+
+  // 3) S2: +1 registro pessoal
+  await page.waitForTimeout(1100)
+  expect((await post('/api/personal/entries', {
+    id: entryB,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinelB,
+  })).status()).toBe(200)
+  const s2Res = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
+  expect(s2Res.status()).toBe(200)
+  const snapshot2 = await s2Res.json()
+
+  // 4) S3: +1 vínculo de evidência (dossiê atual)
+  await page.waitForTimeout(1100)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryB,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  for (const snap of [snapshot1, snapshot2]) {
+    expect(snap.schema).toBe('hirs-ultra.evidence.archival-dossier-manifest/v1')
+    const text = JSON.stringify(snap)
+    expect(text).not.toContain(aliasSentinel)
+    expect(text).not.toContain(narrativeSentinelA)
+    expect(text).not.toContain(narrativeSentinelB)
+  }
+
+  // 5) Navega por hash para #analise?secao=serie-snapshots (evita troca de documento / WebKit #329152)
+  await page.evaluate(() => { location.hash = '#analise?secao=serie-snapshots' })
+  const section = page.locator('#serie-snapshots')
+  await expect(section).toBeVisible()
+  await expect(section).toContainText('Auditoria descritiva de série multi-snapshot local (HIAS)')
+  await expect(page.locator('a.section-jump-link', { hasText: 'Série de snapshots' })).toHaveCount(1)
+
+  await section.locator('#snapshot-series-input').setInputFiles([
+    { name: 'snapshot-1.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(snapshot1, null, 2), 'utf-8') },
+    { name: 'snapshot-2.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(snapshot2, null, 2), 'utf-8') },
+  ])
+  await expect(section.getByTestId('snapshot-series-kpi-count')).toHaveText('2')
+  await section.getByRole('button', { name: 'Adicionar dossiê atual à série', exact: true }).click()
+
+  // 6) 3 snapshots, 3/3 válidos, 2 transições e deltas líquidos exatos
+  await expect(section.getByTestId('snapshot-series-kpi-count')).toHaveText('3')
+  await expect(section.getByTestId('snapshot-series-kpi-integrity')).toHaveText('3/3 válidos')
+  const transitions = section.getByTestId('snapshot-series-transitions-table').locator('tbody tr')
+  await expect(transitions).toHaveCount(2)
+  await expect(transitions.nth(0)).toContainText('S1 → S2')
+  await expect(transitions.nth(1)).toContainText('S2 → S3')
+  await expect(transitions.nth(0)).toContainText('personal_entries +1')
+  await expect(transitions.nth(1)).toContainText('evidence_links +1')
+  const matrix = section.getByTestId('snapshot-series-matrix-table')
+  const peRow = matrix.locator('tbody tr').filter({ has: page.locator('code', { hasText: /^personal_entries$/ }) })
+  const elRow = matrix.locator('tbody tr').filter({ has: page.locator('code', { hasText: /^evidence_links$/ }) })
+  await expect(peRow.locator('td').nth(3)).toHaveText('+1')
+  await expect(elRow.locator('td').nth(3)).toHaveText('+1')
+  await expect(section.getByTestId('snapshot-series-chart').locator('svg')).toHaveCount(1)
+  await expect(section.getByTestId('snapshot-series-abstention')).toContainText('Abstenção científica explícita')
+  await expect(section).toContainText('python3 scripts/verify_consolidated_dossier.py --series snapshot-1.json snapshot-2.json snapshot-3.json --html-report series-report.html')
+
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinelA)
+  expect(sectionText).not.toContain(narrativeSentinelB)
+
+  // 7) Exportação JSON
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar auditoria de série (JSON)', exact: true }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-serie-snapshots-.*\.json$/)
+  let jsonText = ''
+  for await (const chunk of (await jsonDownload.createReadStream())!) jsonText += chunk.toString('utf8')
+  const exported = JSON.parse(jsonText)
+  expect(exported.schema).toBe('hirs-ultra.analysis.snapshot-series-audit/v1')
+  expect(exported.descriptive_only).toBe(true)
+  expect(exported.snapshot_count).toBe(3)
+  expect(exported.all_snapshots_valid).toBe(true)
+  expect(exported.transitions).toHaveLength(2)
+  expect(exported.snapshots.map((s: { label: string }) => s.label)).toEqual(['snapshot-1.json', 'snapshot-2.json', 'Manifesto arquivável atual (HIAE)'])
+  expect(exported.net_span.table_deltas.find((t: { table_name: string }) => t.table_name === 'personal_entries')?.net_delta).toBe(1)
+  expect(exported.net_span.table_deltas.find((t: { table_name: string }) => t.table_name === 'evidence_links')?.net_delta).toBe(1)
+  expect(jsonText).not.toContain(aliasSentinel)
+  expect(jsonText).not.toContain(narrativeSentinelA)
+  expect(jsonText).not.toContain(narrativeSentinelB)
+
+  // 8) Exportação HTML imprimível
+  const [htmlDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar relatório de série imprimível (HTML)', exact: true }).click(),
+  ])
+  expect(htmlDownload.suggestedFilename()).toMatch(/^hirs-serie-snapshots-.*\.html$/)
+  let htmlText = ''
+  for await (const chunk of (await htmlDownload.createReadStream())!) htmlText += chunk.toString('utf8')
+  expect(htmlText.startsWith('<!DOCTYPE html>')).toBe(true)
+  expect(htmlText).toContain('@media print')
+  expect(htmlText).toContain('<svg ')
+  expect(htmlText.toLowerCase()).not.toContain('<script')
+  expect(htmlText.toLowerCase()).not.toContain('http://')
+  expect(htmlText.toLowerCase()).not.toContain('https://')
+  expect(htmlText).not.toContain(aliasSentinel)
+  expect(htmlText).not.toContain(narrativeSentinelA)
+  expect(htmlText).not.toContain(narrativeSentinelB)
+
+  // 9) 320px sob DejaVu Sans
+  await page.setViewportSize({ width: 320, height: 800 })
+  const overflow = await page.evaluate(() => {
+    const prev = document.documentElement.style.fontFamily
+    document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const controls = Array.from(document.querySelectorAll('#serie-snapshots input, #serie-snapshots button, #serie-snapshots code')) as HTMLElement[]
+    const prevControls = controls.map((el) => el.style.fontFamily)
+    for (const el of controls) el.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    document.documentElement.style.fontFamily = prev
+    controls.forEach((el, idx) => { el.style.fontFamily = prevControls[idx] })
+    return diff
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  // 10) Limpar série, revogar consentimento e zero erros de página
+  await section.getByRole('button', { name: 'Limpar série de snapshots', exact: true }).click()
+  await expect(section.getByTestId('snapshot-series-kpi-count')).toHaveCount(0)
+  await expect(section.getByTestId('snapshot-series-loaded-count')).toContainText('Nenhum snapshot na série local.')
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })

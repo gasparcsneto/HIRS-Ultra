@@ -2706,3 +2706,357 @@ export function buildPrintableSnapshotDiffHtml(
     '',
   ].join('\n')
 }
+
+
+// ---------------------------------------------------------------------------
+// HIAS — Auditoria descritiva de série multi-snapshot local (100% no navegador)
+// ---------------------------------------------------------------------------
+
+export const SNAPSHOT_SERIES_AUDIT_SCHEMA = 'hirs-ultra.analysis.snapshot-series-audit/v1'
+
+export const SNAPSHOT_SERIES_ABSTENTION =
+  'Auditoria estritamente descritiva de uma série temporal de snapshots locais exportados: registra apenas integridade SHA-256, ordem cronológica por snapshot_generated_at, contagens de linhas das tabelas SQLCipher e diferenças estruturais entre snapshots consecutivos e entre o primeiro e o último snapshot. Não lê nem expõe personal_entries.narrative ou personal_profile.alias. Mantém abstenção explícita de inferência longitudinal clínica ou psicométrica: variações de contagem, estrutura ou hash nunca representam tendência, melhora, piora, escore, índice, ranking ou diagnóstico.'
+
+export interface SnapshotSeriesInput {
+  label: string
+  raw: unknown
+}
+
+export interface SnapshotSeriesSnapshotEntry {
+  position: number
+  input_index: number
+  label: string
+  snapshot_schema: string
+  generated_at: string | null
+  master_sha256: string
+  claimed_master_sha256: string
+  manifest_sha256: string | null
+  self_integrity_valid: boolean
+  privacy_guards_intact: boolean
+  domain_count: number
+  table_count: number
+  total_table_rows: number
+}
+
+export interface SnapshotSeriesChangedDomain {
+  domain_key: string
+  phase_code: string
+  status: 'unchanged' | 'modified' | 'added' | 'removed'
+  record_count_delta: number
+  evidence_link_count_delta: number
+}
+
+export interface SnapshotSeriesTransition {
+  from_position: number
+  to_position: number
+  from_label: string
+  to_label: string
+  identical_master_sha256: boolean
+  both_self_integrity_valid: boolean
+  changed_domain_count: number
+  changed_table_count: number
+  total_row_delta: number
+  has_structural_change: boolean
+  changed_domains: SnapshotSeriesChangedDomain[]
+  table_deltas: {
+    table_name: string
+    row_count_from: number | null
+    row_count_to: number | null
+    row_delta: number
+    changed: boolean
+  }[]
+}
+
+export interface SnapshotSeriesNetTable {
+  table_name: string
+  first_row_count: number | null
+  last_row_count: number | null
+  net_delta: number
+  changed: boolean
+}
+
+export interface SnapshotSeriesAuditReport {
+  schema: string
+  descriptive_only: true
+  ordering: string
+  snapshot_count: number
+  valid_snapshot_count: number
+  invalid_snapshot_count: number
+  all_snapshots_valid: boolean
+  distinct_master_sha256_count: number
+  duplicate_transition_count: number
+  changed_transition_count: number
+  transition_count: number
+  net_total_row_delta: number
+  snapshots: SnapshotSeriesSnapshotEntry[]
+  transitions: SnapshotSeriesTransition[]
+  net_span: {
+    from_position: number
+    to_position: number
+    identical_master_sha256: boolean
+    changed_domain_count: number
+    changed_table_count: number
+    net_total_row_delta: number
+    changed_domains: (SnapshotSeriesChangedDomain & { record_count_first: number | null; record_count_last: number | null })[]
+    table_deltas: SnapshotSeriesNetTable[]
+  }
+  abstention: string
+}
+
+function seriesSortValue(generatedAt: string | null): { missing: number; time: number; text: string } {
+  if (!generatedAt) return { missing: 1, time: 0, text: '' }
+  const parsed = Date.parse(generatedAt)
+  if (Number.isNaN(parsed)) return { missing: 0, time: Number.POSITIVE_INFINITY, text: generatedAt }
+  return { missing: 0, time: parsed, text: '' }
+}
+
+export async function auditLocalSnapshotSeries(inputs: SnapshotSeriesInput[]): Promise<SnapshotSeriesAuditReport> {
+  if (inputs.length < 2) {
+    throw new Error('A auditoria de série requer ao menos 2 snapshots.')
+  }
+  const verified: { inputIndex: number; label: string; raw: unknown; ver: LocalSnapshotVerification }[] = []
+  for (let i = 0; i < inputs.length; i += 1) {
+    const ver = await verifyLocalSnapshotOffline(inputs[i].raw, `Snapshot #${i + 1} (${inputs[i].label})`)
+    verified.push({ inputIndex: i, label: inputs[i].label, raw: inputs[i].raw, ver })
+  }
+  verified.sort((a, b) => {
+    const ka = seriesSortValue(a.ver.snapshot_generated_at)
+    const kb = seriesSortValue(b.ver.snapshot_generated_at)
+    if (ka.missing !== kb.missing) return ka.missing - kb.missing
+    if (ka.time !== kb.time) return ka.time - kb.time
+    if (ka.text !== kb.text) return ka.text < kb.text ? -1 : 1
+    return a.inputIndex - b.inputIndex
+  })
+
+  const snapshots: SnapshotSeriesSnapshotEntry[] = verified.map((item, idx) => ({
+    position: idx + 1,
+    input_index: item.inputIndex,
+    label: item.label,
+    snapshot_schema: item.ver.snapshot_schema,
+    generated_at: item.ver.snapshot_generated_at,
+    master_sha256: item.ver.recomputed_master_sha256,
+    claimed_master_sha256: item.ver.claimed_master_sha256,
+    manifest_sha256: item.ver.recomputed_manifest_sha256,
+    self_integrity_valid: item.ver.self_integrity_valid,
+    privacy_guards_intact: item.ver.privacy_guards_intact,
+    domain_count: item.ver.domain_count,
+    table_count: item.ver.table_count,
+    total_table_rows: item.ver.table_counts.reduce((acc, tc) => acc + tc.row_count, 0),
+  }))
+
+  const transitions: SnapshotSeriesTransition[] = []
+  let duplicateTransitions = 0
+  let changedTransitions = 0
+  for (let i = 0; i < verified.length - 1; i += 1) {
+    const diff = await compareLocalSnapshotsOffline(verified[i].raw, verified[i + 1].raw)
+    const identical = verified[i].ver.recomputed_master_sha256 === verified[i + 1].ver.recomputed_master_sha256
+    if (identical) duplicateTransitions += 1
+    const changedDomains = diff.domain_diffs
+      .filter((d) => d.status !== 'unchanged')
+      .map((d) => ({
+        domain_key: d.domain_key,
+        phase_code: d.phase_code,
+        status: d.status,
+        record_count_delta: d.record_count_delta,
+        evidence_link_count_delta: d.evidence_link_count_delta,
+      }))
+    const tableDeltas = diff.table_diffs.map((t) => ({
+      table_name: t.table_name,
+      row_count_from: t.row_count_a,
+      row_count_to: t.row_count_b,
+      row_delta: t.row_delta,
+      changed: t.changed,
+    }))
+    const changedTables = tableDeltas.filter((t) => t.changed).length
+    const hasChange = !identical || changedDomains.length > 0 || changedTables > 0
+    if (hasChange) changedTransitions += 1
+    transitions.push({
+      from_position: i + 1,
+      to_position: i + 2,
+      from_label: `S${i + 1}`,
+      to_label: `S${i + 2}`,
+      identical_master_sha256: identical,
+      both_self_integrity_valid: diff.both_self_integrity_valid,
+      changed_domain_count: changedDomains.length,
+      changed_table_count: changedTables,
+      total_row_delta: tableDeltas.reduce((acc, t) => acc + t.row_delta, 0),
+      has_structural_change: hasChange,
+      changed_domains: changedDomains,
+      table_deltas: tableDeltas,
+    })
+  }
+
+  const netDiff = await compareLocalSnapshotsOffline(verified[0].raw, verified[verified.length - 1].raw)
+  const netChangedDomains = netDiff.domain_diffs
+    .filter((d) => d.status !== 'unchanged')
+    .map((d) => ({
+      domain_key: d.domain_key,
+      phase_code: d.phase_code,
+      status: d.status,
+      record_count_delta: d.record_count_delta,
+      evidence_link_count_delta: d.evidence_link_count_delta,
+      record_count_first: d.record_count_a,
+      record_count_last: d.record_count_b,
+    }))
+  const netTables: SnapshotSeriesNetTable[] = netDiff.table_diffs.map((t) => ({
+    table_name: t.table_name,
+    first_row_count: t.row_count_a,
+    last_row_count: t.row_count_b,
+    net_delta: t.row_delta,
+    changed: t.changed,
+  }))
+  const netTotal = netTables.reduce((acc, t) => acc + t.net_delta, 0)
+  const validCount = snapshots.filter((s) => s.self_integrity_valid).length
+
+  return {
+    schema: SNAPSHOT_SERIES_AUDIT_SCHEMA,
+    descriptive_only: true,
+    ordering: 'snapshot_generated_at asc, input_index asc',
+    snapshot_count: snapshots.length,
+    valid_snapshot_count: validCount,
+    invalid_snapshot_count: snapshots.length - validCount,
+    all_snapshots_valid: validCount === snapshots.length,
+    distinct_master_sha256_count: new Set(snapshots.map((s) => s.master_sha256)).size,
+    duplicate_transition_count: duplicateTransitions,
+    changed_transition_count: changedTransitions,
+    transition_count: transitions.length,
+    net_total_row_delta: netTotal,
+    snapshots,
+    transitions,
+    net_span: {
+      from_position: 1,
+      to_position: snapshots.length,
+      identical_master_sha256: snapshots[0].master_sha256 === snapshots[snapshots.length - 1].master_sha256,
+      changed_domain_count: netChangedDomains.length,
+      changed_table_count: netTables.filter((t) => t.changed).length,
+      net_total_row_delta: netTotal,
+      changed_domains: netChangedDomains,
+      table_deltas: netTables,
+    },
+    abstention: SNAPSHOT_SERIES_ABSTENTION,
+  }
+}
+
+function fmtSeriesDelta(value: number): string {
+  return value > 0 ? `+${value}` : String(value)
+}
+
+export function buildSnapshotSeriesSvg(snapshots: SnapshotSeriesSnapshotEntry[]): string {
+  const esc = escapeArchivalHtml
+  const count = Math.max(snapshots.length, 1)
+  const barW = 48
+  const gap = 28
+  const left = 44
+  const top = 16
+  const chartH = 140
+  const width = left + count * (barW + gap) + 12
+  const height = top + chartH + 40
+  const maxRows = Math.max(...snapshots.map((s) => s.total_table_rows), 1)
+  const parts: string[] = [
+    `<svg role="img" aria-label="Total descritivo de linhas SQLCipher por snapshot" viewBox="0 0 ${width} ${height}" width="100%" style="max-width:${width}px;height:auto;">`,
+    `<line x1="${left}" y1="${top + chartH}" x2="${width - 8}" y2="${top + chartH}" stroke="#64748b" stroke-width="1"/>`,
+  ]
+  snapshots.forEach((s, idx) => {
+    const h = Math.round((chartH * s.total_table_rows) / maxRows)
+    const x = left + idx * (barW + gap) + gap / 2
+    const y = top + chartH - h
+    const fill = s.self_integrity_valid ? '#2563eb' : '#b91c1c'
+    parts.push(`<rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${fill}"/>`)
+    parts.push(`<text x="${x + barW / 2}" y="${y - 4}" text-anchor="middle" font-size="11" fill="#0f172a">${esc(s.total_table_rows)}</text>`)
+    parts.push(`<text x="${x + barW / 2}" y="${top + chartH + 16}" text-anchor="middle" font-size="11" fill="#0f172a">S${esc(s.position)}</text>`)
+    parts.push(`<text x="${x + barW / 2}" y="${top + chartH + 30}" text-anchor="middle" font-size="9" fill="#475569">${esc(s.generated_at ?? '—')}</text>`)
+  })
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+export function buildPrintableSnapshotSeriesHtml(report: SnapshotSeriesAuditReport, exportedAt: string): string {
+  const esc = escapeArchivalHtml
+  const statusLabel = report.all_snapshots_valid
+    ? 'TODOS OS SNAPSHOTS DA SÉRIE ÍNTEGROS (SHA-256 VERIFICADO)'
+    : 'ATENÇÃO: INTEGRIDADE COMPROMETIDA EM PELO MENOS UM SNAPSHOT DA SÉRIE'
+  const snapRows = report.snapshots
+    .map(
+      (s) =>
+        `<tr><td>S${esc(s.position)}</td><td><code>${esc(s.label)}</code></td><td><code>${esc(s.snapshot_schema)}</code></td><td>${esc(s.generated_at ?? '—')}</td><td>${s.self_integrity_valid ? 'VÁLIDO' : 'INVÁLIDO'}</td><td><code>${esc(s.master_sha256)}</code></td><td><code>${esc(s.manifest_sha256 ?? '—')}</code></td><td>${esc(s.domain_count)}</td><td>${esc(s.total_table_rows)}</td></tr>`,
+    )
+    .join('')
+  const transRows = report.transitions
+    .map(
+      (t) =>
+        `<tr><td>S${esc(t.from_position)} → S${esc(t.to_position)}</td><td>${t.identical_master_sha256 ? 'Sim' : 'Não'}</td><td>${esc(t.changed_domain_count)}</td><td>${esc(t.changed_table_count)}</td><td>${esc(fmtSeriesDelta(t.total_row_delta))}</td><td>${esc(t.changed_domains.map((d) => `${d.phase_code}:${d.domain_key} (${d.status})`).join(', ') || '—')}</td><td>${esc(t.table_deltas.filter((tb) => tb.changed).map((tb) => `${tb.table_name} ${fmtSeriesDelta(tb.row_delta)}`).join(', ') || '—')}</td></tr>`,
+    )
+    .join('')
+  const netRows = report.net_span.table_deltas
+    .map(
+      (t) =>
+        `<tr><td><code>${esc(t.table_name)}</code></td><td>${esc(t.first_row_count ?? '—')}</td><td>${esc(t.last_row_count ?? '—')}</td><td>${esc(fmtSeriesDelta(t.net_delta))}</td></tr>`,
+    )
+    .join('')
+  const netDomains = esc(
+    report.net_span.changed_domains.map((d) => `${d.phase_code}:${d.domain_key} (${d.status})`).join(', ') || '—',
+  )
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>HIRS Ultra — Auditoria Descritiva de Série Multi-Snapshot (Offline)</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}',
+    'h1,h2{color:#0f172a;margin:0 0 8px 0;}',
+    'h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}',
+    '.badge{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600;font-size:0.9rem;}',
+    '.badge.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;}',
+    '.badge.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}',
+    '.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0;}',
+    '.kpi{border:1px solid #cbd5e1;padding:10px;border-radius:6px;background:#f8fafc;}',
+    '.kpi strong{display:block;font-size:1.15rem;margin-top:4px;}',
+    'table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}',
+    'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}',
+    'th{background:#f8fafc;}',
+    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}',
+    '.chart{margin-top:8px;overflow-x:auto;}',
+    '.abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}',
+    '@media print{body{margin:12mm;} section{break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<header>',
+    '<h1>HIRS Ultra — Auditoria Descritiva de Série Multi-Snapshot Local (HIAS)</h1>',
+    `<p class="sub">Exportado em ${esc(exportedAt)}</p>`,
+    `<p><span class="badge ${report.all_snapshots_valid ? 'ok' : 'bad'}">${esc(statusLabel)}</span></p>`,
+    '</header>',
+    '<section class="kpis">',
+    `<div class="kpi"><span>Snapshots na série</span><strong>${esc(report.snapshot_count)}</strong></div>`,
+    `<div class="kpi"><span>Integridade SHA-256</span><strong>${esc(report.valid_snapshot_count)}/${esc(report.snapshot_count)} válidos</strong></div>`,
+    `<div class="kpi"><span>Transições com mudança</span><strong>${esc(report.changed_transition_count)}/${esc(report.transition_count)}</strong></div>`,
+    `<div class="kpi"><span>Variação líquida de linhas</span><strong>${esc(fmtSeriesDelta(report.net_total_row_delta))}</strong></div>`,
+    '</section>',
+    '<section>',
+    `<h2>Snapshots ordenados cronologicamente (${esc(report.snapshot_count)})</h2>`,
+    '<table><thead><tr><th>Posição</th><th>Origem</th><th>Esquema</th><th>Gerado em</th><th>Integridade</th><th>Master SHA-256</th><th>Manifesto SHA-256</th><th>Domínios</th><th>Linhas</th></tr></thead>',
+    `<tbody>${snapRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    '<h2>Total descritivo de linhas SQLCipher por snapshot</h2>',
+    `<div class="chart">${buildSnapshotSeriesSvg(report.snapshots)}</div>`,
+    '</section>',
+    '<section>',
+    `<h2>Transições consecutivas (${esc(report.transition_count)})</h2>`,
+    '<table><thead><tr><th>Transição</th><th>Master idêntico</th><th>Domínios alterados</th><th>Tabelas alteradas</th><th>Δ linhas</th><th>Domínios</th><th>Tabelas</th></tr></thead>',
+    `<tbody>${transRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    `<h2>Variação líquida S1 → S${esc(report.net_span.to_position)} por tabela SQLCipher</h2>`,
+    `<p>Domínios alterados no intervalo: ${netDomains}</p>`,
+    '<table><thead><tr><th>Tabela</th><th>1º snapshot</th><th>Último snapshot</th><th>Δ líquido</th></tr></thead>',
+    `<tbody>${netRows}</tbody></table>`,
+    '</section>',
+    `<section class="abstention"><strong>Abstenção científica explícita:</strong> ${esc(report.abstention)}</section>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}

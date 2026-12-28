@@ -10,9 +10,10 @@ Uso:
   python3 scripts/verify_consolidated_dossier.py dossie.json --json
   python3 scripts/verify_consolidated_dossier.py snapshot_a.json --diff snapshot_b.json
   python3 scripts/verify_consolidated_dossier.py snapshot_a.json --diff snapshot_b.json --json
+  python3 scripts/verify_consolidated_dossier.py --series s1.json s2.json [s3.json ...] [--json] [--html-report serie.html]
 
 Códigos de saída:
-  0 — integridade criptográfica e salvaguardas de privacidade válidas (em --diff, ambos válidos)
+  0 — integridade criptográfica e salvaguardas de privacidade válidas (em --diff, ambos válidos; em --series, todos válidos)
   1 — divergência de hash SHA-256, duplicidade estrutural ou violação de salvaguarda de privacidade
   2 — erro de uso, arquivo inexistente, JSON malformado ou esquema inválido
 """
@@ -1210,6 +1211,378 @@ def render_diff_html_report(result: dict[str, Any], label_a: str, label_b: str) 
     )
 
 
+SERIES_AUDIT_SCHEMA = "hirs-ultra.analysis.snapshot-series-audit/v1"
+
+SERIES_ABSTENTION_TEXT = (
+    "Auditoria estritamente descritiva de uma série temporal de snapshots locais exportados: "
+    "registra apenas integridade SHA-256, ordem cronológica por snapshot_generated_at, contagens "
+    "de linhas das tabelas SQLCipher e diferenças estruturais entre snapshots consecutivos e entre "
+    "o primeiro e o último snapshot. Não lê nem expõe personal_entries.narrative ou "
+    "personal_profile.alias. Mantém abstenção explícita de inferência longitudinal clínica ou "
+    "psicométrica: variações de contagem, estrutura ou hash nunca representam tendência, melhora, "
+    "piora, escore, índice, ranking ou diagnóstico."
+)
+
+
+def _series_sort_key(generated_at: str | None, input_index: int) -> tuple[int, float, str, int]:
+    """Ordena por snapshot_generated_at (cronológico) com o índice original de entrada como desempate."""
+    if generated_at:
+        text = generated_at.strip()
+        try:
+            from datetime import datetime, timezone
+
+            parsed = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return (0, parsed.timestamp(), "", input_index)
+        except ValueError:
+            return (0, float("inf"), text, input_index)
+    return (1, 0.0, "", input_index)
+
+
+def audit_snapshot_series(entries: list[tuple[str, Any]]) -> dict[str, Any]:
+    """Verifica cada snapshot da série de forma independente e monta a auditoria descritiva ordenada."""
+    if len(entries) < 2:
+        raise SnapshotValidationError(
+            "A auditoria de série (--series) requer ao menos 2 caminhos de snapshots JSON."
+        )
+
+    verified: list[dict[str, Any]] = []
+    for input_index, (label, raw) in enumerate(entries):
+        ver = verify_snapshot(raw)
+        verified.append({"input_index": input_index, "label": label, "raw": raw, "ver": ver})
+
+    verified.sort(
+        key=lambda item: _series_sort_key(item["ver"]["snapshot_generated_at"], item["input_index"])
+    )
+
+    snapshots: list[dict[str, Any]] = []
+    for position, item in enumerate(verified, start=1):
+        ver = item["ver"]
+        snapshots.append(
+            {
+                "position": position,
+                "input_index": item["input_index"],
+                "label": item["label"],
+                "snapshot_schema": ver["snapshot_schema"],
+                "generated_at": ver["snapshot_generated_at"],
+                "master_sha256": ver["recomputed_master_sha256"],
+                "claimed_master_sha256": ver["claimed_master_sha256"],
+                "manifest_sha256": ver.get("recomputed_manifest_sha256"),
+                "self_integrity_valid": ver["self_integrity_valid"],
+                "privacy_guards_intact": ver["privacy_guards_intact"],
+                "domain_count": ver["domain_count"],
+                "table_count": ver["table_count"],
+                "total_table_rows": sum(int(tc["row_count"]) for tc in ver["table_counts"]),
+            }
+        )
+
+    transitions: list[dict[str, Any]] = []
+    duplicate_transition_count = 0
+    changed_transition_count = 0
+    for idx in range(len(verified) - 1):
+        left = verified[idx]
+        right = verified[idx + 1]
+        diff = compare_snapshots(left["raw"], right["raw"])
+        identical = (
+            left["ver"]["recomputed_master_sha256"] == right["ver"]["recomputed_master_sha256"]
+        )
+        if identical:
+            duplicate_transition_count += 1
+        changed_domains = [
+            {
+                "domain_key": d["domain_key"],
+                "phase_code": d["phase_code"],
+                "status": d["status"],
+                "record_count_delta": d["record_count_delta"],
+                "evidence_link_count_delta": d["evidence_link_count_delta"],
+            }
+            for d in diff["domain_diffs"]
+            if d["status"] != "unchanged"
+        ]
+        table_deltas = [
+            {
+                "table_name": t["table_name"],
+                "row_count_from": t["row_count_a"],
+                "row_count_to": t["row_count_b"],
+                "row_delta": t["row_delta"],
+                "changed": t["changed"],
+            }
+            for t in diff["table_diffs"]
+        ]
+        changed_table_count = sum(1 for t in table_deltas if t["changed"])
+        total_row_delta = sum(int(t["row_delta"]) for t in table_deltas)
+        has_change = (not identical) or len(changed_domains) > 0 or changed_table_count > 0
+        if has_change:
+            changed_transition_count += 1
+        transitions.append(
+            {
+                "from_position": idx + 1,
+                "to_position": idx + 2,
+                "from_label": f"S{idx + 1}",
+                "to_label": f"S{idx + 2}",
+                "identical_master_sha256": identical,
+                "both_self_integrity_valid": diff["both_self_integrity_valid"],
+                "changed_domain_count": len(changed_domains),
+                "changed_table_count": changed_table_count,
+                "total_row_delta": total_row_delta,
+                "has_structural_change": has_change,
+                "changed_domains": changed_domains,
+                "table_deltas": table_deltas,
+            }
+        )
+
+    net_diff = compare_snapshots(verified[0]["raw"], verified[-1]["raw"])
+    net_changed_domains = [
+        {
+            "domain_key": d["domain_key"],
+            "phase_code": d["phase_code"],
+            "status": d["status"],
+            "record_count_first": d["record_count_a"],
+            "record_count_last": d["record_count_b"],
+            "record_count_delta": d["record_count_delta"],
+            "evidence_link_count_delta": d["evidence_link_count_delta"],
+        }
+        for d in net_diff["domain_diffs"]
+        if d["status"] != "unchanged"
+    ]
+    net_tables = [
+        {
+            "table_name": t["table_name"],
+            "first_row_count": t["row_count_a"],
+            "last_row_count": t["row_count_b"],
+            "net_delta": t["row_delta"],
+            "changed": t["changed"],
+        }
+        for t in net_diff["table_diffs"]
+    ]
+
+    valid_count = sum(1 for s in snapshots if s["self_integrity_valid"])
+    return {
+        "schema": SERIES_AUDIT_SCHEMA,
+        "descriptive_only": True,
+        "ordering": "snapshot_generated_at asc, input_index asc",
+        "snapshot_count": len(snapshots),
+        "valid_snapshot_count": valid_count,
+        "invalid_snapshot_count": len(snapshots) - valid_count,
+        "all_snapshots_valid": valid_count == len(snapshots),
+        "distinct_master_sha256_count": len({s["master_sha256"] for s in snapshots}),
+        "duplicate_transition_count": duplicate_transition_count,
+        "changed_transition_count": changed_transition_count,
+        "transition_count": len(transitions),
+        "net_total_row_delta": sum(int(t["net_delta"]) for t in net_tables),
+        "snapshots": snapshots,
+        "transitions": transitions,
+        "net_span": {
+            "from_position": 1,
+            "to_position": len(snapshots),
+            "identical_master_sha256": (
+                snapshots[0]["master_sha256"] == snapshots[-1]["master_sha256"]
+            ),
+            "changed_domain_count": len(net_changed_domains),
+            "changed_table_count": sum(1 for t in net_tables if t["changed"]),
+            "net_total_row_delta": sum(int(t["net_delta"]) for t in net_tables),
+            "changed_domains": net_changed_domains,
+            "table_deltas": net_tables,
+        },
+        "abstention": SERIES_ABSTENTION_TEXT,
+    }
+
+
+def _format_human_series(result: dict[str, Any]) -> str:
+    lines = [
+        "HIRS Ultra — Auditoria Descritiva de Série Multi-Snapshot Local (HIAS)",
+        (
+            f"Snapshots: {result['snapshot_count']} | válidos: {result['valid_snapshot_count']} | "
+            f"inválidos: {result['invalid_snapshot_count']} | "
+            f"SHA-256 mestre distintos: {result['distinct_master_sha256_count']} | "
+            f"transições com hash idêntico: {result['duplicate_transition_count']}"
+        ),
+        "Série ordenada cronologicamente (snapshot_generated_at; índice de entrada como desempate):",
+    ]
+    for s in result["snapshots"]:
+        lines.append(
+            f"  S{s['position']} [{s['label']}] {s['generated_at'] or '—'} "
+            f"{'VÁLIDO' if s['self_integrity_valid'] else 'INVÁLIDO'} "
+            f"master={s['master_sha256'][:16]}… linhas={s['total_table_rows']}"
+        )
+    lines.append("Transições consecutivas:")
+    for t in result["transitions"]:
+        lines.append(
+            f"  S{t['from_position']} → S{t['to_position']}: "
+            f"{'hash mestre idêntico' if t['identical_master_sha256'] else 'hash mestre diferente'}; "
+            f"{t['changed_domain_count']} domínios alterados; {t['changed_table_count']} tabelas alteradas; "
+            f"Δ linhas {_fmt_delta(t['total_row_delta'])}"
+        )
+    net = result["net_span"]
+    lines.append(
+        f"Variação líquida S1 → S{net['to_position']}: {net['changed_domain_count']} domínios alterados, "
+        f"{net['changed_table_count']} tabelas alteradas, Δ linhas {_fmt_delta(net['net_total_row_delta'])}"
+    )
+    for t in net["table_deltas"]:
+        if t["changed"]:
+            lines.append(
+                f"  - {t['table_name']}: {t['first_row_count']} → {t['last_row_count']} ({_fmt_delta(t['net_delta'])})"
+            )
+    lines.append(f"Nota de abstenção: {result['abstention']}")
+    return "\n".join(lines)
+
+
+def _render_series_svg(snapshots: list[dict[str, Any]]) -> str:
+    """Gráfico de barras SVG inline (descritivo) do total de linhas SQLCipher por snapshot."""
+    esc = lambda s: html.escape(str(s), quote=True)
+    count = max(len(snapshots), 1)
+    bar_w = 48
+    gap = 28
+    left = 44
+    top = 16
+    chart_h = 140
+    width = left + count * (bar_w + gap) + 12
+    height = top + chart_h + 40
+    max_rows = max([int(s["total_table_rows"]) for s in snapshots] + [1])
+    parts = [
+        f'<svg role="img" aria-label="Total descritivo de linhas SQLCipher por snapshot" '
+        f'viewBox="0 0 {width} {height}" width="100%" style="max-width:{width}px;height:auto;">',
+        f'<line x1="{left}" y1="{top + chart_h}" x2="{width - 8}" y2="{top + chart_h}" stroke="#64748b" stroke-width="1"/>',
+    ]
+    for idx, s in enumerate(snapshots):
+        rows = int(s["total_table_rows"])
+        h = int(round(chart_h * rows / max_rows)) if max_rows else 0
+        x = left + idx * (bar_w + gap) + gap // 2
+        y = top + chart_h - h
+        fill = "#2563eb" if s["self_integrity_valid"] else "#b91c1c"
+        parts.append(f'<rect x="{x}" y="{y}" width="{bar_w}" height="{h}" fill="{fill}"/>')
+        parts.append(
+            f'<text x="{x + bar_w / 2}" y="{y - 4}" text-anchor="middle" font-size="11" fill="#0f172a">{esc(rows)}</text>'
+        )
+        parts.append(
+            f'<text x="{x + bar_w / 2}" y="{top + chart_h + 16}" text-anchor="middle" font-size="11" fill="#0f172a">S{esc(s["position"])}</text>'
+        )
+        parts.append(
+            f'<text x="{x + bar_w / 2}" y="{top + chart_h + 30}" text-anchor="middle" font-size="9" fill="#475569">{esc(s["generated_at"] or "—")}</text>'
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def render_series_html_report(result: dict[str, Any]) -> str:
+    """Relatório descritivo imprimível autocontido da série (zero scripts, zero recursos externos)."""
+    esc = lambda s: html.escape(str(s), quote=True)
+    all_ok = bool(result["all_snapshots_valid"])
+    status_label = (
+        "TODOS OS SNAPSHOTS DA SÉRIE ÍNTEGROS (SHA-256 VERIFICADO)"
+        if all_ok
+        else "ATENÇÃO: INTEGRIDADE COMPROMETIDA EM PELO MENOS UM SNAPSHOT DA SÉRIE"
+    )
+    status_class = "ok" if all_ok else "bad"
+
+    snap_trs = "".join(
+        "<tr>"
+        f"<td>S{esc(s['position'])}</td>"
+        f"<td><code>{esc(s['label'])}</code></td>"
+        f"<td><code>{esc(s['snapshot_schema'])}</code></td>"
+        f"<td>{esc(s['generated_at'] or '—')}</td>"
+        f"<td>{'VÁLIDO' if s['self_integrity_valid'] else 'INVÁLIDO'}</td>"
+        f"<td><code>{esc(s['master_sha256'])}</code></td>"
+        f"<td><code>{esc(s['manifest_sha256'] or '—')}</code></td>"
+        f"<td>{esc(s['domain_count'])}</td>"
+        f"<td>{esc(s['total_table_rows'])}</td>"
+        "</tr>"
+        for s in result["snapshots"]
+    )
+
+    trans_trs = "".join(
+        "<tr>"
+        f"<td>S{esc(t['from_position'])} → S{esc(t['to_position'])}</td>"
+        f"<td>{'Sim' if t['identical_master_sha256'] else 'Não'}</td>"
+        f"<td>{esc(t['changed_domain_count'])}</td>"
+        f"<td>{esc(t['changed_table_count'])}</td>"
+        f"<td>{esc(_fmt_delta(t['total_row_delta']))}</td>"
+        f"<td>{esc(', '.join(f"{d['phase_code']}:{d['domain_key']} ({d['status']})" for d in t['changed_domains']) or '—')}</td>"
+        f"<td>{esc(', '.join(f"{tb['table_name']} {_fmt_delta(tb['row_delta'])}" for tb in t['table_deltas'] if tb['changed']) or '—')}</td>"
+        "</tr>"
+        for t in result["transitions"]
+    )
+
+    net = result["net_span"]
+    net_trs = "".join(
+        "<tr>"
+        f"<td><code>{esc(t['table_name'])}</code></td>"
+        f"<td>{esc('—' if t['first_row_count'] is None else t['first_row_count'])}</td>"
+        f"<td>{esc('—' if t['last_row_count'] is None else t['last_row_count'])}</td>"
+        f"<td>{esc(_fmt_delta(t['net_delta']))}</td>"
+        "</tr>"
+        for t in net["table_deltas"]
+    )
+    net_domains = esc(
+        ", ".join(f"{d['phase_code']}:{d['domain_key']} ({d['status']})" for d in net["changed_domains"]) or "—"
+    )
+
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="pt-BR">\n'
+        "<head>\n"
+        '<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+        "<title>HIRS Ultra — Auditoria Descritiva de Série Multi-Snapshot (Offline)</title>\n"
+        "<style>\n"
+        "body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}\n"
+        "h1,h2{color:#0f172a;margin:0 0 8px 0;}\n"
+        "h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}\n"
+        ".badge{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600;font-size:0.9rem;}\n"
+        ".badge.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;}\n"
+        ".badge.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}\n"
+        ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0;}\n"
+        ".kpi{border:1px solid #cbd5e1;padding:10px;border-radius:6px;background:#f8fafc;}\n"
+        ".kpi strong{display:block;font-size:1.15rem;margin-top:4px;}\n"
+        "table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}\n"
+        "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}\n"
+        "th{background:#f8fafc;}\n"
+        "code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}\n"
+        ".chart{margin-top:8px;overflow-x:auto;}\n"
+        ".abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}\n"
+        "@media print{body{margin:12mm;} section{break-inside:avoid;}}\n"
+        "</style>\n"
+        "</head>\n"
+        "<body>\n"
+        "<header>"
+        "<h1>HIRS Ultra — Auditoria Descritiva de Série Multi-Snapshot Local (HIAS)</h1>"
+        f'<p><span class="badge {status_class}">{esc(status_label)}</span></p>'
+        "</header>"
+        '<section class="kpis">'
+        f"<div class=\"kpi\"><span>Snapshots na série</span><strong>{esc(result['snapshot_count'])}</strong></div>"
+        f"<div class=\"kpi\"><span>Integridade SHA-256</span><strong>{esc(result['valid_snapshot_count'])}/{esc(result['snapshot_count'])} válidos</strong></div>"
+        f"<div class=\"kpi\"><span>Transições com mudança</span><strong>{esc(result['changed_transition_count'])}/{esc(result['transition_count'])}</strong></div>"
+        f"<div class=\"kpi\"><span>Variação líquida de linhas</span><strong>{esc(_fmt_delta(result['net_total_row_delta']))}</strong></div>"
+        "</section>"
+        "<section>"
+        f"<h2>Snapshots ordenados cronologicamente ({esc(result['snapshot_count'])})</h2>"
+        "<table><thead><tr><th>Posição</th><th>Origem</th><th>Esquema</th><th>Gerado em</th><th>Integridade</th><th>Master SHA-256</th><th>Manifesto SHA-256</th><th>Domínios</th><th>Linhas</th></tr></thead>"
+        f"<tbody>{snap_trs}</tbody></table>"
+        "</section>"
+        "<section>"
+        "<h2>Total descritivo de linhas SQLCipher por snapshot</h2>"
+        f'<div class="chart">{_render_series_svg(result["snapshots"])}</div>'
+        "</section>"
+        "<section>"
+        f"<h2>Transições consecutivas ({esc(result['transition_count'])})</h2>"
+        "<table><thead><tr><th>Transição</th><th>Master idêntico</th><th>Domínios alterados</th><th>Tabelas alteradas</th><th>Δ linhas</th><th>Domínios</th><th>Tabelas</th></tr></thead>"
+        f"<tbody>{trans_trs}</tbody></table>"
+        "</section>"
+        "<section>"
+        f"<h2>Variação líquida S1 → S{esc(net['to_position'])} por tabela SQLCipher</h2>"
+        f"<p>Domínios alterados no intervalo: {net_domains}</p>"
+        "<table><thead><tr><th>Tabela</th><th>1º snapshot</th><th>Último snapshot</th><th>Δ líquido</th></tr></thead>"
+        f"<tbody>{net_trs}</tbody></table>"
+        "</section>"
+        '<section class="abstention"><strong>Abstenção científica explícita:</strong> '
+        f"{esc(result['abstention'])}"
+        "</section>"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
 def _load_json_file(path: Path) -> Any:
     try:
         text = path.read_text(encoding="utf-8")
@@ -1247,6 +1620,17 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--series",
+        type=Path,
+        nargs="+",
+        default=None,
+        metavar="SNAPSHOT",
+        help=(
+            "Audita descritivamente uma série de 2 ou mais snapshots JSON (esquemas HICP API/UI "
+            "e HIAE manifesto/pacote podem ser misturados), ordenada por snapshot_generated_at."
+        ),
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite resultado estruturado em JSON.",
@@ -1261,6 +1645,33 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        if args.series is not None:
+            if args.diff is not None or args.snapshot is not None:
+                raise SnapshotValidationError(
+                    "Uso inválido de --series. Informe apenas '--series s1.json s2.json [s3.json ...]'."
+                )
+            if len(args.series) < 2:
+                raise SnapshotValidationError(
+                    "A auditoria de série (--series) requer ao menos 2 caminhos de snapshots JSON."
+                )
+            entries = [(str(path), _load_json_file(path)) for path in args.series]
+            result = audit_snapshot_series(entries)
+            ok = result["all_snapshots_valid"]
+            if args.html_report is not None:
+                html_content = render_series_html_report(result)
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML de série em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_series(result))
+            return 0 if ok else 1
+
         if args.diff is not None:
             if len(args.diff) == 1 and args.snapshot is not None:
                 path_a = args.snapshot

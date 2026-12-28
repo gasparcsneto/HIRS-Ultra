@@ -15,6 +15,8 @@ from scripts.verify_consolidated_dossier import (
     CLI_OUTPUT_SCHEMA,
     UI_BUNDLE_SCHEMA,
     SnapshotValidationError,
+    SERIES_AUDIT_SCHEMA,
+    audit_snapshot_series,
     compare_snapshots,
     compute_domain_sha256,
     compute_master_sha256,
@@ -637,6 +639,165 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
             html2 = out_html_2.read_text(encoding="utf-8")
             self.assertIn("AMBOS OS SNAPSHOTS ÍNTEGROS", html2)
             self.assertIn(RUST_VECTOR_MANIFEST_SHA256, html2)
+
+    def _series_variant(self, generated_at: str, personal_rows: int | None = None, evidence_links: int | None = None) -> dict:
+        snap = build_canonical_api_snapshot()
+        snap["generated_at"] = generated_at
+        if personal_rows is not None:
+            snap["domains"][0]["record_count"] = personal_rows
+            snap["table_counts"][1]["row_count"] = personal_rows
+        if evidence_links is not None:
+            snap["integrity_hygiene"]["evidence_links_total"] = evidence_links
+            snap["domains"][0]["evidence_link_count"] = evidence_links
+        return resign_snapshot(snap)
+
+    def test_series_orders_three_snapshots_chronologically_with_input_tiebreaker(self) -> None:
+        s1 = self._series_variant("2026-12-27T16:00:00Z")
+        s2 = self._series_variant("2026-12-27T17:00:00Z", personal_rows=3)
+        s3 = self._series_variant("2026-12-27T18:00:00Z", personal_rows=3, evidence_links=2)
+        manifest = self._build_canonical_archival_manifest()
+        manifest["generated_at"] = "2026-12-27T18:00:00Z"
+
+        # Entrada fora de ordem: S3, S1, S2
+        result = audit_snapshot_series([("late.json", s3), ("early.json", s1), ("mid.json", s2)])
+        self.assertEqual(result["schema"], SERIES_AUDIT_SCHEMA)
+        self.assertTrue(result["descriptive_only"])
+        self.assertEqual([s["label"] for s in result["snapshots"]], ["early.json", "mid.json", "late.json"])
+        self.assertEqual([s["position"] for s in result["snapshots"]], [1, 2, 3])
+        self.assertEqual([s["input_index"] for s in result["snapshots"]], [1, 2, 0])
+        self.assertEqual(result["snapshot_count"], 3)
+        self.assertEqual(result["valid_snapshot_count"], 3)
+        self.assertEqual(result["invalid_snapshot_count"], 0)
+        self.assertTrue(result["all_snapshots_valid"])
+        self.assertEqual(result["distinct_master_sha256_count"], 3)
+        self.assertEqual(result["duplicate_transition_count"], 0)
+        self.assertEqual(len(result["transitions"]), 2)
+        t1, t2 = result["transitions"]
+        self.assertEqual((t1["from_position"], t1["to_position"]), (1, 2))
+        self.assertEqual((t2["from_position"], t2["to_position"]), (2, 3))
+        self.assertFalse(t1["identical_master_sha256"])
+        self.assertEqual(t1["changed_table_count"], 1)
+        pe1 = next(t for t in t1["table_deltas"] if t["table_name"] == "personal_entries")
+        self.assertEqual(pe1["row_delta"], 1)
+        self.assertEqual(t2["total_row_delta"], 0)
+        self.assertGreaterEqual(t2["changed_domain_count"], 1)
+        self.assertTrue(any(d["evidence_link_count_delta"] == 1 for d in t2["changed_domains"]))
+        net = result["net_span"]
+        self.assertEqual((net["from_position"], net["to_position"]), (1, 3))
+        pe_net = next(t for t in net["table_deltas"] if t["table_name"] == "personal_entries")
+        self.assertEqual(pe_net["first_row_count"], 2)
+        self.assertEqual(pe_net["last_row_count"], 3)
+        self.assertEqual(pe_net["net_delta"], 1)
+        self.assertEqual(result["net_total_row_delta"], 1)
+        self.assertIn("abstenção", result["abstention"].lower())
+
+        # Empate de generated_at: preserva o índice original de entrada; mistura manifesto HIAE.
+        tie = audit_snapshot_series([("m.json", manifest), ("s3.json", s3), ("s1.json", s1)])
+        self.assertEqual([s["label"] for s in tie["snapshots"]], ["s1.json", "m.json", "s3.json"])
+        self.assertEqual(tie["snapshots"][1]["snapshot_schema"], "hirs-ultra.evidence.archival-dossier-manifest/v1")
+        self.assertEqual(tie["snapshots"][1]["manifest_sha256"], RUST_VECTOR_MANIFEST_SHA256)
+        self.assertTrue(tie["all_snapshots_valid"])
+
+    def test_series_detects_identical_hash_steps(self) -> None:
+        s1 = self._series_variant("2026-12-27T16:00:00Z")
+        s1_again = self._series_variant("2026-12-27T16:30:00Z")
+        s2 = self._series_variant("2026-12-27T17:00:00Z", personal_rows=4)
+        result = audit_snapshot_series([("a.json", s1), ("a2.json", s1_again), ("b.json", s2)])
+        self.assertTrue(result["transitions"][0]["identical_master_sha256"])
+        self.assertFalse(result["transitions"][0]["has_structural_change"])
+        self.assertEqual(result["transitions"][0]["changed_domain_count"], 0)
+        self.assertFalse(result["transitions"][1]["identical_master_sha256"])
+        self.assertEqual(result["duplicate_transition_count"], 1)
+        self.assertEqual(result["changed_transition_count"], 1)
+        self.assertEqual(result["distinct_master_sha256_count"], 2)
+
+    def test_cli_series_json_tampered_exit_code_and_usage_errors(self) -> None:
+        s1 = self._series_variant("2026-12-27T16:00:00Z")
+        s2 = self._series_variant("2026-12-27T17:00:00Z", personal_rows=3)
+        s3 = self._series_variant("2026-12-27T18:00:00Z", personal_rows=3, evidence_links=2)
+        tampered = copy.deepcopy(s2)
+        tampered["domains"][0]["record_count"] = 77
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            paths = {}
+            for name, payload in (("s1", s1), ("s2", s2), ("s3", s3), ("bad", tampered)):
+                paths[name] = tmp / f"{name}.json"
+                paths[name].write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            malformed = tmp / "malformed.json"
+            malformed.write_text("{nope", encoding="utf-8")
+
+            p_ok = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(paths["s3"]), str(paths["s1"]), str(paths["s2"]), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_ok.returncode, 0, msg=p_ok.stderr)
+            parsed = json.loads(p_ok.stdout)
+            self.assertEqual(parsed["schema"], "hirs-ultra.analysis.snapshot-series-audit/v1")
+            self.assertEqual([s["label"] for s in parsed["snapshots"]], [str(paths["s1"]), str(paths["s2"]), str(paths["s3"])])
+            self.assertTrue(parsed["all_snapshots_valid"])
+
+            p_human = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(paths["s1"]), str(paths["s2"])],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_human.returncode, 0, msg=p_human.stderr)
+            self.assertIn("S1 → S2", p_human.stdout)
+
+            p_bad = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(paths["s1"]), str(paths["bad"]), str(paths["s3"]), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_bad.returncode, 1)
+            parsed_bad = json.loads(p_bad.stdout)
+            self.assertFalse(parsed_bad["all_snapshots_valid"])
+            self.assertEqual(parsed_bad["invalid_snapshot_count"], 1)
+            self.assertEqual(parsed_bad["valid_snapshot_count"], 2)
+
+            p_one = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(paths["s1"])],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_one.returncode, 2)
+
+            p_malformed = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(paths["s1"]), str(malformed)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_malformed.returncode, 2)
+
+            p_missing = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(paths["s1"]), str(tmp / "absent.json")],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_missing.returncode, 2)
+
+    def test_cli_series_html_report_is_escaped_and_self_contained(self) -> None:
+        s1 = self._series_variant("2026-12-27T16:00:00Z<script>alert(3)</script>&")
+        s2 = self._series_variant("2026-12-27T17:00:00Z", personal_rows=3)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            p1 = tmp / "s1.json"
+            p2 = tmp / "s2.json"
+            p1.write_text(json.dumps(s1), encoding="utf-8")
+            p2.write_text(json.dumps(s2), encoding="utf-8")
+            out_html = tmp / "serie.html"
+            proc = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--series", str(p2), str(p1), "--html-report", str(out_html), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            html_text = out_html.read_text(encoding="utf-8")
+            self.assertTrue(html_text.startswith("<!DOCTYPE html>"))
+            self.assertIn("@media print", html_text)
+            self.assertIn("<svg ", html_text)
+            self.assertNotIn("<script", html_text.lower())
+            self.assertNotIn("http://", html_text.lower())
+            self.assertNotIn("https://", html_text.lower())
+            self.assertNotIn("href=", html_text.lower())
+            self.assertNotIn("src=", html_text.lower())
+            self.assertIn("&lt;script&gt;alert(3)&lt;/script&gt;&amp;", html_text)
+            self.assertIn("TODOS OS SNAPSHOTS DA SÉRIE ÍNTEGROS", html_text)
 
 
 if __name__ == "__main__":
