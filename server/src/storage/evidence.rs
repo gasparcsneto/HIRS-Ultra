@@ -1561,6 +1561,11 @@ pub struct ProvenanceAudit {
 }
 
 /// Pure safe Rust FIPS 180-4 SHA-256 hex digest for deterministic audit bundles.
+#[cfg(test)]
+pub(crate) fn sha256_hex_for_test(data: &[u8]) -> String {
+    sha256_hex(data)
+}
+
 fn sha256_hex(data: &[u8]) -> String {
     const K: [u32; 64] = [
         0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -4660,7 +4665,12 @@ impl Store {
         &self,
     ) -> Result<ArchivalDossierManifest, StoreError> {
         let dossier = self.evidence_consolidated_dossier()?;
+        Self::build_archival_dossier_manifest_from_dossier(dossier)
+    }
 
+    fn build_archival_dossier_manifest_from_dossier(
+        dossier: ConsolidatedDossier,
+    ) -> Result<ArchivalDossierManifest, StoreError> {
         let hicg_sha = dossier
             .domains
             .iter()
@@ -4761,6 +4771,199 @@ impl Store {
             privacy_guarantees,
             manifest_sha256,
             abstention: "Manifesto arquivável estritamente descritivo que certifica exclusivamente a integridade estrutural e criptográfica (SHA-256) do snapshot local dos 13 domínios e das 12 tabelas SQLCipher no momento da exportação. Mantém abstenção explícita de inferência conjunta e nunca implica escore psicométrico, validade, confiabilidade, ranking ou interpretação clínica.",
+        })
+    }
+
+    pub fn evidence_reproducibility_bundle(&self) -> Result<ReproducibilityBundle, StoreError> {
+        let consolidated_dossier = self.evidence_consolidated_dossier()?;
+        let manifest =
+            Self::build_archival_dossier_manifest_from_dossier(consolidated_dossier.clone())?;
+        let generated_at = consolidated_dossier.generated_at.clone();
+
+        let schema = "hirs-ultra.analysis.reproducibility-bundle/v1";
+        let scope_notice = "Pacote portátil de reprodutibilidade científica estritamente descritivo e local (zero PII). Reúne o manifesto arquivável (HIAE), o dossiê consolidado dos 13 domínios (HICP), o catálogo de esquemas analíticos e checksums SHA-256 canônicos para verificação independente offline.";
+        let abstention_statement = "Abstenção explícita de inferência conjunta ou clínica: este pacote contém exclusivamente contagens descritivas, metadados de proveniência e somas de verificação estruturais (SHA-256). Nunca produz ou implica escore psicométrico, índice composto, estimativa de precisão ou confiabilidade, conversão normativa, tendência longitudinal, progressão/melhora/piora clínica, ranking ou diagnóstico.";
+
+        let schema_registry = vec![
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.reproducibility-bundle/v1",
+                category: "bundle",
+                canonical_hash_field: Some("integrity.bundle_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Pacote portátil de reprodutibilidade científica (HIAB) unificando manifesto arquivável, dossiê consolidado dos 13 domínios, catálogo de esquemas e verificação cruzada SHA-256.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.archival-dossier-manifest/v1",
+                category: "manifest",
+                canonical_hash_field: Some("manifest_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Manifesto arquivável descritivo (HIAE) com digests de componentes (HICP, HICG, HISI, HIAC), contagens das 12 tabelas SQLCipher e garantias explícitas de privacidade.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.consolidated-dossier/v1",
+                category: "dossier",
+                canonical_hash_field: Some("master_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Dossiê consolidado dos 13 domínios analíticos (HICP) com hashes individuais por domínio, contagens de tabelas e higiene referencial.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.snapshot-diff-report/v1",
+                category: "comparator",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Relatório descritivo de comparação entre dois snapshots locais (HIDE) verificados por SHA-256, reportando apenas deltas estruturais e de contagens.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.snapshot-series-audit/v1",
+                category: "series",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Auditoria descritiva de série multi-snapshot local (HIAS) ordenada cronologicamente, reportando transições de hashes e deltas de linhas sem inferência de tendência.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.coverage/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIAV — cobertura descritiva de vínculos de evidência por elemento do Atlas, método e direção declarada.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.timeline/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HILT — auditoria longitudinal descritiva de registros datados e trajetórias estruturais sem inferência clínica.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.provenance-audit/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIPA — auditoria de proveniência, versões de atividade/protocolo e rastreabilidade de execuções.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.readiness-audit/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIMC — inventário descritivo de prontidão multimétodo por combinação de fontes observacionais.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.operational-coverage/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HICO — cobertura operacional descritiva de protocolos catalogados e lacunas sem observação.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.multimethod-calibration/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HICA — auditoria descritiva de pares multimétodo e completude temporal, sem coeficientes de concordância ou calibração.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.external-assessments-audit/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIEA — inventário descritivo de avaliações externas e curadoria sem conversão normativa ou diagnóstica.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.investigation-plans-audit/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HISP — auditoria descritiva de planos de investigação, sessões guiadas e reaproveitamento contextual.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.digital-sources-audit/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIDS — inventário descritivo de fontes digitais, canais e metadados de extração.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.personal-entries-audit/v1",
+                category: "domain",
+                canonical_hash_field: None,
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIPN — auditoria descritiva de registros pessoais e versões de atividade com exclusão estrita de personal_entries.narrative e personal_profile.alias.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.consent-governance-audit/v1",
+                category: "domain",
+                canonical_hash_field: Some("governance_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HICG — auditoria descritiva da governança de consentimento, versões de termos e trilha de revogações.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.structural-integrity-audit/v1",
+                category: "domain",
+                canonical_hash_field: Some("structural_integrity_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HISI — verificação estrutural, proveniência referencial e coerência temporal entre as 12 tabelas SQLCipher.",
+            },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.evidence.atlas-domain-coverage/v1",
+                category: "domain",
+                canonical_hash_field: Some("atlas_coverage_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Domínio HIAC — mapa descritivo de cobertura ontológica entre nós do Human Identity Atlas e os 12 domínios centrais.",
+            },
+        ];
+
+        let manifest_matches_dossier_sha256 = manifest.master_sha256
+            == consolidated_dossier.master_sha256
+            && manifest.domains.len() == consolidated_dossier.domains.len()
+            && manifest
+                .domains
+                .iter()
+                .zip(consolidated_dossier.domains.iter())
+                .all(|(m, d)| m.domain_key == d.domain_key && m.domain_sha256 == d.domain_sha256);
+
+        let integrity_cross_check = ReproducibilityIntegrityCrossCheck {
+            manifest_matches_dossier_sha256,
+            domain_count: consolidated_dossier.domains.len(),
+            table_count: consolidated_dossier.table_counts.len(),
+            schema_registry_count: schema_registry.len(),
+            private_fields_excluded: vec!["personal_entries.narrative", "personal_profile.alias"],
+        };
+
+        let hash_payload = ReproducibilityBundleHashPayload {
+            schema,
+            generated_at: &generated_at,
+            scope_notice,
+            abstention_statement,
+            manifest: &manifest,
+            consolidated_dossier: &consolidated_dossier,
+            schema_registry: &schema_registry,
+            integrity_cross_check: &integrity_cross_check,
+        };
+        let canonical_value =
+            serde_json::to_value(&hash_payload).map_err(|_| StoreError::Database)?;
+        let canonical_bytes =
+            serde_json::to_vec(&canonical_value).map_err(|_| StoreError::Database)?;
+        let bundle_sha256 = sha256_hex(&canonical_bytes);
+
+        let integrity = ReproducibilityBundleIntegrity {
+            hash_algorithm: "sha256",
+            canonicalization: "rfc8785_sorted_keys_utf8",
+            bundle_sha256,
+            manifest_sha256: manifest.manifest_sha256.clone(),
+            dossier_sha256: consolidated_dossier.master_sha256.clone(),
+        };
+
+        Ok(ReproducibilityBundle {
+            schema,
+            generated_at,
+            scope_notice,
+            abstention_statement,
+            manifest,
+            consolidated_dossier,
+            schema_registry,
+            integrity_cross_check,
+            integrity,
         })
     }
 
@@ -6644,6 +6847,25 @@ mod provenance_hash_tests {
             "0583238014fc1154b3224ea45b542b09a226a3cc71ccf982493ecb36468738e4"
         );
     }
+
+    #[test]
+    fn reproducibility_bundle_canonical_sorted_keys_vector_is_deterministic() {
+        let entry = super::ReproducibilitySchemaEntry {
+            schema_id: "hirs-ultra.analysis.reproducibility-bundle/v1",
+            category: "bundle",
+            canonical_hash_field: Some("integrity.bundle_sha256"),
+            pii_policy: "zero_pii_descriptive_only",
+            description_pt: "Pacote portátil de reprodutibilidade científica.",
+        };
+        let canonical = serde_json::to_value(&entry).expect("to_value");
+        let bytes = serde_json::to_vec(&canonical).expect("to_vec");
+        let text = String::from_utf8(bytes.clone()).expect("utf8");
+        assert_eq!(
+            text,
+            r#"{"canonical_hash_field":"integrity.bundle_sha256","category":"bundle","description_pt":"Pacote portátil de reprodutibilidade científica.","pii_policy":"zero_pii_descriptive_only","schema_id":"hirs-ultra.analysis.reproducibility-bundle/v1"}"#
+        );
+        assert_eq!(sha256_hex(&bytes).len(), 64);
+    }
 }
 
 fn digital_source_status_label(code: &str) -> &str {
@@ -6873,13 +7095,13 @@ struct ConsolidatedMasterHashPayload<'a> {
     integrity_hygiene: &'a ConsolidatedIntegrityHygiene,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ConsolidatedTableCount {
     table_name: &'static str,
     row_count: usize,
 }
 
-#[derive(Deserialize, Serialize)]
+#[derive(Clone, Deserialize, Serialize)]
 pub struct ConsolidatedIntegrityHygiene {
     active_consent_events: usize,
     revoked_consent_events: usize,
@@ -7015,7 +7237,7 @@ pub struct ConsolidatedDossierVerification {
     abstention: &'static str,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ConsolidatedDomainManifest {
     domain_key: &'static str,
     phase_code: &'static str,
@@ -7033,7 +7255,7 @@ pub struct ConsolidatedDomainManifest {
     domain_sha256: String,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ConsolidatedDossier {
     version: &'static str,
     schema: &'static str,
@@ -7050,14 +7272,14 @@ pub struct ConsolidatedDossier {
     abstention: &'static str,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ArchivalComponentDigest {
     component_key: &'static str,
     phase_code: &'static str,
     sha256: String,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ArchivalPrivacyGuarantees {
     personal_entries_narrative_read: bool,
     personal_profile_alias_read: bool,
@@ -7079,7 +7301,7 @@ struct ArchivalManifestHashPayload<'a> {
     privacy_guarantees: &'a ArchivalPrivacyGuarantees,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ArchivalDossierManifest {
     version: &'static str,
     schema: &'static str,
@@ -7097,6 +7319,58 @@ pub struct ArchivalDossierManifest {
     privacy_guarantees: ArchivalPrivacyGuarantees,
     manifest_sha256: String,
     abstention: &'static str,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ReproducibilitySchemaEntry {
+    schema_id: &'static str,
+    category: &'static str,
+    canonical_hash_field: Option<&'static str>,
+    pii_policy: &'static str,
+    description_pt: &'static str,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ReproducibilityIntegrityCrossCheck {
+    manifest_matches_dossier_sha256: bool,
+    domain_count: usize,
+    table_count: usize,
+    schema_registry_count: usize,
+    private_fields_excluded: Vec<&'static str>,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ReproducibilityBundleIntegrity {
+    hash_algorithm: &'static str,
+    canonicalization: &'static str,
+    bundle_sha256: String,
+    manifest_sha256: String,
+    dossier_sha256: String,
+}
+
+#[derive(Serialize)]
+struct ReproducibilityBundleHashPayload<'a> {
+    schema: &'static str,
+    generated_at: &'a str,
+    scope_notice: &'static str,
+    abstention_statement: &'static str,
+    manifest: &'a ArchivalDossierManifest,
+    consolidated_dossier: &'a ConsolidatedDossier,
+    schema_registry: &'a [ReproducibilitySchemaEntry],
+    integrity_cross_check: &'a ReproducibilityIntegrityCrossCheck,
+}
+
+#[derive(Serialize)]
+pub struct ReproducibilityBundle {
+    schema: &'static str,
+    generated_at: String,
+    scope_notice: &'static str,
+    abstention_statement: &'static str,
+    manifest: ArchivalDossierManifest,
+    consolidated_dossier: ConsolidatedDossier,
+    schema_registry: Vec<ReproducibilitySchemaEntry>,
+    integrity_cross_check: ReproducibilityIntegrityCrossCheck,
+    integrity: ReproducibilityBundleIntegrity,
 }
 
 #[derive(Serialize)]

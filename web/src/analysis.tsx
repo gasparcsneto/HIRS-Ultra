@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useRef, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, auditLocalSnapshotSeries, buildPrintableArchivalHtml, buildPrintableSnapshotDiffHtml, buildPrintableSnapshotSeriesHtml, buildSnapshotSeriesSvg, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  analysisHref, atlasHref, auditLocalSnapshotSeries, buildPrintableArchivalHtml, buildPrintableReproducibilityBundleHtml, buildPrintableSnapshotDiffHtml, buildPrintableSnapshotSeriesHtml, buildSnapshotSeriesSvg, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchReproducibilityBundle, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier, verifyReproducibilityBundleOffline,
   type ArchivalDossierManifest,
+  type LocalReproducibilityBundleVerification,
   type LocalSnapshotDiffReport,
+  type ReproducibilityBundle,
+  type ReproducibilitySchemaCategory,
   type SnapshotSeriesAuditReport,
   type AtlasDomainCoverage, type AtlasNodeCoverageStatus, type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
@@ -757,6 +760,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [hideDiffStatus, setHideDiffStatus] = useState('')
   const hideInputARef = useRef<HTMLInputElement | null>(null)
   const hideInputBRef = useRef<HTMLInputElement | null>(null)
+  const [reproBundle, setReproBundle] = useState<ReproducibilityBundle | null>(null)
+  const [reproCategoryFilter, setReproCategoryFilter] = useState<'todos' | ReproducibilitySchemaCategory>('todos')
+  const [reproVerifyResult, setReproVerifyResult] = useState<LocalReproducibilityBundleVerification | null>(null)
+  const [reproVerifyError, setReproVerifyError] = useState('')
+  const [reproVerifyBusy, setReproVerifyBusy] = useState(false)
+  const [reproStatus, setReproStatus] = useState('')
+  const reproInputRef = useRef<HTMLInputElement | null>(null)
   const [hiasItems, setHiasItems] = useState<HiasSeriesItem[]>([])
   const [hiasReport, setHiasReport] = useState<SnapshotSeriesAuditReport | null>(null)
   const [hiasBusy, setHiasBusy] = useState(false)
@@ -935,6 +945,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'pacote-reprodutibilidade' && reproBundle) {
+      const section = document.getElementById('pacote-reprodutibilidade')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     } else if (targetSection === 'serie-snapshots' && (archivalManifest || consolidatedDossier)) {
       const section = document.getElementById('serie-snapshots')
       if (section) {
@@ -976,8 +993,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchStructuralIntegrityAudit(controller.signal),
       fetchAtlasDomainCoverage(controller.signal),
       fetchArchivalDossierManifest(controller.signal),
+      fetchReproducibilityBundle(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival, bundle]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -993,6 +1011,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setStructuralIntegrityAudit(structuralAudit)
         setAtlasDomainCoverage(atlasCoverage)
         setArchivalManifest(archival)
+        setReproBundle(bundle)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -3370,6 +3389,82 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
+  const HIAB_CLI_COMMAND = [
+    'python3 scripts/verify_consolidated_dossier.py --verify-bundle hirs-pacote-reprodutibilidade.json --json --html-report relatorio-pacote.html',
+    'python3 scripts/verify_consolidated_dossier.py --export-zip hirs-pacote-reprodutibilidade.json hirs-pacote-reprodutibilidade.zip',
+    'python3 scripts/verify_consolidated_dossier.py --verify-zip hirs-pacote-reprodutibilidade.zip --json',
+  ].join('\n')
+
+  const filteredReproSchemas = useMemo(() => {
+    if (!reproBundle) return []
+    if (reproCategoryFilter === 'todos') return reproBundle.schema_registry
+    return reproBundle.schema_registry.filter((entry) => entry.category === reproCategoryFilter)
+  }, [reproBundle, reproCategoryFilter])
+
+  const exportReproducibilityBundleJson = () => {
+    if (!reproBundle) return
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-pacote-reprodutibilidade-${stamp}.json`,
+      JSON.stringify(reproBundle, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setReproStatus('Pacote de reprodutibilidade exportado em JSON (hirs-ultra.analysis.reproducibility-bundle/v1).')
+  }
+
+  const exportReproducibilityBundleHtml = () => {
+    if (!reproBundle) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-pacote-reprodutibilidade-${stamp}.html`,
+      buildPrintableReproducibilityBundleHtml(reproBundle, exportedAt),
+      'text/html;charset=utf-8',
+    )
+    setReproStatus('Relatório imprimível offline do pacote exportado em HTML.')
+  }
+
+  const copyReproducibilityCliCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(HIAB_CLI_COMMAND)
+      setReproStatus('Comandos CLI offline do pacote HIAB copiados.')
+    } catch {
+      setReproStatus('Não foi possível acessar a área de transferência; copie os comandos diretamente do bloco acima.')
+    }
+  }
+
+  const handleReproducibilityBundleFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setReproVerifyBusy(true)
+    setReproVerifyError('')
+    setReproVerifyResult(null)
+    try {
+      const text = await file.text()
+      const parsed: unknown = JSON.parse(text)
+      const result = await verifyReproducibilityBundleOffline(parsed, file.name)
+      setReproVerifyResult(result)
+      setReproStatus(
+        result.valid
+          ? `Verificação local WebCrypto aprovada para "${file.name}".`
+          : `Falha de integridade detectada por WebCrypto em "${file.name}".`,
+      )
+    } catch (failure: unknown) {
+      setReproVerifyError(
+        failure instanceof Error ? failure.message : 'Falha ao ler ou verificar o arquivo JSON do pacote.',
+      )
+    } finally {
+      setReproVerifyBusy(false)
+    }
+  }
+
+  const clearReproducibilityBundleVerification = () => {
+    setReproVerifyResult(null)
+    setReproVerifyError('')
+    setReproStatus('Verificação local de pacote limpa.')
+    if (reproInputRef.current) reproInputRef.current.value = ''
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -3587,6 +3682,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {(archivalManifest || consolidatedDossier) && (
               <a className="section-jump-link" href="#analise?secao=serie-snapshots" onClick={(e) => { e.preventDefault(); setTargetSection('serie-snapshots'); const el = document.getElementById('serie-snapshots'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Série de snapshots
+              </a>
+            )}
+            {reproBundle && (
+              <a className="section-jump-link" href="#analise?secao=pacote-reprodutibilidade" onClick={(e) => { e.preventDefault(); setTargetSection('pacote-reprodutibilidade'); const el = document.getElementById('pacote-reprodutibilidade'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Pacote de reprodutibilidade
               </a>
             )}
           </nav>
@@ -9326,6 +9426,204 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               <p className="muted small">
                 <strong>Abstenção científica explícita:</strong> Esta seção realiza exclusivamente uma auditoria descritiva estrutural, de contagens e de hashes SHA-256 ao longo de uma série de snapshots locais. Variações observadas nunca implicam tendência, evolução clínica, melhora, piora, escore psicométrico ou diagnóstico.
               </p>
+            </section>
+            )}
+
+
+            {reproBundle && (
+            <section id="pacote-reprodutibilidade" className="section-card" tabIndex={-1} aria-labelledby="reproducibility-bundle-title">
+              <h2 id="reproducibility-bundle-title">Pacote de reprodutibilidade científica (HIAB)</h2>
+              <p className="muted">{reproBundle.scope_notice}</p>
+              <p className="muted small" data-testid="repro-bundle-abstention">
+                <strong>Abstenção científica explícita:</strong> {reproBundle.abstention_statement}
+              </p>
+
+              <div className="repro-bundle-kpis" role="region" aria-label="Indicadores criptográficos do pacote">
+                <div className="card">
+                  <div className="muted small">bundle_sha256 (canônico)</div>
+                  <code className="repro-bundle-hash" title={reproBundle.integrity.bundle_sha256} data-testid="repro-bundle-sha256">
+                    {reproBundle.integrity.bundle_sha256.slice(0, 16)}… ({reproBundle.integrity.bundle_sha256})
+                  </code>
+                </div>
+                <div className="card">
+                  <div className="muted small">manifest_sha256 (HIAE)</div>
+                  <code className="repro-bundle-hash" title={reproBundle.integrity.manifest_sha256} data-testid="repro-manifest-sha256">
+                    {reproBundle.integrity.manifest_sha256.slice(0, 16)}… ({reproBundle.integrity.manifest_sha256})
+                  </code>
+                </div>
+                <div className="card">
+                  <div className="muted small">dossier_sha256 (HICP)</div>
+                  <code className="repro-bundle-hash" title={reproBundle.integrity.dossier_sha256} data-testid="repro-dossier-sha256">
+                    {reproBundle.integrity.dossier_sha256.slice(0, 16)}… ({reproBundle.integrity.dossier_sha256})
+                  </code>
+                </div>
+                <div className="card">
+                  <div className="muted small">Verificação cruzada</div>
+                  <strong data-testid="repro-crosscheck-summary">
+                    {reproBundle.integrity_cross_check.manifest_matches_dossier_sha256 ? 'Íntegro' : 'Divergente'} ·{' '}
+                    {reproBundle.integrity_cross_check.domain_count} domínios ·{' '}
+                    {reproBundle.integrity_cross_check.table_count} tabelas ·{' '}
+                    {reproBundle.integrity_cross_check.schema_registry_count} esquemas
+                  </strong>
+                </div>
+              </div>
+
+              <h3>Matriz de Verificação Cruzada</h3>
+              <div className="table-scroll">
+                <table className="data-table" data-testid="repro-crosscheck-table">
+                  <thead>
+                    <tr>
+                      <th>Eixo de verificação</th>
+                      <th>Status</th>
+                      <th>Referência / Digest</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Pacote canônico (<code>{reproBundle.integrity.canonicalization}</code>)</td>
+                      <td>OK</td>
+                      <td><code>{reproBundle.integrity.bundle_sha256}</code></td>
+                    </tr>
+                    <tr>
+                      <td>Manifesto arquivável (HIAE) ↔ Pacote</td>
+                      <td>{reproBundle.integrity.manifest_sha256 === reproBundle.manifest.manifest_sha256 ? 'OK' : 'Divergente'}</td>
+                      <td><code>{reproBundle.integrity.manifest_sha256}</code></td>
+                    </tr>
+                    <tr>
+                      <td>Dossiê consolidado (HICP) ↔ Manifesto</td>
+                      <td>{reproBundle.integrity_cross_check.manifest_matches_dossier_sha256 ? 'OK' : 'Divergente'}</td>
+                      <td><code>{reproBundle.integrity.dossier_sha256}</code></td>
+                    </tr>
+                    <tr>
+                      <td>Domínios consolidados</td>
+                      <td>{reproBundle.integrity_cross_check.domain_count === 13 ? 'OK' : 'Atenção'}</td>
+                      <td>{reproBundle.integrity_cross_check.domain_count} domínios</td>
+                    </tr>
+                    <tr>
+                      <td>Tabelas SQLCipher cobertas</td>
+                      <td>{reproBundle.integrity_cross_check.table_count === 12 ? 'OK' : 'Atenção'}</td>
+                      <td>{reproBundle.integrity_cross_check.table_count} tabelas</td>
+                    </tr>
+                    <tr>
+                      <td>Exclusão de PII (campos privados)</td>
+                      <td>OK</td>
+                      <td><code>{reproBundle.integrity_cross_check.private_fields_excluded.join(', ')}</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3>Catálogo de Esquemas ({filteredReproSchemas.length} de {reproBundle.schema_registry.length})</h3>
+              <div className="repro-bundle-filter-row">
+                <label>
+                  Categoria de esquema{' '}
+                  <select
+                    aria-label="Filtrar catálogo de esquemas por categoria"
+                    value={reproCategoryFilter}
+                    onChange={(e) => setReproCategoryFilter(e.target.value as 'todos' | ReproducibilitySchemaCategory)}
+                  >
+                    <option value="todos">Todas ({reproBundle.schema_registry.length})</option>
+                    <option value="bundle">bundle</option>
+                    <option value="manifest">manifest</option>
+                    <option value="dossier">dossier</option>
+                    <option value="comparator">comparator</option>
+                    <option value="series">series</option>
+                    <option value="domain">domain</option>
+                  </select>
+                </label>
+              </div>
+              <div className="table-scroll">
+                <table className="data-table" data-testid="repro-schema-catalog">
+                  <thead>
+                    <tr>
+                      <th>Schema ID</th>
+                      <th>Categoria</th>
+                      <th>Campo Hash Canônico</th>
+                      <th>Política PII</th>
+                      <th>Descrição</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredReproSchemas.map((entry) => (
+                      <tr key={entry.schema_id}>
+                        <td><code>{entry.schema_id}</code></td>
+                        <td>{entry.category}</td>
+                        <td><code>{entry.canonical_hash_field ?? '—'}</code></td>
+                        <td><code>{entry.pii_policy}</code></td>
+                        <td>{entry.description_pt}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="card repro-bundle-verifier">
+                <h3>Verificador Local de Pacote JSON (WebCrypto)</h3>
+                <p className="muted small">
+                  Recalcula <code>bundle_sha256</code>, <code>manifest_sha256</code>, <code>dossier_sha256</code> e os 13 hashes de domínio diretamente no navegador via <code>crypto.subtle.digest('SHA-256')</code>, sem enviar o arquivo ao servidor.
+                </p>
+                <div className="repro-bundle-filter-row">
+                  <label>
+                    Selecionar pacote HIAB (JSON){' '}
+                    <input
+                      ref={reproInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      aria-label="Selecionar arquivo JSON de pacote de reprodutibilidade para verificação local"
+                      onChange={(e) => void handleReproducibilityBundleFileChange(e)}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={clearReproducibilityBundleVerification}
+                  >
+                    Limpar verificação de pacote
+                  </button>
+                </div>
+                {reproVerifyBusy && <p className="muted small" role="status">Verificando pacote via WebCrypto…</p>}
+                {reproVerifyError && <p className="error-text small" role="alert">{reproVerifyError}</p>}
+                {reproVerifyResult && (
+                  <div className="card" data-testid="repro-webcrypto-result" role="status">
+                    <p>
+                      <strong>
+                        {reproVerifyResult.valid ? 'Pacote íntegro (WebCrypto OK)' : 'Pacote adulterado ou inválido (WebCrypto FALHA)'}
+                      </strong>{' '}
+                      — arquivo: <code>{reproVerifyResult.file_name}</code>
+                    </p>
+                    <p className="muted small">
+                      bundle_sha256: {reproVerifyResult.bundle_sha256_valid ? 'OK' : 'FALHA'} | manifest_sha256: {reproVerifyResult.manifest_sha256_valid ? 'OK' : 'FALHA'} | dossier_sha256: {reproVerifyResult.dossier_sha256_valid ? 'OK' : 'FALHA'} | domínios: {reproVerifyResult.all_domain_hashes_valid ? 'OK' : 'FALHA'} | cruzada: {reproVerifyResult.cross_check_valid ? 'OK' : 'FALHA'} | zero PII: {reproVerifyResult.privacy_guards_intact ? 'OK' : 'FALHA'}
+                    </p>
+                    {reproVerifyResult.reasons.length > 0 && (
+                      <ul>
+                        {reproVerifyResult.reasons.map((reason) => (
+                          <li key={reason}>{reason}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Exportação do pacote de reprodutibilidade">
+                <button type="button" className="button secondary" onClick={exportReproducibilityBundleJson}>
+                  Baixar pacote de reprodutibilidade (JSON)
+                </button>
+                <button type="button" className="button secondary" onClick={exportReproducibilityBundleHtml}>
+                  Exportar relatório do pacote (HTML)
+                </button>
+              </div>
+              {reproStatus && <p className="muted small" role="status">{reproStatus}</p>}
+
+              <div className="card snapshot-comparator-cli">
+                <div className="muted small">Verificação e empacotamento ZIP determinístico offline via CLI Python (zero dependências externas):</div>
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>{HIAB_CLI_COMMAND}</code></pre>
+                </div>
+                <button type="button" className="button secondary" onClick={() => void copyReproducibilityCliCommand()}>
+                  Copiar comandos CLI do pacote offline
+                </button>
+              </div>
             </section>
             )}
 

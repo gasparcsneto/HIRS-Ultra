@@ -25,6 +25,7 @@ import hashlib
 import html
 import json
 import sys
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,24 @@ ARCHIVAL_MANIFEST_SCHEMA = "hirs-ultra.evidence.archival-dossier-manifest/v1"
 ARCHIVAL_BUNDLE_SCHEMA = "hirs-ultra.analysis.archival-dossier-bundle/v1"
 CLI_OUTPUT_SCHEMA = "hirs-ultra.cli.consolidated-dossier-verification/v1"
 DIFF_REPORT_SCHEMA = "hirs-ultra.analysis.snapshot-diff-report/v1"
+REPRODUCIBILITY_BUNDLE_SCHEMA = "hirs-ultra.analysis.reproducibility-bundle/v1"
+REPRODUCIBILITY_BUNDLE_VERIFICATION_SCHEMA = "hirs-ultra.analysis.reproducibility-bundle-verification/v1"
+ZIP_FIXED_DATETIME = (2026, 1, 1, 0, 0, 0)
+ZIP_REQUIRED_CONTENT_FILES = (
+    "README.txt",
+    "bundle.json",
+    "consolidated_dossier.json",
+    "manifest.json",
+    "verification_report.html",
+)
+ZIP_REQUIRED_ALL_FILES = (
+    "README.txt",
+    "SHA256SUMS.txt",
+    "bundle.json",
+    "consolidated_dossier.json",
+    "manifest.json",
+    "verification_report.html",
+)
 
 ABSTENTION_TEXT = (
     "Verificação criptográfica offline e comparação estritamente descritiva de manifestos "
@@ -1594,6 +1613,497 @@ def _load_json_file(path: Path) -> Any:
         raise SnapshotValidationError(f"JSON inválido em '{path}': {exc}") from exc
 
 
+
+
+# === HIAB: Pacote Portátil de Reprodutibilidade Científica (JSON & ZIP offline) ===
+
+def canonical_sorted_json_bytes(payload: Any) -> bytes:
+    """Serializa payload em UTF-8 compacto com chaves ordenadas recursivamente (paridade byte a byte com Rust serde_json::to_value + to_vec)."""
+    return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def compute_reproducibility_bundle_sha256(bundle: dict[str, Any]) -> str:
+    """Recalcula integrity.bundle_sha256 de um pacote HIAB via JSON canônico com chaves ordenadas."""
+    payload = {
+        "schema": bundle["schema"],
+        "generated_at": bundle["generated_at"],
+        "scope_notice": bundle["scope_notice"],
+        "abstention_statement": bundle["abstention_statement"],
+        "manifest": bundle["manifest"],
+        "consolidated_dossier": bundle["consolidated_dossier"],
+        "schema_registry": bundle["schema_registry"],
+        "integrity_cross_check": bundle["integrity_cross_check"],
+    }
+    return sha256_hex(canonical_sorted_json_bytes(payload))
+
+
+def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
+    """Verifica criptograficamente um pacote HIAB (bundle_sha256, manifesto, dossiê, 13 domínios, 12 tabelas, catálogo de esquemas e PII)."""
+    bundle = _require_dict(raw, "bundle")
+    schema = _require_str(bundle.get("schema"), "schema")
+    if schema != REPRODUCIBILITY_BUNDLE_SCHEMA:
+        raise SnapshotValidationError(
+            f"Esquema de pacote inválido: '{schema}' (esperado '{REPRODUCIBILITY_BUNDLE_SCHEMA}')."
+        )
+    generated_at = _require_str(bundle.get("generated_at"), "generated_at")
+    _require_str(bundle.get("scope_notice"), "scope_notice")
+    abstention_statement = _require_str(bundle.get("abstention_statement"), "abstention_statement")
+    manifest_raw = _require_dict(bundle.get("manifest"), "manifest")
+    dossier_raw = _require_dict(bundle.get("consolidated_dossier"), "consolidated_dossier")
+    schema_registry = _require_list(bundle.get("schema_registry"), "schema_registry")
+    cross_check = _require_dict(bundle.get("integrity_cross_check"), "integrity_cross_check")
+    integrity = _require_dict(bundle.get("integrity"), "integrity")
+
+    hash_algorithm = _require_str(integrity.get("hash_algorithm"), "integrity.hash_algorithm")
+    canonicalization = _require_str(integrity.get("canonicalization"), "integrity.canonicalization")
+    claimed_bundle_sha = _require_str(integrity.get("bundle_sha256"), "integrity.bundle_sha256")
+    claimed_manifest_sha = _require_str(integrity.get("manifest_sha256"), "integrity.manifest_sha256")
+    claimed_dossier_sha = _require_str(integrity.get("dossier_sha256"), "integrity.dossier_sha256")
+
+    recomputed_bundle_sha = compute_reproducibility_bundle_sha256(bundle)
+    bundle_sha256_valid = (
+        hash_algorithm == "sha256"
+        and canonicalization == "rfc8785_sorted_keys_utf8"
+        and recomputed_bundle_sha == claimed_bundle_sha
+    )
+
+    manifest_ver = verify_snapshot(manifest_raw)
+    dossier_ver = verify_snapshot(dossier_raw)
+
+    recomputed_manifest_sha = manifest_ver.get("recomputed_manifest_sha256") or ""
+    recomputed_dossier_sha = dossier_ver["recomputed_master_sha256"]
+
+    manifest_sha256_valid = (
+        bool(manifest_ver.get("manifest_sha256_valid"))
+        and claimed_manifest_sha == manifest_ver.get("claimed_manifest_sha256")
+        and claimed_manifest_sha == recomputed_manifest_sha
+    )
+    dossier_sha256_valid = (
+        bool(dossier_ver["master_sha256_valid"])
+        and claimed_dossier_sha == dossier_ver["claimed_master_sha256"]
+        and claimed_dossier_sha == recomputed_dossier_sha
+    )
+
+    manifest_domains = manifest_raw.get("domains", [])
+    dossier_domains = dossier_raw.get("domains", [])
+    domains_cross_match = (
+        isinstance(manifest_domains, list)
+        and isinstance(dossier_domains, list)
+        and len(manifest_domains) == len(dossier_domains)
+        and all(
+            isinstance(m, dict)
+            and isinstance(d, dict)
+            and m.get("domain_key") == d.get("domain_key")
+            and m.get("domain_sha256") == d.get("domain_sha256")
+            for m, d in zip(manifest_domains, dossier_domains)
+        )
+    )
+    manifest_matches_dossier = (
+        manifest_ver["recomputed_master_sha256"] == recomputed_dossier_sha
+        and manifest_ver["claimed_master_sha256"] == dossier_ver["claimed_master_sha256"]
+        and domains_cross_match
+    )
+
+    claimed_cross_matches = _require_bool(
+        cross_check.get("manifest_matches_dossier_sha256"),
+        "integrity_cross_check.manifest_matches_dossier_sha256",
+    )
+    claimed_domain_count = _require_non_neg_int(
+        cross_check.get("domain_count"), "integrity_cross_check.domain_count"
+    )
+    claimed_table_count = _require_non_neg_int(
+        cross_check.get("table_count"), "integrity_cross_check.table_count"
+    )
+    claimed_registry_count = _require_non_neg_int(
+        cross_check.get("schema_registry_count"), "integrity_cross_check.schema_registry_count"
+    )
+    private_fields_excluded = _require_str_list(
+        cross_check.get("private_fields_excluded"), "integrity_cross_check.private_fields_excluded"
+    )
+
+    schema_registry_valid = (
+        len(schema_registry) > 0
+        and claimed_registry_count == len(schema_registry)
+        and all(
+            isinstance(entry, dict)
+            and isinstance(entry.get("schema_id"), str)
+            and bool(entry.get("schema_id"))
+            and isinstance(entry.get("category"), str)
+            and entry.get("pii_policy") == "zero_pii_descriptive_only"
+            and isinstance(entry.get("description_pt"), str)
+            for entry in schema_registry
+        )
+    )
+
+    expected_private_fields = {"personal_entries.narrative", "personal_profile.alias"}
+    privacy_guards_intact = (
+        expected_private_fields.issubset(set(private_fields_excluded))
+        and bool(manifest_ver["privacy_guards_intact"])
+        and bool(dossier_ver["privacy_guards_intact"])
+    )
+
+    counts_match = (
+        claimed_domain_count == dossier_ver["domain_count"] == manifest_ver["domain_count"] == 13
+        and claimed_table_count == dossier_ver["table_count"] == manifest_ver["table_count"] == 12
+    )
+    cross_check_valid = (
+        claimed_cross_matches is True
+        and manifest_matches_dossier
+        and counts_match
+    )
+
+    bundle_valid = (
+        bundle_sha256_valid
+        and manifest_sha256_valid
+        and dossier_sha256_valid
+        and bool(manifest_ver["self_integrity_valid"])
+        and bool(dossier_ver["self_integrity_valid"])
+        and cross_check_valid
+        and schema_registry_valid
+        and privacy_guards_intact
+    )
+
+    return {
+        "schema": REPRODUCIBILITY_BUNDLE_VERIFICATION_SCHEMA,
+        "bundle_schema": schema,
+        "generated_at": generated_at,
+        "bundle_valid": bundle_valid,
+        "hash_algorithm": hash_algorithm,
+        "canonicalization": canonicalization,
+        "claimed_bundle_sha256": claimed_bundle_sha,
+        "recomputed_bundle_sha256": recomputed_bundle_sha,
+        "bundle_sha256_valid": bundle_sha256_valid,
+        "claimed_manifest_sha256": claimed_manifest_sha,
+        "recomputed_manifest_sha256": recomputed_manifest_sha,
+        "manifest_sha256_valid": manifest_sha256_valid,
+        "claimed_dossier_sha256": claimed_dossier_sha,
+        "recomputed_dossier_sha256": recomputed_dossier_sha,
+        "dossier_sha256_valid": dossier_sha256_valid,
+        "manifest_self_integrity_valid": bool(manifest_ver["self_integrity_valid"]),
+        "dossier_self_integrity_valid": bool(dossier_ver["self_integrity_valid"]),
+        "all_domain_hashes_valid": bool(manifest_ver["all_domain_hashes_valid"]) and bool(dossier_ver["all_domain_hashes_valid"]),
+        "manifest_matches_dossier_sha256": manifest_matches_dossier,
+        "cross_check_valid": cross_check_valid,
+        "schema_registry_valid": schema_registry_valid,
+        "privacy_guards_intact": privacy_guards_intact,
+        "domain_count": dossier_ver["domain_count"],
+        "table_count": dossier_ver["table_count"],
+        "schema_registry_count": len(schema_registry),
+        "private_fields_excluded": private_fields_excluded,
+        "domains": dossier_ver["domains"],
+        "schema_registry": schema_registry,
+        "abstention_statement": abstention_statement,
+    }
+
+
+def render_bundle_html_report(result: dict[str, Any], source_label: str) -> str:
+    """Gera relatório HTML imprimível autocontido (zero <script>, zero links externos) para --verify-bundle e --verify-zip."""
+    esc = html.escape
+    zip_info = result.get("zip_verification")
+    overall_ok = bool(result.get("archive_valid", result["bundle_valid"]))
+    status_label = "ÍNTEGRO" if overall_ok else "ADULTERADO / INVÁLIDO"
+    status_color = "#166534" if overall_ok else "#991b1b"
+
+    checks_rows = [
+        ("bundle_sha256 canônico (RFC 8785 chaves ordenadas UTF-8)", result["bundle_sha256_valid"], result["recomputed_bundle_sha256"]),
+        ("manifest_sha256 (HIAE)", result["manifest_sha256_valid"], result["recomputed_manifest_sha256"]),
+        ("dossier_sha256 / master_sha256 (HICP)", result["dossier_sha256_valid"], result["recomputed_dossier_sha256"]),
+        ("Verificação cruzada Manifesto ↔ Dossiê (13 domínios · 12 tabelas)", result["cross_check_valid"], f"{result['domain_count']} domínios / {result['table_count']} tabelas"),
+        ("Catálogo de esquemas analíticos", result["schema_registry_valid"], f"{result['schema_registry_count']} esquemas"),
+        ("Exclusão de campos privados (zero PII)", result["privacy_guards_intact"], ", ".join(result["private_fields_excluded"])),
+    ]
+    checks_html = "".join(
+        f"<tr><td>{esc(label)}</td><td>{'OK' if ok else 'FALHA'}</td><td><code>{esc(detail)}</code></td></tr>"
+        for label, ok, detail in checks_rows
+    )
+
+    domain_html = "".join(
+        f"<tr><td>{esc(str(d.get('phase_code', '')))}</td>"
+        f"<td><code>{esc(str(d.get('domain_key', '')))}</code></td>"
+        f"<td>{'OK' if d.get('valid') else 'FALHA'}</td>"
+        f"<td><code>{esc(str(d.get('recomputed_domain_sha256', '')))}</code></td></tr>"
+        for d in result.get("domains", [])
+    )
+
+    registry_html = "".join(
+        f"<tr><td><code>{esc(str(s.get('schema_id', '')))}</code></td>"
+        f"<td>{esc(str(s.get('category', '')))}</td>"
+        f"<td><code>{esc(str(s.get('canonical_hash_field') or '—'))}</code></td>"
+        f"<td>{esc(str(s.get('description_pt', '')))}</td></tr>"
+        for s in result.get("schema_registry", [])
+    )
+
+    zip_section = ""
+    if isinstance(zip_info, dict):
+        member_rows = "".join(
+            f"<tr><td><code>{esc(str(m['filename']))}</code></td>"
+            f"<td>{'OK' if m['valid'] else 'FALHA'}</td>"
+            f"<td><code>{esc(str(m['recomputed_sha256']))}</code></td></tr>"
+            for m in zip_info.get("member_checks", [])
+        )
+        zip_section = (
+            "<section>"
+            "<h2>Verificação do arquivo ZIP portátil</h2>"
+            "<table><tbody>"
+            f"<tr><th>Entradas obrigatórias presentes</th><td>{'OK' if zip_info['required_entries_present'] else 'FALHA'}</td></tr>"
+            f"<tr><th>SHA256SUMS.txt válido</th><td>{'OK' if zip_info['sha256sums_valid'] else 'FALHA'}</td></tr>"
+            f"<tr><th>manifest.json consistente com bundle.json</th><td>{'OK' if zip_info['manifest_member_matches_bundle'] else 'FALHA'}</td></tr>"
+            f"<tr><th>consolidated_dossier.json consistente com bundle.json</th><td>{'OK' if zip_info['dossier_member_matches_bundle'] else 'FALHA'}</td></tr>"
+            "</tbody></table>"
+            "<table><thead><tr><th>Arquivo no ZIP</th><th>Status</th><th>SHA-256 recalculado</th></tr></thead>"
+            f"<tbody>{member_rows}</tbody></table>"
+            "</section>"
+        )
+
+    return "\n".join([
+        "<!DOCTYPE html>",
+        '<html lang="pt-BR">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>HIRS Ultra — Relatório Offline do Pacote de Reprodutibilidade (HIAB)</title>",
+        "<style>",
+        "body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}",
+        "h1,h2{color:#0f172a;margin:0 0 8px 0;}",
+        "h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}",
+        f".badge{{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:700;color:#fff;background:{status_color};}}",
+        "table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}",
+        "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}",
+        "th{background:#f8fafc;}",
+        "code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;word-break:break-all;}",
+        ".sub{color:#475569;font-size:0.84rem;}",
+        ".abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}",
+        "@media print{body{margin:12mm;} section{break-inside:avoid;}}",
+        "</style>",
+        "</head>",
+        "<body>",
+        "<header>",
+        "<h1>HIRS Ultra — Verificação Offline do Pacote de Reprodutibilidade (HIAB)</h1>",
+        f'<p><span class="badge">{esc(status_label)}</span></p>',
+        f'<p class="sub">Origem: <code>{esc(source_label)}</code> | Gerado em: <code>{esc(result["generated_at"])}</code> | Esquema: <code>{esc(result["bundle_schema"])}</code></p>',
+        "</header>",
+        "<section>",
+        "<h2>Matriz de Verificação Cruzada</h2>",
+        "<table><thead><tr><th>Verificação</th><th>Status</th><th>Valor / Digest</th></tr></thead>",
+        f"<tbody>{checks_html}</tbody></table>",
+        "</section>",
+        zip_section,
+        "<section>",
+        f"<h2>Domínios verificados ({esc(str(result['domain_count']))})</h2>",
+        "<table><thead><tr><th>Fase</th><th>Domínio</th><th>Status</th><th>domain_sha256 recalculado</th></tr></thead>",
+        f"<tbody>{domain_html}</tbody></table>",
+        "</section>",
+        "<section>",
+        f"<h2>Catálogo de Esquemas Analíticos ({esc(str(result['schema_registry_count']))})</h2>",
+        "<table><thead><tr><th>Schema ID</th><th>Categoria</th><th>Campo Hash Canônico</th><th>Descrição</th></tr></thead>",
+        f"<tbody>{registry_html}</tbody></table>",
+        "</section>",
+        f'<section class="abstention"><strong>Abstenção científica explícita:</strong> {esc(result["abstention_statement"])}</section>',
+        "</body>",
+        "</html>",
+        "",
+    ])
+
+
+def _format_human_bundle(result: dict[str, Any], source_label: str) -> str:
+    zip_info = result.get("zip_verification")
+    overall_ok = bool(result.get("archive_valid", result["bundle_valid"]))
+    lines = [
+        f"Pacote HIAB: {source_label}",
+        f"Status geral: {'ÍNTEGRO' if overall_ok else 'FALHA DE INTEGRIDADE'}",
+        f"bundle_sha256:   {result['recomputed_bundle_sha256']} ({'OK' if result['bundle_sha256_valid'] else 'FALHA'})",
+        f"manifest_sha256: {result['recomputed_manifest_sha256']} ({'OK' if result['manifest_sha256_valid'] else 'FALHA'})",
+        f"dossier_sha256:  {result['recomputed_dossier_sha256']} ({'OK' if result['dossier_sha256_valid'] else 'FALHA'})",
+        f"Verificação cruzada: {'OK' if result['cross_check_valid'] else 'FALHA'} ({result['domain_count']} domínios, {result['table_count']} tabelas, {result['schema_registry_count']} esquemas)",
+        f"Privacidade (zero PII): {'OK' if result['privacy_guards_intact'] else 'FALHA'}",
+    ]
+    if isinstance(zip_info, dict):
+        lines.append(
+            f"Arquivo ZIP: {'OK' if zip_info['zip_valid'] else 'FALHA'} "
+            f"(entradas={zip_info['required_entries_present']}, SHA256SUMS={zip_info['sha256sums_valid']}, "
+            f"manifest={zip_info['manifest_member_matches_bundle']}, dossier={zip_info['dossier_member_matches_bundle']})"
+        )
+    return "\n".join(lines)
+
+
+def _write_deterministic_zip_member(zf: zipfile.ZipFile, filename: str, data: bytes) -> None:
+    info = zipfile.ZipInfo(filename=filename, date_time=ZIP_FIXED_DATETIME)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.create_system = 3  # Unix
+    info.external_attr = (0o100644 & 0xFFFF) << 16
+    zf.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+
+
+def export_reproducibility_zip(bundle_path: Path, out_zip: Path) -> tuple[bool, dict[str, Any]]:
+    """Verifica o pacote JSON HIAB e gera arquivo ZIP determinístico com SHA256SUMS.txt e relatório HTML offline."""
+    raw = _load_json_file(bundle_path)
+    verification = verify_reproducibility_bundle(raw)
+    if not verification["bundle_valid"]:
+        return False, verification
+
+    readme_text = (
+        "HIRS Ultra — Pacote Portátil de Reprodutibilidade Científica (HIAB)\n"
+        "===================================================================\n\n"
+        "Este arquivo ZIP contém exclusivamente metadados descritivos, contagens estruturais,\n"
+        "catálogo de esquemas e somas de verificação criptográficas SHA-256 (zero PII).\n\n"
+        "Verificação offline (Python 3 stdlib, sem dependências externas):\n"
+        "  1. Verificar o arquivo ZIP completo:\n"
+        "     python3 scripts/verify_consolidated_dossier.py --verify-zip <arquivo.zip>\n"
+        "  2. Verificar o bundle JSON extraído:\n"
+        "     python3 scripts/verify_consolidated_dossier.py --verify-bundle bundle.json\n"
+        "  3. Conferir somas de arquivo padrão:\n"
+        "     sha256sum -c SHA256SUMS.txt\n\n"
+        f"Abstenção científica explícita:\n{verification['abstention_statement']}\n"
+    )
+    bundle_bytes = (json.dumps(raw, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    manifest_bytes = (json.dumps(raw["manifest"], ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    dossier_bytes = (json.dumps(raw["consolidated_dossier"], ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    report_bytes = render_bundle_html_report(verification, bundle_path.name).encode("utf-8")
+    readme_bytes = readme_text.encode("utf-8")
+
+    content_members: dict[str, bytes] = {
+        "README.txt": readme_bytes,
+        "bundle.json": bundle_bytes,
+        "consolidated_dossier.json": dossier_bytes,
+        "manifest.json": manifest_bytes,
+        "verification_report.html": report_bytes,
+    }
+    sha_lines = [
+        f"{sha256_hex(content_members[name])}  {name}"
+        for name in sorted(content_members.keys())
+    ]
+    all_members: dict[str, bytes] = dict(content_members)
+    all_members["SHA256SUMS.txt"] = ("\n".join(sha_lines) + "\n").encode("utf-8")
+
+    try:
+        out_zip.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(out_zip, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for name in sorted(all_members.keys()):
+                _write_deterministic_zip_member(zf, name, all_members[name])
+    except OSError as exc:
+        raise SnapshotValidationError(f"Não foi possível gravar o arquivo ZIP em '{out_zip}': {exc}") from exc
+
+    return True, {
+        "schema": REPRODUCIBILITY_BUNDLE_VERIFICATION_SCHEMA,
+        "exported_zip": str(out_zip),
+        "bundle_valid": True,
+        "bundle_sha256": verification["recomputed_bundle_sha256"],
+        "manifest_sha256": verification["recomputed_manifest_sha256"],
+        "dossier_sha256": verification["recomputed_dossier_sha256"],
+        "files": sorted(all_members.keys()),
+    }
+
+
+def verify_reproducibility_zip(zip_path: Path) -> dict[str, Any]:
+    """Verifica todas as entradas obrigatórias, SHA256SUMS.txt, bundle.json e consistência com manifest.json e consolidated_dossier.json."""
+    try:
+        zf = zipfile.ZipFile(zip_path, mode="r")
+    except (OSError, zipfile.BadZipFile) as exc:
+        raise SnapshotValidationError(f"Não foi possível abrir o arquivo ZIP '{zip_path}': {exc}") from exc
+
+    with zf:
+        names = set(zf.namelist())
+        missing_entries = [name for name in ZIP_REQUIRED_ALL_FILES if name not in names]
+        required_entries_present = len(missing_entries) == 0
+
+        if "bundle.json" not in names:
+            raise SnapshotValidationError("Arquivo ZIP não contém 'bundle.json'.")
+
+        try:
+            bundle_raw = json.loads(zf.read("bundle.json").decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise SnapshotValidationError(f"'bundle.json' malformado no ZIP: {exc}") from exc
+
+        bundle_result = verify_reproducibility_bundle(bundle_raw)
+
+        member_checks: list[dict[str, Any]] = []
+        sha256sums_valid = False
+        if "SHA256SUMS.txt" in names:
+            try:
+                sums_text = zf.read("SHA256SUMS.txt").decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise SnapshotValidationError(f"'SHA256SUMS.txt' inválido no ZIP: {exc}") from exc
+            parsed_sums: dict[str, str] = {}
+            parse_ok = True
+            for raw_line in sums_text.splitlines():
+                line = raw_line.strip()
+                if not line:
+                    continue
+                parts = line.split("  ", 1)
+                if len(parts) != 2:
+                    parse_ok = False
+                    break
+                digest, fname = parts[0].strip(), parts[1].strip()
+                parsed_sums[fname] = digest
+            covered_all = all(req in parsed_sums for req in ZIP_REQUIRED_CONTENT_FILES)
+            all_members_ok = parse_ok and covered_all
+            for fname in sorted(parsed_sums.keys()):
+                claimed = parsed_sums[fname]
+                if fname not in names:
+                    member_checks.append({
+                        "filename": fname,
+                        "claimed_sha256": claimed,
+                        "recomputed_sha256": "",
+                        "valid": False,
+                    })
+                    all_members_ok = False
+                else:
+                    actual = sha256_hex(zf.read(fname))
+                    ok = actual == claimed
+                    member_checks.append({
+                        "filename": fname,
+                        "claimed_sha256": claimed,
+                        "recomputed_sha256": actual,
+                        "valid": ok,
+                    })
+                    if not ok:
+                        all_members_ok = False
+            sha256sums_valid = all_members_ok
+
+        manifest_member_matches_bundle = False
+        if "manifest.json" in names:
+            try:
+                manifest_member = json.loads(zf.read("manifest.json").decode("utf-8"))
+                manifest_member_matches_bundle = (
+                    canonical_sorted_json_bytes(manifest_member)
+                    == canonical_sorted_json_bytes(bundle_raw["manifest"])
+                )
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                manifest_member_matches_bundle = False
+
+        dossier_member_matches_bundle = False
+        if "consolidated_dossier.json" in names:
+            try:
+                dossier_member = json.loads(zf.read("consolidated_dossier.json").decode("utf-8"))
+                dossier_member_matches_bundle = (
+                    canonical_sorted_json_bytes(dossier_member)
+                    == canonical_sorted_json_bytes(bundle_raw["consolidated_dossier"])
+                )
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                dossier_member_matches_bundle = False
+
+        zip_valid = (
+            required_entries_present
+            and sha256sums_valid
+            and manifest_member_matches_bundle
+            and dossier_member_matches_bundle
+        )
+        archive_valid = bool(bundle_result["bundle_valid"]) and zip_valid
+
+        out = dict(bundle_result)
+        out["archive_valid"] = archive_valid
+        out["zip_verification"] = {
+            "zip_valid": zip_valid,
+            "required_entries_present": required_entries_present,
+            "missing_entries": missing_entries,
+            "sha256sums_valid": sha256sums_valid,
+            "manifest_member_matches_bundle": manifest_member_matches_bundle,
+            "dossier_member_matches_bundle": dossier_member_matches_bundle,
+            "member_checks": member_checks,
+        }
+        return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -1631,6 +2141,28 @@ def main(argv: list[str] | None = None) -> int:
         ),
     )
     parser.add_argument(
+        "--verify-bundle",
+        type=Path,
+        default=None,
+        metavar="BUNDLE_JSON",
+        help="Verifica offline um pacote portátil de reprodutibilidade científica (HIAB).",
+    )
+    parser.add_argument(
+        "--export-zip",
+        type=Path,
+        nargs=2,
+        default=None,
+        metavar=("BUNDLE_JSON", "OUT_ZIP"),
+        help="Verifica o pacote HIAB e exporta um arquivo ZIP determinístico com SHA256SUMS.txt e relatório HTML.",
+    )
+    parser.add_argument(
+        "--verify-zip",
+        type=Path,
+        default=None,
+        metavar="ARCHIVE_ZIP",
+        help="Verifica offline todas as entradas, SHA256SUMS.txt e bundle.json de um arquivo ZIP HIAB.",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite resultado estruturado em JSON.",
@@ -1645,6 +2177,64 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
+        hiab_modes = sum(
+            1 for flag in (args.verify_bundle, args.export_zip, args.verify_zip) if flag is not None
+        )
+        if hiab_modes > 1 or (
+            hiab_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
+        ):
+            raise SnapshotValidationError(
+                "Modos --verify-bundle, --export-zip e --verify-zip são mutuamente exclusivos entre si e com outros modos."
+            )
+
+        if args.verify_bundle is not None:
+            raw_bundle = _load_json_file(args.verify_bundle)
+            result = verify_reproducibility_bundle(raw_bundle)
+            ok = result["bundle_valid"]
+            if args.html_report is not None:
+                html_content = render_bundle_html_report(result, str(args.verify_bundle))
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML do pacote em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_bundle(result, str(args.verify_bundle)))
+            return 0 if ok else 1
+
+        if args.export_zip is not None:
+            bundle_path, out_zip = args.export_zip
+            ok, result = export_reproducibility_zip(bundle_path, out_zip)
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            elif ok:
+                print(f"ZIP determinístico gravado em: {out_zip} (bundle_sha256={result['bundle_sha256']})")
+            else:
+                print(_format_human_bundle(result, str(bundle_path)))
+            return 0 if ok else 1
+
+        if args.verify_zip is not None:
+            result = verify_reproducibility_zip(args.verify_zip)
+            ok = result["archive_valid"]
+            if args.html_report is not None:
+                html_content = render_bundle_html_report(result, str(args.verify_zip))
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML do ZIP em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_bundle(result, str(args.verify_zip)))
+            return 0 if ok else 1
+
         if args.series is not None:
             if args.diff is not None or args.snapshot is not None:
                 raise SnapshotValidationError(

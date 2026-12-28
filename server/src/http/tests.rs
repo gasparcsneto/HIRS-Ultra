@@ -8694,3 +8694,201 @@ async fn evidence_archival_dossier_manifest_requires_consent_computes_determinis
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bundle_sha256_and_protects_pii()
+ {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    // 1) Sem consentimento => 403 Forbidden.
+    let (status, _) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/reproducibility-bundle",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+
+    // 2) Consentimento + dados sintéticos com sentinelas PII.
+    let alias_sentinel = "SENTINELA_HIAB_APELIDO_7101";
+    let narrative_sentinel = "SENTINELA_HIAB_NARRATIVA_PRIVADA_7102";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({
+                "alias": alias_sentinel,
+                "accepted": true,
+                "consent_version": "1.0.0"
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({
+                "protocol_version": "1.0.0",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    let entry_id = "77777777-7777-4777-8777-777777777701";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": narrative_sentinel
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "bem-estar-mental",
+                "node_version": 1,
+                "method": "caderno",
+                "source_id": entry_id,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // 3) GET /api/personal/evidence/reproducibility-bundle => 200 OK com integridade canônica e zero PII.
+    let (status, bundle) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/reproducibility-bundle",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        bundle["schema"],
+        "hirs-ultra.analysis.reproducibility-bundle/v1"
+    );
+    assert!(
+        bundle["generated_at"]
+            .as_str()
+            .is_some_and(|s| !s.is_empty())
+    );
+    assert_eq!(
+        bundle["manifest"]["generated_at"],
+        bundle["consolidated_dossier"]["generated_at"]
+    );
+    assert_eq!(bundle["generated_at"], bundle["manifest"]["generated_at"]);
+
+    let cross = &bundle["integrity_cross_check"];
+    assert_eq!(cross["manifest_matches_dossier_sha256"], true);
+    assert_eq!(cross["domain_count"], 13);
+    assert_eq!(cross["table_count"], 12);
+    assert_eq!(cross["schema_registry_count"], 18);
+    assert_eq!(
+        cross["private_fields_excluded"],
+        json!(["personal_entries.narrative", "personal_profile.alias"])
+    );
+
+    let registry = bundle["schema_registry"]
+        .as_array()
+        .expect("schema_registry");
+    assert_eq!(registry.len(), 18);
+    assert!(
+        registry
+            .iter()
+            .any(|e| e["schema_id"] == "hirs-ultra.analysis.reproducibility-bundle/v1")
+    );
+    assert!(
+        registry
+            .iter()
+            .all(|e| e["pii_policy"] == "zero_pii_descriptive_only")
+    );
+
+    let integrity = &bundle["integrity"];
+    assert_eq!(integrity["hash_algorithm"], "sha256");
+    assert_eq!(integrity["canonicalization"], "rfc8785_sorted_keys_utf8");
+    let bundle_sha = integrity["bundle_sha256"].as_str().expect("bundle_sha256");
+    assert_eq!(bundle_sha.len(), 64);
+    assert_eq!(
+        integrity["manifest_sha256"],
+        bundle["manifest"]["manifest_sha256"]
+    );
+    assert_eq!(
+        integrity["dossier_sha256"],
+        bundle["consolidated_dossier"]["master_sha256"]
+    );
+    assert_eq!(
+        bundle["manifest"]["master_sha256"],
+        bundle["consolidated_dossier"]["master_sha256"]
+    );
+
+    // Recomputa canonical SHA-256 sobre os 8 campos do payload (serde_json::Value ordena todas as chaves via BTreeMap).
+    let canonical_payload = json!({
+        "schema": bundle["schema"],
+        "generated_at": bundle["generated_at"],
+        "scope_notice": bundle["scope_notice"],
+        "abstention_statement": bundle["abstention_statement"],
+        "manifest": bundle["manifest"],
+        "consolidated_dossier": bundle["consolidated_dossier"],
+        "schema_registry": bundle["schema_registry"],
+        "integrity_cross_check": bundle["integrity_cross_check"],
+    });
+    let canonical_bytes = serde_json::to_vec(&canonical_payload).expect("canonical bytes");
+    let recomputed = crate::storage::evidence::sha256_hex_for_test(&canonical_bytes);
+    assert_eq!(recomputed, bundle_sha);
+
+    let serialized = serde_json::to_string(&bundle).expect("serialize bundle");
+    assert!(!serialized.contains(alias_sentinel));
+    assert!(!serialized.contains(narrative_sentinel));
+    assert!(
+        bundle["abstention_statement"]
+            .as_str()
+            .unwrap()
+            .contains("Abstenção")
+    );
+
+    // 4) Pós-revogação => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/reproducibility-bundle",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}

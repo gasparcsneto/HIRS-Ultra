@@ -2217,3 +2217,84 @@ dd { margin: 0; overflow-wrap: anywhere; }
   max-width: 100%;
   height: auto;
 }
+
+/* HIAB — Pacote portátil de reprodutibilidade científica (mobile 320px safe) */
+#pacote-reprodutibilidade {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#pacote-reprodutibilidade .table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.repro-bundle-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repro-bundle-kpis > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.repro-bundle-hash {
+  display: block;
+  font-size: 0.78rem;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.repro-bundle-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 10px 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repro-bundle-verifier {
+  margin-top: 14px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.repro-bundle-verifier label,
+.repro-bundle-filter-row label {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#pacote-reprodutibilidade code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#pacote-reprodutibilidade select,
+.repro-bundle-verifier input[type="file"] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .repro-bundle-kpis {
+    grid-template-columns: 1fr;
+  }
+}

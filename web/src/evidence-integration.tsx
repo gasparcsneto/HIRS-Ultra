@@ -3060,3 +3060,332 @@ export function buildPrintableSnapshotSeriesHtml(report: SnapshotSeriesAuditRepo
     '',
   ].join('\n')
 }
+
+// === HIAB: Pacote Portátil de Reprodutibilidade Científica ===
+
+export const REPRODUCIBILITY_BUNDLE_SCHEMA = 'hirs-ultra.analysis.reproducibility-bundle/v1'
+
+export type ReproducibilitySchemaCategory =
+  | 'bundle'
+  | 'manifest'
+  | 'dossier'
+  | 'comparator'
+  | 'series'
+  | 'domain'
+
+export interface ReproducibilitySchemaEntry {
+  schema_id: string
+  category: ReproducibilitySchemaCategory
+  canonical_hash_field: string | null
+  pii_policy: string
+  description_pt: string
+}
+
+export interface ReproducibilityIntegrityCrossCheck {
+  manifest_matches_dossier_sha256: boolean
+  domain_count: number
+  table_count: number
+  schema_registry_count: number
+  private_fields_excluded: string[]
+}
+
+export interface ReproducibilityBundleIntegrity {
+  hash_algorithm: string
+  canonicalization: string
+  bundle_sha256: string
+  manifest_sha256: string
+  dossier_sha256: string
+}
+
+export interface ReproducibilityBundle {
+  schema: string
+  generated_at: string
+  scope_notice: string
+  abstention_statement: string
+  manifest: ArchivalDossierManifest
+  consolidated_dossier: ConsolidatedDossier
+  schema_registry: ReproducibilitySchemaEntry[]
+  integrity_cross_check: ReproducibilityIntegrityCrossCheck
+  integrity: ReproducibilityBundleIntegrity
+}
+
+export interface LocalReproducibilityBundleVerification {
+  valid: boolean
+  file_name: string
+  bundle_schema: string
+  generated_at: string
+  bundle_sha256_valid: boolean
+  manifest_sha256_valid: boolean
+  dossier_sha256_valid: boolean
+  all_domain_hashes_valid: boolean
+  cross_check_valid: boolean
+  schema_registry_valid: boolean
+  privacy_guards_intact: boolean
+  claimed_bundle_sha256: string
+  recomputed_bundle_sha256: string
+  claimed_manifest_sha256: string
+  recomputed_manifest_sha256: string
+  claimed_dossier_sha256: string
+  recomputed_dossier_sha256: string
+  domain_count: number
+  table_count: number
+  schema_registry_count: number
+  reasons: string[]
+}
+
+export function fetchReproducibilityBundle(signal?: AbortSignal): Promise<ReproducibilityBundle> {
+  return api<ReproducibilityBundle>('/personal/evidence/reproducibility-bundle', { signal })
+}
+
+function sortJsonKeysDeep(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map(sortJsonKeysDeep)
+  }
+  if (value !== null && typeof value === 'object') {
+    const src = value as Record<string, unknown>
+    const out: Record<string, unknown> = {}
+    for (const key of Object.keys(src).sort()) {
+      out[key] = sortJsonKeysDeep(src[key])
+    }
+    return out
+  }
+  return value
+}
+
+export async function computeReproducibilityBundleSha256(bundle: ReproducibilityBundle): Promise<string> {
+  const payload = {
+    schema: bundle.schema,
+    generated_at: bundle.generated_at,
+    scope_notice: bundle.scope_notice,
+    abstention_statement: bundle.abstention_statement,
+    manifest: bundle.manifest,
+    consolidated_dossier: bundle.consolidated_dossier,
+    schema_registry: bundle.schema_registry,
+    integrity_cross_check: bundle.integrity_cross_check,
+  }
+  return sha256HexUtf8(sortJsonKeysDeep(payload))
+}
+
+export async function verifyReproducibilityBundleOffline(
+  raw: unknown,
+  fileName: string,
+): Promise<LocalReproducibilityBundleVerification> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('O arquivo enviado não contém um objeto JSON válido de pacote HIAB.')
+  }
+  const obj = raw as Record<string, unknown>
+  if (obj.schema !== REPRODUCIBILITY_BUNDLE_SCHEMA) {
+    throw new Error(
+      `Esquema inválido: "${String(obj.schema ?? 'ausente')}" (esperado "${REPRODUCIBILITY_BUNDLE_SCHEMA}").`,
+    )
+  }
+  if (
+    typeof obj.generated_at !== 'string' ||
+    typeof obj.scope_notice !== 'string' ||
+    typeof obj.abstention_statement !== 'string' ||
+    !obj.manifest ||
+    typeof obj.manifest !== 'object' ||
+    !obj.consolidated_dossier ||
+    typeof obj.consolidated_dossier !== 'object' ||
+    !Array.isArray(obj.schema_registry) ||
+    !obj.integrity_cross_check ||
+    typeof obj.integrity_cross_check !== 'object' ||
+    !obj.integrity ||
+    typeof obj.integrity !== 'object'
+  ) {
+    throw new Error('Estrutura incompleta no pacote HIAB: campos obrigatórios ausentes.')
+  }
+
+  const bundle = obj as unknown as ReproducibilityBundle
+  const recomputedBundleSha = await computeReproducibilityBundleSha256(bundle)
+  const bundleShaValid =
+    bundle.integrity.hash_algorithm === 'sha256' &&
+    bundle.integrity.canonicalization === 'rfc8785_sorted_keys_utf8' &&
+    recomputedBundleSha === bundle.integrity.bundle_sha256
+
+  const [manifestVer, dossierVer] = await Promise.all([
+    verifyLocalSnapshotOffline(bundle.manifest, `${fileName}#manifest`),
+    verifyLocalSnapshotOffline(bundle.consolidated_dossier, `${fileName}#dossier`),
+  ])
+
+  const recomputedManifestSha = manifestVer.recomputed_manifest_sha256 ?? ''
+  const recomputedDossierSha = dossierVer.recomputed_master_sha256
+
+  const manifestShaValid =
+    manifestVer.manifest_sha256_valid === true &&
+    bundle.integrity.manifest_sha256 === manifestVer.claimed_manifest_sha256 &&
+    bundle.integrity.manifest_sha256 === recomputedManifestSha
+
+  const dossierShaValid =
+    dossierVer.master_sha256_valid &&
+    bundle.integrity.dossier_sha256 === dossierVer.claimed_master_sha256 &&
+    bundle.integrity.dossier_sha256 === recomputedDossierSha
+
+  const allDomainHashesValid =
+    manifestVer.all_domain_hashes_valid && dossierVer.all_domain_hashes_valid
+
+  const mDomains = bundle.manifest.domains ?? []
+  const dDomains = bundle.consolidated_dossier.domains ?? []
+  const domainsCrossMatch =
+    mDomains.length === dDomains.length &&
+    mDomains.every(
+      (m, idx) =>
+        m.domain_key === dDomains[idx]?.domain_key &&
+        m.domain_sha256 === dDomains[idx]?.domain_sha256,
+    )
+
+  const cross = bundle.integrity_cross_check
+  const crossCheckValid =
+    cross.manifest_matches_dossier_sha256 === true &&
+    manifestVer.recomputed_master_sha256 === recomputedDossierSha &&
+    domainsCrossMatch &&
+    cross.domain_count === 13 &&
+    dossierVer.domain_count === 13 &&
+    manifestVer.domain_count === 13 &&
+    cross.table_count === 12 &&
+    dossierVer.table_count === 12 &&
+    manifestVer.table_count === 12
+
+  const schemaRegistryValid =
+    bundle.schema_registry.length > 0 &&
+    cross.schema_registry_count === bundle.schema_registry.length &&
+    bundle.schema_registry.every(
+      (entry) =>
+        typeof entry.schema_id === 'string' &&
+        entry.schema_id.length > 0 &&
+        entry.pii_policy === 'zero_pii_descriptive_only' &&
+        typeof entry.description_pt === 'string',
+    )
+
+  const excluded = new Set(Array.isArray(cross.private_fields_excluded) ? cross.private_fields_excluded : [])
+  const privacyGuardsIntact =
+    excluded.has('personal_entries.narrative') &&
+    excluded.has('personal_profile.alias') &&
+    manifestVer.privacy_guards_intact &&
+    dossierVer.privacy_guards_intact
+
+  const reasons: string[] = []
+  if (!bundleShaValid) reasons.push('bundle_sha256 divergente do conteúdo canônico recalculado.')
+  if (!manifestShaValid || !manifestVer.self_integrity_valid) reasons.push('manifest_sha256 ou integridade do manifesto HIAE inválida.')
+  if (!dossierShaValid || !dossierVer.self_integrity_valid) reasons.push('dossier_sha256 ou integridade do dossiê HICP inválida.')
+  if (!allDomainHashesValid) reasons.push('Um ou mais hashes de domínio (domain_sha256) estão adulterados.')
+  if (!crossCheckValid) reasons.push('Verificação cruzada Manifesto ↔ Dossiê (13 domínios / 12 tabelas) falhou.')
+  if (!schemaRegistryValid) reasons.push('Catálogo de esquemas analíticos inconsistente.')
+  if (!privacyGuardsIntact) reasons.push('Salvaguardas de exclusão de campos privados (PII) violadas.')
+
+  const valid =
+    bundleShaValid &&
+    manifestShaValid &&
+    dossierShaValid &&
+    manifestVer.self_integrity_valid &&
+    dossierVer.self_integrity_valid &&
+    allDomainHashesValid &&
+    crossCheckValid &&
+    schemaRegistryValid &&
+    privacyGuardsIntact
+
+  return {
+    valid,
+    file_name: fileName,
+    bundle_schema: bundle.schema,
+    generated_at: bundle.generated_at,
+    bundle_sha256_valid: bundleShaValid,
+    manifest_sha256_valid: manifestShaValid,
+    dossier_sha256_valid: dossierShaValid,
+    all_domain_hashes_valid: allDomainHashesValid,
+    cross_check_valid: crossCheckValid,
+    schema_registry_valid: schemaRegistryValid,
+    privacy_guards_intact: privacyGuardsIntact,
+    claimed_bundle_sha256: bundle.integrity.bundle_sha256,
+    recomputed_bundle_sha256: recomputedBundleSha,
+    claimed_manifest_sha256: bundle.integrity.manifest_sha256,
+    recomputed_manifest_sha256: recomputedManifestSha,
+    claimed_dossier_sha256: bundle.integrity.dossier_sha256,
+    recomputed_dossier_sha256: recomputedDossierSha,
+    domain_count: dossierVer.domain_count,
+    table_count: dossierVer.table_count,
+    schema_registry_count: bundle.schema_registry.length,
+    reasons,
+  }
+}
+
+export function buildPrintableReproducibilityBundleHtml(
+  bundle: ReproducibilityBundle,
+  exportedAt: string,
+): string {
+  const esc = escapeArchivalHtml
+  const crossRows = [
+    ['Pacote canônico (bundle_sha256)', bundle.integrity.bundle_sha256, `${bundle.integrity.hash_algorithm} / ${bundle.integrity.canonicalization}`],
+    ['Manifesto arquivável (manifest_sha256)', bundle.integrity.manifest_sha256, 'HIAE embutido'],
+    ['Dossiê consolidado (dossier_sha256)', bundle.integrity.dossier_sha256, 'HICP embutido'],
+    ['Paridade Manifesto ↔ Dossiê', bundle.integrity_cross_check.manifest_matches_dossier_sha256 ? 'OK' : 'FALHA', `${bundle.integrity_cross_check.domain_count} domínios · ${bundle.integrity_cross_check.table_count} tabelas`],
+    ['Catálogo de esquemas analíticos', String(bundle.integrity_cross_check.schema_registry_count), 'zero_pii_descriptive_only'],
+    ['Campos privados excluídos (zero PII)', bundle.integrity_cross_check.private_fields_excluded.join(', '), 'nunca lidos ou serializados'],
+  ]
+    .map(
+      ([label, value, detail]) =>
+        `<tr><td>${esc(label)}</td><td><code>${esc(value)}</code></td><td>${esc(detail)}</td></tr>`,
+    )
+    .join('')
+
+  const registryRows = bundle.schema_registry
+    .map(
+      (entry) =>
+        `<tr><td><code>${esc(entry.schema_id)}</code></td><td>${esc(entry.category)}</td><td><code>${esc(entry.canonical_hash_field ?? '—')}</code></td><td><code>${esc(entry.pii_policy)}</code></td><td>${esc(entry.description_pt)}</td></tr>`,
+    )
+    .join('')
+
+  const domainRows = bundle.consolidated_dossier.domains
+    .map(
+      (d) =>
+        `<tr><td>${esc(d.phase_code)}</td><td><code>${esc(d.domain_key)}</code></td><td>${esc(d.record_count)}</td><td><code>${esc(d.domain_sha256)}</code></td></tr>`,
+    )
+    .join('')
+
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>HIRS Ultra — Relatório Offline do Pacote de Reprodutibilidade (HIAB)</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}',
+    'h1,h2{color:#0f172a;margin:0 0 8px 0;}',
+    'h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}',
+    'table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}',
+    'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}',
+    'th{background:#f8fafc;}',
+    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.8rem;word-break:break-all;}',
+    '.sub{color:#475569;font-size:0.84rem;}',
+    '.abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}',
+    '@media print{body{margin:12mm;} section{break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<header>',
+    '<h1>HIRS Ultra — Pacote Portátil de Reprodutibilidade Científica (HIAB)</h1>',
+    `<p class="sub">Exportado em ${esc(exportedAt)} | Gerado pelo servidor em ${esc(bundle.generated_at)} | Esquema <code>${esc(bundle.schema)}</code></p>`,
+    `<p>${esc(bundle.scope_notice)}</p>`,
+    '</header>',
+    '<section>',
+    '<h2>Matriz de Verificação Cruzada</h2>',
+    '<table><thead><tr><th>Item</th><th>Valor / SHA-256</th><th>Observação</th></tr></thead>',
+    `<tbody>${crossRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    `<h2>Catálogo de Esquemas Analíticos (${esc(bundle.schema_registry.length)})</h2>`,
+    '<table><thead><tr><th>Schema ID</th><th>Categoria</th><th>Campo Hash Canônico</th><th>Política PII</th><th>Descrição</th></tr></thead>',
+    `<tbody>${registryRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    `<h2>Domínios Consolidados (${esc(bundle.consolidated_dossier.domains.length)})</h2>`,
+    '<table><thead><tr><th>Fase</th><th>Domínio</th><th>Registros</th><th>domain_sha256</th></tr></thead>',
+    `<tbody>${domainRows}</tbody></table>`,
+    '</section>',
+    `<section class="abstention"><strong>Abstenção científica explícita:</strong> ${esc(bundle.abstention_statement)}</section>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}

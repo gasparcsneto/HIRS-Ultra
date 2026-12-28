@@ -10,6 +10,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import scripts.verify_consolidated_dossier as verifier
+
 from scripts.verify_consolidated_dossier import (
     API_SCHEMA,
     CLI_OUTPUT_SCHEMA,
@@ -798,6 +800,302 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
             self.assertNotIn("src=", html_text.lower())
             self.assertIn("&lt;script&gt;alert(3)&lt;/script&gt;&amp;", html_text)
             self.assertIn("TODOS OS SNAPSHOTS DA SÉRIE ÍNTEGROS", html_text)
+
+
+
+    def _build_valid_reproducibility_bundle(self, generated_at: str = "2026-12-27T20:00:00.000Z") -> dict:
+        """Constrói um pacote HIAB completo com 13 domínios, 12 tabelas, manifesto HIAE e dossiê HICP canônicos."""
+        table_names = [
+            "personal_profile",
+            "consent_events",
+            "personal_entries",
+            "runs",
+            "evidence_links",
+            "professional_results",
+            "digital_sources",
+            "digital_extractions",
+            "hmaa_plan",
+            "hmaa_sessions",
+            "hmaa_drafts",
+            "hmaa_reuse_log",
+        ]
+        table_counts = [{"table_name": name, "row_count": idx + 1} for idx, name in enumerate(table_names)]
+        domain_specs = [
+            ("cobertura", "HIAV", "Cobertura descritiva de evidências", None),
+            ("trajetoria", "HILT", "Auditoria longitudinal e trajetórias", None),
+            ("proveniencia", "HIPA", "Proveniência e reprodutibilidade", None),
+            ("prontidao", "HIMC", "Prontidão multimétodo", None),
+            ("cobertura-operacional", "HICO", "Cobertura operacional de protocolos", None),
+            ("calibracao", "HICA", "Calibração multimétodo", None),
+            ("avaliacoes-externas", "HIEA", "Avaliações externas e curadoria", None),
+            ("planos-investigacao", "HISP", "Planos de investigação e sessões guiadas", None),
+            ("fontes-digitais", "HIDS", "Fontes digitais e extração", None),
+            ("registros-pessoais", "HIPN", "Registros pessoais e versões de atividade", None),
+            ("governanca-consentimento", "HICG", "Governança de consentimento", "a" * 64),
+            ("integridade-estrutural", "HISI", "Integridade estrutural", "b" * 64),
+            ("cobertura-atlas-dominios", "HIAC", "Mapa descritivo de cobertura ontológica", "c" * 64),
+        ]
+        domains = []
+        for key, phase, label, source_sha in domain_specs:
+            dom = {
+                "domain_key": key,
+                "phase_code": phase,
+                "label": label,
+                "section_anchor": key,
+                "tables": ["evidence_links"],
+                "record_count": 2,
+                "evidence_link_count": 1,
+                "revoked_or_inactive_count": 0,
+                "earliest_recorded_at": "2026-12-27T18:00:00Z",
+                "latest_recorded_at": "2026-12-27T19:00:00Z",
+                "has_records": True,
+                "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"] if key == "registros-pessoais" else [],
+                "source_audit_sha256": source_sha,
+            }
+            dom["domain_sha256"] = verifier.compute_domain_sha256(dom)
+            domains.append(dom)
+
+        hygiene = {
+            "active_consent_events": 1,
+            "revoked_consent_events": 0,
+            "evidence_links_total": 1,
+            "orphan_evidence_links_count": 0,
+            "personal_entries_narrative_exposed": False,
+            "personal_profile_alias_exposed": False,
+        }
+        dossier = {
+            "version": "1.0.0",
+            "schema": verifier.API_SCHEMA,
+            "ontology_release": "2026.12",
+            "generated_at": generated_at,
+            "total_domains": 13,
+            "populated_domains": 13,
+            "empty_domains": 0,
+            "total_table_rows": sum(t["row_count"] for t in table_counts),
+            "table_counts": table_counts,
+            "integrity_hygiene": hygiene,
+            "domains": domains,
+            "abstention": verifier.ABSTENTION_TEXT,
+        }
+        dossier["master_sha256"] = verifier.compute_master_sha256(
+            [(d["domain_key"], d["domain_sha256"]) for d in domains],
+            table_counts,
+            hygiene,
+        )
+        component_digests = [
+            {"component_key": "consolidated_dossier_master", "phase_code": "HICP", "sha256": dossier["master_sha256"]},
+            {"component_key": "hicg_governance", "phase_code": "HICG", "sha256": "a" * 64},
+            {"component_key": "hisi_structural_integrity", "phase_code": "HISI", "sha256": "b" * 64},
+            {"component_key": "hiac_atlas_coverage", "phase_code": "HIAC", "sha256": "c" * 64},
+        ]
+        privacy_guarantees = {
+            "personal_entries_narrative_read": False,
+            "personal_profile_alias_read": False,
+            "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+        }
+        manifest = {
+            "version": "1.0.0",
+            "schema": verifier.ARCHIVAL_MANIFEST_SCHEMA,
+            "ontology_release": "2026.12",
+            "generated_at": generated_at,
+            "total_domains": 13,
+            "populated_domains": 13,
+            "empty_domains": 0,
+            "total_tables": 12,
+            "master_sha256": dossier["master_sha256"],
+            "component_digests": component_digests,
+            "table_counts": table_counts,
+            "integrity_hygiene": hygiene,
+            "domains": domains,
+            "privacy_guarantees": privacy_guarantees,
+            "abstention": verifier.ABSTENTION_TEXT,
+        }
+        manifest["manifest_sha256"] = verifier.compute_manifest_sha256(
+            version="1.0.0",
+            total_domains=13,
+            populated_domains=13,
+            empty_domains=0,
+            total_tables=12,
+            master_sha256=dossier["master_sha256"],
+            component_digests=component_digests,
+            table_counts=table_counts,
+            recomputed_domains=[(d["domain_key"], d["domain_sha256"]) for d in domains],
+            privacy_guarantees=privacy_guarantees,
+        )
+        schema_registry = [
+            {
+                "schema_id": verifier.REPRODUCIBILITY_BUNDLE_SCHEMA,
+                "category": "bundle",
+                "canonical_hash_field": "integrity.bundle_sha256",
+                "pii_policy": "zero_pii_descriptive_only",
+                "description_pt": "Pacote portátil de reprodutibilidade científica.",
+            },
+            {
+                "schema_id": "hirs-ultra.analysis.archival-dossier-manifest/v1",
+                "category": "manifest",
+                "canonical_hash_field": "manifest_sha256",
+                "pii_policy": "zero_pii_descriptive_only",
+                "description_pt": "Manifesto arquivável descritivo.",
+            },
+        ]
+        bundle = {
+            "schema": verifier.REPRODUCIBILITY_BUNDLE_SCHEMA,
+            "generated_at": generated_at,
+            "scope_notice": "Pacote descritivo local (zero PII).",
+            "abstention_statement": "Abstenção explícita de inferência conjunta ou clínica.",
+            "manifest": manifest,
+            "consolidated_dossier": dossier,
+            "schema_registry": schema_registry,
+            "integrity_cross_check": {
+                "manifest_matches_dossier_sha256": True,
+                "domain_count": 13,
+                "table_count": 12,
+                "schema_registry_count": len(schema_registry),
+                "private_fields_excluded": ["personal_entries.narrative", "personal_profile.alias"],
+            },
+        }
+        bundle["integrity"] = {
+            "hash_algorithm": "sha256",
+            "canonicalization": "rfc8785_sorted_keys_utf8",
+            "bundle_sha256": verifier.compute_reproducibility_bundle_sha256(bundle),
+            "manifest_sha256": manifest["manifest_sha256"],
+            "dossier_sha256": dossier["master_sha256"],
+        }
+        return bundle
+
+    def test_reproducibility_bundle_canonical_sorted_keys_matches_rust_vector(self) -> None:
+        entry = {
+            "schema_id": "hirs-ultra.analysis.reproducibility-bundle/v1",
+            "category": "bundle",
+            "canonical_hash_field": "integrity.bundle_sha256",
+            "pii_policy": "zero_pii_descriptive_only",
+            "description_pt": "Pacote portátil de reprodutibilidade científica.",
+        }
+        raw = verifier.canonical_sorted_json_bytes(entry).decode("utf-8")
+        self.assertEqual(
+            raw,
+            '{"canonical_hash_field":"integrity.bundle_sha256","category":"bundle","description_pt":"Pacote portátil de reprodutibilidade científica.","pii_policy":"zero_pii_descriptive_only","schema_id":"hirs-ultra.analysis.reproducibility-bundle/v1"}',
+        )
+
+    def test_cli_verify_bundle_valid_tampered_and_nested_domain_tamper(self) -> None:
+        bundle = self._build_valid_reproducibility_bundle()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            valid_path = tmp / "bundle.json"
+            valid_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+
+            out_html = tmp / "bundle-report.html"
+            proc_ok = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-bundle", str(valid_path), "--json", "--html-report", str(out_html)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc_ok.returncode, 0, msg=proc_ok.stderr)
+            payload = json.loads(proc_ok.stdout)
+            self.assertEqual(payload["schema"], verifier.REPRODUCIBILITY_BUNDLE_VERIFICATION_SCHEMA)
+            self.assertTrue(payload["bundle_valid"])
+            self.assertTrue(payload["bundle_sha256_valid"])
+            self.assertTrue(payload["manifest_matches_dossier_sha256"])
+
+            html_text = out_html.read_text(encoding="utf-8")
+            self.assertIn("@media print", html_text)
+            self.assertNotIn("<script", html_text.lower())
+            self.assertNotIn("http://", html_text.lower())
+            self.assertNotIn("https://", html_text.lower())
+
+            # Adulteração direta de bundle_sha256 => exit 1
+            tampered_sha = copy.deepcopy(bundle)
+            tampered_sha["integrity"]["bundle_sha256"] = "0" * 64
+            p_t1 = tmp / "tampered-sha.json"
+            p_t1.write_text(json.dumps(tampered_sha, ensure_ascii=False), encoding="utf-8")
+            proc_t1 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-bundle", str(p_t1), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc_t1.returncode, 1)
+            self.assertFalse(json.loads(proc_t1.stdout)["bundle_sha256_valid"])
+
+            # Adulteração de domínio aninhado (mesmo recalculando bundle_sha256) => exit 1
+            tampered_dom = copy.deepcopy(bundle)
+            tampered_dom["consolidated_dossier"]["domains"][0]["record_count"] = 999
+            tampered_dom["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(tampered_dom)
+            p_t2 = tmp / "tampered-dom.json"
+            p_t2.write_text(json.dumps(tampered_dom, ensure_ascii=False), encoding="utf-8")
+            proc_t2 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-bundle", str(p_t2), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(proc_t2.returncode, 1)
+            res_t2 = json.loads(proc_t2.stdout)
+            self.assertFalse(res_t2["bundle_valid"])
+            self.assertFalse(res_t2["all_domain_hashes_valid"])
+
+    def test_cli_export_zip_deterministic_and_verify_zip_valid_and_tampered(self) -> None:
+        import zipfile
+        bundle = self._build_valid_reproducibility_bundle("2026-12-27T20:00:00Z<script>alert(9)</script>&")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            b_path = tmp / "bundle.json"
+            b_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+            zip1 = tmp / "out1.zip"
+            zip2 = tmp / "out2.zip"
+
+            p1 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--export-zip", str(b_path), str(zip1), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            p2 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--export-zip", str(b_path), str(zip2), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p1.returncode, 0, msg=p1.stderr)
+            self.assertEqual(p2.returncode, 0, msg=p2.stderr)
+            self.assertEqual(zip1.read_bytes(), zip2.read_bytes(), "ZIP determinístico deve produzir bytes idênticos")
+
+            with zipfile.ZipFile(zip1, "r") as zf:
+                self.assertEqual(sorted(zf.namelist()), list(verifier.ZIP_REQUIRED_ALL_FILES))
+                report_html = zf.read("verification_report.html").decode("utf-8")
+                self.assertIn("&lt;script&gt;alert(9)&lt;/script&gt;&amp;", report_html)
+                self.assertNotIn("<script", report_html.lower())
+
+            # --verify-zip válido + --html-report
+            zip_html = tmp / "zip-report.html"
+            pv = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-zip", str(zip1), "--json", "--html-report", str(zip_html)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(pv.returncode, 0, msg=pv.stderr)
+            pv_json = json.loads(pv.stdout)
+            self.assertTrue(pv_json["archive_valid"])
+            self.assertTrue(pv_json["zip_verification"]["sha256sums_valid"])
+            self.assertIn("@media print", zip_html.read_text(encoding="utf-8"))
+
+            # --export-zip recusa bundle adulterado com exit 1 e não grava ZIP
+            bad_bundle = copy.deepcopy(bundle)
+            bad_bundle["integrity"]["bundle_sha256"] = "f" * 64
+            bad_path = tmp / "bad.json"
+            bad_path.write_text(json.dumps(bad_bundle, ensure_ascii=False), encoding="utf-8")
+            refused_zip = tmp / "refused.zip"
+            p_refuse = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--export-zip", str(bad_path), str(refused_zip)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_refuse.returncode, 1)
+            self.assertFalse(refused_zip.exists())
+
+            # Adulterar um membro dentro do ZIP => --verify-zip exit 1
+            tampered_zip = tmp / "tampered.zip"
+            with zipfile.ZipFile(zip1, "r") as zin, zipfile.ZipFile(tampered_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+                for item in zin.infolist():
+                    data = zin.read(item.filename)
+                    if item.filename == "manifest.json":
+                        data = data + b" "
+                    zout.writestr(item, data)
+            ptz = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-zip", str(tampered_zip), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(ptz.returncode, 1)
+            self.assertFalse(json.loads(ptz.stdout)["archive_valid"])
 
 
 if __name__ == "__main__":

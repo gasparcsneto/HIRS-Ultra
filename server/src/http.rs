@@ -159,6 +159,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/archival-dossier-manifest",
             get(evidence_archival_dossier_manifest),
         )
+        .route(
+            "/personal/evidence/reproducibility-bundle",
+            get(evidence_reproducibility_bundle),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -560,6 +564,19 @@ async fn evidence_archival_dossier_manifest(
         Ok(Json(
             store
                 .evidence_archival_dossier_manifest()
+                .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_reproducibility_bundle(
+    State(db): State<Database>,
+) -> Result<Json<evidence::ReproducibilityBundle>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store
+                .evidence_reproducibility_bundle()
                 .map_err(personal_error)?,
         ))
     })

@@ -7517,3 +7517,133 @@ test('auditoria descritiva de série multi-snapshot local (HIAS) ordena 3 snapsh
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruzada, catálogo filtrável, verifica WebCrypto válido/adulterado, exporta JSON/HTML sem PII e respeita 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const origin = new URL(page.url()).origin
+  const post = async (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+
+  // 1) Estado limpo sem consentimento => 403
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  expect((await page.request.get('/api/personal/evidence/reproducibility-bundle')).status()).toBe(403)
+
+  // 2) Consentimento + dados sintéticos com sentinelas PII
+  const aliasSentinel = 'SENTINELA_HIAB_E2E_APELIDO_8801'
+  const narrativeSentinel = 'SENTINELA_HIAB_E2E_NARRATIVA_8802'
+  const entryId = '88888888-8888-4888-8888-888888888801'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  const liveRes = await page.request.get('/api/personal/evidence/reproducibility-bundle')
+  expect(liveRes.status()).toBe(200)
+  const liveBundle = await liveRes.json()
+  expect(liveBundle.schema).toBe('hirs-ultra.analysis.reproducibility-bundle/v1')
+  expect(liveBundle.integrity_cross_check.manifest_matches_dossier_sha256).toBe(true)
+  expect(liveBundle.integrity_cross_check.domain_count).toBe(13)
+  expect(liveBundle.integrity_cross_check.table_count).toBe(12)
+  expect(JSON.stringify(liveBundle)).not.toContain(aliasSentinel)
+  expect(JSON.stringify(liveBundle)).not.toContain(narrativeSentinel)
+
+  // 3) Navega para #analise?secao=pacote-reprodutibilidade
+  await page.evaluate(() => { location.hash = '#analise?secao=pacote-reprodutibilidade' })
+  const section = page.locator('#pacote-reprodutibilidade')
+  await expect(section).toBeVisible()
+  await expect(section.getByTestId('repro-crosscheck-summary')).toContainText('13 domínios')
+  await expect(section.getByTestId('repro-crosscheck-summary')).toContainText('12 tabelas')
+  await expect(section.getByTestId('repro-manifest-sha256')).toContainText(liveBundle.integrity.manifest_sha256)
+  await expect(section.getByTestId('repro-dossier-sha256')).toContainText(liveBundle.integrity.dossier_sha256)
+  await expect(section.getByTestId('repro-bundle-sha256')).toContainText(/[0-9a-f]{64}/)
+
+  // Verifica ausência de sentinelas PII no DOM
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+
+  // 4) Filtro do catálogo de esquemas
+  const catalogRows = section.locator('[data-testid="repro-schema-catalog"] tbody tr')
+  expect(await catalogRows.count()).toBe(18)
+  await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('bundle')
+  expect(await catalogRows.count()).toBe(1)
+  await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('domain')
+  expect(await catalogRows.count()).toBe(13)
+  await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('todos')
+  expect(await catalogRows.count()).toBe(18)
+
+  // 5) Exportar JSON e HTML sem PII
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Baixar pacote de reprodutibilidade (JSON)' }).click(),
+  ])
+  const jsonStream = await jsonDownload.createReadStream()
+  let exportedJsonText = ''
+  if (jsonStream) {
+    for await (const chunk of jsonStream) exportedJsonText += chunk.toString('utf-8')
+  }
+  expect(exportedJsonText).toContain('hirs-ultra.analysis.reproducibility-bundle/v1')
+  expect(exportedJsonText).not.toContain(aliasSentinel)
+  expect(exportedJsonText).not.toContain(narrativeSentinel)
+
+  const [htmlDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar relatório do pacote (HTML)' }).click(),
+  ])
+  const htmlStream = await htmlDownload.createReadStream()
+  let exportedHtmlText = ''
+  if (htmlStream) {
+    for await (const chunk of htmlStream) exportedHtmlText += chunk.toString('utf-8')
+  }
+  expect(exportedHtmlText).toContain('<!DOCTYPE html>')
+  expect(exportedHtmlText).toContain('@media print')
+  expect(exportedHtmlText.toLowerCase()).not.toContain('<script')
+  expect(exportedHtmlText).not.toContain(aliasSentinel)
+  expect(exportedHtmlText).not.toContain(narrativeSentinel)
+
+  // 6) Verificador Local WebCrypto: aceita pacote válido e sinaliza pacote adulterado
+  const fileInput = section.getByLabel('Selecionar arquivo JSON de pacote de reprodutibilidade para verificação local')
+  await fileInput.setInputFiles({
+    name: 'pacote-valido.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportedJsonText, 'utf-8'),
+  })
+  await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote íntegro (WebCrypto OK)')
+
+  await section.getByRole('button', { name: 'Limpar verificação de pacote' }).click()
+  await expect(section.getByTestId('repro-webcrypto-result')).toHaveCount(0)
+
+  const tampered = JSON.parse(exportedJsonText)
+  tampered.integrity.bundle_sha256 = '0'.repeat(64)
+  await fileInput.setInputFiles({
+    name: 'pacote-adulterado.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tampered), 'utf-8'),
+  })
+  await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote adulterado ou inválido (WebCrypto FALHA)')
+
+  // 7) Viewport 320px sem overflow horizontal
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+  expect(errors).toEqual([])
+})
