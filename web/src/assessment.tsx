@@ -1,5 +1,5 @@
 import { lazy, useEffect, useMemo, useState, type FormEvent } from 'react'
-import { api, planningMethods, send, type PlanningMethod as Method } from './api'
+import { api, ApiError, isAbortError, planningMethods, send, type PlanningMethod as Method } from './api'
 import {
   analysisHref, assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch, observationContext, observationDateOrigin, observationVersions, resultKinds,
   type RecordedProtocolVersions,
@@ -138,6 +138,9 @@ const pendingSettingsWrites = new Set<Promise<void>>()
 
 export async function readDashboardPlan(options: RequestInit) {
   await Promise.all(pendingSettingsWrites)
+  if (options.signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError')
+  }
   return api<Snapshot>('/personal/hmaa', options)
 }
 const atlasLink = (id: string) => atlasHref(id, 'integrativa')
@@ -199,24 +202,30 @@ export function ModularAssessment() {
   const selectedFocus = scopeById.get(draft?.focus ?? '')
   const shownFocus = selectedFocus && !matchingFocus.includes(selectedFocus) ? [selectedFocus, ...matchingFocus] : matchingFocus
 
-  async function perform(task: () => Promise<void>) {
+  async function perform(task: () => Promise<void>, signal?: AbortSignal) {
     setBusy(true)
     setError('')
     setNotice('')
     try {
       await task()
     } catch (exception) {
+      if (signal?.aborted || isAbortError(exception)) return
+      if (exception instanceof ApiError && exception.status === 403) {
+        setError(exception.message)
+        return
+      }
       setError(exception instanceof Error ? exception.message : 'Falha ao acessar as avaliações modulares.')
     } finally {
-      setBusy(false)
+      if (!signal?.aborted) setBusy(false)
     }
   }
 
-  async function reload(scope = reportScope, resetDraft = false, prepareFocus = false) {
+  async function reload(scope = reportScope, resetDraft = false, prepareFocus = false, signal?: AbortSignal) {
     const query = new URLSearchParams()
     if (scope) query.set('scope', scope)
     if (prepare && protocolId) query.set('activity', protocolId)
-    const result = await api<Snapshot>('/personal/hmaa?' + query)
+    const result = await api<Snapshot>('/personal/hmaa?' + query, signal ? { signal } : undefined)
+    if (signal?.aborted) return
     setSnapshot(result)
     setReportScope(result.report.scope)
     setEditScope((current) => current || result.report.scope)
@@ -229,8 +238,17 @@ export function ModularAssessment() {
   }
 
   useEffect(() => {
+    const controller = new AbortController()
+    const abort = () => controller.abort()
+    window.addEventListener('pagehide', abort)
+    window.addEventListener('beforeunload', abort)
     const requested = new URLSearchParams(location.hash.split('?')[1]).get('escopo') ?? ''
-    void perform(() => reload(requested, true, prepare))
+    void perform(() => reload(requested, true, prepare, controller.signal), controller.signal)
+    return () => {
+      window.removeEventListener('pagehide', abort)
+      window.removeEventListener('beforeunload', abort)
+      controller.abort()
+    }
   }, [])
 
   const planLoaded = snapshot !== undefined && draft !== undefined

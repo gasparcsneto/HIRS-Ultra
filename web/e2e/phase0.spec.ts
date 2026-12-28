@@ -3366,6 +3366,19 @@ for (const audio of [
     await task.getByRole('checkbox').check()
     await start.click()
     await expect(answer).not.toBeVisible()
+    // Sob carga, o navegador pode marcar a temporização dos tons fora da faixa e interromper a tentativa;
+    // nesse caso a tentativa é reiniciada (até 3 vezes) antes de responder.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        await answer.waitFor({ state: 'visible', timeout: 8000 })
+        break
+      } catch (error) {
+        const status = await task.getByRole('status').innerText()
+        if (attempt >= 2 || !status.includes('saiu da faixa desta tarefa')) throw error
+        await start.click()
+        await expect(answer).not.toBeVisible()
+      }
+    }
     await answer.click()
     await task.getByRole('button', { name: 'Prefiro pular' }).click()
     const saving = page.waitForRequest((call) => call.method() === 'POST' && call.url().endsWith('/api/personal/hmaa/operate')
@@ -7159,5 +7172,153 @@ test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE
   // 7) Pós-revogação => 403 Forbidden
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect((await page.request.get('/api/personal/evidence/archival-dossier-manifest')).status()).toBe(403)
+  expect(errors).toEqual([])
+})
+
+
+test('comparador descritivo de snapshots locais (HIDE) verifica SHA-256 no navegador, exibe deltas e exporta JSON/HTML sem PII', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const post = async (path: string, body: unknown) =>
+    page.request.post(path, {
+      data: body,
+      headers: { Origin: new URL(page.url()).origin },
+    })
+
+  // 1) Garante estado limpo sem dados prévios e sem consentimento ativo
+  await page.request.delete('/api/data', { headers: { Origin: new URL(page.url()).origin } })
+  await post('/api/personal/revoke', {})
+
+  const aliasSentinel = 'SENTINELA_HIDE_E2E_APELIDO_7172'
+  const narrativeSentinelA = 'SENTINELA_HIDE_E2E_NARRATIVA_A_8182'
+  const narrativeSentinelB = 'SENTINELA_HIDE_E2E_NARRATIVA_B_9192'
+  const entryA = '33333333-3333-4333-8333-333333333331'
+  const entryB = '33333333-3333-4333-8333-333333333332'
+
+  // 2) Ativa consentimento com sentinelas PII e cria registro inicial (Snapshot A)
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryA,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinelA,
+  })).status()).toBe(200)
+
+  const snapARes = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
+  expect(snapARes.status()).toBe(200)
+  const snapshotA = await snapARes.json()
+  expect(snapshotA.schema).toBe('hirs-ultra.evidence.archival-dossier-manifest/v1')
+  expect(JSON.stringify(snapshotA)).not.toContain(aliasSentinel)
+  expect(JSON.stringify(snapshotA)).not.toContain(narrativeSentinelA)
+
+  // 3) Muta estado sintético adicionando segundo registro pessoal e vínculo de evidência
+  expect((await post('/api/personal/entries', {
+    id: entryB,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinelB,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryB,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // 4) Navega para #analise?secao=comparador-snapshots
+  // Navegação só por hash: evita substituir o documento com /api/personal/hmaa ainda em voo
+  // (no WebKit, o cancelamento nessa troca vira pageerror "due to access control checks").
+  await page.evaluate(() => { location.hash = '#analise?secao=comparador-snapshots' })
+  const section = page.locator('#comparador-snapshots')
+  await expect(section).toBeVisible()
+  await expect(section).toContainText('Comparador descritivo de snapshots locais (HIDE)')
+
+  // Carrega Snapshot A via input file e usa dossiê atual como Snapshot B
+  await section.locator('#snapshot-diff-input-a').setInputFiles({
+    name: 'snapshot-a-hiae.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(snapshotA, null, 2), 'utf-8'),
+  })
+  await section.getByRole('button', { name: 'Usar dossiê atual como Snapshot B', exact: true }).click()
+
+  // Valida integridade SHA-256 verificada para A e B e deltas não nulos
+  await expect(section.getByTestId('snapshot-diff-kpi-integrity')).toHaveText('A válido · B válido')
+  const changedCountText = await section.getByTestId('snapshot-diff-kpi-changed').innerText()
+  expect(Number(changedCountText)).toBeGreaterThan(0)
+  await expect(section.getByTestId('snapshot-diff-tables-table')).toContainText('personal_entries')
+  await expect(section.getByTestId('snapshot-diff-tables-table')).toContainText('evidence_links')
+  await expect(section.getByTestId('snapshot-diff-tables-table')).toContainText('+1')
+  await expect(section.getByTestId('snapshot-diff-components-table')).toContainText('consolidated_dossier_master')
+
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinelA)
+  expect(sectionText).not.toContain(narrativeSentinelB)
+
+  // 5) Exporta diff JSON e valida esquema, integridade e zero PII
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar diff descritivo (JSON)', exact: true }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-comparador-snapshots-.*\.json$/)
+  let jsonText = ''
+  for await (const chunk of (await jsonDownload.createReadStream())!) jsonText += chunk.toString('utf8')
+  const exportedJson = JSON.parse(jsonText)
+  expect(exportedJson.schema).toBe('hirs-ultra.analysis.snapshot-diff-report/v1')
+  expect(exportedJson.descriptive_only).toBe(true)
+  expect(exportedJson.both_self_integrity_valid).toBe(true)
+  expect(exportedJson.snapshot_a.integrity_verified).toBe(true)
+  expect(exportedJson.snapshot_b.integrity_verified).toBe(true)
+  expect(exportedJson.table_diffs.find((t: { table_name: string }) => t.table_name === 'personal_entries')?.delta).toBe(1)
+  expect(exportedJson.table_diffs.find((t: { table_name: string }) => t.table_name === 'evidence_links')?.delta).toBe(1)
+  expect(jsonText).not.toContain(aliasSentinel)
+  expect(jsonText).not.toContain(narrativeSentinelA)
+  expect(jsonText).not.toContain(narrativeSentinelB)
+
+  // 6) Exporta relatório HTML imprimível offline e valida autocontenção e zero PII
+  const [htmlDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar relatório de diff imprimível (HTML)', exact: true }).click(),
+  ])
+  expect(htmlDownload.suggestedFilename()).toMatch(/^hirs-comparador-snapshots-.*\.html$/)
+  let htmlText = ''
+  for await (const chunk of (await htmlDownload.createReadStream())!) htmlText += chunk.toString('utf8')
+  expect(htmlText.startsWith('<!DOCTYPE html>')).toBe(true)
+  expect(htmlText).toContain('@media print')
+  expect(htmlText.toLowerCase()).not.toContain('<script')
+  expect(htmlText.toLowerCase()).not.toContain('http://')
+  expect(htmlText.toLowerCase()).not.toContain('https://')
+  expect(htmlText).not.toContain(aliasSentinel)
+  expect(htmlText).not.toContain(narrativeSentinelA)
+  expect(htmlText).not.toContain(narrativeSentinelB)
+
+  // 7) Valida responsividade 320px sob DejaVu Sans
+  await page.setViewportSize({ width: 320, height: 800 })
+  const overflow = await page.evaluate(() => {
+    const prev = document.documentElement.style.fontFamily
+    document.documentElement.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const controls = Array.from(document.querySelectorAll('#comparador-snapshots input, #comparador-snapshots button, #comparador-snapshots code')) as HTMLElement[]
+    const prevControls = controls.map((el) => el.style.fontFamily)
+    for (const el of controls) el.style.fontFamily = '"DejaVu Sans", sans-serif'
+    const diff = document.documentElement.scrollWidth - document.documentElement.clientWidth
+    document.documentElement.style.fontFamily = prev
+    controls.forEach((el, idx) => { el.style.fontFamily = prevControls[idx] })
+    return diff
+  })
+  expect(overflow).toBeLessThanOrEqual(0)
+
+  // 8) Testa limpeza e baseline A = B
+  await section.getByRole('button', { name: 'Limpar comparação de snapshots', exact: true }).click()
+  await expect(section.getByTestId('snapshot-diff-kpi-integrity')).toHaveCount(0)
+  await section.getByRole('button', { name: 'Carregar comparação com estado atual (A = B)', exact: true }).click()
+  await expect(section.getByTestId('snapshot-diff-kpi-changed')).toHaveText('0')
+  await expect(section.getByTestId('snapshot-diff-kpi-integrity')).toHaveText('A válido · B válido')
+
+  // 9) Revoga consentimento e confirma zero erros de página
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })

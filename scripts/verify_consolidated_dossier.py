@@ -29,9 +29,11 @@ from typing import Any
 
 API_SCHEMA = "hirs-ultra.evidence.consolidated-dossier/v1"
 UI_BUNDLE_SCHEMA = "hirs-ultra.analysis.consolidated-dossier/v1"
+UI_SNAPSHOT_SCHEMA = "hirs-ultra.analysis.consolidated-dossier-snapshot/v1"
 ARCHIVAL_MANIFEST_SCHEMA = "hirs-ultra.evidence.archival-dossier-manifest/v1"
 ARCHIVAL_BUNDLE_SCHEMA = "hirs-ultra.analysis.archival-dossier-bundle/v1"
 CLI_OUTPUT_SCHEMA = "hirs-ultra.cli.consolidated-dossier-verification/v1"
+DIFF_REPORT_SCHEMA = "hirs-ultra.analysis.snapshot-diff-report/v1"
 
 ABSTENTION_TEXT = (
     "Verificação criptográfica offline e comparação estritamente descritiva de manifestos "
@@ -204,7 +206,10 @@ def parse_snapshot(raw: Any) -> dict[str, Any]:
 
     if schema == API_SCHEMA:
         pass
-    elif schema == UI_BUNDLE_SCHEMA:
+    elif schema in (UI_BUNDLE_SCHEMA, UI_SNAPSHOT_SCHEMA):
+        nested = root_obj.get("dossier") if root_obj.get("dossier") is not None else root_obj.get("snapshot")
+        if nested is not None and isinstance(nested, dict):
+            obj = _require_dict(nested, "dossier")
         provenance_check = root_obj.get("provenance")
         if provenance_check is not None:
             provenance_check = _require_dict(provenance_check, "provenance")
@@ -620,6 +625,9 @@ def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
                     "record_count_a": da["record_count"],
                     "record_count_b": db["record_count"],
                     "record_count_delta": rec_delta,
+                    "total_items_a": da["record_count"],
+                    "total_items_b": db["record_count"],
+                    "delta_items": rec_delta,
                     "evidence_link_count_a": da["evidence_link_count"],
                     "evidence_link_count_b": db["evidence_link_count"],
                     "evidence_link_count_delta": link_delta,
@@ -644,6 +652,9 @@ def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
                     "record_count_a": None,
                     "record_count_b": db["record_count"],
                     "record_count_delta": db["record_count"],
+                    "total_items_a": None,
+                    "total_items_b": db["record_count"],
+                    "delta_items": db["record_count"],
                     "evidence_link_count_a": None,
                     "evidence_link_count_b": db["evidence_link_count"],
                     "evidence_link_count_delta": db["evidence_link_count"],
@@ -669,6 +680,9 @@ def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
                     "record_count_a": da["record_count"],
                     "record_count_b": None,
                     "record_count_delta": -da["record_count"],
+                    "total_items_a": da["record_count"],
+                    "total_items_b": None,
+                    "delta_items": -da["record_count"],
                     "evidence_link_count_a": da["evidence_link_count"],
                     "evidence_link_count_b": None,
                     "evidence_link_count_delta": -da["evidence_link_count"],
@@ -699,6 +713,7 @@ def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
                 "row_count_a": ra,
                 "row_count_b": rb,
                 "row_delta": delta,
+                "delta": delta,
                 "changed": changed,
             }
         )
@@ -721,31 +736,109 @@ def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
         ),
     }
 
+    comp_a = {c["component_key"]: c for c in (ver_a.get("component_digests") or [])}
+    comp_b = {c["component_key"]: c for c in (ver_b.get("component_digests") or [])}
+    all_comp_keys = sorted(set(comp_a.keys()) | set(comp_b.keys()))
+    component_digests_diffs: list[dict[str, Any]] = []
+    components_unchanged = 0
+    components_modified = 0
+    components_added = 0
+    components_removed = 0
+    for ckey in all_comp_keys:
+        ca = comp_a.get(ckey)
+        cb = comp_b.get(ckey)
+        if ca is not None and cb is not None:
+            same = ca["sha256"] == cb["sha256"] and bool(ca["valid"]) and bool(cb["valid"])
+            cstatus = "unchanged" if same else "modified"
+            if same:
+                components_unchanged += 1
+            else:
+                components_modified += 1
+            component_digests_diffs.append(
+                {
+                    "component_key": ckey,
+                    "phase_code": cb["phase_code"],
+                    "status": cstatus,
+                    "sha256_a": ca["sha256"],
+                    "sha256_b": cb["sha256"],
+                    "valid_a": bool(ca["valid"]),
+                    "valid_b": bool(cb["valid"]),
+                }
+            )
+        elif cb is not None:
+            components_added += 1
+            component_digests_diffs.append(
+                {
+                    "component_key": ckey,
+                    "phase_code": cb["phase_code"],
+                    "status": "added",
+                    "sha256_a": None,
+                    "sha256_b": cb["sha256"],
+                    "valid_a": None,
+                    "valid_b": bool(cb["valid"]),
+                }
+            )
+        else:
+            assert ca is not None
+            components_removed += 1
+            component_digests_diffs.append(
+                {
+                    "component_key": ckey,
+                    "phase_code": ca["phase_code"],
+                    "status": "removed",
+                    "sha256_a": ca["sha256"],
+                    "sha256_b": None,
+                    "valid_a": bool(ca["valid"]),
+                    "valid_b": None,
+                }
+            )
+
     master_sha256_identical = (
         ver_a["self_integrity_valid"]
         and ver_b["self_integrity_valid"]
         and ver_a["recomputed_master_sha256"] == ver_b["recomputed_master_sha256"]
     )
+    manifest_sha256_identical: bool | None = None
+    if ver_a.get("is_archival_manifest") and ver_b.get("is_archival_manifest"):
+        manifest_sha256_identical = (
+            ver_a["self_integrity_valid"]
+            and ver_b["self_integrity_valid"]
+            and ver_a.get("recomputed_manifest_sha256") == ver_b.get("recomputed_manifest_sha256")
+        )
 
     return {
-        "schema": CLI_OUTPUT_SCHEMA,
+        "schema": DIFF_REPORT_SCHEMA,
+        "descriptive_only": True,
         "both_self_integrity_valid": ver_a["self_integrity_valid"] and ver_b["self_integrity_valid"],
         "master_sha256_identical": master_sha256_identical,
+        "manifest_sha256_identical": manifest_sha256_identical,
         "snapshot_a": {
+            "schema": ver_a["snapshot_schema"],
             "snapshot_schema": ver_a["snapshot_schema"],
             "snapshot_generated_at": ver_a["snapshot_generated_at"],
+            "is_archival_manifest": ver_a["is_archival_manifest"],
+            "master_sha256": ver_a["recomputed_master_sha256"],
             "claimed_master_sha256": ver_a["claimed_master_sha256"],
             "recomputed_master_sha256": ver_a["recomputed_master_sha256"],
+            "manifest_sha256": ver_a.get("recomputed_manifest_sha256"),
+            "manifest_sha256_valid": ver_a.get("manifest_sha256_valid"),
+            "integrity_verified": ver_a["self_integrity_valid"],
             "self_integrity_valid": ver_a["self_integrity_valid"],
             "privacy_guards_intact": ver_a["privacy_guards_intact"],
             "domain_count": ver_a["domain_count"],
             "table_count": ver_a["table_count"],
         },
         "snapshot_b": {
+            "schema": ver_b["snapshot_schema"],
             "snapshot_schema": ver_b["snapshot_schema"],
             "snapshot_generated_at": ver_b["snapshot_generated_at"],
+            "is_archival_manifest": ver_b["is_archival_manifest"],
+            "master_sha256": ver_b["recomputed_master_sha256"],
             "claimed_master_sha256": ver_b["claimed_master_sha256"],
             "recomputed_master_sha256": ver_b["recomputed_master_sha256"],
+            "manifest_sha256": ver_b.get("recomputed_manifest_sha256"),
+            "manifest_sha256_valid": ver_b.get("manifest_sha256_valid"),
+            "integrity_verified": ver_b["self_integrity_valid"],
             "self_integrity_valid": ver_b["self_integrity_valid"],
             "privacy_guards_intact": ver_b["privacy_guards_intact"],
             "domain_count": ver_b["domain_count"],
@@ -757,8 +850,13 @@ def compare_snapshots(raw_a: Any, raw_b: Any) -> dict[str, Any]:
         "domains_removed_count": domains_removed,
         "tables_unchanged_count": tables_unchanged,
         "tables_modified_count": tables_modified,
+        "components_unchanged_count": components_unchanged,
+        "components_modified_count": components_modified,
+        "components_added_count": components_added,
+        "components_removed_count": components_removed,
         "domain_diffs": domain_diffs,
         "table_diffs": table_diffs,
+        "component_digests_diffs": component_digests_diffs,
         "hygiene_diff": hygiene_diff,
         "abstention": ABSTENTION_TEXT,
     }
@@ -966,6 +1064,152 @@ def render_html_report(result: dict[str, Any], source_label: str) -> str:
     )
 
 
+def render_diff_html_report(result: dict[str, Any], label_a: str, label_b: str) -> str:
+    """Gera relatório descritivo imprimível autocontido de diff A vs B em HTML (zero scripts, zero recursos externos)."""
+    esc = lambda s: html.escape(str(s), quote=True)
+    both_ok = bool(result["both_self_integrity_valid"])
+    status_label = (
+        "AMBOS OS SNAPSHOTS ÍNTEGROS (SHA-256 VERIFICADO)"
+        if both_ok
+        else "ATENÇÃO: INTEGRIDADE COMPROMETIDA EM PELO MENOS UM SNAPSHOT"
+    )
+    status_class = "ok" if both_ok else "bad"
+    snap_a = result["snapshot_a"]
+    snap_b = result["snapshot_b"]
+
+    manifest_rows = ""
+    if snap_a.get("manifest_sha256") or snap_b.get("manifest_sha256"):
+        manifest_rows = (
+            f"<tr><th>Manifesto SHA-256</th>"
+            f"<td><code>{esc(snap_a.get('manifest_sha256') or '—')}</code></td>"
+            f"<td><code>{esc(snap_b.get('manifest_sha256') or '—')}</code></td></tr>"
+        )
+
+    component_section = ""
+    comp_diffs = result.get("component_digests_diffs") or []
+    if comp_diffs:
+        comp_trs = "".join(
+            "<tr>"
+            f"<td><code>{esc(c['component_key'])}</code></td>"
+            f"<td>{esc(c['phase_code'])}</td>"
+            f"<td>{esc(c['status'])}</td>"
+            f"<td><code>{esc(c.get('sha256_a') or '—')}</code></td>"
+            f"<td><code>{esc(c.get('sha256_b') or '—')}</code></td>"
+            "</tr>"
+            for c in comp_diffs
+        )
+        component_section = (
+            "<section>"
+            f"<h2>Digests de componentes ({esc(len(comp_diffs))})</h2>"
+            "<table><thead><tr><th>Componente</th><th>Fase</th><th>Situação</th><th>SHA-256 A</th><th>SHA-256 B</th></tr></thead>"
+            f"<tbody>{comp_trs}</tbody></table>"
+            "</section>"
+        )
+
+    domain_trs = "".join(
+        "<tr>"
+        f"<td>{esc(d['phase_code'])}</td>"
+        f"<td><code>{esc(d['domain_key'])}</code><div class=\"sub\">{esc(d['label'])}</div></td>"
+        f"<td>{esc(d['status'])}</td>"
+        f"<td>{esc('—' if d['record_count_a'] is None else d['record_count_a'])}</td>"
+        f"<td>{esc('—' if d['record_count_b'] is None else d['record_count_b'])}</td>"
+        f"<td>{esc(_fmt_delta(d['record_count_delta']))}</td>"
+        f"<td><code>{esc((d['domain_sha256_a'] or '—')[:16])}</code> → <code>{esc((d['domain_sha256_b'] or '—')[:16])}</code></td>"
+        "</tr>"
+        for d in result["domain_diffs"]
+    )
+
+    table_trs = "".join(
+        "<tr>"
+        f"<td><code>{esc(t['table_name'])}</code></td>"
+        f"<td>{esc('—' if t['row_count_a'] is None else t['row_count_a'])}</td>"
+        f"<td>{esc('—' if t['row_count_b'] is None else t['row_count_b'])}</td>"
+        f"<td>{esc(_fmt_delta(t['row_delta']))}</td>"
+        f"<td>{'Alterada' if t['changed'] else 'Inalterada'}</td>"
+        "</tr>"
+        for t in result["table_diffs"]
+    )
+
+    hyg = result["hygiene_diff"]
+
+    return (
+        "<!DOCTYPE html>\n"
+        "<html lang=\"pt-BR\">\n"
+        "<head>\n"
+        "<meta charset=\"utf-8\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        "<title>HIRS Ultra — Relatório Descritivo de Comparação de Snapshots (Offline)</title>\n"
+        "<style>\n"
+        "body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}\n"
+        "h1,h2{color:#0f172a;margin:0 0 8px 0;}\n"
+        "h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}\n"
+        ".badge{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600;font-size:0.9rem;}\n"
+        ".badge.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;}\n"
+        ".badge.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}\n"
+        ".kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0;}\n"
+        ".kpi{border:1px solid #cbd5e1;padding:10px;border-radius:6px;background:#f8fafc;}\n"
+        ".kpi strong{display:block;font-size:1.15rem;margin-top:4px;}\n"
+        "table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}\n"
+        "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}\n"
+        "th{background:#f8fafc;}\n"
+        "code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}\n"
+        ".sub{color:#475569;font-size:0.8rem;}\n"
+        ".abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}\n"
+        "@media print{body{margin:12mm;} section{break-inside:avoid;}}\n"
+        "</style>\n"
+        "</head>\n"
+        "<body>\n"
+        "<header>"
+        "<h1>HIRS Ultra — Comparação Descritiva Offline de Snapshots (B − A)</h1>"
+        f"<p><span class=\"badge {status_class}\">{esc(status_label)}</span></p>"
+        "</header>"
+        "<section class=\"kpis\">"
+        f"<div class=\"kpi\"><span>Domínios alterados</span><strong>{esc(result['domains_modified_count'] + result['domains_added_count'] + result['domains_removed_count'])}</strong></div>"
+        f"<div class=\"kpi\"><span>Domínios inalterados</span><strong>{esc(result['domains_unchanged_count'])}</strong></div>"
+        f"<div class=\"kpi\"><span>Tabelas com variação</span><strong>{esc(result['tables_modified_count'])}</strong></div>"
+        f"<div class=\"kpi\"><span>Master SHA-256</span><strong>{'Idênticos' if result['master_sha256_identical'] else 'Diferentes'}</strong></div>"
+        "</section>"
+        "<section>"
+        "<h2>Metadados e integridade criptográfica (Snapshot A vs Snapshot B)</h2>"
+        "<table><thead><tr><th>Campo</th><th>Snapshot A</th><th>Snapshot B</th></tr></thead><tbody>"
+        f"<tr><th>Origem</th><td><code>{esc(label_a)}</code></td><td><code>{esc(label_b)}</code></td></tr>"
+        f"<tr><th>Esquema</th><td><code>{esc(snap_a['snapshot_schema'])}</code></td><td><code>{esc(snap_b['snapshot_schema'])}</code></td></tr>"
+        f"<tr><th>Gerado em</th><td>{esc(snap_a.get('snapshot_generated_at') or '—')}</td><td>{esc(snap_b.get('snapshot_generated_at') or '—')}</td></tr>"
+        f"<tr><th>Integridade SHA-256</th><td>{'VÁLIDO' if snap_a['self_integrity_valid'] else 'INVÁLIDO'}</td><td>{'VÁLIDO' if snap_b['self_integrity_valid'] else 'INVÁLIDO'}</td></tr>"
+        f"<tr><th>Salvaguardas de privacidade</th><td>{'Íntegras' if snap_a['privacy_guards_intact'] else 'VIOLADAS'}</td><td>{'Íntegras' if snap_b['privacy_guards_intact'] else 'VIOLADAS'}</td></tr>"
+        f"<tr><th>Master SHA-256 recalculado</th><td><code>{esc(snap_a['recomputed_master_sha256'])}</code></td><td><code>{esc(snap_b['recomputed_master_sha256'])}</code></td></tr>"
+        f"{manifest_rows}"
+        "</tbody></table>"
+        "</section>"
+        f"{component_section}"
+        "<section>"
+        f"<h2>Diferenças descritivas por domínio ({esc(len(result['domain_diffs']))})</h2>"
+        "<table><thead><tr><th>Fase</th><th>Domínio</th><th>Situação</th><th>Registros A</th><th>Registros B</th><th>Δ</th><th>SHA-256 (16 hex)</th></tr></thead>"
+        f"<tbody>{domain_trs}</tbody></table>"
+        "</section>"
+        "<section>"
+        f"<h2>Variação de contagens nas tabelas SQLCipher ({esc(len(result['table_diffs']))})</h2>"
+        "<table><thead><tr><th>Tabela</th><th>Linhas A</th><th>Linhas B</th><th>Δ (B − A)</th><th>Situação</th></tr></thead>"
+        f"<tbody>{table_trs}</tbody></table>"
+        "</section>"
+        "<section>"
+        "<h2>Variação de higiene referencial e consentimento (B − A)</h2>"
+        "<table><tbody>"
+        f"<tr><th>Δ eventos de consentimento ativos</th><td>{esc(_fmt_delta(hyg['active_consent_events_delta']))}</td></tr>"
+        f"<tr><th>Δ eventos de consentimento revogados</th><td>{esc(_fmt_delta(hyg['revoked_consent_events_delta']))}</td></tr>"
+        f"<tr><th>Δ vínculos de evidência totais</th><td>{esc(_fmt_delta(hyg['evidence_links_total_delta']))}</td></tr>"
+        f"<tr><th>Δ vínculos órfãos</th><td>{esc(_fmt_delta(hyg['orphan_evidence_links_delta']))}</td></tr>"
+        "</tbody></table>"
+        "</section>"
+        "<section class=\"abstention\"><strong>Abstenção científica explícita:</strong> "
+        f"{esc(result['abstention'])} Diferenças estruturais, de contagem ou de hash entre dois snapshots locais "
+        "nunca representam evolução clínica, melhora, piora, escore psicométrico ou diagnóstico."
+        "</section>"
+        "</body>\n"
+        "</html>\n"
+    )
+
+
 def _load_json_file(path: Path) -> Any:
     try:
         text = path.read_text(encoding="utf-8")
@@ -984,41 +1228,73 @@ def main(argv: list[str] | None = None) -> int:
             "para snapshots do dossiê consolidado do HIRS Ultra."
         )
     )
-    parser.add_argument("snapshot", type=Path, help="Caminho para o arquivo JSON do dossiê consolidado.")
+    parser.add_argument(
+        "snapshot",
+        type=Path,
+        nargs="?",
+        default=None,
+        help="Caminho para o arquivo JSON do dossiê consolidado ou manifesto arquivável.",
+    )
     parser.add_argument(
         "--diff",
         type=Path,
+        nargs="+",
         default=None,
-        metavar="OTHER_SNAPSHOT",
-        help="Compara o snapshot principal (A) com um segundo snapshot (B) completamente offline.",
+        metavar="SNAPSHOT",
+        help=(
+            "Compara dois snapshots completamente offline. Aceita tanto "
+            "'snapshot_a.json --diff snapshot_b.json' quanto '--diff snapshot_a.json snapshot_b.json'."
+        ),
     )
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Emite resultado estruturado em JSON (esquema hirs-ultra.cli.consolidated-dossier-verification/v1).",
+        help="Emite resultado estruturado em JSON.",
     )
     parser.add_argument(
         "--html-report",
         type=Path,
         default=None,
         metavar="REPORT_HTML",
-        help="Grava um relatório arquivável imprimível autocontido em HTML (zero recursos externos).",
+        help="Grava um relatório arquivável ou de diff imprimível autocontido em HTML (zero recursos externos).",
     )
     args = parser.parse_args(argv)
 
     try:
-        raw_a = _load_json_file(args.snapshot)
         if args.diff is not None:
-            if args.html_report is not None:
-                raise SnapshotValidationError("--html-report não pode ser combinado com --diff.")
-            raw_b = _load_json_file(args.diff)
+            if len(args.diff) == 1 and args.snapshot is not None:
+                path_a = args.snapshot
+                path_b = args.diff[0]
+            elif len(args.diff) == 2 and args.snapshot is None:
+                path_a = args.diff[0]
+                path_b = args.diff[1]
+            else:
+                raise SnapshotValidationError(
+                    "Uso inválido de --diff. Informe 'snapshot_a.json --diff snapshot_b.json' "
+                    "ou '--diff snapshot_a.json snapshot_b.json'."
+                )
+            raw_a = _load_json_file(path_a)
+            raw_b = _load_json_file(path_b)
             result = compare_snapshots(raw_a, raw_b)
             ok = result["both_self_integrity_valid"]
+            if args.html_report is not None:
+                html_content = render_diff_html_report(result, str(path_a), str(path_b))
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML de diff em '{args.html_report}': {exc}"
+                    ) from exc
             if args.json:
                 print(json.dumps(result, ensure_ascii=False, indent=2))
             else:
-                print(_format_human_diff(result, str(args.snapshot), str(args.diff)))
+                print(_format_human_diff(result, str(path_a), str(path_b)))
             return 0 if ok else 1
+
+        if args.snapshot is None:
+            raise SnapshotValidationError("Informe o caminho do snapshot JSON ou utilize --diff A.json B.json.")
+        raw_a = _load_json_file(args.snapshot)
 
         result = verify_snapshot(raw_a)
         ok = result["self_integrity_valid"]

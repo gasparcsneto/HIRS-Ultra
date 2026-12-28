@@ -1927,3 +1927,782 @@ export function buildPrintableArchivalHtml(manifest: ArchivalDossierManifest, ex
     '',
   ].join('\n')
 }
+
+
+// === HIDE: Verificação offline SHA-256 via WebCrypto e comparador descritivo local (A vs B) ===
+
+const HIDE_CONSOLIDATED_API_SCHEMA = 'hirs-ultra.evidence.consolidated-dossier/v1'
+const HIDE_CONSOLIDATED_UI_SCHEMA = 'hirs-ultra.analysis.consolidated-dossier/v1'
+const HIDE_CONSOLIDATED_UI_SNAPSHOT_SCHEMA = 'hirs-ultra.analysis.consolidated-dossier-snapshot/v1'
+const HIDE_ARCHIVAL_MANIFEST_SCHEMA = 'hirs-ultra.evidence.archival-dossier-manifest/v1'
+const HIDE_ARCHIVAL_BUNDLE_SCHEMA = 'hirs-ultra.analysis.archival-dossier-bundle/v1'
+export const SNAPSHOT_DIFF_REPORT_SCHEMA = 'hirs-ultra.analysis.snapshot-diff-report/v1'
+
+const HIDE_ABSTENTION_TEXT =
+  'Comparação estritamente descritiva de manifestos de domínio, contagens das 12 tabelas SQLCipher, ' +
+  'digests de componentes e higiene referencial entre dois snapshots locais verificados por SHA-256 no navegador. ' +
+  'Mantém abstenção explícita de inferência conjunta ou clínica e nunca implica evolução clínica, melhora, ' +
+  'piora, escore psicométrico, índice global, confiabilidade, ranking ou diagnóstico.'
+
+export interface LocalSnapshotComponentCheck {
+  component_key: string
+  phase_code: string
+  sha256: string
+  valid: boolean
+}
+
+export interface LocalSnapshotDomainCheck {
+  domain_key: string
+  phase_code: string
+  label: string
+  claimed_domain_sha256: string
+  recomputed_domain_sha256: string
+  domain_sha256_valid: boolean
+  source_audit_sha256: string | null
+  record_count: number
+  evidence_link_count: number
+  revoked_or_inactive_count: number
+}
+
+export interface LocalSnapshotVerification {
+  snapshot_schema: string
+  snapshot_generated_at: string | null
+  is_archival_manifest: boolean
+  claimed_master_sha256: string
+  recomputed_master_sha256: string
+  master_sha256_valid: boolean
+  claimed_manifest_sha256: string | null
+  recomputed_manifest_sha256: string | null
+  manifest_sha256_valid: boolean | null
+  all_domain_hashes_valid: boolean
+  component_digests_valid: boolean | null
+  privacy_guards_intact: boolean
+  self_integrity_valid: boolean
+  domain_count: number
+  table_count: number
+  domains: LocalSnapshotDomainCheck[]
+  table_counts: ConsolidatedTableCount[]
+  integrity_hygiene: ConsolidatedIntegrityHygiene
+  component_digests: LocalSnapshotComponentCheck[]
+}
+
+export interface LocalDomainDiff {
+  domain_key: string
+  phase_code: string
+  label: string
+  status: 'unchanged' | 'modified' | 'added' | 'removed'
+  domain_sha256_a: string | null
+  domain_sha256_b: string | null
+  domain_sha256_valid_a: boolean | null
+  domain_sha256_valid_b: boolean | null
+  source_audit_sha256_changed: boolean
+  record_count_a: number | null
+  record_count_b: number | null
+  record_count_delta: number
+  total_items_a: number | null
+  total_items_b: number | null
+  delta_items: number
+  evidence_link_count_a: number | null
+  evidence_link_count_b: number | null
+  evidence_link_count_delta: number
+  revoked_or_inactive_count_a: number | null
+  revoked_or_inactive_count_b: number | null
+  revoked_or_inactive_count_delta: number
+}
+
+export interface LocalTableDiff {
+  table_name: string
+  row_count_a: number | null
+  row_count_b: number | null
+  row_delta: number
+  delta: number
+  changed: boolean
+}
+
+export interface LocalComponentDigestDiff {
+  component_key: string
+  phase_code: string
+  status: 'unchanged' | 'modified' | 'added' | 'removed'
+  sha256_a: string | null
+  sha256_b: string | null
+  valid_a: boolean | null
+  valid_b: boolean | null
+}
+
+export interface LocalSnapshotSummaryMeta {
+  schema: string
+  snapshot_schema: string
+  snapshot_generated_at: string | null
+  is_archival_manifest: boolean
+  master_sha256: string
+  claimed_master_sha256: string
+  recomputed_master_sha256: string
+  manifest_sha256: string | null
+  manifest_sha256_valid: boolean | null
+  integrity_verified: boolean
+  self_integrity_valid: boolean
+  privacy_guards_intact: boolean
+  domain_count: number
+  table_count: number
+}
+
+export interface LocalSnapshotDiffReport {
+  schema: string
+  descriptive_only: true
+  both_self_integrity_valid: boolean
+  master_sha256_identical: boolean
+  manifest_sha256_identical: boolean | null
+  snapshot_a: LocalSnapshotSummaryMeta
+  snapshot_b: LocalSnapshotSummaryMeta
+  domains_unchanged_count: number
+  domains_modified_count: number
+  domains_added_count: number
+  domains_removed_count: number
+  tables_unchanged_count: number
+  tables_modified_count: number
+  components_unchanged_count: number
+  components_modified_count: number
+  components_added_count: number
+  components_removed_count: number
+  domain_diffs: LocalDomainDiff[]
+  table_diffs: LocalTableDiff[]
+  component_digests_diffs: LocalComponentDigestDiff[]
+  hygiene_diff: SnapshotPairHygieneDiff
+  abstention: string
+}
+
+async function sha256HexUtf8(payload: unknown): Promise<string> {
+  const bytes = new TextEncoder().encode(JSON.stringify(payload))
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+function asRecord(value: unknown, field: string): Record<string, unknown> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error(`${field}: esperado um objeto JSON.`)
+  }
+  return value as Record<string, unknown>
+}
+
+export async function verifyLocalSnapshotOffline(raw: unknown, label: string): Promise<LocalSnapshotVerification> {
+  const root = asRecord(raw, label)
+  const schema = typeof root.schema === 'string' ? root.schema : ''
+  let obj = root
+  let isArchival = false
+
+  if (schema === HIDE_CONSOLIDATED_API_SCHEMA) {
+    // OK
+  } else if (schema === HIDE_CONSOLIDATED_UI_SCHEMA || schema === HIDE_CONSOLIDATED_UI_SNAPSHOT_SCHEMA) {
+    const nested = root.dossier ?? root.snapshot
+    if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+      obj = nested as Record<string, unknown>
+    }
+    const prov = root.provenance
+    if (prov && typeof prov === 'object' && !Array.isArray(prov)) {
+      const src = (prov as Record<string, unknown>).source_schema
+      if (typeof src === 'string' && src !== HIDE_CONSOLIDATED_API_SCHEMA) {
+        throw new Error(`${label}: provenance.source_schema inválido (${src}).`)
+      }
+    }
+  } else if (schema === HIDE_ARCHIVAL_MANIFEST_SCHEMA) {
+    isArchival = true
+  } else if (schema === HIDE_ARCHIVAL_BUNDLE_SCHEMA) {
+    isArchival = true
+    if (root.manifest !== undefined && root.manifest !== null) {
+      obj = asRecord(root.manifest, `${label}.manifest`)
+      if (obj.schema !== HIDE_ARCHIVAL_MANIFEST_SCHEMA) {
+        throw new Error(`${label}: manifest.schema inválido.`)
+      }
+    }
+  } else {
+    throw new Error(
+      `${label}: esquema não suportado ("${schema || 'ausente'}"). Use dossiê consolidado (API/UI) ou pacote/manifesto arquivável (HIAE).`,
+    )
+  }
+
+  const provenance =
+    obj.provenance && typeof obj.provenance === 'object' && !Array.isArray(obj.provenance)
+      ? (obj.provenance as Record<string, unknown>)
+      : null
+
+  const rawMaster =
+    typeof obj.master_sha256 === 'string' && obj.master_sha256.trim()
+      ? obj.master_sha256.trim()
+      : provenance && typeof provenance.master_sha256 === 'string' && provenance.master_sha256.trim()
+        ? provenance.master_sha256.trim()
+        : ''
+  if (!rawMaster) {
+    throw new Error(`${label}: campo obrigatório master_sha256 ausente.`)
+  }
+
+  const generatedAt =
+    typeof obj.generated_at === 'string'
+      ? obj.generated_at
+      : provenance && typeof provenance.generated_at === 'string'
+        ? provenance.generated_at
+        : null
+
+  if (!Array.isArray(obj.domains) || !Array.isArray(obj.table_counts)) {
+    throw new Error(`${label}: campos domains e table_counts devem ser listas.`)
+  }
+  const hygiene = asRecord(obj.integrity_hygiene, `${label}.integrity_hygiene`) as unknown as ConsolidatedIntegrityHygiene
+  const domainsRaw = obj.domains as ConsolidatedDomainManifest[]
+  const tableCounts = obj.table_counts as ConsolidatedTableCount[]
+
+  const seenDomains = new Set<string>()
+  let hasDuplicateDomains = false
+  const recomputedPairs: { domain_key: string; domain_sha256: string }[] = []
+  const domainChecks: LocalSnapshotDomainCheck[] = []
+
+  for (const d of domainsRaw) {
+    if (seenDomains.has(d.domain_key)) hasDuplicateDomains = true
+    else seenDomains.add(d.domain_key)
+
+    const recomputed = await sha256HexUtf8({
+      domain_key: d.domain_key,
+      phase_code: d.phase_code,
+      label: d.label,
+      section_anchor: d.section_anchor,
+      tables: d.tables,
+      record_count: d.record_count,
+      evidence_link_count: d.evidence_link_count,
+      revoked_or_inactive_count: d.revoked_or_inactive_count,
+      earliest_recorded_at: d.earliest_recorded_at ?? null,
+      latest_recorded_at: d.latest_recorded_at ?? null,
+      has_records: d.has_records,
+      redacted_fields: d.redacted_fields,
+      source_audit_sha256: d.source_audit_sha256 ?? null,
+    })
+    const valid = recomputed === d.domain_sha256
+    recomputedPairs.push({ domain_key: d.domain_key, domain_sha256: recomputed })
+    domainChecks.push({
+      domain_key: d.domain_key,
+      phase_code: d.phase_code,
+      label: d.label,
+      claimed_domain_sha256: d.domain_sha256,
+      recomputed_domain_sha256: recomputed,
+      domain_sha256_valid: valid,
+      source_audit_sha256: d.source_audit_sha256 ?? null,
+      record_count: d.record_count,
+      evidence_link_count: d.evidence_link_count,
+      revoked_or_inactive_count: d.revoked_or_inactive_count,
+    })
+  }
+
+  const seenTables = new Set<string>()
+  let hasDuplicateTables = false
+  for (const tc of tableCounts) {
+    if (seenTables.has(tc.table_name)) hasDuplicateTables = true
+    else seenTables.add(tc.table_name)
+  }
+
+  const recomputedMaster = await sha256HexUtf8({
+    schema: HIDE_CONSOLIDATED_API_SCHEMA,
+    domains: recomputedPairs,
+    table_counts: tableCounts.map((tc) => ({ table_name: tc.table_name, row_count: tc.row_count })),
+    integrity_hygiene: {
+      active_consent_events: hygiene.active_consent_events,
+      revoked_consent_events: hygiene.revoked_consent_events,
+      evidence_links_total: hygiene.evidence_links_total,
+      orphan_evidence_links_count: hygiene.orphan_evidence_links_count,
+      personal_entries_narrative_exposed: hygiene.personal_entries_narrative_exposed,
+      personal_profile_alias_exposed: hygiene.personal_profile_alias_exposed,
+    },
+  })
+
+  const allDomainHashesValid =
+    domainsRaw.length > 0 && !hasDuplicateDomains && domainChecks.every((d) => d.domain_sha256_valid)
+  const masterSha256Valid = recomputedMaster === rawMaster
+  let privacyGuardsIntact =
+    hygiene.personal_entries_narrative_exposed === false && hygiene.personal_profile_alias_exposed === false
+
+  let claimedManifestSha: string | null = null
+  let recomputedManifestSha: string | null = null
+  let manifestShaValid: boolean | null = null
+  let componentDigestsValid: boolean | null = null
+  const componentDigestsOut: LocalSnapshotComponentCheck[] = []
+  let privacyGuaranteesValid: boolean | null = null
+
+  if (isArchival) {
+    const manifestObj = obj as unknown as ArchivalDossierManifest
+    claimedManifestSha = typeof manifestObj.manifest_sha256 === 'string' ? manifestObj.manifest_sha256.trim() : ''
+    if (!claimedManifestSha) {
+      throw new Error(`${label}: campo manifest_sha256 ausente no manifesto arquivável.`)
+    }
+    const compList = Array.isArray(manifestObj.component_digests) ? manifestObj.component_digests : []
+    const pg = manifestObj.privacy_guarantees
+    if (!pg || typeof pg !== 'object') {
+      throw new Error(`${label}: campo privacy_guarantees ausente no manifesto arquivável.`)
+    }
+
+    recomputedManifestSha = await sha256HexUtf8({
+      schema: HIDE_ARCHIVAL_MANIFEST_SCHEMA,
+      version: manifestObj.version,
+      total_domains: manifestObj.total_domains,
+      populated_domains: manifestObj.populated_domains,
+      empty_domains: manifestObj.empty_domains,
+      total_tables: manifestObj.total_tables,
+      master_sha256: recomputedMaster,
+      component_digests: compList.map((cd) => ({
+        component_key: cd.component_key,
+        phase_code: cd.phase_code,
+        sha256: cd.sha256,
+      })),
+      table_counts: tableCounts.map((tc) => ({ table_name: tc.table_name, row_count: tc.row_count })),
+      domains: recomputedPairs,
+      privacy_guarantees: {
+        personal_entries_narrative_read: pg.personal_entries_narrative_read,
+        personal_profile_alias_read: pg.personal_profile_alias_read,
+        redacted_fields: pg.redacted_fields,
+      },
+    })
+    manifestShaValid = recomputedManifestSha === claimedManifestSha
+
+    const sourceByDomain = new Map<string, string | null>(
+      domainChecks.map((d) => [d.domain_key, d.source_audit_sha256]),
+    )
+    const expectedComponents: Record<string, [string, string | null]> = {
+      consolidated_dossier_master: ['HICP', recomputedMaster],
+      hicg_governance: ['HICG', sourceByDomain.get('governanca-consentimento') ?? null],
+      hisi_structural_integrity: ['HISI', sourceByDomain.get('integridade-estrutural') ?? null],
+      hiac_atlas_coverage: ['HIAC', sourceByDomain.get('cobertura-atlas-dominios') ?? null],
+    }
+    const seenComp = new Set<string>()
+    let allCompOk = true
+    for (const cd of compList) {
+      const exp = expectedComponents[cd.component_key]
+      const dup = seenComp.has(cd.component_key)
+      seenComp.add(cd.component_key)
+      const ok = !dup && exp !== undefined && cd.phase_code === exp[0] && exp[1] !== null && cd.sha256 === exp[1]
+      if (!ok) allCompOk = false
+      componentDigestsOut.push({
+        component_key: cd.component_key,
+        phase_code: cd.phase_code,
+        sha256: cd.sha256,
+        valid: ok,
+      })
+    }
+    for (const key of Object.keys(expectedComponents)) {
+      if (!seenComp.has(key)) allCompOk = false
+    }
+    componentDigestsValid = allCompOk
+
+    const redactedSet = new Set(pg.redacted_fields ?? [])
+    privacyGuaranteesValid =
+      pg.personal_entries_narrative_read === false &&
+      pg.personal_profile_alias_read === false &&
+      redactedSet.has('personal_entries.narrative') &&
+      redactedSet.has('personal_profile.alias')
+    privacyGuardsIntact = privacyGuardsIntact && privacyGuaranteesValid
+  }
+
+  const selfIntegrityValid =
+    allDomainHashesValid &&
+    masterSha256Valid &&
+    privacyGuardsIntact &&
+    !hasDuplicateDomains &&
+    !hasDuplicateTables &&
+    manifestShaValid !== false &&
+    componentDigestsValid !== false &&
+    privacyGuaranteesValid !== false
+
+  return {
+    snapshot_schema: schema,
+    snapshot_generated_at: generatedAt,
+    is_archival_manifest: isArchival,
+    claimed_master_sha256: rawMaster,
+    recomputed_master_sha256: recomputedMaster,
+    master_sha256_valid: masterSha256Valid,
+    claimed_manifest_sha256: claimedManifestSha,
+    recomputed_manifest_sha256: recomputedManifestSha,
+    manifest_sha256_valid: manifestShaValid,
+    all_domain_hashes_valid: allDomainHashesValid,
+    component_digests_valid: componentDigestsValid,
+    privacy_guards_intact: privacyGuardsIntact,
+    self_integrity_valid: selfIntegrityValid,
+    domain_count: domainsRaw.length,
+    table_count: tableCounts.length,
+    domains: domainChecks,
+    table_counts: tableCounts,
+    integrity_hygiene: hygiene,
+    component_digests: componentDigestsOut,
+  }
+}
+
+export async function compareLocalSnapshotsOffline(
+  rawA: unknown,
+  rawB: unknown,
+): Promise<LocalSnapshotDiffReport> {
+  const [verA, verB] = await Promise.all([
+    verifyLocalSnapshotOffline(rawA, 'Snapshot A'),
+    verifyLocalSnapshotOffline(rawB, 'Snapshot B'),
+  ])
+
+  const domA = new Map<string, LocalSnapshotDomainCheck>()
+  for (const d of verA.domains) if (!domA.has(d.domain_key)) domA.set(d.domain_key, d)
+  const domB = new Map<string, LocalSnapshotDomainCheck>()
+  for (const d of verB.domains) if (!domB.has(d.domain_key)) domB.set(d.domain_key, d)
+
+  const allDomainKeys = Array.from(new Set([...domA.keys(), ...domB.keys()])).sort()
+  const domainDiffs: LocalDomainDiff[] = []
+  let domainsUnchanged = 0
+  let domainsModified = 0
+  let domainsAdded = 0
+  let domainsRemoved = 0
+
+  for (const key of allDomainKeys) {
+    const a = domA.get(key)
+    const b = domB.get(key)
+    if (a && b) {
+      const recDelta = b.record_count - a.record_count
+      const linkDelta = b.evidence_link_count - a.evidence_link_count
+      const revDelta = b.revoked_or_inactive_count - a.revoked_or_inactive_count
+      const auditChanged = (a.source_audit_sha256 ?? null) !== (b.source_audit_sha256 ?? null)
+      const shaMatches =
+        a.recomputed_domain_sha256 === b.recomputed_domain_sha256 &&
+        a.domain_sha256_valid &&
+        b.domain_sha256_valid
+      const status =
+        shaMatches && recDelta === 0 && linkDelta === 0 && revDelta === 0 && !auditChanged
+          ? 'unchanged'
+          : 'modified'
+      if (status === 'unchanged') domainsUnchanged += 1
+      else domainsModified += 1
+      domainDiffs.push({
+        domain_key: key,
+        phase_code: b.phase_code,
+        label: b.label,
+        status,
+        domain_sha256_a: a.recomputed_domain_sha256,
+        domain_sha256_b: b.recomputed_domain_sha256,
+        domain_sha256_valid_a: a.domain_sha256_valid,
+        domain_sha256_valid_b: b.domain_sha256_valid,
+        source_audit_sha256_changed: auditChanged,
+        record_count_a: a.record_count,
+        record_count_b: b.record_count,
+        record_count_delta: recDelta,
+        total_items_a: a.record_count,
+        total_items_b: b.record_count,
+        delta_items: recDelta,
+        evidence_link_count_a: a.evidence_link_count,
+        evidence_link_count_b: b.evidence_link_count,
+        evidence_link_count_delta: linkDelta,
+        revoked_or_inactive_count_a: a.revoked_or_inactive_count,
+        revoked_or_inactive_count_b: b.revoked_or_inactive_count,
+        revoked_or_inactive_count_delta: revDelta,
+      })
+    } else if (b) {
+      domainsAdded += 1
+      domainDiffs.push({
+        domain_key: key,
+        phase_code: b.phase_code,
+        label: b.label,
+        status: 'added',
+        domain_sha256_a: null,
+        domain_sha256_b: b.recomputed_domain_sha256,
+        domain_sha256_valid_a: null,
+        domain_sha256_valid_b: b.domain_sha256_valid,
+        source_audit_sha256_changed: (b.source_audit_sha256 ?? null) !== null,
+        record_count_a: null,
+        record_count_b: b.record_count,
+        record_count_delta: b.record_count,
+        total_items_a: null,
+        total_items_b: b.record_count,
+        delta_items: b.record_count,
+        evidence_link_count_a: null,
+        evidence_link_count_b: b.evidence_link_count,
+        evidence_link_count_delta: b.evidence_link_count,
+        revoked_or_inactive_count_a: null,
+        revoked_or_inactive_count_b: b.revoked_or_inactive_count,
+        revoked_or_inactive_count_delta: b.revoked_or_inactive_count,
+      })
+    } else if (a) {
+      domainsRemoved += 1
+      domainDiffs.push({
+        domain_key: key,
+        phase_code: a.phase_code,
+        label: a.label,
+        status: 'removed',
+        domain_sha256_a: a.recomputed_domain_sha256,
+        domain_sha256_b: null,
+        domain_sha256_valid_a: a.domain_sha256_valid,
+        domain_sha256_valid_b: null,
+        source_audit_sha256_changed: (a.source_audit_sha256 ?? null) !== null,
+        record_count_a: a.record_count,
+        record_count_b: null,
+        record_count_delta: -a.record_count,
+        total_items_a: a.record_count,
+        total_items_b: null,
+        delta_items: -a.record_count,
+        evidence_link_count_a: a.evidence_link_count,
+        evidence_link_count_b: null,
+        evidence_link_count_delta: -a.evidence_link_count,
+        revoked_or_inactive_count_a: a.revoked_or_inactive_count,
+        revoked_or_inactive_count_b: null,
+        revoked_or_inactive_count_delta: -a.revoked_or_inactive_count,
+      })
+    }
+  }
+
+  const tblA = new Map<string, number>(verA.table_counts.map((t) => [t.table_name, t.row_count]))
+  const tblB = new Map<string, number>(verB.table_counts.map((t) => [t.table_name, t.row_count]))
+  const allTables = Array.from(new Set([...tblA.keys(), ...tblB.keys()])).sort()
+  const tableDiffs: LocalTableDiff[] = []
+  let tablesUnchanged = 0
+  let tablesModified = 0
+  for (const tname of allTables) {
+    const ra = tblA.has(tname) ? (tblA.get(tname) ?? 0) : null
+    const rb = tblB.has(tname) ? (tblB.get(tname) ?? 0) : null
+    const delta = (rb ?? 0) - (ra ?? 0)
+    const changed = ra !== rb
+    if (changed) tablesModified += 1
+    else tablesUnchanged += 1
+    tableDiffs.push({ table_name: tname, row_count_a: ra, row_count_b: rb, row_delta: delta, delta, changed })
+  }
+
+  const compA = new Map<string, LocalSnapshotComponentCheck>(verA.component_digests.map((c) => [c.component_key, c]))
+  const compB = new Map<string, LocalSnapshotComponentCheck>(verB.component_digests.map((c) => [c.component_key, c]))
+  const allCompKeys = Array.from(new Set([...compA.keys(), ...compB.keys()])).sort()
+  const componentDiffs: LocalComponentDigestDiff[] = []
+  let compUnchanged = 0
+  let compModified = 0
+  let compAdded = 0
+  let compRemoved = 0
+  for (const ckey of allCompKeys) {
+    const a = compA.get(ckey)
+    const b = compB.get(ckey)
+    if (a && b) {
+      const same = a.sha256 === b.sha256 && a.valid && b.valid
+      const status = same ? 'unchanged' : 'modified'
+      if (same) compUnchanged += 1
+      else compModified += 1
+      componentDiffs.push({
+        component_key: ckey,
+        phase_code: b.phase_code,
+        status,
+        sha256_a: a.sha256,
+        sha256_b: b.sha256,
+        valid_a: a.valid,
+        valid_b: b.valid,
+      })
+    } else if (b) {
+      compAdded += 1
+      componentDiffs.push({
+        component_key: ckey,
+        phase_code: b.phase_code,
+        status: 'added',
+        sha256_a: null,
+        sha256_b: b.sha256,
+        valid_a: null,
+        valid_b: b.valid,
+      })
+    } else if (a) {
+      compRemoved += 1
+      componentDiffs.push({
+        component_key: ckey,
+        phase_code: a.phase_code,
+        status: 'removed',
+        sha256_a: a.sha256,
+        sha256_b: null,
+        valid_a: a.valid,
+        valid_b: null,
+      })
+    }
+  }
+
+  const ha = verA.integrity_hygiene
+  const hb = verB.integrity_hygiene
+  const hygieneDiff: SnapshotPairHygieneDiff = {
+    active_consent_events_delta: hb.active_consent_events - ha.active_consent_events,
+    revoked_consent_events_delta: hb.revoked_consent_events - ha.revoked_consent_events,
+    evidence_links_total_delta: hb.evidence_links_total - ha.evidence_links_total,
+    orphan_evidence_links_delta: hb.orphan_evidence_links_count - ha.orphan_evidence_links_count,
+    privacy_guards_intact_a: verA.privacy_guards_intact,
+    privacy_guards_intact_b: verB.privacy_guards_intact,
+    changed:
+      ha.active_consent_events !== hb.active_consent_events ||
+      ha.revoked_consent_events !== hb.revoked_consent_events ||
+      ha.evidence_links_total !== hb.evidence_links_total ||
+      ha.orphan_evidence_links_count !== hb.orphan_evidence_links_count ||
+      verA.privacy_guards_intact !== verB.privacy_guards_intact,
+  }
+
+  const masterIdentical =
+    verA.self_integrity_valid &&
+    verB.self_integrity_valid &&
+    verA.recomputed_master_sha256 === verB.recomputed_master_sha256
+
+  const manifestIdentical =
+    verA.is_archival_manifest && verB.is_archival_manifest
+      ? verA.self_integrity_valid &&
+        verB.self_integrity_valid &&
+        verA.recomputed_manifest_sha256 === verB.recomputed_manifest_sha256
+      : null
+
+  const toMeta = (v: LocalSnapshotVerification): LocalSnapshotSummaryMeta => ({
+    schema: v.snapshot_schema,
+    snapshot_schema: v.snapshot_schema,
+    snapshot_generated_at: v.snapshot_generated_at,
+    is_archival_manifest: v.is_archival_manifest,
+    master_sha256: v.recomputed_master_sha256,
+    claimed_master_sha256: v.claimed_master_sha256,
+    recomputed_master_sha256: v.recomputed_master_sha256,
+    manifest_sha256: v.recomputed_manifest_sha256,
+    manifest_sha256_valid: v.manifest_sha256_valid,
+    integrity_verified: v.self_integrity_valid,
+    self_integrity_valid: v.self_integrity_valid,
+    privacy_guards_intact: v.privacy_guards_intact,
+    domain_count: v.domain_count,
+    table_count: v.table_count,
+  })
+
+  return {
+    schema: SNAPSHOT_DIFF_REPORT_SCHEMA,
+    descriptive_only: true,
+    both_self_integrity_valid: verA.self_integrity_valid && verB.self_integrity_valid,
+    master_sha256_identical: masterIdentical,
+    manifest_sha256_identical: manifestIdentical,
+    snapshot_a: toMeta(verA),
+    snapshot_b: toMeta(verB),
+    domains_unchanged_count: domainsUnchanged,
+    domains_modified_count: domainsModified,
+    domains_added_count: domainsAdded,
+    domains_removed_count: domainsRemoved,
+    tables_unchanged_count: tablesUnchanged,
+    tables_modified_count: tablesModified,
+    components_unchanged_count: compUnchanged,
+    components_modified_count: compModified,
+    components_added_count: compAdded,
+    components_removed_count: compRemoved,
+    domain_diffs: domainDiffs,
+    table_diffs: tableDiffs,
+    component_digests_diffs: componentDiffs,
+    hygiene_diff: hygieneDiff,
+    abstention: HIDE_ABSTENTION_TEXT,
+  }
+}
+
+export function buildPrintableSnapshotDiffHtml(
+  report: LocalSnapshotDiffReport,
+  labelA: string,
+  labelB: string,
+  exportedAt: string,
+): string {
+  const esc = (value: unknown) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;')
+  const fmtDelta = (n: number) => (n > 0 ? `+${n}` : String(n))
+
+  const changedDomains =
+    report.domains_modified_count + report.domains_added_count + report.domains_removed_count
+  const statusLabel = report.both_self_integrity_valid
+    ? 'AMBOS OS SNAPSHOTS ÍNTEGROS (SHA-256 VERIFICADO)'
+    : 'ATENÇÃO: INTEGRIDADE COMPROMETIDA EM PELO MENOS UM SNAPSHOT'
+  const statusClass = report.both_self_integrity_valid ? 'ok' : 'bad'
+
+  const manifestRow =
+    report.snapshot_a.manifest_sha256 || report.snapshot_b.manifest_sha256
+      ? `<tr><th>Manifesto SHA-256</th><td><code>${esc(report.snapshot_a.manifest_sha256 ?? '—')}</code></td><td><code>${esc(report.snapshot_b.manifest_sha256 ?? '—')}</code></td></tr>`
+      : ''
+
+  const compSection =
+    report.component_digests_diffs.length > 0
+      ? [
+          '<section>',
+          `<h2>Digests de componentes (${esc(report.component_digests_diffs.length)})</h2>`,
+          '<table><thead><tr><th>Componente</th><th>Fase</th><th>Situação</th><th>SHA-256 A</th><th>SHA-256 B</th></tr></thead><tbody>',
+          ...report.component_digests_diffs.map(
+            (c) =>
+              `<tr><td><code>${esc(c.component_key)}</code></td><td>${esc(c.phase_code)}</td><td>${esc(c.status)}</td><td><code>${esc(c.sha256_a ?? '—')}</code></td><td><code>${esc(c.sha256_b ?? '—')}</code></td></tr>`,
+          ),
+          '</tbody></table>',
+          '</section>',
+        ].join('')
+      : ''
+
+  const domainRows = report.domain_diffs
+    .map(
+      (d) =>
+        `<tr><td>${esc(d.phase_code)}</td><td><code>${esc(d.domain_key)}</code><div class="sub">${esc(d.label)}</div></td><td>${esc(d.status)}</td><td>${esc(d.record_count_a ?? '—')}</td><td>${esc(d.record_count_b ?? '—')}</td><td>${esc(fmtDelta(d.record_count_delta))}</td><td><code>${esc((d.domain_sha256_a ?? '—').slice(0, 16))}</code> → <code>${esc((d.domain_sha256_b ?? '—').slice(0, 16))}</code></td></tr>`,
+    )
+    .join('')
+
+  const tableRows = report.table_diffs
+    .map(
+      (t) =>
+        `<tr><td><code>${esc(t.table_name)}</code></td><td>${esc(t.row_count_a ?? '—')}</td><td>${esc(t.row_count_b ?? '—')}</td><td>${esc(fmtDelta(t.row_delta))}</td><td>${t.changed ? 'Alterada' : 'Inalterada'}</td></tr>`,
+    )
+    .join('')
+
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>HIRS Ultra — Relatório Descritivo de Comparação de Snapshots (Offline)</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}',
+    'h1,h2{color:#0f172a;margin:0 0 8px 0;}',
+    'h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}',
+    '.badge{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600;font-size:0.9rem;}',
+    '.badge.ok{background:#dcfce7;color:#166534;border:1px solid #86efac;}',
+    '.badge.bad{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;}',
+    '.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0;}',
+    '.kpi{border:1px solid #cbd5e1;padding:10px;border-radius:6px;background:#f8fafc;}',
+    '.kpi strong{display:block;font-size:1.15rem;margin-top:4px;}',
+    'table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem;}',
+    'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}',
+    'th{background:#f8fafc;}',
+    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}',
+    '.sub{color:#475569;font-size:0.8rem;}',
+    '.abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}',
+    '@media print{body{margin:12mm;} section{break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<header>',
+    '<h1>HIRS Ultra — Comparação Descritiva Offline de Snapshots (B − A)</h1>',
+    `<p><span class="badge ${statusClass}">${esc(statusLabel)}</span> · Exportado em ${esc(exportedAt)}</p>`,
+    '</header>',
+    '<section class="kpis">',
+    `<div class="kpi"><span>Domínios alterados</span><strong>${esc(changedDomains)}</strong></div>`,
+    `<div class="kpi"><span>Domínios inalterados</span><strong>${esc(report.domains_unchanged_count)}</strong></div>`,
+    `<div class="kpi"><span>Tabelas com variação</span><strong>${esc(report.tables_modified_count)}</strong></div>`,
+    `<div class="kpi"><span>Integridade A / B</span><strong>${report.snapshot_a.integrity_verified ? 'A válido' : 'A inválido'} · ${report.snapshot_b.integrity_verified ? 'B válido' : 'B inválido'}</strong></div>`,
+    '</section>',
+    '<section>',
+    '<h2>Metadados e integridade criptográfica (Snapshot A vs Snapshot B)</h2>',
+    '<table><thead><tr><th>Campo</th><th>Snapshot A</th><th>Snapshot B</th></tr></thead><tbody>',
+    `<tr><th>Origem</th><td><code>${esc(labelA)}</code></td><td><code>${esc(labelB)}</code></td></tr>`,
+    `<tr><th>Esquema</th><td><code>${esc(report.snapshot_a.snapshot_schema)}</code></td><td><code>${esc(report.snapshot_b.snapshot_schema)}</code></td></tr>`,
+    `<tr><th>Gerado em</th><td>${esc(report.snapshot_a.snapshot_generated_at ?? '—')}</td><td>${esc(report.snapshot_b.snapshot_generated_at ?? '—')}</td></tr>`,
+    `<tr><th>Integridade SHA-256</th><td>${report.snapshot_a.integrity_verified ? 'VÁLIDO' : 'INVÁLIDO'}</td><td>${report.snapshot_b.integrity_verified ? 'VÁLIDO' : 'INVÁLIDO'}</td></tr>`,
+    `<tr><th>Salvaguardas de privacidade</th><td>${report.snapshot_a.privacy_guards_intact ? 'Íntegras' : 'VIOLADAS'}</td><td>${report.snapshot_b.privacy_guards_intact ? 'Íntegras' : 'VIOLADAS'}</td></tr>`,
+    `<tr><th>Master SHA-256 recalculado</th><td><code>${esc(report.snapshot_a.recomputed_master_sha256)}</code></td><td><code>${esc(report.snapshot_b.recomputed_master_sha256)}</code></td></tr>`,
+    manifestRow,
+    '</tbody></table>',
+    '</section>',
+    compSection,
+    '<section>',
+    `<h2>Diferenças descritivas por domínio (${esc(report.domain_diffs.length)})</h2>`,
+    '<table><thead><tr><th>Fase</th><th>Domínio</th><th>Situação</th><th>Registros A</th><th>Registros B</th><th>Δ</th><th>SHA-256 (16 hex)</th></tr></thead>',
+    `<tbody>${domainRows}</tbody></table>`,
+    '</section>',
+    '<section>',
+    `<h2>Variação de contagens nas tabelas SQLCipher (${esc(report.table_diffs.length)})</h2>`,
+    '<table><thead><tr><th>Tabela</th><th>Linhas A</th><th>Linhas B</th><th>Δ (B − A)</th><th>Situação</th></tr></thead>',
+    `<tbody>${tableRows}</tbody></table>`,
+    '</section>',
+    `<section class="abstention"><strong>Abstenção científica explícita:</strong> ${esc(report.abstention)}</section>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}

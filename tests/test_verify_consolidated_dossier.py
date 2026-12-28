@@ -492,5 +492,152 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
             self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", esc_html_text)
 
 
+
+    def test_diff_archival_manifest_vs_manifest_and_component_digests(self) -> None:
+        manifest_a = self._build_canonical_archival_manifest()
+        manifest_b = copy.deepcopy(manifest_a)
+        manifest_b["domains"][0]["record_count"] = 6
+        manifest_b["domains"][0]["evidence_link_count"] = 4
+        manifest_b["table_counts"][1]["row_count"] = 6
+        manifest_b["integrity_hygiene"]["evidence_links_total"] = 4
+        # Resign domains, master_sha256, component_digests, and manifest_sha256
+        from scripts.verify_consolidated_dossier import (
+            compute_domain_sha256,
+            compute_manifest_sha256,
+            compute_master_sha256,
+        )
+
+        pairs = []
+        for d in manifest_b["domains"]:
+            d["domain_sha256"] = compute_domain_sha256(d)
+            pairs.append((d["domain_key"], d["domain_sha256"]))
+        new_master = compute_master_sha256(pairs, manifest_b["table_counts"], manifest_b["integrity_hygiene"])
+        manifest_b["master_sha256"] = new_master
+        manifest_b["component_digests"][0]["sha256"] = new_master
+        manifest_b["manifest_sha256"] = compute_manifest_sha256(
+            version=manifest_b["version"],
+            total_domains=manifest_b["total_domains"],
+            populated_domains=manifest_b["populated_domains"],
+            empty_domains=manifest_b["empty_domains"],
+            total_tables=manifest_b["total_tables"],
+            master_sha256=new_master,
+            component_digests=manifest_b["component_digests"],
+            table_counts=manifest_b["table_counts"],
+            recomputed_domains=pairs,
+            privacy_guarantees=manifest_b["privacy_guarantees"],
+        )
+
+        diff = compare_snapshots(manifest_a, manifest_b)
+        self.assertEqual(diff["schema"], "hirs-ultra.analysis.snapshot-diff-report/v1")
+        self.assertTrue(diff["descriptive_only"])
+        self.assertTrue(diff["both_self_integrity_valid"])
+        self.assertTrue(diff["snapshot_a"]["integrity_verified"])
+        self.assertTrue(diff["snapshot_b"]["integrity_verified"])
+        self.assertFalse(diff["master_sha256_identical"])
+        self.assertFalse(diff["manifest_sha256_identical"])
+        self.assertEqual(diff["snapshot_a"]["manifest_sha256"], RUST_VECTOR_MANIFEST_SHA256)
+        self.assertEqual(diff["snapshot_b"]["manifest_sha256"], manifest_b["manifest_sha256"])
+        self.assertEqual(diff["components_modified_count"], 1)
+        self.assertEqual(diff["components_unchanged_count"], 3)
+        hicp_comp = next(c for c in diff["component_digests_diffs"] if c["phase_code"] == "HICP")
+        self.assertEqual(hicp_comp["status"], "modified")
+        hipn = next(d for d in diff["domain_diffs"] if d["domain_key"] == "registros-pessoais")
+        self.assertEqual(hipn["total_items_a"], 2)
+        self.assertEqual(hipn["total_items_b"], 6)
+        self.assertEqual(hipn["delta_items"], 4)
+        pe_tbl = next(t for t in diff["table_diffs"] if t["table_name"] == "personal_entries")
+        self.assertEqual(pe_tbl["delta"], 4)
+
+    def test_diff_archival_bundle_vs_consolidated_dossier_and_ui_snapshot_schema(self) -> None:
+        manifest = self._build_canonical_archival_manifest()
+        bundle = {
+            "schema": "hirs-ultra.analysis.archival-dossier-bundle/v1",
+            "version": "1.0.0",
+            "exported_at": "2026-12-27T21:00:00Z",
+            "ontology_release": manifest["ontology_release"],
+            "manifest": manifest,
+        }
+        dossier = build_canonical_api_snapshot()
+        diff_bundle_dossier = compare_snapshots(bundle, dossier)
+        self.assertTrue(diff_bundle_dossier["both_self_integrity_valid"])
+        self.assertTrue(diff_bundle_dossier["master_sha256_identical"])
+        self.assertIsNone(diff_bundle_dossier["manifest_sha256_identical"])
+        self.assertEqual(diff_bundle_dossier["components_removed_count"], 4)
+
+        ui_snap = copy.deepcopy(dossier)
+        ui_snap["schema"] = "hirs-ultra.analysis.consolidated-dossier-snapshot/v1"
+        diff_ui = compare_snapshots(ui_snap, bundle)
+        self.assertTrue(diff_ui["both_self_integrity_valid"])
+        self.assertTrue(diff_ui["master_sha256_identical"])
+        self.assertEqual(diff_ui["components_added_count"], 4)
+
+    def test_cli_diff_html_report_both_syntaxes_escaped_and_self_contained(self) -> None:
+        manifest_a = self._build_canonical_archival_manifest()
+        manifest_b = copy.deepcopy(manifest_a)
+        manifest_b["domains"][0]["label"] = "Diário <script>alert(2)</script> & síntese"
+        manifest_b["domains"][0]["record_count"] = 9
+        manifest_b["table_counts"][1]["row_count"] = 9
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            path_a = tmp / "a.json"
+            path_b = tmp / "b.json"
+            out_html_1 = tmp / "diff-1.html"
+            out_html_2 = tmp / "diff-2.html"
+            path_a.write_text(json.dumps(manifest_a, ensure_ascii=False), encoding="utf-8")
+            path_b.write_text(json.dumps(manifest_b, ensure_ascii=False), encoding="utf-8")
+
+            # Syntax 1: --diff A B --html-report out.html (B is tampered -> exit 1, still generates HTML safely escaped)
+            p1 = subprocess.run(
+                [
+                    sys.executable,
+                    str(CLI_SCRIPT),
+                    "--diff",
+                    str(path_a),
+                    str(path_b),
+                    "--html-report",
+                    str(out_html_1),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p1.returncode, 1)
+            html1 = out_html_1.read_text(encoding="utf-8")
+            self.assertTrue(html1.startswith("<!DOCTYPE html>"))
+            self.assertIn("@media print", html1)
+            self.assertNotIn("<script", html1.lower())
+            self.assertNotIn("http://", html1.lower())
+            self.assertNotIn("https://", html1.lower())
+            self.assertIn("&lt;script&gt;alert(2)&lt;/script&gt;", html1)
+            self.assertIn("+7", html1)
+            self.assertIn("INTEGRIDADE COMPROMETIDA", html1)
+
+            # Syntax 2: A --diff A --html-report out2.html --json (both valid -> exit 0)
+            p2 = subprocess.run(
+                [
+                    sys.executable,
+                    str(CLI_SCRIPT),
+                    str(path_a),
+                    "--diff",
+                    str(path_a),
+                    "--html-report",
+                    str(out_html_2),
+                    "--json",
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(p2.returncode, 0, msg=p2.stderr)
+            parsed = json.loads(p2.stdout)
+            self.assertEqual(parsed["schema"], "hirs-ultra.analysis.snapshot-diff-report/v1")
+            self.assertTrue(parsed["both_self_integrity_valid"])
+            self.assertTrue(parsed["master_sha256_identical"])
+            html2 = out_html_2.read_text(encoding="utf-8")
+            self.assertIn("AMBOS OS SNAPSHOTS ÍNTEGROS", html2)
+            self.assertIn(RUST_VECTOR_MANIFEST_SHA256, html2)
+
+
 if __name__ == "__main__":
     unittest.main()

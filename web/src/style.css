@@ -2080,3 +2080,96 @@ dd { margin: 0; overflow-wrap: anywhere; }
   overflow-wrap: anywhere;
   word-break: break-word;
 }
+
+
+/* HIDE — Comparador descritivo local de snapshots (mobile 320px safe) */
+#comparador-snapshots {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.snapshot-comparator-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.snapshot-comparator-input-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.snapshot-comparator-input-card input[type="file"] {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.snapshot-comparator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.snapshot-comparator-actions .button {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.snapshot-comparator-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.snapshot-comparator-kpis > * {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.snapshot-comparator-cli {
+  margin-top: 12px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.snapshot-comparator-cli .button {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+@media (max-width: 480px) {
+  .snapshot-comparator-inputs {
+    grid-template-columns: 1fr;
+  }
+  .snapshot-comparator-kpis {
+    grid-template-columns: 1fr;
+  }
+}

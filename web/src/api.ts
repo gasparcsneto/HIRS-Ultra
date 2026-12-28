@@ -121,7 +121,17 @@ export interface Session {
   runs: Report[]
 }
 
+export function isAbortError(error: unknown): boolean {
+  return (
+    (typeof DOMException !== 'undefined' && error instanceof DOMException && error.name === 'AbortError') ||
+    (error instanceof Error && error.name === 'AbortError')
+  )
+}
+
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
+  if (options?.signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError')
+  }
   const response = await fetch('/api' + path, options)
   if (!response.ok) {
     if (response.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('hirs-session-ended'))

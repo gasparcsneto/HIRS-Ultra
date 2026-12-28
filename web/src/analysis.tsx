@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState , type ChangeEvent } from 'react'
+import { useEffect, useMemo, useRef, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
-  analysisHref, atlasHref, buildPrintableArchivalHtml, compareConsolidatedDossierSnapshots, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
+  analysisHref, atlasHref, buildPrintableArchivalHtml, buildPrintableSnapshotDiffHtml, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier,
   type ArchivalDossierManifest,
+  type LocalSnapshotDiffReport,
   type AtlasDomainCoverage, type AtlasNodeCoverageStatus, type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
 export { analysisHref }
@@ -742,6 +743,16 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [atlasQuery, setAtlasQuery] = useState('')
   const [atlasExportStatus, setAtlasExportStatus] = useState('')
   const [archivalManifest, setArchivalManifest] = useState<ArchivalDossierManifest>()
+  const [hideSnapA, setHideSnapA] = useState<unknown>(null)
+  const [hideSnapALabel, setHideSnapALabel] = useState('')
+  const [hideSnapB, setHideSnapB] = useState<unknown>(null)
+  const [hideSnapBLabel, setHideSnapBLabel] = useState('')
+  const [hideDiffReport, setHideDiffReport] = useState<LocalSnapshotDiffReport | null>(null)
+  const [hideDiffBusy, setHideDiffBusy] = useState(false)
+  const [hideDiffError, setHideDiffError] = useState('')
+  const [hideDiffStatus, setHideDiffStatus] = useState('')
+  const hideInputARef = useRef<HTMLInputElement | null>(null)
+  const hideInputBRef = useRef<HTMLInputElement | null>(null)
   const [archivalExportStatus, setArchivalExportStatus] = useState('')
   const [consolidatedStatusFilter, setConsolidatedStatusFilter] = useState<ConsolidatedStatusFilter>('todos')
   const [consolidatedLinksFilter, setConsolidatedLinksFilter] = useState<ConsolidatedLinksFilter>('todos')
@@ -912,6 +923,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'comparador-snapshots' && (archivalManifest || consolidatedDossier)) {
+      const section = document.getElementById('comparador-snapshots')
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        section.focus()
+        window.requestAnimationFrame(() => section.focus())
+      }
     } else if (targetSection === 'cobertura') {
       const heading = document.getElementById('analysis-page-title')
       heading?.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -920,6 +938,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
   useEffect(() => {
     const controller = new AbortController()
+    const abort = () => controller.abort()
+    window.addEventListener('pagehide', abort)
+    window.addEventListener('beforeunload', abort)
     void Promise.all([
       api<Coverage[]>('/personal/evidence/coverage', { signal: controller.signal }),
       api<EvidenceTimeline>('/personal/evidence/timeline', { signal: controller.signal }),
@@ -957,7 +978,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
       })
-    return () => controller.abort()
+    return () => {
+      window.removeEventListener('pagehide', abort)
+      window.removeEventListener('beforeunload', abort)
+      controller.abort()
+    }
   }, [])
 
   const { nodeLabels, macrosByNode, activeMacros, activeCandidatesByMacro, totalAtlasCandidates } = useMemo(() => {
@@ -3095,6 +3120,140 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
+  const runHideComparison = async (rawA: unknown, rawB: unknown) => {
+    if (!rawA || !rawB) {
+      setHideDiffReport(null)
+      return
+    }
+    setHideDiffBusy(true)
+    setHideDiffError('')
+    try {
+      const report = await compareLocalSnapshotsOffline(rawA, rawB)
+      setHideDiffReport(report)
+      setHideDiffStatus(
+        report.both_self_integrity_valid
+          ? `Comparação local concluída com integridade SHA-256 verificada para A e B (${report.domains_modified_count + report.domains_added_count + report.domains_removed_count} domínios alterados, ${report.tables_modified_count} tabelas com variação).`
+          : 'Comparação concluída, mas ao menos um snapshot apresentou divergência de SHA-256 ou salvaguarda.',
+      )
+    } catch (err) {
+      setHideDiffReport(null)
+      setHideDiffError(err instanceof Error ? err.message : 'Falha ao comparar snapshots localmente.')
+    } finally {
+      setHideDiffBusy(false)
+    }
+  }
+
+  const handleHideFileSelected = async (slot: 'a' | 'b', file: File | null) => {
+    if (!file) return
+    setHideDiffError('')
+    try {
+      const text = await file.text()
+      const parsed: unknown = JSON.parse(text)
+      if (slot === 'a') {
+        setHideSnapA(parsed)
+        setHideSnapALabel(file.name)
+        if (hideSnapB) await runHideComparison(parsed, hideSnapB)
+        else setHideDiffStatus(`Snapshot A carregado localmente (${file.name}). Selecione o Snapshot B ou use o dossiê atual.`)
+      } else {
+        setHideSnapB(parsed)
+        setHideSnapBLabel(file.name)
+        if (hideSnapA) await runHideComparison(hideSnapA, parsed)
+        else setHideDiffStatus(`Snapshot B carregado localmente (${file.name}). Selecione o Snapshot A para comparar.`)
+      }
+    } catch (err) {
+      setHideDiffReport(null)
+      setHideDiffError(
+        err instanceof Error
+          ? `Falha ao ler ${slot === 'a' ? 'Snapshot A' : 'Snapshot B'}: ${err.message}`
+          : 'Arquivo JSON inválido.',
+      )
+    }
+  }
+
+  const useCurrentDossierAsSnapshotB = async () => {
+    const live = archivalManifest ?? consolidatedDossier
+    if (!live) return
+    const label = archivalManifest ? 'Manifesto arquivável atual (HIAE)' : 'Dossiê consolidado atual (HICP)'
+    setHideSnapB(live)
+    setHideSnapBLabel(label)
+    setHideDiffError('')
+    if (hideSnapA) {
+      await runHideComparison(hideSnapA, live)
+    } else {
+      setHideDiffStatus(`${label} definido como Snapshot B. Carregue um Snapshot A (JSON) para comparar.`)
+    }
+  }
+
+  const loadBaselineCurrentComparison = async () => {
+    const live = archivalManifest ?? consolidatedDossier
+    if (!live) return
+    const label = archivalManifest ? 'Manifesto arquivável atual (HIAE)' : 'Dossiê consolidado atual (HICP)'
+    setHideSnapA(live)
+    setHideSnapALabel(`${label} (A)`)
+    setHideSnapB(live)
+    setHideSnapBLabel(`${label} (B)`)
+    setHideDiffError('')
+    await runHideComparison(live, live)
+  }
+
+  const clearSnapshotComparison = () => {
+    setHideSnapA(null)
+    setHideSnapALabel('')
+    setHideSnapB(null)
+    setHideSnapBLabel('')
+    setHideDiffReport(null)
+    setHideDiffError('')
+    setHideDiffStatus('Comparação de snapshots limpa.')
+    if (hideInputARef.current) hideInputARef.current.value = ''
+    if (hideInputBRef.current) hideInputBRef.current.value = ''
+  }
+
+  const exportSnapshotDiffJson = () => {
+    if (!hideDiffReport) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const payload = {
+      ...hideDiffReport,
+      exported_at: exportedAt,
+      snapshot_a_label: hideSnapALabel || 'Snapshot A',
+      snapshot_b_label: hideSnapBLabel || 'Snapshot B',
+    }
+    triggerDownload(
+      `hirs-comparador-snapshots-${stamp}.json`,
+      JSON.stringify(payload, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setHideDiffStatus('Diff descritivo exportado em JSON (hirs-ultra.analysis.snapshot-diff-report/v1).')
+  }
+
+  const exportSnapshotDiffHtml = () => {
+    if (!hideDiffReport) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    const htmlDoc = buildPrintableSnapshotDiffHtml(
+      hideDiffReport,
+      hideSnapALabel || 'Snapshot A',
+      hideSnapBLabel || 'Snapshot B',
+      exportedAt,
+    )
+    triggerDownload(
+      `hirs-comparador-snapshots-${stamp}.html`,
+      htmlDoc,
+      'text/html;charset=utf-8',
+    )
+    setHideDiffStatus('Relatório de diff imprimível offline exportado em HTML.')
+  }
+
+  const copySnapshotDiffCliCommand = async () => {
+    const cmd = 'python3 scripts/verify_consolidated_dossier.py --diff snapshot-a.json snapshot-b.json --html-report diff-report.html'
+    try {
+      await navigator.clipboard.writeText(cmd)
+      setHideDiffStatus('Comando CLI de comparação offline copiado.')
+    } catch {
+      setHideDiffStatus('Não foi possível acessar a área de transferência; copie o comando diretamente do bloco acima.')
+    }
+  }
+
   const exportSnapshotJson = () => {
     const exportedAt = new Date().toISOString()
     const payload = {
@@ -3302,6 +3461,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {archivalManifest && (
               <a className="section-jump-link" href="#analise?secao=pacote-arquivavel" onClick={(e) => { e.preventDefault(); setTargetSection('pacote-arquivavel'); const el = document.getElementById('pacote-arquivavel'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Pacote arquivável
+              </a>
+            )}
+            {(archivalManifest || consolidatedDossier) && (
+              <a className="section-jump-link" href="#analise?secao=comparador-snapshots" onClick={(e) => { e.preventDefault(); setTargetSection('comparador-snapshots'); const el = document.getElementById('comparador-snapshots'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Comparador de snapshots
               </a>
             )}
           </nav>
@@ -8602,6 +8766,250 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               <p className="muted small">{archivalManifest.abstention}</p>
               <p className="muted small">
                 Proveniência: <code>{archivalManifest.schema}</code> v{archivalManifest.version} (ontologia {archivalManifest.ontology_release}, gerado em {archivalManifest.generated_at}).
+              </p>
+            </section>
+          )}
+
+          {(archivalManifest || consolidatedDossier) && (
+            <section id="comparador-snapshots" className="section-card" tabIndex={-1} aria-labelledby="snapshot-comparator-title">
+              <div className="section-head">
+                <div>
+                  <h2 id="snapshot-comparator-title">Comparador descritivo de snapshots locais (HIDE)</h2>
+                  <p className="muted small">
+                    Compare dois arquivos JSON locais (dossiê consolidado HICP ou pacote/manifesto arquivável HIAE) 100% no navegador via WebCrypto SHA-256, sem enviar arquivos ao servidor e sem leitura de narrativas ou apelidos.
+                  </p>
+                </div>
+              </div>
+
+              <div className="snapshot-comparator-inputs">
+                <div className="card snapshot-comparator-input-card">
+                  <label htmlFor="snapshot-diff-input-a"><strong>Snapshot A (JSON)</strong></label>
+                  <input
+                    ref={hideInputARef}
+                    id="snapshot-diff-input-a"
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={(e) => void handleHideFileSelected('a', e.target.files?.[0] ?? null)}
+                  />
+                  <span className="muted small" data-testid="snapshot-diff-label-a">
+                    {hideSnapALabel ? `Carregado: ${hideSnapALabel}` : 'Nenhum arquivo selecionado.'}
+                  </span>
+                </div>
+
+                <div className="card snapshot-comparator-input-card">
+                  <label htmlFor="snapshot-diff-input-b"><strong>Snapshot B (JSON)</strong></label>
+                  <input
+                    ref={hideInputBRef}
+                    id="snapshot-diff-input-b"
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={(e) => void handleHideFileSelected('b', e.target.files?.[0] ?? null)}
+                  />
+                  <span className="muted small" data-testid="snapshot-diff-label-b">
+                    {hideSnapBLabel ? `Carregado: ${hideSnapBLabel}` : 'Nenhum arquivo selecionado.'}
+                  </span>
+                </div>
+              </div>
+
+              <div className="snapshot-comparator-actions" role="group" aria-label="Ações do comparador de snapshots">
+                <button
+                  type="button"
+                  className="button secondary"
+                  onClick={() => void useCurrentDossierAsSnapshotB()}
+                  disabled={hideDiffBusy}
+                >
+                  Usar dossiê atual como Snapshot B
+                </button>
+                <button
+                  type="button"
+                  className="button secondary"
+                  onClick={() => void loadBaselineCurrentComparison()}
+                  disabled={hideDiffBusy}
+                >
+                  Carregar comparação com estado atual (A = B)
+                </button>
+                <button
+                  type="button"
+                  className="button secondary"
+                  onClick={clearSnapshotComparison}
+                  disabled={hideDiffBusy && !hideDiffReport}
+                >
+                  Limpar comparação de snapshots
+                </button>
+              </div>
+
+              {hideDiffError && <p className="alert" role="alert" data-testid="snapshot-diff-error">{hideDiffError}</p>}
+              {hideDiffStatus && <p className="muted small" role="status" data-testid="snapshot-diff-status">{hideDiffStatus}</p>}
+
+              {hideDiffReport && (
+                <>
+                  <div className="snapshot-comparator-kpis">
+                    <div className="card">
+                      <div className="muted small">Domínios alterados</div>
+                      <strong data-testid="snapshot-diff-kpi-changed">
+                        {hideDiffReport.domains_modified_count + hideDiffReport.domains_added_count + hideDiffReport.domains_removed_count}
+                      </strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Domínios inalterados</div>
+                      <strong data-testid="snapshot-diff-kpi-unchanged">{hideDiffReport.domains_unchanged_count}</strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Tabelas com variação</div>
+                      <strong data-testid="snapshot-diff-kpi-tables">{hideDiffReport.tables_modified_count}</strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Integridade A / B</div>
+                      <strong data-testid="snapshot-diff-kpi-integrity">
+                        {hideDiffReport.snapshot_a.integrity_verified ? 'A válido' : 'A inválido'} · {hideDiffReport.snapshot_b.integrity_verified ? 'B válido' : 'B inválido'}
+                      </strong>
+                    </div>
+                  </div>
+
+                  <div className="table-scroll">
+                    <h3>Resumo de integridade SHA-256 (A vs B)</h3>
+                    <table data-testid="snapshot-diff-meta-table">
+                      <thead>
+                        <tr>
+                          <th>Campo</th>
+                          <th>Snapshot A</th>
+                          <th>Snapshot B</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Esquema</td>
+                          <td><code>{hideDiffReport.snapshot_a.snapshot_schema}</code></td>
+                          <td><code>{hideDiffReport.snapshot_b.snapshot_schema}</code></td>
+                        </tr>
+                        <tr>
+                          <td>Master SHA-256 recalculado</td>
+                          <td><code className="archival-sha-code">{hideDiffReport.snapshot_a.recomputed_master_sha256}</code></td>
+                          <td><code className="archival-sha-code">{hideDiffReport.snapshot_b.recomputed_master_sha256}</code></td>
+                        </tr>
+                        {(hideDiffReport.snapshot_a.manifest_sha256 || hideDiffReport.snapshot_b.manifest_sha256) && (
+                          <tr>
+                            <td>Manifesto SHA-256</td>
+                            <td><code className="archival-sha-code">{hideDiffReport.snapshot_a.manifest_sha256 ?? '—'}</code></td>
+                            <td><code className="archival-sha-code">{hideDiffReport.snapshot_b.manifest_sha256 ?? '—'}</code></td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <h3>Diferenças descritivas por domínio ({hideDiffReport.domain_diffs.length})</h3>
+                    <table data-testid="snapshot-diff-domains-table">
+                      <thead>
+                        <tr>
+                          <th>Fase</th>
+                          <th>Domínio</th>
+                          <th>Situação</th>
+                          <th>Registros A → B (Δ)</th>
+                          <th>Vínculos A → B (Δ)</th>
+                          <th>SHA-256 A → B</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {hideDiffReport.domain_diffs.map((d) => (
+                          <tr key={d.domain_key}>
+                            <td>{d.phase_code}</td>
+                            <td>
+                              <code>{d.domain_key}</code>
+                              <div className="muted small">{d.label}</div>
+                            </td>
+                            <td>{d.status === 'unchanged' ? 'Inalterado' : d.status === 'modified' ? 'Alterado' : d.status === 'added' ? 'Adicionado' : 'Removido'}</td>
+                            <td>
+                              {d.record_count_a ?? '—'} → {d.record_count_b ?? '—'} ({d.record_count_delta > 0 ? `+${d.record_count_delta}` : d.record_count_delta})
+                            </td>
+                            <td>
+                              {d.evidence_link_count_a ?? '—'} → {d.evidence_link_count_b ?? '—'} ({d.evidence_link_count_delta > 0 ? `+${d.evidence_link_count_delta}` : d.evidence_link_count_delta})
+                            </td>
+                            <td>
+                              <code className="archival-sha-code">{(d.domain_sha256_a ?? '—').slice(0, 12)} → {(d.domain_sha256_b ?? '—').slice(0, 12)}</code>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-scroll">
+                    <h3>Variação de contagens nas tabelas SQLCipher ({hideDiffReport.table_diffs.length})</h3>
+                    <table data-testid="snapshot-diff-tables-table">
+                      <thead>
+                        <tr>
+                          <th>Tabela</th>
+                          <th>Linhas A</th>
+                          <th>Linhas B</th>
+                          <th>Δ (B − A)</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {hideDiffReport.table_diffs.map((t) => (
+                          <tr key={t.table_name}>
+                            <td><code>{t.table_name}</code></td>
+                            <td>{t.row_count_a ?? '—'}</td>
+                            <td>{t.row_count_b ?? '—'}</td>
+                            <td>{t.row_delta > 0 ? `+${t.row_delta}` : t.row_delta}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {hideDiffReport.component_digests_diffs.length > 0 && (
+                    <div className="table-scroll">
+                      <h3>Digests de componentes ({hideDiffReport.component_digests_diffs.length})</h3>
+                      <table data-testid="snapshot-diff-components-table">
+                        <thead>
+                          <tr>
+                            <th>Componente</th>
+                            <th>Fase</th>
+                            <th>Situação</th>
+                            <th>SHA-256 A → B</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {hideDiffReport.component_digests_diffs.map((c) => (
+                            <tr key={c.component_key}>
+                              <td><code>{c.component_key}</code></td>
+                              <td>{c.phase_code}</td>
+                              <td>{c.status === 'unchanged' ? 'Inalterado' : c.status === 'modified' ? 'Alterado' : c.status === 'added' ? 'Adicionado' : 'Removido'}</td>
+                              <td>
+                                <code className="archival-sha-code">{(c.sha256_a ?? '—').slice(0, 12)} → {(c.sha256_b ?? '—').slice(0, 12)}</code>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Exportação do diff de snapshots">
+                    <button type="button" className="button secondary" onClick={exportSnapshotDiffJson}>
+                      Exportar diff descritivo (JSON)
+                    </button>
+                    <button type="button" className="button secondary" onClick={exportSnapshotDiffHtml}>
+                      Exportar relatório de diff imprimível (HTML)
+                    </button>
+                  </div>
+                </>
+              )}
+
+              <div className="card snapshot-comparator-cli">
+                <div className="muted small">Verificação e diff offline equivalente via CLI Python (zero dependências externas):</div>
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>python3 scripts/verify_consolidated_dossier.py --diff snapshot-a.json snapshot-b.json --html-report diff-report.html</code></pre>
+                </div>
+                <button type="button" className="button secondary" onClick={() => void copySnapshotDiffCliCommand()}>
+                  Copiar comando CLI de diff offline
+                </button>
+              </div>
+
+              <p className="muted small">
+                <strong>Abstenção científica explícita:</strong> Esta seção realiza exclusivamente uma comparação descritiva estrutural, de contagens e de hashes SHA-256 entre dois snapshots locais. Diferenças observadas nunca implicam evolução clínica, melhora, piora, escore psicométrico ou diagnóstico.
               </p>
             </section>
           )}

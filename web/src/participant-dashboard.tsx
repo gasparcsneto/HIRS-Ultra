@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, ApiError, type Foundation } from './api'
+import { api, ApiError, isAbortError, type Foundation } from './api'
 import { planningReasons, readDashboardPlan, stopReasons, type Snapshot } from './assessment'
 import { analysisHref, atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
 
@@ -68,19 +68,27 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
 
   useEffect(() => {
     const controller = new AbortController()
+    const abort = () => controller.abort()
+    window.addEventListener('pagehide', abort)
+    window.addEventListener('beforeunload', abort)
     const options = { signal: controller.signal }
     void readDashboardPlan(options).then((plan) => {
       if (controller.signal.aborted) return
       setSnapshot(plan)
-      void api<Coverage[]>('/personal/evidence/coverage', options).then(setEvidence, () => {
-        if (!controller.signal.aborted) setEvidenceError(true)
+      void api<Coverage[]>('/personal/evidence/coverage', options).then(setEvidence, (evidenceFailure: unknown) => {
+        if (controller.signal.aborted || isAbortError(evidenceFailure)) return
+        setEvidenceError(true)
       })
     }, (failure: unknown) => {
-      if (controller.signal.aborted) return
+      if (controller.signal.aborted || isAbortError(failure)) return
       if (failure instanceof ApiError && failure.status === 403) setSnapshot(null)
       else setError('Falha ao consultar a investigação. Recarregue a página para tentar novamente.')
     })
-    return () => controller.abort()
+    return () => {
+      window.removeEventListener('pagehide', abort)
+      window.removeEventListener('beforeunload', abort)
+      controller.abort()
+    }
   }, [])
 
   const configured = snapshot && snapshot.revision > 0
