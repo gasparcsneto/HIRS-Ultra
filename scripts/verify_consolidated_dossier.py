@@ -38,6 +38,17 @@ CLI_OUTPUT_SCHEMA = "hirs-ultra.cli.consolidated-dossier-verification/v1"
 DIFF_REPORT_SCHEMA = "hirs-ultra.analysis.snapshot-diff-report/v1"
 REPRODUCIBILITY_BUNDLE_SCHEMA = "hirs-ultra.analysis.reproducibility-bundle/v1"
 REPRODUCIBILITY_BUNDLE_VERIFICATION_SCHEMA = "hirs-ultra.analysis.reproducibility-bundle-verification/v1"
+CUSTODY_LEDGER_SCHEMA = "hirs-ultra.analysis.custody-ledger/v1"
+CUSTODY_LEDGER_VERIFICATION_SCHEMA = "hirs-ultra.analysis.custody-ledger-verification/v1"
+CUSTODY_LEDGER_VERSION = 1
+CUSTODY_GENESIS_SHA256 = "0" * 64
+CUSTODY_ABSTENTION_TEXT = (
+    "Livro-razão criptográfico estritamente descritivo de cadeia de custódia para auditoria "
+    "e reprodutibilidade offline de artefatos HIRS Ultra. Registra exclusivamente hashes "
+    "SHA-256 encadeados, esquemas declarados e status de verificação estrutural, mantendo "
+    "abstenção explícita de inferência conjunta ou clínica e nunca representando escore "
+    "composto, tendência, progressão clínica, confiabilidade, ranking ou diagnóstico."
+)
 ZIP_FIXED_DATETIME = (2026, 1, 1, 0, 0, 0)
 ZIP_REQUIRED_CONTENT_FILES = (
     "README.txt",
@@ -2104,6 +2115,600 @@ def verify_reproducibility_zip(zip_path: Path) -> dict[str, Any]:
         return out
 
 
+# === HIAG: Cadeia de Custódia Criptográfica & Auditoria em Lote ===
+
+def _custody_entry_hash_payload(entry: dict[str, Any]) -> dict[str, Any]:
+    """Projeção canônica de uma entrada da cadeia de custódia (exclui raw_file_sha256 para paridade WebCrypto↔CLI)."""
+    return {
+        "sequence_index": entry["sequence_index"],
+        "artifact_label": entry["artifact_label"],
+        "artifact_kind": entry["artifact_kind"],
+        "detected_schema": entry["detected_schema"],
+        "generated_at": entry["generated_at"],
+        "canonical_sha256": entry["canonical_sha256"],
+        "valid": entry["valid"],
+        "prev_entry_sha256": entry["prev_entry_sha256"],
+    }
+
+
+def compute_custody_entry_sha256(entry: dict[str, Any]) -> str:
+    """Calcula entry_sha256 via JSON compacto UTF-8 com chaves ordenadas recursivamente."""
+    return sha256_hex(canonical_sorted_json_bytes(_custody_entry_hash_payload(entry)))
+
+
+def _custody_ledger_hash_payload(
+    schema: str,
+    version: int,
+    abstention_statement: str,
+    summary: dict[str, Any],
+    entries: list[dict[str, Any]],
+) -> dict[str, Any]:
+    canonical_entries = [
+        {
+            **_custody_entry_hash_payload(e),
+            "entry_sha256": e["entry_sha256"],
+        }
+        for e in entries
+    ]
+    return {
+        "schema": schema,
+        "version": version,
+        "abstention_statement": abstention_statement,
+        "summary": {
+            "total_artifacts": summary["total_artifacts"],
+            "valid_artifacts": summary["valid_artifacts"],
+            "invalid_artifacts": summary["invalid_artifacts"],
+            "all_artifacts_valid": summary["all_artifacts_valid"],
+        },
+        "entries": canonical_entries,
+    }
+
+
+def compute_custody_ledger_sha256(ledger: dict[str, Any]) -> str:
+    """Calcula ledger_sha256 de topo sobre o livro-razão de cadeia de custódia."""
+    payload = _custody_ledger_hash_payload(
+        ledger["schema"],
+        ledger["version"],
+        ledger["abstention_statement"],
+        ledger["summary"],
+        ledger["entries"],
+    )
+    return sha256_hex(canonical_sorted_json_bytes(payload))
+
+
+def _is_zip_artifact(path: Path, raw_bytes: bytes) -> bool:
+    return path.suffix.lower() == ".zip" or raw_bytes.startswith(b"PK\x03\x04")
+
+
+def _collect_snapshot_errors(ver: dict[str, Any]) -> list[str]:
+    errs: list[str] = []
+    if not ver.get("master_sha256_valid", False):
+        errs.append("master_sha256 inválido")
+    if not ver.get("all_domain_hashes_valid", False):
+        errs.append("divergência em domain_sha256")
+    if not ver.get("privacy_guards_intact", False):
+        errs.append("violação de salvaguarda de privacidade")
+    if ver.get("duplicate_domain_keys"):
+        errs.append("chaves de domínio duplicadas")
+    if ver.get("duplicate_table_names"):
+        errs.append("nomes de tabela duplicados")
+    if ver.get("is_archival_manifest"):
+        if ver.get("manifest_sha256_valid") is False:
+            errs.append("manifest_sha256 inválido")
+        if ver.get("component_digests_valid") is False:
+            errs.append("component_digests inválido")
+        if ver.get("privacy_guarantees_valid") is False:
+            errs.append("privacy_guarantees inválido")
+    return errs
+
+
+def _collect_bundle_errors(ver: dict[str, Any]) -> list[str]:
+    errs: list[str] = []
+    if not ver.get("bundle_sha256_valid", False):
+        errs.append("bundle_sha256 inválido")
+    if not ver.get("manifest_sha256_valid", False):
+        errs.append("manifest_sha256 inválido no pacote")
+    if not ver.get("dossier_sha256_valid", False):
+        errs.append("dossier_sha256 inválido no pacote")
+    if not ver.get("manifest_self_integrity_valid", False):
+        errs.append("integridade interna do manifesto inválida")
+    if not ver.get("dossier_self_integrity_valid", False):
+        errs.append("integridade interna do dossiê inválida")
+    if not ver.get("cross_check_valid", False):
+        errs.append("verificação cruzada manifesto↔dossiê falhou")
+    if not ver.get("schema_registry_valid", False):
+        errs.append("catálogo de esquemas inválido")
+    if not ver.get("privacy_guards_intact", False):
+        errs.append("violação de salvaguarda de privacidade")
+    zip_info = ver.get("zip_verification")
+    if isinstance(zip_info, dict):
+        if not zip_info.get("all_required_files_present", False):
+            errs.append("arquivos obrigatórios ausentes no ZIP")
+        if not zip_info.get("sha256sums_valid", False):
+            errs.append("SHA256SUMS.txt divergente no ZIP")
+        if not zip_info.get("manifest_member_matches_bundle", False):
+            errs.append("manifest.json diverge do bundle.json no ZIP")
+        if not zip_info.get("dossier_member_matches_bundle", False):
+            errs.append("consolidated_dossier.json diverge do bundle.json no ZIP")
+    return errs
+
+
+def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
+    """Audita em lote 1+ artefatos HIRS Ultra (HICP, HIAE, HIAB JSON ou HIAB ZIP) e gera cadeia de custódia encadeada."""
+    if len(paths) < 1:
+        raise SnapshotValidationError(
+            "A auditoria em lote (--batch-audit) requer ao menos 1 arquivo de artefato."
+        )
+
+    collected: list[dict[str, Any]] = []
+    for input_index, path in enumerate(paths):
+        try:
+            raw_bytes = path.read_bytes()
+        except OSError as exc:
+            raise SnapshotValidationError(f"Não foi possível ler '{path}': {exc}") from exc
+
+        raw_file_sha256 = sha256_hex(raw_bytes)
+        artifact_label = path.name
+
+        if _is_zip_artifact(path, raw_bytes):
+            ver = verify_reproducibility_zip(path)
+            artifact_kind = "reproducibility_zip"
+            detected_schema = ver["bundle_schema"]
+            generated_at = ver["generated_at"]
+            canonical_sha256 = ver["recomputed_bundle_sha256"]
+            valid = bool(ver["archive_valid"])
+            errors = _collect_bundle_errors(ver)
+        else:
+            try:
+                raw_json = json.loads(raw_bytes.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise SnapshotValidationError(f"JSON inválido em '{path}': {exc}") from exc
+
+            if isinstance(raw_json, dict) and raw_json.get("schema") == REPRODUCIBILITY_BUNDLE_SCHEMA:
+                ver = verify_reproducibility_bundle(raw_json)
+                artifact_kind = "reproducibility_bundle"
+                detected_schema = ver["bundle_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_bundle_sha256"]
+                valid = bool(ver["bundle_valid"])
+                errors = _collect_bundle_errors(ver)
+            else:
+                ver = verify_snapshot(raw_json)
+                is_archival = bool(ver.get("is_archival_manifest"))
+                artifact_kind = "archival_manifest" if is_archival else "consolidated_dossier"
+                detected_schema = ver["snapshot_schema"]
+                generated_at = ver["snapshot_generated_at"]
+                canonical_sha256 = (
+                    ver["recomputed_manifest_sha256"]
+                    if is_archival
+                    else ver["recomputed_master_sha256"]
+                )
+                valid = bool(ver["self_integrity_valid"])
+                errors = _collect_snapshot_errors(ver)
+
+        collected.append(
+            {
+                "input_index": input_index,
+                "artifact_label": artifact_label,
+                "artifact_kind": artifact_kind,
+                "detected_schema": detected_schema,
+                "generated_at": generated_at,
+                "canonical_sha256": canonical_sha256,
+                "raw_file_sha256": raw_file_sha256,
+                "valid": valid,
+                "errors": errors,
+            }
+        )
+
+    collected.sort(key=lambda item: (item["generated_at"] or "", item["input_index"]))
+
+    entries: list[dict[str, Any]] = []
+    prev_hash = CUSTODY_GENESIS_SHA256
+    for idx, item in enumerate(collected):
+        entry: dict[str, Any] = {
+            "sequence_index": idx + 1,
+            "artifact_label": item["artifact_label"],
+            "artifact_kind": item["artifact_kind"],
+            "detected_schema": item["detected_schema"],
+            "generated_at": item["generated_at"],
+            "canonical_sha256": item["canonical_sha256"],
+            "raw_file_sha256": item["raw_file_sha256"],
+            "valid": item["valid"],
+            "errors": item["errors"],
+            "prev_entry_sha256": prev_hash,
+        }
+        entry_sha = compute_custody_entry_sha256(entry)
+        entry["entry_sha256"] = entry_sha
+        entries.append(entry)
+        prev_hash = entry_sha
+
+    total_artifacts = len(entries)
+    valid_artifacts = sum(1 for e in entries if e["valid"])
+    invalid_artifacts = total_artifacts - valid_artifacts
+    summary = {
+        "total_artifacts": total_artifacts,
+        "valid_artifacts": valid_artifacts,
+        "invalid_artifacts": invalid_artifacts,
+        "all_artifacts_valid": invalid_artifacts == 0 and total_artifacts > 0,
+    }
+
+    ledger: dict[str, Any] = {
+        "schema": CUSTODY_LEDGER_SCHEMA,
+        "version": CUSTODY_LEDGER_VERSION,
+        "hash_algorithm": "sha256",
+        "canonicalization": "rfc8785_sorted_keys_utf8",
+        "genesis_sha256": CUSTODY_GENESIS_SHA256,
+        "abstention_statement": CUSTODY_ABSTENTION_TEXT,
+        "summary": summary,
+        "entries": entries,
+    }
+    ledger["ledger_sha256"] = compute_custody_ledger_sha256(ledger)
+    return ledger
+
+
+def verify_custody_ledger(raw: Any) -> dict[str, Any]:
+    """Verifica offline um livro-razão de cadeia de custódia (hirs-ultra.analysis.custody-ledger/v1)."""
+    obj = _require_dict(raw, "ledger")
+    schema = _require_str(obj.get("schema"), "schema")
+    if schema != CUSTODY_LEDGER_SCHEMA:
+        raise SnapshotValidationError(
+            f"Esquema de livro-razão inválido: '{schema}' (esperado '{CUSTODY_LEDGER_SCHEMA}')."
+        )
+    version = _require_non_neg_int(obj.get("version"), "version")
+    if version != CUSTODY_LEDGER_VERSION:
+        raise SnapshotValidationError(
+            f"Versão de livro-razão não suportada: {version} (esperada {CUSTODY_LEDGER_VERSION})."
+        )
+    abstention_statement = _require_str(obj.get("abstention_statement"), "abstention_statement")
+    summary = _require_dict(obj.get("summary"), "summary")
+    claimed_total = _require_non_neg_int(summary.get("total_artifacts"), "summary.total_artifacts")
+    claimed_valid = _require_non_neg_int(summary.get("valid_artifacts"), "summary.valid_artifacts")
+    claimed_invalid = _require_non_neg_int(summary.get("invalid_artifacts"), "summary.invalid_artifacts")
+    claimed_all_valid = _require_bool(summary.get("all_artifacts_valid"), "summary.all_artifacts_valid")
+    claimed_ledger_sha256 = _require_str(obj.get("ledger_sha256"), "ledger_sha256")
+
+    raw_entries = _require_list(obj.get("entries"), "entries")
+    if len(raw_entries) == 0:
+        raise SnapshotValidationError("Campo 'entries' deve conter ao menos 1 entrada.")
+
+    parsed_entries: list[dict[str, Any]] = []
+    for idx, item in enumerate(raw_entries):
+        entry = _require_dict(item, f"entries[{idx}]")
+        parsed_entries.append(
+            {
+                "sequence_index": _require_non_neg_int(
+                    entry.get("sequence_index"), f"entries[{idx}].sequence_index"
+                ),
+                "artifact_label": _require_str(
+                    entry.get("artifact_label"), f"entries[{idx}].artifact_label"
+                ),
+                "artifact_kind": _require_str(
+                    entry.get("artifact_kind"), f"entries[{idx}].artifact_kind"
+                ),
+                "detected_schema": _require_str(
+                    entry.get("detected_schema"), f"entries[{idx}].detected_schema"
+                ),
+                "generated_at": _require_opt_str(
+                    entry.get("generated_at"), f"entries[{idx}].generated_at"
+                ),
+                "canonical_sha256": _require_str(
+                    entry.get("canonical_sha256"), f"entries[{idx}].canonical_sha256"
+                ),
+                "valid": _require_bool(entry.get("valid"), f"entries[{idx}].valid"),
+                "prev_entry_sha256": _require_str(
+                    entry.get("prev_entry_sha256"), f"entries[{idx}].prev_entry_sha256"
+                ),
+                "entry_sha256": _require_str(
+                    entry.get("entry_sha256"), f"entries[{idx}].entry_sha256"
+                ),
+            }
+        )
+
+    entry_checks: list[dict[str, Any]] = []
+    all_entries_intact = True
+    for idx, entry in enumerate(parsed_entries):
+        expected_seq = idx + 1
+        expected_prev = (
+            CUSTODY_GENESIS_SHA256 if idx == 0 else parsed_entries[idx - 1]["entry_sha256"]
+        )
+        seq_ok = entry["sequence_index"] == expected_seq
+        prev_ok = entry["prev_entry_sha256"] == expected_prev
+        recomputed_entry_sha = compute_custody_entry_sha256(entry)
+        entry_sha_ok = entry["entry_sha256"] == recomputed_entry_sha
+        entry_intact = seq_ok and prev_ok and entry_sha_ok
+        if not entry_intact:
+            all_entries_intact = False
+        entry_checks.append(
+            {
+                "sequence_index": entry["sequence_index"],
+                "expected_sequence_index": expected_seq,
+                "sequence_index_valid": seq_ok,
+                "artifact_label": entry["artifact_label"],
+                "artifact_kind": entry["artifact_kind"],
+                "detected_schema": entry["detected_schema"],
+                "generated_at": entry["generated_at"],
+                "canonical_sha256": entry["canonical_sha256"],
+                "artifact_valid": entry["valid"],
+                "claimed_prev_entry_sha256": entry["prev_entry_sha256"],
+                "expected_prev_entry_sha256": expected_prev,
+                "prev_link_valid": prev_ok,
+                "claimed_entry_sha256": entry["entry_sha256"],
+                "recomputed_entry_sha256": recomputed_entry_sha,
+                "entry_sha256_valid": entry_sha_ok,
+                "entry_intact": entry_intact,
+            }
+        )
+
+    expected_total = len(parsed_entries)
+    expected_valid = sum(1 for e in parsed_entries if e["valid"])
+    expected_invalid = expected_total - expected_valid
+    expected_all_valid = expected_invalid == 0 and expected_total > 0
+
+    summary_counts_valid = (
+        claimed_total == expected_total
+        and claimed_valid == expected_valid
+        and claimed_invalid == expected_invalid
+        and claimed_all_valid is expected_all_valid
+    )
+
+    recomputed_ledger_sha256 = sha256_hex(
+        canonical_sorted_json_bytes(
+            _custody_ledger_hash_payload(
+                schema,
+                version,
+                abstention_statement,
+                {
+                    "total_artifacts": claimed_total,
+                    "valid_artifacts": claimed_valid,
+                    "invalid_artifacts": claimed_invalid,
+                    "all_artifacts_valid": claimed_all_valid,
+                },
+                parsed_entries,
+            )
+        )
+    )
+    ledger_sha256_valid = claimed_ledger_sha256 == recomputed_ledger_sha256
+    chain_intact = all_entries_intact and summary_counts_valid and ledger_sha256_valid
+    ledger_valid = chain_intact and expected_all_valid
+
+    return {
+        "schema": CUSTODY_LEDGER_VERIFICATION_SCHEMA,
+        "ledger_schema": schema,
+        "version": version,
+        "ledger_valid": ledger_valid,
+        "chain_intact": chain_intact,
+        "all_artifacts_valid": expected_all_valid,
+        "summary_counts_valid": summary_counts_valid,
+        "claimed_ledger_sha256": claimed_ledger_sha256,
+        "recomputed_ledger_sha256": recomputed_ledger_sha256,
+        "ledger_sha256_valid": ledger_sha256_valid,
+        "total_artifacts": expected_total,
+        "valid_artifacts": expected_valid,
+        "invalid_artifacts": expected_invalid,
+        "entry_checks": entry_checks,
+        "abstention_statement": abstention_statement,
+    }
+
+
+def render_custody_svg(entries: list[dict[str, Any]]) -> str:
+    """Gera diagrama SVG descritivo inline do encadeamento criptográfico (#1 -> #2 -> ...)."""
+    if not entries:
+        return ""
+    node_w = 156
+    node_h = 68
+    gap = 34
+    pad_x = 16
+    pad_y = 14
+    total_w = pad_x * 2 + len(entries) * node_w + max(0, len(entries) - 1) * gap
+    total_h = pad_y * 2 + node_h
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total_w} {total_h}" '
+        f'width="100%" height="{total_h}" role="img" aria-label="Diagrama da cadeia de custódia criptográfica">',
+        '<defs><marker id="custody-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">'
+        '<path d="M0,1 L7,4 L0,7 Z" fill="#475569"/></marker></defs>',
+    ]
+    for i, entry in enumerate(entries):
+        x = pad_x + i * (node_w + gap)
+        y = pad_y
+        is_ok = bool(entry.get("valid", entry.get("entry_intact", False)))
+        if "artifact_valid" in entry:
+            is_ok = bool(entry.get("entry_intact")) and bool(entry.get("artifact_valid"))
+        stroke = "#166534" if is_ok else "#991b1b"
+        fill = "#f0fdf4" if is_ok else "#fef2f2"
+        seq = entry.get("sequence_index", i + 1)
+        label = str(entry.get("artifact_label", ""))
+        short_label = label if len(label) <= 18 else label[:15] + "..."
+        sha = str(entry.get("entry_sha256") or entry.get("claimed_entry_sha256") or "")[:12]
+        status_txt = "OK" if is_ok else "FALHA"
+        parts.append(
+            f'<rect x="{x}" y="{y}" width="{node_w}" height="{node_h}" rx="8" '
+            f'fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+        )
+        parts.append(
+            f'<text x="{x + 10}" y="{y + 20}" font-size="11" font-weight="700" fill="{stroke}">'
+            f'#{html.escape(str(seq))} · {status_txt}</text>'
+        )
+        parts.append(
+            f'<text x="{x + 10}" y="{y + 38}" font-size="10" fill="#1e293b">'
+            f'{html.escape(short_label)}</text>'
+        )
+        parts.append(
+            f'<text x="{x + 10}" y="{y + 55}" font-size="9" font-family="monospace" fill="#475569">'
+            f'{html.escape(sha)}…</text>'
+        )
+        if i < len(entries) - 1:
+            x1 = x + node_w
+            x2 = x + node_w + gap - 4
+            ym = y + node_h // 2
+            parts.append(
+                f'<line x1="{x1}" y1="{ym}" x2="{x2}" y2="{ym}" '
+                f'stroke="#475569" stroke-width="1.5" marker-end="url(#custody-arrow)"/>'
+            )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def render_custody_ledger_html_report(ledger: dict[str, Any], source_label: str) -> str:
+    """Gera relatório HTML imprimível autocontido da cadeia de custódia HIAG (zero <script>, zero links externos)."""
+    esc = html.escape
+    summary = ledger["summary"]
+    overall_ok = bool(summary["all_artifacts_valid"])
+    status_label = "CADEIA ÍNTEGRA E TODOS OS ARTEFATOS VÁLIDOS" if overall_ok else "ATENÇÃO: HÁ ARTEFATO(S) INVÁLIDO(S)"
+    badge_bg = "#dcfce7" if overall_ok else "#fee2e2"
+    badge_fg = "#166534" if overall_ok else "#991b1b"
+    svg_html = render_custody_svg(ledger["entries"])
+
+    rows = []
+    for entry in ledger["entries"]:
+        st = "OK" if entry["valid"] else "FALHA"
+        err_txt = "; ".join(entry.get("errors", [])) or "—"
+        rows.append(
+            "<tr>"
+            f"<td>#{entry['sequence_index']}</td>"
+            f"<td>{esc(entry['artifact_label'])}</td>"
+            f"<td><code>{esc(entry['detected_schema'])}</code></td>"
+            f"<td>{esc(entry['generated_at'] or '—')}</td>"
+            f"<td><code>{esc(entry['canonical_sha256'])}</code></td>"
+            f"<td><code>{esc(entry['prev_entry_sha256'])}</code></td>"
+            f"<td><code>{esc(entry['entry_sha256'])}</code></td>"
+            f"<td><strong>{st}</strong><br/><small>{esc(err_txt)}</small></td>"
+            "</tr>"
+        )
+
+    return "\n".join(
+        [
+            "<!DOCTYPE html>",
+            '<html lang="pt-BR">',
+            "<head>",
+            '<meta charset="utf-8" />',
+            "<title>Relatório da Cadeia de Custódia Criptográfica — HIRS Ultra (HIAG)</title>",
+            "<style>",
+            "body{font-family:system-ui,-apple-system,sans-serif;color:#111827;margin:24px;line-height:1.45;}",
+            "h1,h2{margin:0 0 8px;}",
+            ".badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px;}",
+            ".notice{background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin:14px 0;}",
+            ".diagram{border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin:14px 0;overflow-x:auto;}",
+            "table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px;}",
+            "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}",
+            "th{background:#f1f5f9;}",
+            "code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;overflow-wrap:anywhere;}",
+            "@media print{body{margin:8mm;} .notice,.diagram,table{break-inside:avoid;}}",
+            "</style>",
+            "</head>",
+            "<body>",
+            "<h1>Cadeia de Custódia Criptográfica — HIRS Ultra (HIAG)</h1>",
+            f'<p><span class="badge" style="background:{badge_bg};color:{badge_fg};">{esc(status_label)}</span></p>',
+            f"<p><strong>Origem:</strong> {esc(source_label)} · <strong>Esquema:</strong> <code>{esc(ledger['schema'])}</code></p>",
+            f"<p><strong>ledger_sha256:</strong> <code>{esc(ledger['ledger_sha256'])}</code></p>",
+            f"<p><strong>Resumo:</strong> {summary['total_artifacts']} artefatos · {summary['valid_artifacts']} válidos · {summary['invalid_artifacts']} inválidos</p>",
+            f'<div class="notice"><strong>Abstenção científica explícita:</strong> {esc(ledger["abstention_statement"])}</div>',
+            f'<div class="diagram">{svg_html}</div>',
+            "<h2>Entradas encadeadas (SHA-256)</h2>",
+            "<table><thead><tr>"
+            "<th>#</th><th>Artefato</th><th>Esquema</th><th>generated_at</th>"
+            "<th>canonical_sha256</th><th>prev_entry_sha256</th><th>entry_sha256</th><th>Status</th>"
+            "</tr></thead><tbody>",
+            *rows,
+            "</tbody></table>",
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+
+
+def render_custody_verification_html_report(result: dict[str, Any], source_label: str) -> str:
+    """Gera relatório HTML imprimível autocontido da verificação de um livro-razão HIAG."""
+    esc = html.escape
+    overall_ok = bool(result["ledger_valid"])
+    status_label = "LIVRO-RAZÃO ÍNTEGRO E VÁLIDO" if overall_ok else "LIVRO-RAZÃO ADULTERADO OU COM FALHA"
+    badge_bg = "#dcfce7" if overall_ok else "#fee2e2"
+    badge_fg = "#166534" if overall_ok else "#991b1b"
+    svg_html = render_custody_svg(result["entry_checks"])
+
+    rows = []
+    for chk in result["entry_checks"]:
+        st = "OK" if (chk["entry_intact"] and chk["artifact_valid"]) else "FALHA"
+        rows.append(
+            "<tr>"
+            f"<td>#{chk['sequence_index']}</td>"
+            f"<td>{esc(chk['artifact_label'])}</td>"
+            f"<td><code>{esc(chk['detected_schema'])}</code></td>"
+            f"<td>{'OK' if chk['prev_link_valid'] else 'QUEBRADO'}</td>"
+            f"<td>{'OK' if chk['entry_sha256_valid'] else 'DIVERGENTE'}</td>"
+            f"<td>{'OK' if chk['artifact_valid'] else 'INVÁLIDO'}</td>"
+            f"<td><strong>{st}</strong></td>"
+            "</tr>"
+        )
+
+    return "\n".join(
+        [
+            "<!DOCTYPE html>",
+            '<html lang="pt-BR">',
+            "<head>",
+            '<meta charset="utf-8" />',
+            "<title>Verificação de Livro-Razão de Custódia — HIRS Ultra (HIAG)</title>",
+            "<style>",
+            "body{font-family:system-ui,-apple-system,sans-serif;color:#111827;margin:24px;line-height:1.45;}",
+            "h1,h2{margin:0 0 8px;}",
+            ".badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:700;font-size:13px;}",
+            ".notice{background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin:14px 0;}",
+            ".diagram{border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin:14px 0;overflow-x:auto;}",
+            "table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12px;}",
+            "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;}",
+            "th{background:#f1f5f9;}",
+            "code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;overflow-wrap:anywhere;}",
+            "@media print{body{margin:8mm;} .notice,.diagram,table{break-inside:avoid;}}",
+            "</style>",
+            "</head>",
+            "<body>",
+            "<h1>Verificação de Livro-Razão de Custódia — HIRS Ultra (HIAG)</h1>",
+            f'<p><span class="badge" style="background:{badge_bg};color:{badge_fg};">{esc(status_label)}</span></p>',
+            f"<p><strong>Arquivo:</strong> {esc(source_label)} · <strong>Esquema:</strong> <code>{esc(result['schema'])}</code></p>",
+            f"<p><strong>ledger_sha256 declarado:</strong> <code>{esc(result['claimed_ledger_sha256'])}</code></p>",
+            f"<p><strong>ledger_sha256 recalculado:</strong> <code>{esc(result['recomputed_ledger_sha256'])}</code> ({'OK' if result['ledger_sha256_valid'] else 'DIVERGENTE'})</p>",
+            f'<div class="notice"><strong>Abstenção científica explícita:</strong> {esc(result["abstention_statement"])}</div>',
+            f'<div class="diagram">{svg_html}</div>',
+            "<h2>Verificação das entradas</h2>",
+            "<table><thead><tr>"
+            "<th>#</th><th>Artefato</th><th>Esquema</th><th>Link prev</th><th>entry_sha256</th><th>Artefato</th><th>Status</th>"
+            "</tr></thead><tbody>",
+            *rows,
+            "</tbody></table>",
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+
+
+def _format_human_custody_ledger(ledger: dict[str, Any]) -> str:
+    s = ledger["summary"]
+    lines = [
+        f"Cadeia de Custódia HIAG ({ledger['schema']})",
+        f"  Status geral        : {'ÍNTEGRA (todos os artefatos válidos)' if s['all_artifacts_valid'] else 'FALHA (há artefato inválido)'}",
+        f"  Artefatos           : {s['total_artifacts']} total · {s['valid_artifacts']} válidos · {s['invalid_artifacts']} inválidos",
+        f"  ledger_sha256       : {ledger['ledger_sha256']}",
+    ]
+    for e in ledger["entries"]:
+        lines.append(
+            f"  #{e['sequence_index']} [{ 'OK' if e['valid'] else 'FALHA' }] {e['artifact_label']} "
+            f"({e['artifact_kind']}) entry={e['entry_sha256'][:12]}… prev={e['prev_entry_sha256'][:12]}…"
+        )
+    return "\n".join(lines)
+
+
+def _format_human_custody_verification(result: dict[str, Any], source_label: str) -> str:
+    lines = [
+        f"Verificação de Livro-Razão HIAG: {source_label}",
+        f"  Status geral        : {'VÁLIDO E ÍNTEGRO' if result['ledger_valid'] else 'FALHA DE INTEGRIDADE'}",
+        f"  Encadeamento        : {'OK' if result['chain_intact'] else 'QUEBRADO'}",
+        f"  ledger_sha256       : {'OK' if result['ledger_sha256_valid'] else 'DIVERGENTE'} ({result['recomputed_ledger_sha256']})",
+        f"  Artefatos           : {result['total_artifacts']} total · {result['valid_artifacts']} válidos · {result['invalid_artifacts']} inválidos",
+    ]
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -2163,6 +2768,21 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica offline todas as entradas, SHA256SUMS.txt e bundle.json de um arquivo ZIP HIAB.",
     )
     parser.add_argument(
+        "--batch-audit",
+        type=Path,
+        nargs="+",
+        default=None,
+        metavar="ARTIFACT",
+        help="Audita em lote 1+ artefatos HIRS Ultra (HICP, HIAE, HIAB JSON ou HIAB ZIP) e emite cadeia de custódia encadeada (HIAG).",
+    )
+    parser.add_argument(
+        "--verify-ledger",
+        type=Path,
+        default=None,
+        metavar="LEDGER_JSON",
+        help="Verifica offline um livro-razão de cadeia de custódia (hirs-ultra.analysis.custody-ledger/v1).",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite resultado estruturado em JSON.",
@@ -2177,15 +2797,64 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        hiab_modes = sum(
-            1 for flag in (args.verify_bundle, args.export_zip, args.verify_zip) if flag is not None
+        special_modes = sum(
+            1
+            for flag in (
+                args.verify_bundle,
+                args.export_zip,
+                args.verify_zip,
+                args.batch_audit,
+                args.verify_ledger,
+            )
+            if flag is not None
         )
-        if hiab_modes > 1 or (
-            hiab_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
+        if special_modes > 1 or (
+            special_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
         ):
             raise SnapshotValidationError(
-                "Modos --verify-bundle, --export-zip e --verify-zip são mutuamente exclusivos entre si e com outros modos."
+                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit e --verify-ledger são mutuamente exclusivos entre si e com outros modos."
             )
+
+        if args.batch_audit is not None:
+            ledger = audit_custody_batch(args.batch_audit)
+            ok = bool(ledger["summary"]["all_artifacts_valid"])
+            if args.html_report is not None:
+                html_content = render_custody_ledger_html_report(
+                    ledger, ", ".join(p.name for p in args.batch_audit)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML da cadeia em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(ledger, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_custody_ledger(ledger))
+            return 0 if ok else 1
+
+        if args.verify_ledger is not None:
+            raw_ledger = _load_json_file(args.verify_ledger)
+            result = verify_custody_ledger(raw_ledger)
+            ok = bool(result["ledger_valid"])
+            if args.html_report is not None:
+                html_content = render_custody_verification_html_report(
+                    result, str(args.verify_ledger)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML de verificação do livro-razão em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_custody_verification(result, str(args.verify_ledger)))
+            return 0 if ok else 1
 
         if args.verify_bundle is not None:
             raw_bundle = _load_json_file(args.verify_bundle)

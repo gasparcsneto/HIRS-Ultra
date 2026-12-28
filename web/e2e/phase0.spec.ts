@@ -7647,3 +7647,137 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
   expect(errors).toEqual([])
 })
+
+test('cadeia de custódia criptográfica & auditoria em lote (HIAG) encadeia artefatos via WebCrypto, exporta JSON/HTML sem PII, verifica livro-razão válido/adulterado e respeita 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = async (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+
+  // 1) Estado limpo + consentimento + dados sintéticos com sentinelas PII
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+
+  const aliasSentinel = 'SENTINELA_HIAG_E2E_APELIDO_9901'
+  const narrativeSentinel = 'SENTINELA_HIAG_E2E_NARRATIVA_9902'
+  const entryId = '99999999-9999-4999-8999-999999999901'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // Captura um manifesto arquivável HIAE para enviar como segundo artefato local
+  const manifestRes = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
+  expect(manifestRes.status()).toBe(200)
+  const manifestPayload = await manifestRes.json()
+
+  // 2) Navega para #analise?secao=cadeia-custodia
+  await page.evaluate(() => { location.hash = '#analise?secao=cadeia-custodia' })
+  const section = page.locator('#cadeia-custodia')
+  await expect(section).toBeVisible()
+  await expect(section.getByTestId('custody-ledger-abstention')).toContainText('Abstenção científica explícita')
+
+  // 3) Adiciona pacote HIAB atual + envia manifesto HIAE local => cadeia íntegra de 2 entradas
+  await section.getByRole('button', { name: 'Adicionar pacote atual à cadeia', exact: true }).click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('1')
+
+  const multiInput = section.getByLabel('Adicionar snapshots JSON à cadeia de custódia local')
+  await multiInput.setInputFiles({
+    name: 'manifesto-hiae-sintetico.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(manifestPayload), 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('2')
+  await expect(section.getByTestId('custody-ledger-sha256')).toContainText(/[0-9a-f]{64}/)
+  await expect(section.getByTestId('custody-ledger-svg').locator('svg rect')).toHaveCount(2)
+  await expect(section.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(2)
+
+  // Verifica ausência de sentinelas PII no DOM
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+
+  // 4) Exportar JSON da cadeia de custódia (zero PII)
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar cadeia de custódia (JSON)', exact: true }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-cadeia-custodia-.*\.json$/)
+  let exportedJsonText = ''
+  for await (const chunk of (await jsonDownload.createReadStream())!) exportedJsonText += chunk.toString('utf-8')
+  const exportedLedger = JSON.parse(exportedJsonText)
+  expect(exportedLedger.schema).toBe('hirs-ultra.analysis.custody-ledger/v1')
+  expect(exportedLedger.version).toBe(1)
+  expect(exportedLedger.summary.total_artifacts).toBe(2)
+  expect(exportedLedger.summary.valid_artifacts).toBe(2)
+  expect(exportedLedger.summary.all_artifacts_valid).toBe(true)
+  expect(exportedLedger.entries[0].prev_entry_sha256).toBe('0'.repeat(64))
+  expect(exportedLedger.entries[1].prev_entry_sha256).toBe(exportedLedger.entries[0].entry_sha256)
+  expect(exportedJsonText).not.toContain(aliasSentinel)
+  expect(exportedJsonText).not.toContain(narrativeSentinel)
+
+  // 5) Exportar relatório HTML offline (zero <script>, zero PII)
+  const [htmlDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar relatório da cadeia (HTML)', exact: true }).click(),
+  ])
+  expect(htmlDownload.suggestedFilename()).toMatch(/^hirs-cadeia-custodia-.*\.html$/)
+  let exportedHtmlText = ''
+  for await (const chunk of (await htmlDownload.createReadStream())!) exportedHtmlText += chunk.toString('utf-8')
+  expect(exportedHtmlText).toContain('<!DOCTYPE html>')
+  expect(exportedHtmlText).toContain('@media print')
+  expect(exportedHtmlText).toContain('<svg ')
+  expect(exportedHtmlText.toLowerCase()).not.toContain('<script')
+  expect(exportedHtmlText).not.toContain(aliasSentinel)
+  expect(exportedHtmlText).not.toContain(narrativeSentinel)
+
+  // 6) Verificador Local de Livro-Razão: aceita válido e sinaliza adulterado
+  const verifyInput = section.getByLabel('Selecionar arquivo JSON de livro-razão de custódia para verificação local')
+  await verifyInput.setInputFiles({
+    name: 'custody-ledger-valido.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportedJsonText, 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-verify-result')).toContainText('Livro-razão íntegro (WebCrypto OK)')
+
+  await section.getByRole('button', { name: 'Limpar verificação de livro-razão', exact: true }).click()
+  await expect(section.getByTestId('custody-ledger-verify-result')).toHaveCount(0)
+
+  const tamperedLedger = JSON.parse(exportedJsonText)
+  tamperedLedger.entries[1].prev_entry_sha256 = 'f'.repeat(64)
+  await verifyInput.setInputFiles({
+    name: 'custody-ledger-adulterado.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tamperedLedger), 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-verify-result')).toContainText('Livro-razão adulterado ou inválido (WebCrypto FALHA)')
+
+  // 7) Limpar cadeia e verificar viewport 320px sem overflow horizontal
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  await section.getByRole('button', { name: 'Limpar cadeia de custódia', exact: true }).click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveCount(0)
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})

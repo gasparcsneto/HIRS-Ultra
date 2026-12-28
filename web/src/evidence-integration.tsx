@@ -3389,3 +3389,577 @@ export function buildPrintableReproducibilityBundleHtml(
     '',
   ].join('\n')
 }
+
+// === HIAG: Cadeia de Custódia Criptográfica & Auditoria em Lote (WebCrypto offline) ===
+
+export const CUSTODY_LEDGER_SCHEMA = 'hirs-ultra.analysis.custody-ledger/v1'
+export const CUSTODY_LEDGER_VERIFICATION_SCHEMA = 'hirs-ultra.analysis.custody-ledger-verification/v1'
+export const CUSTODY_LEDGER_VERSION = 1
+export const CUSTODY_GENESIS_SHA256 = '0'.repeat(64)
+export const CUSTODY_ABSTENTION_TEXT =
+  'Livro-razão criptográfico estritamente descritivo de cadeia de custódia para auditoria ' +
+  'e reprodutibilidade offline de artefatos HIRS Ultra. Registra exclusivamente hashes ' +
+  'SHA-256 encadeados, esquemas declarados e status de verificação estrutural, mantendo ' +
+  'abstenção explícita de inferência conjunta ou clínica e nunca representando escore ' +
+  'composto, tendência, progressão clínica, confiabilidade, ranking ou diagnóstico.'
+
+export type CustodyArtifactKind =
+  | 'consolidated_dossier'
+  | 'archival_manifest'
+  | 'reproducibility_bundle'
+  | 'reproducibility_zip'
+
+export interface CustodyLedgerEntry {
+  sequence_index: number
+  artifact_label: string
+  artifact_kind: CustodyArtifactKind
+  detected_schema: string
+  generated_at: string | null
+  canonical_sha256: string
+  raw_file_sha256: string | null
+  valid: boolean
+  errors: string[]
+  prev_entry_sha256: string
+  entry_sha256: string
+}
+
+export interface CustodyLedgerSummary {
+  total_artifacts: number
+  valid_artifacts: number
+  invalid_artifacts: number
+  all_artifacts_valid: boolean
+}
+
+export interface CustodyLedger {
+  schema: typeof CUSTODY_LEDGER_SCHEMA
+  version: number
+  hash_algorithm: 'sha256'
+  canonicalization: 'rfc8785_sorted_keys_utf8'
+  genesis_sha256: string
+  abstention_statement: string
+  summary: CustodyLedgerSummary
+  entries: CustodyLedgerEntry[]
+  ledger_sha256: string
+}
+
+export interface CustodyLedgerEntryCheck {
+  sequence_index: number
+  expected_sequence_index: number
+  sequence_index_valid: boolean
+  artifact_label: string
+  artifact_kind: string
+  detected_schema: string
+  generated_at: string | null
+  canonical_sha256: string
+  artifact_valid: boolean
+  claimed_prev_entry_sha256: string
+  expected_prev_entry_sha256: string
+  prev_link_valid: boolean
+  claimed_entry_sha256: string
+  recomputed_entry_sha256: string
+  entry_sha256_valid: boolean
+  entry_intact: boolean
+}
+
+export interface CustodyLedgerVerification {
+  schema: typeof CUSTODY_LEDGER_VERIFICATION_SCHEMA
+  file_name: string
+  ledger_schema: string
+  version: number
+  ledger_valid: boolean
+  chain_intact: boolean
+  all_artifacts_valid: boolean
+  summary_counts_valid: boolean
+  claimed_ledger_sha256: string
+  recomputed_ledger_sha256: string
+  ledger_sha256_valid: boolean
+  total_artifacts: number
+  valid_artifacts: number
+  invalid_artifacts: number
+  entry_checks: CustodyLedgerEntryCheck[]
+  reasons: string[]
+  abstention_statement: string
+}
+
+export interface LocalCustodyArtifactInput {
+  label: string
+  raw: unknown
+  rawFileSha256?: string | null
+}
+
+function custodyEntryHashPayload(entry: {
+  sequence_index: number
+  artifact_label: string
+  artifact_kind: string
+  detected_schema: string
+  generated_at: string | null
+  canonical_sha256: string
+  valid: boolean
+  prev_entry_sha256: string
+}): Record<string, unknown> {
+  return {
+    sequence_index: entry.sequence_index,
+    artifact_label: entry.artifact_label,
+    artifact_kind: entry.artifact_kind,
+    detected_schema: entry.detected_schema,
+    generated_at: entry.generated_at,
+    canonical_sha256: entry.canonical_sha256,
+    valid: entry.valid,
+    prev_entry_sha256: entry.prev_entry_sha256,
+  }
+}
+
+export async function computeCustodyEntrySha256(entry: {
+  sequence_index: number
+  artifact_label: string
+  artifact_kind: string
+  detected_schema: string
+  generated_at: string | null
+  canonical_sha256: string
+  valid: boolean
+  prev_entry_sha256: string
+}): Promise<string> {
+  return sha256HexUtf8(sortJsonKeysDeep(custodyEntryHashPayload(entry)))
+}
+
+export async function computeCustodyLedgerSha256(ledger: {
+  schema: string
+  version: number
+  abstention_statement: string
+  summary: CustodyLedgerSummary
+  entries: Array<{
+    sequence_index: number
+    artifact_label: string
+    artifact_kind: string
+    detected_schema: string
+    generated_at: string | null
+    canonical_sha256: string
+    valid: boolean
+    prev_entry_sha256: string
+    entry_sha256: string
+  }>
+}): Promise<string> {
+  const payload = {
+    schema: ledger.schema,
+    version: ledger.version,
+    abstention_statement: ledger.abstention_statement,
+    summary: {
+      total_artifacts: ledger.summary.total_artifacts,
+      valid_artifacts: ledger.summary.valid_artifacts,
+      invalid_artifacts: ledger.summary.invalid_artifacts,
+      all_artifacts_valid: ledger.summary.all_artifacts_valid,
+    },
+    entries: ledger.entries.map((e) => ({
+      ...custodyEntryHashPayload(e),
+      entry_sha256: e.entry_sha256,
+    })),
+  }
+  return sha256HexUtf8(sortJsonKeysDeep(payload))
+}
+
+export async function sha256HexRawText(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text)
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+}
+
+export async function buildCustodyLedgerOffline(
+  inputs: LocalCustodyArtifactInput[],
+): Promise<CustodyLedger> {
+  if (inputs.length === 0) {
+    throw new Error('Adicione ao menos 1 artefato JSON válido para montar a cadeia de custódia.')
+  }
+
+  const collected: Array<{
+    input_index: number
+    artifact_label: string
+    artifact_kind: CustodyArtifactKind
+    detected_schema: string
+    generated_at: string | null
+    canonical_sha256: string
+    raw_file_sha256: string | null
+    valid: boolean
+    errors: string[]
+  }> = []
+
+  for (let i = 0; i < inputs.length; i += 1) {
+    const item = inputs[i]
+    const obj = item.raw && typeof item.raw === 'object' && !Array.isArray(item.raw)
+      ? (item.raw as Record<string, unknown>)
+      : null
+    if (!obj) {
+      throw new Error(`Artefato "${item.label}" não contém um objeto JSON válido.`)
+    }
+
+    if (obj.schema === REPRODUCIBILITY_BUNDLE_SCHEMA) {
+      const ver = await verifyReproducibilityBundleOffline(item.raw, item.label)
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: 'reproducibility_bundle',
+        detected_schema: REPRODUCIBILITY_BUNDLE_SCHEMA,
+        generated_at: ver.generated_at,
+        canonical_sha256: ver.recomputed_bundle_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.valid,
+        errors: ver.reasons,
+      })
+    } else {
+      const ver = await verifyLocalSnapshotOffline(item.raw, item.label)
+      const isArchival = ver.is_archival_manifest
+      const errs: string[] = []
+      if (!ver.master_sha256_valid) errs.push('master_sha256 inválido')
+      if (!ver.all_domain_hashes_valid) errs.push('divergência em domain_sha256')
+      if (!ver.privacy_guards_intact) errs.push('violação de salvaguarda de privacidade')
+      if (isArchival) {
+        if (ver.manifest_sha256_valid === false) errs.push('manifest_sha256 inválido')
+        if (ver.component_digests_valid === false) errs.push('component_digests inválido')
+      }
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: isArchival ? 'archival_manifest' : 'consolidated_dossier',
+        detected_schema: ver.snapshot_schema,
+        generated_at: ver.snapshot_generated_at,
+        canonical_sha256: isArchival
+          ? (ver.recomputed_manifest_sha256 ?? ver.recomputed_master_sha256)
+          : ver.recomputed_master_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.self_integrity_valid,
+        errors: errs,
+      })
+    }
+  }
+
+  collected.sort((a, b) => {
+    const ka = a.generated_at ?? ''
+    const kb = b.generated_at ?? ''
+    if (ka !== kb) return ka < kb ? -1 : 1
+    return a.input_index - b.input_index
+  })
+
+  const entries: CustodyLedgerEntry[] = []
+  let prevHash = CUSTODY_GENESIS_SHA256
+  for (let i = 0; i < collected.length; i += 1) {
+    const item = collected[i]
+    const draftEntry = {
+      sequence_index: i + 1,
+      artifact_label: item.artifact_label,
+      artifact_kind: item.artifact_kind,
+      detected_schema: item.detected_schema,
+      generated_at: item.generated_at,
+      canonical_sha256: item.canonical_sha256,
+      raw_file_sha256: item.raw_file_sha256,
+      valid: item.valid,
+      errors: item.errors,
+      prev_entry_sha256: prevHash,
+    }
+    const entrySha = await computeCustodyEntrySha256(draftEntry)
+    entries.push({ ...draftEntry, entry_sha256: entrySha })
+    prevHash = entrySha
+  }
+
+  const totalArtifacts = entries.length
+  const validArtifacts = entries.filter((e) => e.valid).length
+  const invalidArtifacts = totalArtifacts - validArtifacts
+  const summary: CustodyLedgerSummary = {
+    total_artifacts: totalArtifacts,
+    valid_artifacts: validArtifacts,
+    invalid_artifacts: invalidArtifacts,
+    all_artifacts_valid: invalidArtifacts === 0 && totalArtifacts > 0,
+  }
+
+  const baseLedger = {
+    schema: CUSTODY_LEDGER_SCHEMA as typeof CUSTODY_LEDGER_SCHEMA,
+    version: CUSTODY_LEDGER_VERSION,
+    hash_algorithm: 'sha256' as const,
+    canonicalization: 'rfc8785_sorted_keys_utf8' as const,
+    genesis_sha256: CUSTODY_GENESIS_SHA256,
+    abstention_statement: CUSTODY_ABSTENTION_TEXT,
+    summary,
+    entries,
+  }
+  const ledgerSha = await computeCustodyLedgerSha256(baseLedger)
+  return { ...baseLedger, ledger_sha256: ledgerSha }
+}
+
+export async function verifyCustodyLedgerOffline(
+  raw: unknown,
+  fileName: string,
+): Promise<CustodyLedgerVerification> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('O arquivo enviado não contém um objeto JSON válido de livro-razão HIAG.')
+  }
+  const obj = raw as Record<string, unknown>
+  if (obj.schema !== CUSTODY_LEDGER_SCHEMA) {
+    throw new Error(
+      `Esquema inválido: "${String(obj.schema ?? 'ausente')}" (esperado "${CUSTODY_LEDGER_SCHEMA}").`,
+    )
+  }
+  if (obj.version !== CUSTODY_LEDGER_VERSION) {
+    throw new Error(`Versão não suportada: ${String(obj.version ?? 'ausente')} (esperada ${CUSTODY_LEDGER_VERSION}).`)
+  }
+  if (
+    typeof obj.abstention_statement !== 'string' ||
+    typeof obj.ledger_sha256 !== 'string' ||
+    !obj.summary ||
+    typeof obj.summary !== 'object' ||
+    !Array.isArray(obj.entries) ||
+    obj.entries.length === 0
+  ) {
+    throw new Error('Estrutura incompleta no livro-razão HIAG: campos obrigatórios ausentes.')
+  }
+
+  const summary = obj.summary as Record<string, unknown>
+  if (
+    typeof summary.total_artifacts !== 'number' ||
+    typeof summary.valid_artifacts !== 'number' ||
+    typeof summary.invalid_artifacts !== 'number' ||
+    typeof summary.all_artifacts_valid !== 'boolean'
+  ) {
+    throw new Error('Resumo (summary) inválido no livro-razão HIAG.')
+  }
+
+  const parsedEntries: Array<{
+    sequence_index: number
+    artifact_label: string
+    artifact_kind: string
+    detected_schema: string
+    generated_at: string | null
+    canonical_sha256: string
+    valid: boolean
+    prev_entry_sha256: string
+    entry_sha256: string
+  }> = []
+
+  for (let i = 0; i < obj.entries.length; i += 1) {
+    const rawItem = obj.entries[i]
+    if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) {
+      throw new Error(`Entrada entries[${i}] inválida no livro-razão HIAG.`)
+    }
+    const e = rawItem as Record<string, unknown>
+    if (
+      typeof e.sequence_index !== 'number' ||
+      typeof e.artifact_label !== 'string' ||
+      typeof e.artifact_kind !== 'string' ||
+      typeof e.detected_schema !== 'string' ||
+      (e.generated_at !== null && typeof e.generated_at !== 'string') ||
+      typeof e.canonical_sha256 !== 'string' ||
+      typeof e.valid !== 'boolean' ||
+      typeof e.prev_entry_sha256 !== 'string' ||
+      typeof e.entry_sha256 !== 'string'
+    ) {
+      throw new Error(`Campos obrigatórios ausentes ou inválidos em entries[${i}].`)
+    }
+    parsedEntries.push({
+      sequence_index: e.sequence_index,
+      artifact_label: e.artifact_label,
+      artifact_kind: e.artifact_kind,
+      detected_schema: e.detected_schema,
+      generated_at: e.generated_at as string | null,
+      canonical_sha256: e.canonical_sha256,
+      valid: e.valid,
+      prev_entry_sha256: e.prev_entry_sha256,
+      entry_sha256: e.entry_sha256,
+    })
+  }
+
+  const entryChecks: CustodyLedgerEntryCheck[] = []
+  const reasons: string[] = []
+  let allEntriesIntact = true
+
+  for (let i = 0; i < parsedEntries.length; i += 1) {
+    const entry = parsedEntries[i]
+    const expectedSeq = i + 1
+    const expectedPrev = i === 0 ? CUSTODY_GENESIS_SHA256 : parsedEntries[i - 1].entry_sha256
+    const seqOk = entry.sequence_index === expectedSeq
+    const prevOk = entry.prev_entry_sha256 === expectedPrev
+    const recomputedEntrySha = await computeCustodyEntrySha256(entry)
+    const entryShaOk = entry.entry_sha256 === recomputedEntrySha
+    const entryIntact = seqOk && prevOk && entryShaOk
+    if (!entryIntact) {
+      allEntriesIntact = false
+      if (!seqOk) reasons.push(`Entrada #${i + 1}: sequence_index divergente (${entry.sequence_index} != ${expectedSeq}).`)
+      if (!prevOk) reasons.push(`Entrada #${i + 1} (${entry.artifact_label}): elo prev_entry_sha256 quebrado.`)
+      if (!entryShaOk) reasons.push(`Entrada #${i + 1} (${entry.artifact_label}): entry_sha256 divergente.`)
+    }
+    if (!entry.valid) {
+      reasons.push(`Entrada #${i + 1} (${entry.artifact_label}): artefato marcado como inválido.`)
+    }
+    entryChecks.push({
+      sequence_index: entry.sequence_index,
+      expected_sequence_index: expectedSeq,
+      sequence_index_valid: seqOk,
+      artifact_label: entry.artifact_label,
+      artifact_kind: entry.artifact_kind,
+      detected_schema: entry.detected_schema,
+      generated_at: entry.generated_at,
+      canonical_sha256: entry.canonical_sha256,
+      artifact_valid: entry.valid,
+      claimed_prev_entry_sha256: entry.prev_entry_sha256,
+      expected_prev_entry_sha256: expectedPrev,
+      prev_link_valid: prevOk,
+      claimed_entry_sha256: entry.entry_sha256,
+      recomputed_entry_sha256: recomputedEntrySha,
+      entry_sha256_valid: entryShaOk,
+      entry_intact: entryIntact,
+    })
+  }
+
+  const expectedTotal = parsedEntries.length
+  const expectedValid = parsedEntries.filter((e) => e.valid).length
+  const expectedInvalid = expectedTotal - expectedValid
+  const expectedAllValid = expectedInvalid === 0 && expectedTotal > 0
+
+  const summaryCountsValid =
+    summary.total_artifacts === expectedTotal &&
+    summary.valid_artifacts === expectedValid &&
+    summary.invalid_artifacts === expectedInvalid &&
+    summary.all_artifacts_valid === expectedAllValid
+  if (!summaryCountsValid) {
+    reasons.push('Contagens do resumo (summary) divergem das entradas listadas.')
+  }
+
+  const recomputedLedgerSha = await computeCustodyLedgerSha256({
+    schema: CUSTODY_LEDGER_SCHEMA,
+    version: CUSTODY_LEDGER_VERSION,
+    abstention_statement: obj.abstention_statement,
+    summary: {
+      total_artifacts: summary.total_artifacts,
+      valid_artifacts: summary.valid_artifacts,
+      invalid_artifacts: summary.invalid_artifacts,
+      all_artifacts_valid: summary.all_artifacts_valid,
+    },
+    entries: parsedEntries,
+  })
+  const ledgerShaValid = obj.ledger_sha256 === recomputedLedgerSha
+  if (!ledgerShaValid) {
+    reasons.push('ledger_sha256 de topo diverge do valor recalculado via WebCrypto.')
+  }
+
+  const chainIntact = allEntriesIntact && summaryCountsValid && ledgerShaValid
+  const ledgerValid = chainIntact && expectedAllValid
+
+  return {
+    schema: CUSTODY_LEDGER_VERIFICATION_SCHEMA,
+    file_name: fileName,
+    ledger_schema: CUSTODY_LEDGER_SCHEMA,
+    version: CUSTODY_LEDGER_VERSION,
+    ledger_valid: ledgerValid,
+    chain_intact: chainIntact,
+    all_artifacts_valid: expectedAllValid,
+    summary_counts_valid: summaryCountsValid,
+    claimed_ledger_sha256: obj.ledger_sha256,
+    recomputed_ledger_sha256: recomputedLedgerSha,
+    ledger_sha256_valid: ledgerShaValid,
+    total_artifacts: expectedTotal,
+    valid_artifacts: expectedValid,
+    invalid_artifacts: expectedInvalid,
+    entry_checks: entryChecks,
+    reasons,
+    abstention_statement: obj.abstention_statement,
+  }
+}
+
+export function buildCustodyLedgerSvg(entries: CustodyLedgerEntry[]): string {
+  if (entries.length === 0) return ''
+  const esc = (v: unknown) =>
+    String(v ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  const nodeW = 156
+  const nodeH = 68
+  const gap = 34
+  const padX = 16
+  const padY = 14
+  const totalW = padX * 2 + entries.length * nodeW + Math.max(0, entries.length - 1) * gap
+  const totalH = padY * 2 + nodeH
+  const parts: string[] = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${totalH}" width="100%" height="${totalH}" role="img" aria-label="Diagrama da cadeia de custódia criptográfica">`,
+    '<defs><marker id="hiag-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,1 L7,4 L0,7 Z" fill="#475569"/></marker></defs>',
+  ]
+  entries.forEach((entry, i) => {
+    const x = padX + i * (nodeW + gap)
+    const y = padY
+    const stroke = entry.valid ? '#166534' : '#991b1b'
+    const fill = entry.valid ? '#f0fdf4' : '#fef2f2'
+    const shortLabel = entry.artifact_label.length <= 18
+      ? entry.artifact_label
+      : `${entry.artifact_label.slice(0, 15)}...`
+    parts.push(
+      `<rect x="${x}" y="${y}" width="${nodeW}" height="${nodeH}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>`,
+      `<text x="${x + 10}" y="${y + 20}" font-size="11" font-weight="700" fill="${stroke}">#${esc(entry.sequence_index)} · ${entry.valid ? 'OK' : 'FALHA'}</text>`,
+      `<text x="${x + 10}" y="${y + 38}" font-size="10" fill="#1e293b">${esc(shortLabel)}</text>`,
+      `<text x="${x + 10}" y="${y + 55}" font-size="9" font-family="monospace" fill="#475569">${esc(entry.entry_sha256.slice(0, 12))}…</text>`,
+    )
+    if (i < entries.length - 1) {
+      const x1 = x + nodeW
+      const x2 = x + nodeW + gap - 4
+      const ym = y + Math.floor(nodeH / 2)
+      parts.push(
+        `<line x1="${x1}" y1="${ym}" x2="${x2}" y2="${ym}" stroke="#475569" stroke-width="1.5" marker-end="url(#hiag-arrow)"/>`,
+      )
+    }
+  })
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+export function buildPrintableCustodyLedgerHtml(ledger: CustodyLedger, exportedAt: string): string {
+  const esc = (v: unknown) =>
+    String(v ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  const svg = buildCustodyLedgerSvg(ledger.entries)
+  const rows = ledger.entries
+    .map(
+      (e) =>
+        `<tr><td>#${esc(e.sequence_index)}</td><td>${esc(e.artifact_label)}</td><td><code>${esc(e.detected_schema)}</code></td><td>${esc(e.generated_at ?? '—')}</td><td><code>${esc(e.canonical_sha256)}</code></td><td><code>${esc(e.prev_entry_sha256)}</code></td><td><code>${esc(e.entry_sha256)}</code></td><td><strong>${e.valid ? 'OK' : 'FALHA'}</strong></td></tr>`,
+    )
+    .join('')
+
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>HIRS Ultra — Relatório Offline da Cadeia de Custódia (HIAG)</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}',
+    'h1,h2{color:#0f172a;margin:0 0 8px 0;}',
+    'h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}',
+    'table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.84rem;}',
+    'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}',
+    'th{background:#f8fafc;}',
+    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}',
+    '.sub{color:#475569;font-size:0.84rem;}',
+    '.diagram{border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin:14px 0;overflow-x:auto;}',
+    '.abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}',
+    '@media print{body{margin:12mm;} section{break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<header>',
+    '<h1>HIRS Ultra — Cadeia de Custódia Criptográfica (HIAG)</h1>',
+    `<p class="sub">Exportado em ${esc(exportedAt)} | Esquema <code>${esc(ledger.schema)}</code> | ledger_sha256: <code>${esc(ledger.ledger_sha256)}</code></p>`,
+    `<p>Resumo: ${esc(ledger.summary.total_artifacts)} artefatos (${esc(ledger.summary.valid_artifacts)} válidos, ${esc(ledger.summary.invalid_artifacts)} inválidos).</p>`,
+    '</header>',
+    `<section class="diagram">${svg}</section>`,
+    '<section>',
+    '<h2>Entradas encadeadas (SHA-256)</h2>',
+    '<table><thead><tr><th>#</th><th>Artefato</th><th>Esquema</th><th>generated_at</th><th>canonical_sha256</th><th>prev_entry_sha256</th><th>entry_sha256</th><th>Status</th></tr></thead>',
+    `<tbody>${rows}</tbody></table>`,
+    '</section>',
+    `<section class="abstention"><strong>Abstenção científica explícita:</strong> ${esc(ledger.abstention_statement)}</section>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}

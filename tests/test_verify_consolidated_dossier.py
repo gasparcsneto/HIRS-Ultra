@@ -1098,5 +1098,201 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
             self.assertFalse(json.loads(ptz.stdout)["archive_valid"])
 
 
+
+class TestHIAGCustodyLedger(unittest.TestCase):
+    """Testes unitários da fase HIAG: --batch-audit, --verify-ledger e paridade canônica WebCrypto↔CLI."""
+
+    def test_batch_audit_mixed_artifacts_and_verify_ledger(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            # 1) HICP consolidated dossier (older timestamp)
+            dossier = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle(generated_at="2026-12-27T10:00:00Z")["consolidated_dossier"]
+            dossier_path = tmp / "01-dossie.json"
+            dossier_path.write_text(json.dumps(dossier, ensure_ascii=False), encoding="utf-8")
+
+            # 2) HIAE archival manifest (middle timestamp)
+            manifest = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle(generated_at="2026-12-27T12:00:00Z")["manifest"]
+            manifest_path = tmp / "02-manifesto.json"
+            manifest_path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+
+            # 3) HIAB reproducibility bundle JSON (newer timestamp)
+            bundle = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle(generated_at="2026-12-27T14:00:00Z")
+            bundle_path = tmp / "03-pacote.json"
+            bundle_path.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+
+            # 4) HIAB deterministic ZIP (exported from bundle)
+            zip_path = tmp / "04-pacote.zip"
+            p_zip = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--export-zip", str(bundle_path), str(zip_path)],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_zip.returncode, 0, msg=p_zip.stderr)
+
+            # Pass intentionally out of chronological order to confirm deterministic sorting
+            html_out = tmp / "cadeia.html"
+            p_batch = subprocess.run(
+                [
+                    sys.executable, str(CLI_SCRIPT),
+                    "--batch-audit",
+                    str(bundle_path),
+                    str(dossier_path),
+                    str(zip_path),
+                    str(manifest_path),
+                    "--json",
+                    "--html-report", str(html_out),
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_batch.returncode, 0, msg=p_batch.stderr)
+            ledger = json.loads(p_batch.stdout)
+            self.assertEqual(ledger["schema"], verifier.CUSTODY_LEDGER_SCHEMA)
+            self.assertEqual(ledger["version"], 1)
+            self.assertEqual(ledger["summary"]["total_artifacts"], 4)
+            self.assertEqual(ledger["summary"]["valid_artifacts"], 4)
+            self.assertEqual(ledger["summary"]["invalid_artifacts"], 0)
+            self.assertTrue(ledger["summary"]["all_artifacts_valid"])
+
+            entries = ledger["entries"]
+            self.assertEqual([e["artifact_label"] for e in entries], [
+                "01-dossie.json",
+                "02-manifesto.json",
+                "03-pacote.json",
+                "04-pacote.zip",
+            ])
+            self.assertEqual(entries[0]["prev_entry_sha256"], "0" * 64)
+            for idx in range(1, len(entries)):
+                self.assertEqual(entries[idx]["prev_entry_sha256"], entries[idx - 1]["entry_sha256"])
+
+            html_text = html_out.read_text(encoding="utf-8")
+            self.assertIn("<!DOCTYPE html>", html_text)
+            self.assertIn("@media print", html_text)
+            self.assertIn("<svg", html_text)
+            self.assertNotIn("<script", html_text.lower())
+
+            # --verify-ledger on valid exported ledger => exit 0
+            ledger_path = tmp / "custody-ledger.json"
+            ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2), encoding="utf-8")
+            verify_html = tmp / "verify-ledger.html"
+            p_ver = subprocess.run(
+                [
+                    sys.executable, str(CLI_SCRIPT),
+                    "--verify-ledger", str(ledger_path),
+                    "--json",
+                    "--html-report", str(verify_html),
+                ],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p_ver.returncode, 0, msg=p_ver.stderr)
+            ver_json = json.loads(p_ver.stdout)
+            self.assertEqual(ver_json["schema"], verifier.CUSTODY_LEDGER_VERIFICATION_SCHEMA)
+            self.assertTrue(ver_json["ledger_valid"])
+            self.assertTrue(ver_json["chain_intact"])
+            self.assertTrue(ver_json["ledger_sha256_valid"])
+            self.assertNotIn("<script", verify_html.read_text(encoding="utf-8").lower())
+
+            # Tampered entry_sha256 => exit 1
+            tampered_entry = copy.deepcopy(ledger)
+            tampered_entry["entries"][1]["entry_sha256"] = "a" * 64
+            p_t1 = tmp / "tampered-entry.json"
+            p_t1.write_text(json.dumps(tampered_entry, ensure_ascii=False), encoding="utf-8")
+            r_t1 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-ledger", str(p_t1), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_t1.returncode, 1)
+            self.assertFalse(json.loads(r_t1.stdout)["chain_intact"])
+
+            # Reordered entries (broken prev_entry_sha256 link) => exit 1
+            reordered = copy.deepcopy(ledger)
+            reordered["entries"][0], reordered["entries"][1] = reordered["entries"][1], reordered["entries"][0]
+            p_t2 = tmp / "reordered.json"
+            p_t2.write_text(json.dumps(reordered, ensure_ascii=False), encoding="utf-8")
+            r_t2 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-ledger", str(p_t2), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_t2.returncode, 1)
+            self.assertFalse(json.loads(r_t2.stdout)["chain_intact"])
+
+            # Tampered ledger_sha256 => exit 1
+            tampered_top = copy.deepcopy(ledger)
+            tampered_top["ledger_sha256"] = "b" * 64
+            p_t3 = tmp / "tampered-top.json"
+            p_t3.write_text(json.dumps(tampered_top, ensure_ascii=False), encoding="utf-8")
+            r_t3 = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-ledger", str(p_t3), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_t3.returncode, 1)
+            self.assertFalse(json.loads(r_t3.stdout)["ledger_sha256_valid"])
+
+            # Malformed JSON => exit 2
+            bad_json = tmp / "malformed.json"
+            bad_json.write_text("{not-valid-json", encoding="utf-8")
+            r_bad = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-ledger", str(bad_json), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(r_bad.returncode, 2)
+
+    def test_batch_audit_detects_invalid_artifact_exit_1_and_parity_vector(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            bad_dossier = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle(generated_at="2026-12-27T10:00:00Z")["consolidated_dossier"]
+            bad_dossier["master_sha256"] = "f" * 64
+            bad_path = tmp / "adulterado.json"
+            bad_path.write_text(json.dumps(bad_dossier, ensure_ascii=False), encoding="utf-8")
+
+            p = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--batch-audit", str(bad_path), "--json"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(p.returncode, 1)
+            out = json.loads(p.stdout)
+            self.assertEqual(out["summary"]["invalid_artifacts"], 1)
+            self.assertFalse(out["summary"]["all_artifacts_valid"])
+            self.assertFalse(out["entries"][0]["valid"])
+
+            # Deterministic canonical parity vector (independent of JSON whitespace)
+            entry = {
+                "sequence_index": 1,
+                "artifact_label": "amostra.json",
+                "artifact_kind": "consolidated_dossier",
+                "detected_schema": verifier.API_SCHEMA,
+                "generated_at": "2026-12-28T00:00:00Z",
+                "canonical_sha256": "1" * 64,
+                "valid": True,
+                "prev_entry_sha256": "0" * 64,
+            }
+            entry_sha = verifier.compute_custody_entry_sha256(entry)
+            expected_entry_bytes = (
+                '{"artifact_kind":"consolidated_dossier","artifact_label":"amostra.json",'
+                '"canonical_sha256":"' + ("1" * 64) + '",'
+                '"detected_schema":"hirs-ultra.evidence.consolidated-dossier/v1",'
+                '"generated_at":"2026-12-28T00:00:00Z",'
+                '"prev_entry_sha256":"' + ("0" * 64) + '",'
+                '"sequence_index":1,"valid":true}'
+            ).encode("utf-8")
+            self.assertEqual(entry_sha, verifier.sha256_hex(expected_entry_bytes))
+
+            ledger_vec = {
+                "schema": verifier.CUSTODY_LEDGER_SCHEMA,
+                "version": 1,
+                "abstention_statement": verifier.CUSTODY_ABSTENTION_TEXT,
+                "summary": {
+                    "total_artifacts": 1,
+                    "valid_artifacts": 1,
+                    "invalid_artifacts": 0,
+                    "all_artifacts_valid": True,
+                },
+                "entries": [{**entry, "entry_sha256": entry_sha}],
+            }
+            ledger_sha = verifier.compute_custody_ledger_sha256(ledger_vec)
+            ledger_vec["ledger_sha256"] = ledger_sha
+            ver = verifier.verify_custody_ledger(ledger_vec)
+            self.assertTrue(ver["ledger_valid"])
+            self.assertEqual(ver["recomputed_ledger_sha256"], ledger_sha)
+
+
 if __name__ == "__main__":
     unittest.main()

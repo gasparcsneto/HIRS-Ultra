@@ -2298,3 +2298,77 @@ dd { margin: 0; overflow-wrap: anywhere; }
     grid-template-columns: 1fr;
   }
 }
+
+/* HIAG — Cadeia de custódia criptográfica & auditoria em lote (320px-safe) */
+.custody-ledger-controls,
+.custody-ledger-verifier,
+.custody-ledger-svg-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.custody-ledger-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.custody-ledger-controls label,
+.custody-ledger-verifier label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.custody-ledger-controls input[type='file'],
+.custody-ledger-verifier input[type='file'] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.custody-ledger-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0.85rem 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.custody-ledger-kpis .card {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.custody-ledger-kpis code,
+.custody-ledger-verifier code {
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.custody-ledger-svg-wrap {
+  margin: 0.85rem 0;
+  overflow-x: auto;
+}
+
+.custody-ledger-svg-wrap svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
