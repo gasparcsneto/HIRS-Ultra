@@ -8,6 +8,12 @@ import {
   buildPrintableCustodyLedgerHtml,
   sha256HexRawText,
   verifyCustodyLedgerOffline,
+  buildComplianceAttestationSvg,
+  buildPrintableComplianceAttestationHtml,
+  fetchComplianceAttestation,
+  verifyComplianceAttestationOffline,
+  type ComplianceAttestation,
+  type LocalComplianceAttestationVerification,
   type CustodyLedger,
   type CustodyLedgerVerification,
   type LocalCustodyArtifactInput,
@@ -785,6 +791,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [custodyVerifyBusy, setCustodyVerifyBusy] = useState(false)
   const custodyFilesInputRef = useRef<HTMLInputElement | null>(null)
   const custodyVerifyInputRef = useRef<HTMLInputElement | null>(null)
+  const [complianceAttestation, setComplianceAttestation] = useState<ComplianceAttestation | null>(null)
+  const [attestationVerifyResult, setAttestationVerifyResult] = useState<LocalComplianceAttestationVerification | null>(null)
+  const [attestationVerifyError, setAttestationVerifyError] = useState('')
+  const [attestationVerifyBusy, setAttestationVerifyBusy] = useState(false)
+  const [attestationStatus, setAttestationStatus] = useState('')
+  const attestationInputRef = useRef<HTMLInputElement | null>(null)
   const reproInputRef = useRef<HTMLInputElement | null>(null)
   const [hiasItems, setHiasItems] = useState<HiasSeriesItem[]>([])
   const [hiasReport, setHiasReport] = useState<SnapshotSeriesAuditReport | null>(null)
@@ -971,6 +983,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         section.focus()
         window.requestAnimationFrame(() => section.focus())
       }
+    } else if (targetSection === 'conformidade-cientifica' && complianceAttestation) {
+      const section = document.getElementById('conformidade-cientifica')
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      section?.focus()
     } else if (targetSection === 'pacote-reprodutibilidade' && reproBundle) {
       const section = document.getElementById('pacote-reprodutibilidade')
       if (section) {
@@ -1020,8 +1036,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchAtlasDomainCoverage(controller.signal),
       fetchArchivalDossierManifest(controller.signal),
       fetchReproducibilityBundle(controller.signal),
+      fetchComplianceAttestation(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival, bundle]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival, bundle, attestation]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -1038,6 +1055,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setAtlasDomainCoverage(atlasCoverage)
         setArchivalManifest(archival)
         setReproBundle(bundle)
+        setComplianceAttestation(attestation)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -3415,7 +3433,76 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
-  const HIAG_CLI_COMMAND = [
+  const HIAT_CLI_COMMAND = [
+    'python3 scripts/verify_consolidated_dossier.py --verify-attestation hirs-atestado-conformidade.json --json --html-report relatorio-conformidade.html',
+    'python3 scripts/verify_consolidated_dossier.py --batch-audit dossie.json manifesto.json pacote.json hirs-atestado-conformidade.json --json',
+  ].join('\n')
+
+  const exportComplianceAttestationJson = () => {
+    if (!complianceAttestation) return
+    const stamp = complianceAttestation.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-atestado-conformidade-${stamp}.json`,
+      JSON.stringify(complianceAttestation, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setAttestationStatus('Atestado de conformidade exportado em JSON (hirs-ultra.analysis.compliance-attestation/v1).')
+  }
+
+  const exportComplianceAttestationHtml = () => {
+    if (!complianceAttestation) return
+    const stamp = complianceAttestation.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+    const html = buildPrintableComplianceAttestationHtml(complianceAttestation, new Date().toISOString())
+    triggerDownload(
+      `hirs-atestado-conformidade-${stamp}.html`,
+      html,
+      'text/html;charset=utf-8',
+    )
+    setAttestationStatus('Relatório imprimível de conformidade exportado em HTML autocontido (zero <script>).')
+  }
+
+  const handleComplianceAttestationVerifyFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setAttestationVerifyBusy(true)
+    setAttestationVerifyError('')
+    setAttestationVerifyResult(null)
+    try {
+      const text = await file.text()
+      const parsed: unknown = JSON.parse(text)
+      const result = await verifyComplianceAttestationOffline(parsed, file.name)
+      setAttestationVerifyResult(result)
+      setAttestationStatus(
+        result.valid
+          ? `Atestado "${file.name}" verificado localmente via WebCrypto: íntegro.`
+          : `Atestado "${file.name}" verificado localmente via WebCrypto: adulteração ou inconsistência detectada.`,
+      )
+    } catch (failure: unknown) {
+      setAttestationVerifyError(
+        failure instanceof Error ? failure.message : 'Falha ao verificar arquivo JSON de atestado.',
+      )
+    } finally {
+      setAttestationVerifyBusy(false)
+    }
+  }
+
+  const clearComplianceAttestationVerification = () => {
+    setAttestationVerifyResult(null)
+    setAttestationVerifyError('')
+    if (attestationInputRef.current) attestationInputRef.current.value = ''
+    setAttestationStatus('Verificação local de atestado limpa.')
+  }
+
+  const copyComplianceAttestationCliCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(HIAT_CLI_COMMAND)
+      setAttestationStatus('Comandos CLI de verificação do atestado copiados.')
+    } catch {
+      setAttestationStatus('Selecione e copie os comandos CLI exibidos abaixo.')
+    }
+  }
+
+    const HIAG_CLI_COMMAND = [
     'python3 scripts/verify_consolidated_dossier.py --batch-audit dossie.json manifesto.json pacote.json pacote.zip --json --html-report cadeia-custodia.html',
     'python3 scripts/verify_consolidated_dossier.py --verify-ledger hirs-cadeia-custodia.json --json --html-report verificacao-livro-razao.html',
   ].join('\n')
@@ -3860,6 +3947,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
             {(reproBundle || archivalManifest || consolidatedDossier) && (
               <a className="section-jump-link" href="#analise?secao=cadeia-custodia" onClick={(e) => { e.preventDefault(); setTargetSection('cadeia-custodia'); const el = document.getElementById('cadeia-custodia'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
                 Cadeia de custódia
+              </a>
+            )}
+            {complianceAttestation && (
+              <a className="section-jump-link" href="#analise?secao=conformidade-cientifica" onClick={(e) => { e.preventDefault(); setTargetSection('conformidade-cientifica'); const el = document.getElementById('conformidade-cientifica'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
+                Conformidade científica
               </a>
             )}
           </nav>
@@ -9981,6 +10073,151 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </div>
                 <button type="button" className="button secondary" onClick={() => void copyCustodyCliCommand()}>
                   Copiar comandos CLI da cadeia de custódia
+                </button>
+              </div>
+            </section>
+            )}
+
+            {complianceAttestation && (
+            <section id="conformidade-cientifica" className="section-card" tabIndex={-1} aria-labelledby="compliance-attestation-title">
+              <h2 id="compliance-attestation-title">Atestado descritivo de conformidade científica (HIAT)</h2>
+              <p className="muted" data-testid="compliance-attestation-abstention">
+                <strong>Abstenção científica explícita:</strong> {complianceAttestation.abstention_statement}
+              </p>
+              <p className="muted small">
+                {complianceAttestation.scope_notice}
+              </p>
+
+              <div className="compliance-attestation-kpis">
+                <div className="card">
+                  <div className="muted small">attestation_sha256 (canônico)</div>
+                  <code data-testid="compliance-attestation-sha256">{complianceAttestation.integrity.attestation_sha256}</code>
+                </div>
+                <div className="card">
+                  <div className="muted small">manifest_sha256 (HIAE)</div>
+                  <code>{complianceAttestation.source_digests.manifest_sha256}</code>
+                </div>
+                <div className="card">
+                  <div className="muted small">master_sha256 (HICP)</div>
+                  <code>{complianceAttestation.source_digests.master_sha256}</code>
+                </div>
+                <div className="card">
+                  <div className="muted small">Invariantes (atendidos / pendentes / obs.)</div>
+                  <strong data-testid="compliance-attestation-summary">
+                    {complianceAttestation.summary.met_count} / {complianceAttestation.summary.pending_count} / {complianceAttestation.summary.descriptive_observation_count}
+                  </strong>
+                  <div className="muted small">
+                    Obrigatórios atendidos: {complianceAttestation.summary.all_required_invariants_met ? 'Sim' : 'Não'} (total: {complianceAttestation.summary.total_invariants})
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className="compliance-attestation-svg-wrap"
+                data-testid="compliance-attestation-svg"
+                dangerouslySetInnerHTML={{ __html: buildComplianceAttestationSvg(complianceAttestation.invariants) }}
+              />
+
+              <div className="table-wrap">
+                <table className="data-table" data-testid="compliance-attestation-table">
+                  <thead>
+                    <tr>
+                      <th>Invariante</th>
+                      <th>Tipo</th>
+                      <th>Estado</th>
+                      <th>Evidência factual observada</th>
+                      <th>Contagens</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {complianceAttestation.invariants.map((inv) => {
+                      const countsSummary = Object.entries(inv.observed_counts)
+                        .sort(([a], [b]) => a.localeCompare(b))
+                        .map(([k, v]) => `${k}=${v}`)
+                        .join(', ')
+                      return (
+                        <tr key={inv.invariant_id}>
+                          <td>
+                            <strong>{inv.title_pt}</strong>
+                            <div><code>{inv.invariant_id}</code></div>
+                          </td>
+                          <td>{inv.required ? 'Obrigatório' : 'Observação empírica'}</td>
+                          <td><code>{inv.status}</code></td>
+                          <td>{inv.evidence_summary_pt}</td>
+                          <td><code>{countsSummary}</code></td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="analysis-export-bar" role="group" aria-label="Exportação do atestado de conformidade científica">
+                <button type="button" className="button primary" onClick={exportComplianceAttestationJson}>
+                  Baixar atestado de conformidade (JSON)
+                </button>
+                <button type="button" className="button secondary" onClick={exportComplianceAttestationHtml}>
+                  Exportar relatório de conformidade (HTML)
+                </button>
+              </div>
+              {attestationStatus && <p className="muted small" role="status">{attestationStatus}</p>}
+
+              <div className="card compliance-attestation-verifier">
+                <h3>Verificador local de atestado JSON (WebCrypto — sem envio ao servidor)</h3>
+                <p className="muted small">
+                  Recalcula o <code>attestation_sha256</code> canônico (RFC 8785 sorted keys UTF-8) e confere as contagens dos 7 invariantes localmente no navegador.
+                </p>
+                <label>
+                  Selecionar arquivo JSON de atestado de conformidade para verificação local
+                  <input
+                    ref={attestationInputRef}
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={(e) => void handleComplianceAttestationVerifyFileChange(e)}
+                  />
+                </label>
+                <div className="analysis-export-bar">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={clearComplianceAttestationVerification}
+                  >
+                    Limpar verificação de atestado
+                  </button>
+                </div>
+                {attestationVerifyBusy && <p className="muted small" role="status">Verificando atestado via WebCrypto…</p>}
+                {attestationVerifyError && <p className="error-text small" role="alert">{attestationVerifyError}</p>}
+                {attestationVerifyResult && (
+                  <div className="card" data-testid="compliance-attestation-verify-result" role="status">
+                    <p>
+                      <strong>
+                        {attestationVerifyResult.valid
+                          ? 'Atestado íntegro (WebCrypto OK)'
+                          : 'Atestado adulterado ou inválido (WebCrypto FALHA)'}
+                      </strong>{' '}
+                      — arquivo: <code>{attestationVerifyResult.file_name}</code>
+                    </p>
+                    <p className="muted small">
+                      attestation_sha256: {attestationVerifyResult.attestation_sha256_valid ? 'OK' : 'DIVERGENTE'} | Resumo consistente: {attestationVerifyResult.summary_consistent ? 'OK' : 'DIVERGENTE'} | Invariantes: {attestationVerifyResult.met_count}/{attestationVerifyResult.total_invariants} atendidos
+                    </p>
+                    {attestationVerifyResult.reasons.length > 0 && (
+                      <ul>
+                        {attestationVerifyResult.reasons.map((reason) => (
+                          <li key={reason}>{reason}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div className="card snapshot-comparator-cli">
+                <div className="muted small">Verificação offline do atestado e inclusão em cadeia de custódia via CLI Python (zero dependências externas):</div>
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>{HIAT_CLI_COMMAND}</code></pre>
+                </div>
+                <button type="button" className="button secondary" onClick={() => void copyComplianceAttestationCliCommand()}>
+                  Copiar comandos CLI de conformidade
                 </button>
               </div>
             </section>

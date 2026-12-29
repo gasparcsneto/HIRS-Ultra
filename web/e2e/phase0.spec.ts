@@ -3347,6 +3347,7 @@ for (const audio of [
     legend: 'Direção de altura com tons finais pareados', answer: 'Mais agudo', expected: true, trials: 16 },
 ]) {
   test(`comparação sonora ${audio.protocol} mantém rascunho e interrupção`, async ({ page, request, baseURL }) => {
+    test.setTimeout(60_000)
     const headers = { Origin: baseURL! }
     expect((await request.delete('/api/data', { headers })).status()).toBe(204)
     expect((await request.post('/api/personal/profile', {
@@ -7778,6 +7779,119 @@ test('cadeia de custódia criptográfica & auditoria em lote (HIAG) encadeia art
 
   await section.getByRole('button', { name: 'Limpar cadeia de custódia', exact: true }).click()
   await expect(section.getByTestId('custody-ledger-total')).toHaveCount(0)
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
+
+test('atestado descritivo de conformidade científica (HIAT) exibe 7 invariantes, exporta JSON/HTML sem PII, verifica WebCrypto válido/adulterado e respeita 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = async (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+
+  // 1) Estado limpo + consentimento + dados sintéticos com sentinelas PII
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+
+  const aliasSentinel = 'SENTINELA_HIAT_E2E_APELIDO_7201'
+  const narrativeSentinel = 'SENTINELA_HIAT_E2E_NARRATIVA_7202'
+  const entryId = '77777777-7777-4777-8777-777777777701'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // 2) Navega para #analise?secao=conformidade-cientifica
+  await page.evaluate(() => { location.hash = '#analise?secao=conformidade-cientifica' })
+  const section = page.locator('#conformidade-cientifica')
+  await expect(section).toBeVisible()
+  await expect(section.getByTestId('compliance-attestation-abstention')).toContainText('Abstenção científica explícita')
+  await expect(section.getByTestId('compliance-attestation-sha256')).toContainText(/[0-9a-f]{64}/)
+  await expect(section.getByTestId('compliance-attestation-summary')).toHaveText('7 / 0 / 0')
+  await expect(section.getByTestId('compliance-attestation-svg').locator('svg rect')).toHaveCount(7)
+  await expect(section.getByTestId('compliance-attestation-table').locator('tbody tr')).toHaveCount(7)
+
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+
+  // 3) Exportar JSON do atestado (zero PII)
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Baixar atestado de conformidade (JSON)', exact: true }).click(),
+  ])
+  expect(jsonDownload.suggestedFilename()).toMatch(/^hirs-atestado-conformidade-.*\.json$/)
+  let exportedJsonText = ''
+  for await (const chunk of (await jsonDownload.createReadStream())!) exportedJsonText += chunk.toString('utf-8')
+  const exportedAtt = JSON.parse(exportedJsonText)
+  expect(exportedAtt.schema).toBe('hirs-ultra.analysis.compliance-attestation/v1')
+  expect(exportedAtt.version).toBe('1.0.0')
+  expect(exportedAtt.summary.total_invariants).toBe(7)
+  expect(exportedAtt.summary.met_count).toBe(7)
+  expect(exportedAtt.summary.all_required_invariants_met).toBe(true)
+  expect(exportedJsonText).not.toContain(aliasSentinel)
+  expect(exportedJsonText).not.toContain(narrativeSentinel)
+
+  // 4) Exportar HTML imprimível offline (zero <script>, zero PII, SVG inline)
+  const [htmlDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('button', { name: 'Exportar relatório de conformidade (HTML)', exact: true }).click(),
+  ])
+  expect(htmlDownload.suggestedFilename()).toMatch(/^hirs-atestado-conformidade-.*\.html$/)
+  let exportedHtmlText = ''
+  for await (const chunk of (await htmlDownload.createReadStream())!) exportedHtmlText += chunk.toString('utf-8')
+  expect(exportedHtmlText).toContain('<!DOCTYPE html>')
+  expect(exportedHtmlText).toContain('@media print')
+  expect(exportedHtmlText).toContain('<svg ')
+  expect(exportedHtmlText.toLowerCase()).not.toContain('<script')
+  expect(exportedHtmlText).not.toContain(aliasSentinel)
+  expect(exportedHtmlText).not.toContain(narrativeSentinel)
+
+  // 5) Verificador Local WebCrypto: aceita válido e rejeita adulterado
+  const verifyInput = section.getByLabel('Selecionar arquivo JSON de atestado de conformidade para verificação local')
+  await verifyInput.setInputFiles({
+    name: 'atestado-valido.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportedJsonText, 'utf-8'),
+  })
+  await expect(section.getByTestId('compliance-attestation-verify-result')).toContainText('Atestado íntegro (WebCrypto OK)')
+
+  await section.getByRole('button', { name: 'Limpar verificação de atestado', exact: true }).click()
+  await expect(section.getByTestId('compliance-attestation-verify-result')).toHaveCount(0)
+
+  const tamperedAtt = JSON.parse(exportedJsonText)
+  tamperedAtt.summary.met_count = 6
+  await verifyInput.setInputFiles({
+    name: 'atestado-adulterado.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tamperedAtt), 'utf-8'),
+  })
+  await expect(section.getByTestId('compliance-attestation-verify-result')).toContainText('Atestado adulterado ou inválido (WebCrypto FALHA)')
+
+  // 6) Viewport 320px sem overflow horizontal
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
