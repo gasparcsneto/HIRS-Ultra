@@ -7573,6 +7573,27 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
   await expect(section.getByTestId('repro-dossier-sha256')).toContainText(liveBundle.integrity.dossier_sha256)
   await expect(section.getByTestId('repro-bundle-sha256')).toContainText(/[0-9a-f]{64}/)
 
+  // HIAR: atestado HIAT embutido no pacote HIAB, com 5 digests de origem cruzados 1-a-1
+  expect(liveBundle.compliance_attestation.schema).toBe('hirs-ultra.analysis.compliance-attestation/v1')
+  expect(liveBundle.compliance_attestation.invariants).toHaveLength(7)
+  expect(liveBundle.schema_registry).toHaveLength(19)
+  expect(liveBundle.compliance_attestation.source_digests.master_sha256).toBe(liveBundle.consolidated_dossier.master_sha256)
+  expect(liveBundle.compliance_attestation.source_digests.manifest_sha256).toBe(liveBundle.manifest.manifest_sha256)
+  const componentSha = (key: string) => liveBundle.manifest.component_digests.find((c: { component_key: string }) => c.component_key === key)?.sha256
+  expect(liveBundle.compliance_attestation.source_digests.governance_sha256).toBe(componentSha('hicg_governance'))
+  expect(liveBundle.compliance_attestation.source_digests.structural_integrity_sha256).toBe(componentSha('hisi_structural_integrity'))
+  expect(liveBundle.compliance_attestation.source_digests.atlas_coverage_sha256).toBe(componentSha('hiac_atlas_coverage'))
+  const embeddedCard = section.getByTestId('repro-embedded-attestation')
+  await expect(embeddedCard).toBeVisible()
+  // attestation_sha256 inclui generated_at, que muda a cada leitura; confere o formato aqui e o valor exato contra o JSON exportado abaixo.
+  await expect(section.getByTestId('repro-embedded-attestation-sha256')).toContainText(/[0-9a-f]{64}/)
+  const displayedAttestationSha = (await section.getByTestId('repro-embedded-attestation-sha256').innerText()).trim()
+  await expect(section.getByTestId('repro-embedded-attestation-summary')).toContainText(`(total: ${liveBundle.compliance_attestation.summary.total_invariants})`)
+  await expect(section.getByTestId('repro-embedded-schema-count')).toContainText('19 esquemas')
+  const digestRows = section.getByTestId('repro-embedded-attestation-digests').locator('tbody tr')
+  await expect(digestRows).toHaveCount(5)
+  for (let i = 0; i < 5; i += 1) await expect(digestRows.nth(i).locator('td').nth(2)).toHaveText('OK')
+
   // Verifica ausência de sentinelas PII no DOM
   const sectionText = await section.innerText()
   expect(sectionText).not.toContain(aliasSentinel)
@@ -7580,13 +7601,13 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
 
   // 4) Filtro do catálogo de esquemas
   const catalogRows = section.locator('[data-testid="repro-schema-catalog"] tbody tr')
-  expect(await catalogRows.count()).toBe(18)
+  expect(await catalogRows.count()).toBe(19)
   await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('bundle')
   expect(await catalogRows.count()).toBe(1)
   await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('domain')
   expect(await catalogRows.count()).toBe(13)
   await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('todos')
-  expect(await catalogRows.count()).toBe(18)
+  expect(await catalogRows.count()).toBe(19)
 
   // 5) Exportar JSON e HTML sem PII
   const [jsonDownload] = await Promise.all([
@@ -7599,6 +7620,9 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
     for await (const chunk of jsonStream) exportedJsonText += chunk.toString('utf-8')
   }
   expect(exportedJsonText).toContain('hirs-ultra.analysis.reproducibility-bundle/v1')
+  const exportedBundle = JSON.parse(exportedJsonText)
+  expect(exportedBundle.compliance_attestation.integrity.attestation_sha256).toBe(displayedAttestationSha)
+  expect(exportedBundle.compliance_attestation.source_digests.master_sha256).toBe(exportedBundle.consolidated_dossier.master_sha256)
   expect(exportedJsonText).not.toContain(aliasSentinel)
   expect(exportedJsonText).not.toContain(narrativeSentinel)
 
@@ -7625,6 +7649,24 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
     buffer: Buffer.from(exportedJsonText, 'utf-8'),
   })
   await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote íntegro (WebCrypto OK)')
+  await expect(section.getByTestId('repro-webcrypto-attestation')).toContainText('Atestado HIAT embutido: OK')
+  await expect(section.getByTestId('repro-webcrypto-attestation')).toContainText('digests de origem cruzados: OK')
+
+  // HIAR: pacote legado (sem compliance_attestation) continua aceito pelo verificador WebCrypto
+  await section.getByRole('button', { name: 'Limpar verificação de pacote' }).click()
+  const legacyBundle = JSON.parse(exportedJsonText)
+  delete legacyBundle.compliance_attestation
+  // Recalcula bundle_sha256 legado (payload canônico de 8 campos) via WebCrypto no navegador
+  const legacySha = await page.evaluate(async (b) => {
+    const sortDeep = (v: unknown): unknown => Array.isArray(v) ? v.map(sortDeep) : (v && typeof v === 'object' ? Object.keys(v as Record<string, unknown>).sort().reduce((acc: Record<string, unknown>, k) => { acc[k] = sortDeep((v as Record<string, unknown>)[k]); return acc }, {}) : v)
+    const payload = sortDeep({ schema: b.schema, generated_at: b.generated_at, scope_notice: b.scope_notice, abstention_statement: b.abstention_statement, manifest: b.manifest, consolidated_dossier: b.consolidated_dossier, schema_registry: b.schema_registry, integrity_cross_check: b.integrity_cross_check })
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(payload)))
+    return Array.from(new Uint8Array(digest)).map((x) => x.toString(16).padStart(2, '0')).join('')
+  }, legacyBundle)
+  legacyBundle.integrity.bundle_sha256 = legacySha
+  await fileInput.setInputFiles({ name: 'pacote-legado.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(legacyBundle), 'utf-8') })
+  await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote íntegro (WebCrypto OK)')
+  await expect(section.getByTestId('repro-webcrypto-attestation')).toContainText('ausente (pacote legado — compatível)')
 
   await section.getByRole('button', { name: 'Limpar verificação de pacote' }).click()
   await expect(section.getByTestId('repro-webcrypto-result')).toHaveCount(0)
@@ -7637,6 +7679,30 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
     buffer: Buffer.from(JSON.stringify(tampered), 'utf-8'),
   })
   await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote adulterado ou inválido (WebCrypto FALHA)')
+
+  // HIAR: adulteração do atestado HIAT embutido é detectada
+  await section.getByRole('button', { name: 'Limpar verificação de pacote' }).click()
+  const tamperedAtt = JSON.parse(exportedJsonText)
+  tamperedAtt.compliance_attestation.invariants[0].evidence_summary_pt += ' (alterado)'
+  await fileInput.setInputFiles({
+    name: 'pacote-atestado-adulterado.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tamperedAtt), 'utf-8'),
+  })
+  await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote adulterado ou inválido (WebCrypto FALHA)')
+  await expect(section.getByTestId('repro-webcrypto-attestation')).toContainText('Atestado HIAT embutido: FALHA')
+
+  // HIAR: digest de origem do atestado divergente do pacote é detectado
+  await section.getByRole('button', { name: 'Limpar verificação de pacote' }).click()
+  const mismatched = JSON.parse(exportedJsonText)
+  mismatched.compliance_attestation.source_digests.governance_sha256 = 'd'.repeat(64)
+  await fileInput.setInputFiles({
+    name: 'pacote-digest-divergente.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(mismatched), 'utf-8'),
+  })
+  await expect(section.getByTestId('repro-webcrypto-result')).toContainText('Pacote adulterado ou inválido (WebCrypto FALHA)')
+  await expect(section.getByTestId('repro-webcrypto-attestation')).toContainText('digests de origem cruzados: FALHA')
 
   // 7) Viewport 320px sem overflow horizontal
   await page.setViewportSize({ width: 320, height: 640 })

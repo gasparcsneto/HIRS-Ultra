@@ -9778,6 +9778,66 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </table>
               </div>
 
+              <div className="card repro-bundle-embedded-attestation" data-testid="repro-embedded-attestation">
+                <h3>Atestado de conformidade científica embutido (HIAT)</h3>
+                {reproBundle.compliance_attestation ? (
+                  <>
+                    <p className="muted small">
+                      Atestado HIAT derivado do mesmo estado vivo do pacote. Registra somente contagens inteiras de invariantes factuais e digests SHA-256 de origem, com abstenção explícita de inferência conjunta ou clínica.
+                    </p>
+                    <div className="repro-bundle-kpis" role="region" aria-label="Resumo do atestado HIAT embutido no pacote">
+                      <div className="card">
+                        <div className="muted small">Invariantes (atendidos / pendentes / observações descritivas)</div>
+                        <strong data-testid="repro-embedded-attestation-summary">
+                          {reproBundle.compliance_attestation.summary.met_count} / {reproBundle.compliance_attestation.summary.pending_count} / {reproBundle.compliance_attestation.summary.descriptive_observation_count}{' '}
+                          (total: {reproBundle.compliance_attestation.summary.total_invariants})
+                        </strong>
+                      </div>
+                      <div className="card">
+                        <div className="muted small">attestation_sha256 (canônico)</div>
+                        <code className="repro-bundle-hash" data-testid="repro-embedded-attestation-sha256">
+                          {reproBundle.compliance_attestation.integrity.attestation_sha256}
+                        </code>
+                      </div>
+                      <div className="card">
+                        <div className="muted small">Esquemas no catálogo (schema_registry)</div>
+                        <strong data-testid="repro-embedded-schema-count">{reproBundle.schema_registry.length} esquemas</strong>
+                      </div>
+                    </div>
+                    <div className="table-scroll">
+                      <table className="data-table" data-testid="repro-embedded-attestation-digests">
+                        <thead>
+                          <tr>
+                            <th>Digest de origem (HIAT)</th>
+                            <th>Referência no pacote</th>
+                            <th>Cruzamento</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {([
+                            ['master_sha256', reproBundle.consolidated_dossier.master_sha256, 'consolidated_dossier.master_sha256'],
+                            ['manifest_sha256', reproBundle.manifest.manifest_sha256, 'manifest.manifest_sha256'],
+                            ['governance_sha256', reproBundle.manifest.component_digests.find((c) => c.component_key === 'hicg_governance')?.sha256 ?? null, 'hicg_governance'],
+                            ['structural_integrity_sha256', reproBundle.manifest.component_digests.find((c) => c.component_key === 'hisi_structural_integrity')?.sha256 ?? null, 'hisi_structural_integrity'],
+                            ['atlas_coverage_sha256', reproBundle.manifest.component_digests.find((c) => c.component_key === 'hiac_atlas_coverage')?.sha256 ?? null, 'hiac_atlas_coverage'],
+                          ] as Array<[keyof typeof reproBundle.compliance_attestation.source_digests, string | null, string]>).map(([key, ref, label]) => (
+                            <tr key={key}>
+                              <td><code>{key}</code>: <code>{reproBundle.compliance_attestation?.source_digests[key]}</code></td>
+                              <td><code>{label}</code></td>
+                              <td>{ref !== null && ref === reproBundle.compliance_attestation?.source_digests[key] ? 'OK' : 'Divergente'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </>
+                ) : (
+                  <p className="muted small" data-testid="repro-embedded-attestation-absent">
+                    Este pacote não embute o atestado HIAT (formato legado). A verificação permanece compatível.
+                  </p>
+                )}
+              </div>
+
               <h3>Catálogo de Esquemas ({filteredReproSchemas.length} de {reproBundle.schema_registry.length})</h3>
               <div className="repro-bundle-filter-row">
                 <label>
@@ -9794,6 +9854,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     <option value="comparator">comparator</option>
                     <option value="series">series</option>
                     <option value="domain">domain</option>
+                    <option value="attestation">attestation</option>
                   </select>
                 </label>
               </div>
@@ -9825,7 +9886,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               <div className="card repro-bundle-verifier">
                 <h3>Verificador Local de Pacote JSON (WebCrypto)</h3>
                 <p className="muted small">
-                  Recalcula <code>bundle_sha256</code>, <code>manifest_sha256</code>, <code>dossier_sha256</code> e os 13 hashes de domínio diretamente no navegador via <code>crypto.subtle.digest('SHA-256')</code>, sem enviar o arquivo ao servidor.
+                  Recalcula <code>bundle_sha256</code>, <code>manifest_sha256</code>, <code>dossier_sha256</code> e os 13 hashes de domínio diretamente no navegador via <code>crypto.subtle.digest('SHA-256')</code>, sem enviar o arquivo ao servidor. Quando o pacote embute o atestado HIAT, confere também <code>attestation_sha256</code> e o cruzamento dos 5 digests de origem; pacotes legados sem o atestado continuam aceitos.
                 </p>
                 <div className="repro-bundle-filter-row">
                   <label>
@@ -9858,6 +9919,11 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     </p>
                     <p className="muted small">
                       bundle_sha256: {reproVerifyResult.bundle_sha256_valid ? 'OK' : 'FALHA'} | manifest_sha256: {reproVerifyResult.manifest_sha256_valid ? 'OK' : 'FALHA'} | dossier_sha256: {reproVerifyResult.dossier_sha256_valid ? 'OK' : 'FALHA'} | domínios: {reproVerifyResult.all_domain_hashes_valid ? 'OK' : 'FALHA'} | cruzada: {reproVerifyResult.cross_check_valid ? 'OK' : 'FALHA'} | zero PII: {reproVerifyResult.privacy_guards_intact ? 'OK' : 'FALHA'}
+                    </p>
+                    <p className="muted small" data-testid="repro-webcrypto-attestation">
+                      {reproVerifyResult.compliance_attestation.compliance_attestation_present
+                        ? `Atestado HIAT embutido: ${reproVerifyResult.compliance_attestation.compliance_attestation_valid ? 'OK' : 'FALHA'} | attestation_sha256: ${reproVerifyResult.compliance_attestation.attestation_sha256_valid ? 'OK' : 'FALHA'} | digests de origem cruzados: ${reproVerifyResult.compliance_attestation.source_digests_cross_match ? 'OK' : 'FALHA'} | invariantes: ${reproVerifyResult.compliance_attestation.total_invariants ?? '—'}`
+                        : 'Atestado HIAT embutido: ausente (pacote legado — compatível)'}
                     </p>
                     {reproVerifyResult.reasons.length > 0 && (
                       <ul>

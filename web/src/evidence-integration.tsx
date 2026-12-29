@@ -3072,6 +3072,7 @@ export type ReproducibilitySchemaCategory =
   | 'comparator'
   | 'series'
   | 'domain'
+  | 'attestation'
 
 export interface ReproducibilitySchemaEntry {
   schema_id: string
@@ -3106,7 +3107,32 @@ export interface ReproducibilityBundle {
   consolidated_dossier: ConsolidatedDossier
   schema_registry: ReproducibilitySchemaEntry[]
   integrity_cross_check: ReproducibilityIntegrityCrossCheck
+  /** HIAR: atestado HIAT embutido (ausente em pacotes legados PR #59/#60). */
+  compliance_attestation?: ComplianceAttestation
   integrity: ReproducibilityBundleIntegrity
+}
+
+export interface BundleComplianceDigestCheck {
+  digest_key: string
+  bundle_reference: string
+  attested_sha256: string | null
+  bundle_sha256: string | null
+  match: boolean
+}
+
+export interface BundleComplianceAttestationCheck {
+  compliance_attestation_present: boolean
+  compliance_attestation_valid: boolean | null
+  attestation_sha256_valid: boolean | null
+  source_digests_cross_match: boolean | null
+  declared_attestation_sha256: string | null
+  recomputed_attestation_sha256: string | null
+  total_invariants: number | null
+  met_count: number | null
+  pending_count: number | null
+  descriptive_observation_count: number | null
+  source_digest_checks: BundleComplianceDigestCheck[]
+  reasons: string[]
 }
 
 export interface LocalReproducibilityBundleVerification {
@@ -3130,6 +3156,7 @@ export interface LocalReproducibilityBundleVerification {
   domain_count: number
   table_count: number
   schema_registry_count: number
+  compliance_attestation: BundleComplianceAttestationCheck
   reasons: string[]
 }
 
@@ -3162,8 +3189,125 @@ export async function computeReproducibilityBundleSha256(bundle: Reproducibility
     consolidated_dossier: bundle.consolidated_dossier,
     schema_registry: bundle.schema_registry,
     integrity_cross_check: bundle.integrity_cross_check,
+  } as Record<string, unknown>
+  // HIAR: o atestado HIAT embutido integra o bundle_sha256; pacotes legados sem o campo mantêm o payload anterior.
+  if (bundle.compliance_attestation !== undefined) {
+    payload.compliance_attestation = bundle.compliance_attestation
   }
   return sha256HexUtf8(sortJsonKeysDeep(payload))
+}
+
+function bundleDomainSourceAudit(bundle: ReproducibilityBundle, domainKey: string): unknown {
+  const domains = bundle.consolidated_dossier?.domains
+  if (!Array.isArray(domains)) return null
+  const found = domains.find((d) => d && d.domain_key === domainKey) as unknown as Record<string, unknown> | undefined
+  return found?.source_audit_sha256 ?? null
+}
+
+function bundleComponentDigest(bundle: ReproducibilityBundle, componentKey: string, domainKey: string): unknown {
+  const components = (bundle.manifest as unknown as { component_digests?: unknown })?.component_digests
+  if (Array.isArray(components)) {
+    const found = components.find(
+      (c) => c && typeof c === 'object' && (c as Record<string, unknown>).component_key === componentKey,
+    ) as Record<string, unknown> | undefined
+    if (found && typeof found.sha256 === 'string') return found.sha256
+  }
+  return bundleDomainSourceAudit(bundle, domainKey)
+}
+
+/** HIAR: confere o atestado HIAT embutido e o cruzamento 1-a-1 dos 5 digests de origem com os artefatos do pacote. */
+export async function verifyBundleComplianceAttestation(
+  bundle: ReproducibilityBundle,
+  fileName: string,
+): Promise<BundleComplianceAttestationCheck> {
+  const embedded = (bundle as unknown as Record<string, unknown>).compliance_attestation
+  if (embedded === undefined || embedded === null) {
+    return {
+      compliance_attestation_present: false,
+      compliance_attestation_valid: null,
+      attestation_sha256_valid: null,
+      source_digests_cross_match: null,
+      declared_attestation_sha256: null,
+      recomputed_attestation_sha256: null,
+      total_invariants: null,
+      met_count: null,
+      pending_count: null,
+      descriptive_observation_count: null,
+      source_digest_checks: [],
+      reasons: [],
+    }
+  }
+  const reasons: string[] = []
+  let attValid = false
+  let shaValid = false
+  let declared: string | null = null
+  let recomputed: string | null = null
+  let total: number | null = null
+  let met: number | null = null
+  let pending: number | null = null
+  let obs: number | null = null
+  try {
+    const ver = await verifyComplianceAttestationOffline(embedded, `${fileName}#compliance_attestation`)
+    attValid = ver.valid
+    shaValid = ver.attestation_sha256_valid
+    declared = ver.declared_attestation_sha256
+    recomputed = ver.recomputed_attestation_sha256
+    total = ver.total_invariants
+    met = ver.met_count
+    pending = ver.pending_count
+    obs = ver.descriptive_observation_count
+    reasons.push(...ver.reasons.map((r) => `Atestado HIAT embutido: ${r}`))
+  } catch (failure: unknown) {
+    reasons.push(
+      `Atestado HIAT embutido estruturalmente inválido: ${failure instanceof Error ? failure.message : 'erro desconhecido'}`,
+    )
+  }
+  const digests =
+    embedded && typeof embedded === 'object' && !Array.isArray(embedded)
+      ? ((embedded as Record<string, unknown>).source_digests as Record<string, unknown> | undefined)
+      : undefined
+  const refs: Array<[string, string, unknown]> = [
+    ['master_sha256', 'consolidated_dossier.master_sha256', bundle.consolidated_dossier?.master_sha256 ?? null],
+    ['manifest_sha256', 'manifest.manifest_sha256', bundle.manifest?.manifest_sha256 ?? null],
+    ['governance_sha256', 'hicg_governance', bundleComponentDigest(bundle, 'hicg_governance', 'governanca-consentimento')],
+    [
+      'structural_integrity_sha256',
+      'hisi_structural_integrity',
+      bundleComponentDigest(bundle, 'hisi_structural_integrity', 'integridade-estrutural'),
+    ],
+    ['atlas_coverage_sha256', 'hiac_atlas_coverage', bundleComponentDigest(bundle, 'hiac_atlas_coverage', 'cobertura-atlas-dominios')],
+  ]
+  const checks: BundleComplianceDigestCheck[] = refs.map(([digestKey, reference, refValue]) => {
+    const attested = digests && typeof digests === 'object' ? digests[digestKey] : undefined
+    const match = isLowerSha256Hex(attested) && isLowerSha256Hex(refValue) && attested === refValue
+    if (!match) {
+      reasons.push(
+        `Digest de origem divergente: compliance_attestation.source_digests.${digestKey} não corresponde a ${reference} do pacote.`,
+      )
+    }
+    return {
+      digest_key: digestKey,
+      bundle_reference: reference,
+      attested_sha256: typeof attested === 'string' ? attested : null,
+      bundle_sha256: typeof refValue === 'string' ? refValue : null,
+      match,
+    }
+  })
+  const crossMatch = checks.length === 5 && checks.every((c) => c.match)
+  return {
+    compliance_attestation_present: true,
+    compliance_attestation_valid: attValid && crossMatch,
+    attestation_sha256_valid: shaValid,
+    source_digests_cross_match: crossMatch,
+    declared_attestation_sha256: declared,
+    recomputed_attestation_sha256: recomputed,
+    total_invariants: total,
+    met_count: met,
+    pending_count: pending,
+    descriptive_observation_count: obs,
+    source_digest_checks: checks,
+    reasons,
+  }
 }
 
 export async function verifyReproducibilityBundleOffline(
@@ -3264,6 +3408,10 @@ export async function verifyReproducibilityBundleOffline(
     manifestVer.privacy_guards_intact &&
     dossierVer.privacy_guards_intact
 
+  const attestationCheck = await verifyBundleComplianceAttestation(bundle, fileName)
+  const attestationOk =
+    !attestationCheck.compliance_attestation_present || attestationCheck.compliance_attestation_valid === true
+
   const reasons: string[] = []
   if (!bundleShaValid) reasons.push('bundle_sha256 divergente do conteúdo canônico recalculado.')
   if (!manifestShaValid || !manifestVer.self_integrity_valid) reasons.push('manifest_sha256 ou integridade do manifesto HIAE inválida.')
@@ -3272,6 +3420,7 @@ export async function verifyReproducibilityBundleOffline(
   if (!crossCheckValid) reasons.push('Verificação cruzada Manifesto ↔ Dossiê (13 domínios / 12 tabelas) falhou.')
   if (!schemaRegistryValid) reasons.push('Catálogo de esquemas analíticos inconsistente.')
   if (!privacyGuardsIntact) reasons.push('Salvaguardas de exclusão de campos privados (PII) violadas.')
+  if (!attestationOk) reasons.push(...attestationCheck.reasons)
 
   const valid =
     bundleShaValid &&
@@ -3282,7 +3431,8 @@ export async function verifyReproducibilityBundleOffline(
     allDomainHashesValid &&
     crossCheckValid &&
     schemaRegistryValid &&
-    privacyGuardsIntact
+    privacyGuardsIntact &&
+    attestationOk
 
   return {
     valid,
@@ -3305,6 +3455,7 @@ export async function verifyReproducibilityBundleOffline(
     domain_count: dossierVer.domain_count,
     table_count: dossierVer.table_count,
     schema_registry_count: bundle.schema_registry.length,
+    compliance_attestation: attestationCheck,
     reasons,
   }
 }
