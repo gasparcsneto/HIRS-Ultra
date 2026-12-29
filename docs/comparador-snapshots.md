@@ -3,7 +3,7 @@
 ## Escopo e rigor científico
 A fase **HIDE** adiciona comparação descritiva puramente local e offline entre dois snapshots do HIRS Ultra (Snapshot A e Snapshot B), tanto na interface web (`#analise?secao=comparador-snapshots`) quanto na CLI Python stdlib (`scripts/verify_consolidated_dossier.py`).
 
-- **Estritamente descritivo**: compara apenas hashes criptográficos SHA-256 (`domain_sha256`, `master_sha256`, `manifest_sha256`, `component_digests`), contagens de registros/vínculos dos 13 domínios consolidados, contagens de linhas das 12 tabelas SQLCipher e indicadores de higiene referencial.
+- **Estritamente descritivo**: compara apenas hashes criptográficos SHA-256 (`domain_sha256`, `master_sha256`, `manifest_sha256`, `component_digests`), contagens de registros/vínculos dos 14 domínios consolidados, contagens de linhas das 12 tabelas SQLCipher e indicadores de higiene referencial.
 - **Abstenção científica explícita**: variações estruturais, de contagem ou de hash entre dois snapshots locais **nunca** implicam evolução clínica, melhora, piora, escore psicométrico, confiabilidade, ranking ou diagnóstico.
 - **Privacidade preservada**: nenhum arquivo carregado no comparador é enviado ao servidor e os campos `personal_entries.narrative` e `personal_profile.alias` nunca são lidos ou expostos.
 
@@ -19,7 +19,7 @@ Tanto o verificador WebCrypto no navegador quanto a CLI Python aceitam e normali
 1. Selecione um arquivo JSON local em **Snapshot A (JSON)** e outro em **Snapshot B (JSON)** — ou clique em **Usar dossiê atual como Snapshot B** para comparar um snapshot exportado anteriormente com o estado atual já carregado na página.
 2. O navegador recalcula todos os hashes SHA-256 localmente via `crypto.subtle.digest('SHA-256', ...)` e exibe:
    - KPIs de domínios alterados, domínios inalterados, tabelas com variação e integridade A / B;
-   - Tabela descritiva dos 13 domínios (A → B e Δ);
+   - Tabela descritiva dos 14 domínios (A → B e Δ);
    - Tabela de variação das 12 tabelas SQLCipher;
    - Tabela de digests de componentes (`HICP`, `HICG`, `HISI`, `HIAC`) quando presentes.
 3. Exporte o resultado via **Exportar diff descritivo (JSON)** (`hirs-ultra.analysis.snapshot-diff-report/v1`) ou **Exportar relatório de diff imprimível (HTML)** (autocontido, `@media print`, sem `<script>` e sem recursos externos).
