@@ -2372,3 +2372,79 @@ dd { margin: 0; overflow-wrap: anywhere; }
   max-width: 100%;
   height: auto;
 }
+
+.compliance-attestation-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin: 0.9rem 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.compliance-attestation-kpis .card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.compliance-attestation-kpis code,
+.compliance-attestation-verifier code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.compliance-attestation-svg-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.compliance-attestation-svg-wrap svg {
+  width: 100%;
+  max-width: 700px;
+  height: auto;
+  display: block;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.compliance-attestation-verifier {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  margin-top: 1rem;
+}
+
+.compliance-attestation-verifier label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.compliance-attestation-verifier input[type='file'] {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .compliance-attestation-kpis {
+    grid-template-columns: 1fr;
+  }
+}

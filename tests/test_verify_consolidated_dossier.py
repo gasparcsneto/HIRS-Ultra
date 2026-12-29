@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import copy
+import contextlib
+import copy
+import io
 import json
 import subprocess
 import sys
@@ -1292,6 +1295,203 @@ class TestHIAGCustodyLedger(unittest.TestCase):
             ver = verifier.verify_custody_ledger(ledger_vec)
             self.assertTrue(ver["ledger_valid"])
             self.assertEqual(ver["recomputed_ledger_sha256"], ledger_sha)
+
+
+
+    def _build_valid_compliance_attestation(self) -> dict:
+        invariants = [
+            {
+                "invariant_id": "consent_governance_active",
+                "title_pt": "Governança de consentimento ativa",
+                "status": "atendido",
+                "required": True,
+                "evidence_summary_pt": "1 evento ativo em 1 escopo ativo <sem escore>.",
+                "observed_counts": {"active_consent_events": 1, "active_scopes_count": 1},
+            },
+            {
+                "invariant_id": "zero_pii_exposure_contract",
+                "title_pt": "Contrato estrutural de exclusão de PII",
+                "status": "atendido",
+                "required": True,
+                "evidence_summary_pt": "Campos privados excluídos.",
+                "observed_counts": {"excluded_private_fields_count": 2},
+            },
+            {
+                "invariant_id": "structural_referential_integrity",
+                "title_pt": "Integridade referencial e estrutural SQLCipher",
+                "status": "atendido",
+                "required": True,
+                "evidence_summary_pt": "12 tabelas auditadas, 0 órfãos.",
+                "observed_counts": {"orphan_evidence_links_count": 0, "tables_audited_count": 12},
+            },
+            {
+                "invariant_id": "ontology_atlas_coverage",
+                "title_pt": "Cobertura descritiva da ontologia do Atlas",
+                "status": "observacao_descritiva",
+                "required": False,
+                "evidence_summary_pt": "0 de 28 elementos cobertos.",
+                "observed_counts": {"atlas_covered_nodes": 0, "atlas_total_nodes": 28},
+            },
+            {
+                "invariant_id": "multidomain_cryptographic_completeness",
+                "title_pt": "Completude criptográfica multidomínio (HICP/HIAE)",
+                "status": "atendido",
+                "required": True,
+                "evidence_summary_pt": "13 domínios e 4 digests presentes.",
+                "observed_counts": {"component_digests_count": 4, "domains_total": 13},
+            },
+            {
+                "invariant_id": "non_inferential_abstention_present",
+                "title_pt": "Abstenção não inferencial explícita",
+                "status": "atendido",
+                "required": True,
+                "evidence_summary_pt": "6/6 módulos com abstenção explícita.",
+                "observed_counts": {"abstention_statements_present": 6, "audited_modules_count": 6},
+            },
+            {
+                "invariant_id": "reproducibility_offline_verifiable",
+                "title_pt": "Reprodutibilidade verificável offline (SHA-256 + CLI)",
+                "status": "atendido",
+                "required": True,
+                "evidence_summary_pt": "5/5 digests canônicos presentes.",
+                "observed_counts": {"canonical_source_digests_count": 5},
+            },
+        ]
+        att = {
+            "schema": verifier.COMPLIANCE_ATTESTATION_SCHEMA,
+            "version": "1.0.0",
+            "generated_at": "2026-12-28T20:30:00Z",
+            "scope_notice": "Atestado descritivo local <sem escore>.",
+            "abstention_statement": "Abstenção explícita de inferência conjunta ou clínica.",
+            "source_digests": {
+                "master_sha256": "a" * 64,
+                "manifest_sha256": "b" * 64,
+                "governance_sha256": "c" * 64,
+                "structural_integrity_sha256": "d" * 64,
+                "atlas_coverage_sha256": "e" * 64,
+            },
+            "summary": {
+                "total_invariants": 7,
+                "met_count": 6,
+                "pending_count": 0,
+                "descriptive_observation_count": 1,
+                "all_required_invariants_met": True,
+            },
+            "invariants": invariants,
+            "private_fields_excluded": [
+                "personal_entries.narrative",
+                "personal_profile.alias",
+            ],
+        }
+        att["integrity"] = {
+            "hash_algorithm": "sha256",
+            "canonicalization": "rfc8785_sorted_keys_utf8",
+            "attestation_sha256": verifier.compute_compliance_attestation_sha256(att),
+        }
+        return att
+
+    def test_compliance_attestation_rust_python_canonical_parity_and_cli_verification(self) -> None:
+        # 1) Paridade exata Rust <-> Python sobre vetor sorted-keys UTF-8 (mesmo vetor do unit test Rust).
+        item_vec = {
+            "title_pt": "Contrato estrutural de exclusão de PII",
+            "status": "atendido",
+            "required": True,
+            "observed_counts": {"z_count": 2, "a_count": 1},
+            "invariant_id": "zero_pii_exposure_contract",
+            "evidence_summary_pt": "Sem exposição de PII.",
+        }
+        expected_canonical = (
+            '{"evidence_summary_pt":"Sem exposição de PII.","invariant_id":"zero_pii_exposure_contract",'
+            '"observed_counts":{"a_count":1,"z_count":2},"required":true,"status":"atendido",'
+            '"title_pt":"Contrato estrutural de exclusão de PII"}'
+        ).encode("utf-8")
+        self.assertEqual(verifier.canonical_sorted_json_bytes(item_vec), expected_canonical)
+
+        att = self._build_valid_compliance_attestation()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            valid_path = tmp / "atestado.json"
+            html_path = tmp / "atestado.html"
+            valid_path.write_text(json.dumps(att, ensure_ascii=False), encoding="utf-8")
+
+            # 2) --verify-attestation válido (exit 0) + --html-report seguro
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = verifier.main(
+                    ["--verify-attestation", str(valid_path), "--json", "--html-report", str(html_path)]
+                )
+            self.assertEqual(rc, 0)
+            out = json.loads(buf.getvalue())
+            self.assertEqual(out["schema"], verifier.COMPLIANCE_ATTESTATION_VERIFICATION_SCHEMA)
+            self.assertTrue(out["attestation_valid"])
+            self.assertTrue(out["attestation_sha256_matches"])
+            self.assertTrue(out["summary_consistent"])
+
+            html_text = html_path.read_text(encoding="utf-8")
+            self.assertIn("<svg", html_text)
+            self.assertIn("@media print", html_text)
+            self.assertNotIn("<script", html_text.lower())
+            self.assertIn("&lt;sem escore&gt;", html_text)
+
+            # 3) Adulteração de attestation_sha256 => exit 1
+            tampered_hash = copy.deepcopy(att)
+            tampered_hash["integrity"]["attestation_sha256"] = "0" * 64
+            tampered_hash_path = tmp / "adulterado_hash.json"
+            tampered_hash_path.write_text(json.dumps(tampered_hash), encoding="utf-8")
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                rc2 = verifier.main(["--verify-attestation", str(tampered_hash_path), "--json"])
+            self.assertEqual(rc2, 1)
+            out2 = json.loads(buf2.getvalue())
+            self.assertFalse(out2["attestation_valid"])
+            self.assertFalse(out2["attestation_sha256_matches"])
+
+            # 4) Adulteração de contagem no summary (mesmo recalculando hash) => exit 1
+            tampered_sum = copy.deepcopy(att)
+            tampered_sum["summary"]["met_count"] = 7
+            tampered_sum["integrity"]["attestation_sha256"] = (
+                verifier.compute_compliance_attestation_sha256(tampered_sum)
+            )
+            tampered_sum_path = tmp / "adulterado_summary.json"
+            tampered_sum_path.write_text(json.dumps(tampered_sum), encoding="utf-8")
+            buf3 = io.StringIO()
+            with contextlib.redirect_stdout(buf3):
+                rc3 = verifier.main(["--verify-attestation", str(tampered_sum_path), "--json"])
+            self.assertEqual(rc3, 1)
+            out3 = json.loads(buf3.getvalue())
+            self.assertFalse(out3["attestation_valid"])
+            self.assertFalse(out3["summary_consistent"])
+
+            # 5) JSON malformado => exit 2
+            bad_path = tmp / "malformado.json"
+            bad_path.write_text("{json invalido", encoding="utf-8")
+            err_buf = io.StringIO()
+            with contextlib.redirect_stderr(err_buf):
+                rc4 = verifier.main(["--verify-attestation", str(bad_path)])
+            self.assertEqual(rc4, 2)
+
+            # 6) --batch-audit incluindo compliance-attestation/v1 ao lado de HICP
+            dossier = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle(generated_at="2026-12-27T10:00:00Z")["consolidated_dossier"]
+            dossier_path = tmp / "dossie.json"
+            dossier_path.write_text(json.dumps(dossier), encoding="utf-8")
+            buf5 = io.StringIO()
+            with contextlib.redirect_stdout(buf5):
+                rc5 = verifier.main(
+                    ["--batch-audit", str(dossier_path), str(valid_path), "--json"]
+                )
+            self.assertEqual(rc5, 0)
+            ledger = json.loads(buf5.getvalue())
+            self.assertTrue(ledger["summary"]["all_artifacts_valid"])
+            self.assertEqual(ledger["summary"]["total_artifacts"], 2)
+            kinds = [e["artifact_kind"] for e in ledger["entries"]]
+            self.assertIn("compliance_attestation", kinds)
+            att_entry = next(e for e in ledger["entries"] if e["artifact_kind"] == "compliance_attestation")
+            self.assertEqual(
+                att_entry["canonical_sha256"],
+                att["integrity"]["attestation_sha256"],
+            )
+            ver_ledger = verifier.verify_custody_ledger(ledger)
+            self.assertTrue(ver_ledger["ledger_valid"])
 
 
 if __name__ == "__main__":

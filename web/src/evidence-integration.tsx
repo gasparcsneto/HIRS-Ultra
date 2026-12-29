@@ -3408,6 +3408,7 @@ export type CustodyArtifactKind =
   | 'archival_manifest'
   | 'reproducibility_bundle'
   | 'reproducibility_zip'
+  | 'compliance_attestation'
 
 export interface CustodyLedgerEntry {
   sequence_index: number
@@ -3602,6 +3603,19 @@ export async function buildCustodyLedgerOffline(
         detected_schema: REPRODUCIBILITY_BUNDLE_SCHEMA,
         generated_at: ver.generated_at,
         canonical_sha256: ver.recomputed_bundle_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.valid,
+        errors: ver.reasons,
+      })
+    } else if (obj.schema === COMPLIANCE_ATTESTATION_SCHEMA) {
+      const ver = await verifyComplianceAttestationOffline(item.raw, item.label)
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: 'compliance_attestation',
+        detected_schema: COMPLIANCE_ATTESTATION_SCHEMA,
+        generated_at: ver.generated_at,
+        canonical_sha256: ver.recomputed_attestation_sha256,
         raw_file_sha256: item.rawFileSha256 ?? null,
         valid: ver.valid,
         errors: ver.reasons,
@@ -3962,4 +3976,383 @@ export function buildPrintableCustodyLedgerHtml(ledger: CustodyLedger, exportedA
     '</html>',
     '',
   ].join('\n')
+}
+
+// ── HIAT: Atestado Descritivo de Conformidade Científica ──────────────────────
+
+export const COMPLIANCE_ATTESTATION_SCHEMA = 'hirs-ultra.analysis.compliance-attestation/v1'
+export const COMPLIANCE_ATTESTATION_VERSION = '1.0.0'
+export const COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS = [
+  'consent_governance_active',
+  'zero_pii_exposure_contract',
+  'structural_referential_integrity',
+  'ontology_atlas_coverage',
+  'multidomain_cryptographic_completeness',
+  'non_inferential_abstention_present',
+  'reproducibility_offline_verifiable',
+] as const
+
+export type ComplianceInvariantStatus = 'atendido' | 'pendente' | 'observacao_descritiva'
+
+export interface ComplianceAttestationSourceDigests {
+  master_sha256: string
+  manifest_sha256: string
+  governance_sha256: string
+  structural_integrity_sha256: string
+  atlas_coverage_sha256: string
+}
+
+export interface ComplianceAttestationSummary {
+  total_invariants: number
+  met_count: number
+  pending_count: number
+  descriptive_observation_count: number
+  all_required_invariants_met: boolean
+}
+
+export interface ComplianceInvariantItem {
+  invariant_id: string
+  title_pt: string
+  status: ComplianceInvariantStatus
+  required: boolean
+  evidence_summary_pt: string
+  observed_counts: Record<string, number>
+}
+
+export interface ComplianceAttestationIntegrity {
+  hash_algorithm: string
+  canonicalization: string
+  attestation_sha256: string
+}
+
+export interface ComplianceAttestation {
+  schema: string
+  version: string
+  generated_at: string
+  scope_notice: string
+  abstention_statement: string
+  source_digests: ComplianceAttestationSourceDigests
+  summary: ComplianceAttestationSummary
+  invariants: ComplianceInvariantItem[]
+  private_fields_excluded: string[]
+  integrity: ComplianceAttestationIntegrity
+}
+
+export interface LocalComplianceAttestationVerification {
+  file_name: string
+  valid: boolean
+  generated_at: string | null
+  declared_attestation_sha256: string
+  recomputed_attestation_sha256: string
+  attestation_sha256_valid: boolean
+  summary_consistent: boolean
+  all_required_invariant_ids_present: boolean
+  private_fields_excluded_valid: boolean
+  source_digests_valid: boolean
+  total_invariants: number
+  met_count: number
+  pending_count: number
+  descriptive_observation_count: number
+  reasons: string[]
+}
+
+export function fetchComplianceAttestation(signal?: AbortSignal): Promise<ComplianceAttestation> {
+  return api<ComplianceAttestation>('/personal/evidence/compliance-attestation', { signal })
+}
+
+export async function computeComplianceAttestationSha256(
+  attestation: Pick<
+    ComplianceAttestation,
+    | 'schema'
+    | 'version'
+    | 'generated_at'
+    | 'scope_notice'
+    | 'abstention_statement'
+    | 'source_digests'
+    | 'summary'
+    | 'invariants'
+    | 'private_fields_excluded'
+  >,
+): Promise<string> {
+  const payload = {
+    schema: attestation.schema,
+    version: attestation.version,
+    generated_at: attestation.generated_at,
+    scope_notice: attestation.scope_notice,
+    abstention_statement: attestation.abstention_statement,
+    source_digests: attestation.source_digests,
+    summary: attestation.summary,
+    invariants: attestation.invariants,
+    private_fields_excluded: attestation.private_fields_excluded,
+  }
+  return sha256HexUtf8(sortJsonKeysDeep(payload))
+}
+
+function isLowerSha256Hex(value: unknown): value is string {
+  return typeof value === 'string' && /^[0-9a-f]{64}$/.test(value)
+}
+
+export async function verifyComplianceAttestationOffline(
+  raw: unknown,
+  fileName: string,
+): Promise<LocalComplianceAttestationVerification> {
+  const reasons: string[] = []
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('O arquivo selecionado não contém um objeto JSON válido de atestado HIAT.')
+  }
+  const obj = raw as Record<string, unknown>
+  if (obj.schema !== COMPLIANCE_ATTESTATION_SCHEMA) {
+    throw new Error(
+      `Esquema inválido: esperado '${COMPLIANCE_ATTESTATION_SCHEMA}', recebido '${String(obj.schema ?? 'ausente')}'.`,
+    )
+  }
+
+  const version = typeof obj.version === 'string' ? obj.version : ''
+  const generatedAt = typeof obj.generated_at === 'string' ? obj.generated_at : null
+  const scopeNotice = typeof obj.scope_notice === 'string' ? obj.scope_notice : ''
+  const abstention = typeof obj.abstention_statement === 'string' ? obj.abstention_statement : ''
+  const sourceDigests =
+    obj.source_digests && typeof obj.source_digests === 'object' && !Array.isArray(obj.source_digests)
+      ? (obj.source_digests as Record<string, unknown>)
+      : null
+  const summary =
+    obj.summary && typeof obj.summary === 'object' && !Array.isArray(obj.summary)
+      ? (obj.summary as Record<string, unknown>)
+      : null
+  const invariants = Array.isArray(obj.invariants) ? (obj.invariants as Array<Record<string, unknown>>) : null
+  const privateFields = Array.isArray(obj.private_fields_excluded)
+    ? (obj.private_fields_excluded as unknown[]).filter((f): f is string => typeof f === 'string')
+    : null
+  const integrity =
+    obj.integrity && typeof obj.integrity === 'object' && !Array.isArray(obj.integrity)
+      ? (obj.integrity as Record<string, unknown>)
+      : null
+
+  if (!generatedAt || !sourceDigests || !summary || !invariants || !privateFields || !integrity) {
+    throw new Error('Atestado HIAT incompleto: campos estruturais obrigatórios ausentes.')
+  }
+
+  if (version !== COMPLIANCE_ATTESTATION_VERSION) {
+    reasons.push(`Versão inesperada: '${version}' (esperada '${COMPLIANCE_ATTESTATION_VERSION}').`)
+  }
+  if (integrity.hash_algorithm !== 'sha256') {
+    reasons.push(`Algoritmo de hash inválido: '${String(integrity.hash_algorithm ?? '')}'.`)
+  }
+  if (integrity.canonicalization !== 'rfc8785_sorted_keys_utf8') {
+    reasons.push(`Canonicalização inválida: '${String(integrity.canonicalization ?? '')}'.`)
+  }
+  if (!scopeNotice.trim()) reasons.push('Campo scope_notice vazio.')
+  if (!abstention.trim()) reasons.push('Campo abstention_statement vazio.')
+
+  const digestKeys = [
+    'master_sha256',
+    'manifest_sha256',
+    'governance_sha256',
+    'structural_integrity_sha256',
+    'atlas_coverage_sha256',
+  ] as const
+  let sourceDigestsValid = true
+  for (const key of digestKeys) {
+    if (!isLowerSha256Hex(sourceDigests[key])) {
+      sourceDigestsValid = false
+      reasons.push(`Digest de origem inválido ou ausente: source_digests.${key}.`)
+    }
+  }
+
+  const privateFieldsValid =
+    privateFields.includes('personal_entries.narrative') &&
+    privateFields.includes('personal_profile.alias')
+  if (!privateFieldsValid) {
+    reasons.push(
+      "private_fields_excluded deve declarar 'personal_entries.narrative' e 'personal_profile.alias'.",
+    )
+  }
+
+  const validStatuses = new Set(['atendido', 'pendente', 'observacao_descritiva'])
+  const seenIds: string[] = []
+  let expectedMet = 0
+  let expectedPending = 0
+  let expectedObs = 0
+  let expectedAllReq = true
+
+  for (let i = 0; i < invariants.length; i += 1) {
+    const inv = invariants[i]
+    if (!inv || typeof inv !== 'object') {
+      reasons.push(`Invariante na posição ${i} inválido.`)
+      continue
+    }
+    const id = typeof inv.invariant_id === 'string' ? inv.invariant_id : ''
+    const status = typeof inv.status === 'string' ? inv.status : ''
+    const required = Boolean(inv.required)
+    seenIds.push(id)
+    if (!validStatuses.has(status)) {
+      reasons.push(`Estado inválido '${status}' no invariante '${id}'.`)
+    }
+    if (status === 'atendido') expectedMet += 1
+    else if (status === 'pendente') expectedPending += 1
+    else if (status === 'observacao_descritiva') expectedObs += 1
+    if (required && status !== 'atendido') expectedAllReq = false
+  }
+
+  const allReqIdsPresent =
+    seenIds.length === COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS.length &&
+    new Set(seenIds).size === COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS.length &&
+    COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS.every((reqId) => seenIds.includes(reqId))
+  if (!allReqIdsPresent) {
+    reasons.push('Conjunto de 7 invariant_ids obrigatórios incompleto ou duplicado.')
+  }
+
+  const summaryConsistent =
+    summary.total_invariants === invariants.length &&
+    summary.met_count === expectedMet &&
+    summary.pending_count === expectedPending &&
+    summary.descriptive_observation_count === expectedObs &&
+    summary.all_required_invariants_met === expectedAllReq
+  if (!summaryConsistent) {
+    reasons.push('Contagens do resumo (summary) divergem dos 7 invariantes listados.')
+  }
+
+  const declaredSha = typeof integrity.attestation_sha256 === 'string' ? integrity.attestation_sha256 : ''
+  const recomputedSha = await computeComplianceAttestationSha256(obj as unknown as ComplianceAttestation)
+  const shaValid = declaredSha.length === 64 && declaredSha === recomputedSha
+  if (!shaValid) {
+    reasons.push('Divergência no attestation_sha256 canônico (conteúdo adulterado ou hash inválido).')
+  }
+
+  return {
+    file_name: fileName,
+    valid:
+      shaValid &&
+      summaryConsistent &&
+      allReqIdsPresent &&
+      privateFieldsValid &&
+      sourceDigestsValid &&
+      reasons.length === 0,
+    generated_at: generatedAt,
+    declared_attestation_sha256: declaredSha,
+    recomputed_attestation_sha256: recomputedSha,
+    attestation_sha256_valid: shaValid,
+    summary_consistent: summaryConsistent,
+    all_required_invariant_ids_present: allReqIdsPresent,
+    private_fields_excluded_valid: privateFieldsValid,
+    source_digests_valid: sourceDigestsValid,
+    total_invariants: invariants.length,
+    met_count: expectedMet,
+    pending_count: expectedPending,
+    descriptive_observation_count: expectedObs,
+    reasons,
+  }
+}
+
+export function buildComplianceAttestationSvg(invariants: ComplianceInvariantItem[]): string {
+  const width = 700
+  const height = 76
+  const count = Math.max(invariants.length, 1)
+  const pad = 12
+  const gap = 6
+  const cellW = (width - 2 * pad - gap * (count - 1)) / count
+  const colorMap: Record<string, string> = {
+    atendido: '#166534',
+    observacao_descritiva: '#1d4ed8',
+    pendente: '#991b1b',
+  }
+  const shortMap: Record<string, string> = {
+    atendido: 'ATEND.',
+    observacao_descritiva: 'OBS.',
+    pendente: 'PEND.',
+  }
+  const parts: string[] = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Barra descritiva dos 7 invariantes de conformidade científica" class="compliance-attestation-svg">`,
+  ]
+  invariants.forEach((inv, idx) => {
+    const x = pad + idx * (cellW + gap)
+    const cx = x + cellW / 2
+    const fill = colorMap[inv.status] ?? '#6b7280'
+    const shortLbl = shortMap[inv.status] ?? '?'
+    const label = escapeArchivalHtml(inv.invariant_id.slice(0, 12))
+    parts.push(`<rect x="${x.toFixed(1)}" y="14" width="${cellW.toFixed(1)}" height="32" rx="4" fill="${fill}" />`)
+    parts.push(
+      `<text x="${cx.toFixed(1)}" y="34" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="bold">#${idx + 1} ${shortLbl}</text>`,
+    )
+    parts.push(
+      `<text x="${cx.toFixed(1)}" y="62" text-anchor="middle" fill="#334155" font-family="monospace" font-size="9">${label}</text>`,
+    )
+  })
+  parts.push('</svg>')
+  return parts.join('')
+}
+
+export function buildPrintableComplianceAttestationHtml(
+  attestation: ComplianceAttestation,
+  exportedAt: string,
+): string {
+  const s = attestation.summary
+  const svg = buildComplianceAttestationSvg(attestation.invariants)
+  const rows = attestation.invariants
+    .map((inv) => {
+      const counts = Object.entries(inv.observed_counts)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}=${v}`)
+        .join(', ')
+      const tipo = inv.required ? 'Obrigatório' : 'Observação empírica'
+      return (
+        '<tr>' +
+        `<td><strong>${escapeArchivalHtml(inv.title_pt)}</strong><br /><code>${escapeArchivalHtml(inv.invariant_id)}</code></td>` +
+        `<td>${escapeArchivalHtml(tipo)}</td>` +
+        `<td><code>${escapeArchivalHtml(inv.status)}</code></td>` +
+        `<td>${escapeArchivalHtml(inv.evidence_summary_pt)}</td>` +
+        `<td><code>${escapeArchivalHtml(counts)}</code></td>` +
+        '</tr>'
+      )
+    })
+    .join('')
+
+  const d = attestation.source_digests
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8" />',
+    '<meta name="viewport" content="width=device-width, initial-scale=1" />',
+    '<title>HIRS Ultra — Atestado Descritivo de Conformidade Científica (HIAT)</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,sans-serif;color:#111827;margin:24px;line-height:1.45;}',
+    'h1,h2{margin:0 0 10px;} .box{border:1px solid #d1d5db;border-radius:8px;padding:12px 14px;margin:14px 0;}',
+    '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0;}',
+    '.kpi{border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;background:#ffffff;}',
+    'code{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;}',
+    'table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}',
+    'th,td{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:top;}',
+    'th{background:#f3f4f6;}',
+    '@media print{body{margin:10mm;} .box,table{page-break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<h1>HIRS Ultra — Atestado Descritivo de Conformidade Científica (HIAT)</h1>',
+    `<div class="box"><strong>Esquema:</strong> <code>${escapeArchivalHtml(attestation.schema)}</code> (v${escapeArchivalHtml(attestation.version)}) · <strong>Gerado em:</strong> <code>${escapeArchivalHtml(attestation.generated_at)}</code> · <strong>Exportado em:</strong> <code>${escapeArchivalHtml(exportedAt)}</code></div>`,
+    `<div class="box"><strong>Escopo:</strong> ${escapeArchivalHtml(attestation.scope_notice)}</div>`,
+    `<div class="box"><strong>Abstenção científica:</strong> ${escapeArchivalHtml(attestation.abstention_statement)}</div>`,
+    '<div class="grid">' +
+      `<div class="kpi"><div>Invariantes totais</div><strong>${s.total_invariants}</strong></div>` +
+      `<div class="kpi"><div>Atendidos</div><strong>${s.met_count}</strong></div>` +
+      `<div class="kpi"><div>Pendentes</div><strong>${s.pending_count}</strong></div>` +
+      `<div class="kpi"><div>Observações descritivas</div><strong>${s.descriptive_observation_count}</strong></div>` +
+      `<div class="kpi"><div>Todos obrigatórios atendidos</div><strong>${s.all_required_invariants_met ? 'Sim' : 'Não'}</strong></div>` +
+      '</div>',
+    `<section><h2>Barra descritiva dos 7 invariantes</h2>${svg}</section>`,
+    '<section><h2>Checklist descritivo dos 7 invariantes</h2>' +
+      '<table><thead><tr><th>Invariante</th><th>Tipo</th><th>Estado</th><th>Evidência factual observada</th><th>Contagens</th></tr></thead>' +
+      `<tbody>${rows}</tbody></table></section>`,
+    '<section><h2>Digests SHA-256 canônicos</h2>' +
+      '<table><thead><tr><th>Digest</th><th>Valor SHA-256</th></tr></thead><tbody>' +
+      `<tr><td><code>attestation_sha256</code></td><td><code>${escapeArchivalHtml(attestation.integrity.attestation_sha256)}</code></td></tr>` +
+      `<tr><td><code>manifest_sha256</code></td><td><code>${escapeArchivalHtml(d.manifest_sha256)}</code></td></tr>` +
+      `<tr><td><code>master_sha256</code></td><td><code>${escapeArchivalHtml(d.master_sha256)}</code></td></tr>` +
+      `<tr><td><code>governance_sha256</code></td><td><code>${escapeArchivalHtml(d.governance_sha256)}</code></td></tr>` +
+      `<tr><td><code>structural_integrity_sha256</code></td><td><code>${escapeArchivalHtml(d.structural_integrity_sha256)}</code></td></tr>` +
+      `<tr><td><code>atlas_coverage_sha256</code></td><td><code>${escapeArchivalHtml(d.atlas_coverage_sha256)}</code></td></tr>` +
+      '</tbody></table></section>',
+    '</body>',
+    '</html>',
+  ].join('\n') + '\n'
 }

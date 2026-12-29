@@ -42,6 +42,42 @@ CUSTODY_LEDGER_SCHEMA = "hirs-ultra.analysis.custody-ledger/v1"
 CUSTODY_LEDGER_VERIFICATION_SCHEMA = "hirs-ultra.analysis.custody-ledger-verification/v1"
 CUSTODY_LEDGER_VERSION = 1
 CUSTODY_GENESIS_SHA256 = "0" * 64
+COMPLIANCE_ATTESTATION_SCHEMA = "hirs-ultra.analysis.compliance-attestation/v1"
+COMPLIANCE_ATTESTATION_VERIFICATION_SCHEMA = (
+    "hirs-ultra.analysis.compliance-attestation-verification/v1"
+)
+COMPLIANCE_ATTESTATION_VERSION = "1.0.0"
+COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS = (
+    "consent_governance_active",
+    "zero_pii_exposure_contract",
+    "structural_referential_integrity",
+    "ontology_atlas_coverage",
+    "multidomain_cryptographic_completeness",
+    "non_inferential_abstention_present",
+    "reproducibility_offline_verifiable",
+)
+COMPLIANCE_ATTESTATION_VALID_STATUSES = (
+    "atendido",
+    "pendente",
+    "observacao_descritiva",
+)
+COMPLIANCE_ATTESTATION_SOURCE_DIGEST_KEYS = (
+    "master_sha256",
+    "manifest_sha256",
+    "governance_sha256",
+    "structural_integrity_sha256",
+    "atlas_coverage_sha256",
+)
+COMPLIANCE_ATTESTATION_PRIVATE_FIELDS = (
+    "personal_entries.narrative",
+    "personal_profile.alias",
+)
+COMPLIANCE_ATTESTATION_ABSTENTION_TEXT = (
+    "Verificação offline estritamente descritiva do Atestado de Conformidade Científica (HIAT). "
+    "Confere exclusivamente contagens inteiras, exclusão estrutural de PII e integridade SHA-256 "
+    "canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca implicando "
+    "nota, percentual de conformidade, escore psicométrico, confiabilidade, tendência ou diagnóstico."
+)
 CUSTODY_ABSTENTION_TEXT = (
     "Livro-razão criptográfico estritamente descritivo de cadeia de custódia para auditoria "
     "e reprodutibilidade offline de artefatos HIRS Ultra. Registra exclusivamente hashes "
@@ -2272,6 +2308,14 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
                 canonical_sha256 = ver["recomputed_bundle_sha256"]
                 valid = bool(ver["bundle_valid"])
                 errors = _collect_bundle_errors(ver)
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == COMPLIANCE_ATTESTATION_SCHEMA:
+                ver = verify_compliance_attestation(raw_json)
+                artifact_kind = "compliance_attestation"
+                detected_schema = ver["attestation_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_attestation_sha256"]
+                valid = bool(ver["attestation_valid"])
+                errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
                 is_archival = bool(ver.get("is_archival_manifest"))
@@ -2709,6 +2753,386 @@ def _format_human_custody_verification(result: dict[str, Any], source_label: str
     return "\n".join(lines)
 
 
+def _is_lower_sha256_hex(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(ch in "0123456789abcdef" for ch in value)
+    )
+
+
+def compute_compliance_attestation_sha256(attestation: dict[str, Any]) -> str:
+    """Computa attestation_sha256 canônico (RFC 8785 sorted keys UTF-8), idêntico ao servidor Rust."""
+    payload = {
+        "schema": attestation["schema"],
+        "version": attestation["version"],
+        "generated_at": attestation["generated_at"],
+        "scope_notice": attestation["scope_notice"],
+        "abstention_statement": attestation["abstention_statement"],
+        "source_digests": attestation["source_digests"],
+        "summary": attestation["summary"],
+        "invariants": attestation["invariants"],
+        "private_fields_excluded": attestation["private_fields_excluded"],
+    }
+    return sha256_hex(canonical_sorted_json_bytes(payload))
+
+
+def verify_compliance_attestation(raw: Any) -> dict[str, Any]:
+    """Verifica offline um atestado descritivo de conformidade científica (HIAT)."""
+    obj = _require_dict(raw, "attestation")
+    schema = _require_str(obj.get("schema"), "schema")
+    if schema != COMPLIANCE_ATTESTATION_SCHEMA:
+        raise SnapshotValidationError(
+            f"Esquema de atestado inválido: '{schema}' (esperado '{COMPLIANCE_ATTESTATION_SCHEMA}')."
+        )
+    version = _require_str(obj.get("version"), "version")
+    generated_at = _require_str(obj.get("generated_at"), "generated_at")
+    scope_notice = _require_str(obj.get("scope_notice"), "scope_notice")
+    abstention_statement = _require_str(
+        obj.get("abstention_statement"), "abstention_statement"
+    )
+    source_digests = _require_dict(obj.get("source_digests"), "source_digests")
+    summary = _require_dict(obj.get("summary"), "summary")
+    invariants_raw = obj.get("invariants")
+    if not isinstance(invariants_raw, list):
+        raise SnapshotValidationError("Campo 'invariants' deve ser uma lista.")
+    private_fields_raw = obj.get("private_fields_excluded")
+    if not isinstance(private_fields_raw, list) or not all(
+        isinstance(f, str) for f in private_fields_raw
+    ):
+        raise SnapshotValidationError(
+            "Campo 'private_fields_excluded' deve ser uma lista de strings."
+        )
+    integrity = _require_dict(obj.get("integrity"), "integrity")
+    hash_algorithm = _require_str(
+        integrity.get("hash_algorithm"), "integrity.hash_algorithm"
+    )
+    canonicalization = _require_str(
+        integrity.get("canonicalization"), "integrity.canonicalization"
+    )
+    declared_sha = _require_str(
+        integrity.get("attestation_sha256"), "integrity.attestation_sha256"
+    )
+
+    errors: list[str] = []
+    if version != COMPLIANCE_ATTESTATION_VERSION:
+        errors.append(
+            f"Versão de atestado inesperada: '{version}' (esperado '{COMPLIANCE_ATTESTATION_VERSION}')."
+        )
+    if hash_algorithm != "sha256":
+        errors.append(f"Algoritmo de hash inválido: '{hash_algorithm}'.")
+    if canonicalization != "rfc8785_sorted_keys_utf8":
+        errors.append(f"Canonicalização inválida: '{canonicalization}'.")
+    if not scope_notice.strip():
+        errors.append("Campo 'scope_notice' vazio.")
+    if not abstention_statement.strip():
+        errors.append("Campo 'abstention_statement' vazio.")
+
+    source_digests_valid = True
+    for key in COMPLIANCE_ATTESTATION_SOURCE_DIGEST_KEYS:
+        val = source_digests.get(key)
+        if not _is_lower_sha256_hex(val):
+            source_digests_valid = False
+            errors.append(f"Digest de origem inválido ou ausente: 'source_digests.{key}'.")
+
+    private_fields_excluded_valid = all(
+        field in private_fields_raw for field in COMPLIANCE_ATTESTATION_PRIVATE_FIELDS
+    )
+    if not private_fields_excluded_valid:
+        errors.append(
+            "Lista 'private_fields_excluded' deve declarar 'personal_entries.narrative' e 'personal_profile.alias'."
+        )
+
+    parsed_invariants: list[dict[str, Any]] = []
+    seen_ids: list[str] = []
+    for idx, item in enumerate(invariants_raw):
+        inv = _require_dict(item, f"invariants[{idx}]")
+        inv_id = _require_str(inv.get("invariant_id"), f"invariants[{idx}].invariant_id")
+        title_pt = _require_str(inv.get("title_pt"), f"invariants[{idx}].title_pt")
+        status = _require_str(inv.get("status"), f"invariants[{idx}].status")
+        required = inv.get("required")
+        if not isinstance(required, bool):
+            raise SnapshotValidationError(
+                f"Campo 'invariants[{idx}].required' deve ser booleano."
+            )
+        evidence_summary_pt = _require_str(
+            inv.get("evidence_summary_pt"), f"invariants[{idx}].evidence_summary_pt"
+        )
+        observed_counts = _require_dict(
+            inv.get("observed_counts"), f"invariants[{idx}].observed_counts"
+        )
+        for ck, cv in observed_counts.items():
+            if not isinstance(ck, str) or isinstance(cv, bool) or not isinstance(cv, int) or cv < 0:
+                raise SnapshotValidationError(
+                    f"Contagem inválida em 'invariants[{idx}].observed_counts.{ck}'."
+                )
+        if status not in COMPLIANCE_ATTESTATION_VALID_STATUSES:
+            errors.append(
+                f"Estado inválido '{status}' no invariante '{inv_id}'."
+            )
+        seen_ids.append(inv_id)
+        parsed_invariants.append(
+            {
+                "invariant_id": inv_id,
+                "title_pt": title_pt,
+                "status": status,
+                "required": required,
+                "evidence_summary_pt": evidence_summary_pt,
+                "observed_counts": observed_counts,
+            }
+        )
+
+    all_required_invariant_ids_present = (
+        len(seen_ids) == len(COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS)
+        and len(set(seen_ids)) == len(COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS)
+        and all(req_id in seen_ids for req_id in COMPLIANCE_ATTESTATION_REQUIRED_INVARIANT_IDS)
+    )
+    if not all_required_invariant_ids_present:
+        errors.append(
+            "Conjunto de 7 invariant_ids obrigatórios incompleto ou duplicado."
+        )
+
+    declared_total = _require_non_neg_int(
+        summary.get("total_invariants"), "summary.total_invariants"
+    )
+    declared_met = _require_non_neg_int(summary.get("met_count"), "summary.met_count")
+    declared_pending = _require_non_neg_int(
+        summary.get("pending_count"), "summary.pending_count"
+    )
+    declared_obs = _require_non_neg_int(
+        summary.get("descriptive_observation_count"),
+        "summary.descriptive_observation_count",
+    )
+    declared_all_req = summary.get("all_required_invariants_met")
+    if not isinstance(declared_all_req, bool):
+        raise SnapshotValidationError(
+            "Campo 'summary.all_required_invariants_met' deve ser booleano."
+        )
+
+    expected_total = len(parsed_invariants)
+    expected_met = sum(1 for i in parsed_invariants if i["status"] == "atendido")
+    expected_pending = sum(1 for i in parsed_invariants if i["status"] == "pendente")
+    expected_obs = sum(
+        1 for i in parsed_invariants if i["status"] == "observacao_descritiva"
+    )
+    expected_all_req = all(
+        i["status"] == "atendido" for i in parsed_invariants if i["required"]
+    )
+
+    summary_consistent = (
+        declared_total == expected_total
+        and declared_met == expected_met
+        and declared_pending == expected_pending
+        and declared_obs == expected_obs
+        and declared_all_req == expected_all_req
+    )
+    if not summary_consistent:
+        errors.append(
+            f"Resumo inconsistente: declarado(total={declared_total}, atendido={declared_met}, "
+            f"pendente={declared_pending}, obs={declared_obs}, all_req={declared_all_req}) vs "
+            f"observado(total={expected_total}, atendido={expected_met}, pendente={expected_pending}, "
+            f"obs={expected_obs}, all_req={expected_all_req})."
+        )
+
+    recomputed_sha = compute_compliance_attestation_sha256(obj)
+    attestation_sha256_matches = recomputed_sha == declared_sha
+    if not attestation_sha256_matches:
+        errors.append(
+            f"Divergência de attestation_sha256: declarado={declared_sha} vs recalculado={recomputed_sha}."
+        )
+
+    attestation_valid = (
+        attestation_sha256_matches
+        and summary_consistent
+        and all_required_invariant_ids_present
+        and private_fields_excluded_valid
+        and source_digests_valid
+        and len(errors) == 0
+    )
+
+    return {
+        "schema": COMPLIANCE_ATTESTATION_VERIFICATION_SCHEMA,
+        "attestation_schema": schema,
+        "attestation_version": version,
+        "generated_at": generated_at,
+        "attestation_valid": attestation_valid,
+        "attestation_sha256_matches": attestation_sha256_matches,
+        "declared_attestation_sha256": declared_sha,
+        "recomputed_attestation_sha256": recomputed_sha,
+        "summary_consistent": summary_consistent,
+        "all_required_invariant_ids_present": all_required_invariant_ids_present,
+        "private_fields_excluded_valid": private_fields_excluded_valid,
+        "source_digests_valid": source_digests_valid,
+        "summary": {
+            "total_invariants": expected_total,
+            "met_count": expected_met,
+            "pending_count": expected_pending,
+            "descriptive_observation_count": expected_obs,
+            "all_required_invariants_met": expected_all_req,
+        },
+        "source_digests": {
+            key: source_digests.get(key) for key in COMPLIANCE_ATTESTATION_SOURCE_DIGEST_KEYS
+        },
+        "invariants": parsed_invariants,
+        "private_fields_excluded": list(private_fields_raw),
+        "errors": errors,
+        "abstention_statement": COMPLIANCE_ATTESTATION_ABSTENTION_TEXT,
+    }
+
+
+def render_attestation_svg(invariants: list[dict[str, Any]]) -> str:
+    """Gera barra SVG descritiva inline dos 7 invariantes (sem escore, sem percentual, zero script)."""
+    width = 700
+    height = 76
+    count = max(len(invariants), 1)
+    pad = 12
+    gap = 6
+    cell_w = (width - 2 * pad - gap * (count - 1)) / count
+    color_map = {
+        "atendido": "#166534",
+        "observacao_descritiva": "#1d4ed8",
+        "pendente": "#991b1b",
+    }
+    short_map = {
+        "atendido": "ATEND.",
+        "observacao_descritiva": "OBS.",
+        "pendente": "PEND.",
+    }
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" '
+        f'role="img" aria-label="Barra descritiva de estado dos 7 invariantes de conformidade científica" '
+        f'style="width:100%;max-width:700px;height:auto;display:block;border:1px solid #d1d5db;border-radius:6px;background:#f8fafc;">'
+    ]
+    for idx, inv in enumerate(invariants):
+        x = pad + idx * (cell_w + gap)
+        status = str(inv.get("status", "pendente"))
+        fill = color_map.get(status, "#6b7280")
+        short_lbl = short_map.get(status, "?")
+        inv_id = html.escape(str(inv.get("invariant_id", f"inv_{idx + 1}")))
+        cx = x + cell_w / 2
+        parts.append(
+            f'<rect x="{x:.1f}" y="14" width="{cell_w:.1f}" height="32" rx="4" fill="{fill}" />'
+        )
+        parts.append(
+            f'<text x="{cx:.1f}" y="34" text-anchor="middle" fill="#ffffff" '
+            f'font-family="sans-serif" font-size="11" font-weight="bold">#{idx + 1} {html.escape(short_lbl)}</text>'
+        )
+        parts.append(
+            f'<text x="{cx:.1f}" y="62" text-anchor="middle" fill="#334155" '
+            f'font-family="monospace" font-size="9">{inv_id[:12]}</text>'
+        )
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def render_attestation_html_report(result: dict[str, Any], source_label: str) -> str:
+    """Gera relatório HTML imprimível autocontido (zero <script>, zero links externos) para --verify-attestation."""
+    valid = bool(result["attestation_valid"])
+    status_class = "ok" if valid else "bad"
+    status_label = (
+        "ATESTADO ÍNTEGRO (SHA-256 canônico verificado)"
+        if valid
+        else "FALHA DE INTEGRIDADE OU INCONSISTÊNCIA"
+    )
+    summary = result["summary"]
+    svg_bar = render_attestation_svg(result["invariants"])
+
+    rows_html = []
+    for inv in result["invariants"]:
+        counts_str = ", ".join(
+            f"{k}={v}" for k, v in sorted(inv["observed_counts"].items())
+        )
+        tipo = "Obrigatório" if inv["required"] else "Observação empírica"
+        rows_html.append(
+            "<tr>"
+            f"<td><strong>{html.escape(inv['title_pt'])}</strong><br /><code>{html.escape(inv['invariant_id'])}</code></td>"
+            f"<td>{html.escape(tipo)}</td>"
+            f"<td><code>{html.escape(inv['status'])}</code></td>"
+            f"<td>{html.escape(inv['evidence_summary_pt'])}</td>"
+            f"<td><code>{html.escape(counts_str)}</code></td>"
+            "</tr>"
+        )
+
+    errors_html = ""
+    if result["errors"]:
+        items = "".join(f"<li>{html.escape(err)}</li>" for err in result["errors"])
+        errors_html = f'<section class="box bad"><h2>Divergências detectadas</h2><ul>{items}</ul></section>'
+
+    digests = result["source_digests"]
+    digest_rows = "".join(
+        f"<tr><td><code>{html.escape(k)}</code></td><td><code>{html.escape(str(digests.get(k) or ''))}</code></td></tr>"
+        for k in COMPLIANCE_ATTESTATION_SOURCE_DIGEST_KEYS
+    )
+
+    lines = [
+        "<!DOCTYPE html>",
+        '<html lang="pt-BR">',
+        "<head>",
+        '<meta charset="utf-8" />',
+        '<meta name="viewport" content="width=device-width, initial-scale=1" />',
+        "<title>HIRS Ultra — Verificação do Atestado de Conformidade Científica (HIAT)</title>",
+        "<style>",
+        "body{font-family:system-ui,-apple-system,sans-serif;color:#111827;margin:24px;line-height:1.45;}",
+        "h1,h2{margin:0 0 10px;} .box{border:1px solid #d1d5db;border-radius:8px;padding:12px 14px;margin:14px 0;}",
+        ".ok{border-color:#166534;background:#f0fdf4;} .bad{border-color:#991b1b;background:#fef2f2;}",
+        ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0;}",
+        ".kpi{border:1px solid #e5e7eb;border-radius:6px;padding:8px 10px;background:#ffffff;}",
+        "code{font-family:ui-monospace,monospace;font-size:12px;word-break:break-all;}",
+        "table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;}",
+        "th,td{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:top;}",
+        "th{background:#f3f4f6;}",
+        "@media print{body{margin:10mm;} .box,table{page-break-inside:avoid;}}",
+        "</style>",
+        "</head>",
+        "<body>",
+        "<h1>HIRS Ultra — Atestado Descritivo de Conformidade Científica (HIAT)</h1>",
+        f'<div class="box {status_class}"><strong>Estado da verificação offline:</strong> {html.escape(status_label)}<br />'
+        f"<strong>Origem:</strong> <code>{html.escape(source_label)}</code> · "
+        f"<strong>Gerado em:</strong> <code>{html.escape(result['generated_at'])}</code></div>",
+        f'<div class="box"><strong>Abstenção científica:</strong> {html.escape(result["abstention_statement"])}</div>',
+        '<div class="grid">'
+        f'<div class="kpi"><div>Invariantes totais</div><strong>{summary["total_invariants"]}</strong></div>'
+        f'<div class="kpi"><div>Atendidos</div><strong>{summary["met_count"]}</strong></div>'
+        f'<div class="kpi"><div>Pendentes</div><strong>{summary["pending_count"]}</strong></div>'
+        f'<div class="kpi"><div>Observações descritivas</div><strong>{summary["descriptive_observation_count"]}</strong></div>'
+        f'<div class="kpi"><div>Todos obrigatórios atendidos</div><strong>{"Sim" if summary["all_required_invariants_met"] else "Não"}</strong></div>'
+        "</div>",
+        f"<section><h2>Barra descritiva dos 7 invariantes</h2>{svg_bar}</section>",
+        errors_html,
+        "<section><h2>Checklist descritivo dos 7 invariantes</h2>"
+        "<table><thead><tr><th>Invariante</th><th>Tipo</th><th>Estado</th><th>Evidência factual</th><th>Contagens</th></tr></thead>"
+        f"<tbody>{''.join(rows_html)}</tbody></table></section>",
+        "<section><h2>Integridade criptográfica (SHA-256 canônico)</h2>"
+        "<table><thead><tr><th>Digest</th><th>Valor SHA-256</th></tr></thead><tbody>"
+        f"<tr><td><code>attestation_sha256 (declarado)</code></td><td><code>{html.escape(result['declared_attestation_sha256'])}</code></td></tr>"
+        f"<tr><td><code>attestation_sha256 (recalculado)</code></td><td><code>{html.escape(result['recomputed_attestation_sha256'])}</code></td></tr>"
+        f"{digest_rows}"
+        "</tbody></table></section>",
+        "</body>",
+        "</html>",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _format_human_attestation(result: dict[str, Any], source_label: str) -> str:
+    status = "VÁLIDO" if result["attestation_valid"] else "INVÁLIDO"
+    s = result["summary"]
+    lines = [
+        f"Atestado de Conformidade Científica (HIAT): {status}",
+        f"  Arquivo: {source_label}",
+        f"  Esquema: {result['attestation_schema']} (v{result['attestation_version']})",
+        f"  Gerado em: {result['generated_at']}",
+        f"  Invariantes: {s['met_count']} atendido(s), {s['pending_count']} pendente(s), {s['descriptive_observation_count']} observação(ões) descritiva(s) (total={s['total_invariants']})",
+        f"  attestation_sha256 declarado:   {result['declared_attestation_sha256']}",
+        f"  attestation_sha256 recalculado: {result['recomputed_attestation_sha256']}",
+    ]
+    if result["errors"]:
+        lines.append("  Erros:")
+        for err in result["errors"]:
+            lines.append(f"    - {err}")
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -2783,6 +3207,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica offline um livro-razão de cadeia de custódia (hirs-ultra.analysis.custody-ledger/v1).",
     )
     parser.add_argument(
+        "--verify-attestation",
+        type=Path,
+        default=None,
+        metavar="ATTESTATION_JSON",
+        help="Verifica offline um atestado descritivo de conformidade científica (hirs-ultra.analysis.compliance-attestation/v1).",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite resultado estruturado em JSON.",
@@ -2805,6 +3236,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.verify_zip,
                 args.batch_audit,
                 args.verify_ledger,
+                args.verify_attestation,
             )
             if flag is not None
         )
@@ -2812,8 +3244,29 @@ def main(argv: list[str] | None = None) -> int:
             special_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
         ):
             raise SnapshotValidationError(
-                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit e --verify-ledger são mutuamente exclusivos entre si e com outros modos."
+                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --verify-ledger e --verify-attestation são mutuamente exclusivos entre si e com outros modos."
             )
+
+        if args.verify_attestation is not None:
+            raw_att = _load_json_file(args.verify_attestation)
+            result = verify_compliance_attestation(raw_att)
+            ok = bool(result["attestation_valid"])
+            if args.html_report is not None:
+                html_content = render_attestation_html_report(
+                    result, str(args.verify_attestation)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML do atestado em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_attestation(result, str(args.verify_attestation)))
+            return 0 if ok else 1
 
         if args.batch_audit is not None:
             ledger = audit_custody_batch(args.batch_audit)
