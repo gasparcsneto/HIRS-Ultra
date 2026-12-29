@@ -1494,5 +1494,238 @@ class TestHIAGCustodyLedger(unittest.TestCase):
             self.assertTrue(ver_ledger["ledger_valid"])
 
 
+class TestHIARBundleAttestationIntegration(unittest.TestCase):
+    """Testes da fase HIAR: atestado HIAT embutido no pacote HIAB e no ZIP portátil (retrocompatível)."""
+
+    def _legacy_bundle(self) -> dict:
+        return VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()
+
+    def _attestation_for(self, bundle: dict) -> dict:
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+        comps = {c["component_key"]: c["sha256"] for c in bundle["manifest"]["component_digests"]}
+        att["generated_at"] = bundle["generated_at"]
+        att["source_digests"] = {
+            "master_sha256": bundle["consolidated_dossier"]["master_sha256"],
+            "manifest_sha256": bundle["manifest"]["manifest_sha256"],
+            "governance_sha256": comps["hicg_governance"],
+            "structural_integrity_sha256": comps["hisi_structural_integrity"],
+            "atlas_coverage_sha256": comps["hiac_atlas_coverage"],
+        }
+        att["integrity"]["attestation_sha256"] = verifier.compute_compliance_attestation_sha256(att)
+        return att
+
+    def _bundle_with_attestation(self) -> dict:
+        bundle = self._legacy_bundle()
+        bundle["schema_registry"].append(
+            {
+                "schema_id": verifier.COMPLIANCE_ATTESTATION_SCHEMA,
+                "category": "attestation",
+                "canonical_hash_field": "integrity.attestation_sha256",
+                "pii_policy": "zero_pii_descriptive_only",
+                "description_pt": "Atestado descritivo de conformidade científica (HIAT) embutido.",
+            }
+        )
+        bundle["integrity_cross_check"]["schema_registry_count"] = len(bundle["schema_registry"])
+        bundle["compliance_attestation"] = self._attestation_for(bundle)
+        bundle["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(bundle)
+        return bundle
+
+    @staticmethod
+    def _run(args: list[str]) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(CLI_SCRIPT), *args], capture_output=True, text=True, check=False
+        )
+
+    def test_bundle_with_attestation_canonical_parity_and_legacy_backward_compatibility(self) -> None:
+        import hashlib
+
+        bundle = self._bundle_with_attestation()
+        # Paridade canônica: payload de 9 campos (inclui compliance_attestation), chaves ordenadas, UTF-8 compacto.
+        payload = {
+            k: bundle[k]
+            for k in (
+                "schema",
+                "generated_at",
+                "scope_notice",
+                "abstention_statement",
+                "manifest",
+                "consolidated_dossier",
+                "schema_registry",
+                "integrity_cross_check",
+                "compliance_attestation",
+            )
+        }
+        independent = hashlib.sha256(
+            json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        ).hexdigest()
+        self.assertEqual(bundle["integrity"]["bundle_sha256"], independent)
+        legacy_payload = {k: v for k, v in payload.items() if k != "compliance_attestation"}
+        self.assertNotEqual(
+            independent,
+            hashlib.sha256(
+                json.dumps(legacy_payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+            ).hexdigest(),
+        )
+
+        res = verifier.verify_reproducibility_bundle(bundle)
+        self.assertTrue(res["bundle_valid"])
+        self.assertTrue(res["compliance_attestation_present"])
+        check = res["compliance_attestation_verification"]
+        self.assertTrue(check["compliance_attestation_valid"])
+        self.assertTrue(check["source_digests_cross_match"])
+        self.assertEqual(len(check["source_digest_checks"]), 5)
+        self.assertEqual(check["total_invariants"], 7)
+
+        legacy = self._legacy_bundle()
+        legacy_res = verifier.verify_reproducibility_bundle(legacy)
+        self.assertTrue(legacy_res["bundle_valid"])
+        self.assertFalse(legacy_res["compliance_attestation_present"])
+        self.assertIsNone(legacy_res["compliance_attestation_verification"]["compliance_attestation_valid"])
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            bp = tmp / "bundle.json"
+            bp.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+            html_path = tmp / "bundle.html"
+            proc = self._run(["--verify-bundle", str(bp), "--json", "--html-report", str(html_path)])
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            out = json.loads(proc.stdout)
+            self.assertTrue(out["compliance_attestation_present"])
+            self.assertTrue(out["compliance_attestation_verification"]["compliance_attestation_valid"])
+            html_text = html_path.read_text(encoding="utf-8")
+            self.assertIn("Atestado HIAT embutido", html_text)
+            self.assertNotIn("<script", html_text.lower())
+
+            lp = tmp / "legacy.json"
+            lp.write_text(json.dumps(legacy, ensure_ascii=False), encoding="utf-8")
+            proc_l = self._run(["--verify-bundle", str(lp), "--json"])
+            self.assertEqual(proc_l.returncode, 0, msg=proc_l.stderr)
+            self.assertFalse(json.loads(proc_l.stdout)["compliance_attestation_present"])
+
+    def test_tampered_embedded_attestation_and_mismatched_source_digests_are_detected(self) -> None:
+        bundle = self._bundle_with_attestation()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+
+            # 1) Adultera invariante do atestado sem recalcular attestation_sha256 (recalcula bundle_sha256).
+            t1 = copy.deepcopy(bundle)
+            t1["compliance_attestation"]["invariants"][0]["evidence_summary_pt"] += " (alterado)"
+            t1["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(t1)
+            p1 = tmp / "t1.json"
+            p1.write_text(json.dumps(t1), encoding="utf-8")
+            r1 = self._run(["--verify-bundle", str(p1), "--json"])
+            self.assertEqual(r1.returncode, 1)
+            o1 = json.loads(r1.stdout)
+            self.assertFalse(o1["bundle_valid"])
+            self.assertFalse(o1["compliance_attestation_verification"]["attestation_sha256_matches"])
+
+            # 2) Digest de origem divergente, com attestation_sha256 e bundle_sha256 recalculados.
+            t2 = copy.deepcopy(bundle)
+            t2["compliance_attestation"]["source_digests"]["governance_sha256"] = "d" * 64
+            t2["compliance_attestation"]["integrity"]["attestation_sha256"] = (
+                verifier.compute_compliance_attestation_sha256(t2["compliance_attestation"])
+            )
+            t2["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(t2)
+            res2 = verifier.verify_reproducibility_bundle(t2)
+            self.assertTrue(res2["bundle_sha256_valid"])
+            self.assertTrue(res2["compliance_attestation_verification"]["attestation_sha256_matches"])
+            self.assertFalse(res2["compliance_attestation_verification"]["source_digests_cross_match"])
+            self.assertFalse(res2["bundle_valid"])
+
+            # 3) Atestado embutido alterado sem recalcular bundle_sha256.
+            t3 = copy.deepcopy(bundle)
+            t3["compliance_attestation"]["summary"]["met_count"] = 0
+            self.assertFalse(verifier.verify_reproducibility_bundle(t3)["bundle_sha256_valid"])
+
+            # 4) Atestado embutido estruturalmente inválido.
+            t4 = copy.deepcopy(bundle)
+            t4["compliance_attestation"] = {"schema": "x"}
+            t4["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(t4)
+            res4 = verifier.verify_reproducibility_bundle(t4)
+            self.assertFalse(res4["bundle_valid"])
+            self.assertFalse(res4["compliance_attestation_verification"]["compliance_attestation_valid"])
+
+    def test_zip_exports_compliance_attestation_and_verifies_cross_consistency(self) -> None:
+        import zipfile
+
+        bundle = self._bundle_with_attestation()
+        legacy = self._legacy_bundle()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            bp = tmp / "bundle.json"
+            bp.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+            zp = tmp / "bundle.zip"
+            pe = self._run(["--export-zip", str(bp), str(zp), "--json"])
+            self.assertEqual(pe.returncode, 0, msg=pe.stderr)
+            self.assertIn("compliance_attestation.json", json.loads(pe.stdout)["files"])
+            with zipfile.ZipFile(zp, "r") as zf:
+                names = zf.namelist()
+                self.assertIn("compliance_attestation.json", names)
+                self.assertEqual(names, sorted(names))
+                sums = zf.read("SHA256SUMS.txt").decode("utf-8")
+                self.assertIn("  compliance_attestation.json", sums)
+                member = json.loads(zf.read("compliance_attestation.json").decode("utf-8"))
+                self.assertEqual(member, bundle["compliance_attestation"])
+
+            pv = self._run(["--verify-zip", str(zp), "--json"])
+            self.assertEqual(pv.returncode, 0, msg=pv.stderr)
+            ov = json.loads(pv.stdout)
+            self.assertTrue(ov["archive_valid"])
+            self.assertTrue(ov["zip_verification"]["attestation_member_consistent"])
+            self.assertTrue(ov["compliance_attestation_present"])
+
+            # ZIP legado sem compliance_attestation.json continua válido.
+            lp = tmp / "legacy.json"
+            lp.write_text(json.dumps(legacy, ensure_ascii=False), encoding="utf-8")
+            lz = tmp / "legacy.zip"
+            self.assertEqual(self._run(["--export-zip", str(lp), str(lz)]).returncode, 0)
+            with zipfile.ZipFile(lz, "r") as zf:
+                self.assertNotIn("compliance_attestation.json", zf.namelist())
+            pl = self._run(["--verify-zip", str(lz), "--json"])
+            self.assertEqual(pl.returncode, 0, msg=pl.stderr)
+            ol = json.loads(pl.stdout)
+            self.assertTrue(ol["archive_valid"])
+            self.assertFalse(ol["compliance_attestation_present"])
+
+            # Adultera compliance_attestation.json dentro do ZIP.
+            tz = tmp / "tampered.zip"
+            with zipfile.ZipFile(zp, "r") as zin, zipfile.ZipFile(tz, "w", zipfile.ZIP_DEFLATED) as zout:
+                for item in zin.infolist():
+                    data = zin.read(item.filename)
+                    if item.filename == "compliance_attestation.json":
+                        obj = json.loads(data.decode("utf-8"))
+                        obj["summary"]["met_count"] = 0
+                        data = (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                    zout.writestr(item, data)
+            pt = self._run(["--verify-zip", str(tz), "--json"])
+            self.assertEqual(pt.returncode, 1)
+            ot = json.loads(pt.stdout)
+            self.assertFalse(ot["archive_valid"])
+            self.assertFalse(ot["zip_verification"]["attestation_member_consistent"])
+
+            # Remove compliance_attestation.json de um ZIP cujo bundle embute o atestado.
+            mz = tmp / "missing.zip"
+            with zipfile.ZipFile(zp, "r") as zin, zipfile.ZipFile(mz, "w", zipfile.ZIP_DEFLATED) as zout:
+                for item in zin.infolist():
+                    if item.filename != "compliance_attestation.json":
+                        zout.writestr(item, zin.read(item.filename))
+            pm = self._run(["--verify-zip", str(mz), "--json"])
+            self.assertEqual(pm.returncode, 1)
+            self.assertFalse(json.loads(pm.stdout)["zip_verification"]["attestation_member_consistent"])
+
+            # --batch-audit: metadados do atestado embutido, ledger ainda verificável.
+            pb = self._run(["--batch-audit", str(bp), str(zp), str(lp), str(lz), "--json"])
+            self.assertEqual(pb.returncode, 0, msg=pb.stderr)
+            ledger = json.loads(pb.stdout)
+            meta = ledger["compliance_attestation_metadata"]
+            self.assertEqual(len(meta), 4)
+            by_label = {m["artifact_label"]: m for m in meta}
+            self.assertTrue(by_label["bundle.json"]["compliance_attestation_present"])
+            self.assertTrue(by_label["bundle.zip"]["compliance_attestation_valid"])
+            self.assertTrue(by_label["bundle.zip"]["zip_attestation_member_consistent"])
+            self.assertFalse(by_label["legacy.json"]["compliance_attestation_present"])
+            self.assertTrue(verifier.verify_custody_ledger(ledger)["ledger_valid"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2448,3 +2448,37 @@ dd { margin: 0; overflow-wrap: anywhere; }
     grid-template-columns: 1fr;
   }
 }
+
+/* HIAR — Atestado HIAT embutido no pacote de reprodutibilidade HIAB (320px-safe) */
+.repro-bundle-embedded-attestation {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  margin: 0.9rem 0;
+}
+
+.repro-bundle-embedded-attestation code,
+.repro-bundle-embedded-attestation td,
+.repro-bundle-embedded-attestation th,
+.repro-bundle-embedded-attestation strong,
+[data-testid="repro-webcrypto-attestation"] {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.repro-bundle-embedded-attestation .table-scroll {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.repro-bundle-embedded-attestation button {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

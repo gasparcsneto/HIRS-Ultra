@@ -1670,7 +1670,11 @@ def canonical_sorted_json_bytes(payload: Any) -> bytes:
 
 
 def compute_reproducibility_bundle_sha256(bundle: dict[str, Any]) -> str:
-    """Recalcula integrity.bundle_sha256 de um pacote HIAB via JSON canônico com chaves ordenadas."""
+    """Recalcula integrity.bundle_sha256 de um pacote HIAB via JSON canônico com chaves ordenadas.
+
+    HIAR: quando o pacote embute 'compliance_attestation' (HIAT), esse campo integra o payload canônico.
+    Pacotes legados (PR #59/#60) sem o campo mantêm exatamente o payload anterior de 8 campos.
+    """
     payload = {
         "schema": bundle["schema"],
         "generated_at": bundle["generated_at"],
@@ -1681,7 +1685,137 @@ def compute_reproducibility_bundle_sha256(bundle: dict[str, Any]) -> str:
         "schema_registry": bundle["schema_registry"],
         "integrity_cross_check": bundle["integrity_cross_check"],
     }
+    if "compliance_attestation" in bundle:
+        payload["compliance_attestation"] = bundle["compliance_attestation"]
     return sha256_hex(canonical_sorted_json_bytes(payload))
+
+
+HIAR_BUNDLE_SOURCE_DIGEST_MAP = (
+    ("master_sha256", "consolidated_dossier.master_sha256"),
+    ("manifest_sha256", "manifest.manifest_sha256"),
+    ("governance_sha256", "hicg_governance"),
+    ("structural_integrity_sha256", "hisi_structural_integrity"),
+    ("atlas_coverage_sha256", "hiac_atlas_coverage"),
+)
+
+
+def _bundle_reference_source_digests(bundle: dict[str, Any]) -> dict[str, Any]:
+    """Extrai do próprio pacote HIAB os 5 digests de origem esperados pelo atestado HIAT embutido."""
+    dossier = bundle.get("consolidated_dossier")
+    manifest = bundle.get("manifest")
+    refs: dict[str, Any] = {
+        "master_sha256": dossier.get("master_sha256") if isinstance(dossier, dict) else None,
+        "manifest_sha256": manifest.get("manifest_sha256") if isinstance(manifest, dict) else None,
+    }
+    components: dict[str, Any] = {}
+    if isinstance(manifest, dict) and isinstance(manifest.get("component_digests"), list):
+        for cd in manifest["component_digests"]:
+            if isinstance(cd, dict) and isinstance(cd.get("component_key"), str):
+                components[cd["component_key"]] = cd.get("sha256")
+    domain_sources: dict[str, Any] = {}
+    if isinstance(dossier, dict) and isinstance(dossier.get("domains"), list):
+        for dom in dossier["domains"]:
+            if isinstance(dom, dict) and isinstance(dom.get("domain_key"), str):
+                domain_sources[dom["domain_key"]] = dom.get("source_audit_sha256")
+    for digest_key, component_key, domain_key in (
+        ("governance_sha256", "hicg_governance", "governanca-consentimento"),
+        ("structural_integrity_sha256", "hisi_structural_integrity", "integridade-estrutural"),
+        ("atlas_coverage_sha256", "hiac_atlas_coverage", "cobertura-atlas-dominios"),
+    ):
+        value = components.get(component_key)
+        if value is None:
+            value = domain_sources.get(domain_key)
+        refs[digest_key] = value
+    return refs
+
+
+def verify_bundle_compliance_attestation(bundle: dict[str, Any]) -> dict[str, Any]:
+    """HIAR: verifica o atestado HIAT embutido em um pacote HIAB e a consistência cruzada dos 5 digests de origem.
+
+    Retrocompatível: pacotes sem 'compliance_attestation' retornam compliance_attestation_present=False e
+    compliance_attestation_valid=None, sem reprovar o pacote.
+    """
+    if "compliance_attestation" not in bundle or bundle.get("compliance_attestation") is None:
+        return {
+            "compliance_attestation_present": False,
+            "compliance_attestation_valid": None,
+            "attestation_sha256_matches": None,
+            "declared_attestation_sha256": None,
+            "recomputed_attestation_sha256": None,
+            "source_digests_cross_match": None,
+            "source_digest_checks": [],
+            "total_invariants": None,
+            "met_count": None,
+            "pending_count": None,
+            "descriptive_observation_count": None,
+            "errors": [],
+        }
+
+    embedded = bundle.get("compliance_attestation")
+    errors: list[str] = []
+    try:
+        att_ver = verify_compliance_attestation(embedded)
+    except SnapshotValidationError as exc:
+        return {
+            "compliance_attestation_present": True,
+            "compliance_attestation_valid": False,
+            "attestation_sha256_matches": False,
+            "declared_attestation_sha256": None,
+            "recomputed_attestation_sha256": None,
+            "source_digests_cross_match": False,
+            "source_digest_checks": [],
+            "total_invariants": None,
+            "met_count": None,
+            "pending_count": None,
+            "descriptive_observation_count": None,
+            "errors": [f"compliance_attestation embutido estruturalmente inválido: {exc}"],
+        }
+
+    errors.extend(att_ver["errors"])
+    embedded_digests = embedded.get("source_digests") if isinstance(embedded, dict) else None
+    if not isinstance(embedded_digests, dict):
+        embedded_digests = {}
+    refs = _bundle_reference_source_digests(bundle)
+    checks: list[dict[str, Any]] = []
+    for digest_key, reference_label in HIAR_BUNDLE_SOURCE_DIGEST_MAP:
+        attested = embedded_digests.get(digest_key)
+        reference = refs.get(digest_key)
+        match = (
+            _is_lower_sha256_hex(attested)
+            and _is_lower_sha256_hex(reference)
+            and attested == reference
+        )
+        checks.append(
+            {
+                "digest_key": digest_key,
+                "bundle_reference": reference_label,
+                "attested_sha256": attested,
+                "bundle_sha256": reference,
+                "match": match,
+            }
+        )
+        if not match:
+            errors.append(
+                f"Digest de origem divergente: compliance_attestation.source_digests.{digest_key} "
+                f"não corresponde a {reference_label} do pacote."
+            )
+    cross_match = all(c["match"] for c in checks) and len(checks) == 5
+    valid = bool(att_ver["attestation_valid"]) and cross_match
+    summary = att_ver["summary"]
+    return {
+        "compliance_attestation_present": True,
+        "compliance_attestation_valid": valid,
+        "attestation_sha256_matches": bool(att_ver["attestation_sha256_matches"]),
+        "declared_attestation_sha256": att_ver["declared_attestation_sha256"],
+        "recomputed_attestation_sha256": att_ver["recomputed_attestation_sha256"],
+        "source_digests_cross_match": cross_match,
+        "source_digest_checks": checks,
+        "total_invariants": summary["total_invariants"],
+        "met_count": summary["met_count"],
+        "pending_count": summary["pending_count"],
+        "descriptive_observation_count": summary["descriptive_observation_count"],
+        "errors": errors,
+    }
 
 
 def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
@@ -1799,6 +1933,12 @@ def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
         and counts_match
     )
 
+    attestation_check = verify_bundle_compliance_attestation(bundle)
+    attestation_ok = (
+        not attestation_check["compliance_attestation_present"]
+        or attestation_check["compliance_attestation_valid"] is True
+    )
+
     bundle_valid = (
         bundle_sha256_valid
         and manifest_sha256_valid
@@ -1808,6 +1948,7 @@ def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
         and cross_check_valid
         and schema_registry_valid
         and privacy_guards_intact
+        and attestation_ok
     )
 
     return {
@@ -1840,6 +1981,8 @@ def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
         "domains": dossier_ver["domains"],
         "schema_registry": schema_registry,
         "abstention_statement": abstention_statement,
+        "compliance_attestation_present": attestation_check["compliance_attestation_present"],
+        "compliance_attestation_verification": attestation_check,
     }
 
 
@@ -1859,6 +2002,28 @@ def render_bundle_html_report(result: dict[str, Any], source_label: str) -> str:
         ("Catálogo de esquemas analíticos", result["schema_registry_valid"], f"{result['schema_registry_count']} esquemas"),
         ("Exclusão de campos privados (zero PII)", result["privacy_guards_intact"], ", ".join(result["private_fields_excluded"])),
     ]
+    att_check = result.get("compliance_attestation_verification")
+    if isinstance(att_check, dict):
+        if att_check.get("compliance_attestation_present"):
+            checks_rows.append(
+                (
+                    "Atestado HIAT embutido (attestation_sha256 + 5 digests de origem cruzados)",
+                    bool(att_check.get("compliance_attestation_valid")),
+                    f"{att_check.get('recomputed_attestation_sha256') or '—'} | invariantes: "
+                    f"{att_check.get('total_invariants')} (atendidos: {att_check.get('met_count')}, "
+                    f"pendentes: {att_check.get('pending_count')}, observações descritivas: "
+                    f"{att_check.get('descriptive_observation_count')}) | cruzamento de digests: "
+                    f"{'OK' if att_check.get('source_digests_cross_match') else 'FALHA'}",
+                )
+            )
+        else:
+            checks_rows.append(
+                (
+                    "Atestado HIAT embutido",
+                    True,
+                    "ausente (pacote legado PR #59/#60 — compatibilidade retroativa, não reprova)",
+                )
+            )
     checks_html = "".join(
         f"<tr><td>{esc(label)}</td><td>{'OK' if ok else 'FALHA'}</td><td><code>{esc(detail)}</code></td></tr>"
         for label, ok, detail in checks_rows
@@ -1896,7 +2061,12 @@ def render_bundle_html_report(result: dict[str, Any], source_label: str) -> str:
             f"<tr><th>SHA256SUMS.txt válido</th><td>{'OK' if zip_info['sha256sums_valid'] else 'FALHA'}</td></tr>"
             f"<tr><th>manifest.json consistente com bundle.json</th><td>{'OK' if zip_info['manifest_member_matches_bundle'] else 'FALHA'}</td></tr>"
             f"<tr><th>consolidated_dossier.json consistente com bundle.json</th><td>{'OK' if zip_info['dossier_member_matches_bundle'] else 'FALHA'}</td></tr>"
-            "</tbody></table>"
+            + (
+                f"<tr><th>compliance_attestation.json (HIAT) consistente com bundle.json</th><td>{'OK' if zip_info.get('attestation_member_consistent') else 'FALHA'}</td></tr>"
+                if "attestation_member_consistent" in zip_info
+                else ""
+            )
+            + "</tbody></table>"
             "<table><thead><tr><th>Arquivo no ZIP</th><th>Status</th><th>SHA-256 recalculado</th></tr></thead>"
             f"<tbody>{member_rows}</tbody></table>"
             "</section>"
@@ -1964,6 +2134,16 @@ def _format_human_bundle(result: dict[str, Any], source_label: str) -> str:
         f"Verificação cruzada: {'OK' if result['cross_check_valid'] else 'FALHA'} ({result['domain_count']} domínios, {result['table_count']} tabelas, {result['schema_registry_count']} esquemas)",
         f"Privacidade (zero PII): {'OK' if result['privacy_guards_intact'] else 'FALHA'}",
     ]
+    att_check = result.get("compliance_attestation_verification")
+    if isinstance(att_check, dict):
+        if att_check.get("compliance_attestation_present"):
+            lines.append(
+                f"Atestado HIAT embutido: {'OK' if att_check.get('compliance_attestation_valid') else 'FALHA'} "
+                f"(attestation_sha256={att_check.get('recomputed_attestation_sha256')}, "
+                f"digests de origem cruzados={'OK' if att_check.get('source_digests_cross_match') else 'FALHA'})"
+            )
+        else:
+            lines.append("Atestado HIAT embutido: ausente (pacote legado — compatível)")
     if isinstance(zip_info, dict):
         lines.append(
             f"Arquivo ZIP: {'OK' if zip_info['zip_valid'] else 'FALHA'} "
@@ -2015,6 +2195,11 @@ def export_reproducibility_zip(bundle_path: Path, out_zip: Path) -> tuple[bool, 
         "manifest.json": manifest_bytes,
         "verification_report.html": report_bytes,
     }
+    embedded_attestation = raw.get("compliance_attestation") if isinstance(raw, dict) else None
+    if isinstance(embedded_attestation, dict):
+        content_members["compliance_attestation.json"] = (
+            json.dumps(embedded_attestation, ensure_ascii=False, indent=2) + "\n"
+        ).encode("utf-8")
     sha_lines = [
         f"{sha256_hex(content_members[name])}  {name}"
         for name in sorted(content_members.keys())
@@ -2038,6 +2223,12 @@ def export_reproducibility_zip(bundle_path: Path, out_zip: Path) -> tuple[bool, 
         "manifest_sha256": verification["recomputed_manifest_sha256"],
         "dossier_sha256": verification["recomputed_dossier_sha256"],
         "files": sorted(all_members.keys()),
+        "compliance_attestation_present": bool(
+            verification.get("compliance_attestation_present")
+        ),
+        "compliance_attestation_verification": verification.get(
+            "compliance_attestation_verification"
+        ),
     }
 
 
@@ -2129,11 +2320,49 @@ def verify_reproducibility_zip(zip_path: Path) -> dict[str, Any]:
             except (UnicodeDecodeError, json.JSONDecodeError):
                 dossier_member_matches_bundle = False
 
+        # HIAR: compliance_attestation.json — obrigatório quando bundle.json embute o atestado HIAT;
+        # ZIPs legados (sem atestado embutido e sem o membro) permanecem válidos.
+        bundle_has_attestation = (
+            isinstance(bundle_raw, dict)
+            and isinstance(bundle_raw.get("compliance_attestation"), dict)
+        )
+        attestation_member_present = "compliance_attestation.json" in names
+        attestation_member_matches_bundle = False
+        attestation_member_sha256_valid = False
+        attestation_member_listed_in_sums = False
+        if attestation_member_present:
+            try:
+                attestation_member = json.loads(
+                    zf.read("compliance_attestation.json").decode("utf-8")
+                )
+                attestation_member_matches_bundle = bundle_has_attestation and (
+                    canonical_sorted_json_bytes(attestation_member)
+                    == canonical_sorted_json_bytes(bundle_raw["compliance_attestation"])
+                )
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                attestation_member_matches_bundle = False
+            attestation_member_listed_in_sums = any(
+                m["filename"] == "compliance_attestation.json" for m in member_checks
+            )
+            attestation_member_sha256_valid = attestation_member_listed_in_sums and all(
+                m["valid"] for m in member_checks if m["filename"] == "compliance_attestation.json"
+            )
+        if bundle_has_attestation or attestation_member_present:
+            attestation_member_consistent = (
+                bundle_has_attestation
+                and attestation_member_present
+                and attestation_member_matches_bundle
+                and attestation_member_sha256_valid
+            )
+        else:
+            attestation_member_consistent = True
+
         zip_valid = (
             required_entries_present
             and sha256sums_valid
             and manifest_member_matches_bundle
             and dossier_member_matches_bundle
+            and attestation_member_consistent
         )
         archive_valid = bool(bundle_result["bundle_valid"]) and zip_valid
 
@@ -2146,6 +2375,10 @@ def verify_reproducibility_zip(zip_path: Path) -> dict[str, Any]:
             "sha256sums_valid": sha256sums_valid,
             "manifest_member_matches_bundle": manifest_member_matches_bundle,
             "dossier_member_matches_bundle": dossier_member_matches_bundle,
+            "attestation_member_present": attestation_member_present,
+            "attestation_member_matches_bundle": attestation_member_matches_bundle,
+            "attestation_member_listed_in_sums": attestation_member_listed_in_sums,
+            "attestation_member_consistent": attestation_member_consistent,
             "member_checks": member_checks,
         }
         return out
@@ -2266,6 +2499,12 @@ def _collect_bundle_errors(ver: dict[str, Any]) -> list[str]:
             errs.append("manifest.json diverge do bundle.json no ZIP")
         if not zip_info.get("dossier_member_matches_bundle", False):
             errs.append("consolidated_dossier.json diverge do bundle.json no ZIP")
+        if zip_info.get("attestation_member_consistent") is False:
+            errs.append("compliance_attestation.json ausente, não listado em SHA256SUMS.txt ou divergente do bundle.json no ZIP")
+    att_check = ver.get("compliance_attestation_verification")
+    if isinstance(att_check, dict) and att_check.get("compliance_attestation_present"):
+        if not att_check.get("compliance_attestation_valid"):
+            errs.append("compliance_attestation embutido inválido ou com digests de origem divergentes")
     return errs
 
 
@@ -2277,6 +2516,7 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
         )
 
     collected: list[dict[str, Any]] = []
+    attestation_metadata: list[dict[str, Any]] = []
     for input_index, path in enumerate(paths):
         try:
             raw_bytes = path.read_bytes()
@@ -2329,6 +2569,28 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
                 )
                 valid = bool(ver["self_integrity_valid"])
                 errors = _collect_snapshot_errors(ver)
+
+        if artifact_kind in ("reproducibility_bundle", "reproducibility_zip"):
+            att_check = ver.get("compliance_attestation_verification") or {}
+            zip_info = ver.get("zip_verification")
+            attestation_metadata.append(
+                {
+                    "artifact_label": artifact_label,
+                    "artifact_kind": artifact_kind,
+                    "compliance_attestation_present": bool(
+                        att_check.get("compliance_attestation_present")
+                    ),
+                    "compliance_attestation_valid": att_check.get("compliance_attestation_valid"),
+                    "attestation_sha256_matches": att_check.get("attestation_sha256_matches"),
+                    "recomputed_attestation_sha256": att_check.get("recomputed_attestation_sha256"),
+                    "source_digests_cross_match": att_check.get("source_digests_cross_match"),
+                    "zip_attestation_member_consistent": (
+                        zip_info.get("attestation_member_consistent")
+                        if isinstance(zip_info, dict)
+                        else None
+                    ),
+                }
+            )
 
         collected.append(
             {
@@ -2387,6 +2649,8 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
         "entries": entries,
     }
     ledger["ledger_sha256"] = compute_custody_ledger_sha256(ledger)
+    # HIAR: metadados descritivos fora do payload canônico (não alteram ledger_sha256 nem a verificação HIAG).
+    ledger["compliance_attestation_metadata"] = attestation_metadata
     return ledger
 
 
