@@ -6251,8 +6251,8 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const dossier2 = await res2.json()
 
   expect(dossier1.schema).toBe('hirs-ultra.evidence.consolidated-dossier/v1')
-  expect(dossier1.total_domains).toBe(13)
-  expect(dossier1.domains).toHaveLength(13)
+  expect(dossier1.total_domains).toBe(14)
+  expect(dossier1.domains).toHaveLength(14)
   expect(dossier1.table_counts).toHaveLength(12)
   expect(dossier1.master_sha256).toHaveLength(64)
   expect(dossier1.master_sha256).toBe(dossier2.master_sha256)
@@ -6298,9 +6298,56 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   expect(hiacDomain.source_audit_sha256).toBe(atlasCov.atlas_coverage_sha256)
   expect(hiacDomain.record_count).toBe(atlasCov.summary.total_atlas_nodes)
   expect(atlasCov.summary.consolidated_domains_total).toBe(12)
+  // HIAT integrada como 14º domínio, com projeção descritiva não circular dos 7 invariantes (nunca attestation_sha256)
+  const hiatDomain = dossier1.domains.find((domain: { phase_code: string }) => domain.phase_code === 'HIAT')
+  expect(hiatDomain).toBeTruthy()
+  expect(hiatDomain.domain_key).toBe('conformidade-cientifica')
+  expect(hiatDomain.section_anchor).toBe('conformidade-cientifica')
+  expect(hiatDomain.tables).toHaveLength(12)
+  const attestationRes = await page.request.get('/api/personal/evidence/compliance-attestation')
+  expect(attestationRes.status()).toBe(200)
+  const attestation = await attestationRes.json()
+  expect(attestation.source_digests.master_sha256).toBe(dossier1.master_sha256)
+  expect(hiatDomain.record_count).toBe(attestation.summary.total_invariants)
+  expect(hiatDomain.record_count).toBe(7)
+  expect(hiatDomain.evidence_link_count).toBe(attestation.summary.met_count)
+  expect(hiatDomain.revoked_or_inactive_count).toBe(attestation.summary.pending_count)
+  expect(hiatDomain.source_audit_sha256).toHaveLength(64)
+  expect(hiatDomain.source_audit_sha256).not.toBe(attestation.integrity.attestation_sha256)
+  const hiatProjection = {
+    schema: 'hirs-ultra.evidence.compliance-attestation-domain-projection/v1',
+    summary: {
+      total_invariants: attestation.summary.total_invariants,
+      met_count: attestation.summary.met_count,
+      pending_count: attestation.summary.pending_count,
+      descriptive_observation_count: attestation.summary.descriptive_observation_count,
+      all_required_invariants_met: attestation.summary.all_required_invariants_met,
+    },
+    invariants: attestation.invariants.map((item: { invariant_id: string; status: string; required: boolean; observed_counts: Record<string, number> }) => ({
+      invariant_id: item.invariant_id,
+      status: item.status,
+      required: item.required,
+      observed_counts: item.observed_counts,
+    })),
+  }
+  const sortKeysDeep = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(sortKeysDeep)
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(Object.keys(value as Record<string, unknown>).sort().map((key) => [key, sortKeysDeep((value as Record<string, unknown>)[key])]))
+    }
+    return value
+  }
+  const projectionDigest = await page.evaluate(async (text: string) => {
+    const bytes = new TextEncoder().encode(text)
+    const hash = await crypto.subtle.digest('SHA-256', bytes)
+    return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('')
+  }, JSON.stringify(sortKeysDeep(hiatProjection)))
+  expect(hiatDomain.source_audit_sha256).toBe(projectionDigest)
+  const completenessInvariant = attestation.invariants.find((item: { invariant_id: string }) => item.invariant_id === 'multidomain_cryptographic_completeness')
+  expect(completenessInvariant.observed_counts.domains_total).toBe(14)
 
   for (const domain of dossier1.domains) {
-    if (domain.phase_code !== 'HICG' && domain.phase_code !== 'HISI' && domain.phase_code !== 'HIAC') {
+    if (domain.phase_code !== 'HICG' && domain.phase_code !== 'HISI' && domain.phase_code !== 'HIAC' && domain.phase_code !== 'HIAT') {
       expect(domain.source_audit_sha256).toBeNull()
     }
   }
@@ -6331,7 +6378,8 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HICG')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HISI')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HIAC')
-  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(13)
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('HIAT')
+  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(14)
   const hicgBar = chart.getByRole('button', { name: /^Ir para HICG — / })
   await expect(hicgBar).toHaveCount(1)
   await hicgBar.click()
@@ -6350,6 +6398,12 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(page.locator('#cobertura-atlas-dominios')).toBeVisible()
   await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
   await expect(section).toBeVisible()
+  const hiatBar = chart.getByRole('button', { name: /^Ir para HIAT — / })
+  await expect(hiatBar).toHaveCount(1)
+  await hiatBar.click()
+  await expect(page.locator('#conformidade-cientifica')).toBeVisible()
+  await page.goto('/?hicp=1#analise?secao=dossie-consolidado')
+  await expect(section).toBeVisible()
   await section.getByRole('button', { name: 'Abrir seção Governança de consentimento, versões de termos e trilha de revogações', exact: true }).click()
   await expect(page.locator('#governanca-consentimento')).toBeVisible()
 
@@ -6360,37 +6414,41 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const linksFilter = section.getByLabel('Vínculos no dossiê consolidado', { exact: true })
   const searchInput = section.getByLabel('Buscar no dossiê consolidado', { exact: true })
   const resetBtn = section.getByRole('button', { name: 'Restaurar recorte do dossiê consolidado', exact: true })
-  const sliceSummary = section.getByText(/Exibindo \d+ de 13 domínios/)
-  await expect(sliceSummary).toContainText('Exibindo 13 de 13 domínios')
+  const sliceSummary = section.getByText(/Exibindo \d+ de 14 domínios/)
+  await expect(sliceSummary).toContainText('Exibindo 14 de 14 domínios')
   await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
 
   const populated = dossier1.domains.filter((domain: { has_records: boolean }) => domain.has_records).length
   const empty = dossier1.domains.filter((domain: { has_records: boolean }) => !domain.has_records).length
   await statusFilter.selectOption('povoados')
-  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 13 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${populated} de 14 domínios`)
   await statusFilter.selectOption('vazios')
-  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 13 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${empty} de 14 domínios`)
   await statusFilter.selectOption('todos')
 
   const withLinks = dossier1.domains.filter((domain: { evidence_link_count: number }) => domain.evidence_link_count > 0).length
   await linksFilter.selectOption('com_vinculos')
-  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 13 domínios`)
+  await expect(sliceSummary).toContainText(`Exibindo ${withLinks} de 14 domínios`)
   await linksFilter.selectOption('todos')
 
   await searchInput.fill('HIPN')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 14 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HIPN')
   await searchInput.fill('HICG')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 14 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('governanca-consentimento')
   await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
   await searchInput.fill('HISI')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 14 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('integridade-estrutural')
   await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
   await searchInput.fill('HIAC')
-  await expect(sliceSummary).toContainText('Exibindo 1 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 14 domínios')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('cobertura-atlas-dominios')
+  await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
+  await searchInput.fill('HIAT')
+  await expect(sliceSummary).toContainText('Exibindo 1 de 14 domínios')
+  await expect(section.locator('.consolidated-dossier-table')).toContainText('conformidade-cientifica')
   await expect(chart.locator('.consolidated-dossier-bar-row')).toHaveCount(1)
   await searchInput.fill('consent_events')
   await expect(section.locator('.consolidated-dossier-table')).toContainText('HICG')
@@ -6399,10 +6457,10 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(sliceSummary).not.toContainText('Exibindo 0 de 12 tabelas')
 
   await searchInput.fill(narrativeSentinel)
-  await expect(sliceSummary).toContainText('Exibindo 0 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 14 domínios')
   await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
   await searchInput.fill(aliasSentinel)
-  await expect(sliceSummary).toContainText('Exibindo 0 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 0 de 14 domínios')
   await expect(sliceSummary).toContainText('Exibindo 0 de 12 tabelas')
 
   await statusFilter.selectOption('povoados')
@@ -6412,7 +6470,7 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   await expect(statusFilter).toHaveValue('todos')
   await expect(linksFilter).toHaveValue('todos')
   await expect(searchInput).toHaveValue('')
-  await expect(sliceSummary).toContainText('Exibindo 13 de 13 domínios')
+  await expect(sliceSummary).toContainText('Exibindo 14 de 14 domínios')
   await expect(sliceSummary).toContainText('Exibindo 12 de 12 tabelas')
 
   // Atalho contextual em #painel -> #analise?secao=dossie-consolidado
@@ -6437,11 +6495,12 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   const exportedJson = JSON.parse(jsonText)
   expect(exportedJson.schema).toBe('hirs-ultra.analysis.consolidated-dossier/v1')
   expect(exportedJson.provenance.master_sha256).toBe(dossier1.master_sha256)
-  expect(exportedJson.domains).toHaveLength(13)
+  expect(exportedJson.domains).toHaveLength(14)
   expect(exportedJson.table_counts).toHaveLength(12)
   expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HICG' && domain.source_audit_sha256 === governance.governance_sha256)).toBe(true)
   expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HISI' && domain.source_audit_sha256 === structural.structural_integrity_sha256)).toBe(true)
   expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HIAC' && domain.source_audit_sha256 === atlasCov.atlas_coverage_sha256)).toBe(true)
+  expect(exportedJson.domains.some((domain: { phase_code: string; source_audit_sha256: string | null }) => domain.phase_code === 'HIAT' && domain.source_audit_sha256 === hiatDomain.source_audit_sha256)).toBe(true)
   expect(jsonText).not.toContain(aliasSentinel)
   expect(jsonText).not.toContain(narrativeSentinel)
 
@@ -6459,6 +6518,7 @@ test('HICP: dossiê consolidado de auditoria descritiva, integridade SHA-256 e e
   expect(csvText).toContain('# personal_profile_alias_exposed: false')
   expect(csvText).toContain('"governanca-consentimento","HICG"')
   expect(csvText).toContain('"cobertura-atlas-dominios","HIAC"')
+  expect(csvText).toContain('"conformidade-cientifica","HIAT"')
   expect(csvText).toContain('consent_events;personal_profile')
   expect(csvText).not.toContain(aliasSentinel)
   expect(csvText).not.toContain(narrativeSentinel)
@@ -6749,7 +6809,7 @@ test('HIVC: verificação criptográfica SHA-256 e comparação estrutural de sn
   await expect(resultBox).toBeVisible()
   await expect(resultBox).toContainText('Válido (SHA-256)')
   await expect(resultBox).toContainText('Idêntico ao banco atual')
-  await expect(resultBox).toContainText('0 de 13')
+  await expect(resultBox).toContainText('0 de 14')
   await expect(resultBox).toContainText('0 de 12')
   await expect(resultBox).toContainText('abstenção explícita de inferência conjunta')
   await expect(resultBox).not.toContainText(aliasSentinel)
@@ -7121,7 +7181,7 @@ test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE
     accepted: true,
   })).status()).toBe(204)
 
-  // 3) Valida API HIAE (13 domínios, 12 tabelas, 4 component digests, manifest_sha256 determinístico, zero PII)
+  // 3) Valida API HIAE (14 domínios, 12 tabelas, 4 component digests, manifest_sha256 determinístico, zero PII)
   const res1 = await page.request.get('/api/personal/evidence/archival-dossier-manifest')
   expect(res1.status()).toBe(200)
   const m1 = await res1.json()
@@ -7130,7 +7190,7 @@ test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE
   const m2 = await res2.json()
 
   expect(m1.schema).toBe('hirs-ultra.evidence.archival-dossier-manifest/v1')
-  expect(m1.total_domains).toBe(13)
+  expect(m1.total_domains).toBe(14)
   expect(m1.total_tables).toBe(12)
   expect(m1.component_digests).toHaveLength(4)
   expect(m1.manifest_sha256).toHaveLength(64)
@@ -7145,7 +7205,7 @@ test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE
   await page.goto('/?hiae=1#analise?secao=pacote-arquivavel')
   const section = page.locator('#pacote-arquivavel')
   await expect(section).toBeVisible()
-  await expect(section.getByTestId('archival-kpi-domains')).toHaveText('13')
+  await expect(section.getByTestId('archival-kpi-domains')).toHaveText('14')
   await expect(section.getByTestId('archival-kpi-tables')).toHaveText('12')
   await expect(section.getByTestId('archival-kpi-components')).toHaveText('4')
   await expect(section.getByTestId('archival-manifest-sha256')).toHaveText(m1.manifest_sha256)
@@ -7165,7 +7225,7 @@ test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE
   const bundle = JSON.parse(jsonRaw)
   expect(bundle.schema).toBe('hirs-ultra.analysis.archival-dossier-bundle/v1')
   expect(bundle.manifest.manifest_sha256).toBe(m1.manifest_sha256)
-  expect(bundle.manifest.domains).toHaveLength(13)
+  expect(bundle.manifest.domains).toHaveLength(14)
   expect(jsonRaw).not.toContain(aliasSentinel)
   expect(jsonRaw).not.toContain(narrativeSentinel)
 
@@ -7558,7 +7618,7 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
   const liveBundle = await liveRes.json()
   expect(liveBundle.schema).toBe('hirs-ultra.analysis.reproducibility-bundle/v1')
   expect(liveBundle.integrity_cross_check.manifest_matches_dossier_sha256).toBe(true)
-  expect(liveBundle.integrity_cross_check.domain_count).toBe(13)
+  expect(liveBundle.integrity_cross_check.domain_count).toBe(14)
   expect(liveBundle.integrity_cross_check.table_count).toBe(12)
   expect(JSON.stringify(liveBundle)).not.toContain(aliasSentinel)
   expect(JSON.stringify(liveBundle)).not.toContain(narrativeSentinel)
@@ -7567,7 +7627,7 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
   await page.evaluate(() => { location.hash = '#analise?secao=pacote-reprodutibilidade' })
   const section = page.locator('#pacote-reprodutibilidade')
   await expect(section).toBeVisible()
-  await expect(section.getByTestId('repro-crosscheck-summary')).toContainText('13 domínios')
+  await expect(section.getByTestId('repro-crosscheck-summary')).toContainText('14 domínios')
   await expect(section.getByTestId('repro-crosscheck-summary')).toContainText('12 tabelas')
   await expect(section.getByTestId('repro-manifest-sha256')).toContainText(liveBundle.integrity.manifest_sha256)
   await expect(section.getByTestId('repro-dossier-sha256')).toContainText(liveBundle.integrity.dossier_sha256)

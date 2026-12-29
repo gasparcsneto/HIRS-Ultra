@@ -12,6 +12,7 @@ import {
   buildPrintableComplianceAttestationHtml,
   fetchComplianceAttestation,
   verifyComplianceAttestationOffline,
+  isSupportedConsolidatedDomainCount,
   type ComplianceAttestation,
   type LocalComplianceAttestationVerification,
   type CustodyLedger,
@@ -9761,7 +9762,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     </tr>
                     <tr>
                       <td>Domínios consolidados</td>
-                      <td>{reproBundle.integrity_cross_check.domain_count === 13 ? 'OK' : 'Atenção'}</td>
+                      <td>{isSupportedConsolidatedDomainCount(reproBundle.integrity_cross_check.domain_count) ? 'OK' : 'Atenção'}</td>
                       <td>{reproBundle.integrity_cross_check.domain_count} domínios</td>
                     </tr>
                     <tr>
@@ -9886,7 +9887,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               <div className="card repro-bundle-verifier">
                 <h3>Verificador Local de Pacote JSON (WebCrypto)</h3>
                 <p className="muted small">
-                  Recalcula <code>bundle_sha256</code>, <code>manifest_sha256</code>, <code>dossier_sha256</code> e os 13 hashes de domínio diretamente no navegador via <code>crypto.subtle.digest('SHA-256')</code>, sem enviar o arquivo ao servidor. Quando o pacote embute o atestado HIAT, confere também <code>attestation_sha256</code> e o cruzamento dos 5 digests de origem; pacotes legados sem o atestado continuam aceitos.
+                  Recalcula <code>bundle_sha256</code>, <code>manifest_sha256</code>, <code>dossier_sha256</code> e os hashes de domínio (14 domínios, ou 13 em pacotes legados) diretamente no navegador via <code>crypto.subtle.digest('SHA-256')</code>, sem enviar o arquivo ao servidor. Quando o pacote embute o atestado HIAT, confere também <code>attestation_sha256</code> e o cruzamento dos 5 digests de origem; pacotes legados sem o atestado continuam aceitos.
                 </p>
                 <div className="repro-bundle-filter-row">
                   <label>

@@ -3310,6 +3310,16 @@ export async function verifyBundleComplianceAttestation(
   }
 }
 
+/**
+ * Contagens de domínios aceitas na verificação cruzada do pacote HIAB: 14 (dossiê atual com o domínio
+ * HIAT integrado) e 13 (pacotes legados anteriores à integração da HIAT como 14º domínio).
+ */
+export const SUPPORTED_CONSOLIDATED_DOMAIN_COUNTS: readonly number[] = [13, 14]
+
+export function isSupportedConsolidatedDomainCount(count: number): boolean {
+  return SUPPORTED_CONSOLIDATED_DOMAIN_COUNTS.includes(count)
+}
+
 export async function verifyReproducibilityBundleOffline(
   raw: unknown,
   fileName: string,
@@ -3383,9 +3393,9 @@ export async function verifyReproducibilityBundleOffline(
     cross.manifest_matches_dossier_sha256 === true &&
     manifestVer.recomputed_master_sha256 === recomputedDossierSha &&
     domainsCrossMatch &&
-    cross.domain_count === 13 &&
-    dossierVer.domain_count === 13 &&
-    manifestVer.domain_count === 13 &&
+    isSupportedConsolidatedDomainCount(cross.domain_count) &&
+    cross.domain_count === dossierVer.domain_count &&
+    cross.domain_count === manifestVer.domain_count &&
     cross.table_count === 12 &&
     dossierVer.table_count === 12 &&
     manifestVer.table_count === 12
@@ -3417,7 +3427,7 @@ export async function verifyReproducibilityBundleOffline(
   if (!manifestShaValid || !manifestVer.self_integrity_valid) reasons.push('manifest_sha256 ou integridade do manifesto HIAE inválida.')
   if (!dossierShaValid || !dossierVer.self_integrity_valid) reasons.push('dossier_sha256 ou integridade do dossiê HICP inválida.')
   if (!allDomainHashesValid) reasons.push('Um ou mais hashes de domínio (domain_sha256) estão adulterados.')
-  if (!crossCheckValid) reasons.push('Verificação cruzada Manifesto ↔ Dossiê (13 domínios / 12 tabelas) falhou.')
+  if (!crossCheckValid) reasons.push(`Verificação cruzada Manifesto ↔ Dossiê (${cross.domain_count} domínios / 12 tabelas; aceitos 14 domínios ou 13 em pacotes legados) falhou.`)
   if (!schemaRegistryValid) reasons.push('Catálogo de esquemas analíticos inconsistente.')
   if (!privacyGuardsIntact) reasons.push('Salvaguardas de exclusão de campos privados (PII) violadas.')
   if (!attestationOk) reasons.push(...attestationCheck.reasons)
