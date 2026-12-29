@@ -8809,7 +8809,7 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
     assert_eq!(cross["manifest_matches_dossier_sha256"], true);
     assert_eq!(cross["domain_count"], 13);
     assert_eq!(cross["table_count"], 12);
-    assert_eq!(cross["schema_registry_count"], 18);
+    assert_eq!(cross["schema_registry_count"], 19);
     assert_eq!(
         cross["private_fields_excluded"],
         json!(["personal_entries.narrative", "personal_profile.alias"])
@@ -8818,12 +8818,85 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
     let registry = bundle["schema_registry"]
         .as_array()
         .expect("schema_registry");
-    assert_eq!(registry.len(), 18);
+    assert_eq!(registry.len(), 19);
     assert!(
         registry
             .iter()
             .any(|e| e["schema_id"] == "hirs-ultra.analysis.reproducibility-bundle/v1")
     );
+    assert!(registry.iter().any(|e| e["schema_id"]
+        == "hirs-ultra.analysis.compliance-attestation/v1"
+        && e["canonical_hash_field"] == "integrity.attestation_sha256"));
+
+    // HIAR: atestado HIAT embutido, com 7 invariantes e 5 digests de origem idênticos aos artefatos do pacote.
+    let embedded = &bundle["compliance_attestation"];
+    assert_eq!(
+        embedded["schema"],
+        "hirs-ultra.analysis.compliance-attestation/v1"
+    );
+    assert_eq!(embedded["generated_at"], bundle["generated_at"]);
+    assert_eq!(embedded["summary"]["total_invariants"], 7);
+    assert_eq!(
+        embedded["invariants"].as_array().expect("invariants").len(),
+        7
+    );
+    let source = &embedded["source_digests"];
+    assert_eq!(
+        source["master_sha256"],
+        bundle["consolidated_dossier"]["master_sha256"]
+    );
+    assert_eq!(
+        source["manifest_sha256"],
+        bundle["manifest"]["manifest_sha256"]
+    );
+    let component = |key: &str| -> Value {
+        bundle["manifest"]["component_digests"]
+            .as_array()
+            .expect("component_digests")
+            .iter()
+            .find(|c| c["component_key"] == key)
+            .expect("component")["sha256"]
+            .clone()
+    };
+    assert_eq!(source["governance_sha256"], component("hicg_governance"));
+    assert_eq!(
+        source["structural_integrity_sha256"],
+        component("hisi_structural_integrity")
+    );
+    assert_eq!(
+        source["atlas_coverage_sha256"],
+        component("hiac_atlas_coverage")
+    );
+    let embedded_canonical = json!({
+        "schema": embedded["schema"],
+        "version": embedded["version"],
+        "generated_at": embedded["generated_at"],
+        "scope_notice": embedded["scope_notice"],
+        "abstention_statement": embedded["abstention_statement"],
+        "source_digests": embedded["source_digests"],
+        "summary": embedded["summary"],
+        "invariants": embedded["invariants"],
+        "private_fields_excluded": embedded["private_fields_excluded"],
+    });
+    assert_eq!(
+        crate::storage::evidence::sha256_hex_for_test(
+            &serde_json::to_vec(&embedded_canonical).expect("embedded canonical")
+        ),
+        embedded["integrity"]["attestation_sha256"]
+            .as_str()
+            .expect("attestation_sha256")
+    );
+    // O atestado embutido coincide com o endpoint dedicado HIAT (mesmo estado vivo).
+    let (att_status, standalone) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/compliance-attestation",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(att_status, StatusCode::OK);
+    assert_eq!(standalone["source_digests"], embedded["source_digests"]);
+    assert_eq!(standalone["invariants"], embedded["invariants"]);
     assert!(
         registry
             .iter()
@@ -8848,7 +8921,8 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
         bundle["consolidated_dossier"]["master_sha256"]
     );
 
-    // Recomputa canonical SHA-256 sobre os 8 campos do payload (serde_json::Value ordena todas as chaves via BTreeMap).
+    // Recomputa canonical SHA-256 sobre os 9 campos do payload, incluindo o atestado HIAT embutido
+    // (serde_json::Value ordena todas as chaves via BTreeMap).
     let canonical_payload = json!({
         "schema": bundle["schema"],
         "generated_at": bundle["generated_at"],
@@ -8858,6 +8932,7 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
         "consolidated_dossier": bundle["consolidated_dossier"],
         "schema_registry": bundle["schema_registry"],
         "integrity_cross_check": bundle["integrity_cross_check"],
+        "compliance_attestation": bundle["compliance_attestation"],
     });
     let canonical_bytes = serde_json::to_vec(&canonical_payload).expect("canonical bytes");
     let recomputed = crate::storage::evidence::sha256_hex_for_test(&canonical_bytes);

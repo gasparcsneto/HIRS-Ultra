@@ -4780,6 +4780,19 @@ impl Store {
             Self::build_archival_dossier_manifest_from_dossier(consolidated_dossier.clone())?;
         let generated_at = consolidated_dossier.generated_at.clone();
 
+        // HIAR: atestado HIAT embutido, derivado do mesmo dossiê/manifesto e das auditorias HICG/HISI/HIAC vivas.
+        let governance = self.evidence_consent_governance_audit()?;
+        let structural = self.evidence_structural_integrity_audit()?;
+        let atlas_coverage = self.evidence_atlas_domain_coverage()?;
+        let compliance_attestation = Self::build_compliance_attestation_from_sources(
+            &consolidated_dossier,
+            &manifest,
+            &governance,
+            &structural,
+            &atlas_coverage,
+            generated_at.clone(),
+        )?;
+
         let schema = "hirs-ultra.analysis.reproducibility-bundle/v1";
         let scope_notice = "Pacote portátil de reprodutibilidade científica estritamente descritivo e local (zero PII). Reúne o manifesto arquivável (HIAE), o dossiê consolidado dos 13 domínios (HICP), o catálogo de esquemas analíticos e checksums SHA-256 canônicos para verificação independente offline.";
         let abstention_statement = "Abstenção explícita de inferência conjunta ou clínica: este pacote contém exclusivamente contagens descritivas, metadados de proveniência e somas de verificação estruturais (SHA-256). Nunca produz ou implica escore psicométrico, índice composto, estimativa de precisão ou confiabilidade, conversão normativa, tendência longitudinal, progressão/melhora/piora clínica, ranking ou diagnóstico.";
@@ -4911,6 +4924,13 @@ impl Store {
                 pii_policy: "zero_pii_descriptive_only",
                 description_pt: "Domínio HIAC — mapa descritivo de cobertura ontológica entre nós do Human Identity Atlas e os 12 domínios centrais.",
             },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.compliance-attestation/v1",
+                category: "attestation",
+                canonical_hash_field: Some("integrity.attestation_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Atestado descritivo de conformidade científica (HIAT) embutido no pacote HIAB, com 7 invariantes factuais e 5 digests de origem (HICP, HIAE, HICG, HISI, HIAC) verificáveis de forma cruzada.",
+            },
         ];
 
         let manifest_matches_dossier_sha256 = manifest.master_sha256
@@ -4939,6 +4959,7 @@ impl Store {
             consolidated_dossier: &consolidated_dossier,
             schema_registry: &schema_registry,
             integrity_cross_check: &integrity_cross_check,
+            compliance_attestation: &compliance_attestation,
         };
         let canonical_value =
             serde_json::to_value(&hash_payload).map_err(|_| StoreError::Database)?;
@@ -4963,6 +4984,7 @@ impl Store {
             consolidated_dossier,
             schema_registry,
             integrity_cross_check,
+            compliance_attestation,
             integrity,
         })
     }
@@ -4974,10 +4996,29 @@ impl Store {
         let governance = self.evidence_consent_governance_audit()?;
         let structural = self.evidence_structural_integrity_audit()?;
         let atlas_coverage = self.evidence_atlas_domain_coverage()?;
+        let generated_at = consolidated_dossier.generated_at.clone();
+        Self::build_compliance_attestation_from_sources(
+            &consolidated_dossier,
+            &manifest,
+            &governance,
+            &structural,
+            &atlas_coverage,
+            generated_at,
+        )
+    }
 
+    /// HIAR: constrói o atestado HIAT a partir de artefatos já materializados, permitindo que o
+    /// pacote HIAB embuta um atestado derivado exatamente do mesmo estado vivo (mesmos 5 digests de origem).
+    fn build_compliance_attestation_from_sources(
+        consolidated_dossier: &ConsolidatedDossier,
+        manifest: &ArchivalDossierManifest,
+        governance: &ConsentGovernanceAudit,
+        structural: &StructuralIntegrityAudit,
+        atlas_coverage: &AtlasDomainCoverage,
+        generated_at: String,
+    ) -> Result<ComplianceAttestation, StoreError> {
         let schema = "hirs-ultra.analysis.compliance-attestation/v1";
         let version = "1.0.0";
-        let generated_at = consolidated_dossier.generated_at.clone();
         let scope_notice = "Atestado descritivo e estrutural de conformidade científica (HIAT) gerado localmente a partir do banco SQLCipher sem exposição de PII. Verifica exclusivamente invariantes factuais de consentimento, privacidade, integridade referencial, completude criptográfica e reprodutibilidade offline — nunca atribui nota, percentual de conformidade ou aprovação clínica.";
         let abstention_statement = "Abstenção explícita de inferência conjunta ou clínica: este atestado registra somente contagens inteiras, checksums SHA-256 canônicos e estados factuais de verificação estrutural. Nunca produz ou implica escore psicométrico, percentual ou nota de conformidade, estimativa de confiabilidade, conversão normativa, tendência longitudinal, melhora ou piora clínica, ranking ou diagnóstico.";
 
@@ -7744,6 +7785,7 @@ struct ReproducibilityBundleHashPayload<'a> {
     consolidated_dossier: &'a ConsolidatedDossier,
     schema_registry: &'a [ReproducibilitySchemaEntry],
     integrity_cross_check: &'a ReproducibilityIntegrityCrossCheck,
+    compliance_attestation: &'a ComplianceAttestation,
 }
 
 #[derive(Serialize)]
@@ -7756,6 +7798,7 @@ pub struct ReproducibilityBundle {
     consolidated_dossier: ConsolidatedDossier,
     schema_registry: Vec<ReproducibilitySchemaEntry>,
     integrity_cross_check: ReproducibilityIntegrityCrossCheck,
+    compliance_attestation: ComplianceAttestation,
     integrity: ReproducibilityBundleIntegrity,
 }
 
