@@ -4585,7 +4585,11 @@ impl Store {
         })
     }
 
-    pub fn evidence_consolidated_dossier(&self) -> Result<ConsolidatedDossier, StoreError> {
+    /// Builds the 13-domain consolidated dossier (12 core domains HIAV..HISI + HIAC) without the HIAT
+    /// attestation domain, so the HIAT domain projection can be derived from non-HIAT sources only.
+    fn build_thirteen_domain_consolidated_dossier(
+        &self,
+    ) -> Result<ConsolidatedDossier, StoreError> {
         let profile = personal::profile(&self.conn)?
             .filter(|profile| profile.active)
             .ok_or(StoreError::ConsentRequired)?;
@@ -4659,6 +4663,152 @@ impl Store {
             master_sha256,
             abstention: "Consolidação estritamente descritiva de manifestos de domínio, contagens estruturais das 12 tabelas SQLCipher e resumos SHA-256 para fins exclusivos de auditoria e reprodutibilidade. Este dossiê mantém abstenção explícita de inferência conjunta entre métodos e nunca representa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade, ranking ou diagnóstico.",
         })
+    }
+
+    /// HICP 14th domain: consolidated descriptive dossier including the HIAT compliance attestation domain.
+    ///
+    /// Non-circular derivation: the HIAT attestation (`hirs-ultra.analysis.compliance-attestation/v1`)
+    /// records `source_digests.master_sha256` of this dossier, so the HIAT domain must never embed
+    /// `attestation_sha256` nor any digest that depends on the 14-domain `master_sha256`.
+    /// Instead, the domain is derived from the 13-domain dossier (12 core domains + HIAC) and carries
+    /// only the descriptive invariant statuses and observed counts of the 7 HIAT invariants, projected
+    /// onto the 14-domain view, sealed by `source_audit_sha256` = SHA-256 of that projection.
+    pub fn evidence_consolidated_dossier(&self) -> Result<ConsolidatedDossier, StoreError> {
+        let thirteen = self.build_thirteen_domain_consolidated_dossier()?;
+        let hiat_domain = self.build_hiat_consolidated_domain(&thirteen)?;
+        Self::append_hiat_domain_to_dossier(thirteen, hiat_domain)
+    }
+
+    fn build_hiat_consolidated_domain(
+        &self,
+        thirteen: &ConsolidatedDossier,
+    ) -> Result<ConsolidatedDomainManifest, StoreError> {
+        let manifest = Self::build_archival_dossier_manifest_from_dossier(thirteen.clone())?;
+        let governance = self.evidence_consent_governance_audit()?;
+        let structural = self.evidence_structural_integrity_audit()?;
+        let atlas_coverage = self.evidence_atlas_domain_coverage()?;
+        let source_attestation = Self::build_compliance_attestation_from_sources(
+            thirteen,
+            &manifest,
+            &governance,
+            &structural,
+            &atlas_coverage,
+            thirteen.generated_at.clone(),
+        )?;
+
+        let record_count = source_attestation.summary.total_invariants;
+        let hiat_has_records = record_count > 0;
+        // Project the completeness counts onto the 14-domain dossier that will contain this domain.
+        let projected_total = thirteen.domains.len() + 1;
+        let projected_populated = thirteen.populated_domains + usize::from(hiat_has_records);
+        let projected_empty = projected_total.saturating_sub(projected_populated);
+        let projection = Self::compliance_domain_projection(
+            &source_attestation,
+            Some((projected_total, projected_populated, projected_empty)),
+        );
+        let projection_value =
+            serde_json::to_value(&projection).map_err(|_| StoreError::Database)?;
+        let projection_bytes =
+            serde_json::to_vec(&projection_value).map_err(|_| StoreError::Database)?;
+        let projection_sha256 = sha256_hex(&projection_bytes);
+
+        let tables = thirteen
+            .table_counts
+            .iter()
+            .map(|t| t.table_name)
+            .collect::<Vec<&'static str>>();
+        Self::build_consolidated_domain(
+            "conformidade-cientifica",
+            "HIAT",
+            "Atestado descritivo de conformidade científica",
+            "conformidade-cientifica",
+            tables,
+            record_count,
+            source_attestation.summary.met_count,
+            source_attestation.summary.pending_count,
+            (None, None),
+            vec!["personal_entries.narrative", "personal_profile.alias"],
+            Some(projection_sha256),
+        )
+    }
+
+    /// Canonical, non-circular projection of the HIAT invariants: only `invariant_id`, `status`,
+    /// `required` and `observed_counts` (plus the descriptive summary). It excludes `generated_at`,
+    /// `source_digests` (which contain the dossier `master_sha256`) and `attestation_sha256`.
+    /// `completeness_override` rewrites the `multidomain_cryptographic_completeness` domain counts
+    /// (`domains_total`, `domains_populated`, `domains_empty`) to the projected 14-domain view.
+    fn compliance_domain_projection(
+        attestation: &ComplianceAttestation,
+        completeness_override: Option<(usize, usize, usize)>,
+    ) -> Value {
+        let mut invariants = Vec::with_capacity(attestation.invariants.len());
+        for item in &attestation.invariants {
+            let mut counts = item.observed_counts.clone();
+            if item.invariant_id == "multidomain_cryptographic_completeness"
+                && let Some((total, populated, empty)) = completeness_override
+            {
+                counts.insert("domains_total".to_string(), total);
+                counts.insert("domains_populated".to_string(), populated);
+                counts.insert("domains_empty".to_string(), empty);
+            }
+            invariants.push(serde_json::json!({
+                "invariant_id": item.invariant_id,
+                "status": item.status,
+                "required": item.required,
+                "observed_counts": counts,
+            }));
+        }
+        serde_json::json!({
+            "schema": "hirs-ultra.evidence.compliance-attestation-domain-projection/v1",
+            "summary": {
+                "total_invariants": attestation.summary.total_invariants,
+                "met_count": attestation.summary.met_count,
+                "pending_count": attestation.summary.pending_count,
+                "descriptive_observation_count": attestation.summary.descriptive_observation_count,
+                "all_required_invariants_met": attestation.summary.all_required_invariants_met,
+            },
+            "invariants": invariants,
+        })
+    }
+
+    fn append_hiat_domain_to_dossier(
+        mut dossier: ConsolidatedDossier,
+        hiat_domain: ConsolidatedDomainManifest,
+    ) -> Result<ConsolidatedDossier, StoreError> {
+        dossier.domains.push(hiat_domain);
+        dossier
+            .domains
+            .sort_by(|a, b| a.domain_key.cmp(b.domain_key));
+        dossier.total_domains = dossier.domains.len();
+        dossier.populated_domains = dossier.domains.iter().filter(|d| d.has_records).count();
+        dossier.empty_domains = dossier
+            .total_domains
+            .saturating_sub(dossier.populated_domains);
+        let domain_digests: Vec<ConsolidatedDomainDigestRef<'_>> = dossier
+            .domains
+            .iter()
+            .map(|d| ConsolidatedDomainDigestRef {
+                domain_key: d.domain_key,
+                domain_sha256: &d.domain_sha256,
+            })
+            .collect();
+        let table_count_refs: Vec<ConsolidatedTableCountRef<'_>> = dossier
+            .table_counts
+            .iter()
+            .map(|t| ConsolidatedTableCountRef {
+                table_name: t.table_name,
+                row_count: t.row_count,
+            })
+            .collect();
+        let master_payload = ConsolidatedMasterHashPayload {
+            schema: "hirs-ultra.evidence.consolidated-dossier/v1",
+            domains: &domain_digests,
+            table_counts: &table_count_refs,
+            integrity_hygiene: &dossier.integrity_hygiene,
+        };
+        let master_bytes = serde_json::to_vec(&master_payload).map_err(|_| StoreError::Database)?;
+        dossier.master_sha256 = sha256_hex(&master_bytes);
+        Ok(dossier)
     }
 
     pub fn evidence_archival_dossier_manifest(
@@ -4770,7 +4920,7 @@ impl Store {
             domains: dossier.domains,
             privacy_guarantees,
             manifest_sha256,
-            abstention: "Manifesto arquivável estritamente descritivo que certifica exclusivamente a integridade estrutural e criptográfica (SHA-256) do snapshot local dos 13 domínios e das 12 tabelas SQLCipher no momento da exportação. Mantém abstenção explícita de inferência conjunta e nunca implica escore psicométrico, validade, confiabilidade, ranking ou interpretação clínica.",
+            abstention: "Manifesto arquivável estritamente descritivo que certifica exclusivamente a integridade estrutural e criptográfica (SHA-256) do snapshot local dos 14 domínios e das 12 tabelas SQLCipher no momento da exportação. Mantém abstenção explícita de inferência conjunta e nunca implica escore psicométrico, validade, confiabilidade, ranking ou interpretação clínica.",
         })
     }
 
@@ -4794,7 +4944,7 @@ impl Store {
         )?;
 
         let schema = "hirs-ultra.analysis.reproducibility-bundle/v1";
-        let scope_notice = "Pacote portátil de reprodutibilidade científica estritamente descritivo e local (zero PII). Reúne o manifesto arquivável (HIAE), o dossiê consolidado dos 13 domínios (HICP), o catálogo de esquemas analíticos e checksums SHA-256 canônicos para verificação independente offline.";
+        let scope_notice = "Pacote portátil de reprodutibilidade científica estritamente descritivo e local (zero PII). Reúne o manifesto arquivável (HIAE), o dossiê consolidado dos 14 domínios (HICP), o catálogo de esquemas analíticos e checksums SHA-256 canônicos para verificação independente offline.";
         let abstention_statement = "Abstenção explícita de inferência conjunta ou clínica: este pacote contém exclusivamente contagens descritivas, metadados de proveniência e somas de verificação estruturais (SHA-256). Nunca produz ou implica escore psicométrico, índice composto, estimativa de precisão ou confiabilidade, conversão normativa, tendência longitudinal, progressão/melhora/piora clínica, ranking ou diagnóstico.";
 
         let schema_registry = vec![
@@ -4803,7 +4953,7 @@ impl Store {
                 category: "bundle",
                 canonical_hash_field: Some("integrity.bundle_sha256"),
                 pii_policy: "zero_pii_descriptive_only",
-                description_pt: "Pacote portátil de reprodutibilidade científica (HIAB) unificando manifesto arquivável, dossiê consolidado dos 13 domínios, catálogo de esquemas e verificação cruzada SHA-256.",
+                description_pt: "Pacote portátil de reprodutibilidade científica (HIAB) unificando manifesto arquivável, dossiê consolidado dos 14 domínios, catálogo de esquemas e verificação cruzada SHA-256.",
             },
             ReproducibilitySchemaEntry {
                 schema_id: "hirs-ultra.analysis.archival-dossier-manifest/v1",
@@ -4817,7 +4967,7 @@ impl Store {
                 category: "dossier",
                 canonical_hash_field: Some("master_sha256"),
                 pii_policy: "zero_pii_descriptive_only",
-                description_pt: "Dossiê consolidado dos 13 domínios analíticos (HICP) com hashes individuais por domínio, contagens de tabelas e higiene referencial.",
+                description_pt: "Dossiê consolidado dos 14 domínios analíticos (HICP) com hashes individuais por domínio, contagens de tabelas e higiene referencial.",
             },
             ReproducibilitySchemaEntry {
                 schema_id: "hirs-ultra.analysis.snapshot-diff-report/v1",
@@ -5142,7 +5292,8 @@ impl Store {
                 .iter()
                 .zip(consolidated_dossier.domains.iter())
                 .all(|(m, d)| m.domain_key == d.domain_key && m.domain_sha256 == d.domain_sha256);
-        let completeness_ok = consolidated_dossier.domains.len() == 13
+        // 13 domínios (artefatos legados) ou 14 domínios (com o domínio HIAT integrado).
+        let completeness_ok = matches!(consolidated_dossier.domains.len(), 13 | 14)
             && manifest.component_digests.len() == 4
             && manifest_matches_dossier;
         let mut completeness_counts = BTreeMap::new();
@@ -7122,6 +7273,40 @@ mod provenance_hash_tests {
             "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443"
         );
 
+        let hiat_projection_sha = "d".repeat(64);
+        let d5 = ConsolidatedDomainHashPayload {
+            domain_key: "conformidade-cientifica",
+            phase_code: "HIAT",
+            label: "Atestado descritivo de conformidade científica",
+            section_anchor: "conformidade-cientifica",
+            tables: &[
+                "consent_events",
+                "digital_sources",
+                "evidence_links",
+                "hmaa_drafts",
+                "hmaa_events",
+                "hmaa_plan",
+                "hmaa_sessions",
+                "personal_entries",
+                "personal_profile",
+                "professional_results",
+                "research_sessions",
+                "runs",
+            ],
+            record_count: 7,
+            evidence_link_count: 6,
+            revoked_or_inactive_count: 0,
+            earliest_recorded_at: None,
+            latest_recorded_at: None,
+            has_records: true,
+            redacted_fields: &["personal_entries.narrative", "personal_profile.alias"],
+            source_audit_sha256: Some(hiat_projection_sha.as_str()),
+        };
+        let h5 = sha256_hex(&serde_json::to_vec(&d5).expect("serialize d5"));
+        assert_eq!(
+            h5,
+            "297044ad7eafdd46ac37a135182e79880b6cb3fc6cafacc943c6be951fcbb108"
+        );
         let domain_refs = [
             ConsolidatedDomainDigestRef {
                 domain_key: "registros-pessoais",
@@ -7138,6 +7323,10 @@ mod provenance_hash_tests {
             ConsolidatedDomainDigestRef {
                 domain_key: "cobertura-atlas-dominios",
                 domain_sha256: h4.as_str(),
+            },
+            ConsolidatedDomainDigestRef {
+                domain_key: "conformidade-cientifica",
+                domain_sha256: h5.as_str(),
             },
         ];
         let table_refs = [
@@ -7167,13 +7356,13 @@ mod provenance_hash_tests {
         let hm = sha256_hex(&serde_json::to_vec(&master).expect("serialize master"));
         assert_eq!(
             hm,
-            "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125"
+            "bae66db77ba2171b6fc588dd16ee5f931e0dc127de97f6861472a45a160ea9bc"
         );
     }
 
     #[test]
     fn archival_dossier_manifest_canonical_hash_vector_matches_python_verifier() {
-        let master_sha = "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125";
+        let master_sha = "bae66db77ba2171b6fc588dd16ee5f931e0dc127de97f6861472a45a160ea9bc";
         let component_digests = vec![
             ArchivalComponentDigest {
                 component_key: "consolidated_dossier_master",
@@ -7223,6 +7412,10 @@ mod provenance_hash_tests {
                 domain_key: "cobertura-atlas-dominios",
                 domain_sha256: "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443",
             },
+            ConsolidatedDomainDigestRef {
+                domain_key: "conformidade-cientifica",
+                domain_sha256: "297044ad7eafdd46ac37a135182e79880b6cb3fc6cafacc943c6be951fcbb108",
+            },
         ];
         let privacy = ArchivalPrivacyGuarantees {
             personal_entries_narrative_read: false,
@@ -7232,8 +7425,8 @@ mod provenance_hash_tests {
         let payload = ArchivalManifestHashPayload {
             schema: "hirs-ultra.evidence.archival-dossier-manifest/v1",
             version: "1.0.0",
-            total_domains: 4,
-            populated_domains: 4,
+            total_domains: 5,
+            populated_domains: 5,
             empty_domains: 0,
             total_tables: 2,
             master_sha256: master_sha,
@@ -7246,7 +7439,84 @@ mod provenance_hash_tests {
             sha256_hex(&serde_json::to_vec(&payload).expect("serialize archival manifest"));
         assert_eq!(
             digest,
-            "0583238014fc1154b3224ea45b542b09a226a3cc71ccf982493ecb36468738e4"
+            "fa7c440577f807ce4a3b8cd231340a3ee78a348de242dd50730bf9c4792b5cbd"
+        );
+    }
+
+    #[test]
+    fn hiat_domain_projection_canonical_vector_matches_python_verifier_and_is_non_circular() {
+        let mut counts = std::collections::BTreeMap::new();
+        counts.insert("component_digests_count".to_string(), 4usize);
+        counts.insert("domains_total".to_string(), 13usize);
+        counts.insert("domains_populated".to_string(), 13usize);
+        counts.insert("domains_empty".to_string(), 0usize);
+        counts.insert("manifest_dossier_hash_match".to_string(), 1usize);
+        let attestation = super::ComplianceAttestation {
+            schema: "hirs-ultra.analysis.compliance-attestation/v1",
+            version: "1.0.0",
+            generated_at: "2026-12-28T00:00:00Z".to_string(),
+            scope_notice: "escopo",
+            abstention_statement: "abstenção",
+            source_digests: super::ComplianceAttestationSourceDigests {
+                master_sha256: "f".repeat(64),
+                manifest_sha256: "e".repeat(64),
+                governance_sha256: "a".repeat(64),
+                structural_integrity_sha256: "b".repeat(64),
+                atlas_coverage_sha256: "c".repeat(64),
+            },
+            summary: super::ComplianceAttestationSummary {
+                total_invariants: 7,
+                met_count: 6,
+                pending_count: 0,
+                descriptive_observation_count: 1,
+                all_required_invariants_met: true,
+            },
+            invariants: vec![super::ComplianceInvariantItem {
+                invariant_id: "multidomain_cryptographic_completeness",
+                title_pt: "Completude criptográfica multidomínio (HICP/HIAE)",
+                status: "atendido",
+                required: true,
+                evidence_summary_pt: "13 domínios.".to_string(),
+                observed_counts: counts,
+            }],
+            private_fields_excluded: vec!["personal_entries.narrative", "personal_profile.alias"],
+            integrity: super::ComplianceAttestationIntegrity {
+                hash_algorithm: "sha256",
+                canonicalization: "rfc8785_sorted_keys_utf8",
+                attestation_sha256: "d".repeat(64),
+            },
+        };
+        // Projeção da visão de 13 domínios reescrita para a visão de 14 domínios.
+        let projection =
+            super::Store::compliance_domain_projection(&attestation, Some((14, 14, 0)));
+        let value = serde_json::to_value(&projection).expect("to_value");
+        let bytes = serde_json::to_vec(&value).expect("to_vec");
+        assert_eq!(
+            sha256_hex(&bytes),
+            "4c51b92dce1ed236c83c4a6289016b0174f5019d866e6ef7dd7efc589f80e0ef"
+        );
+        let text = String::from_utf8(bytes).expect("utf8");
+        assert!(!text.contains(&"f".repeat(64)));
+        assert!(!text.contains("source_digests"));
+        assert!(!text.contains("generated_at"));
+        assert!(!text.contains("attestation_sha256"));
+
+        // A mesma projeção obtida de um atestado já na visão de 14 domínios (sem reescrita) é idêntica.
+        let mut live = attestation.clone();
+        live.invariants[0]
+            .observed_counts
+            .insert("domains_total".to_string(), 14);
+        live.invariants[0]
+            .observed_counts
+            .insert("domains_populated".to_string(), 14);
+        live.source_digests.master_sha256 = "1".repeat(64);
+        let live_projection = super::Store::compliance_domain_projection(&live, None);
+        let live_bytes =
+            serde_json::to_vec(&serde_json::to_value(&live_projection).expect("to_value"))
+                .expect("to_vec");
+        assert_eq!(
+            sha256_hex(&live_bytes),
+            "4c51b92dce1ed236c83c4a6289016b0174f5019d866e6ef7dd7efc589f80e0ef"
         );
     }
 
@@ -7850,7 +8120,7 @@ struct ComplianceAttestationHashPayload<'a> {
     private_fields_excluded: &'a [&'static str],
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct ComplianceAttestation {
     schema: &'static str,
     version: &'static str,

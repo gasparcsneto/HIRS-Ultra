@@ -1664,6 +1664,11 @@ def _load_json_file(path: Path) -> Any:
 
 # === HIAB: Pacote Portátil de Reprodutibilidade Científica (JSON & ZIP offline) ===
 
+# Contagens de domínios aceitas na verificação cruzada do pacote HIAB: 14 (dossiê atual com o
+# domínio HIAT integrado) e 13 (pacotes legados anteriores à integração da HIAT como 14º domínio).
+SUPPORTED_CONSOLIDATED_DOMAIN_COUNTS = (13, 14)
+
+
 def canonical_sorted_json_bytes(payload: Any) -> bytes:
     """Serializa payload em UTF-8 compacto com chaves ordenadas recursivamente (paridade byte a byte com Rust serde_json::to_value + to_vec)."""
     return json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
@@ -1819,7 +1824,7 @@ def verify_bundle_compliance_attestation(bundle: dict[str, Any]) -> dict[str, An
 
 
 def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
-    """Verifica criptograficamente um pacote HIAB (bundle_sha256, manifesto, dossiê, 13 domínios, 12 tabelas, catálogo de esquemas e PII)."""
+    """Verifica criptograficamente um pacote HIAB (bundle_sha256, manifesto, dossiê, 14 domínios — ou 13 em pacotes legados —, 12 tabelas, catálogo de esquemas e PII)."""
     bundle = _require_dict(raw, "bundle")
     schema = _require_str(bundle.get("schema"), "schema")
     if schema != REPRODUCIBILITY_BUNDLE_SCHEMA:
@@ -1924,7 +1929,8 @@ def verify_reproducibility_bundle(raw: Any) -> dict[str, Any]:
     )
 
     counts_match = (
-        claimed_domain_count == dossier_ver["domain_count"] == manifest_ver["domain_count"] == 13
+        claimed_domain_count == dossier_ver["domain_count"] == manifest_ver["domain_count"]
+        and dossier_ver["domain_count"] in SUPPORTED_CONSOLIDATED_DOMAIN_COUNTS
         and claimed_table_count == dossier_ver["table_count"] == manifest_ver["table_count"] == 12
     )
     cross_check_valid = (
@@ -1998,7 +2004,7 @@ def render_bundle_html_report(result: dict[str, Any], source_label: str) -> str:
         ("bundle_sha256 canônico (RFC 8785 chaves ordenadas UTF-8)", result["bundle_sha256_valid"], result["recomputed_bundle_sha256"]),
         ("manifest_sha256 (HIAE)", result["manifest_sha256_valid"], result["recomputed_manifest_sha256"]),
         ("dossier_sha256 / master_sha256 (HICP)", result["dossier_sha256_valid"], result["recomputed_dossier_sha256"]),
-        ("Verificação cruzada Manifesto ↔ Dossiê (13 domínios · 12 tabelas)", result["cross_check_valid"], f"{result['domain_count']} domínios / {result['table_count']} tabelas"),
+        (f"Verificação cruzada Manifesto ↔ Dossiê ({result['domain_count']} domínios · 12 tabelas)", result["cross_check_valid"], f"{result['domain_count']} domínios / {result['table_count']} tabelas"),
         ("Catálogo de esquemas analíticos", result["schema_registry_valid"], f"{result['schema_registry_count']} esquemas"),
         ("Exclusão de campos privados (zero PII)", result["privacy_guards_intact"], ", ".join(result["private_fields_excluded"])),
     ]
@@ -3039,6 +3045,85 @@ def compute_compliance_attestation_sha256(attestation: dict[str, Any]) -> str:
         "private_fields_excluded": attestation["private_fields_excluded"],
     }
     return sha256_hex(canonical_sorted_json_bytes(payload))
+
+
+COMPLIANCE_DOMAIN_PROJECTION_SCHEMA = (
+    "hirs-ultra.evidence.compliance-attestation-domain-projection/v1"
+)
+
+
+def compute_compliance_domain_projection_sha256(attestation: dict[str, Any]) -> str:
+    """SHA-256 da projeção descritiva não circular do domínio HIAT no dossiê consolidado (14º domínio).
+
+    Projeta apenas invariant_id, status, required e observed_counts dos 7 invariantes, mais o resumo
+    descritivo. Exclui generated_at, source_digests (que contêm o master_sha256 do dossiê) e
+    attestation_sha256, evitando ciclo de hashes entre o atestado HIAT e o master_sha256 que o inclui.
+    O atestado vivo já descreve a visão de 14 domínios, portanto nenhuma reescrita é necessária.
+    Paridade byte a byte com Store::compliance_domain_projection no servidor Rust (chaves ordenadas).
+    """
+    invariants = [
+        {
+            "invariant_id": item["invariant_id"],
+            "status": item["status"],
+            "required": item["required"],
+            "observed_counts": item["observed_counts"],
+        }
+        for item in attestation["invariants"]
+    ]
+    summary = attestation["summary"]
+    projection = {
+        "schema": COMPLIANCE_DOMAIN_PROJECTION_SCHEMA,
+        "summary": {
+            "total_invariants": summary["total_invariants"],
+            "met_count": summary["met_count"],
+            "pending_count": summary["pending_count"],
+            "descriptive_observation_count": summary["descriptive_observation_count"],
+            "all_required_invariants_met": summary["all_required_invariants_met"],
+        },
+        "invariants": invariants,
+    }
+    return sha256_hex(canonical_sorted_json_bytes(projection))
+
+
+def verify_dossier_hiat_domain_projection(
+    dossier: dict[str, Any], attestation: dict[str, Any]
+) -> dict[str, Any]:
+    """Confere offline se o 14º domínio (HIAT) de um dossiê consolidado corresponde à projeção do atestado.
+
+    Dossiês legados de 13 domínios (sem o domínio HIAT) retornam hiat_domain_present=False sem reprovar.
+    """
+    domains = dossier.get("domains") if isinstance(dossier, dict) else None
+    hiat = None
+    if isinstance(domains, list):
+        for dom in domains:
+            if isinstance(dom, dict) and dom.get("domain_key") == "conformidade-cientifica":
+                hiat = dom
+                break
+    if hiat is None:
+        return {
+            "hiat_domain_present": False,
+            "hiat_domain_projection_valid": None,
+            "declared_projection_sha256": None,
+            "recomputed_projection_sha256": None,
+        }
+    recomputed = compute_compliance_domain_projection_sha256(attestation)
+    declared = hiat.get("source_audit_sha256")
+    summary = attestation.get("summary", {})
+    valid = (
+        _is_lower_sha256_hex(declared)
+        and declared == recomputed
+        and hiat.get("phase_code") == "HIAT"
+        and hiat.get("record_count") == summary.get("total_invariants")
+        and hiat.get("evidence_link_count") == summary.get("met_count")
+        and hiat.get("revoked_or_inactive_count") == summary.get("pending_count")
+        and declared != (attestation.get("integrity") or {}).get("attestation_sha256")
+    )
+    return {
+        "hiat_domain_present": True,
+        "hiat_domain_projection_valid": bool(valid),
+        "declared_projection_sha256": declared,
+        "recomputed_projection_sha256": recomputed,
+    }
 
 
 def verify_compliance_attestation(raw: Any) -> dict[str, Any]:

@@ -37,8 +37,9 @@ RUST_VECTOR_D1_SHA256 = "29cda10167d344e21653529f64d82f252f582ea6a9d425c171bb092
 RUST_VECTOR_D2_SHA256 = "3a27f705970c8af517efb61713ce32763bd5c515bf4aa47be674e3493f556297"
 RUST_VECTOR_D3_SHA256 = "66ff883be940cd0193f2e321d5638e67a88e182370b3daebcc089bd00450dd91"
 RUST_VECTOR_D4_SHA256 = "c0d98a4845660a6bae42cfcb9a930dedace612e4568518038dabda991d35b443"
-RUST_VECTOR_MASTER_SHA256 = "a0f290044590296b2e5723d7e98e77d58313c2476cb82ce6c6fbd19ac759b125"
-RUST_VECTOR_MANIFEST_SHA256 = "0583238014fc1154b3224ea45b542b09a226a3cc71ccf982493ecb36468738e4"
+RUST_VECTOR_D5_SHA256 = "297044ad7eafdd46ac37a135182e79880b6cb3fc6cafacc943c6be951fcbb108"
+RUST_VECTOR_MASTER_SHA256 = "bae66db77ba2171b6fc588dd16ee5f931e0dc127de97f6861472a45a160ea9bc"
+RUST_VECTOR_MANIFEST_SHA256 = "fa7c440577f807ce4a3b8cd231340a3ee78a348de242dd50730bf9c4792b5cbd"
 
 
 def build_canonical_api_snapshot() -> dict:
@@ -119,13 +120,42 @@ def build_canonical_api_snapshot() -> dict:
         "source_audit_sha256": "c" * 64,
         "domain_sha256": RUST_VECTOR_D4_SHA256,
     }
+    d5 = {
+        "domain_key": "conformidade-cientifica",
+        "phase_code": "HIAT",
+        "label": "Atestado descritivo de conformidade científica",
+        "section_anchor": "conformidade-cientifica",
+        "tables": [
+            "consent_events",
+            "digital_sources",
+            "evidence_links",
+            "hmaa_drafts",
+            "hmaa_events",
+            "hmaa_plan",
+            "hmaa_sessions",
+            "personal_entries",
+            "personal_profile",
+            "professional_results",
+            "research_sessions",
+            "runs",
+        ],
+        "record_count": 7,
+        "evidence_link_count": 6,
+        "revoked_or_inactive_count": 0,
+        "earliest_recorded_at": None,
+        "latest_recorded_at": None,
+        "has_records": True,
+        "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+        "source_audit_sha256": "d" * 64,
+        "domain_sha256": RUST_VECTOR_D5_SHA256,
+    }
     return {
         "version": "1.0.0",
         "schema": API_SCHEMA,
         "ontology_release": "2026.1",
         "generated_at": "2026-12-27T16:00:00Z",
-        "total_domains": 4,
-        "populated_domains": 4,
+        "total_domains": 5,
+        "populated_domains": 5,
         "empty_domains": 0,
         "total_table_rows": 3,
         "table_counts": [
@@ -140,7 +170,7 @@ def build_canonical_api_snapshot() -> dict:
             "personal_entries_narrative_exposed": False,
             "personal_profile_alias_exposed": False,
         },
-        "domains": [d1, d2, d3, d4],
+        "domains": [d1, d2, d3, d4, d5],
         "master_sha256": RUST_VECTOR_MASTER_SHA256,
         "abstention": "Abstenção descritiva sintética.",
     }
@@ -238,6 +268,13 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertFalse(res_hiac["domains"][3]["domain_sha256_valid"])
         self.assertFalse(res_hiac["master_sha256_valid"])
 
+        snap_hiat = build_canonical_api_snapshot()
+        snap_hiat["domains"][4]["source_audit_sha256"] = "f" * 64
+        res_hiat = verify_snapshot(snap_hiat)
+        self.assertFalse(res_hiat["self_integrity_valid"])
+        self.assertFalse(res_hiat["domains"][4]["domain_sha256_valid"])
+        self.assertFalse(res_hiat["master_sha256_valid"])
+
     def test_detects_duplicate_domain_key(self) -> None:
         snap = build_canonical_api_snapshot()
         snap["domains"].append(copy.deepcopy(snap["domains"][0]))
@@ -265,7 +302,7 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         same_diff = compare_snapshots(snap_a, copy.deepcopy(snap_a))
         self.assertTrue(same_diff["both_self_integrity_valid"])
         self.assertTrue(same_diff["master_sha256_identical"])
-        self.assertEqual(same_diff["domains_unchanged_count"], 4)
+        self.assertEqual(same_diff["domains_unchanged_count"], 5)
         self.assertEqual(same_diff["domains_modified_count"], 0)
         self.assertEqual(same_diff["tables_modified_count"], 0)
 
@@ -275,6 +312,8 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         snap_b["domains"][2]["source_audit_sha256"] = "e" * 64
         snap_b["domains"][3]["source_audit_sha256"] = "f" * 64
         snap_b["domains"][3]["evidence_link_count"] = 3
+        snap_b["domains"][4]["source_audit_sha256"] = "e" * 64
+        snap_b["domains"][4]["revoked_or_inactive_count"] = 1
         snap_b["table_counts"][1]["row_count"] = 5
         snap_b["integrity_hygiene"]["evidence_links_total"] = 3
         snap_b = resign_snapshot(snap_b)
@@ -283,7 +322,7 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertTrue(mod_diff["both_self_integrity_valid"])
         self.assertFalse(mod_diff["master_sha256_identical"])
         self.assertEqual(mod_diff["domains_unchanged_count"], 1)
-        self.assertEqual(mod_diff["domains_modified_count"], 3)
+        self.assertEqual(mod_diff["domains_modified_count"], 4)
         hisi_diff = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "integridade-estrutural")
         self.assertEqual(hisi_diff["status"], "modified")
         self.assertTrue(hisi_diff["source_audit_sha256_changed"])
@@ -291,6 +330,10 @@ class VerifyConsolidatedDossierTests(unittest.TestCase):
         self.assertEqual(hiac_diff["status"], "modified")
         self.assertTrue(hiac_diff["source_audit_sha256_changed"])
         self.assertEqual(hiac_diff["evidence_link_count_delta"], 2)
+        hiat_diff = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "conformidade-cientifica")
+        self.assertEqual(hiat_diff["status"], "modified")
+        self.assertTrue(hiat_diff["source_audit_sha256_changed"])
+        self.assertEqual(hiat_diff["revoked_or_inactive_count_delta"], 1)
         self.assertEqual(mod_diff["tables_modified_count"], 1)
         hipn = next(d for d in mod_diff["domain_diffs"] if d["domain_key"] == "registros-pessoais")
         self.assertEqual(hipn["status"], "modified")
@@ -1725,6 +1768,213 @@ class TestHIARBundleAttestationIntegration(unittest.TestCase):
             self.assertTrue(by_label["bundle.zip"]["zip_attestation_member_consistent"])
             self.assertFalse(by_label["legacy.json"]["compliance_attestation_present"])
             self.assertTrue(verifier.verify_custody_ledger(ledger)["ledger_valid"])
+
+
+class TestHIATDossierDomainIntegration(unittest.TestCase):
+    """HIAT como 14º domínio do dossiê consolidado: projeção descritiva não circular e retrocompatibilidade de 13 domínios."""
+
+    RUST_PROJECTION_VECTOR_SHA256 = "4c51b92dce1ed236c83c4a6289016b0174f5019d866e6ef7dd7efc589f80e0ef"
+
+    @staticmethod
+    def _projection_vector_attestation() -> dict:
+        return {
+            "summary": {
+                "total_invariants": 7,
+                "met_count": 6,
+                "pending_count": 0,
+                "descriptive_observation_count": 1,
+                "all_required_invariants_met": True,
+            },
+            "invariants": [
+                {
+                    "invariant_id": "multidomain_cryptographic_completeness",
+                    "status": "atendido",
+                    "required": True,
+                    "observed_counts": {
+                        "component_digests_count": 4,
+                        "domains_total": 14,
+                        "domains_populated": 14,
+                        "domains_empty": 0,
+                        "manifest_dossier_hash_match": 1,
+                    },
+                }
+            ],
+        }
+
+    def _bundle_14(self) -> dict:
+        bundle = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+        for inv in att["invariants"]:
+            if inv["invariant_id"] == "multidomain_cryptographic_completeness":
+                inv["observed_counts"]["domains_total"] = 14
+        att["integrity"]["attestation_sha256"] = verifier.compute_compliance_attestation_sha256(att)
+        projection_sha = verifier.compute_compliance_domain_projection_sha256(att)
+        hiat = {
+            "domain_key": "conformidade-cientifica",
+            "phase_code": "HIAT",
+            "label": "Atestado descritivo de conformidade científica",
+            "section_anchor": "conformidade-cientifica",
+            "tables": [tc["table_name"] for tc in bundle["consolidated_dossier"]["table_counts"]],
+            "record_count": att["summary"]["total_invariants"],
+            "evidence_link_count": att["summary"]["met_count"],
+            "revoked_or_inactive_count": att["summary"]["pending_count"],
+            "earliest_recorded_at": None,
+            "latest_recorded_at": None,
+            "has_records": True,
+            "redacted_fields": ["personal_entries.narrative", "personal_profile.alias"],
+            "source_audit_sha256": projection_sha,
+        }
+        hiat["tables"] = sorted(hiat["tables"])
+        hiat["domain_sha256"] = verifier.compute_domain_sha256(hiat)
+        dossier = bundle["consolidated_dossier"]
+        manifest = bundle["manifest"]
+        dossier["domains"].append(copy.deepcopy(hiat))
+        dossier["domains"].sort(key=lambda d: d["domain_key"])
+        dossier["total_domains"] = len(dossier["domains"])
+        dossier["populated_domains"] = sum(1 for d in dossier["domains"] if d["has_records"])
+        dossier["empty_domains"] = dossier["total_domains"] - dossier["populated_domains"]
+        dossier["master_sha256"] = verifier.compute_master_sha256(
+            [(d["domain_key"], d["domain_sha256"]) for d in dossier["domains"]],
+            dossier["table_counts"],
+            dossier["integrity_hygiene"],
+        )
+        manifest["domains"] = copy.deepcopy(dossier["domains"])
+        manifest["total_domains"] = dossier["total_domains"]
+        manifest["populated_domains"] = dossier["populated_domains"]
+        manifest["empty_domains"] = dossier["empty_domains"]
+        manifest["master_sha256"] = dossier["master_sha256"]
+        manifest["component_digests"][0]["sha256"] = dossier["master_sha256"]
+        manifest["manifest_sha256"] = verifier.compute_manifest_sha256(
+            version=manifest["version"],
+            total_domains=manifest["total_domains"],
+            populated_domains=manifest["populated_domains"],
+            empty_domains=manifest["empty_domains"],
+            total_tables=manifest["total_tables"],
+            master_sha256=manifest["master_sha256"],
+            component_digests=manifest["component_digests"],
+            table_counts=manifest["table_counts"],
+            recomputed_domains=[(d["domain_key"], d["domain_sha256"]) for d in manifest["domains"]],
+            privacy_guarantees=manifest["privacy_guarantees"],
+        )
+        bundle["integrity_cross_check"]["domain_count"] = 14
+        comps = {c["component_key"]: c["sha256"] for c in manifest["component_digests"]}
+        att["generated_at"] = bundle["generated_at"]
+        att["source_digests"] = {
+            "master_sha256": dossier["master_sha256"],
+            "manifest_sha256": manifest["manifest_sha256"],
+            "governance_sha256": comps["hicg_governance"],
+            "structural_integrity_sha256": comps["hisi_structural_integrity"],
+            "atlas_coverage_sha256": comps["hiac_atlas_coverage"],
+        }
+        att["integrity"]["attestation_sha256"] = verifier.compute_compliance_attestation_sha256(att)
+        bundle["compliance_attestation"] = att
+        bundle["integrity"]["manifest_sha256"] = manifest["manifest_sha256"]
+        bundle["integrity"]["dossier_sha256"] = dossier["master_sha256"]
+        bundle["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(bundle)
+        return bundle
+
+    def test_projection_vector_matches_rust_and_excludes_source_digests(self) -> None:
+        att = self._projection_vector_attestation()
+        self.assertEqual(
+            verifier.compute_compliance_domain_projection_sha256(att),
+            self.RUST_PROJECTION_VECTOR_SHA256,
+        )
+        # Acrescentar digests de origem, generated_at ou attestation_sha256 não altera a projeção (não circular).
+        enriched = copy.deepcopy(att)
+        enriched["generated_at"] = "2026-12-28T00:00:00Z"
+        enriched["source_digests"] = {"master_sha256": "f" * 64}
+        enriched["integrity"] = {"attestation_sha256": "e" * 64}
+        self.assertEqual(
+            verifier.compute_compliance_domain_projection_sha256(enriched),
+            self.RUST_PROJECTION_VECTOR_SHA256,
+        )
+        changed = copy.deepcopy(att)
+        changed["invariants"][0]["status"] = "pendente"
+        self.assertNotEqual(
+            verifier.compute_compliance_domain_projection_sha256(changed),
+            self.RUST_PROJECTION_VECTOR_SHA256,
+        )
+
+    def test_fourteen_domain_bundle_valid_and_thirteen_domain_legacy_still_accepted(self) -> None:
+        bundle = self._bundle_14()
+        self.assertEqual(len(bundle["consolidated_dossier"]["domains"]), 14)
+        res = verifier.verify_reproducibility_bundle(bundle)
+        self.assertTrue(res["bundle_valid"], msg=json.dumps(res, ensure_ascii=False)[:2000])
+        self.assertEqual(res["domain_count"], 14)
+        self.assertTrue(res["compliance_attestation_verification"]["compliance_attestation_valid"])
+        proj = verifier.verify_dossier_hiat_domain_projection(
+            bundle["consolidated_dossier"], bundle["compliance_attestation"]
+        )
+        self.assertTrue(proj["hiat_domain_present"])
+        self.assertTrue(proj["hiat_domain_projection_valid"])
+        hiat = next(d for d in bundle["consolidated_dossier"]["domains"] if d["phase_code"] == "HIAT")
+        self.assertNotEqual(
+            hiat["source_audit_sha256"],
+            bundle["compliance_attestation"]["integrity"]["attestation_sha256"],
+        )
+
+        legacy = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()
+        legacy_res = verifier.verify_reproducibility_bundle(legacy)
+        self.assertTrue(legacy_res["bundle_valid"])
+        self.assertEqual(legacy_res["domain_count"], 13)
+        legacy_proj = verifier.verify_dossier_hiat_domain_projection(
+            legacy["consolidated_dossier"], bundle["compliance_attestation"]
+        )
+        self.assertFalse(legacy_proj["hiat_domain_present"])
+        self.assertIsNone(legacy_proj["hiat_domain_projection_valid"])
+
+        # Contagem não suportada (12) continua reprovada.
+        bad = copy.deepcopy(bundle)
+        bad["integrity_cross_check"]["domain_count"] = 12
+        bad["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(bad)
+        self.assertFalse(verifier.verify_reproducibility_bundle(bad)["cross_check_valid"])
+
+    def test_tampered_hiat_domain_projection_is_detected(self) -> None:
+        bundle = self._bundle_14()
+        tampered = copy.deepcopy(bundle)
+        hiat = next(d for d in tampered["consolidated_dossier"]["domains"] if d["phase_code"] == "HIAT")
+        hiat["source_audit_sha256"] = "0" * 64
+        proj = verifier.verify_dossier_hiat_domain_projection(
+            tampered["consolidated_dossier"], tampered["compliance_attestation"]
+        )
+        self.assertFalse(proj["hiat_domain_projection_valid"])
+        self.assertFalse(verifier.verify_snapshot(tampered["consolidated_dossier"])["self_integrity_valid"])
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            bp = tmp / "bundle14.json"
+            bp.write_text(json.dumps(bundle, ensure_ascii=False), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-bundle", str(bp), "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            self.assertEqual(json.loads(proc.stdout)["domain_count"], 14)
+            zp = tmp / "bundle14.zip"
+            pz = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--export-zip", str(bp), str(zp)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(pz.returncode, 0, msg=pz.stderr)
+            pv = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--verify-zip", str(zp), "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(pv.returncode, 0, msg=pv.stderr)
+            pb = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--batch-audit", str(bp), str(zp), "--json"],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(pb.returncode, 0, msg=pb.stderr)
+            self.assertTrue(verifier.verify_custody_ledger(json.loads(pb.stdout))["ledger_valid"])
 
 
 if __name__ == "__main__":

@@ -7131,12 +7131,12 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         body_empty["schema"],
         "hirs-ultra.evidence.consolidated-dossier/v1"
     );
-    assert_eq!(body_empty["total_domains"], 13);
+    assert_eq!(body_empty["total_domains"], 14);
     // HICG counts active consent acceptance, HISI always evaluates its 12 structural invariants,
-    // and HIAC always inventories the active Atlas ontology nodes.
-    assert_eq!(body_empty["populated_domains"], 3);
+    // HIAC always inventories the active Atlas ontology nodes, and HIAT always evaluates its 7 invariants.
+    assert_eq!(body_empty["populated_domains"], 4);
     assert_eq!(body_empty["empty_domains"], 10);
-    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 13);
+    assert_eq!(body_empty["domains"].as_array().unwrap().len(), 14);
     assert_eq!(body_empty["table_counts"].as_array().unwrap().len(), 12);
     assert_eq!(body_empty["total_table_rows"], 1);
     let empty_master_sha = body_empty["master_sha256"].as_str().unwrap().to_string();
@@ -7264,10 +7264,10 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
     assert_eq!(sha1, sha2);
     assert_ne!(sha1, empty_master_sha);
 
-    // Verify 13 sorted domains & 12 sorted table_counts.
+    // Verify 14 sorted domains & 12 sorted table_counts.
     let domains = body1["domains"].as_array().unwrap();
-    assert_eq!(domains.len(), 13);
-    assert_eq!(body1["total_domains"], 13);
+    assert_eq!(domains.len(), 14);
+    assert_eq!(body1["total_domains"], 14);
     let domain_keys: Vec<&str> = domains
         .iter()
         .map(|d| d["domain_key"].as_str().unwrap())
@@ -7280,6 +7280,7 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
             "cobertura",
             "cobertura-atlas-dominios",
             "cobertura-operacional",
+            "conformidade-cientifica",
             "fontes-digitais",
             "governanca-consentimento",
             "integridade-estrutural",
@@ -7434,10 +7435,80 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
     );
     assert_eq!(atlas_cov["summary"]["consolidated_domains_total"], 12);
 
+    // HIAT as the 14th domain: descriptive invariant statuses/counts of the compliance attestation,
+    // sealed by a non-circular projection digest (never attestation_sha256, which depends on master_sha256).
+    let hiat = domains
+        .iter()
+        .find(|d| d["domain_key"] == "conformidade-cientifica")
+        .unwrap();
+    assert_eq!(hiat["phase_code"], "HIAT");
+    assert_eq!(hiat["section_anchor"], "conformidade-cientifica");
+    assert_eq!(hiat["tables"].as_array().unwrap().len(), 12);
+    assert_eq!(hiat["has_records"], true);
+    assert_eq!(
+        hiat["redacted_fields"],
+        json!(["personal_entries.narrative", "personal_profile.alias"])
+    );
+    assert!(hiat["earliest_recorded_at"].is_null());
+    assert!(hiat["latest_recorded_at"].is_null());
+    let (_, attestation) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/compliance-attestation",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(
+        attestation["source_digests"]["master_sha256"],
+        body1["master_sha256"]
+    );
+    assert_eq!(
+        hiat["record_count"],
+        attestation["summary"]["total_invariants"]
+    );
+    assert_eq!(hiat["record_count"], 7);
+    assert_eq!(
+        hiat["evidence_link_count"],
+        attestation["summary"]["met_count"]
+    );
+    assert_eq!(
+        hiat["revoked_or_inactive_count"],
+        attestation["summary"]["pending_count"]
+    );
+    let hiat_source = hiat["source_audit_sha256"].as_str().unwrap().to_string();
+    assert_eq!(hiat_source.len(), 64);
+    assert_ne!(
+        hiat_source,
+        attestation["integrity"]["attestation_sha256"]
+            .as_str()
+            .unwrap()
+    );
+    // The projection recomputed from the live attestation (already on the 14-domain view) must match.
+    let projection = compliance_domain_projection_for_test(&attestation);
+    assert_eq!(
+        hiat_source,
+        crate::storage::evidence::sha256_hex_for_test(&serde_json::to_vec(&projection).unwrap())
+    );
+    let completeness = projection["invariants"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|i| i["invariant_id"] == "multidomain_cryptographic_completeness")
+        .unwrap();
+    assert_eq!(completeness["observed_counts"]["domains_total"], 14);
+    assert_eq!(completeness["status"], "atendido");
+    // The projection never carries source digests, generated_at or attestation_sha256.
+    let projection_text = serde_json::to_string(&projection).unwrap();
+    assert!(!projection_text.contains(body1["master_sha256"].as_str().unwrap()));
+    assert!(projection.get("source_digests").is_none());
+    assert!(projection.get("integrity").is_none());
+    assert!(!projection_text.contains("generated_at"));
+
     for domain in domains {
         if domain["phase_code"] != "HICG"
             && domain["phase_code"] != "HISI"
             && domain["phase_code"] != "HIAC"
+            && domain["phase_code"] != "HIAT"
         {
             assert!(domain["source_audit_sha256"].is_null());
         }
@@ -7552,7 +7623,7 @@ async fn evidence_consolidated_dossier_requires_consent_and_reports_deterministi
         body_after_repeat["master_sha256"],
         body_after["master_sha256"]
     );
-    assert_eq!(body_after_repeat["domains"].as_array().unwrap().len(), 13);
+    assert_eq!(body_after_repeat["domains"].as_array().unwrap().len(), 14);
 
     let raw_json = serde_json::to_string(&body1).unwrap();
     assert!(!raw_json.contains(alias_sentinel));
@@ -7860,7 +7931,7 @@ async fn evidence_consolidated_dossier_verify_enforces_consent_detects_tampering
     assert_eq!(verify_body["all_domain_hashes_valid"], true);
     assert_eq!(verify_body["privacy_guards_intact"], true);
     assert_eq!(verify_body["matches_live_master_sha256"], true);
-    assert_eq!(verify_body["domains_unchanged_count"], 13);
+    assert_eq!(verify_body["domains_unchanged_count"], 14);
     assert_eq!(verify_body["domains_modified_count"], 0);
     assert_eq!(verify_body["tables_unchanged_count"], 12);
     assert_eq!(verify_body["tables_modified_count"], 0);
@@ -8575,7 +8646,7 @@ async fn evidence_archival_dossier_manifest_requires_consent_computes_determinis
         StatusCode::NO_CONTENT
     );
 
-    // 3) Fetch archival manifest twice => deterministic manifest_sha256, 13 domains, 12 tables, 4 component digests.
+    // 3) Fetch archival manifest twice => deterministic manifest_sha256, 14 domains, 12 tables, 4 component digests.
     let (s1, m1) = local(
         &router,
         Method::GET,
@@ -8598,9 +8669,9 @@ async fn evidence_archival_dossier_manifest_requires_consent_computes_determinis
         m1["schema"],
         "hirs-ultra.evidence.archival-dossier-manifest/v1"
     );
-    assert_eq!(m1["total_domains"], 13);
+    assert_eq!(m1["total_domains"], 14);
     assert_eq!(m1["total_tables"], 12);
-    assert_eq!(m1["domains"].as_array().unwrap().len(), 13);
+    assert_eq!(m1["domains"].as_array().unwrap().len(), 14);
     assert_eq!(m1["table_counts"].as_array().unwrap().len(), 12);
     assert_eq!(
         m1["privacy_guarantees"]["personal_entries_narrative_read"],
@@ -8807,7 +8878,7 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
 
     let cross = &bundle["integrity_cross_check"];
     assert_eq!(cross["manifest_matches_dossier_sha256"], true);
-    assert_eq!(cross["domain_count"], 13);
+    assert_eq!(cross["domain_count"], 14);
     assert_eq!(cross["table_count"], 12);
     assert_eq!(cross["schema_registry_count"], 19);
     assert_eq!(
@@ -9174,4 +9245,32 @@ async fn evidence_compliance_attestation_requires_consent_computes_canonical_sha
         .0,
         StatusCode::FORBIDDEN
     );
+}
+
+/// Test-side recomputation of the non-circular HIAT domain projection from a live attestation JSON.
+fn compliance_domain_projection_for_test(attestation: &Value) -> Value {
+    let invariants: Vec<Value> = attestation["invariants"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|item| {
+            json!({
+                "invariant_id": item["invariant_id"],
+                "status": item["status"],
+                "required": item["required"],
+                "observed_counts": item["observed_counts"],
+            })
+        })
+        .collect();
+    json!({
+        "schema": "hirs-ultra.evidence.compliance-attestation-domain-projection/v1",
+        "summary": {
+            "total_invariants": attestation["summary"]["total_invariants"],
+            "met_count": attestation["summary"]["met_count"],
+            "pending_count": attestation["summary"]["pending_count"],
+            "descriptive_observation_count": attestation["summary"]["descriptive_observation_count"],
+            "all_required_invariants_met": attestation["summary"]["all_required_invariants_met"],
+        },
+        "invariants": invariants,
+    })
 }
