@@ -8892,3 +8892,211 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn evidence_compliance_attestation_requires_consent_computes_canonical_sha256_and_protects_pii()
+ {
+    let root = private_test_root();
+    let data_dir = root.path().join("data");
+    let router = app(Store::open(&data_dir, &key()).unwrap(), &root);
+
+    // 1) Sem consentimento => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/compliance-attestation",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    // 2) Consentimento + dados sintéticos com sentinelas de PII.
+    let alias_sentinel = "SENTINELA_HIAT_HTTP_APELIDO_7101";
+    let narrative_sentinel = "SENTINELA_HIAT_HTTP_NARRATIVA_7102";
+    let entry_id = "88888888-8888-4888-8888-888888888801";
+
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({
+                "alias": alias_sentinel,
+                "accepted": true,
+                "consent_version": "1.0.0"
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({
+                "protocol_version": "1.0.0",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": narrative_sentinel
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/evidence",
+            json!({
+                "node_id": "bem-estar-mental",
+                "node_version": 1,
+                "method": "caderno",
+                "source_id": entry_id,
+                "direction": "relacionada",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+
+    // 3) GET /api/personal/evidence/compliance-attestation => 200 OK com 7 invariantes, hash canônico e zero PII.
+    let (status, attestation) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/compliance-attestation",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(
+        attestation["schema"],
+        "hirs-ultra.analysis.compliance-attestation/v1"
+    );
+    assert_eq!(attestation["version"], "1.0.0");
+    assert!(
+        attestation["generated_at"]
+            .as_str()
+            .is_some_and(|s| !s.is_empty())
+    );
+    assert_eq!(
+        attestation["private_fields_excluded"],
+        json!(["personal_entries.narrative", "personal_profile.alias"])
+    );
+
+    let summary = &attestation["summary"];
+    assert_eq!(summary["total_invariants"], 7);
+    assert_eq!(summary["met_count"], 7);
+    assert_eq!(summary["pending_count"], 0);
+    assert_eq!(summary["descriptive_observation_count"], 0);
+    assert_eq!(summary["all_required_invariants_met"], true);
+
+    let invariants = attestation["invariants"].as_array().expect("invariants");
+    assert_eq!(invariants.len(), 7);
+    let ids: Vec<&str> = invariants
+        .iter()
+        .map(|i| i["invariant_id"].as_str().expect("invariant_id"))
+        .collect();
+    assert_eq!(
+        ids,
+        vec![
+            "consent_governance_active",
+            "zero_pii_exposure_contract",
+            "structural_referential_integrity",
+            "ontology_atlas_coverage",
+            "multidomain_cryptographic_completeness",
+            "non_inferential_abstention_present",
+            "reproducibility_offline_verifiable",
+        ]
+    );
+
+    let digests = &attestation["source_digests"];
+    for key in [
+        "master_sha256",
+        "manifest_sha256",
+        "governance_sha256",
+        "structural_integrity_sha256",
+        "atlas_coverage_sha256",
+    ] {
+        assert_eq!(
+            digests[key].as_str().expect(key).len(),
+            64,
+            "digest {key} deve ter 64 caracteres hex"
+        );
+    }
+
+    let integrity = &attestation["integrity"];
+    assert_eq!(integrity["hash_algorithm"], "sha256");
+    assert_eq!(integrity["canonicalization"], "rfc8785_sorted_keys_utf8");
+    let att_sha = integrity["attestation_sha256"]
+        .as_str()
+        .expect("attestation_sha256");
+    assert_eq!(att_sha.len(), 64);
+
+    // Recomputa canonical SHA-256 sobre os 9 campos do payload.
+    let canonical_payload = json!({
+        "schema": attestation["schema"],
+        "version": attestation["version"],
+        "generated_at": attestation["generated_at"],
+        "scope_notice": attestation["scope_notice"],
+        "abstention_statement": attestation["abstention_statement"],
+        "source_digests": attestation["source_digests"],
+        "summary": attestation["summary"],
+        "invariants": attestation["invariants"],
+        "private_fields_excluded": attestation["private_fields_excluded"],
+    });
+    let canonical_bytes = serde_json::to_vec(&canonical_payload).expect("canonical bytes");
+    let recomputed = crate::storage::evidence::sha256_hex_for_test(&canonical_bytes);
+    assert_eq!(recomputed, att_sha);
+
+    let serialized = serde_json::to_string(&attestation).expect("serialize attestation");
+    assert!(!serialized.contains(alias_sentinel));
+    assert!(!serialized.contains(narrative_sentinel));
+    assert!(
+        attestation["abstention_statement"]
+            .as_str()
+            .unwrap()
+            .contains("Abstenção")
+    );
+
+    // 4) Pós-revogação => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/compliance-attestation",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+}

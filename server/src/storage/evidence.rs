@@ -4967,6 +4967,367 @@ impl Store {
         })
     }
 
+    pub fn evidence_compliance_attestation(&self) -> Result<ComplianceAttestation, StoreError> {
+        let consolidated_dossier = self.evidence_consolidated_dossier()?;
+        let manifest =
+            Self::build_archival_dossier_manifest_from_dossier(consolidated_dossier.clone())?;
+        let governance = self.evidence_consent_governance_audit()?;
+        let structural = self.evidence_structural_integrity_audit()?;
+        let atlas_coverage = self.evidence_atlas_domain_coverage()?;
+
+        let schema = "hirs-ultra.analysis.compliance-attestation/v1";
+        let version = "1.0.0";
+        let generated_at = consolidated_dossier.generated_at.clone();
+        let scope_notice = "Atestado descritivo e estrutural de conformidade científica (HIAT) gerado localmente a partir do banco SQLCipher sem exposição de PII. Verifica exclusivamente invariantes factuais de consentimento, privacidade, integridade referencial, completude criptográfica e reprodutibilidade offline — nunca atribui nota, percentual de conformidade ou aprovação clínica.";
+        let abstention_statement = "Abstenção explícita de inferência conjunta ou clínica: este atestado registra somente contagens inteiras, checksums SHA-256 canônicos e estados factuais de verificação estrutural. Nunca produz ou implica escore psicométrico, percentual ou nota de conformidade, estimativa de confiabilidade, conversão normativa, tendência longitudinal, melhora ou piora clínica, ranking ou diagnóstico.";
+
+        let source_digests = ComplianceAttestationSourceDigests {
+            master_sha256: consolidated_dossier.master_sha256.clone(),
+            manifest_sha256: manifest.manifest_sha256.clone(),
+            governance_sha256: governance.governance_sha256.clone(),
+            structural_integrity_sha256: structural.structural_integrity_sha256.clone(),
+            atlas_coverage_sha256: atlas_coverage.atlas_coverage_sha256.clone(),
+        };
+
+        // 1) consent_governance_active
+        let consent_ok = governance.active_scopes_count > 0
+            && consolidated_dossier.integrity_hygiene.active_consent_events > 0;
+        let mut consent_counts = BTreeMap::new();
+        consent_counts.insert(
+            "active_consent_events".to_string(),
+            consolidated_dossier.integrity_hygiene.active_consent_events,
+        );
+        consent_counts.insert(
+            "active_scopes_count".to_string(),
+            governance.active_scopes_count,
+        );
+        consent_counts.insert(
+            "distinct_versions".to_string(),
+            governance.distinct_versions,
+        );
+        consent_counts.insert(
+            "revoked_consent_events".to_string(),
+            consolidated_dossier
+                .integrity_hygiene
+                .revoked_consent_events,
+        );
+        consent_counts.insert("total_events".to_string(), governance.total_events);
+
+        // 2) zero_pii_exposure_contract
+        let narrative_exposed = consolidated_dossier
+            .integrity_hygiene
+            .personal_entries_narrative_exposed
+            || manifest.privacy_guarantees.personal_entries_narrative_read
+            || structural.personal_entries_narrative_read
+            || atlas_coverage
+                .privacy_hygiene
+                .personal_entries_narrative_read;
+        let alias_exposed = consolidated_dossier
+            .integrity_hygiene
+            .personal_profile_alias_exposed
+            || manifest.privacy_guarantees.personal_profile_alias_read
+            || structural.personal_profile_alias_read
+            || atlas_coverage.privacy_hygiene.personal_profile_alias_read;
+        let zero_pii_ok = !narrative_exposed && !alias_exposed;
+        let mut pii_counts = BTreeMap::new();
+        pii_counts.insert(
+            "alias_exposed_count".to_string(),
+            usize::from(alias_exposed),
+        );
+        pii_counts.insert("excluded_private_fields_count".to_string(), 2);
+        pii_counts.insert(
+            "narrative_exposed_count".to_string(),
+            usize::from(narrative_exposed),
+        );
+
+        // 3) structural_referential_integrity
+        let orphan_links = consolidated_dossier
+            .integrity_hygiene
+            .orphan_evidence_links_count;
+        let structural_ok = orphan_links == 0
+            && structural.tables_covered_count == 12
+            && structural.total_findings_count == 0;
+        let mut structural_counts = BTreeMap::new();
+        structural_counts.insert(
+            "evidence_links_total".to_string(),
+            consolidated_dossier.integrity_hygiene.evidence_links_total,
+        );
+        structural_counts.insert("orphan_evidence_links_count".to_string(), orphan_links);
+        structural_counts.insert("structural_checks_ok".to_string(), structural.checks_ok);
+        structural_counts.insert(
+            "structural_checks_total".to_string(),
+            structural.total_checks,
+        );
+        structural_counts.insert(
+            "structural_findings_count".to_string(),
+            structural.total_findings_count,
+        );
+        structural_counts.insert(
+            "tables_audited_count".to_string(),
+            structural.tables_covered_count,
+        );
+
+        // 4) ontology_atlas_coverage (empirical observation, required = false)
+        let atlas_covered = atlas_coverage.summary.nodes_with_links;
+        let atlas_uncovered = atlas_coverage.summary.nodes_without_links;
+        let atlas_total = atlas_coverage.summary.total_atlas_nodes;
+        let atlas_status = if atlas_covered > 0 {
+            "atendido"
+        } else {
+            "observacao_descritiva"
+        };
+        let mut atlas_counts = BTreeMap::new();
+        atlas_counts.insert("atlas_covered_nodes".to_string(), atlas_covered);
+        atlas_counts.insert(
+            "atlas_covered_perspectives".to_string(),
+            atlas_coverage.summary.perspectives_with_links,
+        );
+        atlas_counts.insert("atlas_total_nodes".to_string(), atlas_total);
+        atlas_counts.insert(
+            "atlas_total_perspectives".to_string(),
+            atlas_coverage.summary.total_atlas_perspectives,
+        );
+        atlas_counts.insert("atlas_uncovered_nodes".to_string(), atlas_uncovered);
+        atlas_counts.insert(
+            "total_evidence_links".to_string(),
+            atlas_coverage.summary.total_evidence_links,
+        );
+
+        // 5) multidomain_cryptographic_completeness
+        let manifest_matches_dossier = manifest.master_sha256 == consolidated_dossier.master_sha256
+            && manifest.domains.len() == consolidated_dossier.domains.len()
+            && manifest
+                .domains
+                .iter()
+                .zip(consolidated_dossier.domains.iter())
+                .all(|(m, d)| m.domain_key == d.domain_key && m.domain_sha256 == d.domain_sha256);
+        let completeness_ok = consolidated_dossier.domains.len() == 13
+            && manifest.component_digests.len() == 4
+            && manifest_matches_dossier;
+        let mut completeness_counts = BTreeMap::new();
+        completeness_counts.insert(
+            "component_digests_count".to_string(),
+            manifest.component_digests.len(),
+        );
+        completeness_counts.insert(
+            "domains_empty".to_string(),
+            consolidated_dossier.empty_domains,
+        );
+        completeness_counts.insert(
+            "domains_populated".to_string(),
+            consolidated_dossier.populated_domains,
+        );
+        completeness_counts.insert(
+            "domains_total".to_string(),
+            consolidated_dossier.domains.len(),
+        );
+        completeness_counts.insert(
+            "manifest_dossier_hash_match".to_string(),
+            usize::from(manifest_matches_dossier),
+        );
+
+        // 6) non_inferential_abstention_present
+        let abstention_sources = [
+            consolidated_dossier.abstention,
+            manifest.abstention,
+            governance.abstention,
+            structural.abstention,
+            atlas_coverage.abstention,
+            abstention_statement,
+        ];
+        let abstention_present_count = abstention_sources
+            .iter()
+            .filter(|s| !s.trim().is_empty())
+            .count();
+        let abstention_ok = abstention_present_count == abstention_sources.len();
+        let mut abstention_counts = BTreeMap::new();
+        abstention_counts.insert(
+            "abstention_statements_present".to_string(),
+            abstention_present_count,
+        );
+        abstention_counts.insert(
+            "audited_modules_count".to_string(),
+            abstention_sources.len(),
+        );
+
+        // 7) reproducibility_offline_verifiable
+        let is_sha256_hex = |s: &str| {
+            s.len() == 64
+                && s.bytes()
+                    .all(|b| b.is_ascii_hexdigit() && !b.is_ascii_uppercase())
+        };
+        let digest_values = [
+            source_digests.master_sha256.as_str(),
+            source_digests.manifest_sha256.as_str(),
+            source_digests.governance_sha256.as_str(),
+            source_digests.structural_integrity_sha256.as_str(),
+            source_digests.atlas_coverage_sha256.as_str(),
+        ];
+        let valid_digests_count = digest_values.iter().filter(|d| is_sha256_hex(d)).count();
+        let repro_ok = valid_digests_count == digest_values.len();
+        let mut repro_counts = BTreeMap::new();
+        repro_counts.insert(
+            "canonical_source_digests_count".to_string(),
+            valid_digests_count,
+        );
+        repro_counts.insert(
+            "expected_source_digests_count".to_string(),
+            digest_values.len(),
+        );
+
+        let invariants = vec![
+            ComplianceInvariantItem {
+                invariant_id: "consent_governance_active",
+                title_pt: "Governança de consentimento ativa",
+                status: if consent_ok { "atendido" } else { "pendente" },
+                required: true,
+                evidence_summary_pt: format!(
+                    "Registrados {} evento(s) ativo(s) em {} escopo(s) ativo(s), {} evento(s) revogado(s) e {} versão(ões) distinta(s) de protocolo/consentimento.",
+                    consolidated_dossier.integrity_hygiene.active_consent_events,
+                    governance.active_scopes_count,
+                    consolidated_dossier.integrity_hygiene.revoked_consent_events,
+                    governance.distinct_versions
+                ),
+                observed_counts: consent_counts,
+            },
+            ComplianceInvariantItem {
+                invariant_id: "zero_pii_exposure_contract",
+                title_pt: "Contrato estrutural de exclusão de PII",
+                status: if zero_pii_ok { "atendido" } else { "pendente" },
+                required: true,
+                evidence_summary_pt: "Os 2 campos privados sensíveis (personal_entries.narrative e personal_profile.alias) permanecem estruturalmente excluídos da leitura e da exportação analítica.".to_string(),
+                observed_counts: pii_counts,
+            },
+            ComplianceInvariantItem {
+                invariant_id: "structural_referential_integrity",
+                title_pt: "Integridade referencial e estrutural SQLCipher",
+                status: if structural_ok { "atendido" } else { "pendente" },
+                required: true,
+                evidence_summary_pt: format!(
+                    "{} tabelas SQLCipher auditadas, {} vínculo(s) órfão(s) de evidência, {}/{} checagens estruturais sem achados ({} achado(s) no total).",
+                    structural.tables_covered_count,
+                    orphan_links,
+                    structural.checks_ok,
+                    structural.total_checks,
+                    structural.total_findings_count
+                ),
+                observed_counts: structural_counts,
+            },
+            ComplianceInvariantItem {
+                invariant_id: "ontology_atlas_coverage",
+                title_pt: "Cobertura descritiva da ontologia do Atlas",
+                status: atlas_status,
+                required: false,
+                evidence_summary_pt: format!(
+                    "{} de {} elementos do Atlas possuem vínculos de evidência ({} sem vínculos), abrangendo {}/{} perspectivas e {} vínculo(s) totais.",
+                    atlas_covered,
+                    atlas_total,
+                    atlas_uncovered,
+                    atlas_coverage.summary.perspectives_with_links,
+                    atlas_coverage.summary.total_atlas_perspectives,
+                    atlas_coverage.summary.total_evidence_links
+                ),
+                observed_counts: atlas_counts,
+            },
+            ComplianceInvariantItem {
+                invariant_id: "multidomain_cryptographic_completeness",
+                title_pt: "Completude criptográfica multidomínio (HICP/HIAE)",
+                status: if completeness_ok { "atendido" } else { "pendente" },
+                required: true,
+                evidence_summary_pt: format!(
+                    "{} domínios HICP ({} populado(s), {} vazio(s)), {} digests de componentes HIAE e correspondência exata manifest.master_sha256 == dossier.master_sha256: {}.",
+                    consolidated_dossier.domains.len(),
+                    consolidated_dossier.populated_domains,
+                    consolidated_dossier.empty_domains,
+                    manifest.component_digests.len(),
+                    if manifest_matches_dossier { "sim" } else { "não" }
+                ),
+                observed_counts: completeness_counts,
+            },
+            ComplianceInvariantItem {
+                invariant_id: "non_inferential_abstention_present",
+                title_pt: "Abstenção não inferencial explícita",
+                status: if abstention_ok { "atendido" } else { "pendente" },
+                required: true,
+                evidence_summary_pt: format!(
+                    "{}/{} módulos auditados (HICP, HIAE, HICG, HISI, HIAC e HIAT) carregam declarações explícitas de abstenção descritiva e não clínica.",
+                    abstention_present_count,
+                    abstention_sources.len()
+                ),
+                observed_counts: abstention_counts,
+            },
+            ComplianceInvariantItem {
+                invariant_id: "reproducibility_offline_verifiable",
+                title_pt: "Reprodutibilidade verificável offline (SHA-256 + CLI)",
+                status: if repro_ok { "atendido" } else { "pendente" },
+                required: true,
+                evidence_summary_pt: format!(
+                    "{}/{} digests SHA-256 canônicos presentes para verificação offline via CLI Python stdlib (--verify-attestation).",
+                    valid_digests_count,
+                    digest_values.len()
+                ),
+                observed_counts: repro_counts,
+            },
+        ];
+
+        let met_count = invariants.iter().filter(|i| i.status == "atendido").count();
+        let pending_count = invariants.iter().filter(|i| i.status == "pendente").count();
+        let descriptive_observation_count = invariants
+            .iter()
+            .filter(|i| i.status == "observacao_descritiva")
+            .count();
+        let all_required_invariants_met = invariants
+            .iter()
+            .filter(|i| i.required)
+            .all(|i| i.status == "atendido");
+
+        let summary = ComplianceAttestationSummary {
+            total_invariants: invariants.len(),
+            met_count,
+            pending_count,
+            descriptive_observation_count,
+            all_required_invariants_met,
+        };
+
+        let private_fields_excluded = vec!["personal_entries.narrative", "personal_profile.alias"];
+
+        let hash_payload = ComplianceAttestationHashPayload {
+            schema,
+            version,
+            generated_at: &generated_at,
+            scope_notice,
+            abstention_statement,
+            source_digests: &source_digests,
+            summary: &summary,
+            invariants: &invariants,
+            private_fields_excluded: &private_fields_excluded,
+        };
+        let canonical_value =
+            serde_json::to_value(&hash_payload).map_err(|_| StoreError::Database)?;
+        let canonical_bytes =
+            serde_json::to_vec(&canonical_value).map_err(|_| StoreError::Database)?;
+        let attestation_sha256 = sha256_hex(&canonical_bytes);
+
+        let integrity = ComplianceAttestationIntegrity {
+            hash_algorithm: "sha256",
+            canonicalization: "rfc8785_sorted_keys_utf8",
+            attestation_sha256,
+        };
+
+        Ok(ComplianceAttestation {
+            schema,
+            version,
+            generated_at,
+            scope_notice,
+            abstention_statement,
+            source_digests,
+            summary,
+            invariants,
+            private_fields_excluded,
+            integrity,
+        })
+    }
+
     pub fn verify_consolidated_dossier(
         &self,
         snapshot: ConsolidatedDossierSnapshotInput,
@@ -6849,6 +7210,31 @@ mod provenance_hash_tests {
     }
 
     #[test]
+    fn compliance_attestation_canonical_sorted_keys_vector_is_deterministic() {
+        let mut counts = std::collections::BTreeMap::new();
+        counts.insert("z_count".to_string(), 2usize);
+        counts.insert("a_count".to_string(), 1usize);
+        let item = super::ComplianceInvariantItem {
+            invariant_id: "zero_pii_exposure_contract",
+            title_pt: "Contrato estrutural de exclusão de PII",
+            status: "atendido",
+            required: true,
+            evidence_summary_pt: "Sem exposição de PII.".to_string(),
+            observed_counts: counts,
+        };
+        let canonical_value = serde_json::to_value(&item).expect("to_value");
+        let canonical_bytes = serde_json::to_vec(&canonical_value).expect("to_vec");
+        let canonical_str = String::from_utf8(canonical_bytes.clone()).expect("utf8");
+        assert_eq!(
+            canonical_str,
+            r#"{"evidence_summary_pt":"Sem exposição de PII.","invariant_id":"zero_pii_exposure_contract","observed_counts":{"a_count":1,"z_count":2},"required":true,"status":"atendido","title_pt":"Contrato estrutural de exclusão de PII"}"#
+        );
+        let digest = sha256_hex(&canonical_bytes);
+        assert_eq!(digest.len(), 64);
+        assert_eq!(digest, sha256_hex(canonical_str.as_bytes()));
+    }
+
+    #[test]
     fn reproducibility_bundle_canonical_sorted_keys_vector_is_deterministic() {
         let entry = super::ReproducibilitySchemaEntry {
             schema_id: "hirs-ultra.analysis.reproducibility-bundle/v1",
@@ -7371,6 +7757,68 @@ pub struct ReproducibilityBundle {
     schema_registry: Vec<ReproducibilitySchemaEntry>,
     integrity_cross_check: ReproducibilityIntegrityCrossCheck,
     integrity: ReproducibilityBundleIntegrity,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ComplianceAttestationSourceDigests {
+    master_sha256: String,
+    manifest_sha256: String,
+    governance_sha256: String,
+    structural_integrity_sha256: String,
+    atlas_coverage_sha256: String,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ComplianceAttestationSummary {
+    total_invariants: usize,
+    met_count: usize,
+    pending_count: usize,
+    descriptive_observation_count: usize,
+    all_required_invariants_met: bool,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ComplianceInvariantItem {
+    invariant_id: &'static str,
+    title_pt: &'static str,
+    status: &'static str,
+    required: bool,
+    evidence_summary_pt: String,
+    observed_counts: BTreeMap<String, usize>,
+}
+
+#[derive(Clone, Serialize)]
+pub struct ComplianceAttestationIntegrity {
+    hash_algorithm: &'static str,
+    canonicalization: &'static str,
+    attestation_sha256: String,
+}
+
+#[derive(Serialize)]
+struct ComplianceAttestationHashPayload<'a> {
+    schema: &'static str,
+    version: &'static str,
+    generated_at: &'a str,
+    scope_notice: &'static str,
+    abstention_statement: &'static str,
+    source_digests: &'a ComplianceAttestationSourceDigests,
+    summary: &'a ComplianceAttestationSummary,
+    invariants: &'a [ComplianceInvariantItem],
+    private_fields_excluded: &'a [&'static str],
+}
+
+#[derive(Serialize)]
+pub struct ComplianceAttestation {
+    schema: &'static str,
+    version: &'static str,
+    generated_at: String,
+    scope_notice: &'static str,
+    abstention_statement: &'static str,
+    source_digests: ComplianceAttestationSourceDigests,
+    summary: ComplianceAttestationSummary,
+    invariants: Vec<ComplianceInvariantItem>,
+    private_fields_excluded: Vec<&'static str>,
+    integrity: ComplianceAttestationIntegrity,
 }
 
 #[derive(Serialize)]
