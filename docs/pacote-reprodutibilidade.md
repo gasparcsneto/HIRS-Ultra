@@ -15,7 +15,7 @@ A fase **HIAB** introduz o **Pacote Portátil de Reprodutibilidade Científica**
 
 - **Rota:** `GET /api/personal/evidence/reproducibility-bundle`
 - **Autorização:** exige consentimento pessoal ativo; retorna `403 Forbidden` quando ausente ou revogado.
-- **Construção atômica:** gera um único snapshot vivo do dossiê consolidado dos 13 domínios (HICP) e deriva o manifesto arquivável (HIAE) diretamente desse mesmo snapshot, garantindo 100% de coerência em `generated_at`, `master_sha256` e nos 13 `domain_sha256`.
+- **Construção atômica:** gera um único snapshot vivo do dossiê consolidado dos 14 domínios (HICP) e deriva o manifesto arquivável (HIAE) diretamente desse mesmo snapshot, garantindo 100% de coerência em `generated_at`, `master_sha256` e nos 13 `domain_sha256`.
 
 ---
 
@@ -28,9 +28,9 @@ A fase **HIAB** introduz o **Pacote Portátil de Reprodutibilidade Científica**
 | `scope_notice` | `string` | Declaração descritiva local e zero PII |
 | `abstention_statement` | `string` | Declaração explícita de abstenção de inferência conjunta ou clínica |
 | `manifest` | `object` | Payload completo do manifesto arquivável (HIAE) |
-| `consolidated_dossier` | `object` | Payload completo do dossiê consolidado dos 13 domínios (HICP) |
+| `consolidated_dossier` | `object` | Payload completo do dossiê consolidado dos 14 domínios (HICP) |
 | `schema_registry` | `array` | Catálogo determinístico dos 19 esquemas analíticos do HIRS Ultra (`schema_id`, `category`, `canonical_hash_field`, `pii_policy`, `description_pt`) |
-| `integrity_cross_check` | `object` | Verificação cruzada (`manifest_matches_dossier_sha256`, `domain_count: 13`, `table_count: 12`, `schema_registry_count: 19`, `private_fields_excluded`) |
+| `integrity_cross_check` | `object` | Verificação cruzada (`manifest_matches_dossier_sha256`, `domain_count: 14` (ou `13` em pacotes legados, aceitos pela verificação cruzada), `table_count: 12`, `schema_registry_count: 19`, `private_fields_excluded`) |
 | `integrity` | `object` | `{ hash_algorithm: "sha256", canonicalization: "rfc8785_sorted_keys_utf8", bundle_sha256, manifest_sha256, dossier_sha256 }` |
 | `compliance_attestation` | `object` | **HIAR:** atestado descritivo de conformidade científica (HIAT, `hirs-ultra.analysis.compliance-attestation/v1`) embutido, com 7 invariantes factuais, `integrity.attestation_sha256` e 5 digests de origem. Ausente em pacotes legados (PR #59/#60), que continuam verificáveis |
 

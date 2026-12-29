@@ -1,7 +1,7 @@
 # Pacote Arquivável Imprimível e Manifesto SHA-256 (HIAE)
 
 ## Finalidade
-A fase **HIAE** entrega um manifesto arquivável determinístico (`hirs-ultra.evidence.archival-dossier-manifest/v1`), um pacote JSON verificável offline (`hirs-ultra.analysis.archival-dossier-bundle/v1`) e um relatório imprimível autocontido em HTML (tanto pela interface web quanto via CLI offline em Python 3 stdlib), consolidando os **13 domínios** (`HIAV`–`HIAC`) e as **12 tabelas SQLCipher** sem leitura de dados narrativos ou identificadores pessoais.
+A fase **HIAE** entrega um manifesto arquivável determinístico (`hirs-ultra.evidence.archival-dossier-manifest/v1`), um pacote JSON verificável offline (`hirs-ultra.analysis.archival-dossier-bundle/v1`) e um relatório imprimível autocontido em HTML (tanto pela interface web quanto via CLI offline em Python 3 stdlib), consolidando os **14 domínios** (`HIAV`–`HIAT`) e as **12 tabelas SQLCipher** sem leitura de dados narrativos ou identificadores pessoais.
 
 ## Endpoint do servidor
 - **Rota**: `GET /api/personal/evidence/archival-dossier-manifest` (somente leitura)

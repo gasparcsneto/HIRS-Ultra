@@ -4,7 +4,7 @@
 
 A fase **HICP** (*Pacote Consolidado de Auditoria Descritiva e Integridade do Dossiê Científico*) introduz o endpoint `GET /api/personal/evidence/consolidated-dossier` e a seção `#dossie-consolidado` em `#analise` (`#analise?secao=dossie-consolidado`).
 
-O dossiê consolida exclusivamente metadados estruturais, contagens exatas nas **12 tabelas SQLCipher**, resumos descritivos dos **13 domínios de auditoria** (`HIAV`, `HILT`, `HIPA`, `HIMC`, `HICO`, `HICA`, `HIEA`, `HISP`, `HIDS`, `HIPN`, `HICG`, `HISI`, `HIAC`), contagens de higiene referencial e consentimento, e um **manifesto canônico SHA-256 mestre** reprodutível.
+O dossiê consolida exclusivamente metadados estruturais, contagens exatas nas **12 tabelas SQLCipher**, resumos descritivos dos **14 domínios de auditoria** (`HIAV`, `HILT`, `HIPA`, `HIMC`, `HICO`, `HICA`, `HIEA`, `HISP`, `HIDS`, `HIPN`, `HICG`, `HISI`, `HIAC`, `HIAT`), contagens de higiene referencial e consentimento, e um **manifesto canônico SHA-256 mestre** reprodutível.
 
 ## Contrato da API (`hirs-ultra.evidence.consolidated-dossier/v1`)
 
@@ -12,23 +12,23 @@ O dossiê consolida exclusivamente metadados estruturais, contagens exatas nas *
 - **Controle de consentimento**: exige perfil pessoal com consentimento ativo; retorna `403 Forbidden` quando o consentimento está ausente ou revogado.
 - **Identificador de esquema**: `hirs-ultra.evidence.consolidated-dossier/v1`
 - **Campos de topo**:
-  - `total_domains` (`13`), `populated_domains`, `empty_domains`;
+  - `total_domains` (`14`), `populated_domains`, `empty_domains`;
   - `total_table_rows` e `table_counts` (array ordenado alfabeticamente cobrindo todas as 12 tabelas SQLCipher: `consent_events`, `digital_sources`, `evidence_links`, `hmaa_drafts`, `hmaa_events`, `hmaa_plan`, `hmaa_sessions`, `personal_entries`, `personal_profile`, `professional_results`, `research_sessions`, `runs`);
   - `integrity_hygiene`: `active_consent_events`, `revoked_consent_events`, `evidence_links_total`, `orphan_evidence_links_count` (verificado contra a visão canônica `hiie_sources`), `personal_entries_narrative_exposed: false` e `personal_profile_alias_exposed: false`;
-  - `domains`: 13 manifestos determinísticos ordenados alfabeticamente por `domain_key`, cada um contendo `phase_code`, `label`, `section_anchor`, `tables`, `record_count`, `evidence_link_count`, `revoked_or_inactive_count`, `earliest_recorded_at`, `latest_recorded_at`, `has_records`, `redacted_fields`, `source_audit_sha256` e `domain_sha256`;
+  - `domains`: 14 manifestos determinísticos ordenados alfabeticamente por `domain_key`, cada um contendo `phase_code`, `label`, `section_anchor`, `tables`, `record_count`, `evidence_link_count`, `revoked_or_inactive_count`, `earliest_recorded_at`, `latest_recorded_at`, `has_records`, `redacted_fields`, `source_audit_sha256` e `domain_sha256`;
   - `master_sha256`: resumo SHA-256 canônico calculado sobre o esquema, os pares ordenados `(domain_key, domain_sha256)`, `table_counts` e `integrity_hygiene`. O campo `generated_at` **nunca** entra no payload do hash, garantindo que leituras repetidas sobre o mesmo estado do banco produzam exatamente o mesmo `master_sha256`;
   - `abstention`: declaração explícita de abstenção científica.
 
 ## Salvaguardas de Privacidade e Rigor Científico
 
 - **Zero vazamento de conteúdo privado**: nunca lê nem expõe `personal_entries.narrative`, `personal_profile.alias`, texto bruto extraído ou corpos textuais livres no endpoint, na interface ou nas exportações JSON/CSV.
-- **Abstenção explícita de inferência conjunta**: a consolidação dos 13 domínios e do `master_sha256` destina-se exclusivamente à auditoria e reprodutibilidade. Nunca computa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade ou precisão, conversão normativa, ranking ou diagnóstico.
+- **Abstenção explícita de inferência conjunta**: a consolidação dos 14 domínios e do `master_sha256` destina-se exclusivamente à auditoria e reprodutibilidade. Nunca computa escore composto, índice global, nota de completude ou prontidão, estimativa de confiabilidade ou precisão, conversão normativa, ranking ou diagnóstico.
 
 ## Interface em `#analise?secao=dossie-consolidado`
 
 - **Banner de abstenção explícita** (`role="note"`).
-- **Cartões de resumo (KPIs)**: Domínios auditados (`13`), Domínios com registros, Total de linhas (12 tabelas) e Manifesto SHA-256 mestre (abreviado com hash completo acessível).
-- **Gráfico SVG descritivo** (`role="img"`): barras horizontais com a contagem exata `record_count` por domínio (`HIAV`..`HIAC`), navegável por clique e teclado diretamente até `#analise?secao=<section_anchor>`.
+- **Cartões de resumo (KPIs)**: Domínios auditados (`14`), Domínios com registros, Total de linhas (12 tabelas) e Manifesto SHA-256 mestre (abreviado com hash completo acessível).
+- **Gráfico SVG descritivo** (`role="img"`): barras horizontais com a contagem exata `record_count` por domínio (`HIAV`..`HIAT`), navegável por clique e teclado diretamente até `#analise?secao=<section_anchor>`.
 - **Tabela do manifesto por domínio**: fase, domínio, tabelas SQLCipher, registros, vínculos, intervalo temporal, SHA-256 do domínio e botão `Abrir seção`.
 - **Inventário das 12 tabelas e higiene referencial**: contagens exatas por tabela, eventos de consentimento, vínculos órfãos e confirmação explícita de não exposição de `narrative` e `alias`.
 - **Exportações reprodutíveis**: botões `Exportar dossiê consolidado (JSON)` e `Exportar dossiê consolidado (CSV)`.
@@ -41,7 +41,7 @@ O Bloco 2 amplia o recorte descritivo da seção `#dossie-consolidado` com filtr
 - `#consolidated-dossier-status-filter` (rótulo acessível `Situação dos domínios consolidados`): `todos` (`Todos os domínios`), `povoados` (`Com registros`), `vazios` (`Sem registros`) e `com_revogacoes` (`Com revogações ou inativos`).
 - `#consolidated-dossier-links-filter` (rótulo acessível `Vínculos no dossiê consolidado`): `todos` (`Todos os vínculos`), `com_vinculos` (`Com vínculos de evidência`) e `sem_vinculos` (`Sem vínculos de evidência`).
 - `#consolidated-dossier-search` (rótulo acessível `Buscar no dossiê consolidado`): busca textual somente em metadados (`phase_code`, `domain_key`, `label`, `section_anchor`, `tables` e `table_name`). Aplica-se ao manifesto de domínios, ao gráfico SVG e ao inventário das 12 tabelas.
-- Resumo do recorte: `Exibindo X de 13 domínios · Exibindo Y de 12 tabelas`.
+- Resumo do recorte: `Exibindo X de 14 domínios · Exibindo Y de 12 tabelas`.
 - Botão unificado `Restaurar recorte do dossiê consolidado`: restaura os três controles aos valores padrão.
 - As exportações `Exportar dossiê consolidado (JSON)` e `Exportar dossiê consolidado (CSV)` refletem o recorte filtrado e preservam o `master_sha256` determinístico devolvido pelo servidor.
 - Atalho contextual em `#painel`: link `Abrir dossiê consolidado` para `#analise?secao=dossie-consolidado`, exibido quando há consentimento ativo.
@@ -85,3 +85,15 @@ A fase empilhada seguinte integra a **HIAC** (*Mapa Descritivo de Cobertura Onto
 - **Contagens descritivas**: `record_count` reproduz `summary.total_atlas_nodes` (nós ativos do catálogo ontológico do Atlas avaliados), `evidence_link_count` reproduz `summary.total_evidence_links`, `revoked_or_inactive_count` é `0` e os limites temporais refletem `evidence_links`.
 - **Proveniência SHA-256**: `source_audit_sha256` recebe o `atlas_coverage_sha256` canônico da HIAC (junto com `governance_sha256` da HICG e `structural_integrity_sha256` da HISI; os demais 10 domínios mantêm `null`). Ele entra no payload canônico de `domain_sha256` da HIAC e no `master_sha256`, bem como no verificador criptográfico do servidor (**HIVC**) e no verificador offline em Python (**HIVO**).
 - **Privacidade**: `redacted_fields` lista `personal_entries.narrative` e `personal_profile.alias`; zero leitura ou exposição de conteúdo narrativo ou apelido.
+
+## Integração da HIAT como 14º domínio
+
+A fase empilhada seguinte integra o **HIAT** (*Atestado Descritivo de Conformidade Científica*, `hirs-ultra.analysis.compliance-attestation/v1`, `GET /api/personal/evidence/compliance-attestation`) como **14º domínio** do dossiê consolidado (`total_domains: 14`).
+
+- **Entrada de domínio**: `domain_key` e `section_anchor` `conformidade-cientifica`, `phase_code` `HIAT`, rótulo `Atestado descritivo de conformidade científica`, seção `#analise?secao=conformidade-cientifica`.
+- **Contagens descritivas**: `record_count` reproduz `summary.total_invariants` (`7` invariantes avaliados); `evidence_link_count` reproduz `summary.met_count`; `revoked_or_inactive_count` reproduz `summary.pending_count`; `tables` lista as 12 tabelas SQLCipher; limites temporais `null`.
+- **Derivação não circular**: o atestado HIAT registra em `source_digests.master_sha256` o `master_sha256` do próprio dossiê, e `attestation_sha256` depende desse digest. Por isso o domínio HIAT **nunca** carrega `attestation_sha256`. O `source_audit_sha256` do domínio recebe o SHA-256 de uma **projeção descritiva não circular** (`hirs-ultra.evidence.compliance-attestation-domain-projection/v1`) contendo apenas `invariant_id`, `status`, `required` e `observed_counts` dos 7 invariantes, mais o resumo (`total_invariants`, `met_count`, `pending_count`, `descriptive_observation_count`, `all_required_invariants_met`). A projeção exclui `generated_at`, `source_digests` e `attestation_sha256`, e é serializada com chaves ordenadas (RFC 8785).
+- **Origem da projeção**: calculada a partir do dossiê de **13 domínios** (12 centrais + HIAC), do manifesto HIAE derivado dele e das auditorias HICG, HISI e HIAC vivas. As contagens do invariante `multidomain_cryptographic_completeness` (`domains_total`, `domains_populated`, `domains_empty`) são projetadas para a visão de 14 domínios antes do cálculo, de modo que a projeção coincide exatamente com a recalculada a partir do atestado HIAT vivo do dossiê de 14 domínios. O invariante de completude aceita `13` (artefatos legados) ou `14` domínios.
+- **Verificação offline**: `verify_dossier_hiat_domain_projection(dossier, attestation)` no CLI Python recalcula a projeção a partir do atestado e a compara com `source_audit_sha256` do domínio `conformidade-cientifica`; dossiês legados de 13 domínios retornam `hiat_domain_present: false` sem reprovação.
+- **Propagação**: o manifesto arquivável (HIAE), o pacote HIAB e o ZIP portátil, o comparador HIDE, a série HIAS e a cadeia de custódia HIAG passam a refletir os 14 domínios. A verificação cruzada do pacote HIAB (CLI Python e WebCrypto) aceita `domain_count` `14` ou `13` (pacotes legados).
+- **Privacidade**: `redacted_fields` lista `personal_entries.narrative` e `personal_profile.alias`.

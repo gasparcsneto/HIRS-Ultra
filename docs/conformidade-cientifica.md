@@ -17,7 +17,7 @@ A fase **HIAT** adiciona ao HIRS Ultra um atestado estrutural e criptográfico l
 | 2 | `zero_pii_exposure_contract` | Sim | Exclusão estrutural de `personal_entries.narrative` e `personal_profile.alias` em todos os módulos auditados |
 | 3 | `structural_referential_integrity` | Sim | Zero vínculos de evidência órfãos, 12 tabelas SQLCipher auditadas e zero achados estruturais |
 | 4 | `ontology_atlas_coverage` | Não (observação empírica) | Elementos do Atlas com/sem vínculos de evidência (`atendido` se > 0, caso contrário `observacao_descritiva`) |
-| 5 | `multidomain_cryptographic_completeness` | Sim | 13 domínios HICP, 4 digests de componentes HIAE e correspondência exata `manifest.master_sha256 == dossier.master_sha256` |
+| 5 | `multidomain_cryptographic_completeness` | Sim | 14 domínios HICP (ou 13 em artefatos legados), 4 digests de componentes HIAE e correspondência exata `manifest.master_sha256 == dossier.master_sha256` |
 | 6 | `non_inferential_abstention_present` | Sim | Presença de declarações explícitas de abstenção descritiva nos módulos HICP, HIAE, HICG, HISI, HIAC e HIAT |
 | 7 | `reproducibility_offline_verifiable` | Sim | Presença dos 5 digests SHA-256 canônicos de origem e compatibilidade com verificação offline `--verify-attestation` |
 
@@ -50,3 +50,7 @@ Códigos de saída da CLI:
 ## Interface (`#conformidade-cientifica` em `#analise`)
 
 A seção **Conformidade científica (HIAT)** exibe o banner de abstenção, KPIs de digests e contagens, barra SVG descritiva dos 7 invariantes, tabela completa do checklist, exportação local em JSON e HTML imprimível (zero `<script>`), verificador local WebCrypto (sem envio ao servidor) e suporte nativo ao encadeamento de atestados em `#cadeia-custodia`.
+
+## HIAT como 14º domínio do dossiê consolidado
+
+O atestado HIAT integra o dossiê consolidado HICP como 14º domínio (`domain_key: "conformidade-cientifica"`). Como o atestado referencia o `master_sha256` do dossiê, o domínio não embute `attestation_sha256`: seu `source_audit_sha256` é o SHA-256 da projeção descritiva não circular dos estados e contagens dos 7 invariantes, calculada a partir das fontes não HIAT (dossiê de 13 domínios, manifesto HIAE, HICG, HISI e HIAC) e projetada para a visão de 14 domínios. Detalhes em `docs/verificacao-dossie-consolidado.md`.
