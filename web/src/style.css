@@ -2303,6 +2303,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .custody-ledger-controls,
 .custody-ledger-live,
 .custody-ledger-append,
+.custody-ledger-load,
 .custody-ledger-verifier,
 .custody-ledger-svg-wrap {
   width: 100%;
@@ -2324,6 +2325,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .custody-ledger-controls label,
 .custody-ledger-live label,
 .custody-ledger-append label,
+.custody-ledger-load label,
 .custody-ledger-verifier label {
   display: flex;
   flex-direction: column;
@@ -2338,6 +2340,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .custody-ledger-controls input[type='file'],
 .custody-ledger-live input[type='file'],
 .custody-ledger-append input[type='file'],
+.custody-ledger-load input[type='file'],
 .custody-ledger-verifier input[type='file'] {
   width: 100%;
   max-width: 100%;
@@ -2363,7 +2366,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 }
 
 .custody-ledger-kpis code,
-.custody-ledger-verifier code {
+.custody-ledger-verifier code,
+.custody-ledger-load code {
   word-break: break-all;
   overflow-wrap: anywhere;
 }

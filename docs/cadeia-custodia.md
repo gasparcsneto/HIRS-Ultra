@@ -89,3 +89,20 @@ Comportamento a partir da HIUA (contrato `hirs-ultra.analysis.custody-ledger/v1`
 4. **Somente navegador:** a HIUA altera apenas o fluxo da interface; a CLI (`--batch-audit`, `--verify-ledger`, `--append-ledger`) e o endpoint vivo permanecem inalterados. Nenhum arquivo é enviado ao servidor e os campos privados `personal_entries.narrative` e `personal_profile.alias` continuam estruturalmente excluídos.
 
 A verificação E2E estende a cadeia incrementalmente (4 → 5), adiciona o pacote HIAB atual (→ 6) e um manifesto HIAE local (→ 7), confere que as entradas e hashes anteriores permanecem idênticos e que a continuidade `prev_entry_sha256` é mantida, verifica a cadeia exportada via WebCrypto, cobre a rejeição de adulteração e confirma ausência de overflow horizontal em 320px.
+
+---
+
+## Carregamento de Livro-Razão Exportado como Cadeia em Tela (HILC)
+
+A fase **HILC** fecha uma lacuna de continuidade da interface `#cadeia-custodia`: até a HIUA, um livro-razão previamente exportado só podia voltar à cadeia em tela por meio da extensão incremental HIAL, que exige selecionar ao menos 1 novo artefato para anexar ("Selecione o livro-razão base (JSON) e ao menos 1 novo artefato JSON."). Não havia como retomar uma cadeia exportada apenas para inspecioná-la, reexportá-la ou continuá-la depois pelos controles HIAG.
+
+Comportamento a partir da HILC (contrato `hirs-ultra.analysis.custody-ledger/v1` inalterado e 100% retrocompatível):
+
+1. **Novo painel "Carregar Livro-Razão Exportado como Cadeia em Tela (HILC)"** em `#cadeia-custodia`: o usuário seleciona um livro-razão JSON exportado (pela interface, pelo livro-razão vivo HIAL ou pela CLI) e aciona **Carregar como cadeia em tela**.
+2. **Verificação prévia via WebCrypto:** o arquivo é verificado por `verifyCustodyLedgerOffline` por meio do novo auxiliar `loadCustodyLedgerOffline`. Se a verificação falhar (adulteração, elo quebrado, contagens divergentes, artefato inválido, esquema ou versão incompatível, JSON malformado), o carregamento é bloqueado, um alerta é exibido e a cadeia em tela permanece inalterada.
+3. **Preservação exata:** quando aprovado, o livro-razão passa a ser a cadeia em tela com todas as entradas, `sequence_index`, `entry_sha256`, elos `prev_entry_sha256`, `summary` e `ledger_sha256` exatamente como exportados, sem reordenação nem recálculo. A origem do carregamento é indicada na interface.
+4. **Continuidade com HIUA e HIAL:** depois do carregamento, os controles HIAG anexam à cauda da cadeia carregada (regra HIUA), preservando as entradas anteriores. A extensão incremental HIAL continua usando o próprio livro-razão base selecionado no seu painel.
+5. **Substituição explícita:** se já houver uma cadeia em tela, ela só é substituída pela cadeia carregada depois que a verificação é aprovada. "Iniciar nova cadeia" e "Limpar cadeia de custódia" continuam descartando a cadeia em tela.
+6. **Somente navegador:** a CLI (`--batch-audit`, `--verify-ledger`, `--append-ledger`) e o endpoint vivo permanecem inalterados. Nenhum arquivo é enviado ao servidor e os campos privados `personal_entries.narrative` e `personal_profile.alias` continuam estruturalmente excluídos.
+
+A verificação E2E exporta uma cadeia estendida, limpa a cadeia em tela, carrega o arquivo exportado sem anexar artefato, confere que total, `ledger_sha256`, entradas e elos coincidem com o arquivo exportado, anexa um artefato pelos controles HIAG e confere a preservação do prefixo e a continuidade `prev_entry_sha256`, verifica a cadeia reexportada via WebCrypto, cobre a rejeição de livro-razão adulterado e de JSON malformado sem alterar a cadeia em tela e confirma ausência de overflow horizontal em 320px.

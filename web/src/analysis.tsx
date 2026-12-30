@@ -8,6 +8,7 @@ import {
   buildCustodyLedgerSvg,
   buildPrintableCustodyLedgerHtml,
   fetchCustodyLedger,
+  loadCustodyLedgerOffline,
   sha256HexRawText,
   verifyCustodyLedgerOffline,
   buildComplianceAttestationSvg,
@@ -804,6 +805,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [custodyVerifyBusy, setCustodyVerifyBusy] = useState(false)
   const custodyFilesInputRef = useRef<HTMLInputElement | null>(null)
   const custodyVerifyInputRef = useRef<HTMLInputElement | null>(null)
+  const [custodyLoadRaw, setCustodyLoadRaw] = useState<unknown | null>(null)
+  const [custodyLoadName, setCustodyLoadName] = useState('')
+  const [custodyLoadBusy, setCustodyLoadBusy] = useState(false)
+  const [custodyLoadError, setCustodyLoadError] = useState<string | null>(null)
+  const [custodyLoadedSource, setCustodyLoadedSource] = useState<string | null>(null)
+  const custodyLoadInputRef = useRef<HTMLInputElement | null>(null)
   const [complianceAttestation, setComplianceAttestation] = useState<ComplianceAttestation | null>(null)
   const [attestationVerifyResult, setAttestationVerifyResult] = useState<LocalComplianceAttestationVerification | null>(null)
   const [attestationVerifyError, setAttestationVerifyError] = useState('')
@@ -3609,6 +3616,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         custodyAppendArtifacts,
       )
       setCustodyLedger(extended)
+      setCustodyLoadedSource(null)
       setCustodyStatus(
         `Cadeia estendida de forma incremental (HIAL): ${extended.summary.total_artifacts} artefatos encadeados preservando gênesis e hashes anteriores.`,
       )
@@ -3617,6 +3625,57 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     } finally {
       setCustodyAppendBusy(false)
     }
+  }
+
+  // HILC — Carregamento de livro-razão exportado como cadeia em tela, após verificação
+  // WebCrypto e sem anexar artefato. Um livro-razão reprovado não altera a cadeia exibida.
+  const handleCustodyLoadFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setCustodyLoadError(null)
+    try {
+      const text = await file.text()
+      const parsed: unknown = JSON.parse(text)
+      setCustodyLoadRaw(parsed)
+      setCustodyLoadName(file.name)
+    } catch {
+      setCustodyLoadRaw(null)
+      setCustodyLoadName('')
+      setCustodyLoadError(`Arquivo "${file.name}" não contém um JSON válido.`)
+    }
+  }
+
+  const handleLoadCustodyLedgerAsChain = async () => {
+    if (custodyLoadRaw === null) {
+      setCustodyLoadError('Selecione um livro-razão de custódia exportado (JSON) para carregar como cadeia em tela.')
+      return
+    }
+    const fileName = custodyLoadName || 'livro-razao-exportado.json'
+    setCustodyLoadBusy(true)
+    setCustodyLoadError(null)
+    try {
+      const loaded = await loadCustodyLedgerOffline(custodyLoadRaw, fileName)
+      setCustodyLedger(loaded)
+      setCustodyInputs([])
+      setCustodyError('')
+      setCustodyLoadedSource(fileName)
+      setCustodyStatus(
+        `Livro-razão "${fileName}" verificado via WebCrypto e carregado como cadeia em tela (HILC): ${loaded.summary.total_artifacts} artefato(s) encadeado(s), com entradas e hashes preservados. Os controles HIAG e a extensão incremental passam a anexar à cauda desta cadeia.`,
+      )
+    } catch (err) {
+      setCustodyLoadError(
+        err instanceof Error ? err.message : 'Falha ao carregar o livro-razão como cadeia em tela.',
+      )
+    } finally {
+      setCustodyLoadBusy(false)
+    }
+  }
+
+  const clearCustodyLoad = () => {
+    setCustodyLoadRaw(null)
+    setCustodyLoadName('')
+    setCustodyLoadError(null)
+    if (custodyLoadInputRef.current) custodyLoadInputRef.current.value = ''
   }
 
   const clearCustodyAppend = () => {
@@ -3749,6 +3808,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         ? 'Nova cadeia de custódia iniciada (HIUA). O próximo artefato adicionado pelos controles HIAG formará uma nova gênesis.'
         : 'Cadeia de custódia local limpa.',
     )
+    setCustodyLoadedSource(null)
     if (custodyFilesInputRef.current) custodyFilesInputRef.current.value = ''
   }
 
@@ -10329,6 +10389,52 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </>
               )}
               {custodyStatus && <p className="muted small" role="status">{custodyStatus}</p>}
+
+              <div className="card custody-ledger-load" data-testid="custody-load-card">
+                <h3>Carregar Livro-Razão Exportado como Cadeia em Tela (HILC)</h3>
+                <p className="muted small" data-testid="custody-load-note">
+                  Carregue um livro-razão de custódia previamente exportado (pela interface, pelo livro-razão vivo HIAL ou pela CLI) para retomá-lo como a cadeia atualmente exibida, sem precisar anexar um novo artefato. O arquivo é verificado antes via WebCrypto; se a verificação falhar, o carregamento é bloqueado e a cadeia em tela permanece inalterada. As entradas, os <code>entry_sha256</code> e os elos <code>prev_entry_sha256</code> são preservados exatamente como exportados. Se já houver uma cadeia em tela, ela é substituída pela cadeia carregada somente após a verificação ser aprovada.
+                </p>
+                <div className="custody-ledger-control-row">
+                  <label>
+                    Livro-razão exportado (JSON){' '}
+                    <input
+                      ref={custodyLoadInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      data-testid="custody-load-input"
+                      aria-label="Selecionar livro-razão de custódia exportado para carregar como cadeia em tela"
+                      onChange={(e) => void handleCustodyLoadFileChange(e)}
+                    />
+                  </label>
+                </div>
+                {custodyLoadName && (
+                  <p className="muted small" data-testid="custody-load-selected">
+                    Arquivo selecionado: <code>{custodyLoadName}</code>
+                  </p>
+                )}
+                <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Ações de carregamento do livro-razão exportado">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="custody-load-btn"
+                    disabled={custodyLoadBusy || custodyBusy || custodyLoadRaw === null}
+                    onClick={() => void handleLoadCustodyLedgerAsChain()}
+                  >
+                    Carregar como cadeia em tela
+                  </button>
+                  <button type="button" className="button secondary" onClick={clearCustodyLoad}>
+                    Limpar seleção de livro-razão
+                  </button>
+                </div>
+                {custodyLoadBusy && <p className="muted small" role="status">Verificando livro-razão via WebCrypto antes de carregar…</p>}
+                {custodyLoadError && <p className="error-text small" role="alert" data-testid="custody-load-error">{custodyLoadError}</p>}
+                {custodyLedger && custodyLoadedSource && (
+                  <p className="muted small" role="status" data-testid="custody-loaded-source">
+                    Cadeia em tela carregada de <code>{custodyLoadedSource}</code> (HILC), verificada via WebCrypto.
+                  </p>
+                )}
+              </div>
 
               <div className="card custody-ledger-append" data-testid="custody-append-card">
                 <h3>Extensão Incremental da Cadeia de Custódia (HIAL)</h3>
