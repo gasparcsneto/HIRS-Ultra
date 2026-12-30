@@ -19,6 +19,75 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - name: Preparar dependências web
+        id: playwright-version
+        run: |
+          npm --prefix web ci
+          version=$(node -p 'require("./web/package-lock.json").packages["node_modules/@playwright/test"].version')
+          test -n "$version"
+          echo "key=playwright-v1-$RUNNER_OS-ubuntu24.04-$RUNNER_ARCH-$version" >> "$GITHUB_OUTPUT"
+      - name: Restaurar cache dos navegadores e pacotes do sistema
+        id: playwright-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/playwright-apt-cache
+          key: ${{ steps.playwright-version.outputs.key }}
+      - name: Instalar dependências do sistema e navegadores
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo tee /etc/apt/apt.conf.d/99-hirs-playwright >/dev/null <<'EOF'
+          Acquire::Retries "3";
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          APT::Keep-Downloaded-Packages "true";
+          EOF
+
+          mkdir -p "$HOME/playwright-apt-cache"
+          shopt -s nullglob
+          cached=("$HOME"/playwright-apt-cache/*.deb)
+          if (( ${#cached[@]} > 0 )); then
+            sudo cp -a "${cached[@]}" /var/cache/apt/archives/
+          fi
+
+          # Baixar antes de instalar permite interromper um download lento sem interromper o dpkg.
+          echo 'APT::Get::Download-Only "true";' | sudo tee /etc/apt/apt.conf.d/99-hirs-playwright-download >/dev/null
+          download_deps() {
+            (cd web && sudo env "PATH=$PATH" timeout --kill-after=10s "$1" node "$GITHUB_WORKSPACE/web/node_modules/@playwright/test/cli.js" install-deps chromium webkit)
+          }
+          if ! download_deps 6m; then
+            echo "::warning::Download dos pacotes do sistema falhou ou excedeu 6 minutos; tentando o espelho oficial archive.ubuntu.com."
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+              if [ -f "$file" ]; then
+                sudo sed -i -E 's#http://(azure\.archive|us-east-2\.ec2\.archive)\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$file"
+              fi
+            done
+            sleep 2
+            download_deps 8m
+          fi
+          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright-download
+          (cd web && npx playwright install-deps chromium webkit)
+          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright
+
+          downloaded=(/var/cache/apt/archives/*.deb)
+          if (( ${#downloaded[@]} > 0 )); then
+            cp -a "${downloaded[@]}" "$HOME/playwright-apt-cache/"
+          fi
+          shopt -u nullglob
+
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            (cd web && npx playwright install chromium webkit)
+          fi
+      - name: Salvar cache dos navegadores e pacotes do sistema
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/playwright-apt-cache
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
       - name: Rust e SQLCipher
         run: |
           cargo fmt --all -- --check
@@ -33,9 +102,7 @@ jobs:
           "$RUNNER_TEMP/hirs-venv/bin/python" -m unittest discover -s tests -v
       - name: Interface e navegadores
         run: |
-          npm --prefix web ci
           npm --prefix web run build
-          (cd web && npx playwright install --with-deps chromium webkit)
           npm --prefix web test
 
   secrets:

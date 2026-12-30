@@ -175,3 +175,32 @@ checkout exclusivo, reconstrua somente o pacote usando
 Guarde o JSON, o log e o SHA no registro local. Essa verificação cobre
 o catálogo, a classificação e os guias de observação daquele
 executável. O preflight e os eventos de CI mantêm suas verificações.
+
+## Instalação dos navegadores na CI
+
+Na primeira tentativa da execução
+[#617](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644085115/attempts/1),
+o comando `npx playwright install --with-deps chromium webkit` baixou
+222 MB de pacotes do sistema em 21 min 42 s pelo espelho
+`azure.archive.ubuntu.com`. O job foi cancelado ao atingir 45 minutos;
+os downloads dos navegadores levaram poucos segundos e nenhum teste falhou.
+
+Antes das etapas de Rust e Python, a CI restaura o cache de
+`~/.cache/ms-playwright` e dos pacotes `.deb`, com chave baseada no sistema,
+na arquitetura e na versão exata de `@playwright/test` em
+`web/package-lock.json`. Os navegadores são baixados somente quando não há
+cache; as dependências do sistema de Chromium e WebKit são instaladas em
+todas as execuções. O cache é salvo logo após essa instalação.
+
+O APT usa até três novas tentativas e tempo limite de conexão de 20 segundos.
+Os pacotes são baixados previamente: se esse download falhar ou ultrapassar
+6 minutos, ele é repetido uma vez em `https://archive.ubuntu.com/ubuntu`,
+mantendo a verificação de assinaturas do APT. A etapa de instalação tem
+limite próprio de 20 minutos. Os testes Rust, Python e Playwright, os
+projetos `chromium-desktop` e `webkit-iphone`, suas configurações de
+repetição e a varredura de segredos permanecem inalterados.
+
+O GitHub limita o acesso ao cache à branch atual, à branch padrão e, em
+pull requests, à branch base. Por isso, a primeira execução de uma nova
+branch empilhada pode começar sem cache; a troca de espelho também se aplica
+nesse caso.
