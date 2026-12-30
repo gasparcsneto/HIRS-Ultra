@@ -4275,6 +4275,297 @@ export function buildPrintableCustodyLedgerHtml(ledger: CustodyLedger, exportedA
   ].join('\n')
 }
 
+// HICL — Comparação offline descritiva entre dois livros-razão de custódia
+// (hirs-ultra.analysis.custody-ledger/v1). Ambos os lados são verificados antes via
+// WebCrypto (verifyCustodyLedgerOffline). Se qualquer lado for reprovado, a comparação
+// é bloqueada e apenas a validade de cada lado é relatada. Quando ambos são válidos, o
+// resultado registra somente fatos descritivos: comprimento do prefixo compartilhado
+// (entradas com entry_sha256 idêntico, posição a posição), índice da primeira divergência
+// e, nesse índice, rótulo, tipo e hash de cada lado, contagens de entradas e quantas
+// entradas existem apenas em um lado. Nenhum escore, ranking ou inferência é produzido.
+export const CUSTODY_LEDGER_COMPARISON_SCHEMA = 'hirs-ultra.analysis.custody-ledger-comparison/v1'
+export const CUSTODY_LEDGER_COMPARISON_VERSION = 1
+export const CUSTODY_COMPARISON_ABSTENTION_TEXT =
+  'Comparação offline estritamente descritiva entre dois livros-razão de custódia HIRS Ultra. ' +
+  'Registra exclusivamente a validade de cada livro-razão, o prefixo compartilhado de hashes ' +
+  'entry_sha256, a primeira divergência posicional e contagens de entradas, mantendo abstenção ' +
+  'explícita de inferência conjunta ou clínica e nunca representando escore, similaridade, ' +
+  'tendência, progressão clínica, confiabilidade, ranking ou diagnóstico.'
+
+export type CustodyLedgerComparisonRelationship =
+  | 'identical'
+  | 'a_strict_prefix_of_b'
+  | 'b_strict_prefix_of_a'
+  | 'divergent'
+  | 'not_compared'
+
+export interface CustodyLedgerComparisonSide {
+  source_label: string
+  ledger_valid: boolean
+  chain_intact: boolean | null
+  entry_count: number | null
+  ledger_sha256: string | null
+  reasons: string[]
+}
+
+export interface CustodyLedgerComparisonEntryRef {
+  present: boolean
+  sequence_index: number | null
+  artifact_label: string | null
+  artifact_kind: string | null
+  entry_sha256: string | null
+}
+
+export interface CustodyLedgerComparisonDivergence {
+  index: number
+  side_a: CustodyLedgerComparisonEntryRef
+  side_b: CustodyLedgerComparisonEntryRef
+}
+
+export interface CustodyLedgerComparison {
+  schema: typeof CUSTODY_LEDGER_COMPARISON_SCHEMA
+  version: number
+  abstention_statement: string
+  side_a: CustodyLedgerComparisonSide
+  side_b: CustodyLedgerComparisonSide
+  both_ledgers_valid: boolean
+  comparison_performed: boolean
+  shared_prefix_length: number | null
+  first_divergence_index: number | null
+  first_divergence: CustodyLedgerComparisonDivergence | null
+  entries_only_in_a: number | null
+  entries_only_in_b: number | null
+  identical: boolean | null
+  a_is_strict_prefix_of_b: boolean | null
+  b_is_strict_prefix_of_a: boolean | null
+  relationship: CustodyLedgerComparisonRelationship
+}
+
+interface CustodyComparisonParsedEntry {
+  sequence_index: number
+  artifact_label: string
+  artifact_kind: string
+  entry_sha256: string
+}
+
+async function verifyCustodyComparisonSide(
+  raw: unknown,
+  sourceLabel: string,
+): Promise<{ side: CustodyLedgerComparisonSide; entries: CustodyComparisonParsedEntry[] }> {
+  try {
+    const check = await verifyCustodyLedgerOffline(raw, sourceLabel)
+    const obj = raw as Record<string, unknown>
+    const entries = Array.isArray(obj.entries)
+      ? (obj.entries as Array<Record<string, unknown>>).map((e) => ({
+          sequence_index: Number(e.sequence_index),
+          artifact_label: String(e.artifact_label),
+          artifact_kind: String(e.artifact_kind),
+          entry_sha256: String(e.entry_sha256),
+        }))
+      : []
+    return {
+      side: {
+        source_label: sourceLabel,
+        ledger_valid: check.ledger_valid,
+        chain_intact: check.chain_intact,
+        entry_count: entries.length,
+        ledger_sha256: typeof obj.ledger_sha256 === 'string' ? obj.ledger_sha256 : null,
+        reasons: [...check.reasons],
+      },
+      entries,
+    }
+  } catch (err) {
+    return {
+      side: {
+        source_label: sourceLabel,
+        ledger_valid: false,
+        chain_intact: null,
+        entry_count: null,
+        ledger_sha256: null,
+        reasons: [err instanceof Error ? err.message : 'Falha ao verificar o livro-razão via WebCrypto.'],
+      },
+      entries: [],
+    }
+  }
+}
+
+function custodyComparisonEntryRef(
+  entries: CustodyComparisonParsedEntry[],
+  zeroBasedIndex: number,
+): CustodyLedgerComparisonEntryRef {
+  if (zeroBasedIndex >= entries.length) {
+    return { present: false, sequence_index: null, artifact_label: null, artifact_kind: null, entry_sha256: null }
+  }
+  const e = entries[zeroBasedIndex]
+  return {
+    present: true,
+    sequence_index: e.sequence_index,
+    artifact_label: e.artifact_label,
+    artifact_kind: e.artifact_kind,
+    entry_sha256: e.entry_sha256,
+  }
+}
+
+export async function compareCustodyLedgersOffline(
+  rawA: unknown,
+  labelA: string,
+  rawB: unknown,
+  labelB: string,
+): Promise<CustodyLedgerComparison> {
+  const a = await verifyCustodyComparisonSide(rawA, labelA)
+  const b = await verifyCustodyComparisonSide(rawB, labelB)
+  const bothValid = a.side.ledger_valid && b.side.ledger_valid
+  const base = {
+    schema: CUSTODY_LEDGER_COMPARISON_SCHEMA as typeof CUSTODY_LEDGER_COMPARISON_SCHEMA,
+    version: CUSTODY_LEDGER_COMPARISON_VERSION,
+    abstention_statement: CUSTODY_COMPARISON_ABSTENTION_TEXT,
+    side_a: a.side,
+    side_b: b.side,
+    both_ledgers_valid: bothValid,
+  }
+  if (!bothValid) {
+    return {
+      ...base,
+      comparison_performed: false,
+      shared_prefix_length: null,
+      first_divergence_index: null,
+      first_divergence: null,
+      entries_only_in_a: null,
+      entries_only_in_b: null,
+      identical: null,
+      a_is_strict_prefix_of_b: null,
+      b_is_strict_prefix_of_a: null,
+      relationship: 'not_compared',
+    }
+  }
+  const ea = a.entries
+  const eb = b.entries
+  let prefix = 0
+  while (prefix < ea.length && prefix < eb.length && ea[prefix].entry_sha256 === eb[prefix].entry_sha256) {
+    prefix += 1
+  }
+  const identical = prefix === ea.length && prefix === eb.length
+  const aPrefixOfB = prefix === ea.length && ea.length < eb.length
+  const bPrefixOfA = prefix === eb.length && eb.length < ea.length
+  const relationship: CustodyLedgerComparisonRelationship = identical
+    ? 'identical'
+    : aPrefixOfB
+      ? 'a_strict_prefix_of_b'
+      : bPrefixOfA
+        ? 'b_strict_prefix_of_a'
+        : 'divergent'
+  const divergenceIndex = identical ? null : prefix + 1
+  return {
+    ...base,
+    comparison_performed: true,
+    shared_prefix_length: prefix,
+    first_divergence_index: divergenceIndex,
+    first_divergence:
+      divergenceIndex === null
+        ? null
+        : {
+            index: divergenceIndex,
+            side_a: custodyComparisonEntryRef(ea, prefix),
+            side_b: custodyComparisonEntryRef(eb, prefix),
+          },
+    entries_only_in_a: ea.length - prefix,
+    entries_only_in_b: eb.length - prefix,
+    identical,
+    a_is_strict_prefix_of_b: aPrefixOfB,
+    b_is_strict_prefix_of_a: bPrefixOfA,
+    relationship,
+  }
+}
+
+export function custodyLedgerComparisonRelationshipLabel(rel: CustodyLedgerComparisonRelationship): string {
+  switch (rel) {
+    case 'identical':
+      return 'Livros-razão idênticos (todas as entradas com entry_sha256 coincidente)'
+    case 'a_strict_prefix_of_b':
+      return 'O lado A é prefixo estrito do lado B (B é extensão estrita de A)'
+    case 'b_strict_prefix_of_a':
+      return 'O lado B é prefixo estrito do lado A (A é extensão estrita de B)'
+    case 'divergent':
+      return 'Divergência: nenhum lado é prefixo do outro'
+    default:
+      return 'Comparação não realizada: ao menos um livro-razão foi reprovado na verificação WebCrypto'
+  }
+}
+
+export function buildPrintableCustodyLedgerComparisonHtml(
+  result: CustodyLedgerComparison,
+  exportedAt: string,
+): string {
+  const esc = (v: unknown) =>
+    String(v ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  const sideRow = (name: string, s: CustodyLedgerComparisonSide) =>
+    `<tr><td>${esc(name)}</td><td>${esc(s.source_label)}</td><td><strong>${s.ledger_valid ? 'VÁLIDO' : 'REPROVADO'}</strong></td><td>${esc(s.entry_count ?? '—')}</td><td><code>${esc(s.ledger_sha256 ?? '—')}</code></td><td>${esc(s.reasons.length > 0 ? s.reasons.join('; ') : '—')}</td></tr>`
+  const refCell = (r: CustodyLedgerComparisonEntryRef) =>
+    r.present
+      ? `${esc(r.artifact_label)}<br><code>${esc(r.artifact_kind)}</code><br><code>${esc(r.entry_sha256)}</code>`
+      : 'Sem entrada neste índice (fim da cadeia)'
+  const div = result.first_divergence
+  const facts = result.comparison_performed
+    ? [
+        '<table><tbody>',
+        `<tr><th>Relação descritiva</th><td data-rel="${esc(result.relationship)}">${esc(custodyLedgerComparisonRelationshipLabel(result.relationship))}</td></tr>`,
+        `<tr><th>Prefixo compartilhado (entradas)</th><td>${esc(result.shared_prefix_length)}</td></tr>`,
+        `<tr><th>Índice da primeira divergência</th><td>${esc(result.first_divergence_index ?? 'Nenhuma (livros-razão idênticos)')}</td></tr>`,
+        `<tr><th>Entradas apenas no lado A</th><td>${esc(result.entries_only_in_a)}</td></tr>`,
+        `<tr><th>Entradas apenas no lado B</th><td>${esc(result.entries_only_in_b)}</td></tr>`,
+        '</tbody></table>',
+        div
+          ? [
+              '<h2>Primeira divergência</h2>',
+              '<table><thead><tr><th>Índice</th><th>Lado A (rótulo, tipo, entry_sha256)</th><th>Lado B (rótulo, tipo, entry_sha256)</th></tr></thead><tbody>',
+              `<tr><td>#${esc(div.index)}</td><td>${refCell(div.side_a)}</td><td>${refCell(div.side_b)}</td></tr>`,
+              '</tbody></table>',
+            ].join('\n')
+          : '',
+      ].join('\n')
+    : `<p><strong>Comparação bloqueada:</strong> ${esc(custodyLedgerComparisonRelationshipLabel(result.relationship))}.</p>`
+
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>HIRS Ultra — Comparação Offline de Livros-Razão de Custódia (HICL)</title>',
+    '<style>',
+    'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}',
+    'h1,h2{color:#0f172a;margin:0 0 8px 0;}',
+    'h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}',
+    'table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.84rem;}',
+    'th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}',
+    'th{background:#f8fafc;}',
+    'code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}',
+    '.sub{color:#475569;font-size:0.84rem;}',
+    '.abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}',
+    '@media print{body{margin:12mm;} section{break-inside:avoid;}}',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<h1>Comparação Offline de Livros-Razão de Custódia (HICL)</h1>',
+    `<p class="sub">Exportado em ${esc(exportedAt)} | Esquema <code>${esc(result.schema)}</code></p>`,
+    '<h2>Verificação prévia via WebCrypto</h2>',
+    '<table><thead><tr><th>Lado</th><th>Origem</th><th>Validade</th><th>Entradas</th><th>ledger_sha256</th><th>Motivos</th></tr></thead><tbody>',
+    sideRow('A', result.side_a),
+    sideRow('B', result.side_b),
+    '</tbody></table>',
+    '<h2>Fatos descritivos da comparação</h2>',
+    facts,
+    `<section class="abstention"><strong>Abstenção científica explícita:</strong> ${esc(result.abstention_statement)}</section>`,
+    '</body>',
+    '</html>',
+    '',
+  ].join('\n')
+}
+
 // ── HIAT: Atestado Descritivo de Conformidade Científica ──────────────────────
 
 export const COMPLIANCE_ATTESTATION_SCHEMA = 'hirs-ultra.analysis.compliance-attestation/v1'

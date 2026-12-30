@@ -2995,6 +2995,285 @@ def verify_custody_ledger(raw: Any) -> dict[str, Any]:
     }
 
 
+# === HICL: Comparação Offline Descritiva de Livros-Razão de Custódia ===
+
+CUSTODY_LEDGER_COMPARISON_SCHEMA = "hirs-ultra.analysis.custody-ledger-comparison/v1"
+CUSTODY_LEDGER_COMPARISON_VERSION = 1
+CUSTODY_COMPARISON_ABSTENTION_TEXT = (
+    "Comparação offline estritamente descritiva entre dois livros-razão de custódia HIRS Ultra. "
+    "Registra exclusivamente a validade de cada livro-razão, o prefixo compartilhado de hashes "
+    "entry_sha256, a primeira divergência posicional e contagens de entradas, mantendo abstenção "
+    "explícita de inferência conjunta ou clínica e nunca representando escore, similaridade, "
+    "tendência, progressão clínica, confiabilidade, ranking ou diagnóstico."
+)
+
+CUSTODY_COMPARISON_RELATIONSHIP_LABELS = {
+    "identical": "Livros-razão idênticos (todas as entradas com entry_sha256 coincidente)",
+    "a_strict_prefix_of_b": "O lado A é prefixo estrito do lado B (B é extensão estrita de A)",
+    "b_strict_prefix_of_a": "O lado B é prefixo estrito do lado A (A é extensão estrita de B)",
+    "divergent": "Divergência: nenhum lado é prefixo do outro",
+    "not_compared": (
+        "Comparação não realizada: ao menos um livro-razão foi reprovado na verificação"
+    ),
+}
+
+
+def _custody_comparison_side(raw: Any, source_label: str) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    check = verify_custody_ledger(raw)
+    obj = raw if isinstance(raw, dict) else {}
+    entries = [e for e in obj.get("entries", []) if isinstance(e, dict)]
+    side = {
+        "source_label": source_label,
+        "ledger_valid": bool(check["ledger_valid"]),
+        "chain_intact": bool(check["chain_intact"]),
+        "entry_count": len(entries),
+        "ledger_sha256": obj.get("ledger_sha256") if isinstance(obj.get("ledger_sha256"), str) else None,
+        "reasons": _custody_verification_reasons(check),
+    }
+    return side, entries
+
+
+def _custody_verification_reasons(check: dict[str, Any]) -> list[str]:
+    reasons: list[str] = []
+    for chk in check.get("entry_checks", []):
+        if not chk.get("sequence_index_valid", True):
+            reasons.append(f"sequence_index divergente na entrada #{chk.get('expected_sequence_index')}")
+        if not chk.get("prev_link_valid", True):
+            reasons.append(f"elo prev_entry_sha256 quebrado na entrada #{chk.get('expected_sequence_index')}")
+        if not chk.get("entry_sha256_valid", True):
+            reasons.append(f"entry_sha256 divergente na entrada #{chk.get('expected_sequence_index')}")
+        if not chk.get("artifact_valid", True):
+            reasons.append(f"artefato inválido na entrada #{chk.get('expected_sequence_index')}")
+    if not check.get("summary_counts_valid", True):
+        reasons.append("Contagens do resumo (summary) divergem das entradas listadas.")
+    if not check.get("ledger_sha256_valid", True):
+        reasons.append("ledger_sha256 de topo diverge do valor recalculado.")
+    return reasons
+
+
+def _custody_comparison_entry_ref(entries: list[dict[str, Any]], zero_based: int) -> dict[str, Any]:
+    if zero_based >= len(entries):
+        return {
+            "present": False,
+            "sequence_index": None,
+            "artifact_label": None,
+            "artifact_kind": None,
+            "entry_sha256": None,
+        }
+    e = entries[zero_based]
+    return {
+        "present": True,
+        "sequence_index": e.get("sequence_index"),
+        "artifact_label": e.get("artifact_label"),
+        "artifact_kind": e.get("artifact_kind"),
+        "entry_sha256": e.get("entry_sha256"),
+    }
+
+
+def compare_custody_ledgers(
+    raw_a: Any, label_a: str, raw_b: Any, label_b: str
+) -> dict[str, Any]:
+    """Compara descritivamente dois livros-razão de custódia após verificar ambos (HICL)."""
+    side_a, entries_a = _custody_comparison_side(raw_a, label_a)
+    side_b, entries_b = _custody_comparison_side(raw_b, label_b)
+    both_valid = side_a["ledger_valid"] and side_b["ledger_valid"]
+    result: dict[str, Any] = {
+        "schema": CUSTODY_LEDGER_COMPARISON_SCHEMA,
+        "version": CUSTODY_LEDGER_COMPARISON_VERSION,
+        "abstention_statement": CUSTODY_COMPARISON_ABSTENTION_TEXT,
+        "side_a": side_a,
+        "side_b": side_b,
+        "both_ledgers_valid": both_valid,
+    }
+    if not both_valid:
+        result.update(
+            {
+                "comparison_performed": False,
+                "shared_prefix_length": None,
+                "first_divergence_index": None,
+                "first_divergence": None,
+                "entries_only_in_a": None,
+                "entries_only_in_b": None,
+                "identical": None,
+                "a_is_strict_prefix_of_b": None,
+                "b_is_strict_prefix_of_a": None,
+                "relationship": "not_compared",
+            }
+        )
+        return result
+
+    prefix = 0
+    while (
+        prefix < len(entries_a)
+        and prefix < len(entries_b)
+        and entries_a[prefix].get("entry_sha256") == entries_b[prefix].get("entry_sha256")
+    ):
+        prefix += 1
+    identical = prefix == len(entries_a) and prefix == len(entries_b)
+    a_prefix_of_b = prefix == len(entries_a) and len(entries_a) < len(entries_b)
+    b_prefix_of_a = prefix == len(entries_b) and len(entries_b) < len(entries_a)
+    if identical:
+        relationship = "identical"
+    elif a_prefix_of_b:
+        relationship = "a_strict_prefix_of_b"
+    elif b_prefix_of_a:
+        relationship = "b_strict_prefix_of_a"
+    else:
+        relationship = "divergent"
+    divergence_index = None if identical else prefix + 1
+    result.update(
+        {
+            "comparison_performed": True,
+            "shared_prefix_length": prefix,
+            "first_divergence_index": divergence_index,
+            "first_divergence": (
+                None
+                if divergence_index is None
+                else {
+                    "index": divergence_index,
+                    "side_a": _custody_comparison_entry_ref(entries_a, prefix),
+                    "side_b": _custody_comparison_entry_ref(entries_b, prefix),
+                }
+            ),
+            "entries_only_in_a": len(entries_a) - prefix,
+            "entries_only_in_b": len(entries_b) - prefix,
+            "identical": identical,
+            "a_is_strict_prefix_of_b": a_prefix_of_b,
+            "b_is_strict_prefix_of_a": b_prefix_of_a,
+            "relationship": relationship,
+        }
+    )
+    return result
+
+
+def _format_human_custody_comparison(result: dict[str, Any]) -> str:
+    lines = [
+        f"Comparação Offline de Livros-Razão de Custódia HICL ({result['schema']})",
+    ]
+    for name, key in (("A", "side_a"), ("B", "side_b")):
+        side = result[key]
+        lines.append(
+            f"  Lado {name}              : {'VÁLIDO' if side['ledger_valid'] else 'REPROVADO'} · "
+            f"{side['source_label']} · entradas={side['entry_count']} · ledger_sha256={side['ledger_sha256']}"
+        )
+        for reason in side["reasons"]:
+            lines.append(f"      motivo: {reason}")
+    lines.append(
+        f"  Relação descritiva  : {CUSTODY_COMPARISON_RELATIONSHIP_LABELS[result['relationship']]}"
+    )
+    if result["comparison_performed"]:
+        lines.append(f"  Prefixo compartilhado: {result['shared_prefix_length']} entrada(s)")
+        lines.append(
+            "  Primeira divergência : "
+            + (str(result["first_divergence_index"]) if result["first_divergence_index"] is not None else "nenhuma")
+        )
+        div = result["first_divergence"]
+        if div is not None:
+            for name, key in (("A", "side_a"), ("B", "side_b")):
+                ref = div[key]
+                if ref["present"]:
+                    lines.append(
+                        f"      lado {name} #{div['index']}: {ref['artifact_label']} ({ref['artifact_kind']}) "
+                        f"entry={ref['entry_sha256']}"
+                    )
+                else:
+                    lines.append(f"      lado {name} #{div['index']}: sem entrada neste índice (fim da cadeia)")
+        lines.append(f"  Entradas apenas em A : {result['entries_only_in_a']}")
+        lines.append(f"  Entradas apenas em B : {result['entries_only_in_b']}")
+    return "\n".join(lines)
+
+
+def render_custody_comparison_html_report(result: dict[str, Any]) -> str:
+    """Gera relatório HTML imprimível autocontido da comparação HICL (zero recursos externos)."""
+    esc = html.escape
+
+    def side_row(name: str, side: dict[str, Any]) -> str:
+        reasons = "; ".join(side["reasons"]) if side["reasons"] else "—"
+        return (
+            "<tr>"
+            f"<td>{esc(name)}</td>"
+            f"<td>{esc(side['source_label'])}</td>"
+            f"<td><strong>{'VÁLIDO' if side['ledger_valid'] else 'REPROVADO'}</strong></td>"
+            f"<td>{esc(str(side['entry_count']) if side['entry_count'] is not None else '—')}</td>"
+            f"<td><code>{esc(side['ledger_sha256'] or '—')}</code></td>"
+            f"<td>{esc(reasons)}</td>"
+            "</tr>"
+        )
+
+    def ref_cell(ref: dict[str, Any]) -> str:
+        if not ref["present"]:
+            return "Sem entrada neste índice (fim da cadeia)"
+        return (
+            f"{esc(ref['artifact_label'])}<br><code>{esc(ref['artifact_kind'])}</code><br>"
+            f"<code>{esc(ref['entry_sha256'])}</code>"
+        )
+
+    parts = [
+        "<!DOCTYPE html>",
+        '<html lang="pt-BR">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>HIRS Ultra — Comparação Offline de Livros-Razão de Custódia (HICL)</title>",
+        "<style>",
+        "body{font-family:system-ui,-apple-system,Segoe UI,Roboto,DejaVu Sans,sans-serif;color:#111827;background:#ffffff;margin:24px;line-height:1.45;}",
+        "h1,h2{color:#0f172a;margin:0 0 8px 0;}",
+        "h2{margin-top:20px;font-size:1.1rem;border-bottom:1px solid #cbd5e1;padding-bottom:4px;}",
+        "table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.84rem;}",
+        "th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;word-break:break-word;}",
+        "th{background:#f8fafc;}",
+        "code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.78rem;word-break:break-all;}",
+        ".abstention{margin-top:20px;padding:12px;border:1px solid #cbd5e1;background:#f8fafc;font-size:0.86rem;}",
+        "@media print{body{margin:12mm;}}",
+        "</style>",
+        "</head>",
+        "<body>",
+        "<h1>Comparação Offline de Livros-Razão de Custódia (HICL)</h1>",
+        f"<p>Esquema <code>{esc(result['schema'])}</code></p>",
+        "<h2>Verificação prévia</h2>",
+        "<table><thead><tr><th>Lado</th><th>Origem</th><th>Validade</th><th>Entradas</th><th>ledger_sha256</th><th>Motivos</th></tr></thead><tbody>",
+        side_row("A", result["side_a"]),
+        side_row("B", result["side_b"]),
+        "</tbody></table>",
+        "<h2>Fatos descritivos da comparação</h2>",
+        f"<p><strong>Relação descritiva:</strong> {esc(CUSTODY_COMPARISON_RELATIONSHIP_LABELS[result['relationship']])}</p>",
+    ]
+    if result["comparison_performed"]:
+        div_label = (
+            str(result["first_divergence_index"])
+            if result["first_divergence_index"] is not None
+            else "Nenhuma (livros-razão idênticos)"
+        )
+        parts.append(
+            "<table><tbody>"
+            f"<tr><th>Prefixo compartilhado (entradas)</th><td>{esc(str(result['shared_prefix_length']))}</td></tr>"
+            f"<tr><th>Índice da primeira divergência</th><td>{esc(div_label)}</td></tr>"
+            f"<tr><th>Entradas apenas no lado A</th><td>{esc(str(result['entries_only_in_a']))}</td></tr>"
+            f"<tr><th>Entradas apenas no lado B</th><td>{esc(str(result['entries_only_in_b']))}</td></tr>"
+            "</tbody></table>"
+        )
+        div = result["first_divergence"]
+        if div is not None:
+            parts.append(
+                "<h2>Primeira divergência</h2>"
+                "<table><thead><tr><th>Índice</th><th>Lado A (rótulo, tipo, entry_sha256)</th>"
+                "<th>Lado B (rótulo, tipo, entry_sha256)</th></tr></thead><tbody>"
+                f"<tr><td>#{esc(str(div['index']))}</td><td>{ref_cell(div['side_a'])}</td><td>{ref_cell(div['side_b'])}</td></tr>"
+                "</tbody></table>"
+            )
+    else:
+        parts.append("<p><strong>Comparação bloqueada:</strong> ao menos um livro-razão foi reprovado na verificação.</p>")
+    parts.extend(
+        [
+            f'<section class="abstention"><strong>Abstenção científica explícita:</strong> {esc(result["abstention_statement"])}</section>',
+            "</body>",
+            "</html>",
+            "",
+        ]
+    )
+    return "\n".join(parts)
+
+
 def render_custody_svg(entries: list[dict[str, Any]]) -> str:
     """Gera diagrama SVG descritivo inline do encadeamento criptográfico (#1 -> #2 -> ...)."""
     if not entries:
@@ -3755,6 +4034,14 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica um livro-razão base HIAG/HIAL e anexa 1+ novos artefatos à cadeia sem quebrar a gênesis: '--append-ledger base_ledger.json artefato1.json [artefato2.json ...]'.",
     )
     parser.add_argument(
+        "--compare-ledgers",
+        type=Path,
+        nargs=2,
+        default=None,
+        metavar=("LEDGER_A", "LEDGER_B"),
+        help="Compara offline e descritivamente dois livros-razão de custódia (hirs-ultra.analysis.custody-ledger/v1) após verificar ambos (HICL).",
+    )
+    parser.add_argument(
         "--verify-attestation",
         type=Path,
         default=None,
@@ -3785,6 +4072,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.batch_audit,
                 args.append_ledger,
                 args.verify_ledger,
+                args.compare_ledgers,
                 args.verify_attestation,
             )
             if flag is not None
@@ -3793,7 +4081,7 @@ def main(argv: list[str] | None = None) -> int:
             special_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
         ):
             raise SnapshotValidationError(
-                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --append-ledger, --verify-ledger e --verify-attestation são mutuamente exclusivos entre si e com outros modos."
+                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --append-ledger, --verify-ledger, --compare-ledgers e --verify-attestation são mutuamente exclusivos entre si e com outros modos."
             )
 
         if args.verify_attestation is not None:
@@ -3866,6 +4154,27 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(ledger, ensure_ascii=False, indent=2))
             else:
                 print(_format_human_custody_ledger(ledger))
+            return 0 if ok else 1
+
+        if args.compare_ledgers is not None:
+            path_a, path_b = args.compare_ledgers
+            result = compare_custody_ledgers(
+                _load_json_file(path_a), path_a.name, _load_json_file(path_b), path_b.name
+            )
+            ok = bool(result["both_ledgers_valid"])
+            if args.html_report is not None:
+                html_content = render_custody_comparison_html_report(result)
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML da comparação de livros-razão em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_custody_comparison(result))
             return 0 if ok else 1
 
         if args.verify_ledger is not None:

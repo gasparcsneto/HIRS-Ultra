@@ -9,6 +9,9 @@ import {
   buildPrintableCustodyLedgerHtml,
   fetchCustodyLedger,
   loadCustodyLedgerOffline,
+  compareCustodyLedgersOffline,
+  buildPrintableCustodyLedgerComparisonHtml,
+  custodyLedgerComparisonRelationshipLabel,
   sha256HexRawText,
   verifyCustodyLedgerOffline,
   buildComplianceAttestationSvg,
@@ -20,6 +23,8 @@ import {
   type LocalComplianceAttestationVerification,
   type CustodyLedger,
   type CustodyLedgerVerification,
+  type CustodyLedgerComparison,
+  type CustodyLedgerComparisonEntryRef,
   type LocalCustodyArtifactInput,
   type ArchivalDossierManifest,
   type LocalReproducibilityBundleVerification,
@@ -811,6 +816,16 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [custodyLoadError, setCustodyLoadError] = useState<string | null>(null)
   const [custodyLoadedSource, setCustodyLoadedSource] = useState<string | null>(null)
   const custodyLoadInputRef = useRef<HTMLInputElement | null>(null)
+  const [custodyCompareARaw, setCustodyCompareARaw] = useState<unknown | null>(null)
+  const [custodyCompareAName, setCustodyCompareAName] = useState('')
+  const [custodyCompareBRaw, setCustodyCompareBRaw] = useState<unknown | null>(null)
+  const [custodyCompareBName, setCustodyCompareBName] = useState('')
+  const [custodyCompareUseScreenA, setCustodyCompareUseScreenA] = useState(false)
+  const [custodyCompareBusy, setCustodyCompareBusy] = useState(false)
+  const [custodyCompareError, setCustodyCompareError] = useState<string | null>(null)
+  const [custodyCompareResult, setCustodyCompareResult] = useState<CustodyLedgerComparison | null>(null)
+  const custodyCompareAInputRef = useRef<HTMLInputElement | null>(null)
+  const custodyCompareBInputRef = useRef<HTMLInputElement | null>(null)
   const [complianceAttestation, setComplianceAttestation] = useState<ComplianceAttestation | null>(null)
   const [attestationVerifyResult, setAttestationVerifyResult] = useState<LocalComplianceAttestationVerification | null>(null)
   const [attestationVerifyError, setAttestationVerifyError] = useState('')
@@ -3625,6 +3640,107 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     } finally {
       setCustodyAppendBusy(false)
     }
+  }
+
+  // HICL — Comparação offline descritiva entre dois livros-razão de custódia. Ambos os
+  // lados são verificados via WebCrypto antes da comparação; um lado reprovado bloqueia a
+  // comparação. O lado A pode ser a cadeia atualmente exibida em tela.
+  const readCustodyCompareFile = async (
+    file: File,
+    side: 'a' | 'b',
+  ) => {
+    const setRaw = side === 'a' ? setCustodyCompareARaw : setCustodyCompareBRaw
+    const setName = side === 'a' ? setCustodyCompareAName : setCustodyCompareBName
+    setCustodyCompareError(null)
+    setCustodyCompareResult(null)
+    try {
+      const text = await file.text()
+      const parsed: unknown = JSON.parse(text)
+      setRaw(parsed)
+      setName(file.name)
+    } catch {
+      setRaw(null)
+      setName('')
+      setCustodyCompareError(`Arquivo "${file.name}" (lado ${side.toUpperCase()}) não contém um JSON válido. Comparação bloqueada.`)
+    }
+  }
+
+  const handleCompareCustodyLedgers = async () => {
+    setCustodyCompareError(null)
+    setCustodyCompareResult(null)
+    let rawA: unknown
+    let labelA: string
+    if (custodyCompareUseScreenA) {
+      if (!custodyLedger) {
+        setCustodyCompareError('Não há cadeia de custódia em tela para usar como lado A.')
+        return
+      }
+      rawA = custodyLedger
+      labelA = 'cadeia-de-custodia-em-tela.json'
+    } else {
+      if (custodyCompareARaw === null) {
+        setCustodyCompareError('Selecione o livro-razão do lado A (JSON) ou use a cadeia em tela como lado A.')
+        return
+      }
+      rawA = custodyCompareARaw
+      labelA = custodyCompareAName || 'livro-razao-a.json'
+    }
+    if (custodyCompareBRaw === null) {
+      setCustodyCompareError('Selecione o livro-razão do lado B (JSON).')
+      return
+    }
+    setCustodyCompareBusy(true)
+    try {
+      const result = await compareCustodyLedgersOffline(
+        rawA,
+        labelA,
+        custodyCompareBRaw,
+        custodyCompareBName || 'livro-razao-b.json',
+      )
+      setCustodyCompareResult(result)
+      if (!result.comparison_performed) {
+        setCustodyCompareError(
+          'Comparação bloqueada (HICL): ao menos um livro-razão foi reprovado na verificação WebCrypto. Apenas a validade de cada lado é relatada.',
+        )
+      }
+    } catch (err) {
+      setCustodyCompareError(err instanceof Error ? err.message : 'Falha ao comparar os livros-razão de custódia.')
+    } finally {
+      setCustodyCompareBusy(false)
+    }
+  }
+
+  const clearCustodyComparison = () => {
+    setCustodyCompareARaw(null)
+    setCustodyCompareAName('')
+    setCustodyCompareBRaw(null)
+    setCustodyCompareBName('')
+    setCustodyCompareUseScreenA(false)
+    setCustodyCompareResult(null)
+    setCustodyCompareError(null)
+    if (custodyCompareAInputRef.current) custodyCompareAInputRef.current.value = ''
+    if (custodyCompareBInputRef.current) custodyCompareBInputRef.current.value = ''
+  }
+
+  const exportCustodyComparisonJson = () => {
+    if (!custodyCompareResult) return
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-comparacao-livros-razao-${stamp}.json`,
+      JSON.stringify(custodyCompareResult, null, 2),
+      'application/json;charset=utf-8',
+    )
+  }
+
+  const exportCustodyComparisonHtml = () => {
+    if (!custodyCompareResult) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+    triggerDownload(
+      `hirs-comparacao-livros-razao-${stamp}.html`,
+      buildPrintableCustodyLedgerComparisonHtml(custodyCompareResult, exportedAt),
+      'text/html;charset=utf-8',
+    )
   }
 
   // HILC — Carregamento de livro-razão exportado como cadeia em tela, após verificação
@@ -10433,6 +10549,186 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <p className="muted small" role="status" data-testid="custody-loaded-source">
                     Cadeia em tela carregada de <code>{custodyLoadedSource}</code> (HILC), verificada via WebCrypto.
                   </p>
+                )}
+              </div>
+
+              <div className="card custody-ledger-compare" data-testid="custody-compare-card">
+                <h3>Comparação Offline de Livros-Razão de Custódia (HICL)</h3>
+                <p className="muted small" data-testid="custody-compare-note">
+                  Compare dois livros-razão de custódia (<code>hirs-ultra.analysis.custody-ledger/v1</code>) diretamente no navegador. Ambos os lados são verificados antes via WebCrypto; se qualquer lado for reprovado, a comparação é bloqueada e apenas a validade de cada lado é relatada. O resultado registra somente fatos descritivos: prefixo compartilhado de <code>entry_sha256</code>, primeira divergência posicional (rótulo, tipo e hash de cada lado), contagens de entradas e se um lado é prefixo ou extensão estrita do outro. Nenhum arquivo é enviado ao servidor.
+                </p>
+                <div className="custody-ledger-control-row">
+                  <label className="custody-compare-checkbox">
+                    <input
+                      type="checkbox"
+                      data-testid="custody-compare-use-screen-a"
+                      checked={custodyCompareUseScreenA}
+                      disabled={!custodyLedger}
+                      onChange={(e) => {
+                        setCustodyCompareUseScreenA(e.target.checked)
+                        setCustodyCompareResult(null)
+                        setCustodyCompareError(null)
+                      }}
+                    />{' '}
+                    Usar a cadeia em tela como lado A{custodyLedger ? ` (${custodyLedger.summary.total_artifacts} artefato(s))` : ' (nenhuma cadeia em tela)'}
+                  </label>
+                </div>
+                <div className="custody-ledger-control-row">
+                  <label>
+                    Livro-razão do lado A (JSON){' '}
+                    <input
+                      ref={custodyCompareAInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      data-testid="custody-compare-a-input"
+                      disabled={custodyCompareUseScreenA}
+                      aria-label="Selecionar livro-razão de custódia do lado A para comparação"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0]
+                        if (file) void readCustodyCompareFile(file, 'a')
+                      }}
+                    />
+                  </label>
+                  <label>
+                    Livro-razão do lado B (JSON){' '}
+                    <input
+                      ref={custodyCompareBInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      data-testid="custody-compare-b-input"
+                      aria-label="Selecionar livro-razão de custódia do lado B para comparação"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0]
+                        if (file) void readCustodyCompareFile(file, 'b')
+                      }}
+                    />
+                  </label>
+                </div>
+                <p className="muted small" data-testid="custody-compare-selected">
+                  Lado A: <code>{custodyCompareUseScreenA ? 'cadeia em tela' : custodyCompareAName || 'nenhum arquivo'}</code> · Lado B: <code>{custodyCompareBName || 'nenhum arquivo'}</code>
+                </p>
+                <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Ações de comparação de livros-razão de custódia">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="custody-compare-btn"
+                    disabled={custodyCompareBusy}
+                    onClick={() => void handleCompareCustodyLedgers()}
+                  >
+                    Comparar livros-razão (WebCrypto)
+                  </button>
+                  <button type="button" className="button secondary" onClick={clearCustodyComparison}>
+                    Limpar comparação
+                  </button>
+                  {custodyCompareResult && (
+                    <>
+                      <button type="button" className="button secondary" data-testid="custody-compare-export-json" onClick={exportCustodyComparisonJson}>
+                        Exportar comparação (JSON)
+                      </button>
+                      <button type="button" className="button secondary" data-testid="custody-compare-export-html" onClick={exportCustodyComparisonHtml}>
+                        Exportar comparação (HTML offline)
+                      </button>
+                    </>
+                  )}
+                </div>
+                {custodyCompareBusy && <p className="muted small" role="status">Verificando ambos os livros-razão via WebCrypto e comparando…</p>}
+                {custodyCompareError && <p className="error-text small" role="alert" data-testid="custody-compare-error">{custodyCompareError}</p>}
+                {custodyCompareResult && (
+                  <div className="card" data-testid="custody-compare-result" role="status">
+                    <div className="table-scroll">
+                      <table className="data-table" data-testid="custody-compare-sides">
+                        <thead>
+                          <tr>
+                            <th>Lado</th>
+                            <th>Origem</th>
+                            <th>Validade (WebCrypto)</th>
+                            <th>Entradas</th>
+                            <th>ledger_sha256</th>
+                            <th>Motivos</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {([['A', custodyCompareResult.side_a], ['B', custodyCompareResult.side_b]] as Array<[string, CustodyLedgerComparison['side_a']]>).map(([name, side]) => (
+                            <tr key={name}>
+                              <td>{name}</td>
+                              <td><code>{side.source_label}</code></td>
+                              <td data-testid={`custody-compare-valid-${name.toLowerCase()}`}><strong>{side.ledger_valid ? 'VÁLIDO' : 'REPROVADO'}</strong></td>
+                              <td>{side.entry_count ?? '—'}</td>
+                              <td><code>{side.ledger_sha256 ?? '—'}</code></td>
+                              <td>{side.reasons.length > 0 ? side.reasons.join('; ') : '—'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    <p className="muted small" data-testid="custody-compare-relationship" data-relationship={custodyCompareResult.relationship}>
+                      <strong>Relação descritiva:</strong> {custodyLedgerComparisonRelationshipLabel(custodyCompareResult.relationship)}
+                    </p>
+                    {custodyCompareResult.comparison_performed && (
+                      <>
+                        <div className="custody-ledger-kpis" role="region" aria-label="Fatos descritivos da comparação de livros-razão">
+                          <div className="card">
+                            <div className="muted small">Prefixo compartilhado (entradas)</div>
+                            <strong data-testid="custody-compare-prefix">{custodyCompareResult.shared_prefix_length}</strong>
+                          </div>
+                          <div className="card">
+                            <div className="muted small">Primeira divergência (índice)</div>
+                            <strong data-testid="custody-compare-divergence-index">{custodyCompareResult.first_divergence_index ?? 'Nenhuma'}</strong>
+                          </div>
+                          <div className="card">
+                            <div className="muted small">Entradas no lado A</div>
+                            <strong data-testid="custody-compare-count-a">{custodyCompareResult.side_a.entry_count}</strong>
+                          </div>
+                          <div className="card">
+                            <div className="muted small">Entradas no lado B</div>
+                            <strong data-testid="custody-compare-count-b">{custodyCompareResult.side_b.entry_count}</strong>
+                          </div>
+                          <div className="card">
+                            <div className="muted small">Entradas apenas no lado A</div>
+                            <strong data-testid="custody-compare-only-a">{custodyCompareResult.entries_only_in_a}</strong>
+                          </div>
+                          <div className="card">
+                            <div className="muted small">Entradas apenas no lado B</div>
+                            <strong data-testid="custody-compare-only-b">{custodyCompareResult.entries_only_in_b}</strong>
+                          </div>
+                        </div>
+                        {custodyCompareResult.first_divergence && (
+                          <div className="table-scroll">
+                            <table className="data-table" data-testid="custody-compare-divergence">
+                              <thead>
+                                <tr>
+                                  <th>Índice</th>
+                                  <th>Lado A: rótulo · tipo · entry_sha256</th>
+                                  <th>Lado B: rótulo · tipo · entry_sha256</th>
+                                </tr>
+                              </thead>
+                              <tbody>
+                                <tr>
+                                  <td>#{custodyCompareResult.first_divergence.index}</td>
+                                  {([custodyCompareResult.first_divergence.side_a, custodyCompareResult.first_divergence.side_b] as CustodyLedgerComparisonEntryRef[]).map((ref, i) => (
+                                    <td key={i} data-testid={i === 0 ? 'custody-compare-divergence-a' : 'custody-compare-divergence-b'}>
+                                      {ref.present ? (
+                                        <>
+                                          <div>{ref.artifact_label}</div>
+                                          <div><code>{ref.artifact_kind}</code></div>
+                                          <code>{ref.entry_sha256}</code>
+                                        </>
+                                      ) : (
+                                        'Sem entrada neste índice (fim da cadeia)'
+                                      )}
+                                    </td>
+                                  ))}
+                                </tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+                      </>
+                    )}
+                    <p className="muted small" data-testid="custody-compare-abstention">
+                      <strong>Abstenção científica explícita:</strong> {custodyCompareResult.abstention_statement}
+                    </p>
+                  </div>
                 )}
               </div>
 
