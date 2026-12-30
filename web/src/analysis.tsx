@@ -3,9 +3,11 @@ import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   analysisHref, atlasHref, auditLocalSnapshotSeries, buildPrintableArchivalHtml, buildPrintableReproducibilityBundleHtml, buildPrintableSnapshotDiffHtml, buildPrintableSnapshotSeriesHtml, buildSnapshotSeriesSvg, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchReproducibilityBundle, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier, verifyReproducibilityBundleOffline,
   CUSTODY_ABSTENTION_TEXT,
+  appendCustodyLedgerOffline,
   buildCustodyLedgerOffline,
   buildCustodyLedgerSvg,
   buildPrintableCustodyLedgerHtml,
+  fetchCustodyLedger,
   sha256HexRawText,
   verifyCustodyLedgerOffline,
   buildComplianceAttestationSvg,
@@ -783,6 +785,16 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [reproVerifyBusy, setReproVerifyBusy] = useState(false)
   const [reproStatus, setReproStatus] = useState('')
   const [custodyInputs, setCustodyInputs] = useState<LocalCustodyArtifactInput[]>([])
+  const [liveCustodyLedger, setLiveCustodyLedger] = useState<CustodyLedger | null>(null)
+  const [liveCustodyVerifyResult, setLiveCustodyVerifyResult] = useState<CustodyLedgerVerification | null>(null)
+  const [liveCustodyVerifyBusy, setLiveCustodyVerifyBusy] = useState(false)
+  const [custodyAppendBaseRaw, setCustodyAppendBaseRaw] = useState<unknown | null>(null)
+  const [custodyAppendBaseName, setCustodyAppendBaseName] = useState('')
+  const [custodyAppendArtifacts, setCustodyAppendArtifacts] = useState<LocalCustodyArtifactInput[]>([])
+  const [custodyAppendBusy, setCustodyAppendBusy] = useState(false)
+  const [custodyAppendError, setCustodyAppendError] = useState<string | null>(null)
+  const custodyAppendBaseInputRef = useRef<HTMLInputElement | null>(null)
+  const custodyAppendArtifactsInputRef = useRef<HTMLInputElement | null>(null)
   const [custodyLedger, setCustodyLedger] = useState<CustodyLedger | null>(null)
   const [custodyBusy, setCustodyBusy] = useState(false)
   const [custodyError, setCustodyError] = useState('')
@@ -1038,8 +1050,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       fetchArchivalDossierManifest(controller.signal),
       fetchReproducibilityBundle(controller.signal),
       fetchComplianceAttestation(controller.signal),
+      fetchCustodyLedger(controller.signal),
     ])
-      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival, bundle, attestation]) => {
+      .then(([cov, tl, audit, readiness, operational, calibration, externalAudit, plansAudit, sourcesAudit, entriesAudit, dossier, governanceAudit, structuralAudit, atlasCoverage, archival, bundle, attestation, liveLedger]) => {
         setCoverage(cov)
         setTimeline(tl)
         setProvenanceAudit(audit)
@@ -1057,6 +1070,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         setArchivalManifest(archival)
         setReproBundle(bundle)
         setComplianceAttestation(attestation)
+        setLiveCustodyLedger(liveLedger)
       })
       .catch((failure: unknown) => {
         if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : 'Falha ao carregar a cobertura.')
@@ -3505,8 +3519,114 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
 
     const HIAG_CLI_COMMAND = [
     'python3 scripts/verify_consolidated_dossier.py --batch-audit dossie.json manifesto.json pacote.json pacote.zip --json --html-report cadeia-custodia.html',
+    'python3 scripts/verify_consolidated_dossier.py --append-ledger hirs-livro-razao-vivo.json novo-dossie.json novo-atestado.json --json --html-report cadeia-estendida.html',
     'python3 scripts/verify_consolidated_dossier.py --verify-ledger hirs-cadeia-custodia.json --json --html-report verificacao-livro-razao.html',
   ].join('\n')
+
+  const handleVerifyLiveCustodyLedger = async () => {
+    if (!liveCustodyLedger) return
+    setLiveCustodyVerifyBusy(true)
+    setCustodyError('')
+    try {
+      const res = await verifyCustodyLedgerOffline(liveCustodyLedger, 'hirs-livro-razao-vivo.json')
+      setLiveCustodyVerifyResult(res)
+    } catch (err) {
+      setCustodyError(err instanceof Error ? err.message : 'Falha ao verificar livro-razão vivo via WebCrypto.')
+    } finally {
+      setLiveCustodyVerifyBusy(false)
+    }
+  }
+
+  const exportLiveCustodyLedgerJson = () => {
+    if (!liveCustodyLedger) return
+    const stamp = new Date().toISOString().replace(/[:.]/g, '-')
+    triggerDownload(
+      `hirs-livro-razao-vivo-${stamp}.json`,
+      JSON.stringify(liveCustodyLedger, null, 2),
+      'application/json;charset=utf-8',
+    )
+    setCustodyStatus('Livro-razão vivo (HIAL) exportado em JSON.')
+  }
+
+  const exportLiveCustodyLedgerHtml = () => {
+    if (!liveCustodyLedger) return
+    const exportedAt = new Date().toISOString()
+    const stamp = exportedAt.replace(/[:.]/g, '-')
+    triggerDownload(
+      `hirs-livro-razao-vivo-${stamp}.html`,
+      buildPrintableCustodyLedgerHtml(liveCustodyLedger, exportedAt),
+      'text/html;charset=utf-8',
+    )
+    setCustodyStatus('Relatório imprimível do livro-razão vivo (HIAL) exportado em HTML.')
+  }
+
+  const handleCustodyAppendBaseChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    setCustodyAppendError(null)
+    try {
+      const text = await file.text()
+      const parsed = JSON.parse(text)
+      setCustodyAppendBaseRaw(parsed)
+      setCustodyAppendBaseName(file.name)
+    } catch {
+      setCustodyAppendBaseRaw(null)
+      setCustodyAppendBaseName('')
+      setCustodyAppendError(`Arquivo base "${file.name}" não contém um JSON válido.`)
+    }
+  }
+
+  const handleCustodyAppendArtifactsChange = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files
+    if (!files || files.length === 0) return
+    setCustodyAppendError(null)
+    try {
+      const parsedInputs: LocalCustodyArtifactInput[] = []
+      for (const file of Array.from(files)) {
+        const text = await file.text()
+        const raw = JSON.parse(text)
+        const rawSha = await sha256HexRawText(text)
+        parsedInputs.push({ label: file.name, raw, rawFileSha256: rawSha })
+      }
+      setCustodyAppendArtifacts(parsedInputs)
+    } catch (err) {
+      setCustodyAppendArtifacts([])
+      setCustodyAppendError(err instanceof Error ? err.message : 'Falha ao ler artefatos JSON para anexação.')
+    }
+  }
+
+  const handleRunIncrementalAppend = async () => {
+    if (!custodyAppendBaseRaw || custodyAppendArtifacts.length === 0) {
+      setCustodyAppendError('Selecione o livro-razão base (JSON) e ao menos 1 novo artefato JSON.')
+      return
+    }
+    setCustodyAppendBusy(true)
+    setCustodyAppendError(null)
+    try {
+      const extended = await appendCustodyLedgerOffline(
+        custodyAppendBaseRaw,
+        custodyAppendBaseName || 'livro-razao-base.json',
+        custodyAppendArtifacts,
+      )
+      setCustodyLedger(extended)
+      setCustodyStatus(
+        `Cadeia estendida de forma incremental (HIAL): ${extended.summary.total_artifacts} artefatos encadeados preservando gênesis e hashes anteriores.`,
+      )
+    } catch (err) {
+      setCustodyAppendError(err instanceof Error ? err.message : 'Falha ao estender a cadeia de custódia.')
+    } finally {
+      setCustodyAppendBusy(false)
+    }
+  }
+
+  const clearCustodyAppend = () => {
+    setCustodyAppendBaseRaw(null)
+    setCustodyAppendBaseName('')
+    setCustodyAppendArtifacts([])
+    setCustodyAppendError(null)
+    if (custodyAppendBaseInputRef.current) custodyAppendBaseInputRef.current.value = ''
+    if (custodyAppendArtifactsInputRef.current) custodyAppendArtifactsInputRef.current.value = ''
+  }
 
   const rebuildCustodyChain = async (nextInputs: LocalCustodyArtifactInput[], statusMsg: string) => {
     setCustodyInputs(nextInputs)
@@ -9856,6 +9976,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     <option value="series">series</option>
                     <option value="domain">domain</option>
                     <option value="attestation">attestation</option>
+                      <option value="custody">Custódia</option>
                   </select>
                 </label>
               </div>
@@ -9968,6 +10089,77 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               <p className="muted small" data-testid="custody-ledger-abstention">
                 <strong>Abstenção científica explícita:</strong> {CUSTODY_ABSTENTION_TEXT}
               </p>
+
+              {liveCustodyLedger && (
+                <div className="card custody-ledger-live" data-testid="live-custody-ledger-card">
+                  <h3>Livro-razão vivo do snapshot atual (HIAL)</h3>
+                  <p className="muted small">
+                    Cadeia gênesis de 4 artefatos canônicos gerada atomicamente a partir do estado SQLCipher atual (HICP → HIAE → HIAB → HIAT), com paridade criptográfica com <code>--verify-ledger</code> e <code>--append-ledger</code>.
+                  </p>
+                  <div className="custody-ledger-kpis" role="region" aria-label="Indicadores do livro-razão vivo">
+                    <div className="card">
+                      <div className="muted small">Artefatos no snapshot vivo</div>
+                      <strong data-testid="live-custody-total">
+                        {liveCustodyLedger.summary.valid_artifacts} / {liveCustodyLedger.summary.total_artifacts} válidos
+                      </strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">ledger_sha256 (vivo)</div>
+                      <code data-testid="live-custody-sha256">{liveCustodyLedger.ledger_sha256}</code>
+                    </div>
+                  </div>
+                  <div className="table-scroll">
+                    <table className="data-table" data-testid="live-custody-table">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Artefato canônico</th>
+                          <th>Esquema</th>
+                          <th>canonical_sha256</th>
+                          <th>entry_sha256</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {liveCustodyLedger.entries.map((entry) => (
+                          <tr key={entry.sequence_index}>
+                            <td>{entry.sequence_index}</td>
+                            <td><code>{entry.artifact_label}</code></td>
+                            <td><code>{entry.detected_schema}</code></td>
+                            <td><code>{entry.canonical_sha256.slice(0, 16)}…</code></td>
+                            <td><code>{entry.entry_sha256.slice(0, 16)}…</code></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Ações do livro-razão vivo">
+                    <button
+                      type="button"
+                      className="button secondary"
+                      disabled={liveCustodyVerifyBusy}
+                      onClick={() => void handleVerifyLiveCustodyLedger()}
+                    >
+                      Verificar livro-razão vivo (WebCrypto)
+                    </button>
+                    <button type="button" className="button secondary" onClick={exportLiveCustodyLedgerJson}>
+                      Exportar livro-razão vivo (JSON)
+                    </button>
+                    <button type="button" className="button secondary" onClick={exportLiveCustodyLedgerHtml}>
+                      Exportar relatório vivo (HTML)
+                    </button>
+                  </div>
+                  {liveCustodyVerifyResult && (
+                    <div className="card" data-testid="live-custody-verify-result" role="status">
+                      <strong>
+                        {liveCustodyVerifyResult.ledger_valid
+                          ? 'Livro-razão vivo íntegro (WebCrypto OK)'
+                          : 'Livro-razão vivo inválido (WebCrypto FALHA)'}
+                      </strong>{' '}
+                      — {liveCustodyVerifyResult.valid_artifacts}/{liveCustodyVerifyResult.total_artifacts} artefatos válidos, cadeia {liveCustodyVerifyResult.chain_intact ? 'íntegra' : 'quebrada'}.
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="card custody-ledger-controls">
                 <div className="custody-ledger-control-row">
@@ -10082,6 +10274,56 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </>
               )}
               {custodyStatus && <p className="muted small" role="status">{custodyStatus}</p>}
+
+              <div className="card custody-ledger-append" data-testid="custody-append-card">
+                <h3>Extensão Incremental da Cadeia de Custódia (HIAL)</h3>
+                <p className="muted small">
+                  Carregue um livro-razão verificado (por exemplo, o livro-razão vivo exportado acima) e anexe 1 ou mais novos artefatos JSON (HICP, HIAE, HIAB ou HIAT). Todas as entradas e hashes anteriores são verificados via WebCrypto e preservados intactos a partir da gênesis.
+                </p>
+                <div className="custody-ledger-control-row">
+                  <label>
+                    Livro-razão base (JSON){' '}
+                    <input
+                      ref={custodyAppendBaseInputRef}
+                      type="file"
+                      accept=".json,application/json"
+                      data-testid="custody-append-base-input"
+                      aria-label="Selecionar livro-razão base JSON para extensão incremental"
+                      onChange={(e) => void handleCustodyAppendBaseChange(e)}
+                    />
+                  </label>
+                </div>
+                <div className="custody-ledger-control-row">
+                  <label>
+                    Novos artefatos a anexar (JSON){' '}
+                    <input
+                      ref={custodyAppendArtifactsInputRef}
+                      type="file"
+                      multiple
+                      accept=".json,application/json"
+                      data-testid="custody-append-artifacts-input"
+                      aria-label="Selecionar novos artefatos JSON para anexar à cadeia de custódia"
+                      onChange={(e) => void handleCustodyAppendArtifactsChange(e)}
+                    />
+                  </label>
+                </div>
+                <div className="analysis-export-bar snapshot-comparator-actions" role="group" aria-label="Ações da extensão incremental da cadeia">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="custody-append-btn"
+                    disabled={custodyAppendBusy || !custodyAppendBaseRaw || custodyAppendArtifacts.length === 0}
+                    onClick={() => void handleRunIncrementalAppend()}
+                  >
+                    Anexar à cadeia de custódia (offline)
+                  </button>
+                  <button type="button" className="button secondary" onClick={clearCustodyAppend}>
+                    Limpar extensão incremental
+                  </button>
+                </div>
+                {custodyAppendBusy && <p className="muted small" role="status">Verificando base e anexando artefatos via WebCrypto…</p>}
+                {custodyAppendError && <p className="error-text small" role="alert" data-testid="custody-append-error">{custodyAppendError}</p>}
+              </div>
 
               <div className="card custody-ledger-verifier">
                 <h3>Verificador Local de Livro-Razão (<code>custody-ledger.json</code>)</h3>

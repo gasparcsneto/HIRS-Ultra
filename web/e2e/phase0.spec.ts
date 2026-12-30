@@ -7636,7 +7636,7 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
   // HIAR: atestado HIAT embutido no pacote HIAB, com 5 digests de origem cruzados 1-a-1
   expect(liveBundle.compliance_attestation.schema).toBe('hirs-ultra.analysis.compliance-attestation/v1')
   expect(liveBundle.compliance_attestation.invariants).toHaveLength(7)
-  expect(liveBundle.schema_registry).toHaveLength(19)
+  expect(liveBundle.schema_registry).toHaveLength(20)
   expect(liveBundle.compliance_attestation.source_digests.master_sha256).toBe(liveBundle.consolidated_dossier.master_sha256)
   expect(liveBundle.compliance_attestation.source_digests.manifest_sha256).toBe(liveBundle.manifest.manifest_sha256)
   const componentSha = (key: string) => liveBundle.manifest.component_digests.find((c: { component_key: string }) => c.component_key === key)?.sha256
@@ -7649,7 +7649,7 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
   await expect(section.getByTestId('repro-embedded-attestation-sha256')).toContainText(/[0-9a-f]{64}/)
   const displayedAttestationSha = (await section.getByTestId('repro-embedded-attestation-sha256').innerText()).trim()
   await expect(section.getByTestId('repro-embedded-attestation-summary')).toContainText(`(total: ${liveBundle.compliance_attestation.summary.total_invariants})`)
-  await expect(section.getByTestId('repro-embedded-schema-count')).toContainText('19 esquemas')
+  await expect(section.getByTestId('repro-embedded-schema-count')).toContainText('20 esquemas')
   const digestRows = section.getByTestId('repro-embedded-attestation-digests').locator('tbody tr')
   await expect(digestRows).toHaveCount(5)
   for (let i = 0; i < 5; i += 1) await expect(digestRows.nth(i).locator('td').nth(2)).toHaveText('OK')
@@ -7661,13 +7661,15 @@ test('pacote portátil de reprodutibilidade científica (HIAB) exibe matriz cruz
 
   // 4) Filtro do catálogo de esquemas
   const catalogRows = section.locator('[data-testid="repro-schema-catalog"] tbody tr')
-  expect(await catalogRows.count()).toBe(19)
+  expect(await catalogRows.count()).toBe(20)
   await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('bundle')
   expect(await catalogRows.count()).toBe(1)
   await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('domain')
   expect(await catalogRows.count()).toBe(13)
+  await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('custody')
+  expect(await catalogRows.count()).toBe(1)
   await section.getByLabel('Filtrar catálogo de esquemas por categoria').selectOption('todos')
-  expect(await catalogRows.count()).toBe(19)
+  expect(await catalogRows.count()).toBe(20)
 
   // 5) Exportar JSON e HTML sem PII
   const [jsonDownload] = await Promise.all([
@@ -8010,6 +8012,132 @@ test('atestado descritivo de conformidade científica (HIAT) exibe 7 invariantes
   await expect(section.getByTestId('compliance-attestation-verify-result')).toContainText('Atestado adulterado ou inválido (WebCrypto FALHA)')
 
   // 6) Viewport 320px sem overflow horizontal
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
+
+
+test('livro-razão vivo de custódia (HIAL) e extensão incremental offline na cadeia', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+  const getApi = (path: string) =>
+    page.request.get(path, { headers: { Origin: origin } })
+
+  // 1) Estado limpo + sem consentimento => 403
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  expect((await getApi('/api/personal/evidence/custody-ledger')).status()).toBe(403)
+
+  // 2) Consentimento + dados sintéticos com sentinelas PII
+  const aliasSentinel = 'SENTINELA_HIAL_E2E_APELIDO_8101'
+  const narrativeSentinel = 'SENTINELA_HIAL_E2E_NARRATIVA_8102'
+  const entryId = '88888888-8888-4888-8888-888888888801'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  const liveLedgerResp = await getApi('/api/personal/evidence/custody-ledger')
+  expect(liveLedgerResp.status()).toBe(200)
+  const liveLedgerJson = await liveLedgerResp.json()
+  expect(liveLedgerJson.schema).toBe('hirs-ultra.analysis.custody-ledger/v1')
+  expect(liveLedgerJson.summary.total_artifacts).toBe(4)
+  expect(liveLedgerJson.summary.all_artifacts_valid).toBe(true)
+  expect(JSON.stringify(liveLedgerJson)).not.toContain(aliasSentinel)
+  expect(JSON.stringify(liveLedgerJson)).not.toContain(narrativeSentinel)
+
+  const attResp = await getApi('/api/personal/evidence/compliance-attestation')
+  expect(attResp.status()).toBe(200)
+  const liveAttJson = await attResp.json()
+
+  // 3) Interface #cadeia-custodia exibe livro-razão vivo (4 entradas) e verifica via WebCrypto
+  await page.evaluate(() => { location.hash = '#analise?secao=cadeia-custodia' })
+  const section = page.locator('#cadeia-custodia')
+  const liveCard = section.getByTestId('live-custody-ledger-card')
+  await expect(liveCard).toBeVisible()
+  await expect(liveCard.getByTestId('live-custody-total')).toContainText('4 / 4 válidos')
+  await expect(liveCard.getByTestId('live-custody-sha256')).toContainText(/[0-9a-f]{64}/)
+  await expect(liveCard.getByTestId('live-custody-table').locator('tbody tr')).toHaveCount(4)
+
+  await liveCard.getByRole('button', { name: 'Verificar livro-razão vivo (WebCrypto)' }).click()
+  await expect(liveCard.getByTestId('live-custody-verify-result')).toContainText('Livro-razão vivo íntegro (WebCrypto OK)')
+
+  // 4) Exportação JSON e HTML do livro-razão vivo (zero PII, zero <script>)
+  const [jsonDl] = await Promise.all([
+    page.waitForEvent('download'),
+    liveCard.getByRole('button', { name: 'Exportar livro-razão vivo (JSON)' }).click(),
+  ])
+  let exportedLedgerText = ''
+  for await (const chunk of (await jsonDl.createReadStream())!) exportedLedgerText += chunk.toString('utf-8')
+  const exportedLedger = JSON.parse(exportedLedgerText)
+  expect(exportedLedger.summary.total_artifacts).toBe(4)
+  expect(exportedLedgerText).not.toContain(aliasSentinel)
+  expect(exportedLedgerText).not.toContain(narrativeSentinel)
+
+  const [htmlDl] = await Promise.all([
+    page.waitForEvent('download'),
+    liveCard.getByRole('button', { name: 'Exportar relatório vivo (HTML)' }).click(),
+  ])
+  let exportedHtml = ''
+  for await (const chunk of (await htmlDl.createReadStream())!) exportedHtml += chunk.toString('utf-8')
+  expect(exportedHtml).toContain('<!DOCTYPE html>')
+  expect(exportedHtml.toLowerCase()).not.toContain('<script')
+  expect(exportedHtml).not.toContain(aliasSentinel)
+  expect(exportedHtml).not.toContain(narrativeSentinel)
+
+  // 5) Extensão incremental offline: anexa o atestado HIAT ao livro-razão vivo (4 -> 5 entradas)
+  const appendCard = section.getByTestId('custody-append-card')
+  await appendCard.getByTestId('custody-append-base-input').setInputFiles({
+    name: 'hirs-livro-razao-vivo.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportedLedgerText, 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-artifacts-input').setInputFiles({
+    name: 'extra-atestado-hiat.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(liveAttJson), 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('5')
+  await expect(section.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(5)
+
+  // Rejeita livro-razão base adulterado
+  const tamperedBase = JSON.parse(exportedLedgerText)
+  tamperedBase.entries[0].artifact_label = 'adulterado.json'
+  await appendCard.getByTestId('custody-append-base-input').setInputFiles({
+    name: 'base-adulterada.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tamperedBase), 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-btn').click()
+  await expect(appendCard.getByTestId('custody-append-error')).toContainText('falhou na verificação WebCrypto')
+
+  // 6) 320px sem overflow horizontal
   await page.setViewportSize({ width: 320, height: 640 })
   await page.waitForTimeout(150)
   const overflow = await page.evaluate(() => ({

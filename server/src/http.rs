@@ -167,6 +167,10 @@ pub fn router(db: Database, origin: Origin, web_dir: PathBuf, access: Access) ->
             "/personal/evidence/compliance-attestation",
             get(evidence_compliance_attestation),
         )
+        .route(
+            "/personal/evidence/custody-ledger",
+            get(evidence_custody_ledger),
+        )
         .route("/personal/evidence/{node_id}", get(evidence_dossier))
         .route("/personal/evidence", post(link_evidence))
         .route("/personal/evidence/links/{id}", delete(unlink_evidence))
@@ -595,6 +599,17 @@ async fn evidence_compliance_attestation(
             store
                 .evidence_compliance_attestation()
                 .map_err(personal_error)?,
+        ))
+    })
+    .await
+}
+
+async fn evidence_custody_ledger(
+    State(db): State<Database>,
+) -> Result<Json<evidence::CustodyLedger>, ApiError> {
+    database(db, |store| {
+        Ok(Json(
+            store.evidence_custody_ledger().map_err(personal_error)?,
         ))
     })
     .await

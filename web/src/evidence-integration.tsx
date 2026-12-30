@@ -3073,6 +3073,7 @@ export type ReproducibilitySchemaCategory =
   | 'series'
   | 'domain'
   | 'attestation'
+  | 'custody'
 
 export interface ReproducibilitySchemaEntry {
   schema_id: string
@@ -3858,6 +3859,92 @@ export async function buildCustodyLedgerOffline(
   }
   const ledgerSha = await computeCustodyLedgerSha256(baseLedger)
   return { ...baseLedger, ledger_sha256: ledgerSha }
+}
+
+export function fetchCustodyLedger(signal?: AbortSignal): Promise<CustodyLedger> {
+  return api<CustodyLedger>('/personal/evidence/custody-ledger', { signal })
+}
+
+export async function appendCustodyLedgerOffline(
+  baseLedgerRaw: unknown,
+  baseFileName: string,
+  newInputs: LocalCustodyArtifactInput[],
+): Promise<CustodyLedger> {
+  if (newInputs.length === 0) {
+    throw new Error('Selecione ao menos 1 novo artefato JSON para anexar ao livro-razão.')
+  }
+  const baseCheck = await verifyCustodyLedgerOffline(baseLedgerRaw, baseFileName)
+  if (!baseCheck.ledger_valid) {
+    const details = baseCheck.reasons.length > 0 ? ` (${baseCheck.reasons.join('; ')})` : ''
+    throw new Error(`Livro-razão base "${baseFileName}" falhou na verificação WebCrypto${details}. Anexação bloqueada para preservar a integridade da cadeia.`)
+  }
+  const baseObj = baseLedgerRaw as Record<string, unknown>
+  const rawBaseEntries = baseObj.entries as Array<Record<string, unknown>>
+  const baseEntries: CustodyLedgerEntry[] = rawBaseEntries.map((e) => ({
+    sequence_index: Number(e.sequence_index),
+    artifact_label: String(e.artifact_label),
+    artifact_kind: String(e.artifact_kind) as CustodyArtifactKind,
+    detected_schema: String(e.detected_schema),
+    generated_at: typeof e.generated_at === 'string' ? e.generated_at : null,
+    canonical_sha256: String(e.canonical_sha256),
+    raw_file_sha256: typeof e.raw_file_sha256 === 'string' ? e.raw_file_sha256 : null,
+    valid: Boolean(e.valid),
+    errors: Array.isArray(e.errors) ? e.errors.map(String) : [],
+    prev_entry_sha256: String(e.prev_entry_sha256),
+    entry_sha256: String(e.entry_sha256),
+  }))
+
+  const newLedger = await buildCustodyLedgerOffline(newInputs)
+  const entries: CustodyLedgerEntry[] = [...baseEntries]
+  let prevHash = baseEntries[baseEntries.length - 1].entry_sha256
+  let nextSeq = baseEntries.length + 1
+
+  for (const item of newLedger.entries) {
+    const draftEntry = {
+      sequence_index: nextSeq,
+      artifact_label: item.artifact_label,
+      artifact_kind: item.artifact_kind,
+      detected_schema: item.detected_schema,
+      generated_at: item.generated_at,
+      canonical_sha256: item.canonical_sha256,
+      raw_file_sha256: item.raw_file_sha256,
+      valid: item.valid,
+      errors: item.errors,
+      prev_entry_sha256: prevHash,
+    }
+    const entrySha = await computeCustodyEntrySha256(draftEntry)
+    entries.push({ ...draftEntry, entry_sha256: entrySha })
+    prevHash = entrySha
+    nextSeq += 1
+  }
+
+  const totalArtifacts = entries.length
+  const validArtifacts = entries.filter((e) => e.valid).length
+  const invalidArtifacts = totalArtifacts - validArtifacts
+  const summary: CustodyLedgerSummary = {
+    total_artifacts: totalArtifacts,
+    valid_artifacts: validArtifacts,
+    invalid_artifacts: invalidArtifacts,
+    all_artifacts_valid: invalidArtifacts === 0 && totalArtifacts > 0,
+  }
+
+  const abstention =
+    typeof baseObj.abstention_statement === 'string' && baseObj.abstention_statement.trim() !== ''
+      ? baseObj.abstention_statement
+      : CUSTODY_ABSTENTION_TEXT
+
+  const extendedBase = {
+    schema: CUSTODY_LEDGER_SCHEMA as typeof CUSTODY_LEDGER_SCHEMA,
+    version: CUSTODY_LEDGER_VERSION,
+    hash_algorithm: 'sha256' as const,
+    canonicalization: 'rfc8785_sorted_keys_utf8' as const,
+    genesis_sha256: CUSTODY_GENESIS_SHA256,
+    abstention_statement: abstention,
+    summary,
+    entries,
+  }
+  const ledgerSha = await computeCustodyLedgerSha256(extendedBase)
+  return { ...extendedBase, ledger_sha256: ledgerSha }
 }
 
 export async function verifyCustodyLedgerOffline(

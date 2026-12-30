@@ -5081,6 +5081,13 @@ impl Store {
                 pii_policy: "zero_pii_descriptive_only",
                 description_pt: "Atestado descritivo de conformidade científica (HIAT) embutido no pacote HIAB, com 7 invariantes factuais e 5 digests de origem (HICP, HIAE, HICG, HISI, HIAC) verificáveis de forma cruzada.",
             },
+            ReproducibilitySchemaEntry {
+                schema_id: "hirs-ultra.analysis.custody-ledger/v1",
+                category: "custody",
+                canonical_hash_field: Some("ledger_sha256"),
+                pii_policy: "zero_pii_descriptive_only",
+                description_pt: "Livro-razão criptográfico encadeado por SHA-256 (HIAG/HIAL) para auditoria em lote, snapshot vivo e continuidade incremental offline de artefatos HIRS Ultra.",
+            },
         ];
 
         let manifest_matches_dossier_sha256 = manifest.master_sha256
@@ -5136,6 +5143,139 @@ impl Store {
             integrity_cross_check,
             compliance_attestation,
             integrity,
+        })
+    }
+
+    /// HIAL: gera atomicamente um livro-razão criptográfico vivo (gênesis de 4 artefatos canônicos)
+    /// a partir de um único snapshot consistente do banco SQLCipher (HICP → HIAE → HIAB → HIAT).
+    pub fn evidence_custody_ledger(&self) -> Result<CustodyLedger, StoreError> {
+        const CUSTODY_LEDGER_SCHEMA: &str = "hirs-ultra.analysis.custody-ledger/v1";
+        const CUSTODY_GENESIS_SHA256: &str =
+            "0000000000000000000000000000000000000000000000000000000000000000";
+        const CUSTODY_ABSTENTION_TEXT: &str = "Livro-razão criptográfico estritamente descritivo de cadeia de custódia para auditoria e reprodutibilidade offline de artefatos HIRS Ultra. Registra exclusivamente hashes SHA-256 encadeados, esquemas declarados e status de verificação estrutural, mantendo abstenção explícita de inferência conjunta ou clínica e nunca representando escore composto, tendência, progressão clínica, confiabilidade, ranking ou diagnóstico.";
+
+        let bundle = self.evidence_reproducibility_bundle()?;
+        let generated_at = bundle.generated_at.clone();
+
+        let specs: [(&'static str, &'static str, &'static str, String); 4] = [
+            (
+                "hirs-dossie-consolidado.json",
+                "consolidated_dossier",
+                bundle.consolidated_dossier.schema,
+                bundle.consolidated_dossier.master_sha256.clone(),
+            ),
+            (
+                "hirs-manifesto-arquivavel.json",
+                "archival_manifest",
+                bundle.manifest.schema,
+                bundle.manifest.manifest_sha256.clone(),
+            ),
+            (
+                "hirs-pacote-reprodutibilidade.json",
+                "reproducibility_bundle",
+                bundle.schema,
+                bundle.integrity.bundle_sha256.clone(),
+            ),
+            (
+                "hirs-atestado-conformidade.json",
+                "compliance_attestation",
+                bundle.compliance_attestation.schema,
+                bundle
+                    .compliance_attestation
+                    .integrity
+                    .attestation_sha256
+                    .clone(),
+            ),
+        ];
+
+        let mut entries = Vec::with_capacity(specs.len());
+        let mut prev_hash = CUSTODY_GENESIS_SHA256.to_string();
+
+        for (idx, (artifact_label, artifact_kind, detected_schema, canonical_sha256)) in
+            specs.into_iter().enumerate()
+        {
+            let sequence_index = idx + 1;
+            let entry_generated_at = Some(generated_at.clone());
+            let valid = true;
+
+            let hash_payload = CustodyEntryHashPayload {
+                sequence_index,
+                artifact_label,
+                artifact_kind,
+                detected_schema,
+                generated_at: entry_generated_at.as_deref(),
+                canonical_sha256: &canonical_sha256,
+                valid,
+                prev_entry_sha256: &prev_hash,
+            };
+            let canonical_val =
+                serde_json::to_value(&hash_payload).map_err(|_| StoreError::Database)?;
+            let canonical_bytes =
+                serde_json::to_vec(&canonical_val).map_err(|_| StoreError::Database)?;
+            let entry_sha256 = sha256_hex(&canonical_bytes);
+
+            entries.push(CustodyLedgerEntry {
+                sequence_index,
+                artifact_label,
+                artifact_kind,
+                detected_schema,
+                generated_at: entry_generated_at,
+                canonical_sha256,
+                raw_file_sha256: None,
+                valid,
+                errors: Vec::new(),
+                prev_entry_sha256: prev_hash,
+                entry_sha256: entry_sha256.clone(),
+            });
+            prev_hash = entry_sha256;
+        }
+
+        let total_artifacts = entries.len();
+        let valid_artifacts = entries.iter().filter(|e| e.valid).count();
+        let invalid_artifacts = total_artifacts - valid_artifacts;
+        let summary = CustodyLedgerSummary {
+            total_artifacts,
+            valid_artifacts,
+            invalid_artifacts,
+            all_artifacts_valid: invalid_artifacts == 0 && total_artifacts > 0,
+        };
+
+        let canonical_entries: Vec<CustodyLedgerCanonicalEntry<'_>> = entries
+            .iter()
+            .map(|e| CustodyLedgerCanonicalEntry {
+                sequence_index: e.sequence_index,
+                artifact_label: e.artifact_label,
+                artifact_kind: e.artifact_kind,
+                detected_schema: e.detected_schema,
+                generated_at: e.generated_at.as_deref(),
+                canonical_sha256: &e.canonical_sha256,
+                valid: e.valid,
+                prev_entry_sha256: &e.prev_entry_sha256,
+                entry_sha256: &e.entry_sha256,
+            })
+            .collect();
+
+        let ledger_payload = CustodyLedgerHashPayload {
+            schema: CUSTODY_LEDGER_SCHEMA,
+            version: 1,
+            abstention_statement: CUSTODY_ABSTENTION_TEXT,
+            summary: &summary,
+            entries: &canonical_entries,
+        };
+        let ledger_val = serde_json::to_value(&ledger_payload).map_err(|_| StoreError::Database)?;
+        let ledger_bytes = serde_json::to_vec(&ledger_val).map_err(|_| StoreError::Database)?;
+        let ledger_sha256 = sha256_hex(&ledger_bytes);
+
+        Ok(CustodyLedger {
+            schema: CUSTODY_LEDGER_SCHEMA,
+            version: 1,
+            hash_algorithm: "sha256",
+            canonicalization: "rfc8785_sorted_keys_utf8",
+            genesis_sha256: CUSTODY_GENESIS_SHA256,
+            abstention_statement: CUSTODY_ABSTENTION_TEXT,
+            summary,
+            entries,
+            ledger_sha256,
         })
     }
 
@@ -8132,6 +8272,76 @@ pub struct ComplianceAttestation {
     invariants: Vec<ComplianceInvariantItem>,
     private_fields_excluded: Vec<&'static str>,
     integrity: ComplianceAttestationIntegrity,
+}
+
+#[derive(Serialize)]
+struct CustodyEntryHashPayload<'a> {
+    sequence_index: usize,
+    artifact_label: &'static str,
+    artifact_kind: &'static str,
+    detected_schema: &'static str,
+    generated_at: Option<&'a str>,
+    canonical_sha256: &'a str,
+    valid: bool,
+    prev_entry_sha256: &'a str,
+}
+
+#[derive(Serialize)]
+struct CustodyLedgerCanonicalEntry<'a> {
+    sequence_index: usize,
+    artifact_label: &'static str,
+    artifact_kind: &'static str,
+    detected_schema: &'static str,
+    generated_at: Option<&'a str>,
+    canonical_sha256: &'a str,
+    valid: bool,
+    prev_entry_sha256: &'a str,
+    entry_sha256: &'a str,
+}
+
+#[derive(Clone, Serialize)]
+pub struct CustodyLedgerEntry {
+    sequence_index: usize,
+    artifact_label: &'static str,
+    artifact_kind: &'static str,
+    detected_schema: &'static str,
+    generated_at: Option<String>,
+    canonical_sha256: String,
+    raw_file_sha256: Option<String>,
+    valid: bool,
+    errors: Vec<String>,
+    prev_entry_sha256: String,
+    entry_sha256: String,
+}
+
+#[derive(Clone, Serialize)]
+pub struct CustodyLedgerSummary {
+    total_artifacts: usize,
+    valid_artifacts: usize,
+    invalid_artifacts: usize,
+    all_artifacts_valid: bool,
+}
+
+#[derive(Serialize)]
+struct CustodyLedgerHashPayload<'a> {
+    schema: &'static str,
+    version: usize,
+    abstention_statement: &'static str,
+    summary: &'a CustodyLedgerSummary,
+    entries: &'a [CustodyLedgerCanonicalEntry<'a>],
+}
+
+#[derive(Clone, Serialize)]
+pub struct CustodyLedger {
+    schema: &'static str,
+    version: usize,
+    hash_algorithm: &'static str,
+    canonicalization: &'static str,
+    genesis_sha256: &'static str,
+    abstention_statement: &'static str,
+    summary: CustodyLedgerSummary,
+    entries: Vec<CustodyLedgerEntry>,
+    ledger_sha256: String,
 }
 
 #[derive(Serialize)]

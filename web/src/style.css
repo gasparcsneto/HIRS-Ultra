@@ -2301,6 +2301,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 
 /* HIAG — Cadeia de custódia criptográfica & auditoria em lote (320px-safe) */
 .custody-ledger-controls,
+.custody-ledger-live,
+.custody-ledger-append,
 .custody-ledger-verifier,
 .custody-ledger-svg-wrap {
   width: 100%;
@@ -2320,6 +2322,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 }
 
 .custody-ledger-controls label,
+.custody-ledger-live label,
+.custody-ledger-append label,
 .custody-ledger-verifier label {
   display: flex;
   flex-direction: column;
@@ -2332,6 +2336,8 @@ dd { margin: 0; overflow-wrap: anywhere; }
 }
 
 .custody-ledger-controls input[type='file'],
+.custody-ledger-live input[type='file'],
+.custody-ledger-append input[type='file'],
 .custody-ledger-verifier input[type='file'] {
   width: 100%;
   max-width: 100%;

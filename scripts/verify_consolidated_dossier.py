@@ -2660,6 +2660,197 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
     return ledger
 
 
+class CustodyBaseLedgerTamperedError(Exception):
+    """Sinaliza que o livro-razão base informado em --append-ledger falhou na verificação de integridade."""
+
+
+def _audit_custody_artifact_paths(
+    paths: list[Path],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Audita 1+ caminhos de artefatos HIRS Ultra e retorna (itens_coletados_ordenados, metadados_hiat)."""
+    collected: list[dict[str, Any]] = []
+    attestation_metadata: list[dict[str, Any]] = []
+    for input_index, path in enumerate(paths):
+        try:
+            raw_bytes = path.read_bytes()
+        except OSError as exc:
+            raise SnapshotValidationError(f"Não foi possível ler '{path}': {exc}") from exc
+
+        raw_file_sha256 = sha256_hex(raw_bytes)
+        artifact_label = path.name
+
+        if _is_zip_artifact(path, raw_bytes):
+            ver = verify_reproducibility_zip(path)
+            artifact_kind = "reproducibility_zip"
+            detected_schema = ver["bundle_schema"]
+            generated_at = ver["generated_at"]
+            canonical_sha256 = ver["recomputed_bundle_sha256"]
+            valid = bool(ver["archive_valid"])
+            errors = _collect_bundle_errors(ver)
+        else:
+            try:
+                raw_json = json.loads(raw_bytes.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise SnapshotValidationError(f"JSON inválido em '{path}': {exc}") from exc
+
+            if isinstance(raw_json, dict) and raw_json.get("schema") == REPRODUCIBILITY_BUNDLE_SCHEMA:
+                ver = verify_reproducibility_bundle(raw_json)
+                artifact_kind = "reproducibility_bundle"
+                detected_schema = ver["bundle_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_bundle_sha256"]
+                valid = bool(ver["bundle_valid"])
+                errors = _collect_bundle_errors(ver)
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == COMPLIANCE_ATTESTATION_SCHEMA:
+                ver = verify_compliance_attestation(raw_json)
+                artifact_kind = "compliance_attestation"
+                detected_schema = ver["attestation_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_attestation_sha256"]
+                valid = bool(ver["attestation_valid"])
+                errors = list(ver["errors"])
+            else:
+                ver = verify_snapshot(raw_json)
+                is_archival = bool(ver.get("is_archival_manifest"))
+                artifact_kind = "archival_manifest" if is_archival else "consolidated_dossier"
+                detected_schema = ver["snapshot_schema"]
+                generated_at = ver["snapshot_generated_at"]
+                canonical_sha256 = (
+                    ver["recomputed_manifest_sha256"]
+                    if is_archival
+                    else ver["recomputed_master_sha256"]
+                )
+                valid = bool(ver["self_integrity_valid"])
+                errors = _collect_snapshot_errors(ver)
+
+        if artifact_kind in ("reproducibility_bundle", "reproducibility_zip"):
+            att_check = ver.get("compliance_attestation_verification") or {}
+            zip_info = ver.get("zip_verification")
+            attestation_metadata.append(
+                {
+                    "artifact_label": artifact_label,
+                    "artifact_kind": artifact_kind,
+                    "compliance_attestation_present": bool(
+                        att_check.get("compliance_attestation_present")
+                    ),
+                    "compliance_attestation_valid": att_check.get("compliance_attestation_valid"),
+                    "attestation_sha256_matches": att_check.get("attestation_sha256_matches"),
+                    "recomputed_attestation_sha256": att_check.get("recomputed_attestation_sha256"),
+                    "source_digests_cross_match": att_check.get("source_digests_cross_match"),
+                    "zip_attestation_member_consistent": (
+                        zip_info.get("attestation_member_consistent")
+                        if isinstance(zip_info, dict)
+                        else None
+                    ),
+                }
+            )
+
+        collected.append(
+            {
+                "input_index": input_index,
+                "artifact_label": artifact_label,
+                "artifact_kind": artifact_kind,
+                "detected_schema": detected_schema,
+                "generated_at": generated_at,
+                "canonical_sha256": canonical_sha256,
+                "raw_file_sha256": raw_file_sha256,
+                "valid": valid,
+                "errors": errors,
+            }
+        )
+
+    collected.sort(key=lambda item: (item["generated_at"] or "", item["input_index"]))
+    return collected, attestation_metadata
+
+
+def append_custody_ledger(base_ledger_path: Path, artifact_paths: list[Path]) -> dict[str, Any]:
+    """HIAL: verifica um livro-razão base HIAG/HIAL e anexa 1+ artefatos preservando gênesis e hashes anteriores."""
+    if len(artifact_paths) < 1:
+        raise SnapshotValidationError(
+            "A extensão incremental (--append-ledger) requer o livro-razão base e ao menos 1 novo artefato."
+        )
+
+    raw_base = _load_json_file(base_ledger_path)
+    base_check = verify_custody_ledger(raw_base)
+    if not base_check["ledger_valid"]:
+        raise CustodyBaseLedgerTamperedError(
+            f"Livro-razão base '{base_ledger_path}' falhou na verificação criptográfica "
+            f"(ledger_sha256_valid={base_check['ledger_sha256_valid']}, "
+            f"chain_intact={base_check['chain_intact']}). "
+            "Anexação abortada para preservar integridade da cadeia."
+        )
+
+    base_entries: list[dict[str, Any]] = []
+    for raw_e in raw_base["entries"]:
+        base_entries.append(
+            {
+                "sequence_index": raw_e["sequence_index"],
+                "artifact_label": raw_e["artifact_label"],
+                "artifact_kind": raw_e["artifact_kind"],
+                "detected_schema": raw_e["detected_schema"],
+                "generated_at": raw_e.get("generated_at"),
+                "canonical_sha256": raw_e["canonical_sha256"],
+                "raw_file_sha256": raw_e.get("raw_file_sha256"),
+                "valid": bool(raw_e["valid"]),
+                "errors": list(raw_e.get("errors") or []),
+                "prev_entry_sha256": raw_e["prev_entry_sha256"],
+                "entry_sha256": raw_e["entry_sha256"],
+            }
+        )
+
+    new_collected, new_attestation_metadata = _audit_custody_artifact_paths(artifact_paths)
+    prev_hash = base_entries[-1]["entry_sha256"]
+    next_seq = len(base_entries) + 1
+
+    entries = list(base_entries)
+    for item in new_collected:
+        entry: dict[str, Any] = {
+            "sequence_index": next_seq,
+            "artifact_label": item["artifact_label"],
+            "artifact_kind": item["artifact_kind"],
+            "detected_schema": item["detected_schema"],
+            "generated_at": item["generated_at"],
+            "canonical_sha256": item["canonical_sha256"],
+            "raw_file_sha256": item["raw_file_sha256"],
+            "valid": item["valid"],
+            "errors": item["errors"],
+            "prev_entry_sha256": prev_hash,
+        }
+        entry_sha = compute_custody_entry_sha256(entry)
+        entry["entry_sha256"] = entry_sha
+        entries.append(entry)
+        prev_hash = entry_sha
+        next_seq += 1
+
+    total_artifacts = len(entries)
+    valid_artifacts = sum(1 for e in entries if e["valid"])
+    invalid_artifacts = total_artifacts - valid_artifacts
+    summary = {
+        "total_artifacts": total_artifacts,
+        "valid_artifacts": valid_artifacts,
+        "invalid_artifacts": invalid_artifacts,
+        "all_artifacts_valid": invalid_artifacts == 0 and total_artifacts > 0,
+    }
+
+    existing_meta = raw_base.get("compliance_attestation_metadata")
+    combined_meta = list(existing_meta) if isinstance(existing_meta, list) else []
+    combined_meta.extend(new_attestation_metadata)
+
+    ledger: dict[str, Any] = {
+        "schema": CUSTODY_LEDGER_SCHEMA,
+        "version": CUSTODY_LEDGER_VERSION,
+        "hash_algorithm": "sha256",
+        "canonicalization": "rfc8785_sorted_keys_utf8",
+        "genesis_sha256": CUSTODY_GENESIS_SHA256,
+        "abstention_statement": raw_base["abstention_statement"],
+        "summary": summary,
+        "entries": entries,
+    }
+    ledger["ledger_sha256"] = compute_custody_ledger_sha256(ledger)
+    ledger["compliance_attestation_metadata"] = combined_meta
+    return ledger
+
+
 def verify_custody_ledger(raw: Any) -> dict[str, Any]:
     """Verifica offline um livro-razão de cadeia de custódia (hirs-ultra.analysis.custody-ledger/v1)."""
     obj = _require_dict(raw, "ledger")
@@ -3556,6 +3747,14 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica offline um livro-razão de cadeia de custódia (hirs-ultra.analysis.custody-ledger/v1).",
     )
     parser.add_argument(
+        "--append-ledger",
+        type=Path,
+        nargs="+",
+        default=None,
+        metavar="PATH",
+        help="Verifica um livro-razão base HIAG/HIAL e anexa 1+ novos artefatos à cadeia sem quebrar a gênesis: '--append-ledger base_ledger.json artefato1.json [artefato2.json ...]'.",
+    )
+    parser.add_argument(
         "--verify-attestation",
         type=Path,
         default=None,
@@ -3584,6 +3783,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.export_zip,
                 args.verify_zip,
                 args.batch_audit,
+                args.append_ledger,
                 args.verify_ledger,
                 args.verify_attestation,
             )
@@ -3593,7 +3793,7 @@ def main(argv: list[str] | None = None) -> int:
             special_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
         ):
             raise SnapshotValidationError(
-                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --verify-ledger e --verify-attestation são mutuamente exclusivos entre si e com outros modos."
+                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --append-ledger, --verify-ledger e --verify-attestation são mutuamente exclusivos entre si e com outros modos."
             )
 
         if args.verify_attestation is not None:
@@ -3630,6 +3830,37 @@ def main(argv: list[str] | None = None) -> int:
                 except OSError as exc:
                     raise SnapshotValidationError(
                         f"Não foi possível gravar relatório HTML da cadeia em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(ledger, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_custody_ledger(ledger))
+            return 0 if ok else 1
+
+        if args.append_ledger is not None:
+            if len(args.append_ledger) < 2:
+                raise SnapshotValidationError(
+                    "Uso inválido de --append-ledger. Informe '--append-ledger base_ledger.json artefato1.json [artefato2.json ...]'."
+                )
+            base_ledger_path = args.append_ledger[0]
+            new_artifact_paths = args.append_ledger[1:]
+            try:
+                ledger = append_custody_ledger(base_ledger_path, new_artifact_paths)
+            except CustodyBaseLedgerTamperedError as exc:
+                print(f"Erro: {exc}", file=sys.stderr)
+                return 1
+            ok = bool(ledger["summary"]["all_artifacts_valid"])
+            if args.html_report is not None:
+                source_label = f"{base_ledger_path.name} + " + ", ".join(
+                    p.name for p in new_artifact_paths
+                )
+                html_content = render_custody_ledger_html_report(ledger, source_label)
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML da cadeia estendida em '{args.html_report}': {exc}"
                     ) from exc
             if args.json:
                 print(json.dumps(ledger, ensure_ascii=False, indent=2))

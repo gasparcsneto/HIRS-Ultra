@@ -8880,7 +8880,7 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
     assert_eq!(cross["manifest_matches_dossier_sha256"], true);
     assert_eq!(cross["domain_count"], 14);
     assert_eq!(cross["table_count"], 12);
-    assert_eq!(cross["schema_registry_count"], 19);
+    assert_eq!(cross["schema_registry_count"], 20);
     assert_eq!(
         cross["private_fields_excluded"],
         json!(["personal_entries.narrative", "personal_profile.alias"])
@@ -8889,7 +8889,11 @@ async fn evidence_reproducibility_bundle_requires_consent_computes_canonical_bun
     let registry = bundle["schema_registry"]
         .as_array()
         .expect("schema_registry");
-    assert_eq!(registry.len(), 19);
+    assert_eq!(registry.len(), 20);
+    assert!(registry.iter().any(
+        |e| e["schema_id"] == "hirs-ultra.analysis.custody-ledger/v1"
+            && e["canonical_hash_field"] == "ledger_sha256"
+    ));
     assert!(
         registry
             .iter()
@@ -9273,4 +9277,177 @@ fn compliance_domain_projection_for_test(attestation: &Value) -> Value {
         },
         "invariants": invariants,
     })
+}
+
+#[tokio::test]
+async fn evidence_custody_ledger_chains_four_canonical_artifacts_with_consent_and_zero_pii() {
+    let dir = TempDir::new().expect("tempdir");
+    let store = Store::open(&dir.path().join("data"), &key()).expect("store");
+    let router = app(store, &dir);
+
+    // 1) Sem consentimento => 403 Forbidden.
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/custody-ledger",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
+
+    // 2) Concede consentimento e insere sentinelas PII (alias + narrative).
+    let alias_sentinel = "ALIAS-SENTINELA-HIAL-NAO-VAZAR";
+    let narrative_sentinel = "NARRATIVA-SENTINELA-HIAL-PRIVADA";
+    let entry_id = "88888888-8888-4888-8888-888888888811";
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/profile",
+            json!({
+                "alias": alias_sentinel,
+                "accepted": true,
+                "consent_version": "1.0.0"
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/consent",
+            json!({
+                "protocol_version": "1.0.0",
+                "accepted": true
+            }),
+        )
+        .await
+        .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::POST,
+            "/api/personal/entries",
+            json!({
+                "id": entry_id,
+                "activity_id": "diario",
+                "activity_version": "1.0.0",
+                "narrative": narrative_sentinel
+            }),
+        )
+        .await
+        .0,
+        StatusCode::OK
+    );
+
+    // 3) Consulta livro-razão vivo de custódia => 200 OK com 4 entradas canônicas encadeadas.
+    let (status, ledger) = local(
+        &router,
+        Method::GET,
+        "/api/personal/evidence/custody-ledger",
+        Value::Null,
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(ledger["schema"], "hirs-ultra.analysis.custody-ledger/v1");
+    assert_eq!(ledger["version"], 1);
+    assert_eq!(ledger["hash_algorithm"], "sha256");
+    assert_eq!(ledger["canonicalization"], "rfc8785_sorted_keys_utf8");
+    let genesis = "0".repeat(64);
+    assert_eq!(ledger["genesis_sha256"], genesis);
+    assert_eq!(ledger["summary"]["total_artifacts"], 4);
+    assert_eq!(ledger["summary"]["valid_artifacts"], 4);
+    assert_eq!(ledger["summary"]["invalid_artifacts"], 0);
+    assert_eq!(ledger["summary"]["all_artifacts_valid"], true);
+
+    let entries = ledger["entries"].as_array().expect("entries array");
+    assert_eq!(entries.len(), 4);
+    let expected_kinds = [
+        "consolidated_dossier",
+        "archival_manifest",
+        "reproducibility_bundle",
+        "compliance_attestation",
+    ];
+    let mut prev = genesis.clone();
+    let mut canonical_entries = Vec::new();
+    for (idx, entry) in entries.iter().enumerate() {
+        assert_eq!(entry["sequence_index"], (idx + 1) as u64);
+        assert_eq!(entry["artifact_kind"], expected_kinds[idx]);
+        assert_eq!(entry["valid"], true);
+        assert_eq!(entry["prev_entry_sha256"], prev);
+        let entry_payload = json!({
+            "sequence_index": entry["sequence_index"],
+            "artifact_label": entry["artifact_label"],
+            "artifact_kind": entry["artifact_kind"],
+            "detected_schema": entry["detected_schema"],
+            "generated_at": entry["generated_at"],
+            "canonical_sha256": entry["canonical_sha256"],
+            "valid": entry["valid"],
+            "prev_entry_sha256": entry["prev_entry_sha256"],
+        });
+        let entry_bytes = serde_json::to_vec(&entry_payload).expect("entry canonical bytes");
+        let recomputed_entry = crate::storage::evidence::sha256_hex_for_test(&entry_bytes);
+        assert_eq!(entry["entry_sha256"], recomputed_entry);
+        prev = recomputed_entry.clone();
+        canonical_entries.push(json!({
+            "sequence_index": entry["sequence_index"],
+            "artifact_label": entry["artifact_label"],
+            "artifact_kind": entry["artifact_kind"],
+            "detected_schema": entry["detected_schema"],
+            "generated_at": entry["generated_at"],
+            "canonical_sha256": entry["canonical_sha256"],
+            "valid": entry["valid"],
+            "prev_entry_sha256": entry["prev_entry_sha256"],
+            "entry_sha256": recomputed_entry,
+        }));
+    }
+
+    let ledger_payload = json!({
+        "schema": ledger["schema"],
+        "version": ledger["version"],
+        "abstention_statement": ledger["abstention_statement"],
+        "summary": ledger["summary"],
+        "entries": canonical_entries,
+    });
+    let ledger_bytes = serde_json::to_vec(&ledger_payload).expect("ledger canonical bytes");
+    let recomputed_ledger = crate::storage::evidence::sha256_hex_for_test(&ledger_bytes);
+    assert_eq!(ledger["ledger_sha256"], recomputed_ledger);
+
+    // Zero PII e abstenção explícita.
+    let serialized = serde_json::to_string(&ledger).expect("serialize ledger");
+    assert!(!serialized.contains(alias_sentinel));
+    assert!(!serialized.contains(narrative_sentinel));
+    assert!(
+        ledger["abstention_statement"]
+            .as_str()
+            .unwrap()
+            .contains("abstenção explícita")
+    );
+
+    // 4) Pós-revogação => 403 Forbidden.
+    assert_eq!(
+        local(&router, Method::POST, "/api/personal/revoke", Value::Null)
+            .await
+            .0,
+        StatusCode::NO_CONTENT
+    );
+    assert_eq!(
+        local(
+            &router,
+            Method::GET,
+            "/api/personal/evidence/custody-ledger",
+            Value::Null,
+        )
+        .await
+        .0,
+        StatusCode::FORBIDDEN
+    );
 }
