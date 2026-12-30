@@ -29,8 +29,8 @@ A fase **HIAB** introduz o **Pacote Portátil de Reprodutibilidade Científica**
 | `abstention_statement` | `string` | Declaração explícita de abstenção de inferência conjunta ou clínica |
 | `manifest` | `object` | Payload completo do manifesto arquivável (HIAE) |
 | `consolidated_dossier` | `object` | Payload completo do dossiê consolidado dos 14 domínios (HICP) |
-| `schema_registry` | `array` | Catálogo determinístico dos 19 esquemas analíticos do HIRS Ultra (`schema_id`, `category`, `canonical_hash_field`, `pii_policy`, `description_pt`) |
-| `integrity_cross_check` | `object` | Verificação cruzada (`manifest_matches_dossier_sha256`, `domain_count: 14` (ou `13` em pacotes legados, aceitos pela verificação cruzada), `table_count: 12`, `schema_registry_count: 19`, `private_fields_excluded`) |
+| `schema_registry` | `array` | Catálogo determinístico dos 20 esquemas analíticos do HIRS Ultra (`schema_id`, `category`, `canonical_hash_field`, `pii_policy`, `description_pt`) |
+| `integrity_cross_check` | `object` | Verificação cruzada (`manifest_matches_dossier_sha256`, `domain_count: 14` (ou `13` em pacotes legados, aceitos pela verificação cruzada), `table_count: 12`, `schema_registry_count: 20` (18/19 em pacotes legados), `private_fields_excluded`) |
 | `integrity` | `object` | `{ hash_algorithm: "sha256", canonicalization: "rfc8785_sorted_keys_utf8", bundle_sha256, manifest_sha256, dossier_sha256 }` |
 | `compliance_attestation` | `object` | **HIAR:** atestado descritivo de conformidade científica (HIAT, `hirs-ultra.analysis.compliance-attestation/v1`) embutido, com 7 invariantes factuais, `integrity.attestation_sha256` e 5 digests de origem. Ausente em pacotes legados (PR #59/#60), que continuam verificáveis |
 
@@ -57,7 +57,7 @@ A fase **HIAR** embute o atestado descritivo de conformidade científica (HIAT) 
 
 - O servidor deriva `compliance_attestation` do mesmo estado vivo usado para o dossiê, o manifesto e as auditorias HICG, HISI e HIAC; por isso os 5 digests em `compliance_attestation.source_digests` coincidem 1-a-1 com `consolidated_dossier.master_sha256`, `manifest.manifest_sha256` e os componentes `hicg_governance`, `hisi_structural_integrity` e `hiac_atlas_coverage` de `manifest.component_digests`.
 - `compliance_attestation` participa do `bundle_sha256` canônico (payload de 9 campos, chaves ordenadas, UTF-8 compacto).
-- `schema_registry` passa a listar `hirs-ultra.analysis.compliance-attestation/v1` (19 esquemas).
+- `schema_registry` passa a listar `hirs-ultra.analysis.compliance-attestation/v1` (19º esquema, HIAR) e `hirs-ultra.analysis.custody-ledger/v1` (20º esquema, HIAL).
 - O verificador CLI (`--verify-bundle`, `--verify-zip`) e o verificador WebCrypto da seção `#pacote-reprodutibilidade` conferem `attestation_sha256` e o cruzamento dos 5 digests de origem quando o atestado está presente; qualquer adulteração ou divergência reprova o pacote (exit `1`).
 - **Compatibilidade retroativa:** pacotes e ZIPs legados sem `compliance_attestation` continuam válidos; o resultado informa `compliance_attestation_present: false`.
 - `--batch-audit` acrescenta `compliance_attestation_metadata` ao livro-razão, fora do payload canônico, sem alterar `ledger_sha256`.

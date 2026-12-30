@@ -50,3 +50,22 @@ python3 scripts/verify_consolidated_dossier.py \
 - `0` — encadeamento íntegro, `ledger_sha256` válido e todos os artefatos aprovados.
 - `1` — divergência de hash, elo `prev_entry_sha256` quebrado, contagem inconsistente ou ao menos um artefato inválido/adulterado.
 - `2` — erro de uso, arquivo inexistente, JSON malformado ou esquema incompatível.
+
+---
+
+## Livro-Razão Vivo e Continuidade Incremental (HIAL)
+
+A fase **HIAL** estende o contrato `hirs-ultra.analysis.custody-ledger/v1` mantendo 100% de retrocompatibilidade:
+
+1. **Endpoint vivo no servidor (`GET /api/personal/evidence/custody-ledger`):**
+   - Exige consentimento pessoal ativo (`403 Forbidden` quando ausente ou revogado) e mantém exclusão estrutural de `personal_entries.narrative` e `personal_profile.alias`.
+   - Gera atomicamente um livro-razão gênesis de 4 entradas canônicas a partir do mesmo snapshot SQLCipher: `consolidated_dossier` (HICP) → `archival_manifest` (HIAE) → `reproducibility_bundle` (HIAB) → `compliance_attestation` (HIAT), com paridade byte a byte com `--verify-ledger` e WebCrypto.
+2. **Extensão incremental offline (`--append-ledger` na CLI e painel HIAL em `#cadeia-custodia`):**
+   - Verifica primeiro o livro-razão base (`verify_custody_ledger`); aborta com código de saída `1` (CLI) ou alerta bloqueante (navegador) se a cadeia base estiver adulterada.
+   - Preserva gênesis e todos os `entry_sha256` anteriores intactos, anexa 1 ou mais novos artefatos encadeados à cauda anterior e recalcula `summary` e `ledger_sha256`.
+
+```bash
+python3 scripts/verify_consolidated_dossier.py \
+  --append-ledger hirs-livro-razao-vivo.json novo-dossie.json novo-atestado.json \
+  --json --html-report cadeia-estendida.html
+```
