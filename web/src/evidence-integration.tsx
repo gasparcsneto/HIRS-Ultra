@@ -3947,6 +3947,55 @@ export async function appendCustodyLedgerOffline(
   return { ...extendedBase, ledger_sha256: ledgerSha }
 }
 
+// HILC — Carrega um livro-razão de custódia previamente exportado como cadeia em tela,
+// sem exigir a anexação de um novo artefato. O arquivo é verificado antes via WebCrypto
+// (verifyCustodyLedgerOffline); se falhar, o carregamento é bloqueado. As entradas são
+// copiadas exatamente como registradas (mesmos sequence_index, entry_sha256 e
+// prev_entry_sha256), sem reordenar nem recalcular hashes, e o ledger_sha256 declarado
+// é preservado porque coincide com o valor recalculado quando a verificação é aprovada.
+export async function loadCustodyLedgerOffline(
+  ledgerRaw: unknown,
+  fileName: string,
+): Promise<CustodyLedger> {
+  const check = await verifyCustodyLedgerOffline(ledgerRaw, fileName)
+  if (!check.ledger_valid) {
+    const details = check.reasons.length > 0 ? ` (${check.reasons.join('; ')})` : ''
+    throw new Error(`Livro-razão "${fileName}" falhou na verificação WebCrypto${details}. Carregamento bloqueado; a cadeia em tela permanece inalterada.`)
+  }
+  const obj = ledgerRaw as Record<string, unknown>
+  const rawEntries = obj.entries as Array<Record<string, unknown>>
+  const entries: CustodyLedgerEntry[] = rawEntries.map((e) => ({
+    sequence_index: Number(e.sequence_index),
+    artifact_label: String(e.artifact_label),
+    artifact_kind: String(e.artifact_kind) as CustodyArtifactKind,
+    detected_schema: String(e.detected_schema),
+    generated_at: typeof e.generated_at === 'string' ? e.generated_at : null,
+    canonical_sha256: String(e.canonical_sha256),
+    raw_file_sha256: typeof e.raw_file_sha256 === 'string' ? e.raw_file_sha256 : null,
+    valid: Boolean(e.valid),
+    errors: Array.isArray(e.errors) ? e.errors.map(String) : [],
+    prev_entry_sha256: String(e.prev_entry_sha256),
+    entry_sha256: String(e.entry_sha256),
+  }))
+  const summary = obj.summary as Record<string, unknown>
+  return {
+    schema: CUSTODY_LEDGER_SCHEMA as typeof CUSTODY_LEDGER_SCHEMA,
+    version: CUSTODY_LEDGER_VERSION,
+    hash_algorithm: 'sha256',
+    canonicalization: 'rfc8785_sorted_keys_utf8',
+    genesis_sha256: CUSTODY_GENESIS_SHA256,
+    abstention_statement: String(obj.abstention_statement),
+    summary: {
+      total_artifacts: Number(summary.total_artifacts),
+      valid_artifacts: Number(summary.valid_artifacts),
+      invalid_artifacts: Number(summary.invalid_artifacts),
+      all_artifacts_valid: Boolean(summary.all_artifacts_valid),
+    },
+    entries,
+    ledger_sha256: String(obj.ledger_sha256),
+  }
+}
+
 export async function verifyCustodyLedgerOffline(
   raw: unknown,
   fileName: string,
