@@ -8349,3 +8349,217 @@ test('anexação unificada da cadeia de custódia (HIUA) preserva cadeia estendi
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+test('carregamento de livro-razão exportado como cadeia em tela (HILC) retoma a cadeia após verificação WebCrypto, preserva hashes, rejeita adulteração e respeita 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+  const getApi = (path: string) =>
+    page.request.get(path, { headers: { Origin: origin } })
+
+  // 1) Estado limpo + consentimento + dados sintéticos com sentinelas PII
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  const aliasSentinel = 'SENTINELA_HILC_E2E_APELIDO_8301'
+  const narrativeSentinel = 'SENTINELA_HILC_E2E_NARRATIVA_8302'
+  const entryId = '88888888-8888-4888-8888-888888888803'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  const liveLedgerResp = await getApi('/api/personal/evidence/custody-ledger')
+  expect(liveLedgerResp.status()).toBe(200)
+  const liveLedgerText = await liveLedgerResp.text()
+  const attResp = await getApi('/api/personal/evidence/compliance-attestation')
+  expect(attResp.status()).toBe(200)
+  const liveAttText = await attResp.text()
+  const manifestResp = await getApi('/api/personal/evidence/archival-dossier-manifest')
+  expect(manifestResp.status()).toBe(200)
+  const manifestText = await manifestResp.text()
+
+  await page.evaluate(() => { location.hash = '#analise?secao=cadeia-custodia' })
+  const section = page.locator('#cadeia-custodia')
+  await expect(section).toBeVisible()
+  const loadCard = section.getByTestId('custody-load-card')
+  await expect(loadCard.getByTestId('custody-load-note')).toContainText('Carregue um livro-razão de custódia previamente exportado')
+  await expect(loadCard.getByTestId('custody-load-btn')).toBeDisabled()
+
+  type ChainRow = { label: string; canonical: string; prev: string; entry: string }
+  const readChain = async (): Promise<ChainRow[]> => {
+    const rows = section.getByTestId('custody-ledger-table').locator('tbody tr')
+    const count = await rows.count()
+    const out: ChainRow[] = []
+    for (let i = 0; i < count; i += 1) {
+      const cells = rows.nth(i).locator('td')
+      out.push({
+        label: (await cells.nth(1).innerText()).trim(),
+        canonical: (await cells.nth(4).innerText()).trim(),
+        prev: (await cells.nth(5).innerText()).trim(),
+        entry: (await cells.nth(6).innerText()).trim(),
+      })
+    }
+    return out
+  }
+  const downloadLedgerText = async () => {
+    const [dl] = await Promise.all([
+      page.waitForEvent('download'),
+      section.getByRole('button', { name: 'Exportar cadeia de custódia (JSON)', exact: true }).click(),
+    ])
+    let text = ''
+    for await (const chunk of (await dl.createReadStream())!) text += chunk.toString('utf-8')
+    return text
+  }
+
+  // 2) Monta e exporta uma cadeia estendida (HIAL): livro-razão vivo (4) + atestado HIAT => 5
+  const appendCard = section.getByTestId('custody-append-card')
+  await appendCard.getByTestId('custody-append-base-input').setInputFiles({
+    name: 'hirs-livro-razao-vivo.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(liveLedgerText, 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-artifacts-input').setInputFiles({
+    name: 'extra-atestado-hiat.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(liveAttText, 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('5')
+  const exportedText = await downloadLedgerText()
+  const exportedLedger = JSON.parse(exportedText)
+  expect(exportedLedger.summary.total_artifacts).toBe(5)
+  const exportedChain = await readChain()
+  const exportedSha = (await section.getByTestId('custody-ledger-sha256').innerText()).trim()
+  expect(exportedSha).toBe(exportedLedger.ledger_sha256)
+
+  // 3) Limpa a cadeia em tela e carrega o livro-razão exportado sem anexar artefato
+  await section.getByRole('button', { name: 'Limpar cadeia de custódia', exact: true }).click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveCount(0)
+  await loadCard.getByTestId('custody-load-input').setInputFiles({
+    name: 'cadeia-exportada-hilc.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportedText, 'utf-8'),
+  })
+  await expect(loadCard.getByTestId('custody-load-selected')).toContainText('cadeia-exportada-hilc.json')
+  await loadCard.getByTestId('custody-load-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('5')
+  await expect(section.getByRole('status').filter({ hasText: 'carregado como cadeia em tela (HILC)' })).toBeVisible()
+  await expect(loadCard.getByTestId('custody-loaded-source')).toContainText('cadeia-exportada-hilc.json')
+  expect((await section.getByTestId('custody-ledger-sha256').innerText()).trim()).toBe(exportedSha)
+  const loadedChain = await readChain()
+  expect(loadedChain).toEqual(exportedChain)
+  expect(loadedChain.map((r) => r.entry)).toEqual(exportedLedger.entries.map((e: { entry_sha256: string }) => e.entry_sha256))
+  expect(loadedChain.map((r) => r.prev)).toEqual(exportedLedger.entries.map((e: { prev_entry_sha256: string }) => e.prev_entry_sha256))
+  expect(loadedChain[0].prev).toBe('0'.repeat(64))
+
+  // 4) Controle HIAG anexa à cauda da cadeia carregada (5 -> 6), preservando o prefixo
+  const multiInput = section.getByLabel('Adicionar snapshots JSON à cadeia de custódia local')
+  await multiInput.setInputFiles({
+    name: 'manifesto-hiae-sintetico-hilc.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(manifestText, 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('6')
+  const afterAppendChain = await readChain()
+  expect(afterAppendChain).toHaveLength(6)
+  expect(afterAppendChain.slice(0, 5)).toEqual(loadedChain)
+  for (let i = 1; i < afterAppendChain.length; i += 1) {
+    expect(afterAppendChain[i].prev).toBe(afterAppendChain[i - 1].entry)
+  }
+  expect(afterAppendChain[5].label).toBe('manifesto-hiae-sintetico-hilc.json')
+
+  // 5) Reexportação: contrato, continuidade e zero PII; verificação WebCrypto aprovada
+  const reexportedText = await downloadLedgerText()
+  const reexported = JSON.parse(reexportedText)
+  expect(reexported.schema).toBe('hirs-ultra.analysis.custody-ledger/v1')
+  expect(reexported.summary.total_artifacts).toBe(6)
+  expect(reexported.entries.slice(0, 5).map((e: { entry_sha256: string }) => e.entry_sha256)).toEqual(exportedLedger.entries.map((e: { entry_sha256: string }) => e.entry_sha256))
+  expect(reexportedText).not.toContain(aliasSentinel)
+  expect(reexportedText).not.toContain(narrativeSentinel)
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+  const verifyInput = section.getByLabel('Selecionar arquivo JSON de livro-razão de custódia para verificação local')
+  await verifyInput.setInputFiles({
+    name: 'cadeia-hilc-reexportada.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(reexportedText, 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-verify-result')).toContainText('Livro-razão íntegro (WebCrypto OK)')
+  const continuedSha = (await section.getByTestId('custody-ledger-sha256').innerText()).trim()
+
+  // 6) Livro-razão adulterado é rejeitado e a cadeia em tela permanece inalterada
+  const tampered = JSON.parse(exportedText)
+  tampered.entries[2].artifact_label = 'adulterado-hilc.json'
+  await loadCard.getByTestId('custody-load-input').setInputFiles({
+    name: 'cadeia-adulterada-hilc.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tampered), 'utf-8'),
+  })
+  await loadCard.getByTestId('custody-load-btn').click()
+  await expect(loadCard.getByTestId('custody-load-error')).toContainText('falhou na verificação WebCrypto')
+  await expect(loadCard.getByTestId('custody-load-error')).toContainText('a cadeia em tela permanece inalterada')
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('6')
+  expect((await section.getByTestId('custody-ledger-sha256').innerText()).trim()).toBe(continuedSha)
+  expect(await readChain()).toEqual(afterAppendChain)
+
+  // 7) JSON malformado é rejeitado sem alterar a cadeia em tela
+  await loadCard.getByTestId('custody-load-input').setInputFiles({
+    name: 'malformado-hilc.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from('{ isto não é json', 'utf-8'),
+  })
+  await expect(loadCard.getByTestId('custody-load-error')).toContainText('não contém um JSON válido')
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('6')
+  expect(await readChain()).toEqual(afterAppendChain)
+
+  // 8) Esquema incompatível (artefato que não é livro-razão) é rejeitado
+  await loadCard.getByTestId('custody-load-input').setInputFiles({
+    name: 'manifesto-nao-e-livro-razao.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(manifestText, 'utf-8'),
+  })
+  await loadCard.getByTestId('custody-load-btn').click()
+  await expect(loadCard.getByTestId('custody-load-error')).toContainText('Esquema inválido')
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('6')
+  expect(await readChain()).toEqual(afterAppendChain)
+
+  // 9) Recarregar um livro-razão válido substitui a cadeia em tela somente após verificação aprovada
+  await loadCard.getByTestId('custody-load-input').setInputFiles({
+    name: 'cadeia-exportada-hilc.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(exportedText, 'utf-8'),
+  })
+  await loadCard.getByTestId('custody-load-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('5')
+  expect((await section.getByTestId('custody-ledger-sha256').innerText()).trim()).toBe(exportedSha)
+  expect(await readChain()).toEqual(exportedChain)
+
+  // 10) 320px sem overflow horizontal
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
