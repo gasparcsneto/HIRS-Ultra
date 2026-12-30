@@ -1979,3 +1979,178 @@ class TestHIATDossierDomainIntegration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestHIALIncrementalCustodyLedger(unittest.TestCase):
+    """Testes unitários da fase HIAL: livro-razão vivo (4 entradas) e extensão incremental --append-ledger."""
+
+    @staticmethod
+    def _build_live_four_entry_ledger() -> dict:
+        bundle = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+        gen_at = bundle["generated_at"]
+        specs = [
+            (
+                "hirs-dossie-consolidado.json",
+                "consolidated_dossier",
+                bundle["consolidated_dossier"]["schema"],
+                bundle["consolidated_dossier"]["master_sha256"],
+            ),
+            (
+                "hirs-manifesto-arquivavel.json",
+                "archival_manifest",
+                bundle["manifest"]["schema"],
+                bundle["manifest"]["manifest_sha256"],
+            ),
+            (
+                "hirs-pacote-reprodutibilidade.json",
+                "reproducibility_bundle",
+                bundle["schema"],
+                bundle["integrity"]["bundle_sha256"],
+            ),
+            (
+                "hirs-atestado-conformidade.json",
+                "compliance_attestation",
+                att["schema"],
+                att["integrity"]["attestation_sha256"],
+            ),
+        ]
+        entries = []
+        prev_hash = verifier.CUSTODY_GENESIS_SHA256
+        for idx, (label, kind, schema, canonical_sha) in enumerate(specs, start=1):
+            entry = {
+                "sequence_index": idx,
+                "artifact_label": label,
+                "artifact_kind": kind,
+                "detected_schema": schema,
+                "generated_at": gen_at,
+                "canonical_sha256": canonical_sha,
+                "raw_file_sha256": None,
+                "valid": True,
+                "errors": [],
+                "prev_entry_sha256": prev_hash,
+            }
+            entry["entry_sha256"] = verifier.compute_custody_entry_sha256(entry)
+            entries.append(entry)
+            prev_hash = entry["entry_sha256"]
+        summary = {
+            "total_artifacts": 4,
+            "valid_artifacts": 4,
+            "invalid_artifacts": 0,
+            "all_artifacts_valid": True,
+        }
+        ledger = {
+            "schema": verifier.CUSTODY_LEDGER_SCHEMA,
+            "version": verifier.CUSTODY_LEDGER_VERSION,
+            "hash_algorithm": "sha256",
+            "canonicalization": "rfc8785_sorted_keys_utf8",
+            "genesis_sha256": verifier.CUSTODY_GENESIS_SHA256,
+            "abstention_statement": verifier.CUSTODY_ABSTENTION_TEXT,
+            "summary": summary,
+            "entries": entries,
+        }
+        ledger["ledger_sha256"] = verifier.compute_custody_ledger_sha256(ledger)
+        return ledger
+
+    def test_live_four_entry_genesis_ledger_verifies_cleanly(self) -> None:
+        ledger = self._build_live_four_entry_ledger()
+        res = verifier.verify_custody_ledger(ledger)
+        self.assertTrue(res["ledger_valid"])
+        self.assertTrue(res["chain_intact"])
+        self.assertTrue(res["ledger_sha256_valid"])
+        self.assertEqual(res["total_artifacts"], 4)
+
+    def test_append_custody_ledger_preserves_genesis_and_prior_hashes(self) -> None:
+        base_ledger = self._build_live_four_entry_ledger()
+        dossier = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()["consolidated_dossier"]
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            base_path = tmp_dir / "base-ledger.json"
+            doss_path = tmp_dir / "extra-dossier.json"
+            att_path = tmp_dir / "extra-attestation.json"
+            html_path = tmp_dir / "extended-report.html"
+
+            base_path.write_text(json.dumps(base_ledger), encoding="utf-8")
+            doss_path.write_text(json.dumps(dossier), encoding="utf-8")
+            att_path.write_text(json.dumps(att), encoding="utf-8")
+
+            extended = verifier.append_custody_ledger(base_path, [doss_path, att_path])
+            self.assertEqual(extended["summary"]["total_artifacts"], 6)
+            self.assertTrue(extended["summary"]["all_artifacts_valid"])
+            # Entradas 1..4 preservadas byte a byte
+            for idx in range(4):
+                self.assertEqual(
+                    extended["entries"][idx]["entry_sha256"],
+                    base_ledger["entries"][idx]["entry_sha256"],
+                )
+            # Entrada 5 encadeada à cauda do livro-razão base
+            self.assertEqual(
+                extended["entries"][4]["prev_entry_sha256"],
+                base_ledger["entries"][3]["entry_sha256"],
+            )
+            self.assertEqual(extended["entries"][4]["sequence_index"], 5)
+            self.assertEqual(extended["entries"][5]["sequence_index"], 6)
+
+            check = verifier.verify_custody_ledger(extended)
+            self.assertTrue(check["ledger_valid"])
+            self.assertTrue(check["chain_intact"])
+
+            # CLI --append-ledger com --json e --html-report
+            import contextlib
+            stdout_buf = io.StringIO()
+            with contextlib.redirect_stdout(stdout_buf):
+                rc = verifier.main(
+                    [
+                        "--append-ledger",
+                        str(base_path),
+                        str(doss_path),
+                        str(att_path),
+                        "--json",
+                        "--html-report",
+                        str(html_path),
+                    ]
+                )
+            self.assertEqual(rc, 0)
+            cli_ledger = json.loads(stdout_buf.getvalue())
+            self.assertEqual(cli_ledger["ledger_sha256"], extended["ledger_sha256"])
+            html = html_path.read_text(encoding="utf-8")
+            self.assertNotIn("<script", html.lower())
+            self.assertIn(extended["ledger_sha256"], html)
+
+    def test_append_custody_ledger_rejects_tampered_base_with_exit_1(self) -> None:
+        tampered = self._build_live_four_entry_ledger()
+        tampered["entries"][0]["artifact_label"] = "adulterado.json"
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            base_path = tmp_dir / "tampered-ledger.json"
+            att_path = tmp_dir / "extra-attestation.json"
+            base_path.write_text(json.dumps(tampered), encoding="utf-8")
+            att_path.write_text(json.dumps(att), encoding="utf-8")
+
+            with self.assertRaises(verifier.CustodyBaseLedgerTamperedError):
+                verifier.append_custody_ledger(base_path, [att_path])
+
+            rc = verifier.main(["--append-ledger", str(base_path), str(att_path)])
+            self.assertEqual(rc, 1)
+
+    def test_reproducibility_bundle_accepts_20_schema_registry_with_custody_ledger(self) -> None:
+        bundle = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()
+        bundle["schema_registry"].append(
+            {
+                "schema_id": "hirs-ultra.analysis.custody-ledger/v1",
+                "category": "custody",
+                "canonical_hash_field": "ledger_sha256",
+                "pii_policy": "zero_pii_descriptive_only",
+                "description_pt": "Livro-razão criptográfico encadeado por SHA-256 (HIAG/HIAL).",
+            }
+        )
+        bundle["integrity_cross_check"]["schema_registry_count"] = len(bundle["schema_registry"])
+        bundle["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(bundle)
+        res = verifier.verify_reproducibility_bundle(bundle)
+        self.assertTrue(res["bundle_valid"])
+        self.assertTrue(res["schema_registry_valid"])
+        self.assertEqual(res["schema_registry_count"], len(bundle["schema_registry"]))
