@@ -1,8 +1,10 @@
-# Auditoria descritiva da integração empilhada — HISD a HIAT (PRs #35–#63)
+# Auditoria descritiva da integração empilhada — HISD a HIAT (PRs #35–#63, estendida até o #66)
 
 Este documento registra o estado observado dos 29 PRs #35–#63 e complementa [Estratégia de integração consolidada](integracao-empilhada.md). As descrições limitam-se a referências Git, estados de PRs e resultados de CI; não constituem validação científica.
 
 A consulta ao GitHub ocorreu em 29 de dezembro de 2026, às 21:10 (horário de Brasília, UTC−3). Os metadados dos PRs e as execuções de CI foram obtidos pela API do GitHub, e as referências remotas foram atualizadas com `git fetch origin` e conferidas com `git ls-remote`. Os 29 PRs estavam abertos e em rascunho.
+
+Em 30 de dezembro de 2026, às 14:00 (horário de Brasília, UTC−3), o registro foi estendido aos PRs #64, #65 e #66, publicados depois da consulta original, e recebeu a seção [PR consolidado](#pr-consolidado). Nessa nova consulta, pela API do GitHub e por `git fetch origin` e `git ls-remote`, os PRs #35–#66 estavam abertos, em rascunho e não mesclados, e a `main` permanecia em `a95afffb48f13db735de6941111cc95d0702367e`. As tabelas e contagens das seções originais descrevem a consulta de 29 de dezembro de 2026 e não foram recalculadas.
 
 A branch `main` permanecia em `a95afffb48f13db735de6941111cc95d0702367e`, o mesmo commit inicial registrado em [Estratégia de integração consolidada](integracao-empilhada.md).
 
@@ -21,6 +23,12 @@ No intervalo auditado, a ordem é linear, sem bifurcações ou ciclos:
 A sequência coincide com a numeração crescente, exceto pelo trecho #54 → #56 → #55 → #57: o PR #55 usa como base a branch do PR #56. O PR #49 está entre #48 e #50.
 
 O PR deste documento usa como base `feat/hirs-dossier-hiat-integration`, no commit do PR #63, e não está incluído no levantamento.
+
+Na consulta de 30 de dezembro de 2026, a cadeia continuava linear até o PR #66:
+
+`#63 (dbb9923d) → #64 (b91cea3b) → #65 (95a1f7a2) → #66 (537dc1a8)`
+
+O PR #64 (`feat/hirs-stack-integration-audit`) é o PR desta auditoria, com base `feat/hirs-dossier-hiat-integration`. O PR #65 (`feat/hirs-stack-ci-stabilization`) registra o diagnóstico das execuções não verdes e usa como base a branch do PR #64. O PR #66 (`feat/hirs-ci-playwright-cache`) adiciona cache e espelho alternativo à instalação dos navegadores do Playwright na CI e usa como base a branch do PR #65.
 
 ## CI no SHA atual
 
@@ -59,8 +67,13 @@ Para 28 dos 29 PRs (#35–#62), o mesmo SHA também possui uma execução `push`
 | [#61](https://github.com/gasparcsneto/HIRS-Ultra/pull/61) | HIAT | `bcd082b5` | #60 · `feat/hirs-custody-ledger` | [#603](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52430051281) | [#604](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52430089027) | `success` / `success` |
 | [#62](https://github.com/gasparcsneto/HIRS-Ultra/pull/62) | HIAR | `2be1a50e` | #61 · `feat/hirs-compliance-attestation` | [#608](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52437252727) | [#609](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52437290853) | `success` / `success` |
 | [#63](https://github.com/gasparcsneto/HIRS-Ultra/pull/63) | HIAT — 14º domínio do dossiê | `dbb9923d` | #62 · `feat/hirs-hiab-hiat-integration` | [#614](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52443125836) | [#615](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52443167757) | `success` / `success` |
+| [#64](https://github.com/gasparcsneto/HIRS-Ultra/pull/64) | Auditoria descritiva da pilha (documentação) | `b91cea3b` | #63 · `feat/hirs-dossier-hiat-integration` | [#617](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644085115) (tentativa 2) | [#618](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644119376) | `success` / `success` |
+| [#65](https://github.com/gasparcsneto/HIRS-Ultra/pull/65) | Diagnóstico das execuções de CI não verdes (documentação) | `95a1f7a2` | #64 · `feat/hirs-stack-integration-audit` | [#620](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644824291) | [#621](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644851874) | `success` / `success` |
+| [#66](https://github.com/gasparcsneto/HIRS-Ultra/pull/66) | Cache e espelho alternativo do Playwright na CI | `537dc1a8` | #65 · `feat/hirs-stack-ci-stabilization` | [#623](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52663574044) | [#624](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52663605868) | `success` / `success` |
 
 Na própria branch, **21 de 29 PRs** tinham as duas execuções concluídas com `success`. Os demais eram #35, #38, #45, #46, #47, #48, #54 e #57.
+
+As três linhas #64–#66 foram acrescentadas na consulta de 30 de dezembro de 2026 e não entram nas contagens desta seção. Nos três PRs, as duas execuções da própria branch concluíram com `success`. A execução push [#617](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644085115) do PR #64 havia sido cancelada na tentativa 1, durante o download dos pacotes dos navegadores, e concluiu com `success` na tentativa 2, que reexecutou somente os jobs sem sucesso. Nas oito execuções registradas para os três SHAs, os jobs “Testes sintéticos”, “Varredura de segredos” e “Resultado da verificação” concluíram com `success` na última tentativa.
 
 Os dois eventos do PR #63 foram conferidos também no nível dos jobs: push [#614](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52443125836) e pull request [#615](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52443167757), ambos no commit `dbb9923dc27c90da2c6854baf3a30ac03c6798e9`. Em cada execução, os jobs “Testes sintéticos”, “Varredura de segredos” e “Resultado da verificação” concluíram com `success`.
 
@@ -96,8 +109,13 @@ Os dois eventos do PR #63 foram conferidos também no nível dos jobs: push [#61
 | [#60](https://github.com/gasparcsneto/HIRS-Ultra/pull/60) | `457b7019` | #61 · `feat/hirs-compliance-attestation` | [#600](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52418059996) | `success` |
 | [#61](https://github.com/gasparcsneto/HIRS-Ultra/pull/61) | `bcd082b5` | #62 · `feat/hirs-hiab-hiat-integration` | [#605](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52437176268) | `success` |
 | [#62](https://github.com/gasparcsneto/HIRS-Ultra/pull/62) | `2be1a50e` | #63 · `feat/hirs-dossier-hiat-integration` | [#610](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52443058612) | `success` |
+| [#63](https://github.com/gasparcsneto/HIRS-Ultra/pull/63) | `dbb9923d` | #64 · `feat/hirs-stack-integration-audit` | [#616](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644070691) | `success` |
+| [#64](https://github.com/gasparcsneto/HIRS-Ultra/pull/64) | `b91cea3b` | #65 · `feat/hirs-stack-ci-stabilization` | [#619](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52644807648) | `success` |
+| [#65](https://github.com/gasparcsneto/HIRS-Ultra/pull/65) | `95a1f7a2` | #66 · `feat/hirs-ci-playwright-cache` | [#622](https://github.com/gasparcsneto/HIRS-Ultra/actions/runs/52663559263) | `success` |
 
 Se a coluna `push` considerar a execução `push` mais recente do mesmo SHA, independentemente da branch, e for combinada com a execução `pull_request`, **20 de 29 PRs** ficam com as duas execuções em `success`. Os demais eram #38, #45, #46, #47, #48, #49, #52, #53 e #57. Considerando todas as 86 execuções registradas para os 29 SHAs, **18 de 29 PRs** não tinham nenhuma execução diferente de `success`; os demais eram #35, #38, #45, #46, #47, #48, #49, #52, #53, #54 e #57.
+
+As linhas #63–#65 desta tabela foram acrescentadas na consulta de 30 de dezembro de 2026 e não entram nas contagens acima. O push posterior do SHA do PR #63 ocorreu quando a branch do PR #64 foi publicada. O PR #66 não tinha push posterior no mesmo SHA.
 
 ## PRs com CI não verde no SHA atual
 
@@ -163,8 +181,13 @@ Para cada PR foram executados `git merge-base --is-ancestor <base> <head>` e `gi
 | [#61](https://github.com/gasparcsneto/HIRS-Ultra/pull/61) | `feat/hirs-compliance-attestation` | `bcd082b56b5d50aeede8aa21c75f569eab09f94b` | 3 | Sim | Sem apontamentos |
 | [#62](https://github.com/gasparcsneto/HIRS-Ultra/pull/62) | `feat/hirs-hiab-hiat-integration` | `2be1a50e2b1a101495f1f26d9e061861526b33c0` | 3 | Sim | Sem apontamentos |
 | [#63](https://github.com/gasparcsneto/HIRS-Ultra/pull/63) | `feat/hirs-dossier-hiat-integration` | `dbb9923dc27c90da2c6854baf3a30ac03c6798e9` | 4 | Sim | Sem apontamentos |
+| [#64](https://github.com/gasparcsneto/HIRS-Ultra/pull/64) | `feat/hirs-stack-integration-audit` | `b91cea3bf67d52e9414bd323277f70c22a233a46` | 1 | Sim | Sem apontamentos |
+| [#65](https://github.com/gasparcsneto/HIRS-Ultra/pull/65) | `feat/hirs-stack-ci-stabilization` | `95a1f7a203220128dea5ca4bca99a249b06bc571` | 1 | Sim | Sem apontamentos |
+| [#66](https://github.com/gasparcsneto/HIRS-Ultra/pull/66) | `feat/hirs-ci-playwright-cache` | `537dc1a8ac6c69c947f93b4550c3076b15759f06` | 1 | Sim | Sem apontamentos |
 
 Os 29 PRs retornaram código 0 nos dois comandos. O commit atual de `main` é ancestral do PR #35, e os commits dos 29 PRs são ancestrais do PR #63 (considerando o próprio commit do PR #63). Os cinco PRs anteriores (#27, #31, #32, #33 e #34) também retornaram código 0 nos mesmos dois comandos.
+
+Na consulta de 30 de dezembro de 2026, os três pares acrescentados (#63 → #64, #64 → #65 e #65 → #66) também retornaram código 0 nos dois comandos. A verificação foi repetida para todos os 37 pares consecutivos de `main` até o PR #66 (`main → #27 → #31 → #32 → #33 → #34 → #35 … #63 → #64 → #65 → #66`), e todos retornaram código 0. O commit da `main` continuava ancestral do PR #66.
 
 Na comparação acumulada entre a base do PR #35 (`fe0b7dbe`) e o PR #63 (`dbb9923d`), foram observados 61 arquivos alterados, 62.898 inserções e 16.278 remoções; `git diff --check` também retornou código 0.
 
@@ -199,6 +222,9 @@ Na comparação acumulada entre a base do PR #35 (`fe0b7dbe`) e o PR #63 (`dbb99
 - [#61](https://github.com/gasparcsneto/HIRS-Ultra/pull/61) — feat(hiat): adiciona atestado descritivo de conformidade científica
 - [#62](https://github.com/gasparcsneto/HIRS-Ultra/pull/62) — feat(hiar): integra atestado HIAT ao pacote de reprodutibilidade HIAB
 - [#63](https://github.com/gasparcsneto/HIRS-Ultra/pull/63) — feat(hiat-dossie): integrar HIAT como 14º domínio do dossiê consolidado e verificadores SHA-256
+- [#64](https://github.com/gasparcsneto/HIRS-Ultra/pull/64) — docs(pilha): auditoria descritiva da integração empilhada HISD–HIAT (#35–#63)
+- [#65](https://github.com/gasparcsneto/HIRS-Ultra/pull/65) — docs(pilha): diagnóstico das execuções de CI não verdes de HISD a HIAT
+- [#66](https://github.com/gasparcsneto/HIRS-Ultra/pull/66) — ci(playwright): adiciona cache e espelho alternativo para instalação dos navegadores
 
 ## Orientações para merge
 
@@ -247,3 +273,39 @@ Alterações posteriores correspondentes, todas ancestrais de `b91cea3b` e ainda
 - O PR #58 (`d4251390`) alterou `web/e2e/phase0.spec.ts` para que o coletor `requestfailed` do teste HIMC ignore cancelamentos de requisição e para que o teste HISI navegue somente por hash. Nas 12 execuções dos PRs #45–#48, todos os testes com falha registraram estouro de 22 px. As cinco execuções não verdes dos PRs #49, #52, #53, #54 e #57 registraram apenas as mensagens de WebKit acima; cada um desses cinco SHAs também possui outras execuções com sucesso, conforme registrado na seção “CI no SHA atual”.
 
 Nenhuma execução foi reexecutada durante esta leitura dos logs.
+
+## PR consolidado
+
+Em 30 de dezembro de 2026 foi preparado o PR consolidado em rascunho da branch `feat/hirs-consolidated-hisd-hiat`, com base `main`, seguindo o modelo descrito em [Estratégia de integração consolidada](integracao-empilhada.md). A branch foi criada a partir de `feat/hirs-ci-playwright-cache`, no commit `537dc1a8ac6c69c947f93b4550c3076b15759f06` do PR #66, e recebeu somente o commit desta atualização do documento. O commit do PR #66 e todos os commits dos PRs anteriores da cadeia permanecem ancestrais da branch consolidada.
+
+| Item | Valor observado |
+|---|---|
+| Base | `main` (`a95afffb48f13db735de6941111cc95d0702367e`) |
+| Origem | `feat/hirs-consolidated-hisd-hiat` |
+| Topo da pilha preservado como ancestral | PR #66 · `537dc1a8ac6c69c947f93b4550c3076b15759f06` |
+| Commits em `main..HEAD` | 462 (461 até o PR #66 e 1 desta atualização), sem commits de merge |
+| `git diff --stat main..HEAD` | 699 arquivos alterados, 448.487 inserções e 2 remoções |
+| `git diff --check main..HEAD` | Sem apontamentos |
+
+O intervalo `main..HEAD` inclui os PRs anteriores que ligam `main` ao PR #35 (#27, #31, #32, #33 e #34), os PRs #35–#63 e os PRs #64–#66. Por isso, os números acima são maiores que os da comparação entre a base do PR #35 e o PR #63 registrada na seção “Ancestralidade e verificação dos deltas”.
+
+Migrações em `server/migrations/`, na ordem dos nomes de arquivo. A `main` não contém o diretório `server/migrations/`; as 12 migrações aparecem como adicionadas na comparação `main..HEAD`:
+
+1. `0001_foundation.sql`
+2. `0002_digital_sources.sql`
+3. `0003_personal_research.sql`
+4. `0004_operations.sql`
+5. `0005_external_results.sql`
+6. `0006_planning_and_text.sql`
+7. `0007_evidence_and_text.sql`
+8. `0008_hmaa.sql`
+9. `0009_assessment_sessions.sql`
+10. `0010_assessment_time.sql`
+11. `0011_guided_assessment.sql`
+12. `0012_research_session_consent.sql`
+
+O PR consolidado apresenta o conjunto completo em uma única revisão contra a `main`. Os PRs empilhados continuam abertos e disponíveis como recortes dos seus deltas.
+
+Nada foi mesclado. A `main` permanece em `a95afffb48f13db735de6941111cc95d0702367e`, e nenhum dos PRs da cadeia (#27, #31–#66) foi mesclado ou fechado.
+
+Orientação para a integração manual: depois de revisar e aprovar o PR consolidado, um mantenedor pode integrá-lo manualmente com merge commit, o que preserva os PRs empilhados como ancestrais. Não utilize merge automatizado. Não utilize squash. Se a política do projeto exigir squash, ajuste os PRs sucessores de forma explícita, porque os SHAs antigos deixam de ser ancestrais; compare os deltas antes e depois, preserve as migrações na ordem e execute os testes e a CI sobre a nova base. Revise separadamente a proteção da branch e a disposição dos PRs históricos. A proteção administrativa da `main` continua sujeita à [configuração manual](engenharia-ci.md).
