@@ -8149,3 +8149,203 @@ test('livro-razão vivo de custódia (HIAL) e extensão incremental offline na c
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+
+test('anexação unificada da cadeia de custódia (HIUA) preserva cadeia estendida ao usar controles HIAG, rejeita adulteração e respeita 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+  const getApi = (path: string) =>
+    page.request.get(path, { headers: { Origin: origin } })
+
+  // 1) Estado limpo + consentimento + dados sintéticos com sentinelas PII
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  const aliasSentinel = 'SENTINELA_HIUA_E2E_APELIDO_8201'
+  const narrativeSentinel = 'SENTINELA_HIUA_E2E_NARRATIVA_8202'
+  const entryId = '88888888-8888-4888-8888-888888888802'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  const liveLedgerResp = await getApi('/api/personal/evidence/custody-ledger')
+  expect(liveLedgerResp.status()).toBe(200)
+  const liveLedgerText = await liveLedgerResp.text()
+  const attResp = await getApi('/api/personal/evidence/compliance-attestation')
+  expect(attResp.status()).toBe(200)
+  const liveAttText = await attResp.text()
+  const manifestResp = await getApi('/api/personal/evidence/archival-dossier-manifest')
+  expect(manifestResp.status()).toBe(200)
+  const manifestText = await manifestResp.text()
+
+  await page.evaluate(() => { location.hash = '#analise?secao=cadeia-custodia' })
+  const section = page.locator('#cadeia-custodia')
+  await expect(section).toBeVisible()
+  await expect(section.getByTestId('custody-unified-append-note')).toContainText('Anexação unificada (HIUA)')
+
+  type ChainRow = { label: string; canonical: string; prev: string; entry: string }
+  const readChain = async (): Promise<ChainRow[]> => {
+    const rows = section.getByTestId('custody-ledger-table').locator('tbody tr')
+    const count = await rows.count()
+    const out: ChainRow[] = []
+    for (let i = 0; i < count; i += 1) {
+      const cells = rows.nth(i).locator('td')
+      out.push({
+        label: (await cells.nth(1).innerText()).trim(),
+        canonical: (await cells.nth(4).innerText()).trim(),
+        prev: (await cells.nth(5).innerText()).trim(),
+        entry: (await cells.nth(6).innerText()).trim(),
+      })
+    }
+    return out
+  }
+  const expectPrefixPreserved = (before: ChainRow[], after: ChainRow[]) => {
+    expect(after.length).toBeGreaterThan(before.length)
+    for (let i = 0; i < before.length; i += 1) {
+      expect(after[i]).toEqual(before[i])
+    }
+    for (let i = 1; i < after.length; i += 1) {
+      expect(after[i].prev).toBe(after[i - 1].entry)
+    }
+    expect(after[0].prev).toBe('0'.repeat(64))
+  }
+  const downloadLedgerText = async () => {
+    const [dl] = await Promise.all([
+      page.waitForEvent('download'),
+      section.getByRole('button', { name: 'Exportar cadeia de custódia (JSON)', exact: true }).click(),
+    ])
+    let text = ''
+    for await (const chunk of (await dl.createReadStream())!) text += chunk.toString('utf-8')
+    return text
+  }
+
+  // 2) Extensão incremental (HIAL): livro-razão vivo (4) + atestado HIAT => 5 entradas
+  const appendCard = section.getByTestId('custody-append-card')
+  await appendCard.getByTestId('custody-append-base-input').setInputFiles({
+    name: 'hirs-livro-razao-vivo.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(liveLedgerText, 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-artifacts-input').setInputFiles({
+    name: 'extra-atestado-hiat.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(liveAttText, 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('5')
+  const extendedChain = await readChain()
+  expect(extendedChain).toHaveLength(5)
+  const extendedLedgerSha = (await section.getByTestId('custody-ledger-sha256').innerText()).trim()
+
+  // 3) Controle HIAG "Adicionar pacote atual à cadeia" anexa à cadeia em tela (5 -> 6)
+  await section.getByRole('button', { name: 'Adicionar pacote atual à cadeia', exact: true }).click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('6')
+  await expect(section.getByRole('status').filter({ hasText: 'anexado à cadeia de custódia em tela (HIUA)' })).toBeVisible()
+  const afterBundleChain = await readChain()
+  expect(afterBundleChain).toHaveLength(6)
+  expectPrefixPreserved(extendedChain, afterBundleChain)
+  expect((await section.getByTestId('custody-ledger-sha256').innerText()).trim()).not.toBe(extendedLedgerSha)
+
+  // 4) Controle HIAG de upload local anexa à cadeia em tela (6 -> 7)
+  const multiInput = section.getByLabel('Adicionar snapshots JSON à cadeia de custódia local')
+  await multiInput.setInputFiles({
+    name: 'manifesto-hiae-sintetico-hiua.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(manifestText, 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('7')
+  const afterUploadChain = await readChain()
+  expect(afterUploadChain).toHaveLength(7)
+  expectPrefixPreserved(afterBundleChain, afterUploadChain)
+  expect(afterUploadChain[6].label).toBe('manifesto-hiae-sintetico-hiua.json')
+
+  // 5) Exportação da cadeia unificada: contrato custody-ledger/v1, continuidade e zero PII
+  const unifiedText = await downloadLedgerText()
+  const unifiedLedger = JSON.parse(unifiedText)
+  expect(unifiedLedger.schema).toBe('hirs-ultra.analysis.custody-ledger/v1')
+  expect(unifiedLedger.version).toBe(1)
+  expect(unifiedLedger.summary.total_artifacts).toBe(7)
+  expect(unifiedLedger.entries.map((e: { entry_sha256: string }) => e.entry_sha256)).toEqual(afterUploadChain.map((r) => r.entry))
+  expect(unifiedLedger.entries.map((e: { prev_entry_sha256: string }) => e.prev_entry_sha256)).toEqual(afterUploadChain.map((r) => r.prev))
+  expect(unifiedText).not.toContain(aliasSentinel)
+  expect(unifiedText).not.toContain(narrativeSentinel)
+  const sectionText = await section.innerText()
+  expect(sectionText).not.toContain(aliasSentinel)
+  expect(sectionText).not.toContain(narrativeSentinel)
+
+  // 6) Verificação WebCrypto da cadeia unificada exportada: válida
+  const verifyInput = section.getByLabel('Selecionar arquivo JSON de livro-razão de custódia para verificação local')
+  await verifyInput.setInputFiles({
+    name: 'cadeia-hiua-valida.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(unifiedText, 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-verify-result')).toContainText('Livro-razão íntegro (WebCrypto OK)')
+
+  // 7) Rejeição de adulteração: livro-razão unificado adulterado é sinalizado pelo verificador
+  const tamperedUnified = JSON.parse(unifiedText)
+  tamperedUnified.entries[5].prev_entry_sha256 = 'f'.repeat(64)
+  await verifyInput.setInputFiles({
+    name: 'cadeia-hiua-adulterada.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tamperedUnified), 'utf-8'),
+  })
+  await expect(section.getByTestId('custody-ledger-verify-result')).toContainText('Livro-razão adulterado ou inválido (WebCrypto FALHA)')
+
+  // Rejeição de adulteração na extensão incremental: base adulterada bloqueia e não altera a cadeia em tela
+  const tamperedBase = JSON.parse(unifiedText)
+  tamperedBase.entries[0].artifact_label = 'adulterado-hiua.json'
+  await appendCard.getByTestId('custody-append-base-input').setInputFiles({
+    name: 'base-adulterada-hiua.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tamperedBase), 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-artifacts-input').setInputFiles({
+    name: 'extra-atestado-hiat.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(liveAttText, 'utf-8'),
+  })
+  await appendCard.getByTestId('custody-append-btn').click()
+  await expect(appendCard.getByTestId('custody-append-error')).toContainText('falhou na verificação WebCrypto')
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('7')
+  expect(await readChain()).toEqual(afterUploadChain)
+
+  // 8) "Iniciar nova cadeia" descarta a cadeia em tela; o próximo controle HIAG forma nova gênesis
+  await section.getByTestId('custody-start-new-chain-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveCount(0)
+  await expect(section.getByRole('status').filter({ hasText: 'Nova cadeia de custódia iniciada (HIUA)' })).toBeVisible()
+  await section.getByRole('button', { name: 'Adicionar pacote atual à cadeia', exact: true }).click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('1')
+  const freshChain = await readChain()
+  expect(freshChain).toHaveLength(1)
+  expect(freshChain[0].prev).toBe('0'.repeat(64))
+
+  // 9) 320px sem overflow horizontal
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})

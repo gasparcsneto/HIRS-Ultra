@@ -69,3 +69,23 @@ python3 scripts/verify_consolidated_dossier.py \
   --append-ledger hirs-livro-razao-vivo.json novo-dossie.json novo-atestado.json \
   --json --html-report cadeia-estendida.html
 ```
+
+
+---
+
+## Anexação Unificada da Cadeia de Custódia (HIUA)
+
+A fase **HIUA** corrige a limitação documentada da HIAL na interface `#cadeia-custodia`: depois de uma extensão incremental, usar os controles HIAG originais ("Adicionar snapshots JSON locais" e "Adicionar pacote atual à cadeia") remontava a cadeia local a partir apenas dos arquivos carregados por esses controles, descartando a cadeia estendida exibida em tela.
+
+Comportamento a partir da HIUA (contrato `hirs-ultra.analysis.custody-ledger/v1` inalterado e 100% retrocompatível):
+
+1. **Sem cadeia em tela:** os controles HIAG mantêm a montagem inicial original, com ordenação determinística por `(generated_at || "", input_index)` e gênesis `prev_entry_sha256 = "0".repeat(64)`.
+2. **Com cadeia em tela** (montada pelos controles HIAG ou estendida incrementalmente pela HIAL): cada controle HIAG anexa os novos artefatos à **cauda da cadeia atualmente exibida**, reutilizando o auxiliar HIAL `appendCustodyLedgerOffline`:
+   - a cadeia em tela é verificada antes via WebCrypto (`verifyCustodyLedgerOffline`); se falhar, a anexação é bloqueada, um alerta é exibido e a cadeia exibida permanece inalterada;
+   - todas as entradas anteriores, seus `entry_sha256` e os elos `prev_entry_sha256` são preservados intactos a partir da gênesis;
+   - os novos artefatos recebem `sequence_index` sequencial a partir da cauda, e `summary` e `ledger_sha256` são recalculados;
+   - quando vários arquivos são enviados de uma vez, eles são ordenados entre si pela mesma regra determinística antes de serem anexados.
+3. **Iniciar nova cadeia:** ação explícita que descarta a cadeia em tela; o próximo artefato adicionado pelos controles HIAG forma uma nova gênesis. "Limpar cadeia de custódia" continua disponível com o mesmo efeito de descarte.
+4. **Somente navegador:** a HIUA altera apenas o fluxo da interface; a CLI (`--batch-audit`, `--verify-ledger`, `--append-ledger`) e o endpoint vivo permanecem inalterados. Nenhum arquivo é enviado ao servidor e os campos privados `personal_entries.narrative` e `personal_profile.alias` continuam estruturalmente excluídos.
+
+A verificação E2E estende a cadeia incrementalmente (4 → 5), adiciona o pacote HIAB atual (→ 6) e um manifesto HIAE local (→ 7), confere que as entradas e hashes anteriores permanecem idênticos e que a continuidade `prev_entry_sha256` é mantida, verifica a cadeia exportada via WebCrypto, cobre a rejeição de adulteração e confirma ausência de overflow horizontal em 320px.

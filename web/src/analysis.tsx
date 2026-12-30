@@ -3628,6 +3628,43 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     if (custodyAppendArtifactsInputRef.current) custodyAppendArtifactsInputRef.current.value = ''
   }
 
+  // HIUA — Anexação unificada: quando já existe uma cadeia em tela (inclusive uma cadeia
+  // estendida incrementalmente pela HIAL), os controles HIAG anexam os novos artefatos à
+  // cauda dessa cadeia via appendCustodyLedgerOffline, que verifica a base com WebCrypto
+  // antes de anexar e preserva todas as entradas e hashes anteriores. Sem cadeia em tela,
+  // a montagem inicial HIAG (ordenação determinística) é mantida sem alterações.
+  const addArtifactsToCustodyChain = async (
+    added: LocalCustodyArtifactInput[],
+    messages: { appended: (total: number) => string; built: (total: number) => string },
+  ) => {
+    const currentLedger = custodyLedger
+    if (currentLedger) {
+      setCustodyBusy(true)
+      setCustodyError('')
+      try {
+        const extended = await appendCustodyLedgerOffline(
+          currentLedger,
+          'cadeia-de-custodia-em-tela.json',
+          added,
+        )
+        setCustodyLedger(extended)
+        setCustodyInputs((previous) => [...previous, ...added])
+        setCustodyStatus(messages.appended(extended.summary.total_artifacts))
+      } catch (err) {
+        setCustodyError(
+          err instanceof Error
+            ? err.message
+            : 'Falha ao anexar artefatos à cadeia de custódia em tela.',
+        )
+      } finally {
+        setCustodyBusy(false)
+      }
+      return
+    }
+    const nextInputs = [...custodyInputs, ...added]
+    await rebuildCustodyChain(nextInputs, messages.built(nextInputs.length))
+  }
+
   const rebuildCustodyChain = async (nextInputs: LocalCustodyArtifactInput[], statusMsg: string) => {
     setCustodyInputs(nextInputs)
     if (nextInputs.length === 0) {
@@ -3662,11 +3699,12 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         const rawFileSha256 = await sha256HexRawText(text)
         added.push({ label: file.name, raw, rawFileSha256 })
       }
-      const nextInputs = [...custodyInputs, ...added]
-      await rebuildCustodyChain(
-        nextInputs,
-        `${added.length} arquivo(s) adicionado(s) localmente à cadeia de custódia (${nextInputs.length} no total).`,
-      )
+      await addArtifactsToCustodyChain(added, {
+        appended: (total) =>
+          `${added.length} arquivo(s) anexado(s) à cadeia de custódia em tela (HIUA): ${total} artefato(s) encadeado(s), preservando as entradas e os hashes anteriores.`,
+        built: (total) =>
+          `${added.length} arquivo(s) adicionado(s) localmente à cadeia de custódia (${total} no total).`,
+      })
     } catch (err) {
       setCustodyError(err instanceof Error ? err.message : 'Não foi possível ler ou verificar um ou mais arquivos JSON.')
       setCustodyBusy(false)
@@ -3683,29 +3721,34 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       const text = JSON.stringify(liveBundle)
       const rawFileSha256 = await sha256HexRawText(text)
       const stamp = liveBundle.generated_at.slice(0, 19).replace(/[:T]/g, '-')
-      const nextInputs: LocalCustodyArtifactInput[] = [
-        ...custodyInputs,
+      const added: LocalCustodyArtifactInput[] = [
         {
           label: `pacote-hiab-atual-${stamp}.json`,
           raw: liveBundle,
           rawFileSha256,
         },
       ]
-      await rebuildCustodyChain(
-        nextInputs,
-        `Pacote de reprodutibilidade atual adicionado à cadeia (${nextInputs.length} artefato(s)).`,
-      )
+      await addArtifactsToCustodyChain(added, {
+        appended: (total) =>
+          `Pacote de reprodutibilidade atual anexado à cadeia de custódia em tela (HIUA): ${total} artefato(s) encadeado(s), preservando as entradas e os hashes anteriores.`,
+        built: (total) =>
+          `Pacote de reprodutibilidade atual adicionado à cadeia (${total} artefato(s)).`,
+      })
     } catch (err) {
       setCustodyError(err instanceof Error ? err.message : 'Falha ao obter o pacote atual para a cadeia de custódia.')
       setCustodyBusy(false)
     }
   }
 
-  const clearCustodyChain = () => {
+  const clearCustodyChain = (startNewChain = false) => {
     setCustodyInputs([])
     setCustodyLedger(null)
     setCustodyError('')
-    setCustodyStatus('Cadeia de custódia local limpa.')
+    setCustodyStatus(
+      startNewChain
+        ? 'Nova cadeia de custódia iniciada (HIUA). O próximo artefato adicionado pelos controles HIAG formará uma nova gênesis.'
+        : 'Cadeia de custódia local limpa.',
+    )
     if (custodyFilesInputRef.current) custodyFilesInputRef.current.value = ''
   }
 
@@ -10187,11 +10230,23 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <button
                     type="button"
                     className="button secondary"
-                    onClick={clearCustodyChain}
+                    onClick={() => clearCustodyChain()}
                   >
                     Limpar cadeia de custódia
                   </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="custody-start-new-chain-btn"
+                    disabled={custodyBusy || !custodyLedger}
+                    onClick={() => clearCustodyChain(true)}
+                  >
+                    Iniciar nova cadeia
+                  </button>
                 </div>
+                <p className="muted small" data-testid="custody-unified-append-note">
+                  Anexação unificada (HIUA): quando há uma cadeia em tela — inclusive uma cadeia estendida incrementalmente (HIAL) — os controles acima anexam os novos artefatos à cauda dessa cadeia, verificando antes a cadeia atual via WebCrypto e preservando as entradas e os elos <code>prev_entry_sha256</code> anteriores. Se a cadeia em tela falhar na verificação, a anexação é bloqueada e a cadeia exibida permanece inalterada. Use <strong>Iniciar nova cadeia</strong> para descartar a cadeia em tela e começar uma nova gênesis.
+                </p>
                 {custodyBusy && <p className="muted small" role="status">Calculando cadeia de custódia via WebCrypto…</p>}
                 {custodyError && <p className="error-text small" role="alert">{custodyError}</p>}
               </div>
