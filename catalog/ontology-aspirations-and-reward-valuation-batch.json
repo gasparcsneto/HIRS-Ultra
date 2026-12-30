@@ -1,0 +1,484 @@
+{
+  "base_release": "0.97.0",
+  "release": "0.98.0",
+  "nodes": [
+    {
+      "id": "sdt-conteudos-de-aspiracoes-intrinsecas",
+      "kind": "subdominio",
+      "label": "Conteúdos intrínsecos de aspirações de vida",
+      "definition": "Agrupamento de objetivos de vida delimitados pelos resultados procurados de vínculo, desenvolvimento pessoal e contribuição comunitária na descrição autoral. O agrupamento se refere ao conteúdo desejado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-conteudos-de-aspiracoes-extrinsecas",
+      "kind": "subdominio",
+      "label": "Conteúdos extrínsecos de aspirações de vida",
+      "definition": "Agrupamento de objetivos de vida delimitados pelos resultados procurados de riqueza, fama e imagem na descrição autoral. O agrupamento descreve conteúdos de metas e não determina por que uma ação é realizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-condutas-de-treinador-frente-a-necessidades",
+      "kind": "subdominio",
+      "label": "Condutas interpessoais de treinadores frente a necessidades",
+      "definition": "Recorte que distingue três categorias de conduta interpessoal de treinadores conforme a descrição autoral. A unidade é a conduta durante a interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-aspiracao-vinculos-significativos",
+      "kind": "faceta",
+      "label": "Aspiração de vínculos significativos",
+      "definition": "Objetivo de vida que tem como resultado desejado desenvolver ou sustentar relações percebidas como significativas. A realização do vínculo tem temporalidade distinta do objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-aspiracao-crescimento-pessoal",
+      "kind": "faceta",
+      "label": "Aspiração de crescimento pessoal",
+      "definition": "Objetivo de vida voltado ao próprio desenvolvimento. O referente é o resultado que a pessoa deseja alcançar, sem pressupor que o desenvolvimento já ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-aspiracao-contribuicao-comunitaria",
+      "kind": "faceta",
+      "label": "Aspiração de contribuição comunitária",
+      "definition": "Objetivo de vida cujo resultado desejado é contribuir para a comunidade. A contribuição como objeto de uma aspiração é distinta do relato de participação em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-aspiracao-riqueza",
+      "kind": "faceta",
+      "label": "Aspiração de riqueza",
+      "definition": "Objetivo de vida que tem acumular riqueza como resultado desejado. O referente é o objeto da meta, sem inferir situação econômica ou motivo de uma ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-aspiracao-fama",
+      "kind": "faceta",
+      "label": "Aspiração de fama",
+      "definition": "Objetivo de vida dirigido a alcançar notoriedade ou reconhecimento público. Ter recebido atenção ou ter uma posição social atribuída não estabelece que esse era o objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-aspiracao-imagem",
+      "kind": "faceta",
+      "label": "Aspiração de imagem",
+      "definition": "Objetivo de vida cujo resultado desejado é a imagem que se procura apresentar. O referente é esse objetivo, separado de reconhecimento público e da imagem já atribuída.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-conduta-de-treinador-de-apoio-a-necessidades",
+      "kind": "faceta",
+      "label": "Conduta de treinador de apoio a necessidades",
+      "definition": "Categoria autoral de conduta interpessoal do treinador que dá suporte a necessidades da pessoa na interação. O referente é a conduta do treinador, distinta da satisfação percebida pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-conduta-de-treinador-de-obstrucao-de-necessidades",
+      "kind": "faceta",
+      "label": "Conduta de treinador de obstrução de necessidades",
+      "definition": "Categoria autoral de conduta interpessoal do treinador que dificulta o atendimento a necessidades na interação. O referente é a conduta e não exige inferir a frustração sentida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "sdt-conduta-indiferente-de-treinador-as-necessidades",
+      "kind": "faceta",
+      "label": "Conduta de treinador indiferente a necessidades",
+      "definition": "Categoria autoral de conduta interpessoal do treinador indiferente a necessidades na interação. A categoria descreve como a interação é conduzida e não informa a intenção do treinador.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa-referencia-a-informacao-externa",
+      "kind": "faceta",
+      "label": "Informação externa como referência na valoração prospectiva",
+      "definition": "Recorte da valoração em que informação externa serve de referência para avaliar a probabilidade ou o benefício de um resultado possível. A presença da informação não basta para estabelecer seu uso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa-referencia-a-contribuicao-social",
+      "kind": "faceta",
+      "label": "Contribuição social como referência na valoração prospectiva",
+      "definition": "Recorte da valoração em que informação do contexto social, como contribuição de um grupo, serve de referência ao avaliar um resultado possível. A informação usada é distinta de uma exigência de conformidade social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa-referencia-a-experiencia-previa",
+      "kind": "faceta",
+      "label": "Experiência prévia como referência na valoração prospectiva",
+      "definition": "Recorte da valoração em que experiências anteriores servem de referência para avaliar um resultado possível. Recordação e aprendizagem de associação são processos relacionados com outros referentes imediatos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa-modulada-por-propriedades-do-estimulo",
+      "kind": "faceta",
+      "label": "Propriedades do estímulo como condição da valoração",
+      "definition": "Condição conceitual que abrange características do estímulo capazes de influenciar a valoração prospectiva na formulação RDoC. A propriedade descrita não equivale ao valor estimado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa-condicao-de-privacao",
+      "kind": "faceta",
+      "label": "Condição conceitual de privação na valoração",
+      "definition": "Condição de privação mencionada na formulação RDoC entre fatores que podem influenciar a valoração prospectiva. A ficha é conceitual e não propõe manipulação, coleta ou aplicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-valoracao-recompensa-atribuicao-de-saliencia-de-incentivo",
+      "kind": "faceta",
+      "label": "Atribuição de saliência de incentivo na valoração",
+      "definition": "Possibilidade, na descrição RDoC, de atribuir a um estímulo relevância como incentivo ao valorar um resultado prospectivo. A relação com incentivo é o referente que diferencia esse recorte da mera conspicuidade perceptiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "sdt-conteudos-de-aspiracoes-intrinsecas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-conteudos-de-aspiracoes-extrinsecas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-condutas-de-treinador-frente-a-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-aspiracao-vinculos-significativos",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conteudos-de-aspiracoes-intrinsecas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-aspiracao-crescimento-pessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conteudos-de-aspiracoes-intrinsecas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-aspiracao-contribuicao-comunitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conteudos-de-aspiracoes-intrinsecas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-aspiracao-riqueza",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conteudos-de-aspiracoes-extrinsecas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-aspiracao-fama",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conteudos-de-aspiracoes-extrinsecas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-aspiracao-imagem",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-conteudos-de-aspiracoes-extrinsecas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-conduta-de-treinador-de-apoio-a-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-condutas-de-treinador-frente-a-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-conduta-de-treinador-de-obstrucao-de-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-condutas-de-treinador-frente-a-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "sdt-conduta-indiferente-de-treinador-as-necessidades",
+        "version": 1
+      },
+      "to": {
+        "id": "sdt-condutas-de-treinador-frente-a-necessidades",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa-referencia-a-informacao-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa-referencia-a-contribuicao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa-referencia-a-experiencia-previa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa-modulada-por-propriedades-do-estimulo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa-condicao-de-privacao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-valoracao-recompensa-atribuicao-de-saliencia-de-incentivo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "sdt-diretorio-aspiracoes-e-condutas-treinador",
+      "citation": "Center for Self-Determination Theory. Diretório Questionnaires, descrições conceituais de Aspirations Index e Tripartite Measure of Interpersonal Behaviors-Coach. Sem itens ou regras de aplicação.",
+      "locator": "https://selfdeterminationtheory.org/questionnaires/",
+      "accessed_on": "2026-12-11"
+    }
+  ]
+}

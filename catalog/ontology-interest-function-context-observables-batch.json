@@ -1,0 +1,468 @@
+{
+  "base_release": "0.90.0",
+  "release": "0.91.0",
+  "nodes": [
+    {
+      "id": "hirs91-intensidade-afetiva-declarada-no-contato",
+      "kind": "indicador",
+      "label": "Intensidade afetiva declarada no contato com conteúdo",
+      "definition": "Relato de intensidade da experiência afetiva em contato delimitado com determinado conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Guardar categoria da intensidade percebida e categoria de afeto em campos diferentes. Se registrar interesse, manter em campo separado. Atividade original neutra e facultativa, sem projetar estímulo para induzir emoção forte. Guardar apenas categorias. Logo após o encontro com o conteúdo, antes de discutir escolha por continuar. Interesse, intensidade e valência podem variar separadamente. O relato não mede fisiologia ou efeito causal sobre interesse. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-reconhecimento-de-si-em-papel-ao-explorar",
+      "kind": "indicador",
+      "label": "Papel em que a pessoa se reconhece ao explorar",
+      "definition": "Relato de papel no qual a pessoa diz se reconhecer durante a própria ação de explorar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Indicar categoria do papel e ação exploratória a que a pessoa o refere. Permitir relatar que só desempenhou papel atribuído. Cenário autoral neutro com papéis fictícios e escolha voluntária de resposta. Sem recolher identidade, afiliação ou nome de terceira pessoa. Após a exploração delimitada, antes de interpretar pertencimento ou preferências de largo prazo. Usar adereço, aceitar instrução ou se apropriar de parte da tarefa não demonstra que a pessoa se reconheceu no papel. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-funcao-tecnologica-usada-para-explorar",
+      "kind": "indicador",
+      "label": "Função tecnológica usada para explorar conteúdo",
+      "definition": "Registro de uso de função de tecnologia para obter ou examinar informação pertinente ao conteúdo em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Guardar função tecnológica, aspecto do conteúdo e se foi utilizada para observar informação, simular ou comparar. Manter disponibilidade em campo diferente. Caso neutro e autoral de estudo. Nenhum registro de navegação, conta, arquivo privado ou histórico de outros aplicativos. Durante a exploração ou após concluir uma etapa em que a função foi utilizada. Ter equipamento, manipular material físico ou declarar intenção de adotar tecnologia não informam uso de função pertinente. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-conhecimento-pertinente-declarado-antes-da-exploracao",
+      "kind": "indicador",
+      "label": "Conhecimento pertinente declarado antes da exploração",
+      "definition": "Relato de aspecto de conhecimento pertinente que a pessoa diz já poder usar antes de explorar o conteúdo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Perguntar de forma facultativa qual categoria de conhecimento traz ou se considera desconhecido, antes de oferecer informação sobre aquele aspecto. Atividade de aprendizagem original sobre tema neutro. Guardar categoria de conceito sem medir conhecimento geral ou solicitar trajetória pessoal. Antes de apresentar a etapa que possibilita descobrir o aspecto. Relacionar o conteúdo a memória biográfica ou descobrir informação durante a atividade não estabelece conhecimento anterior. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-disposicao-declarada-a-voltar-em-outra-ocasiao",
+      "kind": "indicador",
+      "label": "Disposição declarada para voltar ao conteúdo",
+      "definition": "Relato facultativo de se a pessoa gostaria de retomar a exploração do conteúdo em outra ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ],
+      "operationalization": "Guardar categoria de disposição e de motivo declarado. Distinguir preferência voluntária, retorno previsto por obrigação e oportunidade inexistente. Contato neutro e facultativo com conteúdo autoral. O relato deixa horário, agenda e eventual retorno real em aberto. Ao encerrar a ocasião corrente, com outra oportunidade de contato descrita genericamente. Permanecer na sessão corrente e voltar por regra obrigatória têm outros objetos. Predisposição declarada não demonstra comportamento futuro ou fase estabilizada. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-clareza-de-pensamento-relatada-em-atividade",
+      "kind": "indicador",
+      "label": "Clareza do pensamento relatada em atividade",
+      "definition": "Relato categórico de nitidez percebida no próprio pensamento durante atividade delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar categoria de clareza e etapa. Se uma dificuldade de atenção também for relatada, guardar em campo distinto. Atividade cotidiana neutra e facultativa. Nenhuma coleta de saúde, desempenho, estado clínico ou voz. Ao encerrar etapa definida, com a ocasião ainda identificável de forma genérica. Tempo de resposta e manutenção de atenção não representam sozinhos clareza percebida. A ficha não avalia função neurocognitiva objetiva. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-mudanca-cognitiva-declarada-entre-referencias",
+      "kind": "indicador",
+      "label": "Mudança cognitiva declarada entre referências",
+      "definition": "Relato de mudança percebida no próprio funcionamento cognitivo entre situações ou períodos especificados pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar categoria da função, referências comparadas e direção declarada, permitindo indeterminação quando uma referência faltar. Comparação voluntária de contextos genéricos e sem dados clínicos. Guardar apenas categorias e horizonte aproximado. Depois de delimitar ambas as referências, antes de propor causa ou consequência. Dificuldade em uma única situação não demonstra mudança. O relato não confirma desempenho, abrangência ou causa. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-produto-para-afazer-cotidiano-disponivel",
+      "kind": "indicador",
+      "label": "Produto para afazer cotidiano disponível",
+      "definition": "Registro de produto ou recurso tecnológico pessoal disponível para um afazer cotidiano delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Classificar produto apresentado, afazer referido e disponibilidade de uso separadamente. Usar opções de apoio ausente ou situação indeterminada. Vinheta fictícia impessoal sobre cozinhar, organizar ou realizar outro afazer simples, sem categoria médica ou uso real de dispositivo. Após descrever o ambiente e antes de conhecer a execução da tarefa. Um canal de comunicação ou veículo atende a outro recorte quando sua função central é comunicação ou mobilidade. Disponibilidade não mede desempenho. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-produto-de-mobilidade-disponivel-na-ocasiao",
+      "kind": "indicador",
+      "label": "Produto de mobilidade disponível na ocasião",
+      "definition": "Registro de categoria de produto disponível para deslocamento em uma situação descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Separar produto disponível, condição de acesso e uso descrito. Registrar indisponibilidade ou informação insuficiente quando cabível. Caso neutro ficcional, guardando categoria do produto, sem dados de saúde, rota, endereço ou comprovação de necessidade. Na descrição da oportunidade de deslocar-se, antes do resultado da viagem. Existência de linha pública ou regra de acesso é condição de serviço, distinta do produto. A presença do produto não prova uso. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-ajuda-de-amizade-disponivel-na-ocasiao",
+      "kind": "indicador",
+      "label": "Ajuda de amizade disponível na ocasião",
+      "definition": "Registro de que uma ajuda concreta poderia ser prestada por amizade em situação delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar categoria de ajuda disponível, papel do amigo e se houve uso, em campos diferentes. Permitir disponibilidade apenas suposta. Vinheta fictícia neutra ou episódio genérico facultativo sem nomes, dados de contatos ou detalhes de circunstâncias pessoais. Quando a oportunidade de ajuda é apresentada, antes de interpretar os efeitos ou o vínculo. Perceber aprovação ou afeição não demonstra ajuda disponível. O uso da ajuda não prova qualidade ou estabilidade da relação. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-posicao-de-amizade-expressa-na-ocasiao",
+      "kind": "indicador",
+      "label": "Posição de amizade expressa na ocasião",
+      "definition": "Registro de uma posição expressa pela amizade referida em um cenário, em relação à escolha ou atividade de outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Categorizar posição comunicada e objeto referido, distinguindo posição favorável, desfavorável, ambivalente ou insuficientemente descrita. Vinheta fictícia com papel social genérico e declaração original. Sem guardar fala real, contatos ou inferir o que outra pessoa pensa. Depois de apresentar a posição no caso e antes de interpretar sua influência. Prestar ajuda não determina posição favorável; a expressão situada não confirma crença duradoura nem efeito na conduta. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-condicao-de-acesso-a-servico-de-comunicacao",
+      "kind": "indicador",
+      "label": "Acesso a serviço de comunicação descrito",
+      "definition": "Registro de condição institucional explicitada para usar um serviço de comunicação em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Categorizar serviço, requisito apresentado e informação de disponibilidade, distinguindo serviço de aparelho disponível. Vinheta de comunicação fictícia. Sem guardar nome de operadora, endereço, conteúdo da comunicação ou identidade. Após conhecer as regras do serviço e antes de observar seu uso. Dispor de um aparelho não confirma acesso a serviço ou habilidade. O cenário não produz qualificador funcional. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-condicao-de-acesso-a-servico-de-transporte",
+      "kind": "indicador",
+      "label": "Acesso a serviço de transporte descrito",
+      "definition": "Registro de requisito ou disponibilidade institucional de serviço de transporte apresentado num caso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar categoria de serviço, condição de acesso e disponibilidade no período, separando equipamento pessoal e efeito atribuído. Cenário autoral de transporte em local fictício, sem rotas reais, endereço, dados clínicos ou necessidade de deslocamento pelo participante. Antes da viagem proposta, quando as condições do serviço são conhecidas. Ter um produto de mobilidade ou descrever uma rampa não comprova serviço disponível. Sem inferir participação ou capacidade de deslocamento. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-condicao-de-acesso-a-formacao-em-cena",
+      "kind": "indicador",
+      "label": "Acesso a formação descrito no cenário",
+      "definition": "Registro de condição institucional apresentada para acessar atividade de educação ou formação em um cenário delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Categorizar oferta, requisito de acesso e janela, distinguindo acessibilidade descrita de matrícula, apoio pedagógico ou aprendizado. Caso ficcional de formação voluntária, sem nome de instituição, identidade de participante ou histórico educacional. Depois de conhecer a condição de acesso e antes de decidir sobre participação. Motivo pessoal, desempenho e material disponível por si não estabelecem condição de acesso à formação. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-apoio-institucional-a-procurar-trabalho",
+      "kind": "indicador",
+      "label": "Apoio institucional à procura de trabalho",
+      "definition": "Registro de condição de acesso a serviço de apoio para procurar trabalho ou participar de processo de emprego em um caso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Guardar tipo de apoio, condição anunciada e disponibilidade, mantendo uso, contratação e efeito em campos distintos. Cenário fictício que envolve serviço de emprego, sem currículos, nomes de empresas, informações laborais sensíveis ou dados de candidatos reais. Antes da decisão de recorrer ao serviço ou de conhecer resultado de seleção. Receber reconhecimento na equipe e obter contratação não descrevem acesso ao serviço. O registro não mede aptidão ou empregabilidade. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-revisao-da-posicao-depois-de-interesse-divergente",
+      "kind": "indicador",
+      "label": "Revisão voluntária de posição após conhecer interesse divergente",
+      "definition": "Registro da própria posição inicial e de eventual revisão voluntária após conhecer interesse divergente de uma personagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Apresentar situação autoral com posição inicial escolhida e depois um interesse pertinente diferente. Conservar posição anterior, nova e motivo categorizado. Caso neutro e ficcional, mantendo opção de conservar posição respeitosamente e sem exigir concessão da personagem, concordância ou conflito real. De forma pareada, antes e depois de apresentar o interesse divergente e antes de qualquer acordo. Ceder sob exigência, apenas explicitar opinião e trocar concessões recíprocas têm outras condições. A revisão situada não mede traço do HEXACO. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs91-verificacao-de-consequencia-antes-de-compromisso",
+      "kind": "indicador",
+      "label": "Verificação de consequência antes do compromisso",
+      "definition": "Registro de qual consequência plausível a pessoa decide verificar e se consultou elemento informativo antes de se comprometer com uma ação fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Oferecer decisão autoral neutra com duas opções e informação opcional a consultar. Guardar indicação de consequência, consulta efetiva e momento anterior ou posterior à escolha. Cenário sem consequências materiais ou risco real, com alternativa de não escolher. Guardar apenas categorias de opção e de verificação. Antes da decisão final depois de apresentar as opções, distinguindo consulta posterior quando ocorrer. Aguardar sem procurar informação e listar consequências sem verificar alguma delas não exemplificam a operação. O registro não estima prudência como traço. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs91-intensidade-afetiva-declarada-no-contato",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-afeto-intenso-durante-contato-com-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-reconhecimento-de-si-em-papel-ao-explorar",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-reconhecimento-de-si-em-papel-na-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-funcao-tecnologica-usada-para-explorar",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-tecnologia-usada-na-exploracao-do-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-conhecimento-pertinente-declarado-antes-da-exploracao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-conhecimento-previo-disponivel-na-exploracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-disposicao-declarada-a-voltar-em-outra-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "renninger-disposicao-de-retomar-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "renninger-bachrach-hidi-interesse-2019"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-clareza-de-pensamento-relatada-em-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-nitidez-percebida-do-pensamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-mudanca-cognitiva-declarada-entre-referencias",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-mudanca-percebida-na-propria-funcao-cognitiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-produto-para-afazer-cotidiano-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e115",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-produto-de-mobilidade-disponivel-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e120",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-ajuda-de-amizade-disponivel-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e320",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-posicao-de-amizade-expressa-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e420",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-condicao-de-acesso-a-servico-de-comunicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e535",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-condicao-de-acesso-a-servico-de-transporte",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e540",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-condicao-de-acesso-a-formacao-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e585",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-apoio-institucional-a-procurar-trabalho",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e590",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-revisao-da-posicao-depois-de-interesse-divergente",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-flexibilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs91-verificacao-de-consequencia-antes-de-compromisso",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-prudencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    }
+  ],
+  "sources": []
+}

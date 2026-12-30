@@ -1,0 +1,224 @@
+{
+  "base_release": "0.59.0",
+  "release": "0.60.0",
+  "nodes": [
+    {
+      "id": "estetica-schindler-respostas-prototipicas",
+      "kind": "subdominio",
+      "label": "Respostas afetivas prototípicas na apreciação estética",
+      "definition": "Agrupamento conceitual de experiências afetivas referidas ao encontro com propriedades percebidas de uma obra, objeto, ambiente ou outro conteúdo apreciado. Pode incluir afetos de valências distintas ou mistas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-respostas-epistemicas",
+      "kind": "subdominio",
+      "label": "Experiências epistêmicas na apreciação estética",
+      "definition": "Agrupamento conceitual de experiências ligadas à busca por sentido e ao esclarecimento percebido durante a apreciação estética.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-fascinio",
+      "kind": "faceta",
+      "label": "Fascínio diante de um objeto estético",
+      "definition": "Envolvimento em que propriedades percebidas do objeto prendem a atenção de maneira envolvente durante o contato estético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-comocao",
+      "kind": "faceta",
+      "label": "Comoção durante a apreciação estética",
+      "definition": "Sensação de ser afetivamente tocado durante o contato com um objeto percebido em termos estéticos, podendo combinar tristeza e afeto agradável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-assombro",
+      "kind": "faceta",
+      "label": "Assombro estético diante de grandeza percebida",
+      "definition": "Experiência de assombro associada à percepção de algo que excede referências habituais de grandeza ou intensidade no contato estético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-nostalgia",
+      "kind": "faceta",
+      "label": "Nostalgia associada ao contato estético",
+      "definition": "Anseio sentimental pelo passado que a pessoa associa a um aspecto do objeto ou da experiência estética.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-desafio-interpretativo",
+      "kind": "faceta",
+      "label": "Desafio interpretativo sentido durante a apreciação",
+      "definition": "Sensação de que encontrar sentido no objeto estético exige trabalho interpretativo percebido, sem que o sentido precise estar resolvido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "id": "estetica-schindler-esclarecimento-percebido",
+      "kind": "faceta",
+      "label": "Esclarecimento percebido durante a apreciação",
+      "definition": "Experiência de perceber que aspectos antes desconexos do objeto estético passaram a fazer sentido para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "estetica-schindler-respostas-prototipicas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-35",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-respostas-epistemicas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-35",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-fascinio",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-prototipicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-comocao",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-prototipicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-assombro",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-prototipicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-nostalgia",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-prototipicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-desafio-interpretativo",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-epistemicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "estetica-schindler-esclarecimento-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-respostas-epistemicas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "schindler-emocoes-esteticas-2017",
+      "citation": "Schindler I, Hosoya G, Menninghaus W, Beermann U, Wagner V, Eid M e Scherer KR (2017). Measuring aesthetic emotions: A review of the literature and a new assessment tool. PLOS One 12, e0178899. Seções Prototypical aesthetic emotions, Pleasing emotions and epistemic emotions, Results e Limitations. Publicação sob Creative Commons Attribution.",
+      "locator": "https://doi.org/10.1371/journal.pone.0178899",
+      "accessed_on": "2026-12-11"
+    }
+  ]
+}

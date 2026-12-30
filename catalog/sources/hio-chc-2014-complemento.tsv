@@ -1,0 +1,11 @@
+id	kind	label	definition	parent	source	overlaps	operationalization	class	version
+chc21-glr-recuperar-sp	construto	Fluência de alternativas para um problema prático (CHC)	Gerar rapidamente várias soluções para um problema prático especificado.	chc21-glr-recuperar	mcgrew-chc-codebook-2014	ocde-criatividade-diversidade	-	capacidade_cognitiva	1
+chc21-glr-recuperar-fo	construto	Rapidez na produção de respostas originais (CHC)	Produzir em pouco tempo respostas originais para um tópico, situação ou tarefa propostos.	chc21-glr-recuperar	mcgrew-chc-codebook-2014	ocde-criatividade-originalidade	-	capacidade_cognitiva	1
+chc21-glr-recuperar-fx	construto	Flexibilidade na solução de problemas figurais (CHC)	Desenhar ou esboçar rapidamente soluções figurais diferentes para um problema apresentado em forma visual.	chc21-glr-recuperar	mcgrew-chc-codebook-2014	ocde-criatividade-visual	-	capacidade_cognitiva	1
+chc21-gv-im	construto	Formação de imagens mentais vívidas (CHC)	Formar imagens mentais com qualidade vívida.	chc21-gv	mcgrew-chc-codebook-2014	chc21-gv-vz	-	capacidade_cognitiva	1
+chc21-gv-pi	construto	Integração perceptiva visual em sequência (CHC)	Reconhecer um objeto após a apresentação rápida e sucessiva de suas partes.	chc21-gv	mcgrew-chc-codebook-2014	chc21-gv-cs	-	capacidade_cognitiva	1
+chc21-gv-le	construto	Estimativa visual de comprimento (CHC)	Estimar pela visão o comprimento de um objeto.	chc21-gv	mcgrew-chc-codebook-2014	-	-	capacidade_cognitiva	1
+chc21-gv-il	construto	Resistência a ilusões visuais (CHC)	Preservar um julgamento visual de referência quando um estímulo produz uma ilusão perceptiva.	chc21-gv	mcgrew-chc-codebook-2014	-	-	capacidade_cognitiva	1
+chc21-gv-pn	construto	Consistência da alternância entre percepções visuais (CHC)	Manter regularidade na taxa com que alternam percepções visuais distintas em uma situação de observação.	chc21-gv	mcgrew-chc-codebook-2014	-	-	capacidade_cognitiva	1
+chc21-ga-u8	construto	Reconhecimento e manutenção de pulso musical (CHC)	Reconhecer e acompanhar a pulsação de um trecho musical.	chc21-ga	mcgrew-chc-codebook-2014	-	-	capacidade_cognitiva	1
+chc21-ga-u1-u9	construto	Discriminação e apreciação de padrões musicais (CHC)	Distinguir padrões tonais em música e julgar aspectos de melodia, harmonia e expressão.	chc21-ga	mcgrew-chc-codebook-2014	-	-	capacidade_cognitiva	1

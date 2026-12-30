@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Psicometria multidimensional",
+    "practice": "Distinguir construto, indicador e instrumento. Verificar pressupostos de modelos fatoriais e de resposta ao item.",
+    "exercise": "Compare os dossiês WHOQOL-BREF e PROMIS. Separe o resultado de uma consulta DOI da conferência de edição, finalidade, normas e equivalência digital. Revise um candidato do Open Test Archive e o dossiê ERQ, conferindo DOI, idioma e condições de uso.",
+    "deliverable": "Entregue uma matriz de evidências e explicite uma inferência que ela não sustenta."
+  },
+  {
+    "name": "Psicologia diferencial",
+    "practice": "Comparar variação intraindividual e interindividual. Examinar a pertinência da população de referência.",
+    "exercise": "Separe a variação de uma pessoa em três ocasiões sintéticas das diferenças entre três pessoas. No DCHIM, compare os dois efeitos contextuais e a distribuição preditiva conjunta. No ensaio integrado, compare o traço estável e o estado transitório sob duas cargas do segundo método e três intervalos de observação.",
+    "deliverable": "Justifique quando o compartilhamento de informação modifica as estimativas e a que população o exercício se refere."
+  },
+  {
+    "name": "Neuropsicologia",
+    "practice": "Reconhecer ameaças à interpretação de tarefas cognitivas, incluindo prática, fadiga, dispositivos e condições de aplicação.",
+    "exercise": "Planeje uma tarefa com prática, fadiga e mudança de dispositivo. No ASIE, observe o efeito do esforço e justifique um critério de exclusão antes da coleta.",
+    "deliverable": "Liste uma medida observável, dois confundidores e um teste de equivalência."
+  },
+  {
+    "name": "Psicologia da personalidade",
+    "practice": "Separar traços, estados, facetas e comportamentos observáveis. Identificar sobreposições entre taxonomias.",
+    "exercise": "Compare o BFAS adquirido pelo SKAE com a taxonomia HEXACO. Identifique um aspecto ligado ao Atlas e uma possível sobreposição para revisão.",
+    "deliverable": "Descreva o que verificaria antes de tratar as duas medidas como equivalentes."
+  },
+  {
+    "name": "Ciência comportamental computacional",
+    "practice": "Operacionalizar eventos e contexto. Auditar inferências obtidas de registros e simulações.",
+    "exercise": "Importe unidades sintéticas em JSON e CSV em datas e contextos distintos. Anote um tema comum, simule uma fonte indisponível e revogue um dos registros.",
+    "deliverable": "Reconstrua a série de temas declarados, explique o efeito da revogação e indique o que exigiria validação para inferir interesses. Compare palavras por bloco entre duas fontes sintéticas com igual número de palavras e organização diferente."
+  },
+  {
+    "name": "Estatística",
+    "practice": "Explorar incerteza, autocorrelação, dados ausentes e sensibilidade com séries sintéticas reproduzíveis.",
+    "exercise": "Compare os postos da calibração e os escores de previsão. No ensaio de transição contextual, examine quando os dois priors apoiam a mesma decisão.",
+    "deliverable": "Explique como diferenças de prior, informação compartilhada e abstenção afetam as decisões em efeitos fracos."
+  },
+  {
+    "name": "Ética em pesquisa",
+    "practice": "Revisar autonomia, consentimento, restrições profissionais, privacidade e critérios de interrupção de um protocolo.",
+    "exercise": "Desenhe uma investigação voluntária com consentimento específico, retirada e cópias privadas.",
+    "deliverable": "Explique o que fica no histórico após revogação e quais cópias exigem exclusão separada."
+  }
+]

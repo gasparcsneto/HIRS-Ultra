@@ -1,0 +1,226 @@
+code	label	parent
+01	Autocuidado no diário de uso do tempo	macro-39
+02	Atividades domésticas no diário	macro-38
+03	Cuidado de moradores do domicílio	macro-28
+04	Apoio a pessoas de outros domicílios	macro-29
+05	Atividades ligadas ao trabalho remunerado	macro-46
+06	Atividades educacionais no diário	macro-47
+07	Aquisição de bens para consumo	macro-22
+08	Uso de serviços profissionais e pessoais	macro-38
+09	Contratação de serviços domésticos	macro-39
+10	Serviços públicos e participação cívica	macro-11
+11	Alimentação como atividade principal	macro-43
+12	Lazer e convivência social no diário	macro-27
+13	Esporte e recreação física no diário	macro-42
+14	Práticas religiosas e espirituais no diário	macro-36
+15	Atividades de voluntariado no diário	macro-29
+16	Chamadas telefônicas no diário	macro-25
+18	Deslocamentos por finalidade	macro-40
+010101	Dormir	-
+010102	Permanecer acordado durante tentativa de dormir	-
+010201	Lavar-se, vestir-se e arrumar-se	-
+010301	Realizar autocuidado relacionado à saúde	-
+020101	Limpar ambientes internos da casa	-
+020102	Lavar roupas	-
+020103	Costurar ou conservar tecidos domésticos	-
+020104	Guardar alimentos ou outros itens domésticos	-
+020201	Preparar comida e bebida em casa	-
+020202	Servir comida preparada	-
+020203	Limpar cozinha e utensílios após refeições	-
+020301	Arrumar, decorar ou reparar o interior da casa	-
+020302	Montar ou reparar móveis	-
+020303	Cuidar do aquecimento ou resfriamento domiciliar	-
+020401	Limpar a área externa da casa	-
+020402	Reparar ou decorar a área externa da casa	-
+020501	Cuidar do jardim ou de plantas domésticas	-
+020502	Cuidar de lago, piscina ou banheira externa	-
+020601	Cuidar de animais sem atendimento veterinário	-
+020602	Passear, exercitar ou brincar com animais	-
+020701	Reparar ou conservar veículo por conta própria	-
+020801	Instalar ou conservar aparelhos, ferramentas ou brinquedos	-
+020901	Administrar finanças domésticas	-
+020902	Organizar tarefas domésticas e pessoais	-
+020903	Lidar com correspondência pessoal fora do e-mail	-
+020904	Lidar com e-mails e mensagens domésticas	-
+020905	Cuidar da segurança do domicílio	-
+030101	Prestar cuidados físicos a criança do domicílio	-
+030102	Ler para ou com criança do domicílio	-
+030103	Brincar sem prática esportiva com criança do domicílio	-
+030104	Fazer arte ou artesanato com criança do domicílio	-
+030105	Praticar esporte com criança do domicílio	-
+030106	Conversar com ou ouvir criança do domicílio	-
+030108	Organizar atividades de criança do domicílio	-
+030109	Supervisionar criança do domicílio como atividade principal	-
+030110	Comparecer a evento de criança do domicílio	-
+030111	Esperar por ou com criança do domicílio	-
+030112	Levar ou buscar criança do domicílio	-
+030201	Ajudar criança do domicílio em dever escolar	-
+030202	Comparecer a reunião escolar de criança do domicílio	-
+030203	Conduzir ensino domiciliar de criança do domicílio	-
+030204	Aguardar em atividade escolar de criança do domicílio	-
+030301	Prestar cuidado de saúde a criança do domicílio	-
+030302	Obter atendimento de saúde para criança do domicílio	-
+030303	Aguardar atendimento de saúde de criança do domicílio	-
+030401	Prestar cuidados físicos a adulto do domicílio	-
+030402	Supervisionar adulto do domicílio como atividade principal	-
+030403	Prestar cuidado de saúde a adulto do domicílio	-
+030404	Obter atendimento de saúde para adulto do domicílio	-
+030405	Aguardar atendimento de adulto do domicílio	-
+030501	Auxiliar adulto do domicílio	-
+030502	Organizar atividades de adulto do domicílio	-
+030503	Levar ou buscar adulto do domicílio	-
+040101	Prestar cuidados físicos a criança de outro domicílio	-
+040102	Ler para ou com criança de outro domicílio	-
+040103	Brincar sem prática esportiva com criança de outro domicílio	-
+040104	Fazer arte ou artesanato com criança de outro domicílio	-
+040105	Praticar esporte com criança de outro domicílio	-
+040106	Conversar com ou ouvir criança de outro domicílio	-
+040108	Organizar atividades de criança de outro domicílio	-
+040109	Supervisionar criança de outro domicílio como atividade principal	-
+040110	Comparecer a evento de criança de outro domicílio	-
+040112	Levar ou buscar criança de outro domicílio	-
+040201	Ajudar criança de outro domicílio em dever escolar	-
+040202	Comparecer a reunião escolar de criança de outro domicílio	-
+040401	Prestar cuidados físicos a adulto de outro domicílio	-
+040402	Supervisionar adulto de outro domicílio como atividade principal	-
+040404	Obter atendimento de saúde para adulto de outro domicílio	-
+040501	Ajudar com compras, cozinha ou limpeza em outro domicílio	-
+040502	Ajudar com manutenção da casa ou jardim de outro domicílio	-
+040503	Ajudar no cuidado dos animais de outro domicílio	-
+040504	Ajudar com manutenção de veículo ou aparelho de outro domicílio	-
+040505	Ajudar adulto de outro domicílio nas finanças	-
+040506	Ajudar com organização ou documentação de outro domicílio	-
+040507	Levar ou buscar adulto de outro domicílio	-
+050101	Exercer o trabalho principal	-
+050102	Exercer trabalho secundário	-
+050103	Cumprir procedimentos de segurança vinculados ao trabalho	-
+050104	Aguardar em atividade de trabalho	-
+050201	Conviver ou repousar como parte do trabalho	-
+050202	Comer ou beber como parte do trabalho	-
+050203	Fazer exercício como parte do trabalho	-
+050301	Produzir artesanato ou comida para obter renda	-
+050302	Realizar apresentação artística para obter renda	-
+050303	Prestar serviço em outra atividade remunerada	-
+050304	Administrar aluguel como fonte de renda	-
+050401	Procurar trabalho	-
+050403	Participar de entrevista de emprego	-
+050404	Aguardar em procura ou entrevista de emprego	-
+060101	Frequentar aula para diploma, certificado ou licença	-
+060102	Frequentar aula por interesse pessoal	-
+060103	Aguardar o início ou andamento de aula	-
+060201	Participar de clube extracurricular	-
+060202	Participar de música ou apresentação extracurricular	-
+060203	Participar de representação estudantil	-
+060301	Estudar fora da aula em curso para diploma, certificado ou licença	-
+060302	Estudar fora da aula em curso de interesse pessoal	-
+060303	Aguardar em atividade de estudo fora da aula	-
+060401	Tratar de assuntos administrativos de curso para diploma, certificado ou licença	-
+060402	Tratar de assuntos administrativos de curso de interesse pessoal	-
+070101	Comprar mantimentos	-
+070102	Comprar combustível automotivo	-
+070103	Comprar comida fora do mercado	-
+070104	Comprar bens fora das categorias de alimentação e combustível	-
+070105	Aguardar durante compras	-
+070201	Comparar opções antes de comprar	-
+080101	Utilizar serviço pago de cuidado infantil	-
+080201	Usar serviços bancários	-
+080202	Usar outros serviços financeiros	-
+080203	Aguardar em serviço bancário ou financeiro	-
+080301	Usar atendimento jurídico	-
+080401	Usar atendimento de saúde fora de casa	-
+080402	Receber atendimento de saúde no domicílio	-
+080403	Aguardar atendimento de saúde	-
+080501	Usar serviço de cuidados pessoais	-
+080601	Tratar da compra ou venda de imóvel	-
+080701	Buscar atendimento veterinário	-
+090101	Usar serviço contratado de limpeza interna	-
+090102	Usar serviço contratado de preparo de refeições	-
+090103	Usar serviço contratado de conserto ou limpeza de roupas	-
+090201	Usar serviço contratado de obra ou reparo doméstico	-
+090301	Usar serviço contratado para animais sem atendimento veterinário	-
+090401	Usar serviço contratado de manutenção do jardim	-
+090501	Usar serviço contratado para reparar ou manter veículo	-
+100101	Usar serviço de polícia ou bombeiros	-
+100102	Usar serviços de assistência social	-
+100103	Regularizar licenças, taxas, multas ou tributos	-
+100201	Participar de obrigação ou atividade cívica	-
+100304	Aguardar atendimento em serviço público	-
+110101	Comer e beber como atividade principal	-
+110201	Aguardar em situação de alimentação	-
+120101	Conversar ou conviver com outras pessoas	-
+120201	Receber ou comparecer a comemoração ou cerimônia	-
+120202	Ir a reunião de interesse pessoal fora do voluntariado	-
+120301	Descansar ou pensar durante período de lazer	-
+120303	Assistir a televisão ou filme sem tema religioso	-
+120304	Assistir a programação televisiva religiosa	-
+120305	Ouvir rádio no lazer	-
+120306	Ouvir ou tocar música fora do rádio	-
+120307	Jogar como lazer	-
+120308	Usar computador para lazer fora de jogos	-
+120309	Praticar arte ou artesanato por lazer	-
+120310	Organizar ou ampliar uma coleção por lazer	-
+120311	Praticar passatempo fora de artesanato e colecionismo	-
+120312	Ler por interesse pessoal	-
+120313	Escrever por interesse pessoal	-
+120401	Assistir presencialmente a artes performáticas	-
+120402	Visitar museu	-
+120403	Ir ao cinema	-
+130101	Fazer exercícios aeróbicos em aula ou rotina dedicada	-
+130103	Jogar basquete	-
+130104	Pedalar como exercício ou recreação	-
+130109	Dançar como exercício ou recreação	-
+130115	Praticar ginástica	-
+130116	Fazer trilha	-
+130119	Praticar arte marcial	-
+130120	Praticar esporte de raquete	-
+130122	Praticar patinação ou skate	-
+130124	Correr como exercício ou recreação	-
+130126	Jogar futebol	-
+130128	Usar aparelho de treino cardiovascular	-
+130130	Jogar vôlei	-
+130131	Caminhar como exercício ou recreação	-
+130132	Praticar esporte aquático	-
+130133	Treinar força ou levantar pesos	-
+130136	Praticar yoga	-
+130224	Assistir a partida de futebol	-
+130301	Aguardar para praticar exercício ou esporte	-
+140101	Comparecer a celebração ou serviço religioso	-
+140102	Participar de prática religiosa ou espiritual	-
+140105	Estudar em atividade de formação religiosa	-
+150101	Usar computador em tarefa administrativa voluntária	-
+150102	Organizar ou preparar trabalho voluntário	-
+150103	Ler em tarefa de apoio voluntário	-
+150104	Fazer ligação de apoio voluntário fora de aconselhamento por telefone	-
+150105	Escrever em tarefa de apoio voluntário	-
+150106	Arrecadar fundos como voluntário	-
+150201	Cuidar da alimentação em serviço social voluntário	-
+150202	Buscar ou entregar doações como voluntário	-
+150203	Prestar cuidado não médico como voluntário	-
+150204	Ensinar, orientar ou dirigir atividade voluntária	-
+150301	Construir estruturas como voluntário	-
+150302	Limpar ou fazer manutenção como voluntário	-
+150401	Apresentar atividade artística como voluntário	-
+150402	Prestar apoio voluntário em evento cultural	-
+150501	Participar de treinamento ou reunião de voluntariado	-
+160101	Telefonar para ou receber chamada de familiar	-
+160102	Telefonar para ou receber chamada de amigo, vizinho ou conhecido	-
+160103	Telefonar para ou receber chamada de serviço educacional	-
+160104	Telefonar para ou receber chamada de vendedor	-
+160105	Telefonar para ou receber chamada de prestador de serviço pessoal	-
+160106	Telefonar para ou receber chamada de serviço doméstico	-
+160107	Telefonar para ou receber chamada de cuidador pago	-
+160108	Telefonar para ou receber chamada de órgão público	-
+180501	Deslocar-se para exercer trabalho	-
+180504	Deslocar-se para procurar trabalho ou participar de entrevista	-
+180601	Deslocar-se para frequentar aula	-
+180602	Deslocar-se para atividade extracurricular não esportiva	-
+180701	Deslocar-se para comprar mantimentos	-
+180804	Deslocar-se para usar atendimento de saúde	-
+181001	Deslocar-se para usar serviço público	-
+181101	Deslocar-se para atividade de alimentação	-
+181201	Deslocar-se para conviver ou conversar	-
+181202	Deslocar-se para evento social	-
+181204	Deslocar-se para atividade de arte ou entretenimento	-
+181301	Deslocar-se para praticar esporte ou exercício	-
+181401	Deslocar-se para prática religiosa ou espiritual	-
+181501	Deslocar-se para atividade voluntária	-

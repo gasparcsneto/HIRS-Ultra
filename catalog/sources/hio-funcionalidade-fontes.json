@@ -1,0 +1,44 @@
+[
+  {
+    "id": "oms-cif-lista-2-1a",
+    "citation": "Organização Mundial da Saúde. ICF Checklist, edição 2.1a, setembro de 2003, categorias d1–d9 e e1–e5. Código preservado no identificador ou rótulo. Definições próprias do Atlas.",
+    "locator": "https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "rothbart-atq-temperamento",
+    "citation": "Evans e Rothbart. Developing a model for adult temperament (2007), DOI 10.1016/j.jrp.2006.11.002. Hierarquia descrita no diretório oficial do ATQ.",
+    "locator": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "nimh-rdoc-matriz-definicoes",
+    "citation": "NIMH. Definitions of the RDoC Domains and Constructs, matriz pública consultada em 6 de dezembro de 2026.",
+    "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "bls-atus-diario",
+    "citation": "Bureau of Labor Statistics. American Time Use Survey User's Guide. Estrutura do diário por episódio, duração e contexto.",
+    "locator": "https://www.bls.gov/tus/atususersguide.pdf",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "atari-mfq2",
+    "citation": "Atari e colaboradores. Morality beyond the WEIRD (2023). DOI 10.1037/pspp0000470. Estrutura revista em seis fundamentos.",
+    "locator": "https://pubmed.ncbi.nlm.nih.gov/37589704/",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "bruine-de-bruin-admc",
+    "citation": "Bruine de Bruin, Parker e Fischhoff. Individual differences in adult decision-making competence (2007). DOI 10.1037/0022-3514.92.5.938. Componentes e tarefas no repositório da Society for Judgment and Decision Making.",
+    "locator": "https://sjdm.org/dmidi/Adult_-_Decision_Making_Competence.html",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "ocde-pisa-criatividade",
+    "citation": "OCDE. PISA 2022 Assessment and Analytical Framework, capítulo sobre pensamento criativo (2023). Processos e contextos de aplicação.",
+    "locator": "https://www.oecd.org/en/publications/pisa-2022-assessment-and-analytical-framework_dfe0bf9c-en/full-report/component-5.html",
+    "accessed_on": "2026-12-06"
+  }
+]

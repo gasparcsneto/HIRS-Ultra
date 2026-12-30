@@ -1,0 +1,356 @@
+{
+  "base_release": "0.156.0",
+  "release": "0.157.0",
+  "nodes": [
+    {
+      "id": "ders-estrutura-documental",
+      "kind": "subdominio",
+      "label": "Recorte instrumental das dificuldades de regulação emocional",
+      "definition": "Agrupamento editorial dos domínios propostos na DERS. A cobertura depende da forma e da edição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-dificuldades-de-regulacao",
+      "kind": "construto",
+      "label": "Dificuldades de regulação emocional (DERS)",
+      "definition": "Conjunto de dificuldades de percepção, compreensão, aceitação e manejo da experiência emocional e de ações relacionadas, conforme a cobertura de conteúdo de cada forma da DERS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-nao-aceitacao-de-afeto-negativo",
+      "kind": "construto",
+      "label": "Dificuldade de aceitar emoções negativas (DERS)",
+      "definition": "Respostas de não aceitação associadas à experiência de emoções negativas no recorte da escala.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-dificuldade-de-agir-por-meta",
+      "kind": "construto",
+      "label": "Dificuldade de agir em direção a uma meta durante incômodo emocional (DERS)",
+      "definition": "Dificuldade percebida de iniciar ou sustentar uma ação orientada a uma meta enquanto a pessoa vive incômodo emocional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-dificuldade-de-controlar-impulso",
+      "kind": "construto",
+      "label": "Dificuldade de modular comportamento impulsivo durante incômodo emocional (DERS)",
+      "definition": "Dificuldade percebida de modular respostas impulsivas na presença de incômodo emocional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-acesso-percebido-a-estrategias",
+      "kind": "construto",
+      "label": "Acesso percebido a estratégias de regulação emocional (DERS)",
+      "definition": "Dificuldade percebida de ter acesso a estratégias consideradas capazes de modificar a experiência emocional em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-dificuldade-de-consciencia",
+      "kind": "construto",
+      "label": "Dificuldade de notar a experiência emocional (DERS-36)",
+      "definition": "Dificuldade de perceber ou prestar atenção à presença da própria experiência emocional, no domínio contemplado pela forma de 36 itens.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "ders-dificuldade-de-clareza",
+      "kind": "construto",
+      "label": "Dificuldade de distinguir a experiência emocional (DERS)",
+      "definition": "Dificuldade de compreender ou distinguir qual emoção está presente na experiência vivida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "id": "hirs157-acesso-percebido-e-uso-de-estrategia",
+      "kind": "indicador",
+      "label": "Estratégia emocional percebida como disponível e uso relatado",
+      "definition": "Relato que distingue uma opção percebida como possível durante um incômodo cotidiano e eventual uso dessa opção no mesmo episódio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ],
+      "operationalization": "Em uma ocasião neutra ou de incômodo leve, registrar se alguma opção foi considerada viável na hora e, em campo separado, se algo foi feito ou permaneceu desconhecido."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "ders-estrutura-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-estrutura-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-estrutura-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-nao-aceitacao-de-afeto-negativo",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-nao-aceitacao-de-afeto-negativo",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-aceitacao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-agir-por-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-agir-por-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-acao-dirigida",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-controlar-impulso",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-controlar-impulso",
+        "version": 1
+      },
+      "to": {
+        "id": "cyders-urgencia-negativa",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "cyders-smith-urgencia-2008"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-acesso-percebido-a-estrategias",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-acesso-percebido-a-estrategias",
+        "version": 1
+      },
+      "to": {
+        "id": "gross15-selecao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "gross-extended-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-consciencia",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-consciencia",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-percepcao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-clareza",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-dificuldades-de-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "ders-dificuldade-de-clareza",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao-compreensao-propria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016",
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs157-acesso-percebido-e-uso-de-estrategia",
+        "version": 1
+      },
+      "to": {
+        "id": "ders-acesso-percebido-a-estrategias",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bjureberg-et-al-ders16-2016"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "bjureberg-et-al-ders16-2016",
+      "citation": "Bjureberg et al. (2016). Development and Validation of a Brief Version of the Difficulties in Emotion Regulation Scale: The DERS-16. J Psychopathol Behav Assess 38, 284–296. DOI 10.1007/s10862-015-9514-x. A descrição de métodos distingue seis domínios da DERS-36 e a cobertura de cinco na forma breve. O artigo descreve a ausência de consciência emocional na DERS-16.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4882111/",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

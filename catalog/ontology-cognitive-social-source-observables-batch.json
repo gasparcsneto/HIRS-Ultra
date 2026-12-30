@@ -1,0 +1,144 @@
+{
+  "base_release": "0.58.0",
+  "release": "0.59.0",
+  "nodes": [
+    {
+      "id": "hirs59-fonte-pratica-para-localizar-informacao",
+      "kind": "indicador",
+      "label": "Recurso habitual citado para localizar informação prática",
+      "definition": "Menção a uma fonte ou procedimento aprendido de circulação local para obter informação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Resposta aberta para indicar recurso prático com justificativa curta. Situação escrita ou apresentada verbalmente em linguagem simples e registro da modalidade. Exemplo autoral: como alguém costuma descobrir se uma biblioteca abre num feriado? Aceitar fontes autorizadas e variações locais. Após ouvir ou ler o problema, antes de consultar recursos ou receber exemplos. Uma resposta pode decorrer de inferência, acesso local, linguagem ou escolarização. Registrar referência adequada ao contexto, alternativa plausível, evidência insuficiente ou omissão, sem supor conhecimento cultural geral."
+    },
+    {
+      "id": "hirs59-nomes-de-objetos-e-tempo-observado",
+      "kind": "indicador",
+      "label": "Nomes produzidos para objetos familiares apresentados em sequência",
+      "definition": "Produção oral de nomes para referentes visuais familiares em ordem e condições de apresentação declaradas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registro descritivo de nomes, reformulações, trocas e omissões em sequência de figuras autorais. Figuras simples de objetos comuns com variantes locais de nome previstas. Material e resposta autorizados. Sem gravação ou texto de terceiros. Tornar familiaridade e uso de apoio explícitos. Da exibição de cada figura à resposta em janela declarada, anotando separadamente se o relógio não foi aferido. A identificação do objeto, a familiaridade, o modo de resposta e a visão influenciam a observação de tempo. Aceitar sinônimos previstos, declarar nome ambíguo, ausência do nome ou omissão, sem estimação de rapidez lexical geral."
+    },
+    {
+      "id": "hirs59-pulso-audivel-reconhecido-e-mantido",
+      "kind": "indicador",
+      "label": "Pulso musical identificado e acompanhado em trecho autoral",
+      "definition": "Registro do alinhamento a uma pulsação identificada durante um trecho sonoro e da manutenção logo após o som.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Anotação descritiva de batidas em relação a um pulso pré-especificado, com condição audível verificada. Trecho rítmico autoral simples, intensidade confortável e método local ou observação sintética. Exigir verificação audível sem armazenar áudio. Registrar antecipação, dispositivo e latência de entrada quando pertinente. Durante o trecho e por uma curta janela previamente definida após cessar o som, separadamente. Distinguir alinhamento, dependência de pista visual, ambiguidade de tempo duplo ou metade, desistência e inaudibilidade. A latência e a coordenação motora limitam a interpretação. Ausência de som audível é condição indeterminada."
+    },
+    {
+      "id": "hirs59-inicio-de-efeito-atribuido-ao-proprio-movimento",
+      "kind": "indicador",
+      "label": "Efeito simples atribuído ou não ao próprio movimento",
+      "definition": "Atribuição declarada de ter iniciado um efeito inofensivo com um movimento voluntário, preservando a condição que gerou o efeito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Comparação descritiva entre atribuição própria e externa em cenários autorais com contingência conhecida. Efeito visual simples, representado por deslocar uma marca após a ação própria ou exibir o mesmo deslocamento iniciado pelo sistema. Ordem e oportunidade de agir identificadas. Logo após a ocorrência de cada efeito, antes de revelar qual condição o gerou. Distinguir ação observada, condição, causa atribuída e falta de informação. Contiguidade temporal pode induzir atribuição. O registro não infere propriedade do corpo, diagnóstico ou agência geral."
+    },
+    {
+      "id": "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
+      "kind": "indicador",
+      "label": "Crença atribuída a personagem conforme a informação disponível",
+      "definition": "Registro de atribuição a uma personagem sobre uma localização quando o acesso dela à informação é contrastado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Justificativa situada em cenas autorais pareadas sobre informação acessível à personagem. Situações fictícias equivalentes quanto à localização final de um cartão. Em uma, a personagem estava presente quando mudou; na outra, a cena não estabelece se viu ou recebeu informação posterior. Variar rótulo e ordem. Imediatamente após cada cena, antes de oferecer informação faltante ou comentários. Separar o estado do mundo, a informação acessível, a crença atribuída e a justificativa. Quando a cena não estabelece acesso, admitir mais de uma leitura e abstenção. Cenas de uma origem não são provas independentes."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs59-fonte-pratica-para-localizar-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gc-k0",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs59-nomes-de-objetos-e-tempo-observado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-na",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs59-pulso-audivel-reconhecido-e-mantido",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-u8",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs59-inicio-de-efeito-atribuido-ao-proprio-movimento",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-agencia-motora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    }
+  ],
+  "sources": []
+}

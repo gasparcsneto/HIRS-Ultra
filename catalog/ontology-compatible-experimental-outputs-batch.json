@@ -1,0 +1,603 @@
+{
+  "base_release": "0.196.0",
+  "release": "0.197.0",
+  "nodes": [
+    {
+      "id": "hirs197-reconhecimento-de-par-apresentado-por-figura",
+      "kind": "indicador",
+      "label": "Reconhecimentos de pares apresentados por figura de consulta",
+      "definition": "Respostas afirmativas para combinações de figura e palavra apresentadas, nas duas condições de figura usada na consulta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Contar confirmações após exposição autorizada. Mostrar o total de combinações apresentadas e separar as consultas sem resposta."
+    },
+    {
+      "id": "hirs197-aceitacao-de-par-recombinado-na-consulta",
+      "kind": "indicador",
+      "label": "Respostas afirmativas a combinações recombinadas por figura de consulta",
+      "definition": "Escolhas afirmativas sobre combinação ausente da apresentação original, incluindo estímulos recombinados pelo desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Na mesma condição de figura usada na consulta, contar confirmações da recombinação e manter o número de combinações não apresentadas."
+    },
+    {
+      "id": "hirs197-pares-apresentados-com-resposta-negativa",
+      "kind": "indicador",
+      "label": "Respostas negativas explícitas para pares já apresentados",
+      "definition": "Escolhas negativas diante de combinações apresentadas e reutilizadas na consulta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Distinguir negativo explícito e ausência de escolha. Relatar separadamente o denominador de pares apresentados na condição."
+    },
+    {
+      "id": "hirs197-rejeicao-explicita-de-par-recombinado-na-consulta",
+      "kind": "indicador",
+      "label": "Rejeições explícitas de recombinações por figura de consulta",
+      "definition": "Respostas negativas sobre combinações não apresentadas originalmente, por figura consultada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Contar rejeições de combinações novas e conservar o denominador por condição, sem incluir consultas em branco."
+    },
+    {
+      "id": "hirs197-reconhecimento-de-arranjo-por-semelhanca-de-exposicao",
+      "kind": "indicador",
+      "label": "Reconhecimentos de arranjos por semelhança das exposições",
+      "definition": "Respostas afirmativas sobre arranjo já apresentado em condições de maior ou menor semelhança entre padrões.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Separar combinações conhecidas das alternativas inéditas e apresentar denominadores e omissões por condição."
+    },
+    {
+      "id": "hirs197-aceitacao-de-arranjo-inedito-por-semelhanca-da-serie",
+      "kind": "indicador",
+      "label": "Respostas afirmativas a arranjos inéditos por semelhança da série",
+      "definition": "Escolhas afirmativas sobre arranjos ausentes da exposição na condição de padrões mais ou menos semelhantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar confirmações explícitas de arranjo novo e identificar condição, total de inéditos e omissões."
+    },
+    {
+      "id": "hirs197-arranjo-exposto-rejeitado-por-semelhanca-da-serie",
+      "kind": "indicador",
+      "label": "Respostas negativas a arranjos anteriormente expostos",
+      "definition": "Rejeições explícitas de arranjos vistos antes em cada condição de semelhança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar apenas negativas registradas sobre um padrão já apresentado; distinguir ao relatar ausência de escolha."
+    },
+    {
+      "id": "hirs197-arranjo-inedito-rejeitado-por-semelhanca-da-serie",
+      "kind": "indicador",
+      "label": "Rejeições de arranjos inéditos por semelhança da série",
+      "definition": "Respostas negativas sobre arranjo inédito por semelhança das exposições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Apresentar rejeições corretas junto do total de arranjos inéditos, oportunidades disponíveis e omissões por condição."
+    },
+    {
+      "id": "hirs197-trocas-cujas-regras-preveem-a-mesma-resposta",
+      "kind": "indicador",
+      "label": "Trocas em que as regras anterior e atual requerem a mesma resposta",
+      "definition": "Quantidade de trocas com respostas esperadas iguais sob as duas regras, independentemente da resposta observada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Conferir as regras anterior e corrente antes de classificar a tentativa e conservar essa categoria no denominador da tarefa."
+    },
+    {
+      "id": "hirs197-trocas-sem-resposta-quando-regras-divergem",
+      "kind": "indicador",
+      "label": "Trocas sem escolha quando as regras exigem respostas diferentes",
+      "definition": "Janelas sem escolha registrada entre trocas que poderiam diferenciar a regra atual da anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Conservar o denominador de trocas com chaves diferentes e registrar escolhas ausentes em categoria própria."
+    },
+    {
+      "id": "hirs197-janelas-sem-escolha-igual-ou-diferente-por-faixa",
+      "kind": "indicador",
+      "label": "Comparações de altura sem escolha por faixa sonora",
+      "definition": "Janelas de comparação sem resposta igual ou diferente, por faixa nominal onde o par foi programado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ],
+      "operationalization": "Conservar o total de janelas efetivamente apresentadas por faixa, contando separadamente as sem escolha e as condições indisponíveis."
+    },
+    {
+      "id": "hirs197-confianca-declarada-em-altura-final-pareada",
+      "kind": "indicador",
+      "label": "Respostas de direção acompanhadas de confiança por faixa final",
+      "definition": "Respostas acompanhadas de confiança facultativa na tarefa que apresenta cada tom final nas duas direções.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ],
+      "operationalization": "Contar escolhas com declaração de confiança por faixa final e conservar ao lado as oportunidades e respostas válidas no relatório."
+    },
+    {
+      "id": "hirs197-julgamentos-incompativeis-com-chave-de-medidas-por-unidade",
+      "kind": "indicador",
+      "label": "Julgamentos discordantes da chave de medidas por unidade",
+      "definition": "Respostas incompatíveis com a chave de comparação em situações de unidade igual ou unidade diferente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ],
+      "operationalization": "Apresentar a condição e número de respostas discordantes, com total de tentativas e omissões separados."
+    },
+    {
+      "id": "hirs197-confianca-facultativa-no-julgamento-de-unidades",
+      "kind": "indicador",
+      "label": "Confiança facultativa nas comparações com unidade igual ou diferente",
+      "definition": "Respostas acompanhadas de declaração de confiança em cada condição de unidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ],
+      "operationalization": "Conservar separadamente quantidade de respostas e de declarações de confiança, sem atribuir valores às ausências."
+    },
+    {
+      "id": "hirs197-julgamento-de-rota-discordante-da-chave-por-relevancia",
+      "kind": "indicador",
+      "label": "Julgamentos de rota discordantes da chave por relevância do aviso",
+      "definition": "Respostas discordantes da chave de disponibilidade de rota nas condições de aviso sobre a rota escolhida ou outra rota.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Contar discordâncias para cada situação e relatar a condição do aviso e oportunidades registradas."
+    },
+    {
+      "id": "hirs197-aviso-de-rota-sem-julgamento-separado-por-relevancia",
+      "kind": "indicador",
+      "label": "Avisos sem julgamento registrado por relevância",
+      "definition": "Janelas sem escolha em cenas de rota com aviso relevante ou alheio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Registrar ausência de escolha, condição do aviso e total de janelas apresentadas. Manter informação de interrupção em separado."
+    },
+    {
+      "id": "hirs197-conflito-julgado-contrario-a-chave-por-periodo",
+      "kind": "indicador",
+      "label": "Julgamentos de conflito discordantes da chave por período",
+      "definition": "Escolhas diferentes da solução programada em enunciados com mesmo dia ou dias diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Contar discordâncias por condição, preservando o período dos avisos, oportunidades e omissões."
+    },
+    {
+      "id": "hirs197-conflito-sem-escolha-por-periodo-de-referencia",
+      "kind": "indicador",
+      "label": "Janelas sem escolha por período dos avisos",
+      "definition": "Quantidade de avisos apresentados sem julgamento registrado, por condição de coincidência do dia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Conservar omissões e total de oportunidades por condição, acompanhadas da informação disponível sobre interrupções."
+    },
+    {
+      "id": "hirs197-escolhas-fora-da-chave-por-organizacao-de-grupos",
+      "kind": "indicador",
+      "label": "Escolhas fora da chave em grupos em bloco ou intercalados",
+      "definition": "Escolhas discordantes da chave do último símbolo do grupo consultado, classificadas pela organização da sequência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-flexible-updating-paradigms-2026"
+      ],
+      "operationalization": "Conservar a condição, número de respostas e divergências frente à chave, com omissões em campo próprio."
+    },
+    {
+      "id": "hirs197-janelas-sem-resposta-em-grupos-em-bloco-ou-intercalados",
+      "kind": "indicador",
+      "label": "Janelas sem escolha por organização dos grupos",
+      "definition": "Quantidade de consultas ao último símbolo sem resposta registrada em sequências em bloco e intercaladas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-flexible-updating-paradigms-2026"
+      ],
+      "operationalization": "Apresentar as oportunidades por condição, distinguir escolha registrada e ausência, com as marcas conhecidas de interrupção."
+    },
+    {
+      "id": "hirs197-escolhas-fora-da-chave-por-formato-da-informacao",
+      "kind": "indicador",
+      "label": "Escolhas discordantes da chave por formato da informação",
+      "definition": "Escolhas de documento diferentes da chave quando o dado se encontra em lista de campos ou em uma frase.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ],
+      "operationalization": "Conservar condição, total de oportunidades, escolhas discordantes e omissões sem somá-las aos erros."
+    },
+    {
+      "id": "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes",
+      "kind": "indicador",
+      "label": "Janelas de planejamento sem julgamento por limite de ações",
+      "definition": "Declaração ausente sobre viabilidade em cenas que permitem uma ou duas etapas de ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Conservar janelas apresentadas e sem resposta por limite de etapas. Usar o contexto e as interrupções quando informados para descrever lacunas."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs197-reconhecimento-de-par-apresentado-por-figura",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-episodico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-aceitacao-de-par-recombinado-na-consulta",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-episodico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-pares-apresentados-com-resposta-negativa",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-episodico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-rejeicao-explicita-de-par-recombinado-na-consulta",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-episodico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-reconhecimento-de-arranjo-por-semelhanca-de-exposicao",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-mv",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-aceitacao-de-arranjo-inedito-por-semelhanca-da-serie",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-mv",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-arranjo-exposto-rejeitado-por-semelhanca-da-serie",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-mv",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-arranjo-inedito-rejeitado-por-semelhanca-da-serie",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-mv",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-trocas-cujas-regras-preveem-a-mesma-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-trocas-sem-resposta-quando-regras-divergem",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-janelas-sem-escolha-igual-ou-diferente-por-faixa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-discriminacao-pareada-de-altura-sonora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-confianca-declarada-em-altura-final-pareada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-discriminacao-pareada-de-altura-sonora",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-julgamentos-incompativeis-com-chave-de-medidas-por-unidade",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia-procedimento-matematico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-confianca-facultativa-no-julgamento-de-unidades",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-numeracia-procedimento-matematico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-numeracia"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-julgamento-de-rota-discordante-da-chave-por-relevancia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-aviso-de-rota-sem-julgamento-separado-por-relevancia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-metacognicao-ajuste-ante-a-mudanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-conflito-julgado-contrario-a-chave-por-periodo",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-conflito-sem-escolha-por-periodo-de-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-conflito-entre-textos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-escolhas-fora-da-chave-por-organizacao-de-grupos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-atualizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-flexible-updating-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-janelas-sem-resposta-em-grupos-em-bloco-ou-intercalados",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-atualizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-flexible-updating-paradigms-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-escolhas-fora-da-chave-por-formato-da-informacao",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-selecao-de-texto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs197-viabilidade-sem-julgamento-por-limite-de-acoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-problema-opcoes-e-restricoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    }
+  ],
+  "sources": []
+}

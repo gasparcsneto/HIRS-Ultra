@@ -1,0 +1,217 @@
+{
+  "base_release": "0.67.0",
+  "release": "0.68.0",
+  "nodes": [
+    {
+      "id": "pekrun-objetos-e-razoes-do-valor",
+      "kind": "subdominio",
+      "label": "Objetos e razões do valor na teoria motivacional de Pekrun",
+      "definition": "Cruzamento proposto de dois objetos de avaliação, a atividade e seu resultado, com duas razões do valor, o que se aprecia ou rejeita no próprio objeto e o que se espera que ele produza. Cada avaliação pode ser favorável ou desfavorável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-valor-intrinseco-da-atividade",
+      "kind": "faceta",
+      "label": "Valor da atividade por suas próprias qualidades",
+      "definition": "Avaliação favorável ou desfavorável de realizar uma atividade pelo que a própria experiência representa ou proporciona, sem depender de resultados posteriores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-valor-instrumental-da-atividade",
+      "kind": "faceta",
+      "label": "Valor da atividade por seus resultados esperados",
+      "definition": "Avaliação de uma atividade por chegar a um resultado valorizado ou evitado. A expectativa de que chegue a esse resultado e a avaliação de sua desejabilidade são componentes distinguíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-valor-intrinseco-do-resultado",
+      "kind": "faceta",
+      "label": "Valor de um resultado por si mesmo",
+      "definition": "Avaliação favorável ou desfavorável de um resultado pelo que ele representa para a pessoa, independentemente de vantagens ou perdas posteriores.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "pekrun-valor-instrumental-do-resultado",
+      "kind": "faceta",
+      "label": "Valor de um resultado por suas consequências posteriores",
+      "definition": "Avaliação de um resultado pela vantagem ou perda subsequente que a pessoa associa a obtê-lo, sem depender de gostar ou desgostar do resultado em si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "id": "gollwitzer-finalidades-do-plano-em-execucao",
+      "kind": "subdominio",
+      "label": "Finalidades do plano contingente durante a busca de uma meta",
+      "definition": "Recorte curatorial das funções propostas por Gollwitzer para planos contingentes. Distingue aproveitar uma ocasião para começar de lidar com interferência ao perseguir uma meta já em curso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-plano-para-iniciar-na-ocasiao",
+      "kind": "faceta",
+      "label": "Plano contingente para começar na ocasião oportuna",
+      "definition": "Plano que vincula uma oportunidade futura ao primeiro passo da ação dirigida a uma meta. A função está no momento de começar, independentemente de o início previsto ocorrer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "id": "gollwitzer-plano-para-proteger-acao-em-curso",
+      "kind": "faceta",
+      "label": "Plano contingente para proteger uma ação em curso",
+      "definition": "Plano que liga uma interferência antecipada a uma resposta escolhida de antemão para tentar manter a ação dirigida à meta. Refere-se à finalidade do plano, sem afirmar continuidade bem-sucedida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "pekrun-objetos-e-razoes-do-valor",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-valor-intrinseco-da-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-objetos-e-razoes-do-valor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-valor-instrumental-da-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-objetos-e-razoes-do-valor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-valor-intrinseco-do-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-objetos-e-razoes-do-valor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "pekrun-valor-instrumental-do-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-objetos-e-razoes-do-valor",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-finalidades-do-plano-em-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-plano-para-iniciar-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-finalidades-do-plano-em-execucao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    },
+    {
+      "from": {
+        "id": "gollwitzer-plano-para-proteger-acao-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "gollwitzer-finalidades-do-plano-em-execucao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gollwitzer-intencoes-implementacao-1999"
+      ]
+    }
+  ],
+  "sources": []
+}

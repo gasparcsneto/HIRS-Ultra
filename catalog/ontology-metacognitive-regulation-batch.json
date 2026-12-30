@@ -1,0 +1,156 @@
+{
+  "base_release": "0.44.0",
+  "release": "0.45.0",
+  "nodes": [
+    {
+      "id": "schraw-moshman-regulacao-cognicao",
+      "kind": "subdominio",
+      "label": "Regulação da cognição na aprendizagem",
+      "definition": "Recorte teórico das operações de planejamento, monitoramento e avaliação que podem regular o próprio pensamento e a aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-regulacao-planejamento",
+      "kind": "faceta",
+      "label": "Planejamento metacognitivo",
+      "definition": "Seleção de estratégias e alocação de recursos como tempo ou atenção antes de uma tarefa de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-moshman-regulacao-avaliacao",
+      "kind": "faceta",
+      "label": "Avaliação metacognitiva",
+      "definition": "Apreciação retrospectiva do produto aprendido e do processo de regulação usado na tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa",
+      "kind": "indicador",
+      "label": "Estratégia e recursos planejados antes da tarefa",
+      "definition": "Registro prévio da estratégia escolhida e de um recurso que a pessoa prevê alocar para uma tarefa delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Registrar tarefa, estratégia escolhida e recurso previsto antes de começar. Distinguir plano documentado, plano recordado e comportamento posterior; permitir ausência ou incerteza."
+    },
+    {
+      "id": "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
+      "kind": "indicador",
+      "label": "Avaliação relatada do produto e do processo após uma tarefa",
+      "definition": "Apreciação declarada após a tarefa, com critério descrito e distinção entre o que foi produzido e como a tarefa foi conduzida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Identificar o produto, o critério de apreciação e o trecho do processo comentado. Registrar ausência, momento do relato e referência observada; manter a avaliação e eventual correção em registros próprios."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "schraw-moshman-regulacao-cognicao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-regulacao-cognicao",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-monitoramento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995",
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-regulacao-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-cognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-moshman-regulacao-avaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-cognicao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs45-estrategia-e-recursos-planejados-antes-da-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs45-avaliacao-de-produto-e-processo-apos-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-regulacao-avaliacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    }
+  ],
+  "sources": []
+}

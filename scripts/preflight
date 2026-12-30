@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+source scripts/private_dirs.sh
+python_cmd=${HIRS_PYTHON:-python3}
+printf 'Ambiente · %s · umask %s\n' "$(uname -sm)" "$(umask)"
+if [[ ${GITHUB_ACTIONS:-} == true ]]; then
+  printf 'Imagem da CI · %s %s\n' "${ImageOS:-desconhecida}" "${ImageVersion:-desconhecida}"
+else
+  printf 'Referência da CI · Ubuntu 24.04 x86_64 · Node.js 22 · Rust de rust-toolchain.toml\n'
+fi
+rustc --version
+node --version
+"$python_cmd" --version
+
+root=$(hirs_private_temp "${TMPDIR:-/tmp}/hirs preflight.XXXXXXXX")
+trap 'rm -rf -- "$root"' EXIT
+for mask in 0000 0022 0077; do
+  (
+    umask "$mask"
+    export TMPDIR="$root/temporário $mask"
+    hirs_private_dir "$TMPDIR"
+    dir=$(hirs_private_temp)
+    hirs_check_private_dir "$dir"
+    rmdir -- "$dir"
+    printf 'Matriz de privacidade · umask %s\n' "$mask"
+    cargo test --locked maintenance::tests
+    cargo test --locked database_upgrade_preserves_original_consent
+    cargo test --locked recovery_rotates_only_the_access_secret_with_database_lock
+  )
+done
+
+if [[ ${1:-} == --permissions ]]; then
+  exit
+fi
+
+git diff --check
+git diff --cached --check
+cargo fmt --all -- --check
+cargo clippy --locked --all-targets -- -D warnings
+cargo test --locked
+cargo build --locked
+"$python_cmd" -m unittest discover -s tests -v
+npm --prefix web run build
+npm --prefix web test
+"${HIRS_GITLEAKS:-gitleaks}" git --redact .
+"${HIRS_GITLEAKS:-gitleaks}" git --staged --redact .

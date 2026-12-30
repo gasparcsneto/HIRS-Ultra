@@ -1,0 +1,549 @@
+{
+  "base_release": "0.173.0",
+  "release": "0.174.0",
+  "nodes": [
+    {
+      "id": "hirs174-ferramenta-de-busca-escolhida-pelo-tipo-de-fonte",
+      "kind": "indicador",
+      "label": "Ferramenta de busca escolhida conforme a fonte desejada",
+      "definition": "Registro da ferramenta que a pessoa escolhe para localizar um tipo de documento e da razão relativa à cobertura da ferramenta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em cenário de consultar um manual oficial e uma mensagem do próprio caderno, indicar em qual acervo fictício procuraria cada recurso e por qual razão."
+    },
+    {
+      "id": "hirs174-produtor-e-canal-de-distribuicao-identificados",
+      "kind": "indicador",
+      "label": "Produtor declarado e canal de distribuição identificados",
+      "definition": "Registro separado da autoria ou órgão informado e da via pela qual uma informação fictícia se tornou disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Distinguir o responsável indicado em um aviso fictício, o canal que republica o aviso e a parte do conteúdo atribuída a cada papel."
+    },
+    {
+      "id": "hirs174-registro-de-recomendacoes-em-dois-perfis",
+      "kind": "indicador",
+      "label": "Conjuntos de recomendações descritos em dois perfis fictícios",
+      "definition": "Inventário do que aparece e do que está ausente nas duas listas oferecidas em um cenário controlado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Cotejar listas de materiais recomendados para duas fichas fictícias mantendo a tarefa de leitura comum. Indicar o que cada lista inclui ou omite."
+    },
+    {
+      "id": "hirs174-finalidade-de-ferramenta-de-coleta-identificada",
+      "kind": "indicador",
+      "label": "Finalidade atribuída a uma ferramenta de coleta",
+      "definition": "Registro da correspondência proposta entre o tipo de dado a reunir e a função apresentada por uma ferramenta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em tarefa ficcional, comparar uma ficha de respostas, um contador de passagens e uma planilha tabular, indicando que função cada uma oferece para a finalidade pretendida."
+    },
+    {
+      "id": "hirs174-funcao-de-servico-digital-e-acao-possivel",
+      "kind": "indicador",
+      "label": "Função declarada do serviço e ação disponível",
+      "definition": "Registro da função oferecida por uma página fictícia de serviço e da ação que o texto permite executar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar um aviso sobre calendário de uma biblioteca e um formulário fictício de empréstimo. Dizer qual ação é possível em cada página e o que permanece desconhecido."
+    },
+    {
+      "id": "hirs174-decisoes-reservadas-a-pessoa-em-fluxo-colaborativo",
+      "kind": "indicador",
+      "label": "Decisões humanas registradas num fluxo com tecnologia",
+      "definition": "Registro da contribuição automatizada indicada, da verificação feita pela pessoa e da decisão final atribuída a ela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um exemplo de organizar lista de materiais, marcar quais linhas foram sugeridas por um mecanismo fictício, o que uma pessoa deveria conferir e quem escolhe o resultado."
+    },
+    {
+      "id": "hirs174-pista-nao-verbal-disponivel-por-canal",
+      "kind": "indicador",
+      "label": "Pista disponível em um canal e ausente em outro",
+      "definition": "Registro comparativo das pistas verbais, visuais ou gestuais que uma descrição torna disponíveis em cada canal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Para uma interação fictícia comum, listar quais pistas aparecem no diálogo presencial descrito e no texto do mesmo evento. Manter separada a interpretação da intenção."
+    },
+    {
+      "id": "hirs174-origem-ativa-ou-passiva-de-registro-digital",
+      "kind": "indicador",
+      "label": "Origem ativa ou passiva de registros digitais fictícios",
+      "definition": "Classificação de quais informações foram inseridas voluntariamente e quais apareceram como consequência do uso descrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Num exemplo com uma mensagem voluntária e uma marca automática de horário sintetizada, anotar a origem de cada campo e os casos sem informação suficiente."
+    },
+    {
+      "id": "hirs174-conteudo-gerado-e-verificacao-humana-descritos",
+      "kind": "indicador",
+      "label": "Conteúdo gerado e verificação humana descritos separadamente",
+      "definition": "Registro dos trechos atribuídos a uma ferramenta geradora e das verificações indicadas sobre a adequação ao contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Num aviso fictício, identificar uma frase sugerida e anotar que informação uma pessoa precisaria conferir antes de usá-la."
+    },
+    {
+      "id": "hirs174-escala-e-unidade-preservadas-em-representacao",
+      "kind": "indicador",
+      "label": "Escala e unidades preservadas ao transformar representação",
+      "definition": "Registro das unidades, categorias e valores mantidos ou alterados entre duas representações do mesmo conjunto fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar uma tabela de medidas sintetizadas com uma descrição textual original e anotar o que preserva unidade, quantidade e referente."
+    },
+    {
+      "id": "hirs174-tipo-de-dado-sobre-direito-identificado-em-ficha",
+      "kind": "indicador",
+      "label": "Tipo de informação sobre direitos identificado em uma ficha",
+      "definition": "Registro do tipo de direito que um texto atribui a elementos diferentes como obra, design ou marca, com indicação de fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em fichas fictícias que já nomeiam o tipo de direito, cotejar cada rótulo com o elemento a que se refere e deixar em aberto quando a indicação não existir."
+    },
+    {
+      "id": "hirs174-aspecto-fora-da-representacao-do-modelo",
+      "kind": "indicador",
+      "label": "Aspecto da situação que ficou fora da representação",
+      "definition": "Registro da simplificação explícita de um modelo computacional de exemplo e da informação que ficou sem representação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar uma regra de previsão fictícia com uma descrição de como o caso seria observado. Marcar qual aspecto a regra não incorpora e qual não pode ser conferido."
+    },
+    {
+      "id": "hirs174-prazo-de-retencao-e-finalidade-discriminados",
+      "kind": "indicador",
+      "label": "Finalidade declarada e prazo de retenção discriminados",
+      "definition": "Registro de finalidades descritas, prazo e informação indisponível em um texto fictício de privacidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um aviso original sobre lista de materiais, identificar por que o registro seria guardado, por quanto tempo e se alguma transferência foi descrita."
+    },
+    {
+      "id": "hirs174-recusa-e-reversao-disponiveis-em-proposta",
+      "kind": "indicador",
+      "label": "Controles de recusa e reversão em proposta digital fictícia",
+      "definition": "Inventário dos controles que permitem adiar, recusar ou reverter uma escolha diante de uma apresentação digital que favorece uma opção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar duas descrições fictícias de inscrição em avisos e apontar como recusar ou reverter cada escolha, aceitando informação insuficiente."
+    },
+    {
+      "id": "hirs174-fronteira-do-impacto-ambiental-declarada",
+      "kind": "indicador",
+      "label": "Fronteira declarada na descrição de impacto ambiental",
+      "definition": "Registro do que uma descrição considera no processo, como infraestrutura ou transporte, e dos dados que faltam para comparar seu impacto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar duas descrições fictícias de comércio digital. Anotar quais etapas aparecem explicitamente e quais seriam necessárias antes de concluir sobre impacto."
+    },
+    {
+      "id": "hirs174-hipotese-testada-por-uma-mudanca-controlada",
+      "kind": "indicador",
+      "label": "Hipótese cotejada com uma única condição alterada",
+      "definition": "Registro da condição modificada em diagnóstico fictício, do resultado descrito e das explicações que ficaram em aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Cotejar dois exemplos de apresentação de arquivo em que somente a configuração de escala difere. Marcar o que mudou e o que ainda precisaria ser reproduzido."
+    },
+    {
+      "id": "hirs174-modo-de-entrada-adaptado-e-confirmado",
+      "kind": "indicador",
+      "label": "Modo alternativo de entrada e condição de uso anotados",
+      "definition": "Registro da modalidade de entrada de um exemplo, da necessidade a que ela responde e da confirmação disponível sobre acesso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Em um formulário fictício, comparar ações possíveis por teclado e toque e indicar que mudança permitiria concluir a mesma seleção na condição descrita."
+    },
+    {
+      "id": "hirs174-contribuicao-humana-e-transformacao-digital",
+      "kind": "indicador",
+      "label": "Contribuição humana e transformação digital descritas",
+      "definition": "Registro do ponto do processo criativo em que a descrição atribui uma escolha à pessoa e uma transformação a uma ferramenta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Num exemplo de construir um diagrama, separar a escolha das categorias e a operação de alinhamento que a ferramenta oferece."
+    },
+    {
+      "id": "hirs174-apoio-que-preserva-escolha-e-resolucao",
+      "kind": "indicador",
+      "label": "Condição de apoio com escolha preservada",
+      "definition": "Registro de como um roteiro oferece apoio e mantém uma escolha ou etapa de resolução para a pessoa que aprende.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Num roteiro fictício sobre escolher formato de dado, marcar uma ajuda oferecida, a decisão que fica com o aprendiz e uma condição para saber se a ajuda foi suficiente."
+    },
+    {
+      "id": "hirs174-oportunidades-de-aprendizagem-cotejadas-por-finalidade",
+      "kind": "indicador",
+      "label": "Oportunidades de aprendizagem cotejadas pela finalidade",
+      "definition": "Registro de duas opções descritas com finalidade, condições de acesso e informação faltante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ],
+      "operationalization": "Comparar duas fichas originais de estudo sobre formatos de tabela. Indicar qual etapa cada ficha aborda e os recursos, tempo ou pré-requisitos informados."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs174-ferramenta-de-busca-escolhida-pelo-tipo-de-fonte",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-busca-filtragem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-produtor-e-canal-de-distribuicao-identificados",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-avaliacao-informacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-registro-de-recomendacoes-em-dois-perfis",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-avaliacao-informacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-finalidade-de-ferramenta-de-coleta-identificada",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-gestao-informacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-funcao-de-servico-digital-e-acao-possivel",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-participacao-civica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-decisoes-reservadas-a-pessoa-em-fluxo-colaborativo",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-colaboracao-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-pista-nao-verbal-disponivel-por-canal",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-conduta-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-origem-ativa-ou-passiva-de-registro-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-identidade-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-conteudo-gerado-e-verificacao-humana-descritos",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-desenvolvimento-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-escala-e-unidade-preservadas-em-representacao",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-integracao-conteudo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-tipo-de-dado-sobre-direito-identificado-em-ficha",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-direitos-licencas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-aspecto-fora-da-representacao-do-modelo",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-pensamento-computacional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-prazo-de-retencao-e-finalidade-discriminados",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-dados-privacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-recusa-e-reversao-disponiveis-em-proposta",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-bem-estar-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-fronteira-do-impacto-ambiental-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-impactos-ambientais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-hipotese-testada-por-uma-mudanca-controlada",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-problemas-tecnicos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-modo-de-entrada-adaptado-e-confirmado",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-necessidades-respostas-digitais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-contribuicao-humana-e-transformacao-digital",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-solucoes-criativas-digitais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-apoio-que-preserva-escolha-e-resolucao",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-necessidades-aprendizagem-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs174-oportunidades-de-aprendizagem-cotejadas-por-finalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "digcomp30-necessidades-aprendizagem-digital",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "jrc-digcomp30-2025"
+      ]
+    }
+  ],
+  "sources": []
+}

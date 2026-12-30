@@ -1,0 +1,378 @@
+{
+  "base_release": "0.182.0",
+  "release": "0.183.0",
+  "nodes": [
+    {
+      "id": "mmq183-metamemoria-cotidiana",
+      "kind": "subdominio",
+      "label": "Metamemória relatada no cotidiano",
+      "definition": "Percepções, avaliações e recursos declarados a respeito do funcionamento da memória em atividades diárias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "id": "mmq183-satisfacao-com-memoria",
+      "kind": "construto",
+      "label": "Satisfação referida com a memória cotidiana",
+      "definition": "Avaliação afetiva e valorativa que a pessoa expressa sobre seu funcionamento de memória em situações diárias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "id": "mmq183-habilidade-memoria-percebida",
+      "kind": "construto",
+      "label": "Funcionamento cotidiano da memória segundo autorrelato",
+      "definition": "Experiências e estimações que a pessoa descreve sobre lembrar ou esquecer em atividades cotidianas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "id": "mmq183-estrategias-memoria-declaradas",
+      "kind": "construto",
+      "label": "Uso declarado de estratégias para lembrar",
+      "definition": "Recursos internos ou externos que a pessoa diz usar para tentar lembrar em uma situação cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "id": "hirs183-apreciacao-em-episodio-de-memoria",
+      "kind": "indicador",
+      "label": "Apreciação do funcionamento da memória em um episódio",
+      "definition": "Descrição voluntária de satisfação, insatisfação ou avaliação incerta vinculada a episódio de memória explicitamente delimitado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Usar uma cena leve própria ou fictícia, registrar que funcionamento foi descrito e qual apreciação foi expressa na ocasião."
+    },
+    {
+      "id": "hirs183-variacao-de-apreciacao-entre-contextos",
+      "kind": "indicador",
+      "label": "Variação declarada da apreciação da memória por contexto",
+      "definition": "Diferença ou semelhança entre avaliações voluntárias da memória em dois contextos informados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Conservar cada contexto e sua apreciação em campos próprios. Registrar tanto a percepção da diferença quanto a ausência ou incerteza de comparação."
+    },
+    {
+      "id": "hirs183-expectativa-e-avaliacao-depois-de-lembrar",
+      "kind": "indicador",
+      "label": "Expectativa de lembrar e avaliação relatada depois da ocasião",
+      "definition": "Expectativa registrada a respeito de lembrar e apreciação declarada após a mesma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Registrar a expectativa antes da ação e a apreciação depois, marcando a origem temporal e a ocasião a que ambas se referem."
+    },
+    {
+      "id": "hirs183-ocorrencia-de-esquecimento-e-origem",
+      "kind": "indicador",
+      "label": "Esquecimento relatado e origem do indício",
+      "definition": "Descrição delimitada de algo esquecido segundo o participante, com separação do relato e do indício disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Indicar o que deveria ser lembrado, o que a pessoa observou e se a informação vem de percepção própria, de artefato permitido ou de referência indisponível."
+    },
+    {
+      "id": "hirs183-lembranca-antes-ou-apos-uma-pista",
+      "kind": "indicador",
+      "label": "Lembrança declarada antes ou depois de pista cotidiana",
+      "definition": "Relato do momento em que uma informação ficou disponível em relação à presença de uma pista.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Em uma cena original, registrar a informação esperada, a pista disponível e se a pessoa diz ter lembrado antes ou depois dela, com incerteza preservada."
+    },
+    {
+      "id": "hirs183-oportunidades-de-lembrar-e-lacunas",
+      "kind": "indicador",
+      "label": "Oportunidades declaradas de lembrar com estado desconhecido",
+      "definition": "Contagem de ocasiões documentadas em que havia uma intenção de lembrar, classificadas pela disponibilidade de informação sobre o ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Registrar as oportunidades da janela de um diário original e separar lembrado, esquecido segundo o relato, ou desconhecido."
+    },
+    {
+      "id": "hirs183-recurso-externo-usado-para-lembrar",
+      "kind": "indicador",
+      "label": "Recurso externo usado para tentar lembrar",
+      "definition": "Disponibilidade e uso declarado de uma anotação ou outro recurso externo escolhido pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Descrever o recurso por classe, sem enviar seu conteúdo, e registrar se foi preparado, consultado ou ficou indisponível na ocasião."
+    },
+    {
+      "id": "hirs183-estrategia-interna-relatada-por-ocasiao",
+      "kind": "indicador",
+      "label": "Estratégia interna declarada em uma ocasião de memória",
+      "definition": "Estratégia mental que a pessoa relata ter usado em uma ocasião de lembrar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Em exemplo próprio ou fictício, declarar a estratégia, a informação-alvo em termos genéricos e quando se tentou usá-la."
+    },
+    {
+      "id": "hirs183-recurso-planejado-e-execucao",
+      "kind": "indicador",
+      "label": "Estratégia planejada e uso efetivamente relatado",
+      "definition": "Escolha de estratégia declarada antes de uma oportunidade e registro posterior de seu uso, troca ou ausência de informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ],
+      "operationalization": "Conservar o plano inicial e o registro posterior separadamente. Quando a oportunidade não ocorrer, indicar a situação sem classificá-la como falha."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-14",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "mmq183-satisfacao-com-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "flavell-conhecimento",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "mmq-simon-et-al-2016",
+        "flavell-monitoramento-1979"
+      ]
+    },
+    {
+      "from": {
+        "id": "mmq183-estrategias-memoria-declaradas",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-metamemoria-cotidiana",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-apreciacao-em-episodio-de-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-satisfacao-com-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-variacao-de-apreciacao-entre-contextos",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-satisfacao-com-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-expectativa-e-avaliacao-depois-de-lembrar",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-satisfacao-com-memoria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-ocorrencia-de-esquecimento-e-origem",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-lembranca-antes-ou-apos-uma-pista",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-oportunidades-de-lembrar-e-lacunas",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-habilidade-memoria-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-recurso-externo-usado-para-lembrar",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-estrategias-memoria-declaradas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-estrategia-interna-relatada-por-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-estrategias-memoria-declaradas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs183-recurso-planejado-e-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "mmq183-estrategias-memoria-declaradas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mmq-simon-et-al-2016"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "mmq-simon-et-al-2016",
+      "citation": "Simon, Ávila, Vieira e Bottino (2016). Metamemory and aging: Psychometric properties of the Brazilian version of the Multifactorial Memory Questionnaire for elderly.",
+      "locator": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5642402/",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

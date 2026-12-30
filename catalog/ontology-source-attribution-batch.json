@@ -1,0 +1,36 @@
+{
+  "base_release": "0.50.0",
+  "release": "0.51.0",
+  "nodes": [
+    {
+      "id": "hirs51-atribuicao-de-fonte-em-consulta-controlada",
+      "version": 1,
+      "kind": "indicador",
+      "label": "Fonte indicada para um item consultado em tarefa controlada",
+      "definition": "Resposta observável que atribui uma fonte fictícia a um item que reaparece após exposição em uma sequência autoral.",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ],
+      "operationalization": "Registrar escolha entre duas fontes, posição de exposição, material, omissão e marcas de apresentação. Distinguir acerto na edição e ausência de resposta. A série serve a descrição de atribuição de origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs51-atribuicao-de-fonte-em-consulta-controlada",
+        "version": 1
+      },
+      "to": {
+        "id": "johnson-fonte-externa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "johnson-monitoramento-fonte-1993"
+      ]
+    }
+  ],
+  "sources": []
+}

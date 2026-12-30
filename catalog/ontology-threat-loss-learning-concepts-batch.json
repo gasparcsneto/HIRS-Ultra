@@ -1,0 +1,451 @@
+{
+  "base_release": "0.93.0",
+  "release": "0.94.0",
+  "nodes": [
+    {
+      "id": "rdoc-ameaca-imediata-sinal-externo",
+      "kind": "faceta",
+      "label": "Sinal externo percebido como perigo imediato",
+      "definition": "Evento do ambiente que figura como sinal de perigo percebido como imediato em uma situação. O acontecimento, a avaliação de perigo e a resposta defensiva são referentes distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-imediata-sinal-corporal",
+      "kind": "faceta",
+      "label": "Sinal corporal na percepção de perigo imediato",
+      "definition": "Sensação corporal que figura como referência para perceber uma ameaça como imediata. A referência corporal e a interpretação de seu significado são aspectos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-representacao-interna-de-perigo-imediato",
+      "kind": "faceta",
+      "label": "Representação interna de perigo imediato",
+      "definition": "Conteúdo que a pessoa representa internamente como perigo imediato em uma situação. A representação pode acompanhar sinais do ambiente ou do corpo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-potencial-distancia-temporal",
+      "kind": "faceta",
+      "label": "Distância no tempo de ameaça potencial",
+      "definition": "Condição em que uma possibilidade aversiva percebida se situa a alguma distância temporal. O horizonte do evento é diferente da sua chance de ocorrer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-potencial-sinal-ambiguo",
+      "kind": "faceta",
+      "label": "Ambiguidade de sinal em ameaça potencial",
+      "definition": "Condição em que o significado de um sinal quanto à possibilidade de dano permanece ambíguo. O que o sinal pode indicar e a chance que a pessoa atribui a um evento definido são questões distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-potencial-probabilidade-tida-como-baixa",
+      "kind": "faceta",
+      "label": "Baixa probabilidade percebida de ameaça potencial",
+      "definition": "Condição em que a pessoa considera pequena a possibilidade de um evento aversivo especificado. Refere-se à avaliação da chance, com ocorrência e resposta afetiva registradas separadamente quando disponíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-potencial-probabilidade-indeterminada",
+      "kind": "faceta",
+      "label": "Probabilidade indeterminada de ameaça potencial",
+      "definition": "Condição em que uma possibilidade aversiva específica é considerada e sua chance permanece indeterminada para a pessoa. A incerteza diz respeito à ocorrência do evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-sustentada-exposicao-prolongada-ocorrida",
+      "kind": "faceta",
+      "label": "Exposição aversiva prolongada ocorrida",
+      "definition": "Condição de exposição prolongada a um estado ou circunstância aversiva que integra o recorte de ameaça sustentada. Sua duração e as mudanças observadas têm referentes próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-sustentada-exposicao-prolongada-antecipada",
+      "kind": "faceta",
+      "label": "Exposição aversiva prolongada antecipada",
+      "definition": "Antecipação de exposição prolongada a uma condição aversiva. O período antecipado é distinto da ocorrência verificada e de uma previsão de acontecimento isolado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-ameaca-sustentada-persistencia-apos-ausencia",
+      "kind": "faceta",
+      "label": "Persistência de mudança após cessar condição prolongada",
+      "definition": "Continuidade de mudanças no afeto, cognição ou comportamento após cessar a condição aversiva prolongada, como recorte temporal do modelo de ameaça sustentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-perda-de-referencia-social-significativa",
+      "kind": "faceta",
+      "label": "Perda de referência social significativa",
+      "definition": "Privação duradoura de referência social considerada relevante, como vínculo ou papel nas relações da pessoa. A perda e a resposta afetiva a ela são aspectos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-perda-de-referencia-nao-social-significativa",
+      "kind": "faceta",
+      "label": "Perda de referência não social significativa",
+      "definition": "Privação duradoura de objeto ou condição não social antes disponível e considerado relevante. O recorte identifica o referente da perda.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-nao-recompensa-por-retirada-do-retorno",
+      "kind": "faceta",
+      "label": "Retirada do retorno positivo",
+      "definition": "Condição em que um retorno positivo antes disponível é retirado em um contexto de esforço repetido ou sustentado. A condição e a reação da pessoa têm registros próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-nao-recompensa-por-impedimento-do-retorno",
+      "kind": "faceta",
+      "label": "Impedimento de obter retorno positivo",
+      "definition": "Condição em que obter um retorno positivo em princípio disponível é impedido após esforço repetido ou sustentado. O impedimento é distinto da retirada do próprio retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-aprendizagem-recompensa-referencia-ao-estimulo",
+      "kind": "faceta",
+      "label": "Aprendizagem de referência a estímulo associado a retorno",
+      "definition": "Assimilação da relação entre um estímulo e um desfecho favorável na aprendizagem por recompensa. O estímulo funciona como referência para antecipar o retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-aprendizagem-recompensa-referencia-a-acao",
+      "kind": "faceta",
+      "label": "Aprendizagem de referência a ação associada a retorno",
+      "definition": "Assimilação da relação entre uma ação e um desfecho favorável na aprendizagem por recompensa. O objeto é a associação com a própria ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-aprendizagem-recompensa-referencia-ao-contexto",
+      "kind": "faceta",
+      "label": "Aprendizagem de referência a contexto associado a retorno",
+      "definition": "Assimilação da relação entre o contexto de uma situação e um desfecho favorável na aprendizagem por recompensa. O contexto da ocorrência é distinguido de um estímulo discreto e da ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-ameaca-imediata-sinal-externo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-aguda",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-imediata-sinal-corporal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-aguda",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-representacao-interna-de-perigo-imediato",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-aguda",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-potencial-distancia-temporal",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-potencial-sinal-ambiguo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-potencial-probabilidade-tida-como-baixa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-potencial-probabilidade-indeterminada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-potencial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-sustentada-exposicao-prolongada-ocorrida",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-sustentada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-sustentada-exposicao-prolongada-antecipada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-sustentada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-ameaca-sustentada-persistencia-apos-ausencia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-ameaca-sustentada",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-perda-de-referencia-social-significativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-perda",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-perda-de-referencia-nao-social-significativa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-perda",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-nao-recompensa-por-retirada-do-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-nao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-nao-recompensa-por-impedimento-do-retorno",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-nao-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-recompensa-referencia-ao-estimulo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-recompensa-referencia-a-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-aprendizagem-recompensa-referencia-ao-contexto",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "sources": []
+}

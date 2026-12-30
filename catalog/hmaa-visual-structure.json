@@ -1,0 +1,10 @@
+[
+  { "focus": "global", "whole_cross": true, "parts_cross": true },
+  { "focus": "local", "whole_cross": false, "parts_cross": true },
+  { "focus": "global", "whole_cross": false, "parts_cross": true },
+  { "focus": "local", "whole_cross": true, "parts_cross": false },
+  { "focus": "local", "whole_cross": false, "parts_cross": false },
+  { "focus": "global", "whole_cross": true, "parts_cross": false },
+  { "focus": "local", "whole_cross": true, "parts_cross": true },
+  { "focus": "global", "whole_cross": false, "parts_cross": false }
+]

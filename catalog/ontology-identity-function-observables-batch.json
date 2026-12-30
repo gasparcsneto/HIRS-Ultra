@@ -1,0 +1,522 @@
+{
+  "base_release": "0.96.0",
+  "release": "0.97.0",
+  "nodes": [
+    {
+      "id": "hirs97-centralidade-declarada-de-elemento-identitario",
+      "kind": "indicador",
+      "label": "Centralidade declarada de um elemento da identidade",
+      "definition": "Importância declarada de uma referência genérica para a pessoa explicar a própria identidade na ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Oferecer duas referências genéricas escolhidas pela pessoa e registrar se alguma é descrita como central, com a razão apenas em categoria facultativa. Autorreflexão voluntária, sem pedir nomes, pertencimentos específicos ou informação de outras pessoas. Na ocasião da autorreflexão, antes de consultar registros anteriores. A apreciação favorável pode variar independentemente da centralidade. Centralidade de elemento não equivale a avaliá-lo favoravelmente, pertencer a grupo específico ou observá-lo na conduta. Sem nomes, categorias protegidas ou ranking de pessoas. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-acao-relatada-que-expressa-elemento-identitario",
+      "kind": "indicador",
+      "label": "Ação relatada como expressão de elemento da identidade",
+      "definition": "Registro de ocorrência relatada de uma ação própria que a pessoa descreve como expressão de um elemento identitário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Anotar se a pessoa indica um ato que efetivamente ocorreu no episódio e a relação declarada com referência neutra escolhida por ela. Episódio neutro já delimitado, sem solicitar material identitário, nomes ou imagens. Logo após a descrição do episódio, antes de revisar a importância atribuída ao elemento. O vínculo permanece uma interpretação declarada do ato. Planejar o ato, fazer uma autodescrição ou considerar o elemento central não estabelecem ocorrência. Separar relato e ação observável; sem material pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-contentamento-declarado-com-elemento-identitario",
+      "kind": "indicador",
+      "label": "Contentamento declarado com um elemento da identidade",
+      "definition": "Presença ou ausência de contentamento declarado acerca de uma referência identitária delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Registrar se a pessoa descreve contentamento, neutralidade ou descontentamento com a referência escolhida, sem escala ou classificação global. Autorreflexão individual facultativa sobre referência genérica e sem conteúdo identificável. No momento em que o referente é escolhido e antes de comparar ocasiões. Guardar a avaliação somente com o referente declarado e consentido. Satisfação com toda a vida, com participar de um grupo ou centralidade do elemento não equivalem. Aceitar neutralidade e ausência. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-ligacao-de-experiencias-em-quadro-metacognitivo",
+      "kind": "indicador",
+      "label": "Relação declarada entre experiências em um quadro metacognitivo",
+      "definition": "Registro de uma relação usada para reunir duas experiências ou crenças sobre a cognição em uma explicação organizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Solicitar, se a pessoa desejar, duas descrições genéricas de aprendizagem e registrar se ela enuncia a ligação que permite entendê-las no mesmo quadro. Duas ocasiões neutras e comparáveis, com referência a experiência e crença separadas. Ao término da segunda descrição, antes de sugerir conexões. Não avaliar maturidade ou classificação da teoria. Só listar fatos, atribuir uma teoria a si ou lembrar a origem de uma crença não demonstra integração. Não classificar a pessoa em teoria formal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-explicacao-do-episodio-em-quadro-metacognitivo",
+      "kind": "indicador",
+      "label": "Explicação declarada de uma ocorrência cognitiva",
+      "definition": "Registro da conexão que a pessoa usa para explicar uma ação ou resultado cognitivo já ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Distinguir o evento de aprendizagem descrito da relação em um quadro metacognitivo que a pessoa usa para explicá-lo. Registrar se a relação foi explicitada. Ocasião autoral de aprendizagem com resultado conhecido e explicação facultativa. Após o resultado relatado, antes de receber interpretação de outra fonte. Explicação relatada não estabelece mecanismo causal. Explicar condição de uma tarefa, declarar acerto, racionalizar uma escolha ou sugerir estratégia não implica um quadro articulado nem explicação verdadeira. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-previsoes-comparadas-em-quadro-metacognitivo",
+      "kind": "indicador",
+      "label": "Previsões comparadas com razão metacognitiva declarada",
+      "definition": "Registro de duas expectativas prospectivas ligadas pela mesma regra declarada sobre como a cognição pode variar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Antes de duas situações neutras, registrar as previsões e a relação usada pela pessoa para justificar diferença ou semelhança entre elas. Descrição autoral de duas ocasiões comparáveis, com condição e referente explícitos e sem usar um teste. Antes de iniciar as situações ou de conhecer seus resultados. Não usar acerto posterior nem certeza como substituto da justificativa. Não duplicar previsão isolada de compreensão antes da leitura, decisão condicional ou acurácia de resultado. Sem medir nível de teoria ou certeza. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-tentativa-de-aprender-procedimento-de-leitura",
+      "kind": "indicador",
+      "label": "Tentativa registrada de aprender um procedimento de leitura",
+      "definition": "Registro de tentativa dirigida a adquirir um modo novo de interpretar material escrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Descrever em uma vinheta de instrução se houve tentativa de interpretar um arranjo escrito com procedimento que ainda estava sendo aprendido. Caso autoral e neutro, com procedimento e oportunidade descritos separadamente. Durante a etapa instrutiva descrita, antes de um eventual resultado. Não registra nível de leitura nem capacidade cognitiva. Leitura habitual, compreensão já adquirida ou aferição de desempenho em único momento não são aquisição de procedimento. Sem teste ou exposição real. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-tentativa-de-aprender-procedimento-de-escrita",
+      "kind": "indicador",
+      "label": "Tentativa registrada de aprender um procedimento de escrita",
+      "definition": "Registro de tentativa dirigida à aquisição de um modo de produzir um registro escrito.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em situação autoral, indicar ocorrência de tentativa de produzir uma inscrição nova e se existe orientação disponível, em campos separados. Ocasião neutra de instrução descrita, sem texto ou amostra de escrita pessoal. Na etapa inicial de tentativa de produzir a inscrição. Um registro escrito já dominado não mostra aquisição. Produzir texto conhecido, digitar mais rápido e memória ortográfica não são a mesma aquisição. Sem material de participantes. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-tentativa-de-aprender-procedimento-de-calculo",
+      "kind": "indicador",
+      "label": "Tentativa registrada de aprender um procedimento de cálculo",
+      "definition": "Registro de tentativa dirigida a aprender uma operação aritmética com procedimento novo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em vinheta de estudo, registrar se a pessoa fictícia experimenta o procedimento novo e em que etapa, separando tentativa de acerto. Situação educacional fictícia com a oportunidade de usar o procedimento explicitada. Entre a instrução descrita e uma eventual resposta, em uma ocorrência. Não pontuar nem inferir capacidade aritmética. Acertar cálculo conhecido, capacidade matemática alegada e tempo da interface não equivalem a aprender a calcular. Sem pontuar. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-execucao-situada-de-duas-tarefas",
+      "kind": "indicador",
+      "label": "Execução relatada de duas tarefas na mesma ocasião",
+      "definition": "Registro de duas tarefas executadas com sua relação de ordem ou simultaneidade em ocasião delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em um exemplo autoral, separar tarefas iniciadas, ordem declarada e passos concorrentes ou dependentes, admitindo uma tarefa não iniciada. Vinheta de afazeres com objetivo e condições definidos, sem coletar desempenho real. Durante a janela do episódio descrito, antes da síntese de seu resultado. Planejamento em abstrato não demonstra execução. Lista de metas e planejamento em abstrato não demonstram execução múltipla; alternância simples em teste cognitivo tem outra unidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-etapa-propria-de-troca-em-conversa",
+      "kind": "indicador",
+      "label": "Etapa própria relatada em uma conversa",
+      "definition": "Registro categórico de participação em início, manutenção ou encerramento de uma troca comunicativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em uma troca neutra já descrita, indicar etapa em que a pessoa diz ter iniciado, sustentado ou encerrado a conversa, sem gravar o conteúdo. Episódio voluntário e genérico, sem áudio, citações ou identificação de outra pessoa. Na janela da conversa referida, preservando a sequência do episódio. Uma pessoa pode falar sem conduzir uma troca. Houve ocasião para falar, falar sozinho e notar um interlocutor não estabelecem condução da conversa. Sem áudio, citações ou identificação de terceiros. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-levantar-ou-transportar-objeto-em-vinheta",
+      "kind": "indicador",
+      "label": "Ação descrita de levantar ou transportar um objeto",
+      "definition": "Registro da ocorrência de levantar ou levar um objeto de um ponto a outro, com início e fim distinguíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Na descrição de uma cena autoral, registrar se houve elevação ou transporte, pontos genéricos e possível ajuda, sem solicitar demonstração física. Vinheta ficcional sem risco físico e sem aferição de esforço ou peso. Do primeiro contato descrito ao término da ação, com interrupção separada. Uma condição de acesso ou força percebida não comprova movimento. Disponibilidade de equipamento, força percebida e gesto sem movimento de objeto não equivalem. Não solicitar demonstração física. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-pega-fina-e-reposicionamento-em-vinheta",
+      "kind": "indicador",
+      "label": "Ação descrita de pegar e reposicionar objeto pequeno",
+      "definition": "Registro de pega e movimento de um objeto pequeno por mãos e dedos durante uma atividade descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em situação autoral, indicar se há pega direta seguida de reposicionamento e em que passo, separando ferramenta e participação. Vinheta de manipulação sem solicitar que a pessoa realize a ação. Na etapa delimitada do afazer descrito, antes do resultado final. Não inferir destreza nem grau de dificuldade funcional. Destreza percebida PROMIS, disponibilidade de ferramenta e resultado final do afazer não mostram ocorrência da manipulação. Sem solicitação motora. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-tentativa-e-obtencao-de-bem-cotidiano",
+      "kind": "indicador",
+      "label": "Etapas descritas para obter bem ou serviço cotidiano",
+      "definition": "Registro de uma tentativa e de eventual obtenção de um bem ou serviço em ocasião de uso cotidiano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em uma vinheta de retirada gratuita, separar solicitação, acesso ao ponto de entrega e obtenção. Registrar a ação, sem simular pagamento. Situação autoral genérica, sem operação administrativa ou compra real. Da primeira tentativa ao encerramento do episódio descrito. Disponibilidade de um recurso e obtenção do bem são referentes distintos. Sistema acessível, interesse e transação financeira não bastam. Excluir se o caso virar variante administrativa já documentada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-participacao-em-aprendizagem-informal-delimitada",
+      "kind": "indicador",
+      "label": "Participação descrita em aprendizagem fora de programa formal",
+      "definition": "Registro de participação em ocasião de aprendizagem deliberada fora de matrícula ou currículo formal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Classificar se, numa vinheta de aprendizagem, houve participação na atividade e se a ocasião era independente de programa formal. Ocasião educacional fictícia com tipo de atividade, programa e participação em campos próprios. Na janela da ocasião descrita, sem inferir efeito posterior. A disponibilidade da ocasião não comprova participação. Acesso a formação, busca de informação sem ação e sucesso em leitura não equivalem. Não duplicar d140/d145/d150 na mesma unidade. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-manutencao-de-arranjo-depois-do-uso",
+      "kind": "indicador",
+      "label": "Manutenção de um arranjo após uso delimitado",
+      "definition": "Registro da manutenção ou recomposição de um arranjo já existente depois de seu uso, em duas ocasiões comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Descrever arranjo inicial comum em situação autoral e registrar o que acontece ao final de cada uso, separando manter, recompor e reorganizar. Duas ocasiões fictícias de uso com o mesmo arranjo inicial e finalidade preservada. Ao fim de cada uso descrito, após registrar o ponto de partida. A manutenção de arranjo difere da organização inicial e não mede disposição geral. Arranjar materiais pela primeira vez e preferir ordem não são manutenção. Excluir equivalência com HEXACO organização ou classificação funcional idêntica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
+      "kind": "indicador",
+      "label": "Passos observados para o mesmo objetivo concluído",
+      "definition": "Diferença descritiva no número de passos demandados em dois percursos para o mesmo objetivo sob restrições comuns.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ],
+      "operationalization": "Em situação autoral, contar passos de dois percursos antes definidos, apenas se ambos preservam objetivo, qualidade e requisitos. Anotar recursos separadamente. Simulação fictícia com dois percursos funcionais e critérios de conclusão equivalentes. Após registrar o término de cada percurso em uma mesma janela. Passos não constituem escore de eficiência pessoal. Tempo bruto, resultado de qualidade diferente e retirar requisito não equivalem ao contraste. Não inferir traço, escore ou superioridade geral. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-condicao-de-acesso-a-sistema-habitacional",
+      "kind": "indicador",
+      "label": "Condição descrita de acesso a um sistema habitacional",
+      "definition": "Registro de uma condição institucional explícita de acesso a suporte habitacional, separada da ocupação de moradia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em vinheta inventada, indicar se o programa de habitação descrito possui via de ingresso disponível à situação fictícia e guardar a condição textual como categoria. Situação ficcional de política habitacional, sem moradia ou cadastro de pessoa real. No momento descrito da possibilidade de ingresso, antes de inscrição ou uso. Condição de acesso não confirma recebimento de atendimento. Acessibilidade física de prédio e moradia ocupada não demonstram acesso institucional. Excluir se for repetição de ajuda geral e575. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs97-condicao-de-acesso-a-orientacao-juridica",
+      "kind": "indicador",
+      "label": "Condição descrita de acesso a um serviço jurídico",
+      "definition": "Registro de condição institucional enunciada para acessar uma via de orientação jurídica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Em vinheta inventada, registrar se a situação tem uma via institucional de orientação e classificar a condição descrita, sem avaliar direito ou caso real. Situação ficcional com canal jurídico delimitado e sem informações do participante. No recorte anterior a eventual contato com o serviço. Sem aconselhamento, garantia de acesso ou enquadramento jurídico individual. Exercer direito, receber ajuda informal e disponibilidade de informação aberta não equivalem. Sem dados, aconselhamento ou tarefa administrativa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs97-centralidade-declarada-de-elemento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-centralidade-de-elemento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-acao-relatada-que-expressa-elemento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-realizacao-de-elemento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-contentamento-declarado-com-elemento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-satisfacao-com-elemento-identitario",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-ligacao-de-experiencias-em-quadro-metacognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-funcao-integrativa-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-explicacao-do-episodio-em-quadro-metacognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-funcao-explicativa-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-previsoes-comparadas-em-quadro-metacognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-funcao-prospectiva-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-tentativa-de-aprender-procedimento-de-leitura",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d140",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-tentativa-de-aprender-procedimento-de-escrita",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d145",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-tentativa-de-aprender-procedimento-de-calculo",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d150",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-execucao-situada-de-duas-tarefas",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d220",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-etapa-propria-de-troca-em-conversa",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d350",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-levantar-ou-transportar-objeto-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d430",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-pega-fina-e-reposicionamento-em-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d440",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-tentativa-e-obtencao-de-bem-cotidiano",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d620",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-participacao-em-aprendizagem-informal-delimitada",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d810",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-manutencao-de-arranjo-depois-do-uso",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-ordem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-passos-para-objetivo-concluido-sob-regra-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "ab5c-iii-eficiencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-condicao-de-acesso-a-sistema-habitacional",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e525",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs97-condicao-de-acesso-a-orientacao-juridica",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e550",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    }
+  ],
+  "sources": []
+}

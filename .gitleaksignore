@@ -1,0 +1,3 @@
+# False positives on synthetic non-secret test sentinels in HICG Block 1 commit
+ee973653e99e8d7a447db85dc61d2cae5eb783f9:server/src/http/tests.rs:generic-api-key:7379
+ee973653e99e8d7a447db85dc61d2cae5eb783f9:server/src/http/tests.rs:generic-api-key:7380

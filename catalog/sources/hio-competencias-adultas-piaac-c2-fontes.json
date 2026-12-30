@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ocde-piaac-c2-2021-leitura",
+    "citation": "OCDE (2021). The Assessment Frameworks for Cycle 2 of PIAAC. Letramento, capítulo 2. DOI 10.1787/4bc2342d-en. Descrição em português da curadoria HIRS. SHA-256 5a5d5c9307f9b1b77e1e587474b0b61c6f8e4d4c8a6a993fa1e7479f08d9e0c6.",
+    "locator": "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-5.html#section-d1e5474",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "ocde-piaac-c2-2021-numeracia",
+    "citation": "OCDE (2021). The Assessment Frameworks for Cycle 2 of PIAAC. Numeracia, capítulo 3. DOI 10.1787/4bc2342d-en. Descrição em português da curadoria HIRS. SHA-256 023fe8b646cde5399f2150189f53d50332d38f330f0cd4a25018a3f437c8989b.",
+    "locator": "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-6.html#section-d1e11731",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "ocde-piaac-c2-2021-problema",
+    "citation": "OCDE (2021). The Assessment Frameworks for Cycle 2 of PIAAC. Resolução adaptativa de problemas, capítulo 4. DOI 10.1787/4bc2342d-en. Descrição em português da curadoria HIRS. SHA-256 851a0285923d56548516bdbf6ab4ba16d44ec6a0d04593a2c4b697a0f1e291a5.",
+    "locator": "https://www.oecd.org/en/publications/the-assessment-frameworks-for-cycle-2-of-the-programme-for-the-international-assessment-of-adult-competencies_4bc2342d-en/full-report/component-7.html#chapter-d1e20777",
+    "accessed_on": "2026-12-13"
+  }
+]

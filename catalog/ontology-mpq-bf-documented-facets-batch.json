@@ -1,0 +1,479 @@
+{
+  "base_release": "0.147.0",
+  "release": "0.148.0",
+  "nodes": [
+    {
+      "id": "mpq-bf-recorte-documentado",
+      "kind": "subdominio",
+      "label": "Facetas documentadas da forma breve do MPQ",
+      "definition": "Agrupamento editorial de sete facetas da forma breve identificadas nos métodos do Estudo 1 de White et al. A organização do Atlas não representa um fator do instrumento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-sp",
+      "kind": "faceta",
+      "label": "Potência social no MPQ-BF",
+      "definition": "Disposição relacionada a iniciar ou orientar a ação em situações sociais. No estudo foi empregada como medida de agência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-sr",
+      "kind": "faceta",
+      "label": "Reatividade ao estresse no MPQ-BF",
+      "definition": "Disposição relacionada à reação diante de incerteza, avaliação desfavorável ou retorno negativo. Preserva o recorte usado no estudo da forma breve.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-con",
+      "kind": "faceta",
+      "label": "Controle planejado da conduta no MPQ-BF",
+      "definition": "Disposição relacionada a organizar a ação previamente, em contraste com conduzi-la de modo espontâneo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-sc",
+      "kind": "faceta",
+      "label": "Proximidade social no MPQ-BF",
+      "definition": "Disposição relacionada à afiliação e ao envolvimento com outras pessoas. O estudo separa esse referente da iniciativa social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-ha",
+      "kind": "faceta",
+      "label": "Evitação de situações temidas no MPQ-BF",
+      "definition": "Disposição relacionada ao receio e à reserva diante de possíveis consequências temidas. O estudo distingue o referente da reatividade ao estresse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-abs",
+      "kind": "faceta",
+      "label": "Absorção experiencial no MPQ-BF",
+      "definition": "Disposição relacionada ao envolvimento intenso com a experiência emocional ou mental em curso. O estudo distingue esse referente de flexibilidade comportamental.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "mpq-bf-ag",
+      "kind": "faceta",
+      "label": "Agressão interpessoal no MPQ-BF",
+      "definition": "Disposição proposta relacionada a hostilidade e intenção de causar dano. A interpretação requer distinguir ações, declarações e atribuições.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "id": "hirs148-proposta-de-coordenacao-em-acordo",
+      "kind": "indicador",
+      "label": "Proposta de coordenação em um acordo",
+      "definition": "Registrar numa decisão compartilhada se a pessoa sugeriu uma divisão de passos, convidou alguém a decidir ou seguiu uma coordenação já disponível. Registrar separadamente se a proposta foi adotada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Registrar numa decisão compartilhada se a pessoa sugeriu uma divisão de passos, convidou alguém a decidir ou seguiu uma coordenação já disponível. Registrar separadamente se a proposta foi adotada."
+    },
+    {
+      "id": "hirs148-relato-de-reacao-a-avaliacao-incerta",
+      "kind": "indicador",
+      "label": "Reação relatada antes de retorno avaliativo",
+      "definition": "Registrar a informação avaliativa que ainda não havia chegado, a reação atribuída a essa espera e a mudança relatada após o retorno, se houve.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Registrar a informação avaliativa que ainda não havia chegado, a reação atribuída a essa espera e a mudança relatada após o retorno, se houve."
+    },
+    {
+      "id": "hirs148-ordem-anotada-e-ordem-usada",
+      "kind": "indicador",
+      "label": "Ordem anotada e ordem de execução",
+      "definition": "Registrar os passos da ordem escrita antes de organizar uma atividade e compará-los com a ordem seguida, indicando etapas acrescentadas, omitidas ou reorganizadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Registrar os passos da ordem escrita antes de organizar uma atividade e compará-los com a ordem seguida, indicando etapas acrescentadas, omitidas ou reorganizadas."
+    },
+    {
+      "id": "hirs148-manter-contato-depois-de-tarefa",
+      "kind": "indicador",
+      "label": "Continuidade de contato após tarefa compartilhada",
+      "definition": "Descrever se o contato prosseguiu após a tarefa em comum e se continuar a troca foi escolha, convite aceito ou exigência externa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Descrever se o contato prosseguiu após a tarefa em comum e se continuar a troca foi escolha, convite aceito ou exigência externa."
+    },
+    {
+      "id": "hirs148-caminho-evitado-por-consequencia-prevista",
+      "kind": "indicador",
+      "label": "Opção evitada e consequência prevista",
+      "definition": "Em cenário fictício de deslocamento, registrar se uma opção foi evitada, qual consequência temida motivou a escolha e que informação poderia mudá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Em cenário fictício de deslocamento, registrar se uma opção foi evitada, qual consequência temida motivou a escolha e que informação poderia mudá-la."
+    },
+    {
+      "id": "hirs148-imersao-relatada-com-elemento-concreto",
+      "kind": "indicador",
+      "label": "Imersão relatada e elemento da experiência",
+      "definition": "Registrar o elemento de um trecho de leitura, peça musical ou tarefa criativa que manteve o envolvimento, uma interrupção percebida e eventual retorno à atividade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Registrar o elemento de um trecho de leitura, peça musical ou tarefa criativa que manteve o envolvimento, uma interrupção percebida e eventual retorno à atividade."
+    },
+    {
+      "id": "hirs148-hostilidade-declarada-ou-atribuida-em-cena",
+      "kind": "indicador",
+      "label": "Manifestação hostil e atribuição em cena fictícia",
+      "definition": "Identificar o ato ou fala mostrado numa cena fictícia, separar a intenção enunciada pelo personagem da intenção atribuída por quem observa e registrar informação insuficiente quando houver ambiguidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ],
+      "operationalization": "Identificar o ato ou fala mostrado numa cena fictícia, separar a intenção enunciada pelo personagem da intenção atribuída por quem observa e registrar informação insuficiente quando houver ambiguidade."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sp",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sp",
+        "version": 1
+      },
+      "to": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sr",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sr",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-r-ha2",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-con",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sc",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sc",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-vinculo-afiliativo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-ha",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-ha",
+        "version": 1
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "tci-cloninger-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-abs",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-ag",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-proposta-de-coordenacao-em-acordo",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-sp",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-relato-de-reacao-a-avaliacao-incerta",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-sr",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-ordem-anotada-e-ordem-usada",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-con",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-manter-contato-depois-de-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-sc",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-caminho-evitado-por-consequencia-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-ha",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-imersao-relatada-com-elemento-concreto",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-abs",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-hostilidade-declarada-ou-atribuida-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-ag",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "white-et-al-mpq-bf-2023",
+      "citation": "White et al. (2023). Anger, agency, risk and action: a neurobehavioral model with proof-of-concept in healthy young adults. Frontiers in Psychology 14:1060877. DOI 10.3389/fpsyg.2023.1060877. Métodos do Estudo 1 e Tabela 3, MPQ Brief Form. Estudo original com 39 participantes saudáveis na análise dos traços. Texto público do editor, SHA-256 58d9bba5a7f897a41d6fd2bfd7590d570cd276200fdc2c038e80be92504ac42a. Definições e registros do HIRS em redação própria.",
+      "locator": "https://doi.org/10.3389/fpsyg.2023.1060877",
+      "accessed_on": "2026-12-13"
+    },
+    {
+      "id": "patrick-curtin-tellegen-mpq-bf-2002",
+      "citation": "Patrick, Curtin e Tellegen (2002). Development and validation of a brief form of the Multidimensional Personality Questionnaire. Psychological Assessment 14(2), 150–163. DOI 10.1037/1040-3590.14.2.150. Identificação bibliográfica da edição confirmada por Crossref e pela referência de White et al. (2023).",
+      "locator": "https://doi.org/10.1037/1040-3590.14.2.150",
+      "accessed_on": "2026-12-13"
+    }
+  ]
+}

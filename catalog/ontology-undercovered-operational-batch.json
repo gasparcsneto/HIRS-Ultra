@@ -1,0 +1,198 @@
+{
+  "base_release": "0.30.0",
+  "release": "0.31.0",
+  "nodes": [
+    {
+      "id": "hirs37-relacao-gramatical-enunciado",
+      "kind": "indicador",
+      "label": "Relação gramatical indicada em enunciado autoral",
+      "definition": "Relação de concordância ou dependência que a pessoa aponta em um enunciado novo de escopo definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Anotar a variedade linguística declarada, o enunciado autoral, a relação indicada e a justificativa, quando disponível. Marcar ausência de resposta e manter convenção linguística e resposta da pessoa em campos separados. A ocasião não demonstra competência geral."
+    },
+    {
+      "id": "hirs37-parafrase-mensagem-oral",
+      "kind": "indicador",
+      "label": "Informação parafraseada após uma mensagem oral",
+      "definition": "Informação de uma mensagem apresentada oralmente que a pessoa reexprime em suas próprias palavras.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Registrar informação-alvo sem identificação, presença, ausência ou mudança de sentido na paráfrase, e se houve repetição ou problema de apresentação. Preservar a modalidade oral e evitar guardar áudio ou voz de terceiros. Uma mensagem não estima compreensão geral."
+    },
+    {
+      "id": "hirs37-reformulacao-para-destinatario",
+      "kind": "indicador",
+      "label": "Mudança realizada ao reformular mensagem para um destinatário",
+      "definition": "Mudança que a pessoa aponta entre duas formulações próprias dirigidas a situações comunicativas diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Guardar trechos autorais desidentificados ou descrição da mudança e a condição geral de cada destinatário. Indicar o que foi acrescentado, retirado ou mantido. Marcar falta de versão de comparação e separar intenção de reformular de mudança realizada. Não supor compreensão alheia."
+    },
+    {
+      "id": "hirs37-associacao-espontanea-relatada",
+      "kind": "indicador",
+      "label": "Associação espontânea relatada em uma ocasião",
+      "definition": "Associação que a pessoa recorda ter surgido sem solicitação direta durante uma ocorrência cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Anotar o contexto geral e se a associação surgiu espontaneamente, seguiu uma solicitação ou teve origem incerta. O conteúdo pode ser omitido. Sem lembrança suficiente, registrar informação ausente. Não inferir frequência habitual ou traço."
+    },
+    {
+      "id": "hirs37-desconforto-sensorial-episodio",
+      "kind": "indicador",
+      "label": "Desconforto sensorial relatado em uma situação cotidiana",
+      "definition": "Desconforto associado pela pessoa a uma propriedade sensorial que ela percebeu em uma ocasião já ocorrida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Registrar característica geral do estímulo, duração aproximada percebida e desconforto relatado separadamente. Preservar diferença entre estímulo percebido sem desconforto, fator incerto e informação ausente. Não provocar exposição nem atribuir causa única."
+    },
+    {
+      "id": "hirs37-prazer-estimulacao-intensa-episodio",
+      "kind": "indicador",
+      "label": "Prazer relatado durante experiência percebida como intensa",
+      "definition": "Prazer que a pessoa diz ter sentido em uma experiência já ocorrida e que ela própria descreve como intensa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Anotar ocasião, intensidade percebida e prazer ocorrido em campos distintos. Separar busca antecipada da experiência de prazer sentido durante ela e permitir resposta ausente. Não orientar intensificação de estímulos nem generalizar preferência a partir de um episódio."
+    },
+    {
+      "id": "hirs37-prazer-troca-social-episodio",
+      "kind": "indicador",
+      "label": "Prazer relatado durante uma troca social",
+      "definition": "Prazer que a pessoa atribui a uma interação em que ela efetivamente participou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ],
+      "operationalization": "Anotar ocasião e tipo geral de troca, sem identificação de participantes. Separar oportunidade, participação e prazer relatado. Distinguir ocasião sem troca, troca sem prazer e resposta não informada. O registro não estima sociabilidade estável."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs37-relacao-gramatical-enunciado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gc-my",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs37-parafrase-mensagem-oral",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gc-ls",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs37-reformulacao-para-destinatario",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gc-cm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs37-associacao-espontanea-relatada",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-associativa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs37-desconforto-sensorial-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-desconforto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs37-prazer-estimulacao-intensa-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-prazer-intenso",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs37-prazer-troca-social-episodio",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-sociabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    }
+  ],
+  "sources": []
+}

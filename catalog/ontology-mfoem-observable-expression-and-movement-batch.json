@@ -1,0 +1,225 @@
+{
+  "base_release": "0.160.0",
+  "release": "0.161.0",
+  "nodes": [
+    {
+      "id": "hirs161-sorriso-visivel-e-fronteiras-do-trecho",
+      "kind": "indicador",
+      "label": "Sorriso visível e limites do trecho observado",
+      "definition": "Marcação de aparecimento e desaparecimento visíveis de um sorriso em um trecho definido, com indicação de visibilidade do rosto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em um meio de observação declarado, anotar presença, início ou fim aproximado do sorriso e se o rosto ficou encoberto em algum momento."
+    },
+    {
+      "id": "hirs161-sobrancelhas-e-retorno-a-posicao",
+      "kind": "indicador",
+      "label": "Elevação das sobrancelhas e retorno percebido",
+      "definition": "Registro da elevação visível das sobrancelhas em relação à posição anterior observável, com distinção entre elevação e retorno.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar posição anterior, movimento percebido e retorno quando visíveis. Identificar lados ou trecho com visibilidade insuficiente."
+    },
+    {
+      "id": "hirs161-franzimento-e-visibilidade-da-testa",
+      "kind": "indicador",
+      "label": "Franzimento da testa observado em trecho delimitado",
+      "definition": "Registro de franzimento visível da testa ou região entre as sobrancelhas, delimitado em um trecho de face visível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Anotar se apareceu um movimento de franzir, em que ponto aproximado e quais condições impediram observá-lo ou distingui-lo de outro movimento."
+    },
+    {
+      "id": "hirs161-transicao-abrupta-em-movimento",
+      "kind": "indicador",
+      "label": "Transição abrupta observada no início ou mudança de um movimento",
+      "definition": "Registro de uma mudança que o observador descreve como abrupta entre dois momentos de um movimento, com identificação da referência temporal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Identificar posição ou trajeto antes e depois e anotar se a mudança foi observável no mesmo enquadramento ou se houve corte ou alteração de ponto de vista."
+    },
+    {
+      "id": "hirs161-aproximacao-referida-com-referencia-explicita",
+      "kind": "indicador",
+      "label": "Aproximação corporal com referência declarada",
+      "definition": "Registro de deslocamento ou inclinação que reduziu a distância a uma referência que representa uma pessoa na situação observada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Declarar a referência e seu tipo. Registrar a posição relativa antes e depois e separar deslocamento próprio, deslocamento da referência e caso indeterminado."
+    },
+    {
+      "id": "hirs161-sem-movimento-visivel-no-trecho",
+      "kind": "indicador",
+      "label": "Ausência de movimento visível no segmento enquadrado",
+      "definition": "Marcação de um trecho em que não foi percebido movimento nas partes visíveis, com indicação dos limites de enquadramento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Indicar partes observáveis e intervalo. Registrar ausência de movimento discernível, movimento ou visibilidade insuficiente."
+    },
+    {
+      "id": "hirs161-oscilacao-vocal-e-pausa-distintas",
+      "kind": "indicador",
+      "label": "Oscilação vocal percebida e pausa em campos separados",
+      "definition": "Registro de oscilação ou hesitação percebida durante a fala, com indicação separada de pausa e qualidade da escuta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em áudio próprio já disponível, registrar o ponto aproximado, se houve oscilação durante a emissão, e se houve pausa ou captação insuficiente."
+    },
+    {
+      "id": "hirs161-trecho-audivel-sem-enunciado",
+      "kind": "indicador",
+      "label": "Trecho audível sem enunciado falado",
+      "definition": "Registro de intervalo identificado em que não foi ouvido enunciado, distinguindo silêncio observado e falha de captação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Anotar duração, se o áudio estava disponível e audível, e presença, ausência ou dúvida sobre emissão de fala durante o intervalo."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs161-sorriso-visivel-e-fronteiras-do-trecho",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000126",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-sobrancelhas-e-retorno-a-posicao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000129",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-franzimento-e-visibilidade-da-testa",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000130",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-transicao-abrupta-em-movimento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000135",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-aproximacao-referida-com-referencia-explicita",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000136",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-sem-movimento-visivel-no-trecho",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000138",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-oscilacao-vocal-e-pausa-distintas",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000155",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs161-trecho-audivel-sem-enunciado",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000157",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    }
+  ],
+  "sources": []
+}

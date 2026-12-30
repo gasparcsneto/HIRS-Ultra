@@ -1,0 +1,243 @@
+{
+  "base_release": "0.73.0",
+  "release": "0.74.0",
+  "nodes": [
+    {
+      "id": "rdoc-operacoes-de-controle-da-meta",
+      "kind": "subdominio",
+      "label": "Operações sobre a meta no controle cognitivo",
+      "definition": "Recorte do subconstruto do RDoC que reúne seleção, atualização, representação e manutenção de metas na regulação da ação dirigida a um objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-selecao-de-meta-em-curso",
+      "kind": "faceta",
+      "label": "Seleção da meta que orienta a ação",
+      "definition": "Operação de escolher entre objetivos possíveis aquele que orientará a ação em uma situação, quando mais de uma meta está disponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-atualizacao-da-meta-em-curso",
+      "kind": "faceta",
+      "label": "Atualização da meta que orienta a ação",
+      "definition": "Operação de alterar a meta em uso de acordo com nova informação ou mudança nas exigências da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-representacao-da-meta-em-curso",
+      "kind": "faceta",
+      "label": "Representação mental da meta vigente",
+      "definition": "Especificação mental do objetivo que serve de referência à ação, com distinção entre o que se procura alcançar e o ato usado para fazê-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-manutencao-da-meta-em-curso",
+      "kind": "faceta",
+      "label": "Manutenção da meta durante a ação",
+      "definition": "Conservação da meta selecionada como referência enquanto a ação se desenrola, inclusive quando a informação do contexto muda sem exigir troca de objetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "cif-recortes-orientacao-b114",
+      "kind": "subdominio",
+      "label": "Referências de orientação funcional na CIF",
+      "definition": "Recorte curatorial das três referências enumeradas para o código b114 na lista curta da CIF: tempo, lugar e pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "id": "cif-orientacao-referencia-temporal",
+      "kind": "faceta",
+      "label": "Orientação funcional no tempo",
+      "definition": "Situar a ocasião em referências temporais pertinentes ao contexto, como a época ou a data em que a atividade ocorre.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "id": "cif-orientacao-referencia-de-lugar",
+      "kind": "faceta",
+      "label": "Orientação funcional quanto ao lugar",
+      "definition": "Reconhecer em que lugar a situação ocorre e situar-se em relação a esse local.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "id": "cif-orientacao-referencia-de-pessoas",
+      "kind": "faceta",
+      "label": "Orientação funcional quanto às pessoas",
+      "definition": "Situar-se quanto às pessoas presentes ou referidas na situação, em relação à própria pessoa e a interlocutores pertinentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-operacoes-de-controle-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-controle-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-selecao-de-meta-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-de-controle-da-meta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atualizacao-da-meta-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-de-controle-da-meta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-representacao-da-meta-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-de-controle-da-meta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-manutencao-da-meta-em-curso",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-operacoes-de-controle-da-meta",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-recortes-orientacao-b114",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-b114",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-orientacao-referencia-temporal",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-recortes-orientacao-b114",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-orientacao-referencia-de-lugar",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-recortes-orientacao-b114",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "cif-orientacao-referencia-de-pessoas",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-recortes-orientacao-b114",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "oms-cif-checklist-2003"
+      ]
+    }
+  ],
+  "sources": []
+}

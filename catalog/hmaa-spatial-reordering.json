@@ -1,0 +1,124 @@
+{
+  "version": "1.0.0",
+  "indicator": "chs-manipulacao-ordem",
+  "indicator_revision": 1,
+  "grid_size": 3,
+  "step_ms": 650,
+  "startup_ms": 450,
+  "rule_delay_ms": 500,
+  "answer_limit_ms": 10000,
+  "labels": {
+    "direta": "Na ordem em que apareceram",
+    "inversa": "Da última para a primeira"
+  },
+  "trials": [
+    {
+      "condition": "direta",
+      "pair": 1,
+      "positions": [
+        0,
+        5,
+        4
+      ]
+    },
+    {
+      "condition": "inversa",
+      "pair": 4,
+      "positions": [
+        8,
+        2,
+        6
+      ]
+    },
+    {
+      "condition": "inversa",
+      "pair": 5,
+      "positions": [
+        5,
+        3,
+        8
+      ]
+    },
+    {
+      "condition": "direta",
+      "pair": 2,
+      "positions": [
+        6,
+        1,
+        7
+      ]
+    },
+    {
+      "condition": "direta",
+      "pair": 3,
+      "positions": [
+        3,
+        6,
+        5
+      ]
+    },
+    {
+      "condition": "inversa",
+      "pair": 6,
+      "positions": [
+        1,
+        6,
+        4
+      ]
+    },
+    {
+      "condition": "inversa",
+      "pair": 2,
+      "positions": [
+        3,
+        5,
+        0
+      ]
+    },
+    {
+      "condition": "direta",
+      "pair": 4,
+      "positions": [
+        8,
+        0,
+        2
+      ]
+    },
+    {
+      "condition": "direta",
+      "pair": 5,
+      "positions": [
+        2,
+        7,
+        1
+      ]
+    },
+    {
+      "condition": "inversa",
+      "pair": 1,
+      "positions": [
+        4,
+        7,
+        2
+      ]
+    },
+    {
+      "condition": "inversa",
+      "pair": 3,
+      "positions": [
+        7,
+        0,
+        1
+      ]
+    },
+    {
+      "condition": "direta",
+      "pair": 6,
+      "positions": [
+        4,
+        8,
+        3
+      ]
+    }
+  ]
+}

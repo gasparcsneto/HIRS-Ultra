@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "release": "0.1.0",
+  "max_tick": 359,
+  "source": "catalog/identity-graph-demo.json",
+  "edges": [
+    {
+      "id": "rotina-e-bem-estar",
+      "revision": 1,
+      "from": {"id": "macro-39", "version": 1},
+      "to": {"id": "bem-estar-mental", "version": 1},
+      "predicate": "coanotado",
+      "valid_from": 20,
+      "valid_until": null,
+      "recorded_at": 40
+    },
+    {
+      "id": "rotina-e-bem-estar",
+      "revision": 2,
+      "from": {"id": "macro-39", "version": 1},
+      "to": {"id": "bem-estar-mental", "version": 1},
+      "predicate": "coanotado",
+      "valid_from": 20,
+      "valid_until": 120,
+      "recorded_at": 160
+    },
+    {
+      "id": "sono-e-bem-estar",
+      "revision": 1,
+      "from": {"id": "macro-41", "version": 1},
+      "to": {"id": "bem-estar-mental", "version": 1},
+      "predicate": "coanotado",
+      "valid_from": 140,
+      "valid_until": 260,
+      "recorded_at": 170
+    }
+  ]
+}

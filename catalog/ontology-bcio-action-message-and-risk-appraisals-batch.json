@@ -1,0 +1,1206 @@
+{
+  "base_release": "0.152.0",
+  "release": "0.153.0",
+  "nodes": [
+    {
+      "id": "bcio-julgamentos-para-agir",
+      "kind": "subdominio",
+      "label": "Condições percebidas para agir e planejar",
+      "definition": "Agrupamento editorial de julgamentos sobre restrições, controle, alternativas e tempo disponível antes da ação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-risco-antecipado",
+      "kind": "subdominio",
+      "label": "Gravidade e suscetibilidade em consequências antecipadas",
+      "definition": "Agrupamento editorial de crenças sobre impacto e vulnerabilidade diante de uma consequência possível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-crencas-sobre-mensagens",
+      "kind": "subdominio",
+      "label": "Origem, relevância e conteúdo de mensagens",
+      "definition": "Agrupamento editorial de crenças sobre aspectos distintos de uma comunicação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-normas-e-apoio-percebidos",
+      "kind": "subdominio",
+      "label": "Normas, responsabilidades e apoio atribuídos",
+      "definition": "Agrupamento editorial de crenças sobre expectativas, apoio e funções em situações interpessoais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006017",
+      "kind": "faceta",
+      "label": "Barreira antecipada para realizar ação",
+      "definition": "Crença de que uma condição poderia impedir ou dificultar uma ação específica, antes de observar o que ocorre.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006018",
+      "kind": "faceta",
+      "label": "Conformidade percebida com condutas de referência",
+      "definition": "Crença sobre a semelhança entre uma conduta própria e o que a pessoa entende que outras pessoas de referência costumam fazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006022",
+      "kind": "faceta",
+      "label": "Controle percebido sobre o próprio futuro",
+      "definition": "Crença sobre a possibilidade de orientar acontecimentos futuros. O horizonte e as condições percebidas delimitam o julgamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006026",
+      "kind": "faceta",
+      "label": "Probabilidade atribuída a consequência de ocorrência",
+      "definition": "Crença acerca da chance de um efeito futuro em determinada ocorrência, independentemente de ser uma ação iniciada pela própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006028",
+      "kind": "faceta",
+      "label": "Relevância atribuída ao conteúdo de mensagem",
+      "definition": "Crença de que o conteúdo de uma comunicação é pertinente para a própria situação ou decisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006030",
+      "kind": "faceta",
+      "label": "Gravidade antecipada de um possível desfecho",
+      "definition": "Crença sobre o grau de dano ou consequência desfavorável caso o desfecho aconteça. O referente é a magnitude condicional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006031",
+      "kind": "faceta",
+      "label": "Suscetibilidade própria atribuída a uma ameaça",
+      "definition": "Crença sobre a exposição ou vulnerabilidade da própria pessoa a uma ameaça especificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006034",
+      "kind": "faceta",
+      "label": "Liberdade atribuída de escolher uma conduta",
+      "definition": "Crença sobre a possibilidade percebida de realizar, recusar ou escolher outra conduta dadas as restrições da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006042",
+      "kind": "faceta",
+      "label": "Expectativa normativa atribuída a outras pessoas",
+      "definition": "Crença de que pessoas de referência esperam que determinada conduta seja realizada ou evitada. A expectativa é atribuída por quem relata.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006111",
+      "kind": "faceta",
+      "label": "Simplificação de opções antes de decidir",
+      "definition": "Processo de reduzir quantidade, alcance ou complexidade das opções percebidas antes da escolha, por descarte ou simplificação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006141",
+      "kind": "construto",
+      "label": "Crenças sobre características de uma mensagem",
+      "definition": "Crenças acerca de propriedades de uma comunicação, incluindo relevância, origem ou confiabilidade atribuídas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006142",
+      "kind": "faceta",
+      "label": "Credibilidade atribuída à origem da mensagem",
+      "definition": "Crença sobre quem produziu ou transmitiu uma mensagem e a credibilidade que se atribui a essa pessoa ou instituição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006143",
+      "kind": "faceta",
+      "label": "Confiabilidade atribuída à informação da mensagem",
+      "definition": "Crença de que as informações fornecidas por uma mensagem são confiáveis. O referente é o conteúdo específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006146",
+      "kind": "faceta",
+      "label": "Expectativa de apoio disponível",
+      "definition": "Crença sobre se outras pessoas ofereceriam ajuda ou conforto numa condição especificada. A oferta efetiva requer observação própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006148",
+      "kind": "faceta",
+      "label": "Valência atribuída a consequências de uma conduta",
+      "definition": "Crença sobre quais consequências possíveis de uma ação seriam favoráveis ou desfavoráveis para a finalidade em questão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006301",
+      "kind": "faceta",
+      "label": "Suscetibilidade atribuída a outras pessoas",
+      "definition": "Crença sobre a exposição ou vulnerabilidade de outras pessoas a uma ameaça especificada. O referente não é a própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006303",
+      "kind": "faceta",
+      "label": "Responsabilidade atribuída de executar um passo",
+      "definition": "Crença de que determinada pessoa ou função tem responsabilidade por uma ação. O julgamento é separado de quem a executou.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-006305",
+      "kind": "construto",
+      "label": "Crença sobre suscetibilidade a ameaça",
+      "definition": "Crença acerca de quão vulnerável é o alvo da avaliação diante de uma ameaça descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050216",
+      "kind": "faceta",
+      "label": "Arrependimento antecipado condicional",
+      "definition": "Crença sobre o arrependimento que poderia ser sentido se determinado evento ocorrer ou se uma escolha for feita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcio-moa-050226",
+      "kind": "faceta",
+      "label": "Suficiência de tempo percebida para uma ação",
+      "definition": "Crença de dispor de tempo ou de uma janela conveniente para realizar uma conduta determinada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs153-barreira-prevista-e-oportunidade-depois",
+      "kind": "indicador",
+      "label": "Barreira prevista e oportunidade disponível depois",
+      "definition": "Registrar antes qual condição poderia dificultar uma ação e, quando houver retorno, se a condição estava presente sem atribuir causalidade automaticamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar antes qual condição poderia dificultar uma ação e, quando houver retorno, se a condição estava presente sem atribuir causalidade automaticamente."
+    },
+    {
+      "id": "hirs153-comparacao-com-conduta-do-grupo-referente",
+      "kind": "indicador",
+      "label": "Comparação de conduta própria e padrão percebido",
+      "definition": "Descrever a conduta própria e o que se acredita que o grupo de referência costuma fazer, incluindo a origem da informação sobre o grupo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever a conduta própria e o que se acredita que o grupo de referência costuma fazer, incluindo a origem da informação sobre o grupo."
+    },
+    {
+      "id": "hirs153-horizonte-fora-de-controle-e-acao-disponivel",
+      "kind": "indicador",
+      "label": "Horizonte declarado e ação considerada disponível",
+      "definition": "Registrar um acontecimento futuro, o aspecto que parece possível influenciar e o que a pessoa acredita estar fora de seu alcance naquela janela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar um acontecimento futuro, o aspecto que parece possível influenciar e o que a pessoa acredita estar fora de seu alcance naquela janela."
+    },
+    {
+      "id": "hirs153-chance-de-consequencia-condicional",
+      "kind": "indicador",
+      "label": "Chance atribuída a consequência sob condição",
+      "definition": "Em cena fictícia, registrar condição descrita, consequência esperada e ordem de plausibilidade entre duas consequências possíveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Em cena fictícia, registrar condição descrita, consequência esperada e ordem de plausibilidade entre duas consequências possíveis."
+    },
+    {
+      "id": "hirs153-elemento-pertinente-a-uma-escolha",
+      "kind": "indicador",
+      "label": "Elemento da mensagem pertinente para a escolha",
+      "definition": "Indicar a parte de um aviso que foi usada para tomar uma decisão descrita e que conteúdo ficou sem relação com a finalidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Indicar a parte de um aviso que foi usada para tomar uma decisão descrita e que conteúdo ficou sem relação com a finalidade."
+    },
+    {
+      "id": "hirs153-gravidade-prevista-sem-chance-equivalente",
+      "kind": "indicador",
+      "label": "Impacto atribuído caso ocorra o desfecho",
+      "definition": "Descrever o impacto previsto de uma consequência neutra se ela ocorrer, mantida em campo distinto da chance estimada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever o impacto previsto de uma consequência neutra se ela ocorrer, mantida em campo distinto da chance estimada."
+    },
+    {
+      "id": "hirs153-vulnerabilidade-propria-em-cena-com-restricao",
+      "kind": "indicador",
+      "label": "Vulnerabilidade própria percebida na cena",
+      "definition": "Anotar qual parte de uma circunstância fictícia poderia afetar o próprio papel e em que condições isso poderia mudar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Anotar qual parte de uma circunstância fictícia poderia afetar o próprio papel e em que condições isso poderia mudar."
+    },
+    {
+      "id": "hirs153-opcao-percebida-de-recusa-e-alternativa",
+      "kind": "indicador",
+      "label": "Recusa percebida e alternativa disponível",
+      "definition": "Registrar uma escolha de baixo risco e distinguir possibilidade atribuída de recusar, alternativa considerada e regra explícita da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar uma escolha de baixo risco e distinguir possibilidade atribuída de recusar, alternativa considerada e regra explícita da situação."
+    },
+    {
+      "id": "hirs153-expectativa-atribuida-e-base-documental",
+      "kind": "indicador",
+      "label": "Expectativa atribuída ao grupo e sua base",
+      "definition": "Registrar qual ação se acredita esperada pelo grupo, se houve declaração explícita e qual elemento foi somente interpretado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar qual ação se acredita esperada pelo grupo, se houve declaração explícita e qual elemento foi somente interpretado."
+    },
+    {
+      "id": "hirs153-descarte-antes-da-comparacao-de-opcoes",
+      "kind": "indicador",
+      "label": "Conjunto de opções antes e depois da simplificação",
+      "definition": "Guardar a lista inicial de opções fictícias, a regra usada para reduzir a lista e as opções que permaneceram antes da escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Guardar a lista inicial de opções fictícias, a regra usada para reduzir a lista e as opções que permaneceram antes da escolha."
+    },
+    {
+      "id": "hirs153-origem-da-mensagem-e-indicio-de-credibilidade",
+      "kind": "indicador",
+      "label": "Origem da mensagem e indício de credibilidade",
+      "definition": "Registrar autor ou canal declarado em um aviso fictício, o indício que influenciou a confiança e a informação que permitiria confirmá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar autor ou canal declarado em um aviso fictício, o indício que influenciou a confiança e a informação que permitiria confirmá-la."
+    },
+    {
+      "id": "hirs153-alegacao-e-fonte-de-verificacao-posterior",
+      "kind": "indicador",
+      "label": "Afirmação e documento que pode verificá-la",
+      "definition": "Registrar afirmação específica de um aviso e indicar que informação independente permitiria verificar se ela é confiável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar afirmação específica de um aviso e indicar que informação independente permitiria verificar se ela é confiável."
+    },
+    {
+      "id": "hirs153-apoio-antecipado-e-resposta-separada",
+      "kind": "indicador",
+      "label": "Apoio antecipado e resposta efetivamente disponível",
+      "definition": "Descrever a ajuda esperada, se ela foi pedida e qual resposta ocorreu, mantendo indisponibilidade como possibilidade explícita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Descrever a ajuda esperada, se ela foi pedida e qual resposta ocorreu, mantendo indisponibilidade como possibilidade explícita."
+    },
+    {
+      "id": "hirs153-consequencia-favoravel-e-finalidade-declarada",
+      "kind": "indicador",
+      "label": "Consequência favorável para uma finalidade declarada",
+      "definition": "Relacionar uma consequência considerada favorável ou desfavorável a uma finalidade específica de ação e admitir possibilidade de efeito misto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Relacionar uma consequência considerada favorável ou desfavorável a uma finalidade específica de ação e admitir possibilidade de efeito misto."
+    },
+    {
+      "id": "hirs153-vulnerabilidade-alheia-atribuida-com-fonte",
+      "kind": "indicador",
+      "label": "Vulnerabilidade atribuída a outra pessoa em cenário",
+      "definition": "Identificar o papel fictício a que se atribui vulnerabilidade, a condição descrita e o que teria de ser conhecido para verificar a atribuição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar o papel fictício a que se atribui vulnerabilidade, a condição descrita e o que teria de ser conhecido para verificar a atribuição."
+    },
+    {
+      "id": "hirs153-responsavel-previsto-e-executor-disponivel",
+      "kind": "indicador",
+      "label": "Responsável atribuído e execução relatada",
+      "definition": "Registrar a pessoa ou função que se julgava responsável por um passo e distinguir quem efetivamente o realizou se o desfecho for conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar a pessoa ou função que se julgava responsável por um passo e distinguir quem efetivamente o realizou se o desfecho for conhecido."
+    },
+    {
+      "id": "hirs153-arrependimento-previsto-condicional-ao-desfecho",
+      "kind": "indicador",
+      "label": "Arrependimento antecipado sob uma condição",
+      "definition": "Registrar qual desfecho ficcional faria a pessoa imaginar arrependimento e que alternativa seria o referente da comparação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar qual desfecho ficcional faria a pessoa imaginar arrependimento e que alternativa seria o referente da comparação."
+    },
+    {
+      "id": "hirs153-janela-prevista-cotejada-com-tempo-disponivel",
+      "kind": "indicador",
+      "label": "Janela julgada suficiente e tempo disponível depois",
+      "definition": "Registrar a janela prevista para fazer uma ação, se foi considerada suficiente e o tempo efetivamente disponível quando seu registro existir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ],
+      "operationalization": "Registrar a janela prevista para fazer uma ação, se foi considerada suficiente e o tempo efetivamente disponível quando seu registro existir."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "bcio-julgamentos-para-agir",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-risco-antecipado",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-crencas-sobre-mensagens",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-normas-e-apoio-percebidos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-27",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006017",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-julgamentos-para-agir",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006018",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-normas-e-apoio-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006022",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-julgamentos-para-agir",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006026",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050217",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006026",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006024",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006028",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006141",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006030",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-risco-antecipado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006031",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006305",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006034",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-julgamentos-para-agir",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006042",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-normas-e-apoio-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006111",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-julgamentos-para-agir",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006141",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-crencas-sobre-mensagens",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006142",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006141",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006142",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-criterio-de-credibilidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006143",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006141",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006143",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-leitura-criterio-de-credibilidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "ocde-piaac-c2-2021-leitura"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006146",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-normas-e-apoio-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006146",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050787",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006148",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006019",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006301",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006305",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006303",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-normas-e-apoio-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006303",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-015077",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-006305",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-risco-antecipado",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050216",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006140",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050216",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000217",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10",
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcio-moa-050226",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-julgamentos-para-agir",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-barreira-prevista-e-oportunidade-depois",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006017",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-comparacao-com-conduta-do-grupo-referente",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006018",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-horizonte-fora-de-controle-e-acao-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006022",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-chance-de-consequencia-condicional",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006026",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-elemento-pertinente-a-uma-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006028",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-gravidade-prevista-sem-chance-equivalente",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006030",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-vulnerabilidade-propria-em-cena-com-restricao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006031",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-opcao-percebida-de-recusa-e-alternativa",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006034",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-expectativa-atribuida-e-base-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006042",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-descarte-antes-da-comparacao-de-opcoes",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006111",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-origem-da-mensagem-e-indicio-de-credibilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006142",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-alegacao-e-fonte-de-verificacao-posterior",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006143",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-apoio-antecipado-e-resposta-separada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006146",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-consequencia-favoravel-e-finalidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006148",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-vulnerabilidade-alheia-atribuida-com-fonte",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006301",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-responsavel-previsto-e-executor-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-006303",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-arrependimento-previsto-condicional-ao-desfecho",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050216",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs153-janela-prevista-cotejada-com-tempo-disponivel",
+        "version": 1
+      },
+      "to": {
+        "id": "bcio-moa-050226",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcio-moa-hbcp-2026-11-10"
+      ]
+    }
+  ],
+  "sources": []
+}

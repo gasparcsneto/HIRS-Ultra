@@ -1,0 +1,2063 @@
+{
+  "base_release": "0.125.0",
+  "release": "0.126.0",
+  "nodes": [
+    {
+      "id": "obo-mf-0000008",
+      "kind": "subdominio",
+      "label": "Operações com representações cognitivas na MF",
+      "definition": "Processos mentais que criam, modificam ou têm como participante uma representação cognitiva. O recorte agrupa operações numéricas e linguísticas descritas na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000004",
+      "kind": "faceta",
+      "label": "Contagem mental de uma sequência numérica",
+      "definition": "Operação com representações internas de números sucessivos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000005",
+      "kind": "faceta",
+      "label": "Cálculo mental com representações numéricas",
+      "definition": "Manipulação de representações de entidades numéricas em uma transformação mental.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000057",
+      "kind": "faceta",
+      "label": "Manipulação de linguagem durante o pensamento",
+      "definition": "Operação de pensamento que emprega representações linguísticas internas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000071",
+      "kind": "subdominio",
+      "label": "Comportamentos de resolução de problemas na MF",
+      "definition": "Agrupamento de comportamentos de resolução classificados pela natureza matemática, visual ou linguística do problema.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000010",
+      "kind": "faceta",
+      "label": "Resolução de um problema matemático na MF",
+      "definition": "Comportamento de resolução em uma situação cujo problema é matemático.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000011",
+      "kind": "faceta",
+      "label": "Resolução de um problema visual na MF",
+      "definition": "Comportamento de resolução em uma situação em que a informação relevante é visual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000014",
+      "kind": "faceta",
+      "label": "Resolução de um problema linguístico na MF",
+      "definition": "Comportamento de resolução voltado a uma tarefa especificada por operações linguísticas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000044",
+      "kind": "subdominio",
+      "label": "Capacidades de produção e interpretação musical na MF",
+      "definition": "Capacidades pessoais realizáveis em atividades de interpretar ou produzir música.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000046",
+      "kind": "faceta",
+      "label": "Capacidade de produzir música ao piano",
+      "definition": "Capacidade musical realizável na produção de música com um piano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000047",
+      "kind": "faceta",
+      "label": "Capacidade de produzir música ao violino",
+      "definition": "Capacidade musical realizável na produção de música com um violino.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000053",
+      "kind": "faceta",
+      "label": "Capacidade de interpretar uma partitura musical na MF",
+      "definition": "Capacidade de interpretar instruções musicais representadas em uma partitura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000050",
+      "kind": "subdominio",
+      "label": "Capacidades linguísticas na MF",
+      "definition": "Capacidades realizadas em processos de comunicação ou expressão por meio da linguagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000049",
+      "kind": "faceta",
+      "label": "Capacidade de leitura de representações linguísticas",
+      "definition": "Capacidade manifestada no processamento de representações textuais da linguagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000051",
+      "kind": "faceta",
+      "label": "Capacidade de compreender expressões linguísticas",
+      "definition": "Capacidade realizada ao compreender expressões em uma língua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000052",
+      "kind": "faceta",
+      "label": "Capacidade de produzir expressões linguísticas vocais",
+      "definition": "Capacidade realizada ao produzir expressões vocais de uma língua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000086",
+      "kind": "subdominio",
+      "label": "Modalidades de comunicação linguística na MF",
+      "definition": "Processos de comunicação nos quais a informação é codificada em uma língua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000084",
+      "kind": "faceta",
+      "label": "Comunicação linguística por fala",
+      "definition": "Comunicação linguística com produção ou recepção de expressões faladas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000085",
+      "kind": "faceta",
+      "label": "Comunicação linguística por escrita",
+      "definition": "Comunicação interpessoal que usa expressões escritas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000090",
+      "kind": "faceta",
+      "label": "Comunicação linguística em língua de sinais",
+      "definition": "Comunicação que codifica unidades de significado em uma língua de sinais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000089",
+      "kind": "subdominio",
+      "label": "Modalidades de comunicação não linguística na MF",
+      "definition": "Processos em que a informação é transmitida fora das unidades de significado de uma língua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000087",
+      "kind": "faceta",
+      "label": "Comunicação por gestos não linguísticos na MF",
+      "definition": "Comunicação por movimentos corporais que não codificam as unidades de significado de uma língua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mf-0000091",
+      "kind": "faceta",
+      "label": "Comunicação por expressão facial não linguística",
+      "definition": "Comunicação por mudanças de expressão facial fora das unidades codificadas em uma língua.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000005",
+      "kind": "subdominio",
+      "label": "Avaliação da relevância afetiva na MFOEM",
+      "definition": "Representação cognitiva da relevância afetiva de um objeto ou acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000057",
+      "kind": "faceta",
+      "label": "Instante de início percebido como súbito",
+      "definition": "Avaliação de quão repentino foi o início de um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000058",
+      "kind": "faceta",
+      "label": "Familiaridade atribuída ao acontecimento",
+      "definition": "Avaliação do quanto um objeto ou acontecimento parece familiar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000059",
+      "kind": "faceta",
+      "label": "Previsibilidade atribuída ao acontecimento",
+      "definition": "Avaliação da possibilidade de antecipar um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000060",
+      "kind": "faceta",
+      "label": "Ocorrência esperada em avaliação afetiva",
+      "definition": "Avaliação de se a pessoa esperava que o acontecimento ocorresse.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000061",
+      "kind": "faceta",
+      "label": "Agradabilidade atribuída a objeto ou acontecimento",
+      "definition": "Avaliação do quanto um objeto ou acontecimento é agradável para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000072",
+      "kind": "faceta",
+      "label": "Importância atribuída a um objeto para a meta",
+      "definition": "Avaliação da relevância de um objeto ou acontecimento para objetivos da pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000075",
+      "kind": "faceta",
+      "label": "Atribuição do que causou um acontecimento",
+      "definition": "Avaliação da pessoa sobre quem ou o que considera ter causado um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000082",
+      "kind": "faceta",
+      "label": "Intenção atribuída a quem participou causalmente",
+      "definition": "Avaliação de se a pessoa que supostamente causou o acontecimento quis produzi-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000088",
+      "kind": "faceta",
+      "label": "Urgência atribuída à necessidade de responder",
+      "definition": "Avaliação da urgência de uma resposta a um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000091",
+      "kind": "faceta",
+      "label": "Possibilidade atribuída de evitar uma consequência",
+      "definition": "Avaliação de quanto as consequências esperadas poderiam ser evitadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000094",
+      "kind": "faceta",
+      "label": "Compatibilidade percebida do acontecimento com ideais",
+      "definition": "Avaliação de se o acontecimento é compatível com ideais declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000100",
+      "kind": "faceta",
+      "label": "Justiça percebida do tratamento recebido",
+      "definition": "Avaliação de se o modo como a pessoa foi tratada pareceu justo ou injusto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000003",
+      "kind": "subdominio",
+      "label": "Processos corporais catalogados em ocasiões afetivas",
+      "definition": "Agrupamento de processos corporais que podem acompanhar uma ocasião emocional. A fonte diferencia o comportamento visível e a experiência subjetiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000113",
+      "kind": "faceta",
+      "label": "Tremor corporal em uma ocasião descrita",
+      "definition": "Tremor descrito corporalmente como processo que pode ocorrer junto de uma experiência afetiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000122",
+      "kind": "faceta",
+      "label": "Desconforto estomacal sentido na ocasião",
+      "definition": "Sensação própria de desconforto estomacal descrita no contexto da ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000139",
+      "kind": "faceta",
+      "label": "Batimento cardíaco mais rápido em uma ocasião",
+      "definition": "Aumento da frequência dos batimentos em relação a um estado ou momento de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000141",
+      "kind": "faceta",
+      "label": "Músculos tensionados em uma ocasião",
+      "definition": "Mudança corporal caracterizada pelo aumento de tensão muscular.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000142",
+      "kind": "faceta",
+      "label": "Respiração mais rápida em uma ocasião",
+      "definition": "Aumento do ritmo respiratório em relação a um estado ou momento de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000125",
+      "kind": "subdominio",
+      "label": "Comportamentos de expressão facial na MFOEM",
+      "definition": "Mudanças no arranjo ou movimento da face. O agrupamento se refere a comportamento e contexto de ocorrência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000126",
+      "kind": "faceta",
+      "label": "Sorriso observável em ocasião delimitada",
+      "definition": "Comportamento facial no qual a pessoa sorri.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000128",
+      "kind": "faceta",
+      "label": "Pressão de um lábio sobre o outro",
+      "definition": "Comportamento facial no qual a pessoa aperta os lábios juntos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000129",
+      "kind": "faceta",
+      "label": "Elevação das sobrancelhas em uma ocasião",
+      "definition": "Comportamento facial no qual a pessoa eleva as sobrancelhas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000130",
+      "kind": "faceta",
+      "label": "Franzimento da testa em uma ocasião",
+      "definition": "Comportamento facial no qual a pessoa franze a testa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000035",
+      "kind": "subdominio",
+      "label": "Experiências de prazer na MFOEM",
+      "definition": "Categoria de experiências afetivas positivas associadas à satisfação, com distinções pelos referentes descritos na fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000036",
+      "kind": "faceta",
+      "label": "Prazer referido a uma experiência sensorial",
+      "definition": "Prazer em uma experiência de cheiro, toque, visão, som ou sabor.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000037",
+      "kind": "faceta",
+      "label": "Prazer referido ao domínio de uma atividade",
+      "definition": "Prazer associado ao domínio de uma atividade, incluindo situações descritas pela fonte em relação ao envolvimento fluente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000038",
+      "kind": "faceta",
+      "label": "Prazer referido a contato social",
+      "definition": "Prazer relacionado ao contato social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "obo-mfoem-000039",
+      "kind": "faceta",
+      "label": "Prazer referido a uma experiência estética",
+      "definition": "Prazer cuja referência, na classificação da fonte, é uma experiência estética.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "id": "hirs126-contagem-com-regras-e-pontos-de-interrupcao",
+      "kind": "indicador",
+      "label": "Contagem com regra e interrupções registradas",
+      "definition": "Registrar resultado de uma contagem autoral com ponto de início, incremento, interrupções e estratégia relatada em campos separados. Indicar áudio, escrita ou contagem mental declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar resultado de uma contagem autoral com ponto de início, incremento, interrupções e estratégia relatada em campos separados. Indicar áudio, escrita ou contagem mental declarada."
+    },
+    {
+      "id": "hirs126-resultado-e-estrategia-relatada-em-calculo-mental",
+      "kind": "indicador",
+      "label": "Resultado e estratégia relatada em cálculo sem apoio",
+      "definition": "Registrar um resultado numérico e o procedimento relatado em tarefa própria, com apoio externo, ausência de consulta e omissão em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar um resultado numérico e o procedimento relatado em tarefa própria, com apoio externo, ausência de consulta e omissão em campos distintos."
+    },
+    {
+      "id": "hirs126-rule-e-solucao-em-problema-matematico",
+      "kind": "indicador",
+      "label": "Regra empregada e solução em problema matemático",
+      "definition": "Descrever a regra escolhida, o resultado e os requisitos verificados em um problema autoral cuja solução usa relações matemáticas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Descrever a regra escolhida, o resultado e os requisitos verificados em um problema autoral cuja solução usa relações matemáticas."
+    },
+    {
+      "id": "hirs126-estrategia-visual-e-resposta-com-referencia",
+      "kind": "indicador",
+      "label": "Estratégia visual relatada e resposta em relação à referência",
+      "definition": "Registrar a resposta a um problema visual próprio e se a solução usou relação espacial, forma ou uma pista alternativa, mantendo resposta e justificativa em campos separados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar a resposta a um problema visual próprio e se a solução usou relação espacial, forma ou uma pista alternativa, mantendo resposta e justificativa em campos separados."
+    },
+    {
+      "id": "hirs126-passo-e-restricao-linguistica-na-solucao",
+      "kind": "indicador",
+      "label": "Passo relatado e restrição linguística na solução",
+      "definition": "Registrar um passo de resolução de problema autoral com uma restrição de linguagem e indicar se a restrição se manteve na resposta final.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar um passo de resolução de problema autoral com uma restrição de linguagem e indicar se a restrição se manteve na resposta final."
+    },
+    {
+      "id": "hirs126-instrucao-da-partitura-e-interpretacao-declarada",
+      "kind": "indicador",
+      "label": "Instrução de partitura e interpretação declarada",
+      "definition": "Em um trecho autorizado conhecido, registrar a categoria de uma instrução musical e o que foi interpretado ou executado, sem reproduzir partituras.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Em um trecho autorizado conhecido, registrar a categoria de uma instrução musical e o que foi interpretado ou executado, sem reproduzir partituras."
+    },
+    {
+      "id": "hirs126-leitura-de-trecho-e-unidade-textual-identificada",
+      "kind": "indicador",
+      "label": "Unidade textual identificada em uma leitura delimitada",
+      "definition": "Registrar leitura de um trecho autoral e a unidade escrita identificada em referência explícita. Separar unidade, dificuldade relatada e hipótese de sentido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar leitura de um trecho autoral e a unidade escrita identificada em referência explícita. Separar unidade, dificuldade relatada e hipótese de sentido."
+    },
+    {
+      "id": "hirs126-instrucao-linguistica-parafrase-e-parte-incerta",
+      "kind": "indicador",
+      "label": "Instrução linguística parafraseada e parte incerta",
+      "definition": "Registrar uma paráfrase de instrução autoral, a parte que ficou indeterminada e as possibilidades explicitadas no material.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Registrar uma paráfrase de instrução autoral, a parte que ficou indeterminada e as possibilidades explicitadas no material."
+    },
+    {
+      "id": "hirs126-finalidade-e-recepcao-de-mensagem-escrita",
+      "kind": "indicador",
+      "label": "Finalidade comunicativa e confirmação de uma mensagem escrita",
+      "definition": "Separar propósito da mensagem escrita própria, indicação de recebimento e resposta apresentada. Conservar categorias em vez de conteúdo ou identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Separar propósito da mensagem escrita própria, indicação de recebimento e resposta apresentada. Conservar categorias em vez de conteúdo ou identidade."
+    },
+    {
+      "id": "hirs126-unidade-linguistica-sinalizada-com-contexto-referido",
+      "kind": "indicador",
+      "label": "Unidade comunicativa em língua de sinais e seu contexto",
+      "definition": "Descrever a modalidade sinalizada e se uma unidade de significado foi compreendida em uma comunicação que a pessoa conhece, sem registrar vídeo ou identidade.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Descrever a modalidade sinalizada e se uma unidade de significado foi compreendida em uma comunicação que a pessoa conhece, sem registrar vídeo ou identidade."
+    },
+    {
+      "id": "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta",
+      "kind": "indicador",
+      "label": "Gesto não linguístico e referente comunicado",
+      "definition": "Descrever a categoria de um gesto próprio, como apontar para um objeto, e registrar separadamente seu referente e uma resposta visível ou indisponível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ],
+      "operationalization": "Descrever a categoria de um gesto próprio, como apontar para um objeto, e registrar separadamente seu referente e uma resposta visível ou indisponível."
+    },
+    {
+      "id": "hirs126-inicio-referido-e-velocidade-percebida-do-acontecimento",
+      "kind": "indicador",
+      "label": "Início referido e rapidez percebida do acontecimento",
+      "definition": "Registrar quando um acontecimento começou segundo o registro disponível e como seu início foi percebido, distinguindo súbito, gradual e indeterminado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar quando um acontecimento começou segundo o registro disponível e como seu início foi percebido, distinguindo súbito, gradual e indeterminado."
+    },
+    {
+      "id": "hirs126-contato-anterior-referido-e-familiaridade-percebida",
+      "kind": "indicador",
+      "label": "Contato anterior referido e familiaridade do acontecimento",
+      "definition": "Registrar separadamente se houve contato anterior conhecido e o quanto a situação pareceu familiar à pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar separadamente se houve contato anterior conhecido e o quanto a situação pareceu familiar à pessoa."
+    },
+    {
+      "id": "hirs126-pista-precedente-e-previsibilidade-declarada",
+      "kind": "indicador",
+      "label": "Pista anterior e previsibilidade declarada",
+      "definition": "Registrar se uma pista estava disponível antes do acontecimento e se a pessoa considera que ela permitia prever sua ocorrência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar se uma pista estava disponível antes do acontecimento e se a pessoa considera que ela permitia prever sua ocorrência."
+    },
+    {
+      "id": "hirs126-expectativa-previa-e-evento-registrado",
+      "kind": "indicador",
+      "label": "Expectativa prévia e ocorrência registrada à parte",
+      "definition": "Guardar uma resposta de expectativa anterior ao acontecimento e a ocorrência em campos separados, admitindo que a expectativa não tenha sido registrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Guardar uma resposta de expectativa anterior ao acontecimento e a ocorrência em campos separados, admitindo que a expectativa não tenha sido registrada."
+    },
+    {
+      "id": "hirs126-meta-declarada-e-importancia-atribuida-ao-evento",
+      "kind": "indicador",
+      "label": "Meta declarada e importância atribuída ao acontecimento",
+      "definition": "Registrar uma meta já declarada, a relevância atribuída ao acontecimento para ela e o momento em que a apreciação ocorreu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar uma meta já declarada, a relevância atribuída ao acontecimento para ela e o momento em que a apreciação ocorreu."
+    },
+    {
+      "id": "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa",
+      "kind": "indicador",
+      "label": "Causa proposta e indícios disponíveis numa narrativa",
+      "definition": "Em uma narrativa fictícia, registrar a causa que a pessoa atribui ao acontecimento e qual trecho ou ausência de informação sustenta a leitura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Em uma narrativa fictícia, registrar a causa que a pessoa atribui ao acontecimento e qual trecho ou ausência de informação sustenta a leitura."
+    },
+    {
+      "id": "hirs126-intencao-atribuida-e-apoio-textual-em-cena",
+      "kind": "indicador",
+      "label": "Intenção atribuída e apoio textual em uma cena",
+      "definition": "Registrar intenção atribuída a uma personagem em evento fictício, distinguindo explicitamente intenção declarada, inferência e informação insuficiente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar intenção atribuída a uma personagem em evento fictício, distinguindo explicitamente intenção declarada, inferência e informação insuficiente."
+    },
+    {
+      "id": "hirs126-prazo-e-urgencia-percebida-para-responder",
+      "kind": "indicador",
+      "label": "Prazo disponível e urgência percebida de resposta",
+      "definition": "Registrar o prazo explícito, se houver, e a urgência percebida antes da resposta. Separar o que fez logo após.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar o prazo explícito, se houver, e a urgência percebida antes da resposta. Separar o que fez logo após."
+    },
+    {
+      "id": "hirs126-criterio-e-justica-atribuida-ao-tratamento",
+      "kind": "indicador",
+      "label": "Critério e justiça atribuída a um tratamento descrito",
+      "definition": "Descrever uma regra aplicável a um cenário fictício, o modo como a personagem foi tratada e a justiça percebida em relação ao critério.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrever uma regra aplicável a um cenário fictício, o modo como a personagem foi tratada e a justiça percebida em relação ao critério."
+    },
+    {
+      "id": "hirs126-frequencia-cardiaca-disponivel-e-origem",
+      "kind": "indicador",
+      "label": "Frequência cardíaca de referência e da ocasião, quando disponível",
+      "definition": "Registrar valores já documentados, o dispositivo e o momento, quando houver uma referência comparável. Conservar percepção corporal, atividade e dados ausentes em campos próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar valores já documentados, o dispositivo e o momento, quando houver uma referência comparável. Conservar percepção corporal, atividade e dados ausentes em campos próprios."
+    },
+    {
+      "id": "hirs126-ritmo-respiratorio-referido-e-condicoes-da-ocasiao",
+      "kind": "indicador",
+      "label": "Ritmo respiratório referido e condições da ocasião",
+      "definition": "Descrever sensação própria de respiração mais rápida ou uma contagem já disponível, com referência, atividade e origem em campos distintos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Descrever sensação própria de respiração mais rápida ou uma contagem já disponível, com referência, atividade e origem em campos distintos."
+    },
+    {
+      "id": "hirs126-pressao-propria-dos-labios-percebida-na-ocasiao",
+      "kind": "indicador",
+      "label": "Pressionar os próprios lábios em uma ocasião referida",
+      "definition": "Indicar se a pessoa observou que apertou os lábios na ocasião e como percebeu, registrando alternativa de dúvida ou ausência de informação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Indicar se a pessoa observou que apertou os lábios na ocasião e como percebeu, registrando alternativa de dúvida ou ausência de informação."
+    },
+    {
+      "id": "hirs126-prazer-referido-e-modalidade-sensorial-declarada",
+      "kind": "indicador",
+      "label": "Prazer referido e modalidade sensorial declarada",
+      "definition": "Registrar uma experiência de prazer que a pessoa possa referir voluntariamente e a modalidade sensorial que considera relevante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar uma experiência de prazer que a pessoa possa referir voluntariamente e a modalidade sensorial que considera relevante."
+    },
+    {
+      "id": "hirs126-prazer-em-dominio-e-etapa-da-atividade",
+      "kind": "indicador",
+      "label": "Prazer referido ao domínio em uma etapa de atividade",
+      "definition": "Distinguir declaração de prazer numa etapa, percepção de domínio e resultado observado, sem atribuir estado específico de fluxo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Distinguir declaração de prazer numa etapa, percepção de domínio e resultado observado, sem atribuir estado específico de fluxo."
+    },
+    {
+      "id": "hirs126-prazer-estetico-referido-e-objeto-descrito",
+      "kind": "indicador",
+      "label": "Prazer estético referido e objeto descrito voluntariamente",
+      "definition": "Registrar prazer referido a um objeto ou situação estética neutra, com tipo de contato e contexto em termos gerais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ],
+      "operationalization": "Registrar prazer referido a um objeto ou situação estética neutra, com tipo de contato e contexto em termos gerais."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "obo-mf-0000008",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-20",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000004",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000008",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000005",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000008",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000057",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000008",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000071",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000010",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000071",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000011",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000071",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000014",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000071",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000044",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-35",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000046",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000044",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000047",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000044",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000053",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000044",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000050",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000049",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000051",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000052",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000086",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000084",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000086",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000085",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000086",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000090",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000086",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000089",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000087",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000089",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mf-0000091",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000089",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000057",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000058",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000059",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000060",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000061",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000072",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000082",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000088",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000091",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000094",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000100",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000005",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000003",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000113",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000003",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000122",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000003",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000139",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000003",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000141",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000003",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000142",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000003",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000125",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000126",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000125",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000128",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000125",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000129",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000125",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000130",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000125",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000035",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-45",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000036",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000035",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000037",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000035",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000038",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000035",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "obo-mfoem-000039",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000035",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-contagem-com-regras-e-pontos-de-interrupcao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000004",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-resultado-e-estrategia-relatada-em-calculo-mental",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000005",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-rule-e-solucao-em-problema-matematico",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000010",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-estrategia-visual-e-resposta-com-referencia",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000011",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-passo-e-restricao-linguistica-na-solucao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000014",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-instrucao-da-partitura-e-interpretacao-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000053",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-leitura-de-trecho-e-unidade-textual-identificada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000049",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-instrucao-linguistica-parafrase-e-parte-incerta",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000051",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-finalidade-e-recepcao-de-mensagem-escrita",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000085",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-unidade-linguistica-sinalizada-com-contexto-referido",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000090",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-gesto-nao-linguistico-com-sinal-referente-e-resposta",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mf-0000087",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mf-2025-07-08"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-inicio-referido-e-velocidade-percebida-do-acontecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000057",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-contato-anterior-referido-e-familiaridade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000058",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-pista-precedente-e-previsibilidade-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000059",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-expectativa-previa-e-evento-registrado",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000060",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-meta-declarada-e-importancia-atribuida-ao-evento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000072",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-causa-proposta-e-evidencia-disponivel-na-narrativa",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000075",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-intencao-atribuida-e-apoio-textual-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000082",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-prazo-e-urgencia-percebida-para-responder",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000088",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-criterio-e-justica-atribuida-ao-tratamento",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000100",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-frequencia-cardiaca-disponivel-e-origem",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000139",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-ritmo-respiratorio-referido-e-condicoes-da-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000142",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-pressao-propria-dos-labios-percebida-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000128",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-prazer-referido-e-modalidade-sensorial-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000036",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-prazer-em-dominio-e-etapa-da-atividade",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000037",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs126-prazer-estetico-referido-e-objeto-descrito",
+        "version": 1
+      },
+      "to": {
+        "id": "obo-mfoem-000039",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "obo-mfoem-2025-07-31"
+      ]
+    }
+  ],
+  "sources": []
+}

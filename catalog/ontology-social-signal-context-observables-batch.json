@@ -1,0 +1,441 @@
+{
+  "base_release": "0.92.0",
+  "release": "0.93.0",
+  "nodes": [
+    {
+      "id": "hirs93-funcao-atribuida-ao-mesmo-gesto-em-dois-contextos",
+      "kind": "indicador",
+      "label": "Função atribuída ao mesmo gesto em dois contextos",
+      "definition": "Comparação de funções sociais atribuídas a um gesto não facial cuja forma permanece constante em dois contextos descritos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Apresentar dois casos com gesto original visualmente idêntico e diferentes contextos prévios. Registrar detecção e função atribuída separadamente. Vinhetas fictícias neutras, sem rostos de pessoas, imagem pessoal ou distração planejada. Guardar categorias de contexto e interpretação. Depois de apresentar o gesto e antes de interpretar com auxílio ou receber feedback. Detectar ou reproduzir o gesto não indica a função que a pessoa lhe atribuiu. A comparação não estabelece intenção real de terceiros. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-informacao-afetiva-atribuida-a-modulacao-da-fala",
+      "kind": "indicador",
+      "label": "Informação afetiva atribuída à modulação da fala",
+      "definition": "Resposta sobre informação afetiva percebida em falas que mantêm as palavras e variam um aspecto de modulação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Usar somente estímulos orais autorais controlados, com audibilidade verificada e palavras constantes. Registrar detecção de diferença e função afetiva em campos distintos. Cenário neutro e fictício, com falas de origem autorizada. Sem captação da voz do participante ou avaliação de pessoa real. Após ouvir cada comparação e antes de devolutiva ou explicação. Mudança acústica percebida pode ocorrer sem interpretação afetiva. Sem audibilidade, registrar informação insuficiente; não inferir aptidão. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-modulacao-vocal-declarada-em-enunciado-fixo",
+      "kind": "indicador",
+      "label": "Modulação vocal declarada em enunciado fixo",
+      "definition": "Registro separado da intenção afetiva e da modulação vocal que a pessoa relata ter produzido durante um enunciado original de palavras fixas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar categoria de modulação emitida somente com método local futuro que distinga declaração da intenção, emissão e interpretação. Sem codificação segura, marcar emissão não observada. Interação ficcional facultativa, com opções de expressão neutra. Nenhuma gravação, transcrição, identificação ou transferência da voz. Depois de declarar intenção e durante a oportunidade de enunciar, antes de qualquer avaliação ou feedback. Intenção declarada sozinha não demonstra produção de prosódia. Sem observação apropriada, o registro fica como autorrelato ou indisponível. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-funcao-atribuida-a-vocalizacao-sem-palavras",
+      "kind": "indicador",
+      "label": "Função atribuída a vocalização sem palavras",
+      "definition": "Resposta sobre a função social atribuída a vocalização original não lexical apresentada em situação delimitada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Oferecer sinal autoral neutro sem palavra, com audibilidade demonstrada. Guardar se houve detecção e tipo de função interpretada separadamente. Cena fictícia breve, de baixo risco, sem sons de sofrimento ou gravação do participante. Usar categoria de contexto generalizável. Depois do sinal e antes de explicação da função pretendida. Detectar ruído ou interpretar prosódia de frase envolve outros estímulos. Sem audibilidade ou contexto suficiente, a função permanece indeterminada. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-ocorrencia-de-sinal-vocal-social-sem-palavras",
+      "kind": "indicador",
+      "label": "Ocorrência de sinal vocal social sem palavras",
+      "definition": "Registro de ocorrência de sinal vocal de finalidade social sem enunciado lexical, com a finalidade pretendida mantida em campo próprio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar emissão relatada e função pretendida separadamente. Se não houver método local autorizado para distinguir emissão, palavra e som incidental, não marcar emissão como observada. Interação ficcional neutra, facultativa e sem gravação, exemplos de sofrimento ou participação de menores. Antes de encerrar a oportunidade de comunicação, distinguindo intenção anterior de emissão relatada. Planejar um sinal, produzir ruído incidental e vocalizar durante uma palavra têm outros referentes. A ficha não infere ansiedade ou competência. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-agencia-atribuida-a-disposicao-facial-autoral",
+      "kind": "indicador",
+      "label": "Agência atribuída a disposição facial autoral",
+      "definition": "Atribuição de agência e indicação de pista diante de configurações originais de elementos estáticos, com ou sem disposição reconhecível como facial.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Comparar objetos com mesmos elementos, cor e simetria na medida viável. Registrar referência percebida e atribuição de agência separadamente, com opção indefinida. Composições geométricas originais sem rostos reais, achados biométricos ou indicação de resposta esperada. Depois de examinar cada composição antes de receber sugestões interpretativas. Reconhecer algo semelhante a rosto não estabelece que a pessoa lhe atribuiu agência. A condição não mede reconhecimento facial ou percepção clínica. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-agencia-atribuida-a-padrao-de-movimento-coordenado",
+      "kind": "indicador",
+      "label": "Agência atribuída a movimento coordenado",
+      "definition": "Resposta sobre agência atribuída a pontos em movimento coordenado, comparada a rearranjo autoral com movimentos locais comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Planejar pares que preservam trajetórias locais, duração e quantidade de pontos. Manter ausente a resposta contingente a ações do participante em ambas as condições. Animação abstrata original e neutra, sem filmar pessoas ou sugerir intenção. Exigir material visual comparável antes de usar o contraste. Após cada apresentação e antes de revelar a condição da sequência. Seguir trajetória ou notar velocidade não indica agência. A atribuição observada é distinta de responder a contingência interativa. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-capacidade-percebida-para-deslocamento-delimitado",
+      "kind": "indicador",
+      "label": "Capacidade percebida para deslocamento delimitado",
+      "definition": "Relato de capacidade que a pessoa percebe para efetuar deslocamento definido em uma ocasião de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar categoria de deslocamento, capacidade percebida e apoio disponível separadamente. Registrar ausência de ocasião ou condição desconhecida. Recordação genérica e facultativa de ocasião já ocorrida, sem pedir deslocamento, localização real, dados clínicos ou resultados de desempenho. Após delimitar a ocasião e antes de atribuir causa para a capacidade percebida. O trajeto ocorrido, a disponibilidade de produto e o movimento axial têm referentes distintos. O relato não mede mobilidade efetiva. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-capacidade-manual-percebida-em-ocasiao",
+      "kind": "indicador",
+      "label": "Capacidade manual percebida em uma ocasião",
+      "definition": "Relato de possibilidade percebida de manipular um objeto pequeno em ocasião definida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar categoria de objeto, ação e capacidade percebida, separando execução observada e adaptação ou apoio disponível. Referência genérica a ocasião já ocorrida, sem solicitar ação física, relato clínico ou características identificáveis do objeto. Após delimitar a ocasião de manipulação e antes de interpretar outras atividades. Força geral, êxito isolado e afazer instrumental amplo têm objetos distintos. A ficha não mede destreza por desempenho. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-criterio-proprio-declarado-ante-opiniao-externa",
+      "kind": "indicador",
+      "label": "Critério próprio declarado diante de opinião externa",
+      "definition": "Registro de critério que a pessoa declara usar antes e depois de conhecer opinião externa diferente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ],
+      "operationalization": "Apresentar decisão fictícia neutra com critério próprio inicial e depois uma opinião de outra personagem. Guardar critério final e mudança justificada ou indeterminada. Caso autoral facultativo em que manter posição e modificá-la são possíveis sem sanção, recompensa ou interação real. Registrar critério antes da nova opinião e decisão depois, antes de feedback ou acordo. Discordar por reação e ter opção oferecida não estabelecem critério próprio. O resultado não mede autonomia como traço. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-preferencia-por-estimulacao-em-cenario-equivalente",
+      "kind": "indicador",
+      "label": "Preferência declarada por estimulação no cenário",
+      "definition": "Escolha e motivo declarado ao comparar experiências fictícias de intensidade diferente, com risco e outros atributos equivalentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Apresentar alternativas descritas com intensidade distinta e o mesmo esforço, novidade e risco. Guardar preferência e motivo ou indeterminação. Vinheta voluntária e neutra. As experiências são descritas e não precisam ser realizadas nem simuladas com estímulo intenso. Após conhecer as duas opções e antes de qualquer realização ou feedback. Escolher risco ou novidade, ou selecionar uma opção sem indicar motivo, deixa a busca de estimulação em aberto. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-escolha-de-visibilidade-em-publico-ficticio",
+      "kind": "indicador",
+      "label": "Visibilidade escolhida perante público fictício",
+      "definition": "Registro de eventual escolha por forma mais visível de participar, acompanhada de motivo relacionado à atenção de um público fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Apresentar duas formas de participação equivalentes em esforço e contribuição, com visibilidade diferente. Guardar escolha e motivo em campos separados. Cenário neutro sem público real, exposição pública, competição ou obrigação de contar experiência pessoal. Antes da atividade fictícia, depois de conhecer a visibilidade de cada forma. Ser notado, falar com desinibição ou cumprir função imposta não demonstra que se buscou atenção. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-afeto-situado-em-despedida-cotidiana",
+      "kind": "indicador",
+      "label": "Afeto situado em uma despedida cotidiana",
+      "definition": "Relato facultativo de afeto associado a despedida breve em contexto de vínculo descrito por categoria genérica.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Guardar presença e categoria de intensidade relatada e se o vínculo é referido como parte do afeto. Separar emoção própria de interpretação da outra pessoa. Vinheta original neutra de despedida cotidiana com possível reencontro, sem perdas reais, lembranças exigidas ou informações identificáveis. Depois de apresentar a despedida e antes de interpretar a continuidade do contato. Empatia geral, necessidade de apoio ou perda clínica têm referentes distintos. O relato não mede sentimentalidade como traço. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-valor-de-retorno-com-probabilidade-explicita",
+      "kind": "indicador",
+      "label": "Avaliação de retornos com probabilidades explícitas",
+      "definition": "Comparação de avaliação declarada de retornos simbólicos de mesmo valor nominal e probabilidades distintas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Verificar previamente compreensão das probabilidades e comparar avaliação das opções, guardando a probabilidade, categoria de valor e eventual indeterminação. Caso autoral hipotético, sem aposta, valor material, punição ou resultado adverso real. Não usar escolha sob pressão. Depois de ler as probabilidades e antes de saber qualquer resultado fictício. Probabilidade desconhecida ou mal compreendida inviabiliza o contraste. A resposta não estima aversão ao risco nem habilidade de cálculo. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-posicao-comunitaria-declarada-para-a-participacao",
+      "kind": "indicador",
+      "label": "Posição comunitária descrita para participação",
+      "definition": "Registro de posição coletiva expressamente descrita como parte da oportunidade de participação em comunidade fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Categorizar posição coletiva, oportunidade referida e evidência apresentada, mantendo posição individual e regra formal em campos distintos. Vinheta fictícia e neutra. Não guardar nomes, grupos reais, características identitárias ou generalizações sobre populações. Após apresentar a atitude declarada e antes de descrever efeitos na participação. Aprovação por uma pessoa e sentir-se aceito não bastam para classificar posição coletiva. O cenário não demonstra medida do ambiente real. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs93-convencao-comunitaria-descrita-para-acesso",
+      "kind": "indicador",
+      "label": "Convenção comunitária descrita para acesso",
+      "definition": "Registro de prática comunitária indicada em uma vinheta como condição de oportunidade ou acesso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar tipo de convenção, etapa de acesso a que se refere e se foi apresentada como costume ou regra formal. Caso original de grupo inteiramente fictício, sem grupos ou práticas identitárias reais. Conservar apenas categoria da convenção. Antes da tentativa de acesso, após indicar a convenção aplicável naquela ocasião. Opinião privada, posição coletiva genérica e ato isolado não formam convenção. Fichas de e460 e e465 do mesmo caso podem compartilhar origem. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs93-funcao-atribuida-ao-mesmo-gesto-em-dois-contextos",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-de-gesto-social-nao-facial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-informacao-afetiva-atribuida-a-modulacao-da-fala",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-de-prosodia-afetiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-modulacao-vocal-declarada-em-enunciado-fixo",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-producao-de-prosodia-afetiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-funcao-atribuida-a-vocalizacao-sem-palavras",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-recepcao-de-vocalizacao-social-nao-lexical",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-ocorrencia-de-sinal-vocal-social-sem-palavras",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-producao-de-vocalizacao-social-nao-lexical",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-agencia-atribuida-a-disposicao-facial-autoral",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-animacidade-referencia-a-configuracao-facial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-agencia-atribuida-a-padrao-de-movimento-coordenado",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-animacidade-referencia-a-movimento-biologico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-capacidade-percebida-para-deslocamento-delimitado",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-mobilidade-funcional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-capacidade-manual-percebida-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-destreza-funcional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-criterio-proprio-declarado-ante-opiniao-externa",
+        "version": 1
+      },
+      "to": {
+        "id": "ryff-autonomia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ryff-bem-estar-revisao-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-preferencia-por-estimulacao-em-cenario-equivalente",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-busca-sensacoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-escolha-de-visibilidade-em-publico-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-busca-atencao-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-afeto-situado-em-despedida-cotidiana",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-sentimentalidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-valor-de-retorno-com-probabilidade-explicita",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-valoracao-risco",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-posicao-comunitaria-declarada-para-a-participacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e460",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs93-convencao-comunitaria-descrita-para-acesso",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e465",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    }
+  ],
+  "sources": []
+}

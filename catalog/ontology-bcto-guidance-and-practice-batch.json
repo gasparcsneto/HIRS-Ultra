@@ -1,0 +1,431 @@
+{
+  "base_release": "0.197.0",
+  "release": "0.198.0",
+  "nodes": [
+    {
+      "id": "bcto-007050",
+      "kind": "subdominio",
+      "label": "Orientação sobre como executar uma conduta na BCTO",
+      "definition": "Classe de procedimentos que oferecem orientação a respeito de como realizar uma conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007168",
+      "kind": "subdominio",
+      "label": "Orientação de maneiras específicas de agir na BCTO",
+      "definition": "Classe de procedimentos que recomendam maneiras específicas de agir com a finalidade de alterar uma conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007239",
+      "kind": "subdominio",
+      "label": "Orientação do pensamento sobre execução bem-sucedida na BCTO",
+      "definition": "Classe de procedimentos que dirigem o pensamento à execução bem-sucedida da conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007051",
+      "kind": "faceta",
+      "label": "Acordar como executar a conduta",
+      "definition": "Chegar a um acordo entre os atores sobre como a conduta será executada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007055",
+      "kind": "faceta",
+      "label": "Demonstrar a execução da conduta",
+      "definition": "Oferecer uma amostra observável da execução da conduta como exemplo para a pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007058",
+      "kind": "faceta",
+      "label": "Instruir como executar a conduta",
+      "definition": "Informar à pessoa como executar a conduta em foco.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007094",
+      "kind": "faceta",
+      "label": "Recomendar prática para desenvolver a execução",
+      "definition": "Recomendar a repetição da conduta com a finalidade de desenvolver habilidade para realizá-la.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007099",
+      "kind": "faceta",
+      "label": "Orientar a conduta para um contexto semelhante",
+      "definition": "Recomendar que a pessoa execute em outro contexto semelhante uma conduta que ela já realiza em determinado contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007138",
+      "kind": "faceta",
+      "label": "Orientar o ensaio mental de uma execução bem-sucedida",
+      "definition": "Convidar a pessoa a praticar a imaginação de sua própria execução bem-sucedida da conduta em um contexto relevante.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "bcto-007139",
+      "kind": "faceta",
+      "label": "Orientar a lembrança de uma execução bem-sucedida",
+      "definition": "Convidar a pessoa a pensar em uma ocasião anterior em que realizou bem a conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "id": "hirs198-acordo-explicito-sobre-execucao",
+      "kind": "indicador",
+      "label": "Assentimento dos atores ao mesmo procedimento de execução",
+      "definition": "No diálogo fictício, cada ator manifesta assentimento ao mesmo modo de executar a ação focal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar a ação, a proposta de procedimento e a concordância de cada ator quanto ao mesmo procedimento."
+    },
+    {
+      "id": "hirs198-amostra-observavel-da-execucao",
+      "kind": "indicador",
+      "label": "Amostra de execução apresentada por um modelo",
+      "definition": "O artefato fictício contém ações observáveis do demonstrador na operação focal, como referência para outro ator.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar os quadros que exibem a ação do demonstrador e conferir sua correspondência com a operação focal."
+    },
+    {
+      "id": "hirs198-repeticao-recomendada-para-execucao",
+      "kind": "indicador",
+      "label": "Recomendação de repetir uma ação para desenvolvê-la",
+      "definition": "No material fictício, um orientador recomenda repetir uma ação identificada e associa a repetição ao desenvolvimento de sua execução.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar a recomendação, identificar a ação a repetir e registrar a finalidade de prática explicitada."
+    },
+    {
+      "id": "hirs198-conduta-recomendada-em-contexto-semelhante",
+      "kind": "indicador",
+      "label": "Recomendação de conduta já executada para outro contexto semelhante",
+      "definition": "O artefato fictício documenta execução prévia e recomendação para realizar a mesma ação em outro contexto cuja semelhança foi descrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Identificar a ação já realizada, os dois contextos e a característica de semelhança invocada na orientação."
+    },
+    {
+      "id": "hirs198-convite-ao-ensaio-imaginado-de-execucao",
+      "kind": "indicador",
+      "label": "Convite a imaginar a própria execução em contexto definido",
+      "definition": "A instrução fictícia convida o destinatário a imaginar a própria execução bem-sucedida, identificando a ação e um cenário em que ela seria realizada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar o convite, verificar o papel do destinatário e identificar ação e cenário de execução."
+    },
+    {
+      "id": "hirs198-convite-a-relembrar-execucao-anterior",
+      "kind": "indicador",
+      "label": "Convite a relembrar uma execução anterior descrita como bem-sucedida",
+      "definition": "O material fictício pede que a pessoa reflita sobre execução passada identificável e descrita como bem-sucedida no cenário.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ],
+      "operationalization": "Localizar o convite, a ação e a ocasião. Registrar o critério de sucesso descrito no material."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-25",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007168",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007239",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007051",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007055",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007058",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007050",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007094",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007168",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007099",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007168",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007138",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007239",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "bcto-007139",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007239",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-acordo-explicito-sobre-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007051",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-amostra-observavel-da-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007055",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-repeticao-recomendada-para-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007094",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-conduta-recomendada-em-contexto-semelhante",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007099",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-convite-ao-ensaio-imaginado-de-execucao",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007138",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs198-convite-a-relembrar-execucao-anterior",
+        "version": 1
+      },
+      "to": {
+        "id": "bcto-007139",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bcto-hbcp-2026-11-10"
+      ]
+    }
+  ],
+  "sources": []
+}

@@ -1,0 +1,459 @@
+{
+  "base_release": "0.112.0",
+  "release": "0.113.0",
+  "nodes": [
+    {
+      "id": "marcadores-cinco-grandes",
+      "version": 2,
+      "kind": "subdominio",
+      "label": "Marcadores lexicais dos Cinco Grandes",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ],
+      "definition": "Agrupamento no Atlas dos cinco conjuntos de marcadores da amostra inglesa de 50 itens apresentada pelo IPIP."
+    },
+    {
+      "id": "bffm-extroversao",
+      "version": 2,
+      "kind": "construto",
+      "label": "Extroversão",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ],
+      "definition": "Disposição candidata para o envolvimento, a iniciativa e a expressão em interações sociais abrangidas pelos marcadores desta edição."
+    },
+    {
+      "id": "bffm-amabilidade",
+      "version": 2,
+      "kind": "construto",
+      "label": "Amabilidade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ],
+      "definition": "Disposição candidata para a consideração pelas outras pessoas e para responder aos seus sentimentos ou necessidades em interações."
+    },
+    {
+      "id": "bffm-conscienciosidade",
+      "version": 2,
+      "kind": "construto",
+      "label": "Conscienciosidade",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ],
+      "definition": "Disposição candidata para se preparar, organizar materiais e acompanhar tarefas e deveres no repertório representado pelos marcadores desta edição."
+    },
+    {
+      "id": "bffm-estabilidade",
+      "version": 2,
+      "kind": "construto",
+      "label": "Estabilidade emocional",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ],
+      "definition": "Polo candidato de menor reatividade afetiva negativa e menor variação de humor nas situações abrangidas pelos marcadores desta edição."
+    },
+    {
+      "id": "bffm-intelecto",
+      "version": 2,
+      "kind": "construto",
+      "label": "Intelecto e imaginação",
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ipip-bffm"
+      ],
+      "definition": "Disposição candidata para o interesse por ideias e para a atividade imaginativa no repertório abordado pelos marcadores verbais desta edição."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "marcadores-cinco-grandes",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-extroversao",
+        "version": 2
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-amabilidade",
+        "version": 2
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-conscienciosidade",
+        "version": 2
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-estabilidade",
+        "version": 2
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bffm-intelecto",
+        "version": 2
+      },
+      "to": {
+        "id": "marcadores-cinco-grandes",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "preparacao-rotinas",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": []
+    },
+    {
+      "from": {
+        "id": "bfas-volatilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-estabilidade",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-retraimento",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-estabilidade",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-compaixao",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-amabilidade",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-polidez",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-amabilidade",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-diligencia",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-ordem",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-entusiasmo",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-intelecto",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-intelecto",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfas-abertura",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-intelecto",
+        "version": 2
+      },
+      "predicate": "relacionado",
+      "source_ids": [
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "atq-sociabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "ab5c-i",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "ab5c-ii",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-amabilidade",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "ab5c-iii",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "ab5c-iv",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-estabilidade",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "ab5c-v",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-intelecto",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "ipip-ab5c-preliminar"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfi2-ex",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-extroversao",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfi2-am",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-amabilidade",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfi2-co",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-conscienciosidade",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfi2-en",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-estabilidade",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "bfi2-ab",
+        "version": 1
+      },
+      "to": {
+        "id": "bffm-intelecto",
+        "version": 2
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "soto-john-bfi2-2017"
+      ]
+    }
+  ],
+  "sources": []
+}

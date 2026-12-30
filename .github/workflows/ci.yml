@@ -1,0 +1,150 @@
+name: Verificação da Fase 0
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic:
+    name: Testes sintéticos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Preparar dependências web
+        id: playwright-version
+        run: |
+          npm --prefix web ci
+          version=$(node -p 'require("./web/package-lock.json").packages["node_modules/@playwright/test"].version')
+          test -n "$version"
+          echo "key=playwright-v1-$RUNNER_OS-ubuntu24.04-$RUNNER_ARCH-$version" >> "$GITHUB_OUTPUT"
+      - name: Restaurar cache dos navegadores e pacotes do sistema
+        id: playwright-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/playwright-apt-cache
+          key: ${{ steps.playwright-version.outputs.key }}
+      - name: Instalar dependências do sistema e navegadores
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          sudo tee /etc/apt/apt.conf.d/99-hirs-playwright >/dev/null <<'EOF'
+          Acquire::Retries "3";
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          APT::Keep-Downloaded-Packages "true";
+          EOF
+
+          mkdir -p "$HOME/playwright-apt-cache"
+          shopt -s nullglob
+          cached=("$HOME"/playwright-apt-cache/*.deb)
+          if (( ${#cached[@]} > 0 )); then
+            sudo cp -a "${cached[@]}" /var/cache/apt/archives/
+          fi
+
+          # Baixar antes de instalar permite interromper um download lento sem interromper o dpkg.
+          echo 'APT::Get::Download-Only "true";' | sudo tee /etc/apt/apt.conf.d/99-hirs-playwright-download >/dev/null
+          download_deps() {
+            (cd web && sudo env "PATH=$PATH" timeout --kill-after=10s "$1" node "$GITHUB_WORKSPACE/web/node_modules/@playwright/test/cli.js" install-deps chromium webkit)
+          }
+          if ! download_deps 6m; then
+            echo "::warning::Download dos pacotes do sistema falhou ou excedeu 6 minutos; tentando o espelho oficial archive.ubuntu.com."
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+              if [ -f "$file" ]; then
+                sudo sed -i -E 's#http://(azure\.archive|us-east-2\.ec2\.archive)\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$file"
+              fi
+            done
+            sleep 2
+            download_deps 8m
+          fi
+          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright-download
+          (cd web && npx playwright install-deps chromium webkit)
+          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright
+
+          downloaded=(/var/cache/apt/archives/*.deb)
+          if (( ${#downloaded[@]} > 0 )); then
+            cp -a "${downloaded[@]}" "$HOME/playwright-apt-cache/"
+          fi
+          shopt -u nullglob
+
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            (cd web && npx playwright install chromium webkit)
+          fi
+      - name: Salvar cache dos navegadores e pacotes do sistema
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/playwright-apt-cache
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
+      - name: Rust e SQLCipher
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked
+          cargo build --locked
+          bash scripts/preflight --permissions
+      - name: Contratos dos catálogos e automação
+        run: |
+          python3 -m venv "$RUNNER_TEMP/hirs-venv"
+          "$RUNNER_TEMP/hirs-venv/bin/pip" install -r tests/requirements.txt
+          "$RUNNER_TEMP/hirs-venv/bin/python" -m unittest discover -s tests -v
+      - name: Interface e navegadores
+        run: |
+          npm --prefix web run build
+          npm --prefix web test
+
+  secrets:
+    name: Varredura de segredos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Gitleaks
+        run: |
+          cd "$RUNNER_TEMP"
+          asset=gitleaks_8.30.0_linux_x64.tar.gz
+          curl -fsSLo "$asset" "https://github.com/gitleaks/gitleaks/releases/download/v8.30.0/$asset"
+          python3 "$GITHUB_WORKSPACE/scripts/verify_checksum.py" "$asset" 79a3ab579b53f71efd634f3aaf7e04a0fa0cf206b7ed434638d1547a2470a66e
+          tar -xzf "$asset" gitleaks
+          cd "$GITHUB_WORKSPACE"
+          "$RUNNER_TEMP/gitleaks" git --redact .
+
+  result:
+    name: Resultado da verificação
+    needs: [synthetic, secrets]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      HIRS_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      HIRS_SYNTHETIC: ${{ needs.synthetic.result }}
+      HIRS_SECRETS: ${{ needs.secrets.result }}
+    steps:
+      - name: Registrar resultado no GitHub Actions
+        run: |
+          {
+            printf '### Verificação HIRS\n\n'
+            printf -- '- SHA publicado: `%s`\n' "$HIRS_HEAD"
+            printf -- '- Evento: `%s`\n' "$GITHUB_EVENT_NAME"
+            printf -- '- Testes sintéticos: `%s`\n' "$HIRS_SYNTHETIC"
+            printf -- '- Varredura de segredos: `%s`\n' "$HIRS_SECRETS"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$HIRS_SYNTHETIC" != success || "$HIRS_SECRETS" != success ]]; then
+            echo "::error::Verificação bloqueada. Consulte os jobs e logs da execução."
+            exit 1
+          fi

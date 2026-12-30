@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro de instrumentos e tarefas de desenvolvimento",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "instruments",
+    "development_fixtures"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "instruments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instrument"
+      }
+    },
+    "development_fixtures": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixture"
+      }
+    }
+  },
+  "$defs": {
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "name",
+        "source",
+        "construct_ids",
+        "language",
+        "population",
+        "license",
+        "brazilian_validation",
+        "satepsi",
+        "administration",
+        "scoring"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "construct_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "uniqueItems": true
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$"
+        },
+        "population": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brazilian_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "nao_avaliada",
+                "em_revisao",
+                "evidencia_documentada"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "satepsi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "checked_on",
+            "source"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "nao_consultado",
+                "nao_aplicavel",
+                "favoravel",
+                "desfavoravel",
+                "nao_avaliado"
+              ]
+            },
+            "checked_on": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "administration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "restrictions"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "somente_desenvolvimento",
+                "bloqueado",
+                "uso_autorizado_em_protocolo"
+              ]
+            },
+            "restrictions": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "scoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "version",
+            "uncertainty"
+          ],
+          "properties": {
+            "method": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "uncertainty": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "brazilian_validation": {
+                "properties": {
+                  "status": {
+                    "const": "evidencia_documentada"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "brazilian_validation": {
+                "properties": {
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "satepsi": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "favoravel",
+                      "desfavoravel",
+                      "nao_avaliado"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "satepsi": {
+                "properties": {
+                  "checked_on": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "name",
+        "source",
+        "construct_ids",
+        "language",
+        "population",
+        "license",
+        "brazilian_validation",
+        "satepsi",
+        "administration",
+        "scoring"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "construct_ids": {
+          "const": []
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$"
+        },
+        "population": {
+          "type": "null"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "brazilian_validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "nao_avaliada",
+                "em_revisao",
+                "evidencia_documentada"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "satepsi": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "checked_on",
+            "source"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "nao_consultado",
+                "nao_aplicavel",
+                "favoravel",
+                "desfavoravel",
+                "nao_avaliado"
+              ]
+            },
+            "checked_on": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "administration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "restrictions"
+          ],
+          "properties": {
+            "status": {
+              "const": "somente_desenvolvimento"
+            },
+            "restrictions": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "scoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "version",
+            "uncertainty"
+          ],
+          "properties": {
+            "method": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "version": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "uncertainty": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

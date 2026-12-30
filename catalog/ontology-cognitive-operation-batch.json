@@ -1,0 +1,1478 @@
+{
+  "base_release": "0.22.0",
+  "release": "0.23.0",
+  "nodes": [
+    {
+      "id": "wolfe-busca-visual",
+      "kind": "subdominio",
+      "label": "Busca visual guiada",
+      "definition": "Modelo de seleção de informação visual para localizar alvos em cenas ou arranjos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "wolfe-busca-objetivo",
+      "kind": "construto",
+      "label": "Guiamento pela propriedade do alvo",
+      "definition": "Priorização deliberada de características relevantes ao que se procura.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-objetivo",
+      "kind": "indicador",
+      "label": "Resposta sob propriedade-alvo explícita",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Guardar a instrução, o alvo, as opções e o instante da observação."
+    },
+    {
+      "id": "wolfe-busca-saliencia",
+      "kind": "construto",
+      "label": "Saliência relativa do estímulo",
+      "definition": "Destaque de um elemento em comparação às características de sua vizinhança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-saliencia",
+      "kind": "indicador",
+      "label": "Resposta quando muda o contraste local",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Conservar o arranjo e a mudança de contraste, mantendo a tarefa e o alvo constantes."
+    },
+    {
+      "id": "wolfe-busca-historico",
+      "kind": "construto",
+      "label": "Histórico recente de seleção",
+      "definition": "Influência da seleção anterior sobre os elementos priorizados em uma nova busca.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-historico",
+      "kind": "indicador",
+      "label": "Repetição da propriedade-alvo entre ocasiões",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Anotar a propriedade usada nas duas buscas e conservar a ordem das respostas."
+    },
+    {
+      "id": "wolfe-busca-recompensa",
+      "kind": "construto",
+      "label": "Histórico de recompensa na busca",
+      "definition": "Influência de recompensas anteriores na seleção de características ou localizações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-recompensa",
+      "kind": "indicador",
+      "label": "Retorno associado a uma escolha de busca",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Guardar a associação apresentada e a escolha posterior; conservar ensaios sem retorno."
+    },
+    {
+      "id": "wolfe-busca-cena",
+      "kind": "construto",
+      "label": "Restrição de busca pela estrutura da cena",
+      "definition": "Uso do conhecimento sobre onde objetos costumam aparecer em um contexto visual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-cena",
+      "kind": "indicador",
+      "label": "Região esperada antes da busca",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Registrar expectativa de localização antes de iniciar e região em que o objeto foi encontrado."
+    },
+    {
+      "id": "wolfe-busca-conjunto",
+      "kind": "construto",
+      "label": "Sensibilidade ao tamanho do conjunto de busca",
+      "definition": "Dependência observada entre quantidade de elementos examináveis e respostas em condições especificadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "id": "hirs29-busca-alvo",
+      "kind": "indicador",
+      "label": "Resposta à presença do alvo por tamanho do conjunto",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ],
+      "operationalization": "Registrar quantidade de símbolos, alvo presente ou ausente, escolha, omissão e latência de software."
+    },
+    {
+      "id": "cerq-repertorio-cognitivo",
+      "kind": "subdominio",
+      "label": "Estratégias cognitivas após eventos negativos",
+      "definition": "Taxonomia de estratégias cognitivas descritas pelo CERQ após experiências adversas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "cerq-autoculpa",
+      "kind": "faceta",
+      "label": "Autoculpabilização no CERQ",
+      "definition": "Atribuição a si da responsabilidade por um acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-autoculpa",
+      "kind": "indicador",
+      "label": "Responsabilidade atribuída a si",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-aceitacao",
+      "kind": "faceta",
+      "label": "Aceitação no CERQ",
+      "definition": "Reconhecimento da situação vivida como algo que aconteceu.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-aceitacao",
+      "kind": "indicador",
+      "label": "Aspecto da situação reconhecido",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-ruminacao",
+      "kind": "faceta",
+      "label": "Ruminação no CERQ",
+      "definition": "Retorno repetido a pensamentos e sentimentos associados ao evento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-ruminacao",
+      "kind": "indicador",
+      "label": "Retornos relatados ao mesmo tema",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-foco-positivo",
+      "kind": "faceta",
+      "label": "Redirecionamento a conteúdo positivo",
+      "definition": "Mudança de foco do evento para uma lembrança ou atividade mental agradável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-foco-positivo",
+      "kind": "indicador",
+      "label": "Mudança relatada no foco mental",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-planejamento",
+      "kind": "faceta",
+      "label": "Foco no planejamento após o evento",
+      "definition": "Pensar em ações e etapas possíveis diante da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-planejamento",
+      "kind": "indicador",
+      "label": "Próxima etapa imaginada",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-reavaliacao",
+      "kind": "faceta",
+      "label": "Reavaliação positiva no CERQ",
+      "definition": "Construção de um possível sentido positivo em relação ao acontecimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-reavaliacao",
+      "kind": "indicador",
+      "label": "Nova interpretação relatada",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-perspectiva",
+      "kind": "faceta",
+      "label": "Colocar em perspectiva no CERQ",
+      "definition": "Considerar a gravidade relativa do evento por comparação a outro ponto de referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-perspectiva",
+      "kind": "indicador",
+      "label": "Ponto de comparação declarado",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-catastrofizacao",
+      "kind": "faceta",
+      "label": "Catastrofização no CERQ",
+      "definition": "Representação intensa da gravidade ou das consequências negativas percebidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-catastrofizacao",
+      "kind": "indicador",
+      "label": "Pior consequência que a pessoa imaginou",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "cerq-culpa-outros",
+      "kind": "faceta",
+      "label": "Culpabilização de outras pessoas no CERQ",
+      "definition": "Atribuição de responsabilidade pelo ocorrido a outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "id": "hirs29-cerq-culpa-outros",
+      "kind": "indicador",
+      "label": "Responsabilidade atribuída a outra parte",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ],
+      "operationalization": "Anotar o trecho em palavras próprias e marcar se o relato foi contemporâneo ou lembrado."
+    },
+    {
+      "id": "gdms-estilos-decisao",
+      "kind": "subdominio",
+      "label": "Estilos gerais de tomada de decisão",
+      "definition": "Taxonomia de abordagens habituais consideradas na elaboração do GDMS.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "gdms-racional",
+      "kind": "faceta",
+      "label": "Estilo racional no GDMS",
+      "definition": "Busca sistemática de informação e consideração explícita de opções.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-racional",
+      "kind": "indicador",
+      "label": "Critério usado para comparar opções",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-intuitivo",
+      "kind": "faceta",
+      "label": "Estilo intuitivo no GDMS",
+      "definition": "Recurso a impressões ou sensações imediatas ao decidir.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-intuitivo",
+      "kind": "indicador",
+      "label": "Impressão inicial declarada",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-dependente",
+      "kind": "faceta",
+      "label": "Estilo dependente no GDMS",
+      "definition": "Recurso a orientação ou conselho de outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-dependente",
+      "kind": "indicador",
+      "label": "Conselho procurado para uma escolha",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-evitativo",
+      "kind": "faceta",
+      "label": "Estilo evitativo no GDMS",
+      "definition": "Adiamento ou esquiva ao enfrentar a decisão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-evitativo",
+      "kind": "indicador",
+      "label": "Adiamento relatado e prazo associado",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "gdms-espontaneo",
+      "kind": "faceta",
+      "label": "Estilo espontâneo no GDMS",
+      "definition": "Preferência por fechar uma decisão com rapidez.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "id": "hirs29-gdms-espontaneo",
+      "kind": "indicador",
+      "label": "Prazo desejado para encerrar a escolha",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ],
+      "operationalization": "Guardar a ação, o critério ou a impressão com o momento e as opções que ainda estavam disponíveis."
+    },
+    {
+      "id": "dospert-contextos",
+      "kind": "subdominio",
+      "label": "Domínios de risco no DOSPERT",
+      "definition": "Taxonomia de contextos de decisão na forma adulta revisada de risco específico por domínio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "dospert-etico",
+      "kind": "faceta",
+      "label": "Risco em decisões éticas",
+      "definition": "Escolhas cujas consequências podem envolver uma regra ética ou obrigação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-etico",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto ético",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-financeiro",
+      "kind": "faceta",
+      "label": "Risco em decisões financeiras",
+      "definition": "Escolhas com consequências monetárias incertas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-financeiro",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto financeiro",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-saude",
+      "kind": "faceta",
+      "label": "Risco em saúde e segurança",
+      "definition": "Escolhas com possíveis consequências para saúde ou segurança.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-saude",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto de saúde e segurança",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-recreativo",
+      "kind": "faceta",
+      "label": "Risco em atividades recreativas",
+      "definition": "Escolhas com consequências incertas em atividades de lazer.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-recreativo",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto recreativo",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    },
+    {
+      "id": "dospert-social",
+      "kind": "faceta",
+      "label": "Risco em situações sociais",
+      "definition": "Escolhas com possíveis consequências interacionais ou reputacionais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "id": "hirs29-risco-social",
+      "kind": "indicador",
+      "label": "Consequência incerta descrita em contexto social",
+      "definition": "Proposta de registro descritivo para o desenho e contexto declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ],
+      "operationalization": "Registrar contexto, alternativa, consequência esperada e fonte da expectativa. Separar possibilidade de resultado observado."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-15",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-objetivo",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-objetivo",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-objetivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-saliencia",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-saliencia",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-saliencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-historico",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-historico",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-historico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-recompensa",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-recompensa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-cena",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "wolfe-busca-conjunto",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-visual",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-busca-alvo",
+        "version": 1
+      },
+      "to": {
+        "id": "wolfe-busca-conjunto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "wolfe-gs6-2021"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-autoculpa",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-autoculpa",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-autoculpa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-aceitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-aceitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-aceitacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-ruminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-ruminacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-ruminacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-foco-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-foco-positivo",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-foco-positivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-planejamento",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-planejamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-reavaliacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-reavaliacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-perspectiva",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-perspectiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-catastrofizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-catastrofizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-catastrofizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "cerq-culpa-outros",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-repertorio-cognitivo",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-cerq-culpa-outros",
+        "version": 1
+      },
+      "to": {
+        "id": "cerq-culpa-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "garnefski-cerq-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-racional",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-racional",
+        "version": 1
+      },
+      "to": {
+        "id": "mdmq-vigilancia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "scott-bruce-estilos-1995",
+        "mdmq-br-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-racional",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-racional",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-intuitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-intuitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-intuitivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-dependente",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-dependente",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-dependente",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-evitativo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-evitativo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-evitativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "gdms-espontaneo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-estilos-decisao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-gdms-espontaneo",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-espontaneo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-23",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-etico",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-etico",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-etico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-financeiro",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-financeiro",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-financeiro",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-saude",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-saude",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-recreativo",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-recreativo",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-recreativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "dospert-social",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-contextos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs29-risco-social",
+        "version": 1
+      },
+      "to": {
+        "id": "dospert-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "blais-weber-dospert-2006"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "wolfe-gs6-2021",
+      "citation": "Wolfe, J. M. (2021). Guided Search 6.0: An updated model of visual search. Psychonomic Bulletin & Review, 28, 1060–1092.",
+      "locator": "https://doi.org/10.3758/s13423-020-01859-9",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "garnefski-cerq-2001",
+      "citation": "Garnefski, N., Kraaij, V. e Spinhoven, P. (2001). Negative life events, cognitive emotion regulation and emotional problems. Personality and Individual Differences, 30(8), 1311–1327.",
+      "locator": "https://doi.org/10.1016/S0191-8869(00)00113-6",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "scott-bruce-estilos-1995",
+      "citation": "Scott, S. G. e Bruce, R. A. (1995). Decision-making style: The development and assessment of a new measure. Educational and Psychological Measurement, 55(5), 818–831.",
+      "locator": "https://doi.org/10.1177/0013164495055005017",
+      "accessed_on": "2026-12-06"
+    },
+    {
+      "id": "blais-weber-dospert-2006",
+      "citation": "Blais, A.-R. e Weber, E. U. (2006). A Domain-Specific Risk-Taking (DOSPERT) scale for adult populations. Judgment and Decision Making, 1(1), 33–47.",
+      "locator": "https://doi.org/10.1017/S1930297500000334",
+      "accessed_on": "2026-12-06"
+    }
+  ]
+}

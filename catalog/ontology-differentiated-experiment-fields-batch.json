@@ -1,0 +1,225 @@
+{
+  "base_release": "0.166.0",
+  "release": "0.167.0",
+  "nodes": [
+    {
+      "id": "hirs167-proporcao-contagem-declarada",
+      "kind": "indicador",
+      "label": "Propostas comparadas por contagem declarada",
+      "definition": "Quantidade de tentativas com decisão nas quais a pessoa declarou considerar somente o número marcado ou somente o total, em vez de registrar produtos cruzados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Em propostas de quantidades como numerador e denominador, registrar o procedimento declarado depois da decisão."
+    },
+    {
+      "id": "hirs167-proporcao-produtos-incompativeis",
+      "kind": "indicador",
+      "label": "Cálculos declarados que divergem dos produtos esperados",
+      "definition": "Quantidade de tentativas respondidas nas quais a dupla de produtos informada não coincide com os produtos calculáveis pelas cartas da opção escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Comparar os dois números digitados com os produtos correspondentes ao material da tentativa."
+    },
+    {
+      "id": "hirs167-proporcao-escolha-divergente-com-produtos",
+      "kind": "indicador",
+      "label": "Escolhas divergentes apesar de produtos confirmados",
+      "definition": "Quantidade de tentativas com dupla de produtos verificada, nas quais a opção escolhida não corresponde à relação esperada no desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Identificar a escolha divergente somente no subconjunto em que as duas multiplicações registradas conferem."
+    },
+    {
+      "id": "hirs167-personagem-informacao-insuficiente",
+      "kind": "indicador",
+      "label": "Indicação de que falta informação sobre a personagem",
+      "definition": "Quantidade de vezes em que a pessoa selecionou explicitamente informação insuficiente sobre o acesso da personagem à atualização.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ],
+      "operationalization": "Confrontar cada resposta explícita com a condição de acesso apresentada no cenário e registrar a escolha de informação insuficiente."
+    },
+    {
+      "id": "hirs167-prospectiva-ocorrencia-de-marca-na-janela-completa",
+      "kind": "indicador",
+      "label": "Presença ou ausência de marca em janelas completas",
+      "definition": "Distribuição das janelas completas com e sem ação de marcação, separada pelo tipo de estímulo apresentado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Cotejar complete_marked e complete_unmarked na mesma condição, deixando as janelas puladas ou interrompidas fora dessa comparação."
+    },
+    {
+      "id": "hirs167-prospectiva-marca-em-janela-parcial",
+      "kind": "indicador",
+      "label": "Marca anterior ao fim de uma janela pulada ou interrompida",
+      "definition": "Quantidade de janelas interrompidas ou voluntariamente puladas que ainda contêm uma marca registrada antes de encerrar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ],
+      "operationalization": "Preservar a marca quando uma janela termina antecipadamente. Manter tentativa, tipo de estímulo e forma de encerramento em campos próprios."
+    },
+    {
+      "id": "hirs167-segmentos-indeterminacao-explicita",
+      "kind": "indicador",
+      "label": "Comprimento declarado indeterminado em uma comparação visual",
+      "definition": "Quantidade de comparações de segmentos em que a pessoa escolheu explicitamente o estado de indeterminação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Contar a opção de indeterminação de forma distinta das três escolhas geométricas, da recusa e do prazo esgotado."
+    },
+    {
+      "id": "hirs167-verbal-palavra-alvo-em-posicao-diferente",
+      "kind": "indicador",
+      "label": "Palavra do conjunto-alvo lembrada em posição diferente",
+      "definition": "Número de posições em que foi evocada uma palavra do conjunto-alvo da tentativa, em uma posição diferente da esperada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ],
+      "operationalization": "Cotejar escolha e ordem com a sequência-alvo e manter separadas as condições de interferência visual e verbal."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs167-proporcao-contagem-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gf-rq",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-proporcao-produtos-incompativeis",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gf-rq",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-proporcao-escolha-divergente-com-produtos",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gf-rq",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-personagem-informacao-insuficiente",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-prospectiva-ocorrencia-de-marca-na-janela-completa",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-prospectiva-marca-em-janela-parcial",
+        "version": 1
+      },
+      "to": {
+        "id": "einstein-acao-evento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "einstein-mcdaniel-prospectiva-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-segmentos-indeterminacao-explicita",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-il",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs167-verbal-palavra-alvo-em-posicao-diferente",
+        "version": 1
+      },
+      "to": {
+        "id": "baddeley-fonologico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "baddeley-buffer-2000"
+      ]
+    }
+  ],
+  "sources": []
+}

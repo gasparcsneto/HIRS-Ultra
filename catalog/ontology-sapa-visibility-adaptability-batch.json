@@ -1,0 +1,115 @@
+{
+  "base_release": "0.51.0",
+  "release": "0.52.0",
+  "nodes": [
+    {
+      "id": "sapa-preferencia-por-imagem-comum",
+      "kind": "faceta",
+      "label": "Preferência por ser percebido como alguém comum (SPI-27)",
+      "definition": "Preferência declarada por uma imagem social percebida como comum ou pouco diferenciada em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "hirs52-imagem-comum-preferida-em-ocasiao",
+      "kind": "indicador",
+      "label": "Imagem social comum preferida em uma ocasião",
+      "definition": "Relato de como a pessoa queria ser percebida numa ocasião e do valor atribuído a parecer semelhante ou diferente das demais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Descrever em termos genéricos a ocasião, a imagem desejada e o motivo. Distinguir vontade de parecer comum, observância de regras e percepção sobre como os outros realmente reagiram. Registrar motivo alternativo, ausência, incerteza ou recusa."
+    },
+    {
+      "id": "sapa-adaptabilidade-percebida",
+      "kind": "faceta",
+      "label": "Adaptabilidade percebida diante de mudanças (SPI-27)",
+      "definition": "Disposição autorrelatada para se ajustar a mudanças nas condições de uma atividade cotidiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "hirs52-ajuste-percebido-a-mudanca-de-rotina",
+      "kind": "indicador",
+      "label": "Ajuste percebido diante de mudança de rotina",
+      "definition": "Relato da facilidade ou dificuldade percebida para se ajustar depois de uma alteração de rotina, com situação e intervalo identificados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ],
+      "operationalization": "Separar a mudança, o ajuste que a pessoa relata ter tentado e a facilidade percebida. Informar o intervalo do episódio e registrar ausência de ajuste ou informação. Distinguir interesse pela novidade, concessão interpessoal e correção observável da tarefa."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "sapa-preferencia-por-imagem-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs52-imagem-comum-preferida-em-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-preferencia-por-imagem-comum",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-adaptabilidade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs52-ajuste-percebido-a-mudanca-de-rotina",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-adaptabilidade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    }
+  ],
+  "sources": []
+}

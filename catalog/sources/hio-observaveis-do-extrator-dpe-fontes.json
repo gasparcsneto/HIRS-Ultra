@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hirs-dpe-extrator-1-5-0",
+    "citation": "HIRS Ultra. Extrator DPE 1.5.0, rotina de preparação do canal, segmentação e redução do documento. Implementação fixada em a70d8de7842b3ece3f0db59874e6d713710a76a4, ancestral da referência do PR #33. Campos descritivos de engenharia de observação.",
+    "locator": "https://github.com/gasparcsneto/HIRS-Ultra/blob/a70d8de7842b3ece3f0db59874e6d713710a76a4/server/src/storage/digital.rs",
+    "accessed_on": "2026-12-13"
+  },
+  {
+    "id": "covington-mcfall-mattr-2010",
+    "citation": "Covington, M. A. e McFall, J. D. (2010). Cutting the Gordian Knot: The Moving-Average Type–Token Ratio (MATTR). Journal of Quantitative Linguistics, 17(2), 94–100. DOI e metadados conferidos no Crossref. A janela de vinte sequências e a segmentação são especificações locais do DPE 1.5.0.",
+    "locator": "https://doi.org/10.1080/09296171003643098",
+    "accessed_on": "2026-12-13"
+  }
+]

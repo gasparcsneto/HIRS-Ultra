@@ -1,0 +1,279 @@
+{
+  "base_release": "0.94.0",
+  "release": "0.95.0",
+  "nodes": [
+    {
+      "id": "hirs95-previsao-por-sinal-apos-exposicoes-simbolicas",
+      "kind": "indicador",
+      "label": "Previsão por sinal antes e depois de exposições simbólicas",
+      "definition": "Comparação de previsões sobre o tipo de retorno simbólico após sinais distintos, com ação e contexto constantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registrar inicialmente a previsão ou desconhecimento, apresentar blocos de exposições onde ambos os sinais sempre recebem retorno simbólico e comparar a previsão posterior. Situação autoral neutra e voluntária, com a mesma quantidade de retorno em todas as condições e sem valor material. Guardar categoria de reconhecimento do valor, se informado. Antes da primeira exposição e após o bloco comparável, antes de explicar qualquer relação. Reconhecer o sinal ou registrar expectativa uma única vez não estabelece mudança associada. Se o retorno não for valorizado pela pessoa, interpretar apenas como previsão categórica. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-previsao-por-acao-apos-exposicoes-simbolicas",
+      "kind": "indicador",
+      "label": "Previsão por ação antes e depois de exposições simbólicas",
+      "definition": "Comparação de qual tipo de retorno simbólico a pessoa espera após cada ação, antes e depois de exposições com estímulos e contexto constantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Manter aparência e contexto, contrabalancear ação e tipo de retorno, e separar escolha de previsão registrada. Apresentar retorno simbólico em todas as ocorrências. Caso ficcional, com opções equivalentes em esforço e sem sanção ou benefício material, facultando deixar preferência ou valor relativo indeterminados. Na previsão inicial e depois do conjunto de exposições, antes de explicar o mapeamento. Preferência motora, sequência memorizada e instrução explícita sobre a correspondência têm outros objetos. O registro não mede aprendizagem latente ou motivação. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-previsao-em-contextos-com-sinal-e-acao-constantes",
+      "kind": "indicador",
+      "label": "Previsão em contextos com sinal e ação constantes",
+      "definition": "Comparação de mudança de previsão entre contextos inteiros, mantendo o elemento local e a ação iguais enquanto varia o contexto do retorno simbólico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Planejar dois blocos autorais com conjuntos distintos de condições de fundo e a mesma ação e pista local. Alternar a ordem dos contextos, mantendo retorno simbólico em todos os casos. Caso facultativo de baixo risco em que a configuração contextual se distingue do sinal discreto e permanece estável em cada bloco. Antes de apresentar o retorno em cada contexto e ao final de exposições comparáveis, registrando ordem. O efeito de mudar apenas cor, regra ou posição temporal não caracteriza diferença de contexto. Sem identificação separável, a observação permanece indeterminada. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-motivo-identitario-de-avaliacao-positiva-de-si",
+      "kind": "indicador",
+      "label": "Avaliação positiva de si como motivo identitário",
+      "definition": "Relato facultativo de que a pessoa inclui um elemento ao se descrever porque ele ajuda a sustentar uma avaliação positiva de si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ],
+      "operationalization": "Guardar categoria de elemento identitário e motivo declarado, permitindo resposta sem esse motivo ou com mais de um motivo. Reflexão voluntária sobre descrição genérica, sem solicitar atributo sensível, avaliação de terceiros ou um escore global. Na escolha de como se descrever, antes de receber comentário ou validação externa. Autoavaliação positiva e desejo de aprovação não demonstram a razão identitária. O registro não mede autoestima. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-origem-cultural-atribuida-a-explicacao-de-aprendizagem",
+      "kind": "indicador",
+      "label": "Origem cultural atribuída a explicação sobre aprender",
+      "definition": "Relato de que a pessoa associa uma explicação própria sobre o aprendizado a ensino, material ou repertório compartilhado que identifica como fonte.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Guardar categorias de explicação e origem declarada, incluindo origens múltiplas, não lembradas ou reelaboração sem fonte externa identificada. Recordação genérica facultativa de aprendizagem, sem nomes de instituições ou pessoas, citações, material original de terceiros ou identificação. Após identificar uma explicação própria, antes de reconstituir sua proveniência por outros meios. Frequentar aula ou discutir entre pares não demonstra que a explicação teve origem nessa experiência. A atribuição não verifica causalidade. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-profundidade-do-sono-declarada-ao-despertar",
+      "kind": "indicador",
+      "label": "Profundidade do sono declarada ao despertar",
+      "definition": "Relato de profundidade percebida do sono em um período definido pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ],
+      "operationalization": "Guardar apenas a categoria de profundidade que a pessoa descreve e a janela aproximada, mantendo satisfação, duração ou reparação como campos diferentes. Registro facultativo de noite ou período já ocorrido, sem dispositivo, história clínica, data exata ou instrução para mudar hábitos de sono. Ao despertar ou na recordação posterior de uma janela reconhecível, indicando qual foi a ocasião da resposta. Repouso reparador, fadiga e tempo dormido têm outros referentes. O relato não identifica fases ou condição de sono. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir",
+      "kind": "indicador",
+      "label": "Propriedade apreciada e disposição de prosseguir",
+      "definition": "Registro de propriedade percebida que a pessoa aprecia num encontro com arte ou natureza e da sua disposição voluntária de seguir observando.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Guardar categoria da propriedade julgada e a escolha de prosseguir, destacando possibilidade de admiração sem continuar e de continuar por outro motivo. Contato facultativo com material original neutro, sem avaliação de obra protegida, norma de qualidade ou dados pessoais. Após conhecer a propriedade e antes de comentário ou teste de desempenho. Sentir beleza e descrever uma propriedade apreciada são operações distintas. A continuidade não mede uma disposição estável. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional",
+      "kind": "indicador",
+      "label": "Oferta opcional de auxílio em situação fictícia",
+      "definition": "Escolha declarada de oferecer auxílio diante de necessidade prática descrita, quando o auxílio exige escolher uma etapa adicional opcional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Apresentar caso autoral com necessidade prática explícita, opção de auxiliar, alternativa de seguir sem auxiliar e categoria de razão. Guardar escolha e razão separadamente. Cena cooperativa fictícia e neutra, sem simulação de dor ou custo material, sanção, benefício ou obrigação de ajudar. Após apresentar a necessidade e antes de mostrar eventual desfecho do auxílio. Simpatia, favor obrigatório e resultado presumido não estabelecem oferta voluntária. Uma escolha situada não representa altruísmo como traço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-excecao-declarada-para-o-proprio-papel",
+      "kind": "indicador",
+      "label": "Exceção declarada para o próprio papel",
+      "definition": "Registro de se a pessoa considera aplicável uma exceção favorável ao próprio papel em cenário onde os critérios são iguais para todos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ],
+      "operationalization": "Explicitar em caso original os papéis e critérios equivalentes. Pedir escolha e razão categórica sem exigir justificativa. Cena neutra e fictícia, sem recursos reais, diferenças de necessidade ou recompensas. Permitir regra uniforme ou referência indeterminada. Depois de conhecer os critérios, antes da execução ou comentário. Preferir uma opção ou reconhecer necessidade legítima que altera o critério não estabelece pretensão. A resposta não mede traço nem diagnóstico. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs95-acesso-a-servico-geral-de-apoio-social",
+      "kind": "indicador",
+      "label": "Acesso a serviço geral de apoio social",
+      "definition": "Registro de condição institucional apresentada para recorrer a serviço geral de apoio social em uma ocasião.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Classificar serviço descrito, requisito de acesso e disponibilidade, distinguindo apoio institucional, benefício financeiro e ajuda informal. Vinheta autoral impessoal de comunidade fictícia, sem identificar serviço de pessoa real, registro administrativo ou informação clínica. Antes de indicar se o serviço foi procurado ou surtiu algum efeito. A oferta de ajuda por amizade e o acesso a assistência clínica têm outros referentes. Não produzir qualificador funcional ou inferir efeito do serviço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs95-previsao-por-sinal-apos-exposicoes-simbolicas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa-referencia-ao-estimulo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-previsao-por-acao-apos-exposicoes-simbolicas",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa-referencia-a-acao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-previsao-em-contextos-com-sinal-e-acao-constantes",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-aprendizagem-recompensa-referencia-ao-contexto",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-motivo-identitario-de-avaliacao-positiva-de-si",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-autoestima-identitaria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-origem-cultural-atribuida-a-explicacao-de-aprendizagem",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-origem-aprendizagem-cultural",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-profundidade-do-sono-declarada-ao-despertar",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-sono-profundidade-percebida",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-propriedade-apreciada-e-disposicao-para-prosseguir",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-apreco-estetico",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-oferta-opcional-de-auxilio-com-etapa-adicional",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-altruismo-intersticial",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-excecao-declarada-para-o-proprio-papel",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-pretensao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs95-acesso-a-servico-geral-de-apoio-social",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-e575",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    }
+  ],
+  "sources": []
+}

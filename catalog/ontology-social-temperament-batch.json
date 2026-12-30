@@ -1,0 +1,870 @@
+{
+  "base_release": "0.33.0",
+  "release": "0.34.0",
+  "nodes": [
+    {
+      "id": "higgins-focos-regulatorios",
+      "kind": "subdominio",
+      "label": "Focos de autorregulação (Higgins)",
+      "definition": "Modos de autorregulação distinguidos pelo interesse em realizações e aspirações ou em segurança e responsabilidades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "id": "higgins-focos-regulatorios-promocao",
+      "kind": "faceta",
+      "label": "Foco de promoção (Higgins)",
+      "definition": "Orientação da autorregulação para realizar aspirações e alcançar realizações.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "id": "higgins-focos-regulatorios-prevencao",
+      "kind": "faceta",
+      "label": "Foco de prevenção (Higgins)",
+      "definition": "Orientação da autorregulação para segurança e cumprimento de responsabilidades.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "id": "elliot-metas-realizacao",
+      "kind": "subdominio",
+      "label": "Metas de realização no modelo 2 × 2",
+      "definition": "Metas organizadas pelo critério de competência, domínio ou desempenho, e pela direção, aproximação ou evitação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "id": "elliot-metas-realizacao-dominio-aproximacao",
+      "kind": "faceta",
+      "label": "Meta de aproximação de domínio",
+      "definition": "Busca de aprender ou dominar melhor uma tarefa em referência aos requisitos da tarefa ou ao próprio progresso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "id": "elliot-metas-realizacao-dominio-evitacao",
+      "kind": "faceta",
+      "label": "Meta de evitar perda ou insuficiência de domínio",
+      "definition": "Busca de evitar que a aprendizagem ou o domínio de uma tarefa fiquem aquém do padrão usado pela pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "id": "elliot-metas-realizacao-desempenho-aproximacao",
+      "kind": "faceta",
+      "label": "Meta de aproximação de desempenho comparativo",
+      "definition": "Busca de demonstrar desempenho favorável na comparação social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "id": "elliot-metas-realizacao-desempenho-evitacao",
+      "kind": "faceta",
+      "label": "Meta de evitar desempenho comparativo desfavorável",
+      "definition": "Busca de evitar um desempenho desfavorável em relação às outras pessoas usadas como referência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "id": "fenigstein-autoconsciencia",
+      "kind": "subdominio",
+      "label": "Consciência de si na estrutura de Fenigstein e colegas",
+      "definition": "Recorte em que atenção aos aspectos privados do eu, atenção aos aspectos publicamente percebidos e ansiedade social são distinguidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "id": "fenigstein-autoconsciencia-privada",
+      "kind": "faceta",
+      "label": "Autoconsciência privada",
+      "definition": "Atenção a aspectos internos de si, como o próprio estado subjetivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "id": "fenigstein-autoconsciencia-publica",
+      "kind": "faceta",
+      "label": "Autoconsciência pública",
+      "definition": "Atenção à própria apresentação e ao que pode ser percebido publicamente por outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "id": "fenigstein-autoconsciencia-ansiedade-social",
+      "kind": "faceta",
+      "label": "Ansiedade em situação social na estrutura de Fenigstein",
+      "definition": "Desconforto ou ansiedade subjetiva em circunstância social, investigados separadamente da atenção ao eu público.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "id": "gratz-recorte-conceitual-regulacao",
+      "kind": "subdominio",
+      "label": "Componentes conceituais de regulação emocional (Gratz e Roemer)",
+      "definition": "Recorte conceitual de percepção, compreensão, aceitação e modulação da resposta emocional, incluindo ação dirigida apesar do estado vivido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "id": "gratz-recorte-conceitual-regulacao-percepcao-propria",
+      "kind": "faceta",
+      "label": "Percepção da própria experiência emocional",
+      "definition": "Perceber a presença de uma experiência emocional durante uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "id": "gratz-recorte-conceitual-regulacao-compreensao-propria",
+      "kind": "faceta",
+      "label": "Compreensão da própria experiência emocional",
+      "definition": "Entender a emoção vivida e descrevê-la em termos que façam sentido para a própria pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "id": "gratz-recorte-conceitual-regulacao-aceitacao-propria",
+      "kind": "faceta",
+      "label": "Aceitação da própria experiência emocional",
+      "definition": "Admitir a experiência emocional que ocorre, incluindo quando é indesejada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "id": "gratz-recorte-conceitual-regulacao-modulacao-ativacao",
+      "kind": "faceta",
+      "label": "Modulação da resposta emocional",
+      "definition": "Ajustar a intensidade ou a forma da resposta emocional em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "id": "gratz-recorte-conceitual-regulacao-acao-dirigida",
+      "kind": "faceta",
+      "label": "Ação escolhida durante uma experiência emocional",
+      "definition": "Continuar ou realizar uma ação pretendida enquanto uma emoção está presente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "id": "epstein-modos-de-pensamento",
+      "kind": "subdominio",
+      "label": "Modos de pensamento relatados no REI de 1996",
+      "definition": "Orientações relatadas para pensamento intuitivo-experiencial e analítico-racional na abordagem de Epstein e colegas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "id": "epstein-modos-de-pensamento-engajamento-analitico",
+      "kind": "faceta",
+      "label": "Engajamento em pensamento analítico no REI de 1996",
+      "definition": "Disposição relatada de se envolver em pensamento analítico, representada por uma adaptação de Need for Cognition.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "id": "epstein-modos-de-pensamento-confianca-intuicao",
+      "kind": "faceta",
+      "label": "Confiança relatada na intuição no REI de 1996",
+      "definition": "Confiança declarada em julgamentos intuitivos decorrentes da experiência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "id": "watson-dimensoes-afetivas",
+      "kind": "subdominio",
+      "label": "Dimensões de afeto positivo e negativo no PANAS original",
+      "definition": "Organização de relatos afetivos em duas dimensões consideradas separadamente no estudo original.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "id": "watson-dimensoes-afetivas-positivo-referenciado",
+      "kind": "faceta",
+      "label": "Afeto positivo no período relatado",
+      "definition": "Experiências de afeto positivo relatadas para o período definido na observação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "id": "watson-dimensoes-afetivas-negativo-referenciado",
+      "kind": "faceta",
+      "label": "Afeto negativo no período relatado",
+      "definition": "Experiências de afeto negativo relatadas para o período definido na observação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "id": "broadbent-lapsos-cotidianos",
+      "kind": "subdominio",
+      "label": "Tipos de lapsos cotidianos relatados (Broadbent e colegas)",
+      "definition": "Recorte de relatos de falhas cotidianas de percepção, memória e ação descritas no estudo do CFQ.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "id": "broadbent-lapsos-cotidianos-percepcao",
+      "kind": "faceta",
+      "label": "Lapso cotidiano de percepção relatado",
+      "definition": "Ocorrência em que a pessoa relata ter percebido mal ou deixado de notar algo relevante para o que fazia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "id": "broadbent-lapsos-cotidianos-memoria",
+      "kind": "faceta",
+      "label": "Lapso cotidiano de memória relatado",
+      "definition": "Ocorrência em que a pessoa relata não ter recuperado informação esperada na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "id": "broadbent-lapsos-cotidianos-acao",
+      "kind": "faceta",
+      "label": "Lapso cotidiano na execução de uma ação relatado",
+      "definition": "Ocorrência em que a pessoa relata desvio involuntário da ação que pretendia executar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "higgins-focos-regulatorios",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-06",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "higgins-focos-regulatorios-promocao",
+        "version": 1
+      },
+      "to": {
+        "id": "higgins-focos-regulatorios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "higgins-focos-regulatorios-prevencao",
+        "version": 1
+      },
+      "to": {
+        "id": "higgins-focos-regulatorios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997"
+      ]
+    },
+    {
+      "from": {
+        "id": "higgins-focos-regulatorios-prevencao",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-seguranca-pessoal",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "higgins-foco-regulatorio-1997",
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "elliot-metas-realizacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-09",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "elliot-metas-realizacao-dominio-aproximacao",
+        "version": 1
+      },
+      "to": {
+        "id": "elliot-metas-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "elliot-metas-realizacao-dominio-evitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "elliot-metas-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "elliot-metas-realizacao-desempenho-aproximacao",
+        "version": 1
+      },
+      "to": {
+        "id": "elliot-metas-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "elliot-metas-realizacao-desempenho-evitacao",
+        "version": 1
+      },
+      "to": {
+        "id": "elliot-metas-realizacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "elliot-mcgregor-metas-realizacao-2001"
+      ]
+    },
+    {
+      "from": {
+        "id": "fenigstein-autoconsciencia",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "fenigstein-autoconsciencia-privada",
+        "version": 1
+      },
+      "to": {
+        "id": "fenigstein-autoconsciencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "fenigstein-autoconsciencia-privada",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc23-autopercepcao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975",
+        "nimh-rdoc-matriz-2026"
+      ]
+    },
+    {
+      "from": {
+        "id": "fenigstein-autoconsciencia-publica",
+        "version": 1
+      },
+      "to": {
+        "id": "fenigstein-autoconsciencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "fenigstein-autoconsciencia-ansiedade-social",
+        "version": 1
+      },
+      "to": {
+        "id": "fenigstein-autoconsciencia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fenigstein-autoconsciencia-1975"
+      ]
+    },
+    {
+      "from": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-04",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "gratz-recorte-conceitual-regulacao-percepcao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "gratz-recorte-conceitual-regulacao-compreensao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "gratz-recorte-conceitual-regulacao-aceitacao-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "gratz-recorte-conceitual-regulacao-modulacao-ativacao",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "gratz-recorte-conceitual-regulacao-acao-dirigida",
+        "version": 1
+      },
+      "to": {
+        "id": "gratz-recorte-conceitual-regulacao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "gratz-roemer-regulacao-afetiva-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "epstein-modos-de-pensamento",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-22",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "epstein-modos-de-pensamento-engajamento-analitico",
+        "version": 1
+      },
+      "to": {
+        "id": "epstein-modos-de-pensamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "epstein-modos-de-pensamento-engajamento-analitico",
+        "version": 1
+      },
+      "to": {
+        "id": "bfi2-curiosidade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996",
+        "soto-john-bfi2-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "epstein-modos-de-pensamento-confianca-intuicao",
+        "version": 1
+      },
+      "to": {
+        "id": "epstein-modos-de-pensamento",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996"
+      ]
+    },
+    {
+      "from": {
+        "id": "epstein-modos-de-pensamento-confianca-intuicao",
+        "version": 1
+      },
+      "to": {
+        "id": "gdms-intuitivo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "epstein-estilos-pensamento-1996",
+        "scott-bruce-estilos-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "watson-dimensoes-afetivas",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-03",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "watson-dimensoes-afetivas-positivo-referenciado",
+        "version": 1
+      },
+      "to": {
+        "id": "watson-dimensoes-afetivas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "watson-dimensoes-afetivas-positivo-referenciado",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-positivo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "watson-dimensoes-afetivas-negativo-referenciado",
+        "version": 1
+      },
+      "to": {
+        "id": "watson-dimensoes-afetivas",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988"
+      ]
+    },
+    {
+      "from": {
+        "id": "watson-dimensoes-afetivas-negativo-referenciado",
+        "version": 1
+      },
+      "to": {
+        "id": "atq-negativo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "watson-clark-tellegen-afeto-1988",
+        "rothbart-atq-temperamento"
+      ]
+    },
+    {
+      "from": {
+        "id": "broadbent-lapsos-cotidianos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-38",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "broadbent-lapsos-cotidianos-percepcao",
+        "version": 1
+      },
+      "to": {
+        "id": "broadbent-lapsos-cotidianos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "broadbent-lapsos-cotidianos-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "broadbent-lapsos-cotidianos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    },
+    {
+      "from": {
+        "id": "broadbent-lapsos-cotidianos-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "broadbent-lapsos-cotidianos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "broadbent-falhas-relatadas-1982"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "higgins-foco-regulatorio-1997",
+      "citation": "Higgins ET (1997). Beyond pleasure and pain. American Psychologist. Distinção entre os dois focos no resumo.",
+      "locator": "https://doi.org/10.1037/0003-066X.52.12.1280",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "elliot-mcgregor-metas-realizacao-2001",
+      "citation": "Elliot AJ e McGregor HA (2001). A 2 × 2 achievement goal framework. Journal of Personality and Social Psychology. Estrutura de quatro metas no resumo.",
+      "locator": "https://doi.org/10.1037/0022-3514.80.3.501",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "fenigstein-autoconsciencia-1975",
+      "citation": "Fenigstein A, Scheier MF e Buss AH (1975). Public and private self-consciousness: Assessment and theory. Journal of Consulting and Clinical Psychology. Dimensões descritas no resumo.",
+      "locator": "https://doi.org/10.1037/h0076760",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "gratz-roemer-regulacao-afetiva-2004",
+      "citation": "Gratz KL e Roemer L (2004). Multidimensional Assessment of Emotion Regulation and Dysregulation. Journal of Psychopathology and Behavioral Assessment, 26(1), 41–54. Recorte conceitual descrito no resumo da editora.",
+      "locator": "https://doi.org/10.1023/b:joba.0000007455.08539.94",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "epstein-estilos-pensamento-1996",
+      "citation": "Epstein S, Pacini R, Denes-Raj V e Heier H (1996). Individual differences in intuitive-experiential and analytical-rational thinking styles. Journal of Personality and Social Psychology. Dois modos descritos no resumo.",
+      "locator": "https://doi.org/10.1037/0022-3514.71.2.390",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "watson-clark-tellegen-afeto-1988",
+      "citation": "Watson D, Clark LA e Tellegen A (1988). Development and validation of brief measures of positive and negative affect. Journal of Personality and Social Psychology. Dimensões documentadas no resumo.",
+      "locator": "https://doi.org/10.1037/0022-3514.54.6.1063",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "broadbent-falhas-relatadas-1982",
+      "citation": "Broadbent DE, Cooper PF, FitzGerald P e Parkes KR (1982). The Cognitive Failures Questionnaire (CFQ) and its correlates. British Journal of Clinical Psychology. Categorias de lapsos relatados no resumo.",
+      "locator": "https://doi.org/10.1111/j.2044-8260.1982.tb01421.x",
+      "accessed_on": "2026-12-08"
+    }
+  ]
+}

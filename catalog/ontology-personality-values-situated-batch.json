@@ -1,0 +1,279 @@
+{
+  "base_release": "0.56.0",
+  "release": "0.57.0",
+  "nodes": [
+    {
+      "id": "hirs57-franqueza-ante-vantagem-interpessoal",
+      "kind": "indicador",
+      "label": "Franqueza relatada ante vantagem interpessoal possível",
+      "definition": "Escolha ou intenção declarada entre expressar a própria impressão e simular aprovação para obter uma vantagem em cenário fictício.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Usar caso ficcional em que uma avaliação favorável poderia render tratamento preferencial. Registrar a resposta que a pessoa escolheria e a razão, incluindo franqueza, discrição, interesse próprio ou evidência insuficiente. Separar escolha imaginada de ação e intenção já observadas."
+    },
+    {
+      "id": "hirs57-ganho-proprio-ante-registro-incorreto",
+      "kind": "indicador",
+      "label": "Escolha ante possível ganho por registro incorreto",
+      "definition": "Resposta declarada a uma divergência fictícia cujo não esclarecimento poderia gerar vantagem própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Apresentar distribuição fictícia simples em que o total atribuído é claramente incorreto e favorece uma personagem. Registrar se a pessoa escolheria apontar a diferença e a justificativa, incluindo dúvida, omissão ou recusa. Preservar regra e consequência fictícias."
+    },
+    {
+      "id": "hirs57-sinal-material-de-prestigio-na-escolha",
+      "kind": "indicador",
+      "label": "Sinal material de prestígio citado na escolha",
+      "definition": "Importância que a pessoa declara atribuir a um marcador material de prestígio ao comparar opções com função equivalente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Em cenário inventado, apresentar dois objetos de função, qualidade e custo equivalentes. Só um é socialmente apresentado como exclusivo. Registrar escolha, interesse ou desinteresse no prestígio, razões concorrentes e ausência. Não solicitar renda ou marcas reais."
+    },
+    {
+      "id": "hirs57-merito-proprio-ante-reconhecimento-compartilhado",
+      "kind": "indicador",
+      "label": "Avaliação de mérito próprio diante de reconhecimento compartilhado",
+      "definition": "Modo como a pessoa descreve seu próprio mérito relativo em situação de reconhecimento com contribuições comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-descricoes"
+      ],
+      "operationalization": "Em cena autoral, manter equivalentes as contribuições de personagens e oferecer reconhecimento comum. Registrar a importância atribuída ao próprio mérito, eventual suposição de superioridade, razões e desconhecimento. Não deduzir modéstia a partir da ausência de fala ou da escolha de parecer comum."
+    },
+    {
+      "id": "hirs57-ordenacao-propria-mantida-em-conjunto",
+      "kind": "indicador",
+      "label": "Critério de ordenação utilizado em conjunto próprio",
+      "definition": "Registro de disposição efetivamente organizada segundo um critério indicado pela própria pessoa para localizar itens de um conjunto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Em material próprio, autorizado e genérico, registrar critério escolhido para manter o conjunto organizado, como agrupamento por uso. Descrever disposição antes e depois ou ausência de comparação. Separar ordem realizada de preferência, plano antecipado e sucesso de localização."
+    },
+    {
+      "id": "hirs57-esforco-voluntario-ate-criterio-delimitado",
+      "kind": "indicador",
+      "label": "Esforço voluntário relatado até um critério delimitado",
+      "definition": "Alocação de esforço voluntário que a pessoa relata numa atividade delimitada com um critério de conclusão informado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Escolher episódio comum com critério descrito antes da execução ou situar o critério como reconstruído. Registrar que esforço adicional escolheu fazer, ações ou ajustes de fato relatados, e se o esforço poderia ser adiado. Separar eventual desempenho, exigência externa e esforço percebido."
+    },
+    {
+      "id": "hirs57-alternativa-incomum-considerada-em-situacao-neutra",
+      "kind": "indicador",
+      "label": "Alternativa fora do costume considerada em situação neutra",
+      "definition": "Aceitabilidade que a pessoa atribui a uma alternativa pouco usual diante de outra usual e igualmente permitida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Em exemplo autoral com dois procedimentos seguros e possíveis, distinguir alternativa apresentada como habitual e como incomum, sem alterar sua adequação. Registrar quais consideraria, com que justificativa, e separar aceitação, curiosidade, preferência por novidade e execução."
+    },
+    {
+      "id": "hirs57-resposta-propria-apos-atrito-breve",
+      "kind": "indicador",
+      "label": "Resposta própria relatada após atrito breve",
+      "definition": "Relato da manutenção ou alteração de um modo calmo de responder após pequeno atrito cotidiano.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Escolher contrariedade cotidiana leve e voluntária que possa ser descrita sem dados íntimos. Registrar o que sentiu, o que fez antes e ao responder, eventual demora e o que ficou incerto. Aguardar ou permanecer em silêncio não demonstra calma."
+    },
+    {
+      "id": "hirs57-preservacao-de-imagem-ante-correcao-visivel",
+      "kind": "indicador",
+      "label": "Preservação da imagem citada diante de correção visível",
+      "definition": "Importância declarada de evitar perda de consideração pública ao decidir como comunicar uma correção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Usar cenário inventado de erro benigno com opções equivalentes quanto à correção e ao impacto em terceiros, que diferem em visibilidade. Registrar se preservar imagem ou evitar constrangimento aparece como razão, e separar outras razões, informação insuficiente e reação não observada."
+    },
+    {
+      "id": "hirs57-reconhecimento-de-competencia-como-motivo-da-meta",
+      "kind": "indicador",
+      "label": "Reconhecimento de competência como motivo de uma meta",
+      "definition": "Motivo declarado de perseguir um resultado porque seu êxito atende a um padrão de competência reconhecido no contexto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Em projeto cotidiano de baixo risco ou cenário autoral, distinguir resultado pretendido, padrão de reconhecimento já informado e se esse padrão foi uma razão para escolhê-lo. Registrar motivação concorrente, ausência ou incerteza. Guardar a origem conjunta dos campos."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs57-franqueza-ante-vantagem-interpessoal",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-sinceridade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-ganho-proprio-ante-registro-incorreto",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-justica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-sinal-material-de-prestigio-na-escolha",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-desinteresse-luxo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-merito-proprio-ante-reconhecimento-compartilhado",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-modestia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-ordenacao-propria-mantida-em-conjunto",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-organizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-esforco-voluntario-ate-criterio-delimitado",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-diligencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-alternativa-incomum-considerada-em-situacao-neutra",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-nao-convencionalidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-resposta-propria-apos-atrito-breve",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-paciencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-preservacao-de-imagem-ante-correcao-visivel",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-imagem",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs57-reconhecimento-de-competencia-como-motivo-da-meta",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-realizacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    }
+  ],
+  "sources": []
+}

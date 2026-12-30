@@ -1,0 +1,564 @@
+{
+  "base_release": "0.199.0",
+  "release": "0.200.0",
+  "nodes": [
+    {
+      "id": "piaac-c2-configuracao-documental",
+      "kind": "subdominio",
+      "label": "Configuração documental de um problema adaptativo",
+      "definition": "Estrutura da tarefa antes da solução, incluindo elementos, operações e metas que o material permite localizar.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-dinamica-documental",
+      "kind": "subdominio",
+      "label": "Mudanças documentadas num problema adaptativo",
+      "definition": "Alterações entre estados de uma tarefa, sua frequência e seus efeitos sobre possibilidades previamente descritas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-ambiente-informacional-documental",
+      "kind": "subdominio",
+      "label": "Ambiente informacional documentado da tarefa",
+      "definition": "Origem e pertinência das informações oferecidas no cenário de resolução, segundo a meta e o momento de acesso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "piaac-c2-tarefa-elementos-relacoes-operacoes",
+      "kind": "faceta",
+      "label": "Elementos, relações e operações na especificação do problema",
+      "definition": "Composição do problema em elementos identificáveis, relações entre eles e operações permitidas, incluindo partes sem pertinência à meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-elementos-relacoes-operacoes",
+      "kind": "indicador",
+      "label": "Inventário separado de elementos, relações e operações permitidas",
+      "definition": "Três contagens com unidades identificadas e critérios de inclusão reproduzíveis na edição da tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Inventariar entidades únicas, pares com relação especificada e operações declaradas em três campos. Marcar pertinência depois de contar, quando a meta permitir."
+    },
+    {
+      "id": "piaac-c2-tarefa-operadores-acessiveis",
+      "kind": "faceta",
+      "label": "Disponibilidade e visibilidade inicial de operadores",
+      "definition": "Condições em que um operador identificável aparece ou fica acessível ao iniciar a tarefa, inclusive quando exige ações intermediárias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-operadores-acessiveis",
+      "kind": "indicador",
+      "label": "Operador visível, acessível por passo adicional ou indisponível no início",
+      "definition": "Estado de visibilidade e percurso necessário para ativar um operador antes da ação escolhida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Cotejar inventário e configuração inicial. Registrar se o operador já aparece, se precisa ser revelado, quantos passos são prescritos e se alguma condição falta."
+    },
+    {
+      "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+      "kind": "faceta",
+      "label": "Interação entre elementos manipuláveis do problema",
+      "definition": "Consequência de manipular um elemento que depende da presença, do estado ou da manipulação de outro elemento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-interdependencia-de-elementos",
+      "kind": "indicador",
+      "label": "Efeito de um elemento dependente do estado de outro",
+      "definition": "Contraste entre configurações comparáveis que exibe consequência conjunta especificada e consequência independente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Manter os elementos e a ação focal fixos. Verificar se o estado de outro elemento muda o efeito da ação e localizar a regra que fundamenta a relação."
+    },
+    {
+      "id": "piaac-c2-tarefa-metas-paralelas",
+      "kind": "faceta",
+      "label": "Metas que permanecem abertas em paralelo",
+      "definition": "Requisitos de conclusão simultâneos que precisam permanecer no escopo de trabalho antes de fechar a tarefa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-metas-paralelas",
+      "kind": "indicador",
+      "label": "Requisitos paralelos com condições de conclusão distintas",
+      "definition": "Inventário de metas que continuam abertas na mesma janela e têm critérios de conclusão próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Extrair condições de fechamento e verificar se as metas podem ficar pendentes ao mesmo tempo. Classificar passos seriados da mesma meta em campo diferente."
+    },
+    {
+      "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+      "kind": "faceta",
+      "label": "Alterações pertinentes ou periféricas entre estados",
+      "definition": "Mudanças nos atributos de um problema que podem alterar requisitos, ações disponíveis ou resultados compatíveis com a meta, assim como detalhes periféricos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-alteracao-e-relevancia",
+      "kind": "indicador",
+      "label": "Atributos alterados com pertinência explícita à meta",
+      "definition": "Comparação de dois estados com referência à mesma meta e indicação do papel de cada atributo alterado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Enumerar atributos uma vez e cotejar valores nos dois estados. Marcar a alteração que modifica uma condição de conclusão e separar o detalhe sem efeito na regra."
+    },
+    {
+      "id": "piaac-c2-tarefa-frequencia-de-alteracoes",
+      "kind": "faceta",
+      "label": "Frequência de alterações no intervalo da tarefa",
+      "definition": "Número de transições observáveis de uma propriedade do problema em janelas de duração comparável.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-frequencia-de-alteracoes",
+      "kind": "indicador",
+      "label": "Transições distintas por janela com tempo de observação explícito",
+      "definition": "Contagem de mudanças de valor identificáveis em janelas comparáveis, indicando o atributo e a cobertura temporal.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Definir atributo e janela iguais. Reconstruir a sequência de estados e contar transições de valor. Preservar lacunas e repetições de mensagens sobre um estado já contado."
+    },
+    {
+      "id": "piaac-c2-tarefa-impasse-de-plano",
+      "kind": "faceta",
+      "label": "Via previamente viável afetada por uma alteração",
+      "definition": "Impedimento que uma configuração posterior impõe a uma via específica que era compatível com o mesmo objetivo no estado anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-impasse-de-plano",
+      "kind": "indicador",
+      "label": "Via identificada que perde viabilidade sob a configuração seguinte",
+      "definition": "Traço documental que situa a mesma meta, uma via antes viável, a regra alterada e a possibilidade de via alternativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Fixar meta e passos da via. Conferir se cada passo era permitido no primeiro estado e localizar o passo incompatível após a alteração. Se houver alternativa, registrá-la à parte."
+    },
+    {
+      "id": "piaac-c2-tarefa-proporcao-informacao-irrelevante",
+      "kind": "faceta",
+      "label": "Proporção de unidades de informação sem pertinência à meta",
+      "definition": "Fração de unidades que podem ser retiradas do material sem mudar requisitos, verificação ou possibilidades relacionadas à meta indicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-proporcao-informacao-irrelevante",
+      "kind": "indicador",
+      "label": "Unidades dispensáveis e total de unidades comparáveis",
+      "definition": "Inventário com numerador e denominador explícitos e justificativa de pertinência à mesma meta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Enumerar unidades comparáveis em um formato comum. Simular a retirada de cada candidato sem alterar a meta. Registrar dispensáveis e total, e deixar em aberto unidades ambíguas."
+    },
+    {
+      "id": "piaac-c2-tarefa-fontes-disponiveis",
+      "kind": "faceta",
+      "label": "Fontes e canais de informação disponíveis no problema",
+      "definition": "Origem da informação que a especificação oferece durante a tarefa, com distinção entre canal de apresentação e fonte documentada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "id": "hirs200-piaac-fontes-disponiveis",
+      "kind": "indicador",
+      "label": "Origens informacionais e canais por ocasião de disponibilidade",
+      "definition": "Referência de cada canal ao emissor quando conhecido, com contagens separadas e lacunas de procedência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ],
+      "operationalization": "Localizar os canais disponíveis antes da escolha e conferir origem pelos emissores, registros ou referências explícitas. Agrupar cópias conhecidas e manter origens desconhecidas distintas de origens próprias documentadas."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-ambiente-informacional-documental",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-21",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-elementos-relacoes-operacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-elementos-relacoes-operacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-elementos-relacoes-operacoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-operadores-acessiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-operadores-acessiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-operadores-acessiveis",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-interdependencia-de-elementos",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-interdependencia-de-elementos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-metas-paralelas",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-configuracao-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-metas-paralelas",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-metas-paralelas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-alteracao-e-relevancia",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-alteracao-e-relevancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-frequencia-de-alteracoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-frequencia-de-alteracoes",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-frequencia-de-alteracoes",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-impasse-de-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-dinamica-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-impasse-de-plano",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-impasse-de-plano",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-proporcao-informacao-irrelevante",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-ambiente-informacional-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-proporcao-informacao-irrelevante",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-proporcao-informacao-irrelevante",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "piaac-c2-tarefa-fontes-disponiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-ambiente-informacional-documental",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs200-piaac-fontes-disponiveis",
+        "version": 1
+      },
+      "to": {
+        "id": "piaac-c2-tarefa-fontes-disponiveis",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "ocde-piaac-c2-2021-problema"
+      ]
+    }
+  ],
+  "sources": []
+}

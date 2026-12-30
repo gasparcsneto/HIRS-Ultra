@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "instruments": [
+    {
+      "id": "who-5-oms-2024-pt",
+      "version": "1.0.0",
+      "edition": "Publicação OMS WHO/UCN/MSD/MHE/2024.1, tradução em português",
+      "name": "Índice de Bem-Estar da OMS (WHO-5)",
+      "source": "https://www.who.int/pt/publications/m/item/WHO-UCN-MSD-MHE-2024.01",
+      "construct_ids": [
+        "bem-estar-mental"
+      ],
+      "language": "pt",
+      "population": null,
+      "license": "CC BY-NC-SA 3.0, conforme ficha da publicação da OMS.",
+      "brazilian_validation": {
+        "status": "em_revisao",
+        "evidence": [
+          "de Souza e Hidalgo (2012), estudo de versão em português brasileiro em 1.128 pessoas de 18 a 65 anos de uma população rural brasileira. https://doi.org/10.1007/s00406-011-0255-x"
+        ]
+      },
+      "satepsi": {
+        "status": "nao_consultado",
+        "checked_on": null,
+        "source": null
+      },
+      "administration": {
+        "status": "bloqueado",
+        "restrictions": "Registro bibliográfico. Aplicação bloqueada até revisão de edição, licença, população e requisitos profissionais aplicáveis."
+      },
+      "scoring": {
+        "method": null,
+        "version": null,
+        "uncertainty": "A equivalência entre a edição consultada e a versão estudada no Brasil permanece em revisão."
+      }
+    },
+    {
+      "id": "ipip-bffm-50-en",
+      "version": "1.0.0",
+      "edition": "Representação IPIP de 50 itens dos marcadores de Goldberg, conjunto em inglês",
+      "name": "IPIP Big-Five Factor Markers (50 itens)",
+      "source": "https://ipip.ori.org/new_ipip-50-item-scale.htm",
+      "construct_ids": [
+        "bffm-extroversao",
+        "bffm-amabilidade",
+        "bffm-conscienciosidade",
+        "bffm-estabilidade",
+        "bffm-intelecto"
+      ],
+      "language": "en",
+      "population": null,
+      "license": "Domínio público segundo o IPIP. https://ipip.ori.org/newPermission.htm",
+      "brazilian_validation": {
+        "status": "em_revisao",
+        "evidence": [
+          "O IPIP lista traduções brasileiras. A equivalência e a evidência da versão escolhida para este projeto ainda precisam ser verificadas. https://ipip.ori.org/newtranslations.htm"
+        ]
+      },
+      "satepsi": {
+        "status": "nao_consultado",
+        "checked_on": null,
+        "source": null
+      },
+      "administration": {
+        "status": "bloqueado",
+        "restrictions": "Ficha bibliográfica. Aplicação bloqueada até confirmar edição, evidência para o uso pretendido e requisitos profissionais."
+      },
+      "scoring": {
+        "method": "Soma por escala das respostas de 1 a 5, com inversão dos itens negativos conforme a chave publicada. https://ipip.ori.org/newScoringInstructions.htm",
+        "version": null,
+        "uncertainty": "A regra publicada descreve a versão de referência. Equivalência, normas e incerteza no público brasileiro ainda precisam de revisão."
+      }
+    }
+  ],
+  "development_fixtures": [
+    {
+      "id": "contagem-figuras",
+      "version": "1.0.0",
+      "name": "Contagem de figuras",
+      "source": "catalog/registry.json, tarefa original da Fase 0",
+      "construct_ids": [],
+      "language": "pt-BR",
+      "population": null,
+      "license": "CC0-1.0",
+      "brazilian_validation": {"status": "nao_avaliada", "evidence": []},
+      "satepsi": {"status": "nao_aplicavel", "checked_on": null, "source": null},
+      "administration": {"status": "somente_desenvolvimento", "restrictions": "Exercício autorizado apenas para testar o fluxo com dados sintéticos. Nenhuma inferência psicológica."},
+      "scoring": {"method": "contagem_exata", "version": "1.0.0", "uncertainty": "Sem estimativa de erro de medida. O total descreve somente as respostas desta execução."}
+    }
+  ]
+}

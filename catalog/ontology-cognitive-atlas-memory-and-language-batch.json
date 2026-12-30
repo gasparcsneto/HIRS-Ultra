@@ -1,0 +1,1003 @@
+{
+  "base_release": "0.143.0",
+  "release": "0.144.0",
+  "nodes": [
+    {
+      "id": "cogatlas-origem-e-interferencia-na-memoria",
+      "kind": "subdominio",
+      "label": "Origem e interferência entre episódios de memória",
+      "definition": "Agrupamento HIRS de recordação não corroborada pela exposição e das direções temporais da interferência entre materiais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-regularidade-e-representacao-na-aprendizagem",
+      "kind": "subdominio",
+      "label": "Regularidades e representações na aprendizagem",
+      "definition": "Agrupamento HIRS das condições de exposição a padrões e da representação de categorias aprendidas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-referentes-e-forma-do-discurso",
+      "kind": "subdominio",
+      "label": "Referentes e forma do discurso",
+      "definition": "Agrupamento HIRS de relações entre expressões, produção estruturada de enunciados e planejamento de segmentos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-representacoes-de-palavras-e-fala",
+      "kind": "subdominio",
+      "label": "Representações de palavras e fala interna",
+      "definition": "Agrupamento HIRS de representações ortográficas e sonoras propostas e experiências verbais relatadas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a323",
+      "kind": "faceta",
+      "label": "Recordação de acontecimento não apresentado em tarefa",
+      "definition": "Resposta de recordação ou reconhecimento que inclui material cuja ausência da exposição pode ser verificada no desenho controlado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0adab",
+      "kind": "faceta",
+      "label": "Interferência proativa de informação anterior",
+      "definition": "Diferença na aquisição ou recuperação do material recente quando informação concorrente foi apresentada num período anterior.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0afab",
+      "kind": "faceta",
+      "label": "Interferência retroativa de informação posterior",
+      "definition": "Diferença na recuperação de conteúdo aprendido após apresentação posterior de material que pode concorrer com ele.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-565bce2791089",
+      "kind": "faceta",
+      "label": "Aprendizagem implícita de regularidade",
+      "definition": "Mudança de desempenho atribuída à exposição a uma regularidade sem demonstração concomitante de que a pessoa consegue explicitar a regra aprendida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0ae87",
+      "kind": "faceta",
+      "label": "Protótipo como representação de categoria",
+      "definition": "Representação proposta para propriedades centrais de uma categoria, distinguível da recordação de um exemplar específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a4be",
+      "kind": "faceta",
+      "label": "Busca orientada por heurística",
+      "definition": "Exploração de alternativas por uma regra prática que orienta quais possibilidades examinar primeiro sob restrição de recursos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d096e3",
+      "kind": "faceta",
+      "label": "Analogia por estrutura abstrata",
+      "definition": "Correspondência entre relações de situações diferentes, preservando a organização geral quando mudam elementos e características de superfície.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-sqbgk5gofzflz",
+      "kind": "faceta",
+      "label": "Combinação de conceitos em uma representação",
+      "definition": "Construção de uma representação conjunta em que duas categorias iniciais dão origem a propriedades integradas, condicionadas pelo sentido atribuído.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a914",
+      "kind": "faceta",
+      "label": "Rotação mental de configuração visual",
+      "definition": "Transformação interna proposta na comparação de configurações sob mudanças de orientação, com preservação das relações espaciais pertinentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4fea04a02ce37",
+      "kind": "faceta",
+      "label": "Pista binocular de profundidade",
+      "definition": "Informação de distância ou relevo que pode ser obtida pela relação entre sinais visuais dos dois olhos em determinada observação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d09f1e",
+      "kind": "faceta",
+      "label": "Identificação de correferência no discurso",
+      "definition": "Determinação de que duas expressões de uma passagem dizem respeito à mesma entidade, com possibilidade de mais de um antecedente plausível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b756",
+      "kind": "faceta",
+      "label": "Codificação gramatical na produção",
+      "definition": "Seleção e organização de palavras numa estrutura sintática para expressar relações pretendidas num enunciado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0ae58",
+      "kind": "faceta",
+      "label": "Proeminência prosódica percebida",
+      "definition": "Destaque relativo de parte do enunciado falado, que pode ser sinalizado pela duração, intensidade ou variação melódica e interferir no foco interpretado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b6e9",
+      "kind": "faceta",
+      "label": "Planejamento de sequência discursiva",
+      "definition": "Preparação da ordem e das relações entre segmentos de uma fala ou texto que se estende além de uma frase.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b2b4",
+      "kind": "faceta",
+      "label": "Componente sublexical da leitura em voz alta",
+      "definition": "Mecanismo proposto em modelos de dupla rota em que correspondências entre escrita e som permitem formular uma pronúncia a partir de partes da forma escrita.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0ac61",
+      "kind": "faceta",
+      "label": "Armazenamento fonológico temporário proposto",
+      "definition": "Componente teórico de manutenção breve de representações sonoras ligado a modelos de memória verbal. Sua separação do ensaio e da percepção depende do desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0b779",
+      "kind": "faceta",
+      "label": "Armazenamento grafêmico temporário proposto",
+      "definition": "Componente teórico de manutenção da ordem e identidade de elementos de escrita antes de sua realização, em diferentes modalidades de produção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0a6c5",
+      "kind": "faceta",
+      "label": "Fala interna relatada",
+      "definition": "Experiência de pensamento em forma verbal relatada durante uma ocasião, sem depender de registro de fala audível.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "cogatlas-trm-4a3fd79d0aad4",
+      "kind": "faceta",
+      "label": "Representações ortográficas das palavras",
+      "definition": "Conjunto proposto de formas escritas armazenadas de palavras conhecidas, distinguível das regras de transformação entre escrita e som.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "id": "hirs144-reconhecimento-de-alternativa-nao-exposta",
+      "kind": "indicador",
+      "label": "Resposta de reconhecimento a alternativa não exposta",
+      "definition": "Guardar a decisão de presença ou ausência de cada estímulo e separar alternativas não exibidas, omissões e incerteza declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Guardar a decisão de presença ou ausência de cada estímulo e separar alternativas não exibidas, omissões e incerteza declarada."
+    },
+    {
+      "id": "hirs144-intrusao-de-material-anterior-na-recordacao",
+      "kind": "indicador",
+      "label": "Intrusão de material anterior em recuperação recente",
+      "definition": "Registrar respostas referentes ao conjunto anterior quando a pessoa tenta recuperar o conjunto recente, em condições pareadas com conteúdo anterior concorrente ou neutro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar respostas referentes ao conjunto anterior quando a pessoa tenta recuperar o conjunto recente, em condições pareadas com conteúdo anterior concorrente ou neutro."
+    },
+    {
+      "id": "hirs144-recordacao-apos-material-posterior",
+      "kind": "indicador",
+      "label": "Recuperação do material inicial após atividade concorrente",
+      "definition": "Registrar itens do conjunto inicial recuperados após intervalo contendo material concorrente ou controle, preservando itens intrusos e omissões.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar itens do conjunto inicial recuperados após intervalo contendo material concorrente ou controle, preservando itens intrusos e omissões."
+    },
+    {
+      "id": "hirs144-transferencia-de-regularidade-e-regra-declarada",
+      "kind": "indicador",
+      "label": "Transferência de regularidade e explicitação da regra",
+      "definition": "Planejar a observação de respostas em combinações novas após exposição e registrar separadamente qual regra a pessoa consegue descrever espontaneamente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Planejar a observação de respostas em combinações novas após exposição e registrar separadamente qual regra a pessoa consegue descrever espontaneamente."
+    },
+    {
+      "id": "hirs144-classificacao-de-variante-e-exemplares",
+      "kind": "indicador",
+      "label": "Escolha de categoria para variante e exemplares",
+      "definition": "Registrar a categoria selecionada para um exemplar novo, seu grau planejado de semelhança e o reconhecimento de exemplares já apresentados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar a categoria selecionada para um exemplar novo, seu grau planejado de semelhança e o reconhecimento de exemplares já apresentados."
+    },
+    {
+      "id": "hirs144-ordem-de-exame-em-busca-com-limite",
+      "kind": "indicador",
+      "label": "Ordem de alternativas numa busca com limite",
+      "definition": "Guardar alternativas examinadas em ordem, a pista usada para escolher a seguinte e o motivo de encerrar a busca familiar ou fictícia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Guardar alternativas examinadas em ordem, a pista usada para escolher a seguinte e o motivo de encerrar a busca familiar ou fictícia."
+    },
+    {
+      "id": "hirs144-correspondencia-entre-relacoes-de-cenarios",
+      "kind": "indicador",
+      "label": "Correspondência declarada entre relações de cenários",
+      "definition": "Pedir que a pessoa atribua papéis análogos em duas histórias originais e explique qual relação permanece apesar de objetos diferentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Pedir que a pessoa atribua papéis análogos em duas histórias originais e explique qual relação permanece apesar de objetos diferentes."
+    },
+    {
+      "id": "hirs144-propriedade-composta-e-elementos-de-origem",
+      "kind": "indicador",
+      "label": "Propriedade composta com elementos de origem",
+      "definition": "Registrar duas ideias iniciais, a propriedade que a pessoa reúne e o que mudaria se retirasse uma das ideias.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar duas ideias iniciais, a propriedade que a pessoa reúne e o que mudaria se retirasse uma das ideias."
+    },
+    {
+      "id": "hirs144-resposta-a-rotacao-e-reflexao-de-padrao",
+      "kind": "indicador",
+      "label": "Resposta a rotação e reflexão de padrão",
+      "definition": "Planejar o registro de correspondência entre duas figuras, com orientações declaradas e diferenciação de estímulos espelhados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Planejar o registro de correspondência entre duas figuras, com orientações declaradas e diferenciação de estímulos espelhados."
+    },
+    {
+      "id": "hirs144-referente-atribuido-a-segunda-expressao",
+      "kind": "indicador",
+      "label": "Referente atribuído a uma expressão posterior",
+      "definition": "Guardar o referente que a pessoa atribui à segunda expressão de uma passagem original e quais outras opções ainda são plausíveis no contexto fornecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Guardar o referente que a pessoa atribui à segunda expressão de uma passagem original e quais outras opções ainda são plausíveis no contexto fornecido."
+    },
+    {
+      "id": "hirs144-papel-expresso-em-frase-propria",
+      "kind": "indicador",
+      "label": "Papéis expressos em uma frase própria",
+      "definition": "Pedir uma frase autoral para determinada relação entre papéis de uma cena e registrar se agente, ação e alvo estão explícitos ou indeterminados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Pedir uma frase autoral para determinada relação entre papéis de uma cena e registrar se agente, ação e alvo estão explícitos ou indeterminados."
+    },
+    {
+      "id": "hirs144-ordem-planejada-e-ordem-expressa-de-segmentos",
+      "kind": "indicador",
+      "label": "Ordem planejada e expressa de segmentos",
+      "definition": "Guardar um esquema breve declarado antes da produção e a ordem reconhecida depois, com mudança e motivo relatado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Guardar um esquema breve declarado antes da produção e a ordem reconhecida depois, com mudança e motivo relatado."
+    },
+    {
+      "id": "hirs144-relato-de-forma-verbal-do-pensamento",
+      "kind": "indicador",
+      "label": "Relato de forma verbal durante uma ocasião",
+      "definition": "Registrar se a pessoa descreve ter pensado em palavras, de outro modo ou com origem incerta. Omitir o conteúdo literal do pensamento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ],
+      "operationalization": "Registrar se a pessoa descreve ter pensado em palavras, de outro modo ou com origem incerta. Omitir o conteúdo literal do pensamento."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "cogatlas-origem-e-interferencia-na-memoria",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-17",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-regularidade-e-representacao-na-aprendizagem",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-18",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-referentes-e-forma-do-discurso",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-representacoes-de-palavras-e-fala",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-24",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a323",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-origem-e-interferencia-na-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0adab",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-origem-e-interferencia-na-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0adab",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-interferencia",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0afab",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-origem-e-interferencia-na-memoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-565bce2791089",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-regularidade-e-representacao-na-aprendizagem",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0ae87",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-regularidade-e-representacao-na-aprendizagem",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a4be",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-inferencia-e-solucao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d096e3",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-inferencia-e-solucao",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-sqbgk5gofzflz",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-restricoes-e-intervalos-criativos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-sqbgk5gofzflz",
+        "version": 1
+      },
+      "to": {
+        "id": "boden-combinatoria",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "boden-espacos-1998"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a914",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4fea04a02ce37",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-organizacao-de-informacao-sensorial",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d09f1e",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-referentes-e-forma-do-discurso",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b756",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-referentes-e-forma-do-discurso",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0ae58",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-referentes-e-forma-do-discurso",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b6e9",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-referentes-e-forma-do-discurso",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b2b4",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-representacoes-de-palavras-e-fala",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0ac61",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-representacoes-de-palavras-e-fala",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0ac61",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc20-trabalho-manutencao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13",
+        "nimh-rdoc-matriz-definicoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0b779",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-representacoes-de-palavras-e-fala",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0a6c5",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-representacoes-de-palavras-e-fala",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "cogatlas-trm-4a3fd79d0aad4",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-representacoes-de-palavras-e-fala",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-reconhecimento-de-alternativa-nao-exposta",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a323",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-intrusao-de-material-anterior-na-recordacao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0adab",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-recordacao-apos-material-posterior",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0afab",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-transferencia-de-regularidade-e-regra-declarada",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-565bce2791089",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-classificacao-de-variante-e-exemplares",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0ae87",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-ordem-de-exame-em-busca-com-limite",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a4be",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-correspondencia-entre-relacoes-de-cenarios",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d096e3",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-propriedade-composta-e-elementos-de-origem",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-sqbgk5gofzflz",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-resposta-a-rotacao-e-reflexao-de-padrao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a914",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-referente-atribuido-a-segunda-expressao",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d09f1e",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-papel-expresso-em-frase-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0b756",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-ordem-planejada-e-ordem-expressa-de-segmentos",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0b6e9",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs144-relato-de-forma-verbal-do-pensamento",
+        "version": 1
+      },
+      "to": {
+        "id": "cogatlas-trm-4a3fd79d0a6c5",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "cogatlas-concepts-2026-12-13"
+      ]
+    }
+  ],
+  "sources": []
+}

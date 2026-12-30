@@ -1,0 +1,360 @@
+{
+  "base_release": "0.109.0",
+  "release": "0.110.0",
+  "nodes": [
+    {
+      "id": "hirs110-alteracao-de-fluxo-e-saida-prevista",
+      "kind": "indicador",
+      "label": "Alteração de fluxo relacionada à saída prevista",
+      "definition": "Registro da alteração de uma etapa, da ligação que pode alterar a saída e de uma condição delimitada de operação num fluxo autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Em diagrama autoral de um fluxo neutro, declarar qual etapa muda, por qual ligação altera a saída e sob qual condição o contraste deixa de valer. Fornecer duas condições de operação fixas para comparar previsões. Diagrama fictício neutro com duas condições comparáveis e sem resultados de pessoas ou setor profissional real. Antes de revelar resultado ou medida de desempenho do fluxo. Referente prospectivo e descritivo da análise do fluxo. Nomear falha, medir o resultado já ocorrido ou descrever organograma não estabelece análise da alteração. Nenhuma predição em pessoas. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-medida-de-fluxo-cotejada-com-meta-anterior",
+      "kind": "indicador",
+      "label": "Medida de fluxo cotejada com meta anterior",
+      "definition": "Registro de confrontar uma medida já descrita de desempenho do fluxo com meta e critério definidos antes da medida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Diante de desempenho fictício já descrito, selecionar medida coerente com meta explicitada, confrontar valores e justificar ação corretiva se houver discrepância. Fluxo fictício com resultado, meta e condição explícitos, sem avaliação ocupacional. Após o resultado do fluxo, com meta anterior e critério identificáveis. Separar observar discrepância de justificar eventual ajuste. Prever um fluxo futuro, declarar impressão geral ou listar medidas sem ligá-las à meta não estabelece avaliação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-instrucao-fornecida-com-checagem-de-entendimento",
+      "kind": "indicador",
+      "label": "Instrução descrita com checagem de entendimento",
+      "definition": "Registro da instrução a outro papel fictício incluindo ordem executável e indicação de como verificar entendimento.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Examinar uma instrução produzida para ensinar operação neutra a alguém; identificar sequência executável e verificação proposta do entendimento do destinatário. Material e operação inventados, neutros e sem habilidade profissional aferida. Entre situação de ensino e operação posterior, propósito instrucional explícito. A unidade é uma instrução utilizável na situação, não um resultado de ensino. Conversar sobre conteúdo, mostrar produto acabado ou orientar a si mesmo não estabelece instrução utilizável para outrem. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-pergunta-apos-turno-que-esclarece-ambiguidade",
+      "kind": "indicador",
+      "label": "Pergunta de esclarecimento após turno de fala",
+      "definition": "Registro de pergunta após o fim de turno que retoma um aspecto explicitamente ambíguo no diálogo autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Em diálogo neutro autoral, registrar pergunta de esclarecimento que retoma ponto realmente ambíguo da fala e ocorre depois de deixar a fala terminar. Vinheta em texto com canal falado ficcional e turnos delimitados, sem gravação. Do turno falado à pergunta de seguimento; apenas registro sintetizado da vinheta. A pergunta deve se referir ao ponto ambíguo, separada da paráfrase. Ouvir e parafrasear sem buscar esclarecimento, ou produzir pergunta sem ligação ao ponto, não demonstra essa operação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-texto-adaptado-a-dois-publicos-com-mesmo-fato",
+      "kind": "indicador",
+      "label": "Texto adaptado a dois públicos sob o mesmo fato central",
+      "definition": "Registro de duas formulações que preservam um fato e ajustam informação ou instrução a requisitos distintos dos destinatários fictícios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "onet-content-30-3"
+      ],
+      "operationalization": "Comparar duas mensagens autorais que preservam fato central, mas ajustam instrução, síntese ou terminologia a dois destinatários com requisitos diferentes já declarados. Duas mensagens autorais neutras, com públicos genéricos e requisitos conhecidos. Produto escrito de uma tarefa neutra, antes de qualquer avaliação externa de desempenho. Separar adaptação a requisito de simples paráfrase ou troca de aparência. Paráfrases para o mesmo destinatário, troca cosmética ou gênero criativo sem restrição de público não estabelecem adaptação comunicativa. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-retomada-descrita-da-atividade-apos-obstaculo",
+      "kind": "indicador",
+      "label": "Retomada descrita de esforço após obstáculo",
+      "definition": "Registro de retomada da mesma atividade já iniciada após obstáculo explicitado na narrativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Codificar registro autoral de retomada efetiva do esforço sobre a mesma atividade após um obstáculo explícito, preservando a ordem e ação já iniciada. Vinheta autoral neutra, sem adversidade induzida ou julgamento de pessoa. Da tentativa anterior ao obstáculo até a retomada/continuidade possível. A ação de retomar tem referente diferente de declarar intenção de continuar. Intenção de continuar, mera repetição sem obstáculo, ou mudar meios sem retomar a atividade não demonstram a unidade. Sem conclusão de traço. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-retificacao-de-informacao-propria-com-responsabilidade",
+      "kind": "indicador",
+      "label": "Retificação descrita de informação própria com responsabilidade",
+      "definition": "Registro de correção voluntária de informação própria em que a personagem assume explicitamente responsabilidade pelo erro.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Identificar na cena original ato de corrigir informação própria e assumir expressamente responsabilidade por erro concreto, sem usar fato ou pessoa real. Cena autoral ficcional sem fato de pessoa real, sem julgamento moral ou classificação individual. Entre enunciado impreciso e a retificação voluntária no mesmo episódio. O conjunto de retificação e atribuição explícita distingue correção de terceiros. Escolher franqueza num dilema, corrigir informação de outra pessoa ou pedir desculpa sem assumir o ato não estabelece este referente. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-possibilidade-favoravel-e-passo-concreto-descrito",
+      "kind": "indicador",
+      "label": "Possibilidade favorável e passo concreto na situação descrita",
+      "definition": "Registro de possibilidade favorável, expectativa explicitada e ação já tomada para favorecer seu alcance na narrativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Em situação neutra autoral, distinguir resultado favorável ainda possível, expectativa explicitada e passo concretamente tomado para torná-lo possível. Cenário autoral neutro, sem solicitar relato de otimismo, medir traço ou induzir afeto. Da antecipação do resultado ao passo registrado, antes de conhecer desfecho. Guardar expectativa e ação como partes de uma mesma ocasião de investigação. Afeto, otimismo genérico e plano sem passo executado não estabelecem a configuração. Sem avaliar esperança da pessoa que lê. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-acao-diante-de-dificuldade-social-neutra-na-vinheta",
+      "kind": "indicador",
+      "label": "Ação descrita diante de dificuldade social leve",
+      "definition": "Registro de ação executada numa cena fictícia com dificuldade social leve e razão valorizada pela personagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Identificar na vinheta escolha executada diante de dificuldade social leve explicitada e de uma razão valorizada pela própria personagem, sem sugerir confronto ou risco. Vinheta inventada sem ações arriscadas, confronto real ou prescrição. Primeira ação descrita diante da dificuldade, antes de sucesso ou fracasso. O referente é a primeira ação descrita na condição, sem inferência de traço. Persistir sem ato inicial descrito, agir sem obstáculo ou impor risco não demonstra o recorte. Sem indução ou premiação de enfrentamento. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-participacao-em-pratica-comunitaria-espiritual-ficcional",
+      "kind": "indicador",
+      "label": "Participação descrita em prática comunitária espiritual ou religiosa",
+      "definition": "Registro de ação efetiva em ocasião explicitamente religiosa ou espiritual no material ficcional.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar participação efetiva em prática comunitária explicitamente referida como religiosa ou espiritual no material fictício, com papel/ação declarados. Cena inteiramente fictícia com prática genérica e sem coletar tradição, crença, registro de terceiros ou induzir participação. Uma ocasião fictícia, sem nome da tradição ou crença do participante. Afiliação e possibilidade de acesso ficam separadas da ação descrita. Afiliação, direito de acesso ou concordância com doutrina não estabelecem o ato de participar. Nenhum dado religioso real, inferência de crença ou condução de prática. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-ato-cotidiano-para-proteger-cuidado-proprio-ficcional",
+      "kind": "indicador",
+      "label": "Ato cotidiano descrito com finalidade protetiva de cuidado próprio",
+      "definition": "Registro de ação cotidiana neutra descrita como realizada com finalidade protetiva de cuidado próprio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ],
+      "operationalization": "Identificar episódio ficcional de ação cotidiana protetiva comum com finalidade de cuidado próprio explicitada pela personagem, sem procedimento, recomendação ou informação de saúde pessoal. Vinheta autoral com condição e ato em categorias comuns, sem saúde individual, recomendar procedimento ou aferir capacidade. Da condição descrita ao ato cotidiano ocorrido, sem intervenção. A finalidade é explicitada pela personagem. A ficha não infere saúde. Cuidado pontual com parte do corpo, hábito sem finalidade protetiva referida ou acesso ao serviço não estabelece este recorte. Adiar se a definição exigir inferir estado clínico. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-tristeza-referida-na-fala-ficcional-sobre-objeto-estetico",
+      "kind": "indicador",
+      "label": "Tristeza referida em fala fictícia sobre encontro estético",
+      "definition": "Registro da referência explícita à tristeza de uma personagem diante de objeto estético fictício, distinguida de comoção quando ambos são mencionados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Em relato inteiramente inventado com obra igualmente autoral, identificar tristeza explicitamente referida ao encontro e distinguir a descrição de sentir-se tocado ou de outras emoções sem pedir avaliação de uma pessoa real. Descrição autoral de uma obra inventada sem apresentar estímulo aversivo ou solicitar relato afetivo real. Após a cena narrada, no mesmo contato, com possibilidade de coexistência e informação insuficiente. A evidência é a fala inventada e não uma interpretação da resposta do participante. Choro, conteúdo narrativo triste ou comoção não provam tristeza do observador. Nenhum estímulo para provocar emoção nem rótulo de quem lê. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    },
+    {
+      "id": "hirs110-criterio-regulatorio-ligado-a-postulado-declarado",
+      "kind": "indicador",
+      "label": "Critério regulatório ligado a postulado declarado",
+      "definition": "Registro da ligação que a personagem declara entre postulado de um quadro explicativo e critério para escolher uma estratégia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ],
+      "operationalization": "Em duas etapas de material autoral, exigir ligação explícita do critério de escolha de estratégia a uma proposição do quadro explicativo já registrado antes de escolher, com uma alternativa incompatível. Material autoral com postulado, critério e alternativa separados. Sem executar a estratégia ou avaliar compreensão da pessoa. Da explicitação da teoria à escolha regulatória, antes de executar a estratégia e sem revelar resultado. A vinculação antecede o resultado e não comprova eficácia. Enumerar estratégia, formalizar teoria sem escolha, ou executar sem aplicar proposição não estabelece a vinculação. Não medir teoria pessoal. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs110-alteracao-de-fluxo-e-saida-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-4-g",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-medida-de-fluxo-cotejada-com-meta-anterior",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-4-h",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-instrucao-fornecida-com-checagem-de-entendimento",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-b-1-e",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-pergunta-apos-turno-que-esclarece-ambiguidade",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1-b",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-texto-adaptado-a-dois-publicos-com-mesmo-fato",
+        "version": 1
+      },
+      "to": {
+        "id": "onet-2-a-1-c",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "onet-content-30-3"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-retomada-descrita-da-atividade-apos-obstaculo",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-perseveranca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-retificacao-de-informacao-propria-com-responsabilidade",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-honestidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-possibilidade-favoravel-e-passo-concreto-descrito",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-esperanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-acao-diante-de-dificuldade-social-neutra-na-vinheta",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-bravura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-participacao-em-pratica-comunitaria-espiritual-ficcional",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d930",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-ato-cotidiano-para-proteger-cuidado-proprio-ficcional",
+        "version": 1
+      },
+      "to": {
+        "id": "cif-d570",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-tristeza-referida-na-fala-ficcional-sobre-objeto-estetico",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-tristeza-distinta-de-comocao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs110-criterio-regulatorio-ligado-a-postulado-declarado",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-funcao-orientadora-do-controle-metacognitivo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    }
+  ],
+  "sources": []
+}

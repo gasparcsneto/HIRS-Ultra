@@ -1,0 +1,44 @@
+[
+  {
+    "id": "tci-cloninger-1993",
+    "citation": "Cloninger, Svrakic e Przybeck (1993). A psychobiological model of temperament and character.",
+    "locator": "https://pubmed.ncbi.nlm.nih.gov/8250684/",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "ocde-sses-2023",
+    "citation": "OECD (2024). Social and Emotional Skills for Better Lives. Taxonomia da rodada de 2023.",
+    "locator": "https://doi.org/10.1787/35ca7b7c-en",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "nimh-rdoc-matriz-2026",
+    "citation": "NIMH. Research Domain Criteria Matrix e definições de construtos.",
+    "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/rdoc-matrix",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "marcia-identidade-1966",
+    "citation": "Marcia (1966). Development and validation of ego-identity status.",
+    "locator": "https://doi.org/10.1037/h0023281",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "tversky-kahneman-1974",
+    "citation": "Tversky e Kahneman (1974). Judgment under Uncertainty: Heuristics and Biases.",
+    "locator": "https://doi.org/10.1126/science.185.4157.1124",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "runco-jaeger-2012",
+    "citation": "Runco e Jaeger (2012). The Standard Definition of Creativity.",
+    "locator": "https://doi.org/10.1080/10400419.2012.650092",
+    "accessed_on": "2026-12-06"
+  },
+  {
+    "id": "w3c-hr-time-3",
+    "citation": "W3C. High Resolution Time Level 3. Relógio monotônico e redução de precisão no navegador.",
+    "locator": "https://www.w3.org/TR/hr-time-3/",
+    "accessed_on": "2026-12-06"
+  }
+]

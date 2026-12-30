@@ -1,0 +1,954 @@
+{
+  "base_release": "0.41.0",
+  "release": "0.42.0",
+  "nodes": [
+    {
+      "id": "hirs42-autoavaliacao-depois-interacao",
+      "kind": "indicador",
+      "label": "Autoavaliação situada após uma interação",
+      "definition": "Descrição do que a pessoa valoriza ou desaprova em sua forma de conviver.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Escolher uma ocasião e registrar algo que valorizou ou desaprovou na própria forma de conviver. Assinalar avaliação própria, opinião alheia percebida e falta de informação em campos distintos."
+    },
+    {
+      "id": "hirs42-confianca-e-iniciativa-social",
+      "kind": "indicador",
+      "label": "Iniciativa e confiança declarada em interação",
+      "definition": "Oportunidade de iniciar interação, confiança declarada e iniciativa registrada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Guardar a oportunidade e a iniciativa que ocorreu, se houver. Guardar à parte a confiança declarada e informar se ela foi registrada antes da interação ou lembrada depois."
+    },
+    {
+      "id": "hirs42-disposicao-restabelecer-confianca",
+      "kind": "indicador",
+      "label": "Disposição relatada de restabelecer confiança",
+      "definition": "Mudança declarada na disposição de restabelecer confiança depois de desentendimento leve.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Registrar se a disposição de voltar a confiar se modificou após um desentendimento leve. Separar disposição, conduta efetivamente adotada e limites mantidos. A pessoa pode pular o registro."
+    },
+    {
+      "id": "hirs42-julgamento-com-contexto-ficticio",
+      "kind": "indicador",
+      "label": "Julgamento de erro em cenário fictício",
+      "definition": "Alternativas de avaliação da conduta de um personagem fictício e razão da avaliação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Descrever a avaliação inicial de um erro de personagem fictício. Acrescentar a avaliação após nova informação sobre a situação e registrar separadamente o que mudou na interpretação da intenção."
+    },
+    {
+      "id": "hirs42-conferencias-e-revisoes-de-producao",
+      "kind": "indicador",
+      "label": "Conferências e revisões de produção própria",
+      "definition": "Conferências realizadas e tipos de diferenças identificadas em produção autoral simples.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Preservar a versão produzida e as ações usadas para conferir restrições declaradas. Distinguir conferência sem diferença encontrada, diferença identificada e alteração de resposta. Excluir material de terceiros."
+    },
+    {
+      "id": "hirs42-pressao-contraria-escolha-percebida",
+      "kind": "indicador",
+      "label": "Pressão percebida contrária a uma escolha",
+      "definition": "Pressão percebida para agir contra a própria escolha em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ],
+      "operationalization": "Registrar uma atividade voluntariamente escolhida para relato, a alternativa que queria e a pressão percebida para agir de outro modo. Separar uma exigência objetiva do sentido que a pessoa atribui a ela."
+    },
+    {
+      "id": "hirs42-demanda-resultado-e-falha-percebida",
+      "kind": "indicador",
+      "label": "Demanda, resultado e falha percebida",
+      "definition": "Sentimento relatado de falha sob uma demanda identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ],
+      "operationalization": "Guardar a demanda, o resultado observado quando conhecido e a experiência declarada de falha ou insuficiência. Registrar dúvida e recusa separadamente."
+    },
+    {
+      "id": "hirs42-exclusao-percebida-em-interacao",
+      "kind": "indicador",
+      "label": "Exclusão percebida em uma interação",
+      "definition": "Experiência própria de exclusão ou isolamento percebido numa interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ],
+      "operationalization": "Identificar a situação em termos gerais e separar o que a pessoa relata ter ocorrido da experiência própria de rejeição ou exclusão. Não registrar nomes, falas de terceiros ou intenções atribuídas como fatos."
+    },
+    {
+      "id": "hirs42-importancia-declarada-necessidade",
+      "kind": "indicador",
+      "label": "Importância declarada de uma necessidade",
+      "definition": "Importância que a pessoa atribui a atender uma necessidade na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ],
+      "operationalization": "Guardar, em palavras da pessoa, a importância que ela atribui a uma necessidade definida na situação. Quando o desejo de atendê-la estiver no mesmo registro, manter a chave de procedência da ocasião."
+    },
+    {
+      "id": "hirs42-desejo-declarado-atendimento-necessidade",
+      "kind": "indicador",
+      "label": "Desejo declarado de atender a uma necessidade",
+      "definition": "Desejo que a pessoa declara ter de atender uma necessidade na situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ],
+      "operationalization": "Guardar se e como a pessoa deseja que a necessidade seja atendida. Conservar a importância declarada em outro campo da mesma coleta, sem calcular índice nem inferir satisfação."
+    },
+    {
+      "id": "hirs42-influencia-percebida-no-estudo",
+      "kind": "indicador",
+      "label": "Influência percebida sobre atividade ou resultado",
+      "definition": "Aspecto do processo de aprendizagem ou do resultado percebido como influenciável e motivo declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ],
+      "operationalization": "Identificar o que considera influenciável, qual atividade ou resultado está em foco e o motivo declarado. Marcar se a crença precede o evento ou é uma reconstrução a posteriori."
+    },
+    {
+      "id": "hirs42-valor-declarado-de-atividade-ou-resultado",
+      "kind": "indicador",
+      "label": "Valor atribuído a atividade ou resultado de estudo",
+      "definition": "Razão que a pessoa relata para valorizar a atividade de aprendizagem ou o seu resultado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ],
+      "operationalization": "Guardar a razão declarada para valorizar a atividade ou seu desfecho e selecionar qual é o objeto. Preservar razões simultâneas e diferenciar valor, expectativa de êxito e objetivo."
+    },
+    {
+      "id": "hirs42-prazer-relatado-durante-estudo",
+      "kind": "indicador",
+      "label": "Prazer atribuído à atividade de estudo",
+      "definition": "Prazer atribuído pela própria pessoa à execução de uma atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ],
+      "operationalization": "Em uma ocasião já escolhida, preservar a parte da atividade à qual atribui prazer e o momento em que o percebeu. Manter alegria pelo resultado e prazer na execução em campos separados."
+    },
+    {
+      "id": "hirs42-frustracao-relatada-durante-estudo",
+      "kind": "indicador",
+      "label": "Frustração atribuída à atividade de estudo",
+      "definition": "Frustração atribuída a uma parte identificada da atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ],
+      "operationalization": "Registrar a parte da atividade à qual a pessoa atribui frustração e o momento aproximado. Separar a experiência durante a tarefa, a interpretação de competência e o resultado posterior."
+    },
+    {
+      "id": "hirs42-tedio-relatado-durante-estudo",
+      "kind": "indicador",
+      "label": "Tédio atribuído à atividade de estudo",
+      "definition": "Tédio relatado ao realizar parte delimitada de uma atividade de estudo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ],
+      "operationalization": "Registrar o trecho da atividade indicado, tédio declarado e quando ocorreu. A pessoa pode registrar tédio sem interromper a atividade, interrupção sem tédio ou informação desconhecida."
+    },
+    {
+      "id": "hirs42-alegria-apos-desfecho-favoravel",
+      "kind": "indicador",
+      "label": "Alegria após um desfecho favorável",
+      "definition": "Alegria que a pessoa atribui a um resultado favorável de estudo tido como ocorrido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar o desfecho favorável percebido, a emoção atribuída a ele e o intervalo relatado. Registrar eventual recordação e distinguir alegria retrospectiva de antecipação ou prazer pelo processo."
+    },
+    {
+      "id": "hirs42-esperanca-com-desfecho-em-aberto",
+      "kind": "indicador",
+      "label": "Esperança com desfecho em aberto",
+      "definition": "Esperança que a pessoa declara sentir em relação a um desfecho ainda aberto.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar o desfecho de realização ainda incerto e como a pessoa descreve a esperança dirigida à possibilidade favorável. Diferenciar a emoção da expectativa numérica e do desfecho futuro."
+    },
+    {
+      "id": "hirs42-orgulho-apos-desfecho-percebido",
+      "kind": "indicador",
+      "label": "Orgulho após resultado favorável percebido",
+      "definition": "Orgulho que a pessoa atribui a seu resultado de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar o resultado favorável percebido e a contribuição que a pessoa associa ao orgulho. A emoção e a participação declarada têm a mesma origem e a contribuição não é inferida como causa."
+    },
+    {
+      "id": "hirs42-ansiedade-ante-possivel-insucesso",
+      "kind": "indicador",
+      "label": "Ansiedade ante um possível insucesso",
+      "definition": "Ansiedade que a pessoa atribui à perspectiva de um resultado de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Guardar insucesso antecipado como possível, a experiência declarada e o momento anterior ao desfecho. Se o relato for tardio, preservar a distinção entre lembrar a expectativa e ter registrado a expectativa."
+    },
+    {
+      "id": "hirs42-desesperanca-com-insucesso-antecipado",
+      "kind": "indicador",
+      "label": "Desesperança diante de insucesso tido como certo",
+      "definition": "Desesperança que a pessoa diz ter sentido ao considerar que não alcançaria um resultado específico de aprendizagem.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Delimitar um resultado específico que a pessoa considerava inalcançável e registrar se associou a ele desesperança. Aceitar ausência, recusa e incerteza; não extrapolar para outras áreas da vida."
+    },
+    {
+      "id": "hirs42-vergonha-apos-desfecho-percebido",
+      "kind": "indicador",
+      "label": "Vergonha após desfecho desfavorável percebido",
+      "definition": "Vergonha que a pessoa atribui ao significado de um resultado conhecido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Preservar o desfecho desfavorável percebido, a vergonha que a pessoa vincula a esse contexto e o momento da lembrança. A pessoa pode omitir o conteúdo ou recusar o registro."
+    },
+    {
+      "id": "hirs42-raiva-apos-desfecho-percebido",
+      "kind": "indicador",
+      "label": "Raiva após desfecho desfavorável percebido",
+      "definition": "Raiva cujas circunstâncias a pessoa liga a um resultado específico.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ],
+      "operationalization": "Preservar o resultado desfavorável percebido, a raiva relatada e, quando fornecida, a responsabilidade atribuída em termos genéricos. Separar efeito observado e interpretação da origem."
+    },
+    {
+      "id": "hirs42-meta-de-acuracia-e-verificacao",
+      "kind": "indicador",
+      "label": "Meta declarada de acurácia e verificação escolhida",
+      "definition": "Finalidade declarada de procurar uma conclusão acurada e verificação efetivamente selecionada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ],
+      "operationalization": "Registrar antes da seleção se a pessoa indica querer uma conclusão acurada e depois qual verificação escolheu em cenário fictício neutro. Preservar a justificativa a posteriori como tal."
+    },
+    {
+      "id": "hirs42-conclusao-preferida-e-razoes",
+      "kind": "indicador",
+      "label": "Conclusão preferida e razões consideradas",
+      "definition": "Conclusão que a pessoa relata preferir e razões que diz ter levado em conta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ],
+      "operationalization": "Registrar uma conclusão que a pessoa declare preferir, quando houver, e as razões que diz ter considerado. Distinguir opção preferida, seleção efetiva e resposta final, mantendo procedência comum com a meta de acurácia."
+    },
+    {
+      "id": "hirs42-liberdade-para-formar-explicacao",
+      "kind": "indicador",
+      "label": "Liberdade para formar explicação própria como motivo",
+      "definition": "Liberdade de explorar uma explicação própria citada como motivo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Em uma escolha sobre como investigar uma pergunta autoral, guardar se a possibilidade de formular explicação própria foi mencionada como razão. Preservar outras razões ao lado e separar planejamento de ação."
+    },
+    {
+      "id": "hirs42-autoridade-sobre-decisoes-como-motivo",
+      "kind": "indicador",
+      "label": "Autoridade sobre decisões de pessoas como motivo",
+      "definition": "Controle sobre decisões de pessoas citado como razão para preferir uma função.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Comparar funções fictícias com graus de autoridade de decisão claramente descritos. Guardar preferência e motivo declarado. Registrar se a liberdade de gerir recursos aparece como motivo concorrente."
+    },
+    {
+      "id": "hirs42-controle-de-recurso-como-motivo",
+      "kind": "indicador",
+      "label": "Controle de recursos como motivo",
+      "definition": "Controle de orçamento ou recurso citado como razão para preferir uma função.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Comparar funções fictícias com recursos especificados e autoridade interpessoal separada. Guardar se gerir o recurso foi razão declarada, com a mesma procedência quando compuser uma única coleta."
+    },
+    {
+      "id": "hirs42-protecao-pessoal-como-motivo",
+      "kind": "indicador",
+      "label": "Proteção pessoal como motivo declarado",
+      "definition": "Proteção no ambiente imediato citada como razão de escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Registrar se proteção no ambiente imediato foi mencionada como razão para escolher uma possibilidade. Separar perigo percebido, condição informada e motivo declarado em decisão fictícia."
+    },
+    {
+      "id": "hirs42-protecao-coletiva-como-motivo",
+      "kind": "indicador",
+      "label": "Proteção coletiva como motivo declarado",
+      "definition": "Continuidade da proteção coletiva citada como razão de escolha.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Registrar se proteção da coletividade foi apontada entre as razões de uma escolha em cenário autoral. Preservar possibilidade de coexistência com razões de proteção pessoal sem inferir posição política."
+    },
+    {
+      "id": "hirs42-evitar-incomodo-como-motivo",
+      "kind": "indicador",
+      "label": "Prevenção de incômodo como motivo declarado",
+      "definition": "Prevenção de incômodo a outras pessoas citada como razão para alterar conduta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Em uma escolha cotidiana voluntária, registrar se evitar incômodo a outras pessoas foi motivo declarado. Manter a presença de regra formal e outras razões como campos distintos."
+    },
+    {
+      "id": "hirs42-justica-ampla-como-motivo",
+      "kind": "indicador",
+      "label": "Justiça de alcance amplo como motivo declarado",
+      "definition": "Justiça para pessoas em geral citada como razão em cenário de acesso.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ],
+      "operationalization": "Guardar se justiça ou proteção de pessoas em geral foi razão da escolha em caso autoral. Preservar o critério nomeado e separar a expectativa de efeito da regra efetivamente adotada."
+    },
+    {
+      "id": "hirs42-reconhecimento-e-expressao-agradecimento",
+      "kind": "indicador",
+      "label": "Reconhecimento de benefício e agradecimento",
+      "definition": "Benefício reconhecido e eventual ação de agradecimento descritos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "via-classificacao-2004"
+      ],
+      "operationalization": "Em relato breve de episódio de baixo risco, guardar benefício percebido e eventual ato de agradecimento. Preservar benefício reconhecido sem expressão, ausência de ocasião e informação não registrada."
+    },
+    {
+      "id": "hirs42-dificuldade-percebida-como-compartilhada",
+      "kind": "indicador",
+      "label": "Dificuldade percebida como compartilhada",
+      "definition": "Reconhecimento em palavras próprias de uma dificuldade como experiência que pode ser comum.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ],
+      "operationalization": "Quando a pessoa escolher relatar uma dificuldade leve, guardar se a descreveu como algo que também pode acontecer com outras pessoas. Separar associação declarada e prática de autocuidado."
+    },
+    {
+      "id": "hirs42-experiencia-dificil-e-contexto-mais-amplo",
+      "kind": "indicador",
+      "label": "Experiência difícil e contexto mais amplo",
+      "definition": "Aspectos da situação distinguidos pela pessoa de uma experiência difícil.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ],
+      "operationalization": "Registrar o aspecto que a pessoa percebeu como difícil e quais outros aspectos da situação conseguiu considerar. A pessoa pode omitir o episódio ou declarar que não quis formular outros aspectos."
+    },
+    {
+      "id": "hirs42-consequencia-esperada-se-houver-acao",
+      "kind": "indicador",
+      "label": "Consequência esperada caso a ação seja executada",
+      "definition": "Consequência que a pessoa antecipa caso execute uma ação especificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ],
+      "operationalization": "Antes de uma ação bem definida, registrar o que a pessoa espera que aconteça se a executar. Conservar expectativa de conseguir executar e eventual resultado posterior separadamente, sem preencher observações ausentes."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs42-autoavaliacao-depois-interacao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-autoestima-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-confianca-e-iniciativa-social",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-desenvoltura-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-disposicao-restabelecer-confianca",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-perdao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-julgamento-com-contexto-ficticio",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-brandura",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-conferencias-e-revisoes-de-producao",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-minucia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-pressao-contraria-escolha-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-frustracao-autonomia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-demanda-resultado-e-falha-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-frustracao-competencia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-exclusao-percebida-em-interacao",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-frustracao-vinculo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "sdt-bpnsfs-distincao-descricoes"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-importancia-declarada-necessidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-importancia-declarada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-desejo-declarado-atendimento-necessidade",
+        "version": 1
+      },
+      "to": {
+        "id": "bpnt-desejo-de-satisfacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "chen-bpnt-satisfacao-frustracao-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-influencia-percebida-no-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-controle-percebido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-valor-declarado-de-atividade-ou-resultado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-valor-atribuido",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-prazer-relatado-durante-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atividade-prazer",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-frustracao-relatada-durante-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atividade-frustracao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-tedio-relatado-durante-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-atividade-tedio",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-alegria-apos-desfecho-favoravel",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-alegria",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-esperanca-com-desfecho-em-aberto",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-esperanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-orgulho-apos-desfecho-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-orgulho",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-ansiedade-ante-possivel-insucesso",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-ansiedade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-desesperanca-com-insucesso-antecipado",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-desesperanca",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-vergonha-apos-desfecho-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-vergonha",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-raiva-apos-desfecho-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "pekrun-resultado-raiva",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "pekrun-controle-valor-2024"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-meta-de-acuracia-e-verificacao",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-meta-acuracia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-conclusao-preferida-e-razoes",
+        "version": 1
+      },
+      "to": {
+        "id": "kunda-meta-conclusao-desejada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "kunda-raciocinio-motivado-1990"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-liberdade-para-formar-explicacao",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-autodirecao-pensamento",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-autoridade-sobre-decisoes-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-poder-dominancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-controle-de-recurso-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-poder-recursos",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-protecao-pessoal-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-seguranca-pessoal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-protecao-coletiva-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-seguranca-social",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-evitar-incomodo-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-conformidade-interpessoal",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-justica-ampla-como-motivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schwartz21-universalismo-preocupacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schwartz-refinado-2012"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-reconhecimento-e-expressao-agradecimento",
+        "version": 1
+      },
+      "to": {
+        "id": "via24-gratidao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "via-classificacao-2004"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-dificuldade-percebida-como-compartilhada",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-humanidade-compartilhada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-experiencia-dificil-e-contexto-mais-amplo",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-consciencia-equilibrada",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs42-consequencia-esperada-se-houver-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "eficacia-distincao-resultado",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "bandura-autoeficacia-1977"
+      ]
+    }
+  ],
+  "sources": []
+}

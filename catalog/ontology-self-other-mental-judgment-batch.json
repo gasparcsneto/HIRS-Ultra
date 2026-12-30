@@ -1,0 +1,217 @@
+{
+  "base_release": "0.74.0",
+  "release": "0.75.0",
+  "nodes": [
+    {
+      "id": "rdoc-objetos-do-julgamento-sobre-si",
+      "kind": "subdominio",
+      "label": "Objetos do julgamento sobre si",
+      "definition": "Recorte de autoconhecimento que separa juízos sobre estados cognitivos atuais, estados afetivos atuais e tendências que a pessoa atribui a si.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-julgamento-de-estado-cognitivo-proprio",
+      "kind": "faceta",
+      "label": "Julgamento do próprio estado cognitivo atual",
+      "definition": "Representação que a pessoa formula sobre o que está compreendendo, lembrando ou atendendo na ocasião identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-julgamento-de-estado-afetivo-proprio",
+      "kind": "faceta",
+      "label": "Julgamento do próprio estado afetivo atual",
+      "definition": "Reconhecimento ou interpretação que a pessoa formula sobre o que está sentindo em uma ocasião identificada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-julgamento-de-tendencia-propria",
+      "kind": "faceta",
+      "label": "Tendência que a pessoa atribui a si",
+      "definition": "Juízo sobre a recorrência de um modo próprio de experimentar ou agir através de ocasiões, distinto de um episódio isolado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-objetos-da-atribuicao-mental-alheia",
+      "kind": "subdominio",
+      "label": "Objetos da atribuição de estados mentais a outra pessoa",
+      "definition": "Recorte curatorial dos objetos enumerados no RDoC para atribuição mental, com intenção, desejo e emoção como subtópicos. A crença atribuída mantém seu vínculo vigente no nó mais amplo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-atribuicao-de-intencao-a-outra-pessoa",
+      "kind": "faceta",
+      "label": "Intenção de agir atribuída a outra pessoa",
+      "definition": "Interpretação de qual ação a outra pessoa decidiu ou pretende realizar em uma situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-atribuicao-de-desejo-a-outra-pessoa",
+      "kind": "faceta",
+      "label": "Resultado desejado atribuído a outra pessoa",
+      "definition": "Interpretação de qual situação ou resultado a outra pessoa quer que aconteça, ainda que não tenha decidido agir para produzi-lo.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-atribuicao-de-emocao-a-outra-pessoa",
+      "kind": "faceta",
+      "label": "Emoção atribuída a outra pessoa",
+      "definition": "Interpretação de qual emoção a outra pessoa pode estar sentindo em relação a um acontecimento ou situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-objetos-do-julgamento-sobre-si",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-conhecimento-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-julgamento-de-estado-cognitivo-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-objetos-do-julgamento-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-julgamento-de-estado-afetivo-proprio",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-objetos-do-julgamento-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-julgamento-de-tendencia-propria",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-objetos-do-julgamento-sobre-si",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-objetos-da-atribuicao-mental-alheia",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc21-estados-outros",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atribuicao-de-intencao-a-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-objetos-da-atribuicao-mental-alheia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atribuicao-de-desejo-a-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-objetos-da-atribuicao-mental-alheia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-atribuicao-de-emocao-a-outra-pessoa",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-objetos-da-atribuicao-mental-alheia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    }
+  ],
+  "sources": []
+}

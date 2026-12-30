@@ -1,0 +1,117 @@
+{
+  "base_release": "0.62.0",
+  "release": "0.63.0",
+  "nodes": [
+    {
+      "id": "hirs63-companhia-escolhida-com-tarefa-equivalente",
+      "kind": "indicador",
+      "label": "Escolha declarada de companhia com tarefa equivalente",
+      "definition": "Preferência declarada por realizar uma ação neutra em companhia ou individualmente, diante de condições comparáveis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ],
+      "operationalization": "Escolha aberta em cenário autoral com companhia, realização individual, ausência de preferência e indeterminação. Comparar duas maneiras de organizar uma tarefa fictícia curta. Igualar objetivo, duração, custo e ajuda disponível, variar a ordem de apresentação e permitir uma justificativa em categoria geral. Após ler as duas maneiras e antes de revelar comentário, expectativa de outra pessoa ou resultado. Guardar somente tipo genérico da tarefa, ordem, escolha declarada, categoria da razão e ausência ou incerteza. Escolha declarada não vira participação observada ou traço. Apoio esperado, privacidade, necessidade de concentração e conveniência podem explicar a opção. Permitir recusa ou ausência de preferência. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    {
+      "id": "hirs63-segmento-inicial-de-fala-discriminado",
+      "kind": "indicador",
+      "label": "Segmento inicial de fala discriminado em contraste controlado",
+      "definition": "Decisão descritiva sobre se os segmentos iniciais coincidem em dois estímulos orais com a mesma sequência subsequente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Classificação de segmentos iniciais como iguais ou diferentes em pares orais autorais, com audibilidade, ordem e decisão registradas. Dois segmentos iniciais contrastados em pseudopalavras criadas para o desenho. Mesma língua de referência, locução equivalente e sem pista de grafia. Repetir um par idêntico como controle e alternar a ordem dos contrastes. Não gravar voz de participante ou terceiro. Na apresentação do par e em uma janela breve declarada, antes de comentários. Se houver repetição solicitada, identificá-la separadamente. Guardar somente identificadores dos estímulos autorais, ordem, condição de audibilidade, decisão e indicação de ajuda ou omissão, sem áudio de participante. Quando a distinção não se mantém na variedade de fala ou o som estiver inaudível, considerar a condição indeterminada. Distinguir condição de audição, familiaridade, timbre, omissão e recusa. Diferença acústica percebida pode ocorrer sem contraste fonológico demonstrado. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    {
+      "id": "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra",
+      "kind": "indicador",
+      "label": "Gesto não facial emitido para comunicar uma intenção neutra",
+      "definition": "Ação gestual própria observada ou relatada, distinguida da intenção de transmitir uma mensagem simples e de sua recepção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Registro descritivo local de produção gestual numa cena autoral, com intenção e ocorrência documentadas separadamente. Tarefa fictícia de baixa exposição. A pessoa pode indicar “sua vez” com gesto simples de mão ou deixar sem sinal. Qualquer observação usa registro categórico da própria ação, sem câmera, áudio, nomes ou reação real de outra pessoa. Do enunciado da intenção ao fim de uma oportunidade declarada de sinalização. Marcar observação contemporânea, relato posterior ou ausência de informação. Guardar somente categoria da mensagem, categoria do gesto ou ausência relatada, janela, finalidade declarada e origem, sem reprodução do gesto em vídeo. Intenção, movimento incidental e gesto com finalidade comunicativa não equivalem. Não inferir recebimento, entendimento, expressão facial, proficiência geral ou identidade cultural. Admite recusa e ausência observada. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    },
+    {
+      "id": "hirs63-anseio-pelo-passado-evocado-na-apreciacao",
+      "kind": "indicador",
+      "label": "Anseio pelo passado relatado em contato estético",
+      "definition": "Relato de anseio afetivo por um período anterior associado a um elemento percebido durante apreciação estética.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato voluntário da própria experiência de apreciação, distinguindo lembrar de sentir anseio pelo passado. Contato espontâneo com objeto autoral ou autorizado e de baixa exposição. Descrever o aspecto estético e o período apenas em categoria genérica. Não solicitar evento autobiográfico, identidade de outra pessoa ou exemplar protegido. Durante ou logo após o mesmo contato, antes de conversar sobre a experiência. Marcar recordação posterior ou momento desconhecido. Guardar somente tipo genérico de episódio, aspecto do objeto, presença declarada de anseio, relação temporal e ausência, sem narrativa autobiográfica. Lembrança, hábito familiar, tristeza e comoção podem coexistir sem anseio pelo passado. Ausência de relato não determina ausência do estado. Permitir ausência, incerteza ou recusa sem justificar. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs63-companhia-escolhida-com-tarefa-equivalente",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-faceta-sociabilidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs63-segmento-inicial-de-fala-discriminado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-pc",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-producao-sinais-nao-faciais",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs63-anseio-pelo-passado-evocado-na-apreciacao",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-nostalgia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    }
+  ],
+  "sources": []
+}

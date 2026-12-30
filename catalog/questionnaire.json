@@ -1,0 +1,11 @@
+{
+  "id": "contagem-figuras",
+  "version": "1.0.0",
+  "instruction": "Conte os círculos em cada sequência e selecione o total correspondente.",
+  "items": [
+    {"id": "q1", "shapes": ["circulo", "triangulo", "circulo", "triangulo"], "options": [1, 2, 3, 4]},
+    {"id": "q2", "shapes": ["triangulo", "circulo", "circulo", "triangulo", "circulo"], "options": [1, 2, 3, 4]},
+    {"id": "q3", "shapes": ["triangulo", "triangulo", "circulo", "triangulo"], "options": [1, 2, 3, 4]},
+    {"id": "q4", "shapes": ["circulo", "triangulo", "circulo", "circulo", "circulo"], "options": [1, 2, 3, 4]}
+  ]
+}

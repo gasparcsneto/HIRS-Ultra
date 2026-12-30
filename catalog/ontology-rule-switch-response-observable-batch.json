@@ -1,0 +1,36 @@
+{
+  "base_release": "0.172.0",
+  "release": "0.173.0",
+  "nodes": [
+    {
+      "id": "hirs173-compatibilidade-com-regra-depois-da-troca",
+      "kind": "indicador",
+      "label": "Compatibilidade da resposta com as regras após a troca",
+      "definition": "Contagens de respostas compatíveis somente com a regra atual ou somente com a anterior, das omissões quando as regras discordam e das oportunidades em que elas dão a mesma resposta.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ],
+      "operationalization": "Na tarefa autoral de paridade e múltiplos de três, aplicar analiticamente as duas regras ao mesmo número apenas nas trocas efetivas. Registrar compatibilidade, omissão explícita e resposta esperada coincidente em campos separados."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs173-compatibilidade-com-regra-depois-da-troca",
+        "version": 1
+      },
+      "to": {
+        "id": "miyake-alternancia",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "miyake-executivas-2000"
+      ]
+    }
+  ],
+  "sources": []
+}

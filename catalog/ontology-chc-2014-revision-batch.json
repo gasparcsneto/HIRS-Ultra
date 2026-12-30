@@ -1,0 +1,35 @@
+{
+  "base_release": "0.36.0",
+  "release": "0.37.0",
+  "sources": [],
+  "nodes": [
+    {
+      "id": "chc21-ga-um",
+      "kind": "construto",
+      "label": "Retenção breve de padrões sonoros (CHC)",
+      "definition": "Manter por pouco tempo códigos auditivos, como sequências tonais ou sons da fala.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "chc21-ga-um",
+        "version": 2
+      },
+      "to": {
+        "id": "chc21-ga",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    }
+  ]
+}

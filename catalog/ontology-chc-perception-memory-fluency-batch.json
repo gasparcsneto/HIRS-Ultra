@@ -1,0 +1,225 @@
+{
+  "base_release": "0.53.0",
+  "release": "0.54.0",
+  "nodes": [
+    {
+      "id": "hirs54-unidades-de-sentido-lembradas-apos-narrativa",
+      "kind": "indicador",
+      "label": "Unidades de sentido lembradas após narrativa autoral",
+      "definition": "Conteúdo lembrado de uma narrativa breve organizada por vínculos de significado, sob intervalo declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Após uma narrativa autoral curta e intervalo comum, pedir recordação sem consulta. Registrar unidades de significado definidas antes da tarefa, paráfrases aceitáveis, intrusões e ausência. Manter a ordem mencionada como campo separado."
+    },
+    {
+      "id": "hirs54-associacoes-distintas-para-conceito",
+      "kind": "indicador",
+      "label": "Associações distintas produzidas para um conceito",
+      "definition": "Produções relacionadas a um conceito dado e justificadas no mesmo intervalo declarado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Apresentar um conceito cotidiano autoral. Registrar as associações e sua conexão declarada em uma janela comum, identificando repetição e conexão incerta. Guardar ausência ou omissão e preservar cada resposta sem inferir originalidade."
+    },
+    {
+      "id": "hirs54-formulacoes-da-mesma-mensagem",
+      "kind": "indicador",
+      "label": "Formulações diferentes da mesma mensagem",
+      "definition": "Formulações textuais distintas que preservam uma proposição explícita e um destinatário fixo em janela declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Propor mensagem autoral curta com sentido explícito. Conservar o destinatário e pedir formas diferentes de exprimir o mesmo conteúdo em intervalo comum. Guardar repetição, mudança de sentido, ausência e julgamento indeterminado."
+    },
+    {
+      "id": "hirs54-elaboracoes-figurais-com-ponto-de-partida-comum",
+      "kind": "indicador",
+      "label": "Elaborações figurais com um ponto de partida comum",
+      "definition": "Produções figurais diferentes elaboradas a partir do mesmo elemento visual dentro de um intervalo definido.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Apresentar um elemento geométrico autoral. Fixar ferramenta, intervalo e regra de diferenciação; guardar produções, duplicatas e omissões. Identificar restrições motoras, visuais ou de interface como limite do registro."
+    },
+    {
+      "id": "hirs54-configuracao-prevista-apos-transformacoes",
+      "kind": "indicador",
+      "label": "Configuração prevista após transformações de um padrão",
+      "definition": "Resposta sobre a configuração resultante de duas operações espaciais indicadas para uma forma inicial autoral.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Mostrar a figura inicial completa e indicar duas transformações em ordem, sem exibir os quadros intermédios. Registrar a configuração escolhida, acerto segundo regra autoral, omissão e eventual consulta externa. Separar previsão e observação do resultado."
+    },
+    {
+      "id": "hirs54-identidade-atribuida-a-imagem-incompleta",
+      "kind": "indicador",
+      "label": "Identidade atribuída a imagem cotidiana incompleta",
+      "definition": "Primeira identificação de um objeto familiar sob apresentação incompleta, com tempo de software e condição declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Exibir imagem autoral incompleta sem nome nem referência de identidade e guardar primeira identificação, instante de software, ambiguidade e omissão. Controlar familiaridade com a categoria sem anunciar a identidade do item."
+    },
+    {
+      "id": "hirs54-trajeto-seguido-em-campo-de-linhas",
+      "kind": "indicador",
+      "label": "Trajeto seguido em campo visual de linhas",
+      "definition": "Escolha do ponto final de uma rota contínua ao acompanhá-la desde uma origem indicada em campo visual com traços concorrentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Construir traçados autorais sem ramificação, com cruzamentos visualmente resolvíveis e um ponto inicial explícito. Registrar extremo escolhido, comprimento e densidade do campo, erro, omissão e tempo de software se disponível."
+    },
+    {
+      "id": "hirs54-julgamento-de-igualdade-com-contexto-visual",
+      "kind": "indicador",
+      "label": "Julgamento de igualdade sob alteração do contexto visual",
+      "definition": "Comparação de uma mesma dimensão geométrica em condições com e sem elementos periféricos concorrentes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Apresentar pares autorais geometricamente iguais e desiguais em condições neutra e contextual, com ordem controlada e referenciais equivalentes. Guardar respostas maior, menor, igual ou indeterminada, condição e omissão. Registrar a razão geométrica no desenho."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs54-unidades-de-sentido-lembradas-apos-narrativa",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-aprender-mm",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-associacoes-distintas-para-conceito",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-fa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-formulacoes-da-mesma-mensagem",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-fe",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-elaboracoes-figurais-com-ponto-de-partida-comum",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-glr-recuperar-ff",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-configuracao-prevista-apos-transformacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-vz",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-identidade-atribuida-a-imagem-incompleta",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-cs",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-trajeto-seguido-em-campo-de-linhas",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-ss",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs54-julgamento-de-igualdade-com-contexto-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gv-il",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    }
+  ],
+  "sources": []
+}

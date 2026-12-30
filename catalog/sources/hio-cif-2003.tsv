@@ -1,0 +1,16 @@
+code	label	definition	parent	overlaps
+b114	Funções de orientação	Orientação declarada ou examinada quanto a tempo, lugar e pessoa.	macro-16	-
+b130	Funções de energia e impulso	Aspectos funcionais de energia e impulsos que sustentam ou iniciam uma ação, conforme o agrupamento da CIF.	macro-06	-
+b134	Funções do sono na CIF	Funções relacionadas ao ciclo e à manutenção do sono, com foco em funcionamento.	macro-41	rdoc-estados-sono-vigilia
+b140	Funções da atenção na CIF	Sustentação e direcionamento da atenção no enquadramento de funcionamento da CIF.	macro-15	-
+b144	Funções da memória na CIF	Funcionamento da retenção e recuperação de informações, na classificação da OMS.	macro-17	-
+b152	Funções emocionais na CIF	Processos ligados à experiência e à expressão emocional no enquadramento da CIF.	macro-03	-
+b156	Funções perceptuais na CIF	Funções de reconhecer e interpretar informação sensorial.	macro-16	-
+b164	Funções cognitivas de nível superior	Funções cognitivas complexas que abrangem planejamento, flexibilidade e julgamento.	macro-19	rdoc-controle-cognitivo
+b167	Funções mentais da linguagem	Funcionamento da compreensão e expressão linguísticas.	macro-24	-
+b210	Funções visuais	Funcionamento sensorial relacionado à visão.	macro-16	rdoc-percepcao-visual
+b230	Funções auditivas	Funcionamento sensorial relacionado à audição.	macro-16	rdoc-percepcao-auditiva
+b235	Funções vestibulares	Processos vestibulares relacionados a posição, movimento e equilíbrio.	macro-37	-
+b310	Funções da voz	Produção de voz no enquadramento do funcionamento corporal.	macro-25	-
+b710	Mobilidade das articulações	Amplitude e facilidade de movimento articular no enquadramento do funcionamento corporal.	macro-37	-
+b730	Funções de força muscular	Produção de força por músculos ou grupos musculares.	macro-37	-

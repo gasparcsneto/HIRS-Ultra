@@ -1,0 +1,347 @@
+{
+  "base_release": "0.95.0",
+  "release": "0.96.0",
+  "nodes": [
+    {
+      "id": "fiske-perfil-misto-calor-elevado-competencia-baixa",
+      "kind": "faceta",
+      "label": "Calor alto e competência baixa atribuídos",
+      "definition": "Configuração de conteúdo de estereótipo que reúne calor alto e competência baixa atribuídos ao mesmo grupo. O estudo associa esse perfil a piedade. As duas atribuições são juízos, sem verificação da competência.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-perfil-misto-competencia-elevada-calor-baixo",
+      "kind": "faceta",
+      "label": "Competência alta e calor baixo atribuídos",
+      "definition": "Configuração de conteúdo de estereótipo que reúne competência alta e calor baixo atribuídos ao mesmo grupo. O estudo associa esse perfil a inveja. A configuração descreve juízos sobre o alvo, sem verificação de suas condições reais.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-evidencia-status-e-competencia-atribuidos",
+      "kind": "nuance",
+      "label": "Associação reportada entre status e competência atribuída",
+      "definition": "Nas amostras do estudo, status atribuído mais alto predisse maior competência atribuída. A análise relaciona avaliações de grupos feitas nessas amostras e não identifica efeito causal nem mede competência objetiva.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "fiske-evidencia-competicao-e-calor-atribuido",
+      "kind": "nuance",
+      "label": "Associação reportada entre competição percebida e calor atribuído",
+      "definition": "Nas amostras do estudo, maior competição percebida predisse menor calor atribuído. A relação preditiva se refere aos juízos produzidos no desenho estudado. Evidência sobre causalidade ou sobre um indivíduo requer outro desenho.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "id": "vignoles-centralidade-de-elemento-identitario",
+      "kind": "faceta",
+      "label": "Centralidade atribuída a um elemento da identidade",
+      "definition": "Importância percebida de um elemento na definição da própria identidade, podendo ter referente individual, relacional ou grupal. A unidade analisada é o elemento e sua relevância declarada para quem a pessoa entende ser.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-realizacao-de-elemento-identitario",
+      "kind": "faceta",
+      "label": "Expressão de um elemento da identidade na conduta",
+      "definition": "Realização de um elemento identitário na conduta, conceitualmente distinta da importância que lhe é atribuída. Corresponde ao referente de identity enactment no estudo. O resumo da fonte não especifica todo o procedimento de medição.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-satisfacao-com-elemento-identitario",
+      "kind": "faceta",
+      "label": "Contentamento com um elemento da identidade",
+      "definition": "Contentamento que a pessoa refere acerca de um elemento específico de sua identidade. No estudo, o referente é esse elemento e a avaliação afetiva que lhe é dedicada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-associacao-motivos-com-centralidade",
+      "kind": "nuance",
+      "label": "Associação reportada entre quatro motivos e centralidade identitária",
+      "definition": "No estudo, os participantes perceberam como mais centrais os elementos que contribuíam mais para estima de si, continuidade, distintividade e sentido. O resultado se refere às associações relatadas entre elementos e motivos nos desenhos examinados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "vignoles-trajetorias-para-definicao-identitaria",
+      "kind": "nuance",
+      "label": "Associações indiretas reportadas na definição da identidade",
+      "definition": "As análises do estudo relacionaram os motivos de pertencimento e eficácia à definição de identidade por caminhos indiretos que passam por realização identitária e contribuições à estima de si. São caminhos modelados, sem identificação de um mecanismo causal individual.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "id": "schraw-funcao-integrativa-de-teorias-metacognitivas",
+      "kind": "faceta",
+      "label": "Integração em um quadro metacognitivo",
+      "definition": "Função de reunir conhecimentos e experiências sobre a cognição em um quadro articulado. A integração supõe relações entre as proposições usadas para compreender o próprio aprender.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-funcao-explicativa-de-teorias-metacognitivas",
+      "kind": "faceta",
+      "label": "Explicação da cognição por um quadro metacognitivo",
+      "definition": "Função de dar uma explicação de comportamento cognitivo pela coordenação de crenças ou proposições sobre como a cognição funciona. A explicação proposta pode ser incompleta e depende da articulação declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-funcao-prospectiva-de-teorias-metacognitivas",
+      "kind": "faceta",
+      "label": "Previsão da cognição por um quadro metacognitivo",
+      "definition": "Função de sustentar uma expectativa sobre comportamento cognitivo por meio de crenças ou proposições coordenadas, permitindo distinguir a origem da previsão declarada de uma previsão sem justificativa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "id": "schraw-funcao-orientadora-do-controle-metacognitivo",
+      "kind": "faceta",
+      "label": "Orientação de escolhas regulatórias por uma teoria metacognitiva",
+      "definition": "Uso regulatório discutido por Schraw e Moshman em que crenças ou proposições coordenadas orientam como modificar a própria cognição. Aqui o referente é a ligação entre o quadro explicativo e a escolha regulatória, separada da execução da estratégia.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "fiske-perfil-misto-calor-elevado-competencia-baixa",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-dimensoes-percepcao-intergrupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-perfil-misto-competencia-elevada-calor-baixo",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-dimensoes-percepcao-intergrupal",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-evidencia-status-e-competencia-atribuidos",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-antecedentes-relacionais-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "fiske-evidencia-competicao-e-calor-atribuido",
+        "version": 1
+      },
+      "to": {
+        "id": "fiske-antecedentes-relacionais-percebidos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "fiske-conteudo-estereotipos-2002"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-centralidade-de-elemento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-realizacao-de-elemento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-satisfacao-com-elemento-identitario",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-associacao-motivos-com-centralidade",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "vignoles-trajetorias-para-definicao-identitaria",
+        "version": 1
+      },
+      "to": {
+        "id": "vignoles-motivos-identitarios",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "vignoles-motivos-identidade-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-funcao-integrativa-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-funcao-explicativa-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-funcao-prospectiva-de-teorias-metacognitivas",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    },
+    {
+      "from": {
+        "id": "schraw-funcao-orientadora-do-controle-metacognitivo",
+        "version": 1
+      },
+      "to": {
+        "id": "schraw-moshman-formas-teoria",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "schraw-moshman-teorias-metacognitivas-1995"
+      ]
+    }
+  ],
+  "sources": []
+}

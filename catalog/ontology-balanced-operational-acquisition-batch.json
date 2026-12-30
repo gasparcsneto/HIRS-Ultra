@@ -1,0 +1,279 @@
+{
+  "base_release": "0.63.0",
+  "release": "0.64.0",
+  "nodes": [
+    {
+      "id": "hirs64-assombro-referido-a-grandeza-estetica",
+      "kind": "indicador",
+      "label": "Assombro relatado diante de grandeza percebida na apreciação",
+      "definition": "Relato de assombro referido a uma propriedade percebida como extraordinariamente vasta, intensa ou ampla durante um episódio estético.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Relato voluntário de reação própria com referência genérica à grandeza percebida, sem roteiro indutivo. Objeto autoral ou autorizado escolhido de forma voluntária, descrito somente por tipo e propriedade geral. Sem colecionar material, dados sensíveis ou histórias de terceiros. Durante o contato ou logo ao fim, antes de comentários que nomeiem a reação. Marcar recordação posterior. Reter tipo de objeto, dimensão de grandeza percebida, ocorrência declarada e janela genérica, sem o objeto ou detalhes pessoais. Surpresa breve, susto, aprovação e exposição a grande escala não bastam. Preservar afetos coexistentes, ausência, dúvida ou recusa. O relato não estabelece estado estável. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-demanda-interpretativa-sentida-na-apreciacao",
+      "kind": "indicador",
+      "label": "Demanda interpretativa sentida durante a apreciação",
+      "definition": "Relato de perceber que encontrar sentido em um objeto estético exige trabalho interpretativo, mesmo sem chegar a uma conclusão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ],
+      "operationalization": "Anotação situada de demanda percebida, antes de esclarecimento ou explicação externa, com produção efetiva em campo distinto. Mesmo objeto autoral ou autorizado durante contato espontâneo. Identificar apenas um aspecto genérico cuja interpretação pareceu exigir trabalho. Enquanto o sentido está em aberto na ocasião. Identificar se a descrição foi reconstruída depois do esclarecimento. Reter tipo de objeto, aspecto geral, demanda sentida, se havia compreensão em aberto e momento declarado, sem transcrição. Demanda percebida difere de dificuldade comprovada, interpretação bem elaborada ou confusão. O relato pode coexistir com prazer e sem resolução. Faltas de informação não viram demanda baixa. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-solucao-e-tempo-em-operacoes-aritmeticas-simples",
+      "kind": "indicador",
+      "label": "Solução e tempo de interface em operações aritméticas simples",
+      "definition": "Resposta a operações aritméticas elementares e tempo de interface, com operações e modos de resposta declarados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Solução local de adições e subtrações autorais de baixa complexidade, com chave inteira e contagens por operação. Comparar sequências pequenas com extensão de números, tamanho, tela e modo de resposta controlados. Sem consulta prevista. Registrar modo ou auxílio disponível. Da apresentação de cada cálculo simples até resposta, recusa ou fim da janela declarada. Reter identificador da operação, solução, contexto, ausência e tempo de software, sem dado de participante na prova. Distinguir atraso de software, solução incorreta, não resposta, uso de consulta e apoio. Escolarização, visão, estratégia e input influenciam o registro. Sem velocidade cognitiva inferida. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-palavra-reconhecida-com-sinal-degradado",
+      "kind": "indicador",
+      "label": "Palavra reconhecida em sinal limpo ou degradado",
+      "definition": "Identificação de palavra autoral sob condição de sinal íntegro ou degradação conhecida, com condição de escuta declarada.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ],
+      "operationalization": "Identificação de palavra inteira em apresentação limpa ou com ruído moderado e autorizado, com resposta e condição separadas. Estímulos autorais familiares, mesmos parâmetros de locução e intensidade confortável. Alternar listas comparáveis, evitando reutilizar a mesma palavra imediatamente em versão limpa e degradada. Sem armazenar voz de participante. Durante o contato com o estímulo, antes de comentário, repetição ou pista de escrita. Reter identificador da palavra autoral, condição, alternativa reconhecida ou ausência e controle de audibilidade, sem áudio do participante. Referência limpa é controle de audibilidade e familiaridade, não referência normativa. Ruído, língua, som do dispositivo e expectativa interferem. Quando a palavra limpa for inaudível ou desconhecida, não interpretar o contraste. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-agente-atribuido-ante-movimento-contingente",
+      "kind": "indicador",
+      "label": "Agente atribuído a movimento visual sob contingência declarada",
+      "definition": "Julgamento situado sobre se uma forma se comporta como um agente, diante de exemplos autorais com ou sem resposta contingente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Escolha descritiva e justificativa categórica sobre comportamento que parece responder a outra forma em animação autoral. Trajetos de formas neutras com a mesma distância e duração, com reação contingente ou coincidência independente ao aproximar-se de outra forma; alternar rótulos e lados. Após cada animação e antes de mostrar condição, retorno, exemplo extra ou enunciado de crença. Reter identificador do cenário, condição da trajetória, atribuição ou recusa, e tipo de indício declarado, sem texto livre. Contingência programada não faz a forma animada ser um agente. Distinguir a condição criada, a coincidência percebida, atribuição e informação insuficiente. Não inferir compreensão de outras pessoas. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-ajuste-em-tracado-com-retorno-visual",
+      "kind": "indicador",
+      "label": "Ajuste de traçado após alteração do retorno visual",
+      "definition": "Diferença observada em deslocamentos próprios após uma mudança conhecida na relação entre movimento e retorno visual de tarefa simples.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ],
+      "operationalization": "Comparação descritiva de trajetos autorais sob retorno visual estável e sob alteração anunciada de mapeamento. Deslocar marca digital livremente em direção a referências neutras com cursor ou toque. Guardar o modo e a diferença de mapeamento. Sem monitorar fora da janela ou pedir movimento físico arriscado. Da condição inicial ao primeiro conjunto de ajustes após a mudança, com pontos de interrupção identificados. Reter condição, tipo de dispositivo e deslocamentos resumidos em coordenadas de software, sem gravação de pessoa ou entrada externa à tarefa. Mudança de trajetória não revela sozinha aprendizagem, intenção ou agência. Dispositivo, velocidade, visão e estratégia podem alterar o registro. Requer exposição a ambas as condições para comparação. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-passagem-selecionada-para-realce-durante-leitura",
+      "kind": "indicador",
+      "label": "Realce selecionado enquanto o material está disponível",
+      "definition": "Ação declarada ou traço autorizado de marcar uma passagem em material de estudo acessível, com posição e momento identificados.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ],
+      "operationalization": "Inspeção descritiva de localização marcada ou relato contemporâneo de realce, separando a finalidade declarada. Texto autoral ou autorizado em que seja possível referenciar ordem e posição sem copiar frases. Distinguir marca de origem própria, pré-existente ou feita por outra pessoa. Durante a leitura ou até o final da mesma sessão, antes de consulta posterior de retenção. Reter localização genérica, quantidade de marcas, momentos e origem, sem copiar a passagem. Uma marca não comprova importância, compreensão, retenção ou eficácia. Relato de leitura sem evidência da marca mantém o realce ausente ou indeterminado. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-tentativa-de-recuperacao-sem-reapresentacao-no-estudo",
+      "kind": "indicador",
+      "label": "Tentativa de recuperar conteúdo sem consulta durante o estudo",
+      "definition": "Produção tentada durante estudo com a fonte original indisponível, distinta de reexposição e de teste tardio de retenção.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ],
+      "operationalization": "Registro descritivo de tentativa voluntária de recuperar unidades previamente estabelecidas de material autoral. Conteúdo de estudo autorizado e sem terceiros. Quando pertinente validar de modo sintético unidades esperadas e regra de aceitação sem copiar material protegido. Em etapa declarada de estudo, entre tirar o material de consulta e responder ou interromper. Marcar eventual consulta antes de concluir. Reter identificadores de material e unidades, acesso, tentativa e resultado em categorias, janela e informação ausente, sem texto protegido. Tentativa, conteúdo produzido, omissão e acesso à fonte são dimensões distintas. Uma tentativa imediata não demonstra retenção posterior ou benefício causal. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-alvo-emocional-alheio-declarado-antes-da-acao",
+      "kind": "indicador",
+      "label": "Alvo emocional alheio declarado e ação comunicativa",
+      "definition": "Indicação de que uma ação interpessoal foi escolhida com a finalidade de tentar mudar como outra pessoa se sente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ],
+      "operationalization": "Registro situado de intenção em cena autoral de interação, antes de selecionar uma ação inofensiva. Personagens inventadas e situação cotidiana de baixo risco. A resposta descreve a finalidade e categoria da própria ação escolhida, sem realizar interação ou coletar fala alheia. Entre ler a situação e escolher a ação, antes de qualquer retorno sobre a outra pessoa. Reter tipo de objetivo, categoria de ação escolhida e motivo concorrente ou ausente, sem pessoa identificável. Objetivo relatado difere de ação, percepção do afeto de terceiros e mudança efetiva. Podem coexistir motivos próprios ou instrumentais. Não interpretar a reação de outra pessoa como efeito da ação. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    },
+    {
+      "id": "hirs64-resposta-especifica-citada-como-condicao-regulatoria",
+      "kind": "indicador",
+      "label": "Resposta interpessoal indicada como condição para mudança emocional",
+      "definition": "Descrição de uma mudança emocional buscada que, no relato, dependia de receber um tipo de resposta específica de outra pessoa.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ],
+      "operationalization": "Relato da condição de resposta prevista e da resposta descrita, com origem e expectativa separadas. Episódio fictício ou voluntário genérico de escuta ou devolutiva. Evitar nomes, falas, relação íntima e detalhes sensíveis. Distinguir interação oferecida e resposta do tipo esperado. Do momento de formular a expectativa até registrar resposta ou lacuna, antes de inferir efeito. Reter categoria de resposta esperada e categoria informada, situação genérica, janela, mudança percebida se houver e insuficiência. A condição declarada é hipótese da pessoa. Resposta ausente, diferente e suficiente são registros distintos. Não inferir dependência causal nem associar dois campos do mesmo relato como confirmação independente. Registros da mesma tarefa, ocasião, material ou relato podem compartilhar origem."
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "hirs64-assombro-referido-a-grandeza-estetica",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-assombro",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-demanda-interpretativa-sentida-na-apreciacao",
+        "version": 1
+      },
+      "to": {
+        "id": "estetica-schindler-desafio-interpretativo",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "schindler-emocoes-esteticas-2017"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-solucao-e-tempo-em-operacoes-aritmeticas-simples",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-gs-n",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-palavra-reconhecida-com-sinal-degradado",
+        "version": 1
+      },
+      "to": {
+        "id": "chc21-ga-ur",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "mcgrew-chc-codebook-2014"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-agente-atribuido-ante-movimento-contingente",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-percepcao-animacidade",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-ajuste-em-tracado-com-retorno-visual",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-acao-motora-dinamica",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-passagem-selecionada-para-realce-durante-leitura",
+        "version": 1
+      },
+      "to": {
+        "id": "dun-destaque",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "dunlosky-aprendizagem-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-tentativa-de-recuperacao-sem-reapresentacao-no-estudo",
+        "version": 1
+      },
+      "to": {
+        "id": "rk-evocacao",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "roediger-karpicke-2006"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-alvo-emocional-alheio-declarado-antes-da-acao",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-regulacao-emocao-outra-pessoa",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs64-resposta-especifica-citada-como-condicao-regulatoria",
+        "version": 1
+      },
+      "to": {
+        "id": "zaki-processo-dependente-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "zaki-williams-regulacao-interpessoal-2013"
+      ]
+    }
+  ],
+  "sources": []
+}

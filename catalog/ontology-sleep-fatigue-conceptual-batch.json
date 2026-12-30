@@ -1,0 +1,217 @@
+{
+  "base_release": "0.65.0",
+  "release": "0.66.0",
+  "nodes": [
+    {
+      "id": "rdoc-arquitetura-estados-sono",
+      "kind": "subdominio",
+      "label": "Arquitetura dos estados de sono",
+      "definition": "Recorte da organização em estados NREM e REM que se alternam durante o sono, conforme a descrição de sono e vigília do RDoC.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-sono-estado-nrem",
+      "kind": "faceta",
+      "label": "Estado de sono NREM",
+      "definition": "Componente da arquitetura do sono caracterizado por padrões neurofisiológicos próprios, que se alterna com REM durante o período de sono.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-sono-estado-rem",
+      "kind": "faceta",
+      "label": "Estado de sono REM",
+      "definition": "Componente da arquitetura do sono com organização neural e padrões eletroencefalográficos distintos dos do sono NREM.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "rdoc-sono-regulacao-homeostatica",
+      "kind": "faceta",
+      "label": "Regulação homeostática da propensão ao sono",
+      "definition": "Processo que contribui para variações na propensão, duração e intensidade do sono em função da história de vigília e repouso. Atua junto à regulação circadiana.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "id": "promis-sono-profundidade-percebida",
+      "kind": "faceta",
+      "label": "Profundidade percebida do sono",
+      "definition": "Avaliação subjetiva de ter dormido mais profundamente ou mais superficialmente durante o período considerado.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-experiencia-fadiga",
+      "kind": "subdominio",
+      "label": "Fadiga percebida e repercussões no cotidiano",
+      "definition": "Recorte do domínio adulto de fadiga do PROMIS para distinguir a experiência de cansaço da limitação na atividade cotidiana percebida em relação a ela.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-fadiga-cansaco-percebido",
+      "kind": "faceta",
+      "label": "Cansaço ou exaustão percebidos",
+      "definition": "Experiência subjetiva de cansaço, que pode variar de sensação leve a exaustão intensa ou persistente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "id": "promis-fadiga-interferencia-no-cotidiano",
+      "kind": "faceta",
+      "label": "Interferência cotidiana percebida em relação à fadiga",
+      "definition": "Restrição percebida na realização de atividades ou no desempenho de papéis cotidianos que a pessoa associa à fadiga por ela sentida.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "rdoc-arquitetura-estados-sono",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-41",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-sono-estado-nrem",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-arquitetura-estados-sono",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-sono-estado-rem",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-arquitetura-estados-sono",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "rdoc-sono-regulacao-homeostatica",
+        "version": 1
+      },
+      "to": {
+        "id": "rdoc-regulacao-sono-vigilia",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-sono-profundidade-percebida",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-experiencia-sono",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-experiencia-fadiga",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-45",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-fadiga-cansaco-percebido",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-experiencia-fadiga",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    },
+    {
+      "from": {
+        "id": "promis-fadiga-interferencia-no-cotidiano",
+        "version": 1
+      },
+      "to": {
+        "id": "promis-experiencia-fadiga",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "promis-adult-core-domains"
+      ]
+    }
+  ],
+  "sources": []
+}

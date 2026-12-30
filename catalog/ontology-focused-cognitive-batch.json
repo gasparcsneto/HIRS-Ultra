@@ -1,0 +1,375 @@
+{
+  "base_release": "0.29.0",
+  "release": "0.30.0",
+  "nodes": [
+    {
+      "id": "neff-autocompaixao-componentes",
+      "kind": "subdominio",
+      "label": "Componentes teóricos da autocompaixão (Neff)",
+      "definition": "Proposta de três formas complementares de responder à própria dificuldade, reunidas no modelo conceitual de autocompaixão.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "id": "neff-gentileza-consigo",
+      "kind": "faceta",
+      "label": "Gentileza consigo em dificuldade (Neff)",
+      "definition": "Postura de cuidado e compreensão consigo diante de uma falha ou sofrimento próprios.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "id": "neff-humanidade-compartilhada",
+      "kind": "faceta",
+      "label": "Humanidade compartilhada diante da dificuldade (Neff)",
+      "definition": "Reconhecimento de que sofrer ou falhar faz parte da experiência humana, inclusive quando se enfrenta uma dificuldade própria.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "id": "neff-consciencia-equilibrada",
+      "kind": "faceta",
+      "label": "Consciência equilibrada da própria dificuldade (Neff)",
+      "definition": "Atenção à experiência dolorosa com espaço para percebê-la sem deixar que ela domine a avaliação do conjunto da situação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-desinteresse-luxo",
+      "kind": "faceta",
+      "label": "Desinteresse por sinais materiais de prestígio (HEXACO)",
+      "definition": "Disposição a dar pouca importância à posse de bens luxuosos e sinais materiais de posição social.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-apoio-emocional",
+      "kind": "faceta",
+      "label": "Necessidade de apoio emocional (HEXACO)",
+      "definition": "Disposição a buscar amparo emocional de outras pessoas para atravessar situações difíceis.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-sentimentalidade",
+      "kind": "faceta",
+      "label": "Sensibilidade à ligação afetiva (HEXACO)",
+      "definition": "Disposição a comover-se com vínculos afetivos, despedidas e experiências emocionalmente tocantes de outras pessoas.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "hexaco-faceta-nao-convencionalidade",
+      "kind": "faceta",
+      "label": "Receptividade ao incomum (HEXACO)",
+      "definition": "Disposição a considerar ideias e modos de vida que se afastam de convenções comuns.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "id": "sapa-fatores-estreitos",
+      "kind": "subdominio",
+      "label": "Fatores de personalidade no nível SPI-27",
+      "definition": "Organização de padrões mais específicos de autorrelato identificados na solução com 27 fatores. Os fatores podem se relacionar a mais de um dos cinco fatores amplos.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-busca-sensacoes",
+      "kind": "faceta",
+      "label": "Busca de experiências estimulantes (SAPA)",
+      "definition": "Disposição a procurar experiências percebidas como intensas ou estimulantes.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-busca-atencao-social",
+      "kind": "faceta",
+      "label": "Busca de atenção social (SAPA)",
+      "definition": "Disposição a procurar a atenção de outras pessoas e a destacar-se em uma interação.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-carisma",
+      "kind": "faceta",
+      "label": "Carisma interpessoal autorrelatado (SAPA)",
+      "definition": "Disposição percebida de envolver e cativar outras pessoas no convívio.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "id": "sapa-expressividade-emocional",
+      "kind": "faceta",
+      "label": "Expressividade emocional autorrelatada (SAPA)",
+      "definition": "Disposição a tornar perceptíveis a outras pessoas as emoções que se sente.",
+      "version": 1,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "from": {
+        "id": "neff-autocompaixao-componentes",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-12",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-autocompaixao-componentes",
+        "version": 1
+      },
+      "to": {
+        "id": "scs-autocompaixao",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003",
+        "scs-autocompaixao-origem"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-gentileza-consigo",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autocompaixao-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-humanidade-compartilhada",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autocompaixao-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "neff-consciencia-equilibrada",
+        "version": 1
+      },
+      "to": {
+        "id": "neff-autocompaixao-componentes",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "neff-autocompaixao-teoria-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-desinteresse-luxo",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-honestidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-apoio-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-emocionalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-sentimentalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-emocionalidade",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "hexaco-faceta-nao-convencionalidade",
+        "version": 1
+      },
+      "to": {
+        "id": "hexaco-abertura",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "hexaco-official-facets"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-busca-sensacoes",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-busca-atencao-social",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-carisma",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    },
+    {
+      "from": {
+        "id": "sapa-expressividade-emocional",
+        "version": 1
+      },
+      "to": {
+        "id": "sapa-fatores-estreitos",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "condon-sapa-spi-preprint-v1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "neff-autocompaixao-teoria-2003",
+      "citation": "Neff KD (2003). Self-Compassion: An Alternative Conceptualization of a Healthy Attitude Toward Oneself. Self and Identity, 2(2), 85–101. Seção The Nature of Self-Compassion.",
+      "locator": "https://doi.org/10.1080/15298860309032",
+      "accessed_on": "2026-12-08"
+    },
+    {
+      "id": "condon-sapa-spi-preprint-v1",
+      "citation": "Condon DM. The SAPA Personality Inventory: An Empirically-Derived, Hierarchically-Organized Self-Report Personality Assessment Model. PsyArXiv, versão 1 depositada em 2018, manuscrito datado de 2017. Tabela 25 e seção 10.2.",
+      "locator": "https://doi.org/10.31234/osf.io/sc4p9",
+      "accessed_on": "2026-12-08"
+    }
+  ]
+}
