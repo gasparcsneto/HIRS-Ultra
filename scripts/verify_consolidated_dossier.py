@@ -111,10 +111,14 @@ STRUCTURAL_INTEGRITY_SCHEMA = "hirs-ultra.evidence.structural-integrity-audit/v1
 ONTOLOGY_INTEGRITY_AUDIT_SCHEMA = "hirs-ultra.analysis.ontology-integrity-audit/v1"
 SCIENTIFIC_REFERENCE_AUDIT_SCHEMA = "hirs-ultra.analysis.scientific-reference-audit/v1"
 PROTOCOL_INDICATOR_AUDIT_SCHEMA = "hirs-ultra.analysis.protocol-indicator-audit/v1"
+AUXILIARY_CATALOG_AUDIT_SCHEMA = "hirs-ultra.analysis.auxiliary-catalog-audit/v1"
+CATALOG_GOVERNANCE_SUMMARY_SCHEMA = "hirs-ultra.analysis.catalog-governance-summary/v1"
 CATALOG_AUDIT_SCHEMA_TO_KIND: dict[str, str] = {
     ONTOLOGY_INTEGRITY_AUDIT_SCHEMA: "ontology_integrity_audit",
     SCIENTIFIC_REFERENCE_AUDIT_SCHEMA: "scientific_reference_audit",
     PROTOCOL_INDICATOR_AUDIT_SCHEMA: "protocol_indicator_audit",
+    AUXILIARY_CATALOG_AUDIT_SCHEMA: "auxiliary_catalog_audit",
+    CATALOG_GOVERNANCE_SUMMARY_SCHEMA: "catalog_governance_summary",
 }
 STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA = "hirs-ultra.analysis.structural-integrity-verification/v1"
 STRUCTURAL_INTEGRITY_ABSTENTION_TEXT = (
@@ -5035,6 +5039,7 @@ def reconcile_artifacts(
     ontology_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     reference_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     protocol_audit_summaries: list[tuple[str, dict[str, Any]]] = []
+    auxiliary_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     hicp_hiac_counts: list[tuple[str, int, int]] = []
     hicp_hicg_counts: list[tuple[str, int, int]] = []
     hicp_hisi_counts: list[tuple[str, int, int]] = []
@@ -5275,6 +5280,9 @@ def reconcile_artifacts(
         elif artifact_kind == "protocol_indicator_audit":
             if isinstance(raw_json.get("summary"), dict):
                 protocol_audit_summaries.append((artifact_label, raw_json["summary"]))
+        elif artifact_kind == "auxiliary_catalog_audit":
+            if isinstance(raw_json.get("summary"), dict):
+                auxiliary_audit_summaries.append((artifact_label, raw_json["summary"]))
 
         artifacts_out.append(
             {
@@ -5598,6 +5606,26 @@ def reconcile_artifacts(
             }
         )
 
+    if ontology_audit_summaries and auxiliary_audit_summaries:
+        ont_aux_vals = sorted({int(s.get("unique_node_ids", -1)) for _, s in ontology_audit_summaries})
+        aux_node_vals = sorted({int(s.get("ontology_nodes_indexed", -1)) for _, s in auxiliary_audit_summaries})
+        consistent = len(ont_aux_vals) == 1 and ont_aux_vals == aux_node_vals
+        if not consistent:
+            global_errors.append(
+                "Divergência de contagem de nós entre auditoria da ontologia (unique_node_ids) e auditoria de catálogos auxiliares (ontology_nodes_indexed)."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "ontology_vs_auxiliary_catalog_nodes",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": (
+                    f"Ontologia={ont_aux_vals}, Auxiliares={aux_node_vals} "
+                    "(valores [ontology_nodes_indexed])."
+                ),
+            }
+        )
+
     if ontology_audit_summaries and hiac_summaries:
         ont_node_vals = sorted({int(s.get("unique_node_ids", -1)) for _, s in ontology_audit_summaries})
         hiac_node_vals = sorted({int(s.get("total_atlas_nodes", -1)) for _, s in hiac_summaries})
@@ -5842,8 +5870,14 @@ CATALOG_AUDIT_SCHEMAS = (
     "hirs-ultra.analysis.ontology-integrity-audit/v1",
     "hirs-ultra.analysis.scientific-reference-audit/v1",
     "hirs-ultra.analysis.protocol-indicator-audit/v1",
+    "hirs-ultra.analysis.auxiliary-catalog-audit/v1",
+    "hirs-ultra.analysis.catalog-governance-summary/v1",
 )
 CATALOG_AUDIT_VERIFICATION_SCHEMA = "hirs-ultra.analysis.catalog-audit-verification/v1"
+
+
+def _is_sha256_hex(val: Any) -> bool:
+    return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdef" for c in val.lower())
 
 
 def verify_catalog_audit(raw: Any) -> dict[str, Any]:
@@ -5856,10 +5890,12 @@ def verify_catalog_audit(raw: Any) -> dict[str, Any]:
             f"Esquema de auditoria de catálogo não suportado: '{schema}'. "
             f"Esperado um de: {', '.join(CATALOG_AUDIT_SCHEMAS)}."
         )
-    declared_sha = str(raw.get("audit_sha256", "")).strip()
-    if not declared_sha or len(declared_sha) != 64:
-        raise SnapshotValidationError("Campo 'audit_sha256' ausente ou inválido na auditoria de catálogo.")
-    payload_without_hash = {k: v for k, v in raw.items() if k != "audit_sha256"}
+    is_gov_summary = schema == CATALOG_GOVERNANCE_SUMMARY_SCHEMA
+    hash_field = "summary_sha256" if is_gov_summary else "audit_sha256"
+    declared_sha = str(raw.get(hash_field, "")).strip()
+    if not _is_sha256_hex(declared_sha):
+        raise SnapshotValidationError(f"Campo '{hash_field}' ausente ou inválido na auditoria de catálogo.")
+    payload_without_hash = {k: v for k, v in raw.items() if k != hash_field}
     recomputed_sha = hashlib.sha256(json.dumps(payload_without_hash, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
     hash_match = recomputed_sha == declared_sha
 
@@ -5888,20 +5924,47 @@ def verify_catalog_audit(raw: Any) -> dict[str, Any]:
         )
 
     summary = raw.get("summary") if isinstance(raw.get("summary"), dict) else {}
-    structural_valid = bool(summary.get("structural_integrity_valid", False))
-    structural_errors_count = int(summary.get("structural_errors_count", 0))
-
     errors: list[str] = []
     if not hash_match:
         errors.append(
-            f"Digest audit_sha256 divergente: declarado='{declared_sha}', recalculado='{recomputed_sha}'."
+            f"Digest {hash_field} divergente: declarado='{declared_sha}', recalculado='{recomputed_sha}'."
         )
     if not abstention_present:
         errors.append("Declaração de abstenção científica ausente.")
     if not privacy_declared:
         errors.append("Exclusão declarada de campos privados (narrative/alias) ausente ou incompleta.")
 
-    valid = hash_match and abstention_present and privacy_declared
+    governance_structure_ok = True
+    if is_gov_summary:
+        raw_errors = raw.get("errors")
+        structural_valid = bool(summary.get("governance_valid", False))
+        structural_errors_count = len(raw_errors) if isinstance(raw_errors, list) else 0
+        custody_sha = str(raw.get("custody_ledger_sha256", "")).strip()
+        rec_sha = str(raw.get("reconciliation_sha256", "")).strip()
+        audits_list = raw.get("audits")
+        cross_checks = raw.get("cross_checks")
+        if not _is_sha256_hex(custody_sha):
+            governance_structure_ok = False
+            errors.append("Campo 'custody_ledger_sha256' ausente ou inválido no resumo de governança.")
+        if not _is_sha256_hex(rec_sha):
+            governance_structure_ok = False
+            errors.append("Campo 'reconciliation_sha256' ausente ou inválido no resumo de governança.")
+        if not isinstance(audits_list, list) or len(audits_list) == 0:
+            governance_structure_ok = False
+            errors.append("Lista 'audits' ausente ou vazia no resumo de governança.")
+        else:
+            for idx, entry in enumerate(audits_list):
+                if not isinstance(entry, dict) or not _is_sha256_hex(entry.get("audit_sha256")):
+                    governance_structure_ok = False
+                    errors.append(f"Entrada audits[{idx}] com 'audit_sha256' inválido no resumo de governança.")
+        if not isinstance(cross_checks, list):
+            governance_structure_ok = False
+            errors.append("Lista 'cross_checks' ausente no resumo de governança.")
+    else:
+        structural_valid = bool(summary.get("structural_integrity_valid", False))
+        structural_errors_count = int(summary.get("structural_errors_count", 0))
+
+    valid = hash_match and abstention_present and privacy_declared and governance_structure_ok
     result: dict[str, Any] = {
         "schema": CATALOG_AUDIT_VERIFICATION_SCHEMA,
         "version": "1.0.0",
