@@ -88,6 +88,8 @@ SCRIPT_TESTS = {
     "scripts/build_skae_lineage_matrix.py": ("tests.test_skae_lineage_matrix",),
     "scripts/build_hmaa_family_matrix.py": ("tests.test_hmaa_family_matrix",),
     "scripts/build_unified_catalog_matrix.py": ("tests.test_unified_catalog_matrix",),
+    "scripts/build_curriculum_matrix.py": ("tests.test_curriculum_matrix",),
+    "scripts/verify_archival_catalog_attachments.py": ("tests.test_archival_catalog_attachments",),
     "scripts/audit_catalog_governance.py": ("tests.test_audit_catalog_governance",),
     "scripts/audit_scientific_coverage.py": ("tests.test_ontology_expansion", "tests.test_scientific_coverage"),
     "scripts/review_ontology.py": ("tests.test_ontology_review",),

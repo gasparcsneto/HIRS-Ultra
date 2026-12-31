@@ -129,6 +129,18 @@ class SelecaoTest(unittest.TestCase):
         self.assertEqual(res["suites"], ["python"])
         self.assertEqual(res["python"], ["tests.test_unified_catalog_matrix"])
 
+    def test_build_curriculum_matrix_seleciona_modulo(self):
+        res = ta.select(["scripts/build_curriculum_matrix.py"])
+        self.assertEqual(res["modo"], "parcial")
+        self.assertEqual(res["suites"], ["python"])
+        self.assertEqual(res["python"], ["tests.test_curriculum_matrix"])
+
+    def test_verify_archival_catalog_attachments_seleciona_modulo(self):
+        res = ta.select(["scripts/verify_archival_catalog_attachments.py"])
+        self.assertEqual(res["modo"], "parcial")
+        self.assertEqual(res["suites"], ["python"])
+        self.assertEqual(res["python"], ["tests.test_archival_catalog_attachments"])
+
 class GitTest(unittest.TestCase):
     def git(self, repo, *args):
         return subprocess.run(["git", "-c", "user.name=Teste", "-c", "user.email=teste@example.invalid",
