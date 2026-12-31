@@ -5725,6 +5725,123 @@ def _format_human_reconciliation(result: dict[str, Any], source_label: str) -> s
             lines.append(f"    - {err}")
     return "\n".join(lines)
 
+
+CATALOG_AUDIT_SCHEMAS = (
+    "hirs-ultra.analysis.ontology-integrity-audit/v1",
+    "hirs-ultra.analysis.scientific-reference-audit/v1",
+    "hirs-ultra.analysis.protocol-indicator-audit/v1",
+)
+CATALOG_AUDIT_VERIFICATION_SCHEMA = "hirs-ultra.analysis.catalog-audit-verification/v1"
+
+
+def verify_catalog_audit(raw: Any) -> dict[str, Any]:
+    """Verifica offline qualquer relatório JSON das auditorias determinísticas de catálogos HIRS."""
+    if not isinstance(raw, dict):
+        raise SnapshotValidationError("Auditoria de catálogo deve ser um objeto JSON.")
+    schema = str(raw.get("schema", "")).strip()
+    if schema not in CATALOG_AUDIT_SCHEMAS:
+        raise SnapshotValidationError(
+            f"Esquema de auditoria de catálogo não suportado: '{schema}'. "
+            f"Esperado um de: {', '.join(CATALOG_AUDIT_SCHEMAS)}."
+        )
+    declared_sha = str(raw.get("audit_sha256", "")).strip()
+    if not declared_sha or len(declared_sha) != 64:
+        raise SnapshotValidationError("Campo 'audit_sha256' ausente ou inválido na auditoria de catálogo.")
+    payload_without_hash = {k: v for k, v in raw.items() if k != "audit_sha256"}
+    recomputed_sha = hashlib.sha256(json.dumps(payload_without_hash, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    hash_match = recomputed_sha == declared_sha
+
+    abstention = str(raw.get("abstention_statement", "")).strip()
+    abstention_present = bool(abstention)
+    private_excluded = raw.get("private_fields_excluded")
+    required_private = {"personal_entries.narrative", "personal_profile.alias"}
+    privacy_declared = isinstance(private_excluded, list) and required_private.issubset(set(private_excluded))
+
+    summary = raw.get("summary") if isinstance(raw.get("summary"), dict) else {}
+    structural_valid = bool(summary.get("structural_integrity_valid", False))
+    structural_errors_count = int(summary.get("structural_errors_count", 0))
+
+    errors: list[str] = []
+    if not hash_match:
+        errors.append(
+            f"Digest audit_sha256 divergente: declarado='{declared_sha}', recalculado='{recomputed_sha}'."
+        )
+    if not abstention_present:
+        errors.append("Declaração de abstenção científica ausente.")
+    if not privacy_declared:
+        errors.append("Exclusão declarada de campos privados (narrative/alias) ausente ou incompleta.")
+
+    valid = hash_match and abstention_present and privacy_declared
+    result: dict[str, Any] = {
+        "schema": CATALOG_AUDIT_VERIFICATION_SCHEMA,
+        "version": "1.0.0",
+        "detected_schema": schema,
+        "catalog_audit_valid": valid,
+        "hash_match": hash_match,
+        "declared_audit_sha256": declared_sha,
+        "recomputed_audit_sha256": recomputed_sha,
+        "structural_integrity_valid": structural_valid,
+        "structural_errors_count": structural_errors_count,
+        "abstention_present": abstention_present,
+        "privacy_hygiene_ok": privacy_declared,
+        "private_fields_excluded": sorted(required_private),
+        "abstention_statement": (
+            "Verificação criptográfica offline (SHA-256 canônico RFC 8785) de auditoria "
+            "determinística de catálogo. Estritamente descritiva; não gera escores, "
+            "rankings ou inferência clínica."
+        ),
+        "errors": errors,
+    }
+    result["verification_sha256"] = hashlib.sha256(json.dumps(result, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return result
+
+
+def render_catalog_audit_verification_html(result: dict[str, Any], source_label: str) -> str:
+    esc = html.escape
+    status_txt = "VÁLIDO" if result["catalog_audit_valid"] else "INVÁLIDO / ADULTERADO"
+    err_items = "".join(f"<li>{esc(e)}</li>" for e in result["errors"]) or "<li>Nenhuma divergência detectada.</li>"
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificação Offline de Auditoria de Catálogo — HIRS Ultra</title>
+<style>
+  body {{ font-family: system-ui, -apple-system, sans-serif; margin: 1.5rem; color: #1b2430; background: #fff; line-height: 1.5; }}
+  .box {{ border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; margin: 1rem 0; background: #f8fafc; }}
+  .ok {{ color: #166534; font-weight: 600; }}
+  .fail {{ color: #991b1b; font-weight: 600; }}
+  code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; word-break: break-all; }}
+</style>
+</head>
+<body>
+<h1>Verificação Offline de Auditoria de Catálogo (HIRS Ultra)</h1>
+<div class="box">
+  <p><strong>Arquivo:</strong> <code>{esc(source_label)}</code></p>
+  <p><strong>Esquema auditado:</strong> <code>{esc(result['detected_schema'])}</code></p>
+  <p><strong>Resultado criptográfico:</strong> <span class="{'ok' if result['catalog_audit_valid'] else 'fail'}">{esc(status_txt)}</span></p>
+  <p><strong>SHA-256 declarado:</strong> <code>{esc(result['declared_audit_sha256'])}</code></p>
+  <p><strong>SHA-256 recalculado:</strong> <code>{esc(result['recomputed_audit_sha256'])}</code></p>
+  <p><strong>Integridade estrutural reportada:</strong> {'Íntegro' if result['structural_integrity_valid'] else 'Com erros'} ({result['structural_errors_count']} erros)</p>
+  <p><strong>Abstenção:</strong> {esc(result['abstention_statement'])}</p>
+</div>
+<h2>Observações de verificação</h2>
+<ul>{err_items}</ul>
+</body>
+</html>
+"""
+
+
+def _format_human_catalog_audit_verification(result: dict[str, Any], source_label: str) -> str:
+    status = "VÁLIDO" if result["catalog_audit_valid"] else "INVÁLIDO"
+    return (
+        f"Verificação de auditoria de catálogo ({source_label}): {status} | "
+        f"esquema={result['detected_schema']} | hash_match={result['hash_match']} | "
+        f"erros_estruturais={result['structural_errors_count']} | "
+        f"audit_sha256={result['recomputed_audit_sha256']}"
+    )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -5843,6 +5960,13 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica offline um artefato HISI (hirs-ultra.evidence.structural-integrity-audit/v1).",
     )
     parser.add_argument(
+        "--verify-catalog-audit",
+        type=Path,
+        default=None,
+        metavar="CATALOG_AUDIT_JSON",
+        help="Verifica offline um JSON de auditoria determinística de catálogo (ontologia, referências científicas ou protocolos/indicadores).",
+    )
+    parser.add_argument(
         "--reconcile-artifacts",
         type=Path,
         nargs="+",
@@ -5879,6 +6003,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.verify_atlas_coverage,
                 args.verify_consent_governance,
                 args.verify_structural_integrity,
+                args.verify_catalog_audit,
                 args.reconcile_artifacts,
             )
             if flag is not None
@@ -5889,6 +6014,27 @@ def main(argv: list[str] | None = None) -> int:
             raise SnapshotValidationError(
                 "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --append-ledger, --verify-ledger, --compare-ledgers, --verify-attestation, --verify-atlas-coverage e --reconcile-artifacts são mutuamente exclusivos entre si e com outros modos."
             )
+
+        if args.verify_catalog_audit is not None:
+            raw_cat = _load_json_file(args.verify_catalog_audit)
+            result = verify_catalog_audit(raw_cat)
+            ok = bool(result["catalog_audit_valid"])
+            if args.html_report is not None:
+                html_content = render_catalog_audit_verification_html(
+                    result, str(args.verify_catalog_audit)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML de verificação de catálogo em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_catalog_audit_verification(result, str(args.verify_catalog_audit)))
+            return 0 if ok else 1
 
         if args.verify_atlas_coverage is not None:
             raw_hiac = _load_json_file(args.verify_atlas_coverage)
