@@ -11855,7 +11855,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
           <section id="auditoria-catalogos" className="section-card" tabIndex={-1} aria-labelledby="catalog-audit-verifier-title">
             <h2 id="catalog-audit-verifier-title">Verificação offline de auditorias de catálogos (WebCrypto)</h2>
             <p className="muted small">
-              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares e resumo composto catalog-governance-summary/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
+              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares, resumo composto catalog-governance-summary/v1 e resumo unificado unified-matrix-summary/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
             </p>
             <div className="analysis-export-bar" role="group" aria-label="Carregar auditoria de catálogo JSON">
               <label className="button secondary">
@@ -11947,6 +11947,43 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                               <td><code>{a.schema}</code></td>
                               <td><code>{a.audit_sha256.slice(0, 16)}…</code></td>
                               <td>{a.verification_valid && a.structural_integrity_valid ? 'Íntegro' : 'Divergente'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+                {catalogAuditVer.unified_matrix_details && (
+                  <div data-testid="catalog-unified-matrix-details">
+                    <h3>Detalhes da matriz unificada de catálogos (unified-matrix-summary/v1)</h3>
+                    <dl>
+                      <dt>Matrizes componentes verificadas</dt>
+                      <dd>{catalogAuditVer.unified_matrix_details.matrices.length}</dd>
+                      <dt>Nós ontológicos no cruzamento</dt>
+                      <dd>{catalogAuditVer.unified_matrix_details.ontology_nodes_in_crosswalk}</dd>
+                      <dt>Nós com protocolo HMAA + SKAE</dt>
+                      <dd>{catalogAuditVer.unified_matrix_details.nodes_with_protocol_and_skae}</dd>
+                    </dl>
+                    <div className="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Matriz</th>
+                            <th>Esquema</th>
+                            <th>Itens</th>
+                            <th>Famílias</th>
+                            <th>SHA-256</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {catalogAuditVer.unified_matrix_details.matrices.map((m, idx) => (
+                            <tr key={idx}>
+                              <td><code>{m.matrix_id}</code></td>
+                              <td><code>{m.schema}</code></td>
+                              <td>{m.total_items}</td>
+                              <td>{m.total_families}</td>
+                              <td><code>{m.matrix_sha256.slice(0, 16)}…</code></td>
                             </tr>
                           ))}
                         </tbody>
