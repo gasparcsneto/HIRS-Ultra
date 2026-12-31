@@ -319,3 +319,13 @@ Na CI (`.github/workflows/ci.yml`), mantendo intactos os eventos `push` e `pull_
 1. **Concorrência seletiva:** `concurrency` com `cancel-in-progress` restrito a eventos `push` em branches `refs/heads/feat/*`, evitando acúmulo de execuções obsoletas em publicações fatiadas sem cancelar execuções de `main` ou `pull_request`.
 2. **Paralelização segura por projeto e shard:** o job `rust-python` compila `web/dist`, executa `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked`, `cargo build --locked`, `scripts/preflight --permissions` e `unittest discover`, e compartilha `target/debug/hirs-server` + `web/dist` para a execução atual via `actions/cache/save`. Em seguida, 4 shards paralelos de `e2e` (`chromium-desktop 1/2`, `chromium-desktop 2/2`, `webkit-iphone 1/2`, `webkit-iphone 2/2`) restauram o cache de navegadores e executam `HIRS_E2E_SINGLE_SERVER=1 npx playwright test --project=... --shard=... --workers=1 --retries=0`.
 3. **Agregação estrita:** o job obrigatório **Testes sintéticos** (`synthetic`) depende de `[rust-python, e2e]` e só retorna sucesso quando `rust-python` e todos os 4 shards de `e2e` obtêm `success`.
+
+## Lote Accelerated 07: rebalanceamento real de shards E2E e paralelização de Python
+
+A análise por etapa da execução `pull_request` **#696** (PR #79, **1.295 s**) mostrou que o sharding inicial em `1/2` e `2/2` não havia paralelizado os testes de fato: `web/e2e/phase0.spec.ts` concentrava 91 dos 117 testes por navegador (>50%), levando o alocador por arquivo do Playwright a executar **todos os 117 testes** no shard `1/2` (`webkit-iphone 1/2`: **797 s**) e **0 testes** no shard `2/2` (**3 s**). Além disso, o job `rust-python` executava `Rust e SQLCipher` (**286–391 s**) e `Contratos dos catálogos e automação` (**108–159 s**) em série antes de liberar os jobs E2E.
+
+No Lote Accelerated 07:
+- `web/e2e/phase0.spec.ts` foi dividido em 5 arquivos de domínio (`phase0.spec.ts`, `hmaa-journeys.spec.ts`, `hmaa-protocols.spec.ts`, `hmaa-experimental.spec.ts` e `analysis-audits.spec.ts`), totalizando **8 arquivos** em `web/e2e/` e **118 testes por navegador** (236 totais).
+- A matriz E2E passou para **4 shards por navegador** (`1/4`=37, `2/4`=41, `3/4`=12, `4/4`=28 testes), totalizando 8 jobs paralelos com `--workers=1 --retries=0`.
+- `rust-python` foi desmembrado em `rust-web` (`Rust, SQLCipher e pacote web`) e `python` (`Contratos dos catálogos e automação`), rodando em paralelo; `e2e` depende apenas de `[rust-web]`.
+- `synthetic` (`Testes sintéticos`) agrega `[rust-web, python, e2e]` com `if: always()`, preservando os três nomes de verificação obrigatórios (**Testes sintéticos**, **Varredura de segredos** e **Resultado da verificação**).

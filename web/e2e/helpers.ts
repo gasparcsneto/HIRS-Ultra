@@ -57,3 +57,38 @@ export async function visit(page: Page, link: string) {
     await page.evaluate(() => document.documentElement.clientWidth),
   )
 }
+
+export async function verifyWidths(page: Page, check: () => Promise<void>) {
+  const viewport = page.viewportSize()!
+  for (const font of ['', 'DejaVu Sans, sans-serif']) {
+    await page.evaluate((family) => {
+      document.documentElement.style.fontFamily = family
+      document.documentElement.style.setProperty('--serif', family)
+    }, font)
+    for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: viewport.height })
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth -
+        document.documentElement.clientWidth), { message: `a página deve caber em ${width} px com ${font || 'a fonte padrão'}` }).toBeLessThanOrEqual(0)
+      const exit = await page.getByRole('button', { name: 'Sair', exact: true }).boundingBox()
+      expect(exit).not.toBeNull()
+      expect(exit!.x + exit!.width).toBeLessThanOrEqual(width + 0.5)
+      await check()
+    }
+  }
+  await page.evaluate(() => {
+    document.documentElement.style.removeProperty('font-family')
+    document.documentElement.style.removeProperty('--serif')
+  })
+  await page.setViewportSize(viewport)
+}
+
+export async function openSavedMemoryWithControlledClock(page: Page) {
+  const resumed = await page.context().newPage()
+  const now = Date.now()
+  await resumed.clock.install({ time: now - 60_000 })
+  await resumed.goto(page.url())
+  // Let the deferred view finish rendering before freezing stimulus timers.
+  await expect(resumed.getByRole('button', { name: 'Iniciar tentativa', exact: true })).toBeVisible()
+  await resumed.clock.pauseAt(now)
+  return resumed
+}

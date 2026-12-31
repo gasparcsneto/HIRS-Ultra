@@ -241,3 +241,76 @@ test('Lote Accelerated 06: verificação WebCrypto de catalog-governance-summary
   expect((await page.request.post('/api/personal/revoke', { headers: { Origin: baseURL! }, data: {} })).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+test('Lote Accelerated 07: verificação offline WebCrypto de auditoria dos catálogos operacionais (operational-catalogs-audit/v1)', async ({ page, baseURL }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+
+  const profileRes = await page.request.post('/api/personal/profile', {
+    headers: { Origin: baseURL! },
+    data: { alias: 'SENTINELA_LOTE07_ALIAS', accepted: true, consent_version: '1.0.0' },
+  })
+  expect([204, 409]).toContain(profileRes.status())
+
+  await page.goto('/#analise?secao=auditoria-catalogos')
+  const section = page.locator('#auditoria-catalogos')
+  await expect(section).toBeVisible()
+
+  const validOperationalAudit = await page.evaluate(async () => {
+    const base = {
+      abstention_statement: 'Auditoria determinística estritamente descritiva dos 14 catálogos operacionais sintéticos. Sem inferência.',
+      private_fields_excluded: ['personal_entries.narrative', 'personal_profile.alias'],
+      schema: 'hirs-ultra.analysis.operational-catalogs-audit/v1',
+      structural_errors: [],
+      summary: {
+        catalogs_audited_total: 14,
+        catalogs_present_total: 14,
+        curation_candidates_total: 45,
+        dangling_indicator_refs_count: 0,
+        dangling_lineage_refs_count: 0,
+        dangling_ontology_refs_count: 0,
+        duplicate_ids_count: 0,
+        hmaa_binary_tasks_total: 44,
+        hmaa_guide_variants_total: 540,
+        ontology_nodes_indexed: 1200,
+        skae_candidates_total: 267,
+        structural_errors_count: 0,
+        structural_integrity_valid: true,
+      },
+      version: '1.0.0',
+    }
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(base)))
+    const sha = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+    return { ...base, audit_sha256: sha }
+  })
+
+  const fileInput = section.getByTestId('catalog-audit-file-input')
+  await fileInput.setInputFiles({
+    name: 'auditoria-operacionais-sintetica.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(validOperationalAudit), 'utf-8'),
+  })
+
+  await expect(section.getByTestId('catalog-audit-status')).toContainText('Auditoria íntegra (WebCrypto OK)')
+  await expect(section.getByTestId('catalog-audit-sha256')).toHaveText(validOperationalAudit.audit_sha256)
+  await expect(section.getByTestId('catalog-audit-export-json-btn')).toBeVisible()
+  await expect(section.getByTestId('catalog-audit-export-html-btn')).toBeVisible()
+
+  const tampered = {
+    ...validOperationalAudit,
+    summary: { ...validOperationalAudit.summary, skae_candidates_total: 9999 },
+  }
+  await fileInput.setInputFiles({
+    name: 'auditoria-operacionais-adulterada.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tampered), 'utf-8'),
+  })
+  await expect(section.getByTestId('catalog-audit-status')).toContainText('Auditoria adulterada ou inválida (WebCrypto FALHA)')
+
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
+  expect(errors).toEqual([])
+})

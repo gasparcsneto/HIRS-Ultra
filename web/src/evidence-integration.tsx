@@ -3506,18 +3506,21 @@ export type CustodyArtifactKind =
   | 'scientific_reference_audit'
   | 'protocol_indicator_audit'
   | 'auxiliary_catalog_audit'
+  | 'operational_catalog_audit'
   | 'catalog_governance_summary'
 
 const ONTOLOGY_INTEGRITY_AUDIT_SCHEMA = 'hirs-ultra.analysis.ontology-integrity-audit/v1'
 const SCIENTIFIC_REFERENCE_AUDIT_SCHEMA = 'hirs-ultra.analysis.scientific-reference-audit/v1'
 const PROTOCOL_INDICATOR_AUDIT_SCHEMA = 'hirs-ultra.analysis.protocol-indicator-audit/v1'
 const AUXILIARY_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.auxiliary-catalog-audit/v1'
+const OPERATIONAL_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.operational-catalogs-audit/v1'
 const CATALOG_GOVERNANCE_SUMMARY_SCHEMA = 'hirs-ultra.analysis.catalog-governance-summary/v1'
 const CATALOG_AUDIT_SCHEMA_TO_KIND: Record<string, CustodyArtifactKind> = {
   [ONTOLOGY_INTEGRITY_AUDIT_SCHEMA]: 'ontology_integrity_audit',
   [SCIENTIFIC_REFERENCE_AUDIT_SCHEMA]: 'scientific_reference_audit',
   [PROTOCOL_INDICATOR_AUDIT_SCHEMA]: 'protocol_indicator_audit',
   [AUXILIARY_CATALOG_AUDIT_SCHEMA]: 'auxiliary_catalog_audit',
+  [OPERATIONAL_CATALOG_AUDIT_SCHEMA]: 'operational_catalog_audit',
   [CATALOG_GOVERNANCE_SUMMARY_SCHEMA]: 'catalog_governance_summary',
 }
 
@@ -5967,6 +5970,7 @@ export async function reconcileArtifactsOffline(
   const referenceAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const protocolAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const auxiliaryAuditSummaries: Array<[string, Record<string, unknown>]> = []
+  const operationalAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const hicpHiacCounts: Array<[string, number, number]> = []
   const hicpHicgCounts: Array<[string, number, number]> = []
   const hicpHisiCounts: Array<[string, number, number]> = []
@@ -6055,6 +6059,7 @@ export async function reconcileArtifactsOffline(
         else if (artifactKind === 'scientific_reference_audit') referenceAuditSummaries.push([item.label, sObj])
         else if (artifactKind === 'protocol_indicator_audit') protocolAuditSummaries.push([item.label, sObj])
         else if (artifactKind === 'auxiliary_catalog_audit') auxiliaryAuditSummaries.push([item.label, sObj])
+        else if (artifactKind === 'operational_catalog_audit') operationalAuditSummaries.push([item.label, sObj])
       }
     } else if (schema === CUSTODY_LEDGER_SCHEMA) {
       const ver = await verifyCustodyLedgerOffline(rawJson, item.label)
@@ -6537,6 +6542,36 @@ export async function reconcileArtifactsOffline(
     })
   }
 
+  if (ontologyAuditSummaries.length > 0 && operationalAuditSummaries.length > 0) {
+    const ontOpVals = Array.from(
+      new Set(
+        ontologyAuditSummaries.map(([, s]) =>
+          typeof s.unique_node_ids === 'number' ? Math.trunc(s.unique_node_ids) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const opNodeVals = Array.from(
+      new Set(
+        operationalAuditSummaries.map(([, s]) =>
+          typeof s.ontology_nodes_indexed === 'number' ? Math.trunc(s.ontology_nodes_indexed) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const consistent =
+      ontOpVals.length === 1 && ontOpVals.length === opNodeVals.length && ontOpVals[0] === opNodeVals[0]
+    if (!consistent) {
+      globalErrors.push(
+        'Divergência de contagem de nós entre auditoria da ontologia (unique_node_ids) e auditoria de catálogos operacionais (ontology_nodes_indexed).',
+      )
+    }
+    coverage_checks.push({
+      check_id: 'ontology_vs_operational_catalog_nodes',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `Ontologia=[${ontOpVals.join(', ')}], Catálogos Operacionais=[${opNodeVals.join(', ')}] (valores [unique_node_ids vs ontology_nodes_indexed]).`,
+    })
+  }
+
   if (ontologyAuditSummaries.length > 0 && hiacSummaries.length > 0) {
     const ontNodeVals = Array.from(
       new Set(
@@ -6751,6 +6786,7 @@ export const CATALOG_AUDIT_SCHEMAS = [
   'hirs-ultra.analysis.scientific-reference-audit/v1',
   'hirs-ultra.analysis.protocol-indicator-audit/v1',
   'hirs-ultra.analysis.auxiliary-catalog-audit/v1',
+  'hirs-ultra.analysis.operational-catalogs-audit/v1',
   'hirs-ultra.analysis.catalog-governance-summary/v1',
 ] as const
 
@@ -6813,7 +6849,7 @@ export async function verifyCatalogAuditOffline(
   const detectedSchema = typeof root.schema === 'string' ? root.schema.trim() : ''
   if (!CATALOG_AUDIT_SCHEMAS.includes(detectedSchema as CatalogAuditSchema)) {
     throw new Error(
-      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1 ou catalog-governance-summary/v1.`,
+      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1 ou catalog-governance-summary/v1.`,
     )
   }
   const isGovSummary = detectedSchema === CATALOG_GOVERNANCE_SUMMARY_SCHEMA
