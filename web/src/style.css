@@ -2833,3 +2833,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* Lote Accelerated 11: campo de anexos de catálogo contido em 320 px. */
+.archival-catalog-attachments { min-width: 0; max-width: 100%; }
+.archival-catalog-attachments input[type="file"] { min-width: 0; max-width: 100%; box-sizing: border-box; }
