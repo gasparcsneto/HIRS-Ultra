@@ -3,7 +3,7 @@ import { api, ApiError, isAbortError, planningMethods, send, type PlanningMethod
 import {
   analysisHref, assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch, observationContext, observationDateOrigin, observationVersions, resultKinds,
   type RecordedProtocolVersions,
-} from './evidence-integration'
+} from './atlas-links'
 import type { CognitiveKind, Observation } from './cognitive-activity'
 import { DeferredView } from './deferred'
 

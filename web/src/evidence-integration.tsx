@@ -2,20 +2,20 @@ import { useEffect, useMemo, useState, type FormEvent, type ReactElement } from 
 import { api, latestOntologyNodes, planningMethods, send, type Foundation, type PlanningMethod } from './api'
 import { PersonalPlanner } from './personal-planner'
 
+import {
+  analysisHref, assessmentProtocolHref, assessmentReportHref, atlasHref, contexts, normalizeAtlasSearch,
+  observationContext, observationDateOrigin, observationVersions, perspectives, resultKinds,
+  type Coverage, type Perspective, type RecordedProtocolVersions,
+} from './atlas-links'
+
+export {
+  analysisHref, assessmentProtocolHref, assessmentReportHref, atlasHref, normalizeAtlasSearch,
+  observationContext, observationDateOrigin, observationVersions, perspectives, resultKinds,
+  type Coverage, type Perspective, type RecordedProtocolVersions,
+}
+
 type Node = Foundation['ontology']['nodes'][number]
 type Observation = { method: string; id: string; context: string | null; observed_at: string; evidence: string }
-export interface Coverage {
-  node_id: string
-  revision: number
-  active_revision: boolean
-  links: number
-  contrary: number
-  inconclusive: number
-  methods: string[]
-  contexts: string[]
-  first_observed: string
-  last_observed: string
-}
 export interface TimelineEntry {
   link_id: string
   node_id: string
@@ -729,58 +729,6 @@ type StudyNode = {
   id: string; label: string; version: number; kind: string; operation: string | null
   guide: { method: string; context: string; window: string; limitation: string } | null
 }
-export const perspectives = {
-  estrutural: 'Estrutural', processual: 'Processual', comportamental: 'Comportamental',
-  contextual: 'Contextual', temporal: 'Temporal', integrativa: 'Integrativa',
-} as const
-export type Perspective = keyof typeof perspectives
-export function atlasHref(id: string, perspective: Perspective = 'integrativa', reportScope?: string) {
-  const navigation = new URLSearchParams({ caracteristica: id })
-  if (perspective !== 'integrativa') navigation.set('perspectiva', perspective)
-  if (reportScope) navigation.set('relatorio', reportScope)
-  return '#atlas?' + navigation.toString()
-}
-export function assessmentReportHref(scope: string) {
-  return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, ir: 'relatorio' }).toString()
-}
-export function assessmentProtocolHref(scope: string, protocol: string) {
-  return '#avaliacoes-modulares?' + new URLSearchParams({ escopo: scope, protocolo: protocol, preparar: '1' }).toString()
-}
-export function analysisHref(params?: {
-  metodo?: string
-  macro?: string
-  contexto?: string
-  direcao?: 'todos' | 'relacionada' | 'contraria' | 'inconclusiva'
-  origem?: string
-  tipo?: string
-  de?: string
-  ate?: string
-  busca?: string
-  secao?: string
-}) {
-  if (!params) return '#analise'
-  const query = new URLSearchParams()
-  if (params.metodo && params.metodo !== 'todos') query.set('metodo', params.metodo)
-  if (params.macro && params.macro !== 'todos') query.set('macro', params.macro)
-  if (params.contexto && params.contexto !== 'todos') query.set('contexto', params.contexto)
-  if (params.direcao && params.direcao !== 'todos') query.set('direcao', params.direcao)
-  if (params.origem && params.origem !== 'todos') query.set('origem', params.origem)
-  if (params.tipo && params.tipo !== 'todos') query.set('tipo', params.tipo)
-  if (params.de && /^\d{4}-\d{2}-\d{2}$/.test(params.de)) query.set('de', params.de)
-  if (params.ate && /^\d{4}-\d{2}-\d{2}$/.test(params.ate)) query.set('ate', params.ate)
-  if (params.busca && params.busca.trim()) query.set('busca', params.busca.trim())
-  if (params.secao && params.secao.trim()) query.set('secao', params.secao.trim())
-  const encoded = query.toString()
-  return encoded ? '#analise?' + encoded : '#analise'
-}
-export const resultKinds: Record<string, string> = {
-  observacao_descritiva: 'Registro descritivo', experimento_original: 'Experimento original',
-  resultado_externo_declarado: 'Resultado externo com proveniência declarada',
-}
-export type RecordedProtocolVersions = {
-  activity_version?: string | null
-  protocol_guide_version?: string | null
-}
 type AtlasObservation = RecordedProtocolVersions & {
   link_id: string; node: string; revision: number; method: string; direction: string
   context: string | null; observed_at: string; result_kind: string
@@ -828,33 +776,13 @@ const methods: Record<string, string> = {
   dpe: 'Observação digital', caderno: 'Caderno ou entrevista', avaliacao_externa: 'Avaliação externa',
   sessao: 'Sessão concluída',
 }
-const dateOrigins: Record<string, string> = {
-  dpe: 'Importação registrada (UTC)', caderno: 'Entrada salva (UTC)',
-  avaliacao_externa: 'Data declarada da avaliação', sessao: 'Encerramento registrado (UTC)',
-}
-export function observationDateOrigin(method: string) {
-  return dateOrigins[method] ?? 'Data informada no registro'
-}
 const directions: Record<string, string> = {
   relacionada: 'Relação declarada', contraria: 'Contrária na opinião do participante', inconclusiva: 'Inconclusiva',
-}
-const contexts: Record<string, string> = { estudo: 'Estudo', trabalho: 'Trabalho', cotidiano: 'Cotidiano' }
-export function observationContext(context?: string | null) {
-  return context ? (contexts[context] ?? context) : 'Contexto indisponível'
-}
-export function observationVersions({ activity_version, protocol_guide_version }: RecordedProtocolVersions) {
-  if (!activity_version && !protocol_guide_version) return 'Edições registradas indisponíveis'
-  return [
-    activity_version ? `Edição do protocolo ${activity_version}` : 'Edição do protocolo indisponível',
-    protocol_guide_version ? `Versão do roteiro ${protocol_guide_version}` : 'Versão do roteiro indisponível',
-  ].join(' · ')
 }
 function observationLabel(row: Observation) {
   const date = `${observationDateOrigin(row.method)} ${row.observed_at.slice(0, 10).split('-').reverse().join('/')}`
   return [methods[row.method], date, row.context && contexts[row.context]].filter(Boolean).join(' · ')
 }
-export const normalizeAtlasSearch = (value: string) =>
-  value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('pt-BR')
 
 const atlasSearchPageSize = 30
 

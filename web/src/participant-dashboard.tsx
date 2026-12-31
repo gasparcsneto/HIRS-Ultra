@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, ApiError, isAbortError, type Foundation } from './api'
 import { planningReasons, readDashboardPlan, stopReasons, type Snapshot } from './assessment'
-import { analysisHref, atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './evidence-integration'
+import { analysisHref, atlasHref, observationDateOrigin, perspectives, type Coverage, type Perspective } from './atlas-links'
 
 type MacroScope = { id: string; label: string; links: number; covered: number; candidate_nodes: number }
 

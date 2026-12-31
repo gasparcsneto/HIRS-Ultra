@@ -2,7 +2,7 @@ import { MultidimensionalLab } from './multidimensional-lab'
 import { PolytomousLab } from './polytomous'
 import { useEffect, useState } from 'react'
 import { api } from './api'
-import { assessmentReportHref } from './evidence-integration'
+import { assessmentReportHref } from './atlas-links'
 
 interface Scenario {
   id: string

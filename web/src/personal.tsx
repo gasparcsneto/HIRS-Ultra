@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { api, send, type Foundation } from './api'
 import { ResearchSessions, type SessionPlan } from './research-sessions'
 import { ProfessionalResults } from './professional-results'
-import { analysisHref } from './evidence-integration'
+import { analysisHref } from './atlas-links'
 import priorListDesign from '../../catalog/hmaa-prior-list-intrusion.json'
 import { lengthOptions, spatialOrderDesign, binaryDesign, confidenceLabels, priorListStimulus, verbalWords, type ExperimentReport } from './cognitive-activity'
 

@@ -1,7 +1,6 @@
-import { analysisHref, atlasHref, EvidenceIntegration, normalizeAtlasSearch } from './evidence-integration'
+import { analysisHref, atlasHref, normalizeAtlasSearch } from './atlas-links'
 import { ModularAssessment, ProtocolLibrary } from './assessment'
 import { ParticipantDashboard } from './participant-dashboard'
-import { AdvancedAnalysis } from './analysis'
 import { DesktopNavigation, MobileNavigation, currentPage } from './navigation'
 import { DemonstrationReports } from './demonstration-reports'
 import { Adaptation } from './adaptation'
@@ -23,6 +22,8 @@ const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeSt
 
 const ModelComparison = lazy(() => import('./dchim').then(({ DchimComparison }) => ({ default: DchimComparison })))
 const PersonalResearch = lazy(() => import('./personal').then(({ PersonalResearch }) => ({ default: PersonalResearch })))
+const AdvancedAnalysis = lazy(() => import('./analysis').then(({ AdvancedAnalysis }) => ({ default: AdvancedAnalysis })))
+const EvidenceIntegration = lazy(() => import('./evidence-integration').then(({ EvidenceIntegration }) => ({ default: EvidenceIntegration })))
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
@@ -108,7 +109,9 @@ function App({ logout }: { logout: () => Promise<void> }) {
           {foundation && session ? (
             <>
               {page === 'painel' && <ParticipantDashboard foundation={foundation} />}
-              {page === 'analise' && foundation && <AdvancedAnalysis foundation={foundation} route={route} />}
+              {page === 'analise' && foundation && <DeferredView pending="Carregando a análise…" failure="Não foi possível carregar a análise.">
+                <AdvancedAnalysis foundation={foundation} route={route} />
+              </DeferredView>}
               {page === 'laboratorio' && <Lab session={session} foundation={foundation} busy={busy}
                 updateConsent={updateConsent} perform={perform} refreshSession={refreshSession} />}
               {page === 'pesquisa-pessoal' && <DeferredView pending="Carregando a pesquisa pessoal…" failure="Não foi possível carregar a pesquisa pessoal.">
@@ -359,9 +362,11 @@ function Atlas({ foundation, route }: { foundation: Foundation; route: string })
           Abrir cobertura operacional na Análise
         </a>
       </p>
-      <EvidenceIntegration key={route} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
-        initialNode={navigation.get('caracteristica') ?? ''} initialPerspective={navigation.get('perspectiva')}
-        requestedReport={navigation.get('relatorio')} classLabels={coverage.labels} />
+      <DeferredView pending="Carregando a integração de evidências…" failure="Não foi possível carregar a integração de evidências.">
+        <EvidenceIntegration key={route} nodes={foundation.ontology.nodes} relations={foundation.ontology.relations}
+          initialNode={navigation.get('caracteristica') ?? ''} initialPerspective={navigation.get('perspectiva')}
+          requestedReport={navigation.get('relatorio')} classLabels={coverage.labels} />
+      </DeferredView>
       <DemonstrationReports foundation={foundation} />
       <label className="search">
         <Search size={20} aria-hidden="true" />
