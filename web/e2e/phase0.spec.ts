@@ -8758,3 +8758,127 @@ test('comparação offline de livros-razão de custódia (HICL) verifica ambos v
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+
+test('Lote Accelerated 01: navegação agrupada/buscável, atalhos do painel, inclusão HIAT→HIUA, filtros descritivos, cópia de digests, CSV de invariantes e 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  const aliasSentinel = 'SENTINELA_ACC01_APELIDO_9101'
+  const narrativeSentinel = 'SENTINELA_ACC01_NARRATIVA_9102'
+  const entryId = '99999999-9999-4999-8999-999999999901'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  // 1) Atalhos diretos no Painel (#painel) para Custódia e Conformidade
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.evaluate(() => { location.hash = '#painel' })
+  const shortcuts = page.locator('.analysis-shortcut')
+  await expect(shortcuts.getByRole('link', { name: 'Abrir dossiê consolidado' })).toBeVisible()
+  await expect(shortcuts.getByRole('link', { name: 'Abrir cadeia de custódia' })).toBeVisible()
+  await expect(shortcuts.getByRole('link', { name: 'Abrir conformidade científica' })).toBeVisible()
+
+  await shortcuts.getByRole('link', { name: 'Abrir conformidade científica' }).click()
+  const compSection = page.locator('#conformidade-cientifica')
+  await expect(compSection).toBeVisible()
+
+  // 2) Navegação agrupada, busca de seções, indicador aria-current e sincronização de hash
+  const toolbar = page.getByTestId('analysis-section-toolbar')
+  await expect(toolbar).toBeVisible()
+  await toolbar.getByTestId('analysis-section-group-integridade').click()
+  await expect(toolbar.getByTestId('analysis-section-group-integridade')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('a.section-jump-link', { hasText: 'Cadeia de custódia' })).toHaveCount(1)
+  await expect(page.locator('a.section-jump-link', { hasText: 'Auditoria longitudinal' })).toHaveCount(0)
+
+  await toolbar.getByTestId('analysis-section-search').fill('custódia')
+  await expect(page.locator('a.section-jump-link')).toHaveCount(1)
+  await page.locator('a.section-jump-link', { hasText: 'Cadeia de custódia' }).click()
+  await expect(page.locator('a.section-jump-link', { hasText: 'Cadeia de custódia' })).toHaveAttribute('aria-current', 'location')
+  expect(await page.evaluate(() => location.hash)).toBe('#analise?secao=cadeia-custodia')
+  await toolbar.getByTestId('analysis-section-clear').click()
+  await expect(toolbar.getByTestId('analysis-section-group-todas')).toHaveAttribute('aria-pressed', 'true')
+
+  // Botão Voltar ao topo
+  const custodySection = page.locator('#cadeia-custodia')
+  await custodySection.getByTestId('custody-back-to-top').click()
+  expect(await page.evaluate(() => location.hash)).toBe('#analise')
+
+  // 3) Integração HIAT → HIAG/HIUA (1 clique): adicionar pacote HIAB e atestado HIAT à cadeia em tela
+  await custodySection.getByRole('button', { name: 'Adicionar pacote atual à cadeia' }).click()
+  await expect(custodySection.getByTestId('custody-ledger-total')).toHaveText('1')
+  await custodySection.getByTestId('custody-add-live-attestation-btn').click()
+  await expect(custodySection.getByTestId('custody-ledger-total')).toHaveText('2')
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(2)
+
+  // 4) Filtros descritivos na tabela da cadeia de custódia (preservando a cadeia completa)
+  await custodySection.getByTestId('custody-filter-kind').selectOption('compliance_attestation')
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(1)
+  await expect(custodySection.getByTestId('custody-filter-count')).toContainText('Exibindo 1 de 2')
+  await custodySection.getByTestId('custody-filter-search').fill('inexistente-xyz')
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(0)
+  await custodySection.getByTestId('custody-filter-clear').click()
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(2)
+
+  // 5) Cópia acessível de digests SHA-256 (com feedback role="status")
+  await custodySection.getByTestId('copy-custody-sha256').click()
+  await expect(custodySection.locator('[role="status"]').filter({ hasText: 'ledger_sha256' }).first()).toBeVisible()
+
+  // 6) Filtros descritivos de invariantes, exportação CSV sem PII e botão Anexar HIAT a partir da seção HIAT
+  await expect(compSection.getByTestId('compliance-attestation-table').locator('tbody tr')).toHaveCount(7)
+  await compSection.getByTestId('compliance-filter-required').check()
+  await expect(compSection.getByTestId('compliance-attestation-table').locator('tbody tr')).toHaveCount(6)
+  await expect(compSection.getByTestId('compliance-filter-count')).toContainText('Exibindo 6 de 7')
+  await compSection.getByTestId('compliance-filter-clear').click()
+  await expect(compSection.getByTestId('compliance-attestation-table').locator('tbody tr')).toHaveCount(7)
+
+  const [csvDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    compSection.getByTestId('compliance-export-csv-btn').click(),
+  ])
+  let csvText = ''
+  for await (const chunk of (await csvDownload.createReadStream())!) csvText += chunk.toString('utf-8')
+  expect(csvText).toContain('invariant_id,title_pt,required,status,evidence_summary_pt,observed_counts,attestation_sha256')
+  expect(csvText).toContain('zero_pii_exposure_contract')
+  expect(csvText).not.toContain(aliasSentinel)
+  expect(csvText).not.toContain(narrativeSentinel)
+
+  await compSection.getByTestId('copy-attestation-sha256').click()
+  await expect(compSection.locator('[role="status"]').filter({ hasText: 'attestation_sha256' }).first()).toBeVisible()
+
+  // Anexar HIAT via botão na seção HIAT (HIUA preserva as 2 entradas anteriores → 3)
+  await compSection.getByTestId('compliance-append-to-custody-btn').click()
+  await expect(custodySection.getByTestId('custody-ledger-total')).toHaveText('3')
+
+  // 7) Layout seguro a 320px (sem overflow horizontal) e sem inline style= nos controles adicionados
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})

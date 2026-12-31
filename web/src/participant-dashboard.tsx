@@ -109,11 +109,17 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
     </div>
     {error && <p className="alert" role="alert">{error}</p>}
     {snapshot && (
-      <p className="analysis-shortcut">
+      <div className="analysis-shortcut" role="navigation" aria-label="Atalhos de evidência e integridade">
         <a className="text-link" href={analysisHref({ secao: 'dossie-consolidado' })}>
           Abrir dossiê consolidado
         </a>
-      </p>
+        <a className="text-link" href={analysisHref({ secao: 'cadeia-custodia' })}>
+          Abrir cadeia de custódia
+        </a>
+        <a className="text-link" href={analysisHref({ secao: 'conformidade-cientifica' })}>
+          Abrir conformidade científica
+        </a>
+      </div>
     )}
     {snapshot === undefined && !error && <p role="status">Carregando a investigação…</p>}
     {snapshot === null && <section className="card panel">

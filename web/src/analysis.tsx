@@ -831,6 +831,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [attestationVerifyError, setAttestationVerifyError] = useState('')
   const [attestationVerifyBusy, setAttestationVerifyBusy] = useState(false)
   const [attestationStatus, setAttestationStatus] = useState('')
+  const [sectionGroupFilter, setSectionGroupFilter] = useState<'todas' | 'cobertura' | 'dominios' | 'integridade'>('todas')
+  const [sectionSearch, setSectionSearch] = useState('')
+  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation'>('todos')
+  const [custodyValidityFilter, setCustodyValidityFilter] = useState<'todos' | 'validos' | 'invalidos'>('todos')
+  const [custodySearch, setCustodySearch] = useState('')
+  const [attestationStatusFilter, setAttestationStatusFilter] = useState<'todos' | 'atendido' | 'pendente' | 'observacao_descritiva'>('todos')
+  const [attestationRequiredOnly, setAttestationRequiredOnly] = useState(false)
   const attestationInputRef = useRef<HTMLInputElement | null>(null)
   const reproInputRef = useRef<HTMLInputElement | null>(null)
   const [hiasItems, setHiasItems] = useState<HiasSeriesItem[]>([])
@@ -3498,6 +3505,45 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setAttestationStatus('Relatório imprimível de conformidade exportado em HTML autocontido (zero <script>).')
   }
 
+  const exportComplianceAttestationCsv = () => {
+    if (!complianceAttestation) return
+    const stamp = complianceAttestation.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+    const header = [
+      'invariant_id',
+      'title_pt',
+      'required',
+      'status',
+      'evidence_summary_pt',
+      'observed_counts',
+      'attestation_sha256',
+    ]
+    const rows = complianceAttestation.invariants.map((inv) => {
+      const countsSummary = Object.entries(inv.observed_counts)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `${k}=${v}`)
+        .join('; ')
+      return [
+        inv.invariant_id,
+        inv.title_pt,
+        inv.required ? 'sim' : 'nao',
+        inv.status,
+        inv.evidence_summary_pt,
+        countsSummary,
+        complianceAttestation.integrity.attestation_sha256,
+      ]
+    })
+    const csv = [
+      header.map(escapeCsvCell).join(','),
+      ...rows.map((row) => row.map(escapeCsvCell).join(',')),
+    ].join('\n')
+    triggerDownload(
+      `hirs-invariantes-conformidade-${stamp}.csv`,
+      csv,
+      'text/csv;charset=utf-8',
+    )
+    setAttestationStatus('Invariantes descritivos de conformidade exportados em CSV (sem PII e sem escores).')
+  }
+
   const handleComplianceAttestationVerifyFileChange = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (!file) return
@@ -3915,6 +3961,137 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
+  const handleAddLiveAttestationToCustody = async (scrollToCustody = false) => {
+    setCustodyBusy(true)
+    setCustodyError('')
+    try {
+      const liveAttestation = await fetchComplianceAttestation()
+      const text = JSON.stringify(liveAttestation)
+      const rawFileSha256 = await sha256HexRawText(text)
+      const stamp = liveAttestation.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+      const added: LocalCustodyArtifactInput[] = [
+        {
+          label: `atestado-hiat-atual-${stamp}.json`,
+          raw: liveAttestation,
+          rawFileSha256,
+        },
+      ]
+      await addArtifactsToCustodyChain(added, {
+        appended: (total) =>
+          `Atestado de conformidade científica HIAT anexado à cadeia de custódia em tela (HIUA): ${total} artefato(s) encadeado(s), preservando as entradas e os hashes anteriores.`,
+        built: (total) =>
+          `Atestado de conformidade científica HIAT adicionado à cadeia (${total} artefato(s)).`,
+      })
+      if (scrollToCustody) {
+        jumpToAnalysisSection('cadeia-custodia')
+      }
+    } catch (err) {
+      setCustodyError(err instanceof Error ? err.message : 'Falha ao obter o atestado HIAT atual para a cadeia de custódia.')
+      setCustodyBusy(false)
+    }
+  }
+
+  const copyCanonicalDigest = async (
+    label: string,
+    digest: string,
+    onStatus: (message: string) => void,
+  ) => {
+    try {
+      await navigator.clipboard.writeText(digest)
+      onStatus(`Digest ${label} copiado (${digest.slice(0, 12)}…).`)
+    } catch {
+      onStatus(`Não foi possível acessar a área de transferência; copie o digest ${label} diretamente do campo exibido.`)
+    }
+  }
+
+  const jumpToAnalysisSection = (sectionId: string) => {
+    setTargetSection(sectionId)
+    try {
+      const nextHash = sectionId ? `#analise?secao=${encodeURIComponent(sectionId)}` : '#analise'
+      window.history.replaceState(null, '', nextHash)
+    } catch {
+      // Ambientes sem suporte a replaceState mantêm a navegação local sem falha.
+    }
+    const targetEl = document.getElementById(sectionId || 'analysis-page-title')
+    targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    targetEl?.focus()
+  }
+
+  const analysisSectionLinks = useMemo(() => {
+    const items: Array<{
+      id: string
+      label: string
+      group: 'cobertura' | 'dominios' | 'integridade'
+      available: boolean
+    }> = [
+      { id: '', label: 'Cobertura descritiva', group: 'cobertura', available: true },
+      { id: 'auditoria-longitudinal', label: 'Auditoria longitudinal', group: 'cobertura', available: Boolean(timeline) },
+      { id: 'auditoria-proveniencia', label: 'Proveniência e reprodutibilidade', group: 'cobertura', available: Boolean(provenanceAudit) },
+      { id: 'prontidao-multimetodo', label: 'Prontidão multimétodo', group: 'cobertura', available: Boolean(readinessAudit) },
+      { id: 'cobertura-operacional', label: 'Cobertura operacional', group: 'cobertura', available: Boolean(operationalCoverage) },
+      { id: 'calibracao-multimetodo', label: 'Calibração multimétodo', group: 'cobertura', available: Boolean(multimethodCalibration) },
+      { id: 'avaliacoes-externas', label: 'Avaliações externas', group: 'dominios', available: Boolean(externalAssessmentsAudit) },
+      { id: 'planos-investigacao', label: 'Planos e sessões', group: 'dominios', available: Boolean(investigationPlansAudit) },
+      { id: 'fontes-digitais', label: 'Fontes digitais', group: 'dominios', available: Boolean(digitalSourcesAudit) },
+      { id: 'registros-pessoais', label: 'Registros pessoais', group: 'dominios', available: Boolean(personalEntriesAudit) },
+      { id: 'dossie-consolidado', label: 'Dossiê consolidado', group: 'dominios', available: Boolean(consolidatedDossier) },
+      { id: 'governanca-consentimento', label: 'Governança e consentimento', group: 'dominios', available: Boolean(consentGovernanceAudit) },
+      { id: 'integridade-estrutural', label: 'Integridade estrutural', group: 'integridade', available: Boolean(structuralIntegrityAudit) },
+      { id: 'cobertura-atlas-dominios', label: 'Cobertura Atlas ↔ 12 domínios', group: 'cobertura', available: Boolean(atlasDomainCoverage) },
+      { id: 'pacote-arquivavel', label: 'Pacote arquivável', group: 'integridade', available: Boolean(archivalManifest) },
+      { id: 'comparador-snapshots', label: 'Comparador de snapshots', group: 'integridade', available: Boolean(consolidatedDossier || archivalManifest) },
+      { id: 'serie-snapshots', label: 'Série de snapshots', group: 'integridade', available: Boolean(consolidatedDossier || archivalManifest) },
+      { id: 'pacote-reprodutibilidade', label: 'Pacote de reprodutibilidade', group: 'integridade', available: Boolean(reproBundle) },
+      { id: 'cadeia-custodia', label: 'Cadeia de custódia', group: 'integridade', available: Boolean(reproBundle || archivalManifest || consolidatedDossier) },
+      { id: 'conformidade-cientifica', label: 'Conformidade científica', group: 'integridade', available: Boolean(complianceAttestation) },
+    ]
+    return items.filter((item) => item.available)
+  }, [
+    timeline, provenanceAudit, readinessAudit, operationalCoverage, multimethodCalibration,
+    externalAssessmentsAudit, investigationPlansAudit, digitalSourcesAudit, personalEntriesAudit,
+    consolidatedDossier, consentGovernanceAudit, structuralIntegrityAudit, atlasDomainCoverage,
+    archivalManifest, reproBundle, complianceAttestation,
+  ])
+
+  const filteredAnalysisSectionLinks = useMemo(() => {
+    const query = sectionSearch.trim().toLocaleLowerCase('pt-BR')
+    return analysisSectionLinks.filter((item) => {
+      if (sectionGroupFilter !== 'todas' && item.group !== sectionGroupFilter) return false
+      if (!query) return true
+      return (
+        item.label.toLocaleLowerCase('pt-BR').includes(query)
+        || item.id.toLocaleLowerCase('pt-BR').includes(query)
+      )
+    })
+  }, [analysisSectionLinks, sectionGroupFilter, sectionSearch])
+
+  const filteredCustodyEntries = useMemo(() => {
+    if (!custodyLedger) return []
+    const query = custodySearch.trim().toLocaleLowerCase('pt-BR')
+    return custodyLedger.entries.filter((entry) => {
+      if (custodyKindFilter !== 'todos' && entry.artifact_kind !== custodyKindFilter) return false
+      if (custodyValidityFilter === 'validos' && !entry.valid) return false
+      if (custodyValidityFilter === 'invalidos' && entry.valid) return false
+      if (!query) return true
+      return (
+        entry.artifact_label.toLocaleLowerCase('pt-BR').includes(query)
+        || entry.detected_schema.toLocaleLowerCase('pt-BR').includes(query)
+        || entry.canonical_sha256.toLocaleLowerCase('pt-BR').includes(query)
+        || entry.entry_sha256.toLocaleLowerCase('pt-BR').includes(query)
+        || entry.prev_entry_sha256.toLocaleLowerCase('pt-BR').includes(query)
+      )
+    })
+  }, [custodyLedger, custodyKindFilter, custodyValidityFilter, custodySearch])
+
+  const filteredComplianceInvariants = useMemo(() => {
+    if (!complianceAttestation) return []
+    return complianceAttestation.invariants.filter((inv) => {
+      if (attestationStatusFilter !== 'todos' && inv.status !== attestationStatusFilter) return false
+      if (attestationRequiredOnly && !inv.required) return false
+      return true
+    })
+  }, [complianceAttestation, attestationStatusFilter, attestationRequiredOnly])
+
   const clearCustodyChain = (startNewChain = false) => {
     setCustodyInputs([])
     setCustodyLedger(null)
@@ -3925,6 +4102,9 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
         : 'Cadeia de custódia local limpa.',
     )
     setCustodyLoadedSource(null)
+    setCustodyKindFilter('todos')
+    setCustodyValidityFilter('todos')
+    setCustodySearch('')
     if (custodyFilesInputRef.current) custodyFilesInputRef.current.value = ''
   }
 
@@ -4195,104 +4375,74 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       {!coverage && !error && <p role="status">Carregando cobertura…</p>}
       {coverage && (
         <>
+          <div className="section-jump-toolbar" data-testid="analysis-section-toolbar">
+            <div className="section-jump-groups" role="group" aria-label="Filtrar grupo de seções da análise">
+              {([
+                { id: 'todas', label: 'Todas' },
+                { id: 'cobertura', label: 'Cobertura e métodos' },
+                { id: 'dominios', label: 'Domínios e registros' },
+                { id: 'integridade', label: 'Integridade e custódia' },
+              ] as const).map((group) => (
+                <button
+                  key={group.id}
+                  type="button"
+                  className="section-jump-chip"
+                  data-testid={`analysis-section-group-${group.id}`}
+                  aria-pressed={sectionGroupFilter === group.id}
+                  onClick={() => setSectionGroupFilter(group.id)}
+                >
+                  {group.label}
+                </button>
+              ))}
+            </div>
+            <div className="section-jump-search-row">
+              <input
+                type="search"
+                className="section-jump-search-input"
+                data-testid="analysis-section-search"
+                aria-label="Filtrar seções da análise"
+                placeholder="Filtrar seções (ex.: custódia, dossiê, snapshots…)"
+                value={sectionSearch}
+                onChange={(event) => setSectionSearch(event.target.value)}
+              />
+              {(sectionGroupFilter !== 'todas' || sectionSearch.trim() !== '') && (
+                <button
+                  type="button"
+                  className="button secondary"
+                  data-testid="analysis-section-clear"
+                  onClick={() => {
+                    setSectionGroupFilter('todas')
+                    setSectionSearch('')
+                  }}
+                >
+                  Limpar filtro
+                </button>
+              )}
+              <span className="muted small" data-testid="analysis-section-count" role="status">
+                {filteredAnalysisSectionLinks.length} de {analysisSectionLinks.length} seções
+              </span>
+            </div>
+          </div>
           <nav className="section-jump-nav" aria-label="Seções da análise descritiva">
-            <a className="section-jump-link" href="#analise" onClick={(e) => { e.preventDefault(); setTargetSection(''); document.getElementById('analysis-page-title')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>
-              Cobertura descritiva
-            </a>
-            {timeline && (
-              <a className="section-jump-link" href="#analise?secao=auditoria-longitudinal" onClick={(e) => { e.preventDefault(); setTargetSection('auditoria-longitudinal'); const el = document.getElementById('auditoria-longitudinal'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Auditoria longitudinal
-              </a>
-            )}
-            {provenanceAudit && (
-              <a className="section-jump-link" href="#analise?secao=auditoria-proveniencia" onClick={(e) => { e.preventDefault(); setTargetSection('auditoria-proveniencia'); const el = document.getElementById('auditoria-proveniencia'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Proveniência e reprodutibilidade
-              </a>
-            )}
-            {readinessAudit && (
-              <a className="section-jump-link" href="#analise?secao=prontidao-multimetodo" onClick={(e) => { e.preventDefault(); setTargetSection('prontidao-multimetodo'); const el = document.getElementById('prontidao-multimetodo'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Prontidão multimétodo
-              </a>
-            )}
-            {operationalCoverage && (
-              <a className="section-jump-link" href="#analise?secao=cobertura-operacional" onClick={(e) => { e.preventDefault(); setTargetSection('cobertura-operacional'); const el = document.getElementById('cobertura-operacional'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Cobertura operacional
-              </a>
-            )}
-            {multimethodCalibration && (
-              <a className="section-jump-link" href="#analise?secao=calibracao-multimetodo" onClick={(e) => { e.preventDefault(); setTargetSection('calibracao-multimetodo'); const el = document.getElementById('calibracao-multimetodo'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Calibração multimétodo
-              </a>
-            )}
-            {externalAssessmentsAudit && (
-              <a className="section-jump-link" href="#analise?secao=avaliacoes-externas" onClick={(e) => { e.preventDefault(); setTargetSection('avaliacoes-externas'); const el = document.getElementById('avaliacoes-externas'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Avaliações externas
-              </a>
-            )}
-            {investigationPlansAudit && (
-              <a className="section-jump-link" href="#analise?secao=planos-investigacao" onClick={(e) => { e.preventDefault(); setTargetSection('planos-investigacao'); const el = document.getElementById('planos-investigacao'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Planos e sessões
-              </a>
-            )}
-            {digitalSourcesAudit && (
-              <a className="section-jump-link" href="#analise?secao=fontes-digitais" onClick={(e) => { e.preventDefault(); setTargetSection('fontes-digitais'); const el = document.getElementById('fontes-digitais'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Fontes digitais
-              </a>
-            )}
-            {personalEntriesAudit && (
-              <a className="section-jump-link" href="#analise?secao=registros-pessoais" onClick={(e) => { e.preventDefault(); setTargetSection('registros-pessoais'); const el = document.getElementById('registros-pessoais'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Registros pessoais
-              </a>
-            )}
-            {consolidatedDossier && (
-              <a className="section-jump-link" href="#analise?secao=dossie-consolidado" onClick={(e) => { e.preventDefault(); setTargetSection('dossie-consolidado'); const el = document.getElementById('dossie-consolidado'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Dossiê consolidado
-              </a>
-            )}
-            {consentGovernanceAudit && (
-              <a className="section-jump-link" href="#analise?secao=governanca-consentimento" onClick={(e) => { e.preventDefault(); setTargetSection('governanca-consentimento'); const el = document.getElementById('governanca-consentimento'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Governança de consentimento
-              </a>
-            )}
-            {structuralIntegrityAudit && (
-              <a className="section-jump-link" href="#analise?secao=integridade-estrutural" onClick={(e) => { e.preventDefault(); setTargetSection('integridade-estrutural'); const el = document.getElementById('integridade-estrutural'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Integridade estrutural
-              </a>
-            )}
-            {atlasDomainCoverage && (
-              <a className="section-jump-link" href="#analise?secao=cobertura-atlas-dominios" onClick={(e) => { e.preventDefault(); setTargetSection('cobertura-atlas-dominios'); const el = document.getElementById('cobertura-atlas-dominios'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Cobertura Atlas ↔ 12 domínios
-              </a>
-            )}
-            {archivalManifest && (
-              <a className="section-jump-link" href="#analise?secao=pacote-arquivavel" onClick={(e) => { e.preventDefault(); setTargetSection('pacote-arquivavel'); const el = document.getElementById('pacote-arquivavel'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Pacote arquivável
-              </a>
-            )}
-            {(archivalManifest || consolidatedDossier) && (
-              <a className="section-jump-link" href="#analise?secao=comparador-snapshots" onClick={(e) => { e.preventDefault(); setTargetSection('comparador-snapshots'); const el = document.getElementById('comparador-snapshots'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Comparador de snapshots
-              </a>
-            )}
-            {(archivalManifest || consolidatedDossier) && (
-              <a className="section-jump-link" href="#analise?secao=serie-snapshots" onClick={(e) => { e.preventDefault(); setTargetSection('serie-snapshots'); const el = document.getElementById('serie-snapshots'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Série de snapshots
-              </a>
-            )}
-            {reproBundle && (
-              <a className="section-jump-link" href="#analise?secao=pacote-reprodutibilidade" onClick={(e) => { e.preventDefault(); setTargetSection('pacote-reprodutibilidade'); const el = document.getElementById('pacote-reprodutibilidade'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Pacote de reprodutibilidade
-              </a>
-            )}
-            {(reproBundle || archivalManifest || consolidatedDossier) && (
-              <a className="section-jump-link" href="#analise?secao=cadeia-custodia" onClick={(e) => { e.preventDefault(); setTargetSection('cadeia-custodia'); const el = document.getElementById('cadeia-custodia'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Cadeia de custódia
-              </a>
-            )}
-            {complianceAttestation && (
-              <a className="section-jump-link" href="#analise?secao=conformidade-cientifica" onClick={(e) => { e.preventDefault(); setTargetSection('conformidade-cientifica'); const el = document.getElementById('conformidade-cientifica'); el?.scrollIntoView({ behavior: 'smooth', block: 'start' }); el?.focus() }}>
-                Conformidade científica
-              </a>
+            {filteredAnalysisSectionLinks.map((item) => {
+              const active = targetSection === item.id
+              return (
+                <a
+                  key={item.id || 'cobertura-descritiva'}
+                  className={active ? 'section-jump-link active' : 'section-jump-link'}
+                  href={item.id ? `#analise?secao=${item.id}` : '#analise'}
+                  aria-current={active ? 'location' : undefined}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    jumpToAnalysisSection(item.id)
+                  }}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
+            {filteredAnalysisSectionLinks.length === 0 && (
+              <p className="muted small" role="status">Nenhuma seção corresponde ao filtro informado.</p>
             )}
           </nav>
           <div className="filters" role="group" aria-label="Filtros da análise">
@@ -10301,7 +10451,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
             {(reproBundle || archivalManifest || consolidatedDossier) && (
             <section id="cadeia-custodia" className="section-card" tabIndex={-1} aria-labelledby="custody-ledger-title">
-              <h2 id="custody-ledger-title">Cadeia de custódia criptográfica &amp; auditoria em lote (HIAG)</h2>
+              <div className="section-heading-row">
+                <h2 id="custody-ledger-title">Cadeia de custódia criptográfica &amp; auditoria em lote (HIAG)</h2>
+                <button
+                  type="button"
+                  className="button secondary"
+                  data-testid="custody-back-to-top"
+                  onClick={() => jumpToAnalysisSection('')}
+                >
+                  Voltar ao topo
+                </button>
+              </div>
               <p className="muted">
                 Encadeamento local SHA-256 (<code>prev_entry_sha256</code> → <code>entry_sha256</code> → <code>ledger_sha256</code>) de artefatos HICP, HIAE e HIAB diretamente no navegador via WebCrypto, sem envio de arquivos ao servidor e com zero exposição de campos privados (PII).
               </p>
@@ -10325,6 +10485,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     <div className="card">
                       <div className="muted small">ledger_sha256 (vivo)</div>
                       <code data-testid="live-custody-sha256">{liveCustodyLedger.ledger_sha256}</code>
+                      <div>
+                        <button
+                          type="button"
+                          className="button secondary digest-copy-btn"
+                          data-testid="copy-live-custody-sha256"
+                          aria-label="Copiar digest ledger_sha256 do livro-razão vivo"
+                          onClick={() => void copyCanonicalDigest('ledger_sha256 (vivo)', liveCustodyLedger.ledger_sha256, setCustodyStatus)}
+                        >
+                          Copiar digest SHA-256
+                        </button>
+                      </div>
                     </div>
                   </div>
                   <div className="table-scroll">
@@ -10406,6 +10577,15 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <button
                     type="button"
                     className="button secondary"
+                    data-testid="custody-add-live-attestation-btn"
+                    disabled={custodyBusy}
+                    onClick={() => void handleAddLiveAttestationToCustody(false)}
+                  >
+                    Adicionar atestado HIAT atual à cadeia
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
                     onClick={() => clearCustodyChain()}
                   >
                     Limpar cadeia de custódia
@@ -10449,6 +10629,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     <div className="card">
                       <div className="muted small">ledger_sha256</div>
                       <code data-testid="custody-ledger-sha256">{custodyLedger.ledger_sha256}</code>
+                      <div>
+                        <button
+                          type="button"
+                          className="button secondary digest-copy-btn"
+                          data-testid="copy-custody-sha256"
+                          aria-label="Copiar digest ledger_sha256 da cadeia em tela"
+                          onClick={() => void copyCanonicalDigest('ledger_sha256 (em tela)', custodyLedger.ledger_sha256, setCustodyStatus)}
+                        >
+                          Copiar digest SHA-256
+                        </button>
+                      </div>
                     </div>
                   </div>
 
@@ -10457,6 +10648,62 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     data-testid="custody-ledger-svg"
                     dangerouslySetInnerHTML={{ __html: buildCustodyLedgerSvg(custodyLedger.entries) }}
                   />
+
+                  <div className="custody-table-filters" role="group" aria-label="Filtros descritivos da cadeia de custódia em tela">
+                    <label>
+                      Tipo de artefato
+                      <select
+                        data-testid="custody-filter-kind"
+                        value={custodyKindFilter}
+                        onChange={(e) => setCustodyKindFilter(e.target.value as typeof custodyKindFilter)}
+                      >
+                        <option value="todos">Todos os tipos</option>
+                        <option value="consolidated_dossier">Dossiê consolidado (HICP)</option>
+                        <option value="archival_manifest">Manifesto arquivável (HIAE)</option>
+                        <option value="reproducibility_bundle">Pacote de reprodutibilidade (HIAB)</option>
+                        <option value="compliance_attestation">Atestado de conformidade (HIAT)</option>
+                      </select>
+                    </label>
+                    <label>
+                      Estado de verificação
+                      <select
+                        data-testid="custody-filter-validity"
+                        value={custodyValidityFilter}
+                        onChange={(e) => setCustodyValidityFilter(e.target.value as typeof custodyValidityFilter)}
+                      >
+                        <option value="todos">Todos os estados</option>
+                        <option value="validos">Somente válidos (OK)</option>
+                        <option value="invalidos">Somente inválidos (FALHA)</option>
+                      </select>
+                    </label>
+                    <label>
+                      Buscar artefato ou hash
+                      <input
+                        type="search"
+                        data-testid="custody-filter-search"
+                        placeholder="Arquivo, esquema ou SHA-256…"
+                        value={custodySearch}
+                        onChange={(e) => setCustodySearch(e.target.value)}
+                      />
+                    </label>
+                    {(custodyKindFilter !== 'todos' || custodyValidityFilter !== 'todos' || custodySearch.trim() !== '') && (
+                      <button
+                        type="button"
+                        className="button secondary"
+                        data-testid="custody-filter-clear"
+                        onClick={() => {
+                          setCustodyKindFilter('todos')
+                          setCustodyValidityFilter('todos')
+                          setCustodySearch('')
+                        }}
+                      >
+                        Limpar filtro da cadeia
+                      </button>
+                    )}
+                  </div>
+                  <p className="muted small" data-testid="custody-filter-count" role="status">
+                    Exibindo {filteredCustodyEntries.length} de {custodyLedger.entries.length} entrada(s) da cadeia em tela (as exportações JSON e HTML preservam a cadeia completa).
+                  </p>
 
                   <div className="table-scroll">
                     <table className="data-table" data-testid="custody-ledger-table">
@@ -10473,7 +10720,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         </tr>
                       </thead>
                       <tbody>
-                        {custodyLedger.entries.map((entry) => (
+                        {filteredCustodyEntries.map((entry) => (
                           <tr key={`${entry.sequence_index}-${entry.entry_sha256}`}>
                             <td>#{entry.sequence_index}</td>
                             <td>{entry.artifact_label}</td>
@@ -10846,7 +11093,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
             {complianceAttestation && (
             <section id="conformidade-cientifica" className="section-card" tabIndex={-1} aria-labelledby="compliance-attestation-title">
-              <h2 id="compliance-attestation-title">Atestado descritivo de conformidade científica (HIAT)</h2>
+              <div className="section-heading-row">
+                <h2 id="compliance-attestation-title">Atestado descritivo de conformidade científica (HIAT)</h2>
+                <button
+                  type="button"
+                  className="button secondary"
+                  data-testid="compliance-back-to-top"
+                  onClick={() => jumpToAnalysisSection('')}
+                >
+                  Voltar ao topo
+                </button>
+              </div>
               <p className="muted" data-testid="compliance-attestation-abstention">
                 <strong>Abstenção científica explícita:</strong> {complianceAttestation.abstention_statement}
               </p>
@@ -10858,6 +11115,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 <div className="card">
                   <div className="muted small">attestation_sha256 (canônico)</div>
                   <code data-testid="compliance-attestation-sha256">{complianceAttestation.integrity.attestation_sha256}</code>
+                  <div>
+                    <button
+                      type="button"
+                      className="button secondary digest-copy-btn"
+                      data-testid="copy-attestation-sha256"
+                      aria-label="Copiar digest attestation_sha256 do atestado HIAT"
+                      onClick={() => void copyCanonicalDigest('attestation_sha256', complianceAttestation.integrity.attestation_sha256, setAttestationStatus)}
+                    >
+                      Copiar digest SHA-256
+                    </button>
+                  </div>
                 </div>
                 <div className="card">
                   <div className="muted small">manifest_sha256 (HIAE)</div>
@@ -10884,6 +11152,47 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 dangerouslySetInnerHTML={{ __html: buildComplianceAttestationSvg(complianceAttestation.invariants) }}
               />
 
+              <div className="compliance-table-filters" role="group" aria-label="Filtros descritivos dos invariantes de conformidade">
+                <label>
+                  Estado do invariante
+                  <select
+                    data-testid="compliance-filter-status"
+                    value={attestationStatusFilter}
+                    onChange={(e) => setAttestationStatusFilter(e.target.value as typeof attestationStatusFilter)}
+                  >
+                    <option value="todos">Todos os estados</option>
+                    <option value="atendido">Atendido</option>
+                    <option value="pendente">Pendente</option>
+                    <option value="observacao_descritiva">Observação descritiva</option>
+                  </select>
+                </label>
+                <label className="compliance-required-toggle">
+                  <input
+                    type="checkbox"
+                    data-testid="compliance-filter-required"
+                    checked={attestationRequiredOnly}
+                    onChange={(e) => setAttestationRequiredOnly(e.target.checked)}
+                  />
+                  <span>Somente invariantes obrigatórios</span>
+                </label>
+                {(attestationStatusFilter !== 'todos' || attestationRequiredOnly) && (
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="compliance-filter-clear"
+                    onClick={() => {
+                      setAttestationStatusFilter('todos')
+                      setAttestationRequiredOnly(false)
+                    }}
+                  >
+                    Limpar filtro de invariantes
+                  </button>
+                )}
+              </div>
+              <p className="muted small" data-testid="compliance-filter-count" role="status">
+                Exibindo {filteredComplianceInvariants.length} de {complianceAttestation.invariants.length} invariantes observados.
+              </p>
+
               <div className="table-wrap">
                 <table className="data-table" data-testid="compliance-attestation-table">
                   <thead>
@@ -10896,7 +11205,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     </tr>
                   </thead>
                   <tbody>
-                    {complianceAttestation.invariants.map((inv) => {
+                    {filteredComplianceInvariants.map((inv) => {
                       const countsSummary = Object.entries(inv.observed_counts)
                         .sort(([a], [b]) => a.localeCompare(b))
                         .map(([k, v]) => `${k}=${v}`)
@@ -10924,6 +11233,18 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </button>
                 <button type="button" className="button secondary" onClick={exportComplianceAttestationHtml}>
                   Exportar relatório de conformidade (HTML)
+                </button>
+                <button type="button" className="button secondary" data-testid="compliance-export-csv-btn" onClick={exportComplianceAttestationCsv}>
+                  Exportar invariantes (CSV)
+                </button>
+                <button
+                  type="button"
+                  className="button secondary"
+                  data-testid="compliance-append-to-custody-btn"
+                  disabled={custodyBusy}
+                  onClick={() => void handleAddLiveAttestationToCustody(true)}
+                >
+                  Anexar atestado à cadeia de custódia
                 </button>
               </div>
               {attestationStatus && <p className="muted small" role="status">{attestationStatus}</p>}
