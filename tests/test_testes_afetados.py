@@ -111,6 +111,12 @@ class SelecaoTest(unittest.TestCase):
         self.assertGreater(len(conhecidos), len(first["detalhes"]) // 2)
 
 
+    def test_build_protocol_indicator_matrix_seleciona_modulo(self):
+        res = ta.select(["scripts/build_protocol_indicator_matrix.py"])
+        self.assertEqual(res["modo"], "parcial")
+        self.assertEqual(res["suites"], ["python"])
+        self.assertEqual(res["python"], ["tests.test_protocol_indicator_matrix"])
+
 class GitTest(unittest.TestCase):
     def git(self, repo, *args):
         return subprocess.run(["git", "-c", "user.name=Teste", "-c", "user.email=teste@example.invalid",
