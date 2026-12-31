@@ -23,6 +23,7 @@ const advanced = [
     { id: 'modelos', label: 'Comparação de modelos', icon: ChartNoAxesCombined },
     { id: 'planejamento', label: 'Planejamento adaptativo', icon: Layers3 },
     { id: 'catalogo', label: 'Registro de instrumentos', icon: ClipboardList },
+    { id: 'matriz-unificada', label: 'Matriz unificada', icon: Layers3 },
     { id: 'academy', label: 'HIRS Academy', icon: BookOpen },
   ] },
   { title: 'Dados e segurança', pages: [
