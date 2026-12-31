@@ -31,7 +31,16 @@ A espera da CI é registrada na seção 4, acrescentada depois da conclusão das
 
 ## 4. Espera da CI
 
-(a preencher após a CI)
+Publicação: branch `feat/hirs-elastic-lane-a-hmaa` criada a partir de `main` e um único commit `fd96b299294b9a470bf2881170ab51167ec98066` com os quatro arquivos. PR #82 aberto contra `main`.
+
+| Execução da CI (SHA `fd96b299`) | Evento | Criada (UTC-3) | Concluída (UTC-3) | Duração | Resultado |
+|---|---|---|---|---|---|
+| 53019572244 | push | 15:46:06 | 15:57:13 | 667 s | success |
+| 53019609124 | pull_request | 15:46:22 | 15:57:16 | 654 s | success |
+
+Espera da CI, da criação da primeira execução até a conclusão da última: **670 s**. Todos os jobs das duas execuções terminaram com sucesso, incluindo Rust, SQLCipher, pacote web, os 8 shards E2E, testes sintéticos, varredura de segredos e resultado da verificação.
+
+Esta seção foi acrescentada em um commit posterior, depois da conclusão dessas execuções; esse commit posterior passa por uma nova rodada de CI, cujo tempo não está incluído acima.
 
 ## 5. Limites da medição
 
