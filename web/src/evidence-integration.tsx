@@ -3502,6 +3502,18 @@ export type CustodyArtifactKind =
   | 'atlas_domain_coverage'
   | 'consent_governance_audit'
   | 'structural_integrity_audit'
+  | 'ontology_integrity_audit'
+  | 'scientific_reference_audit'
+  | 'protocol_indicator_audit'
+
+const ONTOLOGY_INTEGRITY_AUDIT_SCHEMA = 'hirs-ultra.analysis.ontology-integrity-audit/v1'
+const SCIENTIFIC_REFERENCE_AUDIT_SCHEMA = 'hirs-ultra.analysis.scientific-reference-audit/v1'
+const PROTOCOL_INDICATOR_AUDIT_SCHEMA = 'hirs-ultra.analysis.protocol-indicator-audit/v1'
+const CATALOG_AUDIT_SCHEMA_TO_KIND: Record<string, CustodyArtifactKind> = {
+  [ONTOLOGY_INTEGRITY_AUDIT_SCHEMA]: 'ontology_integrity_audit',
+  [SCIENTIFIC_REFERENCE_AUDIT_SCHEMA]: 'scientific_reference_audit',
+  [PROTOCOL_INDICATOR_AUDIT_SCHEMA]: 'protocol_indicator_audit',
+}
 
 export interface CustodyLedgerEntry {
   sequence_index: number
@@ -3750,6 +3762,19 @@ export async function buildCustodyLedgerOffline(
         canonical_sha256: ver.recomputed_structural_integrity_sha256,
         raw_file_sha256: item.rawFileSha256 ?? null,
         valid: ver.structural_integrity_valid,
+        errors: ver.errors,
+      })
+    } else if (typeof obj.schema === 'string' && obj.schema in CATALOG_AUDIT_SCHEMA_TO_KIND) {
+      const ver = await verifyCatalogAuditOffline(item.raw, item.label)
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: CATALOG_AUDIT_SCHEMA_TO_KIND[obj.schema],
+        detected_schema: ver.detected_schema,
+        generated_at: typeof obj.generated_at === 'string' ? obj.generated_at : null,
+        canonical_sha256: ver.recomputed_audit_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.catalog_audit_valid,
         errors: ver.errors,
       })
     } else {
@@ -5932,6 +5957,9 @@ export async function reconcileArtifactsOffline(
   const hiacSummaries: Array<[string, AtlasDomainCoverage['summary']]> = []
   const hicgSummaries: Array<[string, ConsentGovernanceVerificationReport['summary']]> = []
   const hisiSummaries: Array<[string, StructuralIntegrityVerificationReport['summary']]> = []
+  const ontologyAuditSummaries: Array<[string, Record<string, unknown>]> = []
+  const referenceAuditSummaries: Array<[string, Record<string, unknown>]> = []
+  const protocolAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const hicpHiacCounts: Array<[string, number, number]> = []
   const hicpHicgCounts: Array<[string, number, number]> = []
   const hicpHisiCounts: Array<[string, number, number]> = []
@@ -6005,6 +6033,21 @@ export async function reconcileArtifactsOffline(
       zeroPii = ver.privacy_hygiene_valid
       errors = [...ver.errors]
       hisiSummaries.push([item.label, ver.summary])
+    } else if (typeof schema === 'string' && schema in CATALOG_AUDIT_SCHEMA_TO_KIND) {
+      const ver = await verifyCatalogAuditOffline(rawJson, item.label)
+      artifactKind = CATALOG_AUDIT_SCHEMA_TO_KIND[schema]
+      detectedSchema = ver.detected_schema
+      generatedAt = typeof rawJson.generated_at === 'string' ? rawJson.generated_at : null
+      canonicalSha = ver.recomputed_audit_sha256
+      valid = ver.catalog_audit_valid
+      zeroPii = ver.privacy_hygiene_ok
+      errors = [...ver.errors]
+      if (rawJson.summary && typeof rawJson.summary === 'object' && !Array.isArray(rawJson.summary)) {
+        const sObj = rawJson.summary as Record<string, unknown>
+        if (artifactKind === 'ontology_integrity_audit') ontologyAuditSummaries.push([item.label, sObj])
+        else if (artifactKind === 'scientific_reference_audit') referenceAuditSummaries.push([item.label, sObj])
+        else if (artifactKind === 'protocol_indicator_audit') protocolAuditSummaries.push([item.label, sObj])
+      }
     } else if (schema === CUSTODY_LEDGER_SCHEMA) {
       const ver = await verifyCustodyLedgerOffline(rawJson, item.label)
       artifactKind = 'custody_ledger'
@@ -6394,6 +6437,98 @@ export async function reconcileArtifactsOffline(
     }
   }
 
+  // 3b. Cross-checks aditivos de auditorias determinísticas de catálogos (emitidos somente quando presentes)
+  if (ontologyAuditSummaries.length > 0 && protocolAuditSummaries.length > 0) {
+    const ontProtVals = sortIntTuples(
+      ontologyAuditSummaries.map(([, s]) => [
+        typeof s.unique_node_ids === 'number' ? Math.trunc(s.unique_node_ids) : -1,
+        typeof s.total_indicators === 'number' ? Math.trunc(s.total_indicators) : -1,
+      ]),
+    )
+    const protVals = sortIntTuples(
+      protocolAuditSummaries.map(([, s]) => [
+        typeof s.ontology_nodes_indexed === 'number' ? Math.trunc(s.ontology_nodes_indexed) : -1,
+        typeof s.ontology_indicators_indexed === 'number' ? Math.trunc(s.ontology_indicators_indexed) : -1,
+      ]),
+    )
+    const consistent =
+      ontProtVals.length === 1 &&
+      protVals.length === 1 &&
+      ontProtVals[0][0] === protVals[0][0] &&
+      ontProtVals[0][1] === protVals[0][1]
+    if (!consistent) {
+      globalErrors.push(
+        'Divergência de contagem ontológica entre auditoria de integridade da ontologia e auditoria de protocolos/indicadores.',
+      )
+    }
+    coverage_checks.push({
+      check_id: 'ontology_vs_protocol_audit_counts',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `Ontologia=${formatPyTuples(ontProtVals)}, Protocolos=${formatPyTuples(protVals)} (tuplas [unique_node_ids, total_indicators]).`,
+    })
+  }
+
+  if (ontologyAuditSummaries.length > 0 && referenceAuditSummaries.length > 0) {
+    const ontSrcVals = Array.from(
+      new Set(
+        ontologyAuditSummaries.map(([, s]) =>
+          typeof s.total_sources === 'number' ? Math.trunc(s.total_sources) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const refSrcVals = Array.from(
+      new Set(
+        referenceAuditSummaries.map(([, s]) =>
+          typeof s.ontology_sources_total === 'number' ? Math.trunc(s.ontology_sources_total) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const consistent =
+      ontSrcVals.length === 1 && refSrcVals.length === 1 && ontSrcVals[0] === refSrcVals[0]
+    if (!consistent) {
+      globalErrors.push(
+        'Divergência de contagem de fontes entre auditoria da ontologia e auditoria de referências científicas.',
+      )
+    }
+    coverage_checks.push({
+      check_id: 'ontology_vs_reference_audit_sources',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `Ontologia=[${ontSrcVals.join(', ')}], Referências=[${refSrcVals.join(', ')}] (valores [total_sources]).`,
+    })
+  }
+
+  if (ontologyAuditSummaries.length > 0 && hiacSummaries.length > 0) {
+    const ontNodeVals = Array.from(
+      new Set(
+        ontologyAuditSummaries.map(([, s]) =>
+          typeof s.unique_node_ids === 'number' ? Math.trunc(s.unique_node_ids) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const hiacNodeVals = Array.from(
+      new Set(
+        hiacSummaries.map(([, s]) =>
+          typeof s.total_atlas_nodes === 'number' ? Math.trunc(s.total_atlas_nodes) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const consistent =
+      ontNodeVals.length === 1 && hiacNodeVals.length === 1 && ontNodeVals[0] === hiacNodeVals[0]
+    if (!consistent) {
+      globalErrors.push(
+        'Divergência de contagem de nós entre auditoria da ontologia (unique_node_ids) e mapa HIAC (total_atlas_nodes).',
+      )
+    }
+    coverage_checks.push({
+      check_id: 'ontology_audit_vs_hiac_nodes',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `AuditoriaOntologia=[${ontNodeVals.join(', ')}], HIAC=[${hiacNodeVals.join(', ')}] (valores [total_atlas_nodes]).`,
+    })
+  }
+
   // 4. Custody ledger inclusion
   ledgerCanonicalSets.sort((a, b) => cmpAscii(a[0], b[0]))
   const nonLedgerArtifacts = artifactsOut.filter((a) => a.artifact_kind !== 'custody_ledger')
@@ -6626,11 +6761,26 @@ export async function verifyCatalogAuditOffline(
 
   const abstention = typeof root.abstention_statement === 'string' ? root.abstention_statement.trim() : ''
   const abstentionPresent = abstention.length > 0
+  const forbiddenPiiKeys = new Set(['personal_entries.narrative', 'personal_profile.alias'])
+  const hasForbiddenPiiKey = (val: unknown): boolean => {
+    if (Array.isArray(val)) return val.some(hasForbiddenPiiKey)
+    if (val && typeof val === 'object') {
+      for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+        if (forbiddenPiiKeys.has(k) || hasForbiddenPiiKey(v)) return true
+      }
+    }
+    return false
+  }
+  const noPiiKeys = !hasForbiddenPiiKey(root)
   const privRaw = Array.isArray(root.private_fields_excluded)
     ? root.private_fields_excluded.filter((v): v is string => typeof v === 'string')
     : []
   const privacyOk =
-    privRaw.includes('personal_entries.narrative') && privRaw.includes('personal_profile.alias')
+    detectedSchema === ONTOLOGY_INTEGRITY_AUDIT_SCHEMA && root.private_fields_excluded === undefined
+      ? noPiiKeys
+      : noPiiKeys &&
+        privRaw.includes('personal_entries.narrative') &&
+        privRaw.includes('personal_profile.alias')
 
   const summaryObj =
     root.summary && typeof root.summary === 'object' && !Array.isArray(root.summary)

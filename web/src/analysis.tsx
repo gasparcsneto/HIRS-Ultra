@@ -841,9 +841,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [attestationStatus, setAttestationStatus] = useState('')
   const [sectionGroupFilter, setSectionGroupFilter] = useState<'todas' | 'cobertura' | 'dominios' | 'integridade'>('todas')
   const [sectionSearch, setSectionSearch] = useState('')
-  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit'>('todos')
+  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit' | 'ontology_integrity_audit' | 'scientific_reference_audit' | 'protocol_indicator_audit'>('todos')
   const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
   const [catalogAuditVer, setCatalogAuditVer] = useState<LocalCatalogAuditVerification | null>(null)
+  const [catalogAuditRaw, setCatalogAuditRaw] = useState<unknown | null>(null)
+  const [catalogAuditFileName, setCatalogAuditFileName] = useState<string>('')
   const [catalogAuditStatus, setCatalogAuditStatus] = useState<string | null>(null)
   const [catalogAuditError, setCatalogAuditError] = useState<string | null>(null)
   const [catalogAuditBusy, setCatalogAuditBusy] = useState(false)
@@ -4190,6 +4192,8 @@ const HIAT_CLI_COMMAND = [
       const parsed = JSON.parse(text)
       const result = await verifyCatalogAuditOffline(parsed, file.name)
       setCatalogAuditVer(result)
+      setCatalogAuditRaw(parsed)
+      setCatalogAuditFileName(file.name)
       setCatalogAuditStatus(
         result.catalog_audit_valid
           ? `Auditoria de catálogo verificada offline via WebCrypto (audit_sha256 ${result.recomputed_audit_sha256.slice(0, 12)}…).`
@@ -4197,9 +4201,36 @@ const HIAT_CLI_COMMAND = [
       )
     } catch (err) {
       setCatalogAuditVer(null)
+      setCatalogAuditRaw(null)
+      setCatalogAuditFileName('')
       setCatalogAuditError(err instanceof Error ? err.message : 'Falha ao verificar auditoria de catálogo.')
     } finally {
       setCatalogAuditBusy(false)
+    }
+  }
+
+  async function handleAppendCatalogAuditToCustody() {
+    if (!catalogAuditVer || catalogAuditRaw === null) return
+    setCustodyBusy(true)
+    setCustodyError('')
+    try {
+      const text = JSON.stringify(catalogAuditRaw)
+      const rawFileSha256 = await sha256HexRawText(text)
+      const label = catalogAuditFileName || `auditoria-catalogo-${catalogAuditVer.recomputed_audit_sha256.slice(0, 12)}.json`
+      await addArtifactsToCustodyChain(
+        [{ label, raw: catalogAuditRaw, rawFileSha256 }],
+        {
+          appended: (total) =>
+            `Auditoria de catálogo (${catalogAuditVer.detected_schema}) anexada à cadeia de custódia (HIUA): ${total} artefato(s) encadeado(s).`,
+          built: (total) =>
+            `Auditoria de catálogo (${catalogAuditVer.detected_schema}) adicionada à cadeia (${total} artefato(s)).`,
+        },
+      )
+      setCatalogAuditStatus('Auditoria de catálogo anexada à cadeia de custódia HIAG.')
+      jumpToAnalysisSection('cadeia-custodia')
+    } catch (err) {
+      setCustodyError(err instanceof Error ? err.message : 'Falha ao anexar auditoria de catálogo à cadeia.')
+      setCustodyBusy(false)
     }
   }
 
@@ -10979,6 +11010,9 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         <option value="atlas_domain_coverage">Mapa de cobertura Atlas (HIAC)</option>
                         <option value="consent_governance_audit">Governança de consentimento (HICG)</option>
                         <option value="structural_integrity_audit">Integridade estrutural (HISI)</option>
+                        <option value="ontology_integrity_audit">Auditoria da ontologia</option>
+                        <option value="scientific_reference_audit">Auditoria de referências científicas</option>
+                        <option value="protocol_indicator_audit">Auditoria de protocolos e indicadores</option>
                       </select>
                     </label>
                     <label>
@@ -11641,7 +11675,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </button>
               </div>
               <p className="muted">
-                Cruza offline via WebCrypto os digests SHA-256 canônicos, contagens de cobertura ontológica e inclusão em cadeia de custódia entre múltiplos artefatos (HICP, HIAE, HIAB, HIAT, HIAC e HIAG), com paridade byte a byte com a CLI Python e zero exposição de PII.
+                Cruza offline via WebCrypto os digests SHA-256 canônicos, contagens de cobertura ontológica e inclusão em cadeia de custódia entre até 11 tipos de artefatos (HICP, HIAE, HIAB, HIAT, HIAC, HICG, HISI, HIAG e as 3 auditorias determinísticas de catálogos), com paridade byte a byte com a CLI Python e zero exposição de PII.
               </p>
               <p className="muted small" data-testid="reconciliation-abstention">
                 <strong>Abstenção científica explícita:</strong> {PROVENANCE_RECONCILIATION_ABSTENTION_TEXT}
@@ -11831,8 +11865,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   </button>
                   <button
                     type="button"
+                    className="button primary"
+                    data-testid="catalog-audit-append-custody-btn"
+                    onClick={() => void handleAppendCatalogAuditToCustody()}
+                    disabled={custodyBusy || catalogAuditRaw === null}
+                  >
+                    Anexar à cadeia de custódia (HIAG)
+                  </button>
+                  <button
+                    type="button"
                     className="button secondary"
-                    onClick={() => { setCatalogAuditVer(null); setCatalogAuditStatus(null); setCatalogAuditError(null) }}
+                    onClick={() => { setCatalogAuditVer(null); setCatalogAuditRaw(null); setCatalogAuditFileName(''); setCatalogAuditStatus(null); setCatalogAuditError(null) }}
                   >
                     Limpar verificação de catálogo
                   </button>
