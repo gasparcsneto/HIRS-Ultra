@@ -7146,12 +7146,12 @@ test('mapa descritivo de cobertura ontologica Atlas <-> 12 dominios (HIAC)', asy
 })
 
 
-test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE)', async ({ page }) => {
+test('pacote arquivavel imprimivel e manifesto SHA-256 verificavel offline (HIAE)', async ({ page, baseURL }) => {
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
 
   const post = (url: string, data: unknown) =>
-    page.request.post(url, { data, headers: { Origin: 'http://127.0.0.1:3419' } })
+    page.request.post(url, { data, headers: { Origin: baseURL! } })
 
   // 1) Pré-consentimento => 403 Forbidden (garantindo estado limpo com revogação prévia)
   await post('/api/personal/revoke', {})
@@ -9153,5 +9153,67 @@ test('Lote Accelerated 03: paridade canônica HICG + HISI Rust ↔ Python CLI �
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
 
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
+
+
+test('Lote Accelerated 04: verificação offline WebCrypto de auditorias de catálogos (referências e protocolos)', async ({ page, baseURL }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+
+  const profileRes = await page.request.post('/api/personal/profile', {
+    headers: { Origin: baseURL! },
+    data: { alias: 'SENTINELA_LOTE04_ALIAS', accepted: true, consent_version: '1.0.0' },
+  })
+  expect([204, 409]).toContain(profileRes.status())
+
+  await page.goto('/#analise?secao=auditoria-catalogos')
+  const section = page.locator('#auditoria-catalogos')
+  await expect(section).toBeVisible()
+
+  const validAudit = await page.evaluate(async () => {
+    const base = {
+      abstention_statement: 'Auditoria estritamente descritiva de metadados sintéticos. Sem inferência.',
+      private_fields_excluded: ['personal_entries.narrative', 'personal_profile.alias'],
+      schema: 'hirs-ultra.analysis.scientific-reference-audit/v1',
+      structural_errors: [],
+      summary: {
+        ontology_sources_total: 201,
+        shared_normalized_locators_count: 6,
+        structural_errors_count: 0,
+        structural_integrity_valid: true,
+      },
+      version: '1.0.0',
+    }
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(base)))
+    const sha = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('')
+    return { ...base, audit_sha256: sha }
+  })
+
+  const fileInput = section.getByTestId('catalog-audit-file-input')
+  await fileInput.setInputFiles({
+    name: 'auditoria-referencias-sintetica.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(validAudit), 'utf-8'),
+  })
+
+  await expect(section.getByTestId('catalog-audit-status')).toContainText('Auditoria íntegra (WebCrypto OK)')
+  await expect(section.getByTestId('catalog-audit-sha256')).toHaveText(validAudit.audit_sha256)
+  await expect(section.getByTestId('catalog-audit-export-json-btn')).toBeVisible()
+  await expect(section.getByTestId('catalog-audit-export-html-btn')).toBeVisible()
+
+  const tampered = { ...validAudit, summary: { ...validAudit.summary, ontology_sources_total: 999 } }
+  await fileInput.setInputFiles({
+    name: 'auditoria-referencias-adulterada.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(tampered), 'utf-8'),
+  })
+  await expect(section.getByTestId('catalog-audit-status')).toContainText('Auditoria adulterada ou inválida (WebCrypto FALHA)')
+
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    await page.evaluate(() => document.documentElement.clientWidth),
+  )
+
   expect(errors).toEqual([])
 })
