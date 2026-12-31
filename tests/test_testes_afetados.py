@@ -160,5 +160,18 @@ class GitTest(unittest.TestCase):
         self.assertIsNone(plan["base"])
 
 
+    def test_novos_auditores_de_catalogos_lote_04(self):
+        plan = ta.select([
+            "scripts/audit_scientific_references.py",
+            "scripts/audit_protocols_and_indicators.py",
+        ])
+        self.assertEqual(plan["modo"], "parcial")
+        self.assertEqual(plan["suites"], ["python"])
+        self.assertEqual(
+            plan["python"],
+            ["tests.test_protocols_and_indicators", "tests.test_scientific_references"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
