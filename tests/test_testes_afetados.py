@@ -193,5 +193,12 @@ class GitTest(unittest.TestCase):
         self.assertEqual(plan["python"], ["tests.test_auxiliary_catalogs"])
 
 
+    def test_matriz_linhagem_skae_lote_09(self):
+        plan = ta.select(["scripts/build_skae_lineage_matrix.py"])
+        self.assertEqual(plan["modo"], "parcial")
+        self.assertEqual(plan["suites"], ["python"])
+        self.assertEqual(plan["python"], ["tests.test_skae_lineage_matrix"])
+
+
 if __name__ == "__main__":
     unittest.main()
