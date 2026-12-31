@@ -301,3 +301,21 @@ A paralelização dos testes Python não foi adotada: a suíte padrão
 `workers: 1` e um único servidor em `127.0.0.1:3419`; dividir o Playwright em
 partes paralelas exigiria portas distintas ou jobs adicionais, e não foi
 feito neste lote.
+
+## Lote Accelerated 06: particionamento E2E por domínio, paralelização segura na CI e concorrência em `feat/*`
+
+No Lote Accelerated 06, a suíte Playwright foi particionada sem alterar nenhuma asserção existente nem reduzir cobertura:
+
+- `web/e2e/helpers.ts`: fixture compartilhada (`anonymous`, `test`, `openPage`, `visit`) com roteamento de `baseURL` por `testInfo.parallelIndex % 2` quando o modo dual-port local (portas `3419` e `3420`) está ativo, eliminando colisões de banco entre arquivos executados em paralelo por 2 workers.
+- `web/e2e/phase0.spec.ts`: núcleo da Fase 0 e laboratórios.
+- `web/e2e/evidence-audits.spec.ts`: auditorias descritivas de evidência (`HICA` a `HIAB`).
+- `web/e2e/custody-reconciliation.spec.ts`: cadeia de custódia (`HIAG`, `HIAT`, `HIAL`, `HIUA`, `HILC`, `HICL`) e lotes Accelerated 01–03.
+- `web/e2e/catalog-governance.spec.ts`: verificação offline WebCrypto de auditorias de catálogos, custódia e reconciliação (Lotes Accelerated 04–06).
+
+A contagem exata de testes existentes foi preservada em `232` após o particionamento (`Total: 232 tests in 4 files`) e ampliada para `234` com o teste do Lote 06 (`--retries=0`).
+
+Na CI (`.github/workflows/ci.yml`), mantendo intactos os eventos `push` e `pull_request` e todos os nomes de jobs obrigatórios (**Testes sintéticos**, **Varredura de segredos** e **Resultado da verificação**):
+
+1. **Concorrência seletiva:** `concurrency` com `cancel-in-progress` restrito a eventos `push` em branches `refs/heads/feat/*`, evitando acúmulo de execuções obsoletas em publicações fatiadas sem cancelar execuções de `main` ou `pull_request`.
+2. **Paralelização segura por projeto e shard:** o job `rust-python` compila `web/dist`, executa `cargo fmt --check`, `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked`, `cargo build --locked`, `scripts/preflight --permissions` e `unittest discover`, e compartilha `target/debug/hirs-server` + `web/dist` para a execução atual via `actions/cache/save`. Em seguida, 4 shards paralelos de `e2e` (`chromium-desktop 1/2`, `chromium-desktop 2/2`, `webkit-iphone 1/2`, `webkit-iphone 2/2`) restauram o cache de navegadores e executam `HIRS_E2E_SINGLE_SERVER=1 npx playwright test --project=... --shard=... --workers=1 --retries=0`.
+3. **Agregação estrita:** o job obrigatório **Testes sintéticos** (`synthetic`) depende de `[rust-python, e2e]` e só retorna sucesso quando `rust-python` e todos os 4 shards de `e2e` obtêm `success`.

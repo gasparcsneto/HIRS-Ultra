@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Auditoria composta determinística de governança de catálogos do HIRS Ultra.
 
-Executa de forma 100% offline e reproduzível os três auditores determinísticos de
-catálogos científicos (ontologia, referências científicas e protocolos/indicadores),
-encadeia seus digests na cadeia de custódia criptográfica HIAG e reconcilia sua
-proveniência e cobertura cruzada via motor HIRP.
+Executa de forma 100% offline e reproduzível os auditores determinísticos de
+catálogos científicos (ontologia, referências científicas, protocolos/indicadores
+e, opcionalmente via --include-auxiliary, catálogos auxiliares), encadeia seus
+digests na cadeia de custódia criptográfica HIAG e reconcilia sua proveniência
+e cobertura cruzada via motor HIRP.
 
 Princípios preservados:
 - Dados estritamente sintéticos e catálogos versionados locais; zero rede externa.
@@ -28,6 +29,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.audit_auxiliary_catalogs import audit_auxiliary_catalogs
 from scripts.audit_ontology_integrity import (
     _load_json as _load_ontology_json,
     audit_ontology_integrity,
@@ -60,12 +62,15 @@ def _sha256_hex(data: bytes) -> str:
 def run_catalog_governance_audit(
     catalog_dir: Path,
     write_bundle_dir: Path | None = None,
+    include_auxiliary: bool = False,
 ) -> dict[str, Any]:
-    """Executa os 3 auditores de catálogo, gera cadeia HIAG e reconcilia via HIRP."""
+    """Executa os auditores de catálogo, gera cadeia HIAG e reconcilia via HIRP."""
     cat_dir = catalog_dir.resolve()
     ontology_raw = _load_ontology_json(cat_dir / "ontology.json")
     guides_path = cat_dir / "ontology-observation-guides.json"
-    classes_path = cat_dir / "scientific-classes.json"
+    classes_path = cat_dir / "ontology-scientific-classes.json"
+    if not classes_path.exists():
+        classes_path = cat_dir / "scientific-classes.json"
     guides_raw = _load_ontology_json(guides_path) if guides_path.exists() else None
     classes_raw = _load_ontology_json(classes_path) if classes_path.exists() else None
 
@@ -76,10 +81,12 @@ def run_catalog_governance_audit(
     )
     reference_audit = audit_scientific_references(cat_dir)
     protocol_audit = audit_protocols_and_indicators(cat_dir)
+    auxiliary_audit = audit_auxiliary_catalogs(cat_dir) if include_auxiliary else None
 
     ver_ontology = verify_catalog_audit(ontology_audit)
     ver_reference = verify_catalog_audit(reference_audit)
     ver_protocol = verify_catalog_audit(protocol_audit)
+    ver_auxiliary = verify_catalog_audit(auxiliary_audit) if auxiliary_audit is not None else None
 
     def _build_custody_and_reconcile(out_dir: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -90,18 +97,24 @@ def run_catalog_governance_audit(
         ref_path.write_text(json.dumps(reference_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         prot_path.write_text(json.dumps(protocol_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-        ledger = audit_custody_batch([ont_path, ref_path, prot_path])
+        batch_paths = [ont_path, ref_path, prot_path]
+        rec_inputs: list[tuple[str, Any]] = [
+            (ont_path.name, ontology_audit),
+            (ref_path.name, reference_audit),
+            (prot_path.name, protocol_audit),
+        ]
+        if auxiliary_audit is not None:
+            aux_path = out_dir / "auxiliary-catalog-audit.json"
+            aux_path.write_text(json.dumps(auxiliary_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            batch_paths.append(aux_path)
+            rec_inputs.append((aux_path.name, auxiliary_audit))
+
+        ledger = audit_custody_batch(batch_paths)
         ledger_path = out_dir / "catalog-custody-ledger.json"
         ledger_path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        rec_inputs.append((ledger_path.name, ledger))
 
-        reconciliation = reconcile_artifacts(
-            [
-                (ont_path.name, ontology_audit),
-                (ref_path.name, reference_audit),
-                (prot_path.name, protocol_audit),
-                (ledger_path.name, ledger),
-            ]
-        )
+        reconciliation = reconcile_artifacts(rec_inputs)
         rec_path = out_dir / "catalog-provenance-reconciliation.json"
         rec_path.write_text(json.dumps(reconciliation, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return ledger, reconciliation
@@ -138,11 +151,51 @@ def run_catalog_governance_audit(
             "structural_errors_count": ver_protocol["structural_errors_count"],
         },
     ]
+    if auxiliary_audit is not None and ver_auxiliary is not None:
+        audits_meta.append(
+            {
+                "artifact_kind": "auxiliary_catalog_audit",
+                "schema": auxiliary_audit["schema"],
+                "audit_sha256": ver_auxiliary["recomputed_audit_sha256"],
+                "verification_valid": ver_auxiliary["catalog_audit_valid"],
+                "structural_integrity_valid": ver_auxiliary["structural_integrity_valid"],
+                "structural_errors_count": ver_auxiliary["structural_errors_count"],
+            }
+        )
 
     all_audits_valid = all(a["verification_valid"] and a["structural_integrity_valid"] for a in audits_meta)
     custody_valid = bool(ledger["summary"]["all_artifacts_valid"])
     reconciliation_valid = bool(reconciliation["reconciliation_valid"])
     governance_valid = all_audits_valid and custody_valid and reconciliation_valid
+
+    summary_block: dict[str, Any] = {
+        "audits_executed": len(audits_meta),
+        "all_audits_valid": all_audits_valid,
+        "custody_ledger_valid": custody_valid,
+        "custody_ledger_entries": int(ledger["summary"]["total_artifacts"]),
+        "reconciliation_valid": reconciliation_valid,
+        "reconciliation_coverage_checks_total": len(reconciliation["coverage_checks"]),
+        "reconciliation_coverage_checks_consistent": sum(
+            1 for c in reconciliation["coverage_checks"] if c["consistent"]
+        ),
+        "ontology_unique_nodes": int(ontology_audit["summary"]["unique_node_ids"]),
+        "ontology_total_indicators": int(ontology_audit["summary"]["total_indicators"]),
+        "ontology_total_sources": int(ontology_audit["summary"]["total_sources"]),
+        "reference_catalog_entries": int(reference_audit["summary"]["catalog_source_entries_total"]),
+        "reference_shared_normalized_locators": int(
+            reference_audit["summary"]["shared_normalized_locators_count"]
+        ),
+        "protocol_hmaa_activities": int(protocol_audit["summary"]["hmaa_activities_total"]),
+        "protocol_dpe_indicator_fields": int(protocol_audit["summary"]["dpe_indicator_fields_total"]),
+        "governance_valid": governance_valid,
+    }
+    if auxiliary_audit is not None:
+        summary_block["auxiliary_scientific_classes_nodes"] = int(
+            auxiliary_audit["summary"]["scientific_classes_nodes_total"]
+        )
+        summary_block["auxiliary_sire_dossiers"] = int(auxiliary_audit["summary"]["sire_dossiers_total"])
+        summary_block["auxiliary_reading_entries"] = int(auxiliary_audit["summary"]["reading_entries_total"])
+        summary_block["auxiliary_modules_total"] = int(auxiliary_audit["summary"]["modules_total"])
 
     payload: dict[str, Any] = {
         "schema": CATALOG_GOVERNANCE_SUMMARY_SCHEMA,
@@ -152,27 +205,7 @@ def run_catalog_governance_audit(
             "personal_entries.narrative",
             "personal_profile.alias",
         ],
-        "summary": {
-            "audits_executed": len(audits_meta),
-            "all_audits_valid": all_audits_valid,
-            "custody_ledger_valid": custody_valid,
-            "custody_ledger_entries": int(ledger["summary"]["total_artifacts"]),
-            "reconciliation_valid": reconciliation_valid,
-            "reconciliation_coverage_checks_total": len(reconciliation["coverage_checks"]),
-            "reconciliation_coverage_checks_consistent": sum(
-                1 for c in reconciliation["coverage_checks"] if c["consistent"]
-            ),
-            "ontology_unique_nodes": int(ontology_audit["summary"]["unique_node_ids"]),
-            "ontology_total_indicators": int(ontology_audit["summary"]["total_indicators"]),
-            "ontology_total_sources": int(ontology_audit["summary"]["total_sources"]),
-            "reference_catalog_entries": int(reference_audit["summary"]["catalog_source_entries_total"]),
-            "reference_shared_normalized_locators": int(
-                reference_audit["summary"]["shared_normalized_locators_count"]
-            ),
-            "protocol_hmaa_activities": int(protocol_audit["summary"]["hmaa_activities_total"]),
-            "protocol_dpe_indicator_fields": int(protocol_audit["summary"]["dpe_indicator_fields_total"]),
-            "governance_valid": governance_valid,
-        },
+        "summary": summary_block,
         "audits": audits_meta,
         "custody_ledger_sha256": ledger["ledger_sha256"],
         "reconciliation_sha256": reconciliation["reconciliation_sha256"],
@@ -188,22 +221,28 @@ def run_catalog_governance_audit(
     return payload
 
 
+def verify_catalog_governance_summary(raw: Any) -> dict[str, Any]:
+    """Verifica offline o resumo composto catalog-governance-summary/v1 com paridade WebCrypto."""
+    if not isinstance(raw, dict) or raw.get("schema") != CATALOG_GOVERNANCE_SUMMARY_SCHEMA:
+        raise ValueError(
+            f"Esperado esquema '{CATALOG_GOVERNANCE_SUMMARY_SCHEMA}' para verificação do resumo de governança."
+        )
+    return verify_catalog_audit(raw)
+
+
 def render_html_report(report: dict[str, Any]) -> str:
     esc = html.escape
     s = report["summary"]
     status = "ÍNTEGRO" if s["governance_valid"] else "COM DIVERGÊNCIAS"
-    audit_rows = "".join(
+    audit_rows = "\n".join(
         f"<tr><td><code>{esc(a['artifact_kind'])}</code></td>"
         f"<td><code>{esc(a['schema'])}</code></td>"
-        f"<td>{'OK' if a['verification_valid'] and a['structural_integrity_valid'] else 'FALHA'}</td>"
-        f"<td>{a['structural_errors_count']}</td>"
-        f"<td><code>{esc(a['audit_sha256'][:16])}…</code></td></tr>"
+        f"<td><code>{esc(a['audit_sha256'][:16])}…</code></td>"
+        f"<td>{'Íntegro' if a['verification_valid'] and a['structural_integrity_valid'] else 'Divergente'}</td></tr>"
         for a in report["audits"]
     )
-    check_rows = "".join(
-        f"<tr><td><code>{esc(c['check_id'])}</code></td>"
-        f"<td>{esc(c['status'])}</td>"
-        f"<td>{esc(c['detail'])}</td></tr>"
+    check_rows = "\n".join(
+        f"<tr><td><code>{esc(c['check_id'])}</code></td><td>{esc(c['status'])}</td><td>{esc(c['detail'])}</td></tr>"
         for c in report["cross_checks"]
     )
     return f"""<!DOCTYPE html>
@@ -213,35 +252,28 @@ def render_html_report(report: dict[str, Any]) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governança Determinística de Catálogos — HIRS Ultra</title>
 <style>
-body {{ font-family: system-ui, -apple-system, sans-serif; margin: 1.5rem; color: #111827; background: #ffffff; }}
-h1, h2 {{ color: #0f172a; }}
-.meta, .notice {{ background: #f8fafc; border: 1px solid #cbd5e1; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }}
-table {{ border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: 0.92rem; }}
-th, td {{ border: 1px solid #cbd5e1; padding: 0.5rem; text-align: left; word-break: break-word; }}
-th {{ background: #f1f5f9; }}
-code {{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; }}
+body {{ font-family: system-ui, -apple-system, sans-serif; margin: 1.5rem; color: #1b2430; background: #fff; line-height: 1.5; }}
+.box {{ border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; margin: 1rem 0; background: #f8fafc; }}
+.ok {{ color: #166534; font-weight: 600; }} .fail {{ color: #991b1b; font-weight: 600; }}
+table {{ border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.92rem; }}
+th, td {{ border: 1px solid #d9e2ec; padding: 0.45rem 0.6rem; text-align: left; word-break: break-word; }}
+th {{ background: #f0f4f8; }} code {{ font-family: ui-monospace, monospace; font-size: 0.88em; word-break: break-all; }}
 </style>
 </head>
 <body>
-<h1>Governança Determinística de Catálogos Científicos — HIRS Ultra</h1>
-<div class="notice"><strong>Abstenção científica explícita:</strong> {esc(report['abstention_statement'])}</div>
-<div class="meta">
-  <p><strong>Estado composto:</strong> {esc(status)}</p>
-  <p><strong>Esquema:</strong> <code>{esc(report['schema'])}</code></p>
-  <p><strong>summary_sha256:</strong> <code>{esc(report['summary_sha256'])}</code></p>
-  <p><strong>custody_ledger_sha256 (HIAG):</strong> <code>{esc(report['custody_ledger_sha256'])}</code></p>
-  <p><strong>reconciliation_sha256 (HIRP):</strong> <code>{esc(report['reconciliation_sha256'])}</code></p>
+<h1>Governança Determinística Composta de Catálogos (HIRS Ultra)</h1>
+<div class="box">
+<p><strong>Esquema:</strong> <code>{esc(report['schema'])}</code></p>
+<p><strong>Estado:</strong> <span class="{'ok' if s['governance_valid'] else 'fail'}">{status}</span></p>
+<p><strong>SHA-256 do resumo:</strong> <code>{esc(report['summary_sha256'])}</code></p>
+<p><strong>SHA-256 da cadeia HIAG:</strong> <code>{esc(report['custody_ledger_sha256'])}</code></p>
+<p><strong>SHA-256 da reconciliação HIRP:</strong> <code>{esc(report['reconciliation_sha256'])}</code></p>
+<p><strong>Abstenção:</strong> {esc(report['abstention_statement'])}</p>
 </div>
-<h2>Auditorias executadas ({s['audits_executed']})</h2>
-<table>
-<thead><tr><th>Tipo</th><th>Esquema</th><th>Estado</th><th>Erros estruturais</th><th>audit_sha256</th></tr></thead>
-<tbody>{audit_rows}</tbody>
-</table>
+<h2>Auditorias executadas</h2>
+<table><thead><tr><th>Tipo</th><th>Esquema</th><th>SHA-256</th><th>Estado</th></tr></thead><tbody>{audit_rows}</tbody></table>
 <h2>Checagens cruzadas HIRP</h2>
-<table>
-<thead><tr><th>Checagem</th><th>Estado</th><th>Detalhe descritivo</th></tr></thead>
-<tbody>{check_rows}</tbody>
-</table>
+<table><thead><tr><th>Checagem</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>{check_rows}</tbody></table>
 </body>
 </html>
 """
@@ -258,6 +290,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Diretório de catálogos versionados (padrão: catalog/).",
     )
     parser.add_argument(
+        "--include-auxiliary",
+        action="store_true",
+        help="Inclui também a auditoria dos catálogos auxiliares (scientific-classes, sire, reading, modules).",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite o resumo composto em JSON canônico no stdout.",
@@ -272,11 +309,15 @@ def main(argv: list[str] | None = None) -> int:
         "--write-bundle-dir",
         type=Path,
         default=None,
-        help="Diretório opcional para materializar os 3 JSONs de auditoria, cadeia HIAG, reconciliação HIRP e resumo.",
+        help="Diretório opcional para materializar os JSONs de auditoria, cadeia HIAG, reconciliação HIRP e resumo.",
     )
     args = parser.parse_args(argv)
 
-    report = run_catalog_governance_audit(args.catalog_dir, write_bundle_dir=args.write_bundle_dir)
+    report = run_catalog_governance_audit(
+        args.catalog_dir,
+        write_bundle_dir=args.write_bundle_dir,
+        include_auxiliary=args.include_auxiliary,
+    )
     if args.html_report is not None:
         args.html_report.parent.mkdir(parents=True, exist_ok=True)
         args.html_report.write_text(render_html_report(report), encoding="utf-8")
