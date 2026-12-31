@@ -838,7 +838,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [attestationStatus, setAttestationStatus] = useState('')
   const [sectionGroupFilter, setSectionGroupFilter] = useState<'todas' | 'cobertura' | 'dominios' | 'integridade'>('todas')
   const [sectionSearch, setSectionSearch] = useState('')
-  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage'>('todos')
+  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit'>('todos')
   const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
   const [reconciliationSourceLabel, setReconciliationSourceLabel] = useState('')
   const [reconciliationBusy, setReconciliationBusy] = useState(false)
@@ -4043,14 +4043,66 @@ const HIAT_CLI_COMMAND = [
     }
   }
 
+  const handleAddLiveConsentGovernanceToCustody = async () => {
+    setCustodyBusy(true)
+    setCustodyError('')
+    try {
+      const liveHicg = await fetchConsentGovernanceAudit()
+      const text = JSON.stringify(liveHicg)
+      const rawFileSha256 = await sha256HexRawText(text)
+      const stamp = liveHicg.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+      const added: LocalCustodyArtifactInput[] = [
+        {
+          label: `governanca-hicg-${stamp}.json`,
+          raw: liveHicg,
+          rawFileSha256,
+        },
+      ]
+      await addArtifactsToCustodyChain(added, {
+        appended: (total) => `Auditoria HICG anexada à cadeia de custódia (HIUA): ${total} artefato(s) encadeado(s).`,
+        built: (total) => `Auditoria HICG adicionada à cadeia (${total} artefato(s)).`,
+      })
+    } catch (err) {
+      setCustodyError(err instanceof Error ? err.message : 'Falha ao obter a auditoria HICG atual para a cadeia de custódia.')
+      setCustodyBusy(false)
+    }
+  }
+
+  const handleAddLiveStructuralIntegrityToCustody = async () => {
+    setCustodyBusy(true)
+    setCustodyError('')
+    try {
+      const liveHisi = await fetchStructuralIntegrityAudit()
+      const text = JSON.stringify(liveHisi)
+      const rawFileSha256 = await sha256HexRawText(text)
+      const stamp = liveHisi.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+      const added: LocalCustodyArtifactInput[] = [
+        {
+          label: `integridade-hisi-${stamp}.json`,
+          raw: liveHisi,
+          rawFileSha256,
+        },
+      ]
+      await addArtifactsToCustodyChain(added, {
+        appended: (total) => `Auditoria HISI anexada à cadeia de custódia (HIUA): ${total} artefato(s) encadeado(s).`,
+        built: (total) => `Auditoria HISI adicionada à cadeia (${total} artefato(s)).`,
+      })
+    } catch (err) {
+      setCustodyError(err instanceof Error ? err.message : 'Falha ao obter a auditoria HISI atual para a cadeia de custódia.')
+      setCustodyBusy(false)
+    }
+  }
+
   const handleReconcileLiveKit = async () => {
     setReconciliationBusy(true)
     setReconciliationError('')
     setReconciliationStatus('')
     try {
-      const [liveBundle, liveHiac] = await Promise.all([
+      const [liveBundle, liveHiac, liveHicg, liveHisi] = await Promise.all([
         fetchReproducibilityBundle(),
         fetchAtlasDomainCoverage(),
+        fetchConsentGovernanceAudit(),
+        fetchStructuralIntegrityAudit(),
       ])
       const liveDossier = liveBundle.consolidated_dossier
       const liveManifest = liveBundle.manifest
@@ -4062,6 +4114,8 @@ const HIAT_CLI_COMMAND = [
         { label: 'pacote-hiab-vivo.json', raw: liveBundle, rawFileSha256: await sha256HexRawText(JSON.stringify(liveBundle)) },
         { label: 'atestado-hiat-vivo.json', raw: liveAttestation, rawFileSha256: await sha256HexRawText(JSON.stringify(liveAttestation)) },
         { label: 'cobertura-hiac-vivo.json', raw: liveHiac, rawFileSha256: await sha256HexRawText(JSON.stringify(liveHiac)) },
+        { label: 'governanca-hicg-viva.json', raw: liveHicg, rawFileSha256: await sha256HexRawText(JSON.stringify(liveHicg)) },
+        { label: 'integridade-hisi-viva.json', raw: liveHisi, rawFileSha256: await sha256HexRawText(JSON.stringify(liveHisi)) },
       ]
       const kitLedger = await buildCustodyLedgerOffline(baseItems)
       const reconcileInputs: LocalReconciliationArtifactInput[] = [
@@ -4070,7 +4124,7 @@ const HIAT_CLI_COMMAND = [
       ]
       const report = await reconcileArtifactsOffline(reconcileInputs)
       setReconciliationReport(report)
-      setReconciliationSourceLabel('Kit vivo completo (HICP + HIAE + HIAB + HIAT + HIAC + HIAG)')
+      setReconciliationSourceLabel('Kit vivo completo (HICP + HIAE + HIAB + HIAT + HIAC + HICG + HISI + HIAG)')
       setReconciliationStatus(
         report.reconciliation_valid
           ? `Reconciliação concluída via WebCrypto: ${report.summary.valid_artifacts}/${report.summary.total_artifacts} artefatos válidos e ${report.summary.reconciled_anchors} âncoras SHA-256 conciliadas.`
@@ -10766,6 +10820,24 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <button
                     type="button"
                     className="button secondary"
+                    data-testid="custody-add-live-hicg-btn"
+                    disabled={custodyBusy}
+                    onClick={() => void handleAddLiveConsentGovernanceToCustody()}
+                  >
+                    Adicionar governança HICG atual à cadeia
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="custody-add-live-hisi-btn"
+                    disabled={custodyBusy}
+                    onClick={() => void handleAddLiveStructuralIntegrityToCustody()}
+                  >
+                    Adicionar integridade HISI atual à cadeia
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
                     onClick={() => clearCustodyChain()}
                   >
                     Limpar cadeia de custódia
@@ -10843,6 +10915,8 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         <option value="reproducibility_bundle">Pacote de reprodutibilidade (HIAB)</option>
                         <option value="compliance_attestation">Atestado de conformidade (HIAT)</option>
                         <option value="atlas_domain_coverage">Mapa de cobertura Atlas (HIAC)</option>
+                        <option value="consent_governance_audit">Governança de consentimento (HICG)</option>
+                        <option value="structural_integrity_audit">Integridade estrutural (HISI)</option>
                       </select>
                     </label>
                     <label>

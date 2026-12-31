@@ -5619,6 +5619,8 @@ test('HIDS: auditoria de fontes digitais, proveniência de extratores e revogaç
   const origin = new URL(page.url()).origin
   const post = (url: string, data: unknown) =>
     page.request.post(url, { data, headers: { Origin: origin } })
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
 
   // Revoga consentimento antes de checar 403
   await post('/api/personal/revoke', {})
@@ -8932,7 +8934,7 @@ test('Lote Accelerated 02: HIAC na cadeia de custódia e reconciliação determi
   // 2) Reconciliação determinística 1-clique do kit vivo completo (HICP + HIAE + HIAB + HIAT + HIAC + HIAG)
   await recSection.getByTestId('reconciliation-run-live-btn').click()
   await expect(recSection.getByTestId('reconciliation-valid-state')).toContainText('CONCILIADO')
-  await expect(recSection.getByTestId('reconciliation-artifact-count')).toHaveText('6 / 6')
+  await expect(recSection.getByTestId('reconciliation-artifact-count')).toHaveText('8 / 8')
   await expect(recSection.getByTestId('reconciliation-anchors-count')).toContainText('6 conciliadas / 0 divergentes')
   const browserReconciliationSha = (await recSection.getByTestId('reconciliation-sha256').innerText()).trim()
   expect(browserReconciliationSha).toMatch(/^[0-9a-f]{64}$/)
@@ -9016,6 +9018,132 @@ test('Lote Accelerated 02: HIAC na cadeia de custódia e reconciliação determi
   // 5) Layout seguro a 320px e zero style= inline em #reconciliacao-proveniencia
   const inlineStyles = await recSection.locator('[style]').count()
   expect(inlineStyles).toBe(0)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
+
+test('Lote Accelerated 03: paridade canônica HICG + HISI Rust ↔ Python CLI ↔ WebCrypto, custódia e reconciliação de 8 artefatos', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const origin = new URL(page.url()).origin
+  const post = (url: string, data: unknown) =>
+    page.request.post(url, { data, headers: { Origin: origin } })
+
+  const aliasSentinel = 'AliasPrivadoBatch03NaoExpor'
+  const narrativeSentinel = 'NarrativaPrivadaBatch03NaoExpor'
+  const entryId = '99999999-9999-4999-8999-999999999903'
+
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.evaluate(() => { location.hash = '#analise?secao=cadeia-custodia' })
+
+  // 1) Anexar HICG e HISI vivos em 1 clique à cadeia de custódia e filtrar por ambos os tipos
+  const custodySection = page.locator('#cadeia-custodia')
+  await expect(custodySection).toBeVisible()
+  await custodySection.getByTestId('custody-add-live-hicg-btn').click()
+  await expect(custodySection.getByTestId('custody-ledger-total')).toHaveText('1')
+  await custodySection.getByTestId('custody-add-live-hisi-btn').click()
+  await expect(custodySection.getByTestId('custody-ledger-total')).toHaveText('2')
+
+  await custodySection.getByTestId('custody-filter-kind').selectOption('consent_governance_audit')
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(1)
+  await custodySection.getByTestId('custody-filter-kind').selectOption('structural_integrity_audit')
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(1)
+  await custodySection.getByTestId('custody-filter-clear').click()
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(2)
+
+  // 2) Paridade canônica byte a byte Rust ↔ Python CLI ↔ WebCrypto para HICG, HISI e kit completo de 8 artefatos
+  const liveBundle = await (await page.request.get('/api/personal/evidence/reproducibility-bundle')).json()
+  const liveHiac = await (await page.request.get('/api/personal/evidence/atlas-domain-coverage')).json()
+  const liveHicg = await (await page.request.get('/api/personal/evidence/consent-governance-audit')).json()
+  const liveHisi = await (await page.request.get('/api/personal/evidence/structural-integrity-audit')).json()
+
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs')
+  const osMod = await import('node:os')
+  const pathMod = await import('node:path')
+  const { execFileSync } = await import('node:child_process')
+  const tmpDir = mkdtempSync(pathMod.join(osMod.tmpdir(), 'hirs-batch03-parity-'))
+  try {
+    const dp = pathMod.join(tmpDir, 'dossie-hicp-vivo.json')
+    const mp = pathMod.join(tmpDir, 'manifesto-hiae-vivo.json')
+    const bp = pathMod.join(tmpDir, 'pacote-hiab-vivo.json')
+    const ap = pathMod.join(tmpDir, 'atestado-hiat-vivo.json')
+    const hp = pathMod.join(tmpDir, 'cobertura-hiac-vivo.json')
+    const gp = pathMod.join(tmpDir, 'governanca-hicg-viva.json')
+    const sp = pathMod.join(tmpDir, 'integridade-hisi-viva.json')
+    const lp = pathMod.join(tmpDir, 'cadeia-hiag-viva.json')
+    writeFileSync(dp, JSON.stringify(liveBundle.consolidated_dossier), 'utf-8')
+    writeFileSync(mp, JSON.stringify(liveBundle.manifest), 'utf-8')
+    writeFileSync(bp, JSON.stringify(liveBundle), 'utf-8')
+    writeFileSync(ap, JSON.stringify(liveBundle.compliance_attestation), 'utf-8')
+    writeFileSync(hp, JSON.stringify(liveHiac), 'utf-8')
+    writeFileSync(gp, JSON.stringify(liveHicg), 'utf-8')
+    writeFileSync(sp, JSON.stringify(liveHisi), 'utf-8')
+
+    const pyScript = pathMod.resolve(process.cwd(), '../scripts/verify_consolidated_dossier.py')
+    const hicgCli = JSON.parse(execFileSync('python3', [pyScript, '--verify-consent-governance', gp, '--json'], { encoding: 'utf-8' }))
+    expect(hicgCli.governance_valid).toBe(true)
+    expect(hicgCli.recomputed_governance_sha256).toBe(liveHicg.governance_sha256)
+
+    const hisiCli = JSON.parse(execFileSync('python3', [pyScript, '--verify-structural-integrity', sp, '--json'], { encoding: 'utf-8' }))
+    expect(hisiCli.structural_integrity_valid).toBe(true)
+    expect(hisiCli.recomputed_structural_integrity_sha256).toBe(liveHisi.structural_integrity_sha256)
+
+    const ledgerCli = execFileSync('python3', [pyScript, '--batch-audit', dp, mp, bp, ap, hp, gp, sp, '--json'], { encoding: 'utf-8' })
+    writeFileSync(lp, ledgerCli, 'utf-8')
+
+    const pyRec = JSON.parse(
+      execFileSync('python3', [pyScript, '--reconcile-artifacts', dp, mp, bp, ap, hp, gp, sp, lp, '--json'], { encoding: 'utf-8' }),
+    )
+    expect(pyRec.reconciliation_valid).toBe(true)
+    expect(pyRec.summary.total_artifacts).toBe(8)
+    expect(pyRec.summary.reconciled_anchors).toBe(6)
+    const pyCheckIds = pyRec.coverage_checks.map((c: { check_id: string }) => c.check_id)
+    expect(pyCheckIds).toContain('hicg_vs_hicp_counts')
+    expect(pyCheckIds).toContain('hicg_vs_hiat_consent_invariant')
+    expect(pyCheckIds).toContain('hisi_vs_hicp_counts')
+    expect(pyCheckIds).toContain('hisi_vs_hiat_structural_invariant')
+
+    const recSection = page.locator('#reconciliacao-proveniencia')
+    await page.evaluate(() => { location.hash = '#analise?secao=reconciliacao-proveniencia' })
+    await expect(recSection).toBeVisible()
+    await recSection.getByTestId('reconciliation-files-input').setInputFiles([dp, mp, bp, ap, hp, gp, sp, lp])
+    await expect(recSection.getByTestId('reconciliation-status')).toContainText('Reconciliação local concluída')
+    await expect(recSection.getByTestId('reconciliation-valid-state')).toContainText('CONCILIADO')
+    await expect(recSection.getByTestId('reconciliation-artifact-count')).toHaveText('8 / 8')
+    const browserFileSha = (await recSection.getByTestId('reconciliation-sha256').innerText()).trim()
+    expect(browserFileSha).toBe(pyRec.reconciliation_sha256)
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true })
+  }
+
+  // 3) Zero style= inline em #cadeia-custodia e layout seguro a 320px
+  expect(await custodySection.locator('[style]').count()).toBe(0)
   await page.setViewportSize({ width: 320, height: 640 })
   await page.waitForTimeout(150)
   const overflow = await page.evaluate(() => ({

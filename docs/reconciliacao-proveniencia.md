@@ -45,3 +45,24 @@ python3 scripts/verify_consolidated_dossier.py --verify-atlas-coverage hiac.json
 # Reconciliar 2+ artefatos (incluindo HIAB ZIP e livro-razão HIAG)
 python3 scripts/verify_consolidated_dossier.py --reconcile-artifacts dossie.json manifesto.json pacote.zip atestado.json hiac.json cadeia.json --json --html-report reconciliacao.html
 ```
+
+## Extensão do Lote Accelerated 03 — Verificação Canônica HICG e HISI + Reconciliação Integral de 8 Artefatos
+
+A partir do Lote Accelerated 03, todas as três auditorias-fonte que compõem os `component_digests` do manifesto arquivável (HIAE) e do pacote de reprodutibilidade (HIAB) contam com verificação canônica offline independente, integração na cadeia de custódia (HIAG/HIUA) e reconciliação cruzada HIRP com **paridade byte a byte entre servidor Rust, CLI Python e navegador WebCrypto**:
+
+- **HICG** (`hirs-ultra.evidence.consent-governance-audit/v1` → `hirs-ultra.analysis.consent-governance-verification/v1`): reproduz `serde_json::to_vec(&ConsentGovernanceHashPayload)`, confere contagens de eventos, escopos e versões, exclusão estrutural de PII e abstenção científica (`--verify-consent-governance`, `artifact_kind = "consent_governance_audit"`).
+- **HISI** (`hirs-ultra.evidence.structural-integrity-audit/v1` → `hirs-ultra.analysis.structural-integrity-verification/v1`): reproduz `serde_json::to_vec(&StructuralIntegrityHashPayload)`, confere contagens de tabelas, checagens e achados técnicos, exclusão estrutural de PII e abstenção científica (`--verify-structural-integrity`, `artifact_kind = "structural_integrity_audit"`).
+- **4 novas checagens cruzadas retrocompatíveis** (emitidas somente quando HICG ou HISI estão presentes no conjunto reconciliado, preservando integralmente o `reconciliation_sha256` de conjuntos anteriores):
+  - `hicg_vs_hicp_counts`: alinha `(total_events, revoked_events)` entre HICG e o domínio `HICG` no HICP.
+  - `hicg_vs_hiat_consent_invariant`: alinha `(total_events, active_scopes_count, distinct_versions)` entre HICG e `observed_counts` do invariante `consent_governance_active` no HIAT.
+  - `hisi_vs_hicp_counts`: alinha `(total_checks, tables_covered_count)` entre HISI e o domínio `HISI` no HICP.
+  - `hisi_vs_hiat_structural_invariant`: alinha `(tables_covered_count, total_checks, checks_ok, total_findings_count)` entre HISI e `observed_counts` do invariante `structural_referential_integrity` no HIAT.
+
+```bash
+# Verificar HICG e HISI isoladamente com relatório HTML autocontido
+python3 scripts/verify_consolidated_dossier.py --verify-consent-governance hicg.json --json --html-report hicg.html
+python3 scripts/verify_consolidated_dossier.py --verify-structural-integrity hisi.json --json --html-report hisi.html
+
+# Reconciliar o kit integral de 8 artefatos (HICP + HIAE + HIAB + HIAT + HIAC + HICG + HISI + HIAG)
+python3 scripts/verify_consolidated_dossier.py --reconcile-artifacts dossie.json manifesto.json pacote.json atestado.json hiac.json hicg.json hisi.json cadeia.json --json --html-report reconciliacao.html
+```

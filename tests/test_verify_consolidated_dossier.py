@@ -2637,3 +2637,353 @@ class TestHICLCustodyLedgerComparison(unittest.TestCase):
             self.assertEqual(proc.returncode, 2)
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(verifier.main(["--compare-ledgers", str(a_path), str(a_path), "--verify-ledger", str(a_path)]), 2)
+
+
+class TestHICGHISICanonicalVerificationAndFullHIRP(unittest.TestCase):
+    """Testes do Lote Accelerated 03: verificação canônica HICG e HISI, custódia e reconciliação HIRP completa."""
+
+    @staticmethod
+    def _build_valid_hicg() -> dict:
+        hicg = {
+            "version": "1.0.0",
+            "schema": verifier.CONSENT_GOVERNANCE_SCHEMA,
+            "ontology_release": "0.200.0",
+            "generated_at": "2026-12-31T10:00:00Z",
+            "consent_events_table_rows": 2,
+            "total_events": 2,
+            "distinct_scopes": 2,
+            "distinct_versions": 1,
+            "granted_events": 2,
+            "revoked_events": 0,
+            "active_scopes_count": 2,
+            "revoked_scopes_count": 0,
+            "earliest_event_at": "2026-12-30T10:00:00Z",
+            "latest_event_at": "2026-12-30T10:05:00Z",
+            "by_scope": [
+                {
+                    "scope": "pesquisa",
+                    "current_status": "ativo",
+                    "total_events": 1,
+                    "granted_count": 1,
+                    "revoked_count": 0,
+                    "latest_version": "1.0",
+                    "versions_seen": ["1.0"],
+                    "first_event_at": "2026-12-30T10:00:00Z",
+                    "last_event_at": "2026-12-30T10:00:00Z",
+                },
+                {
+                    "scope": "digital",
+                    "current_status": "ativo",
+                    "total_events": 1,
+                    "granted_count": 1,
+                    "revoked_count": 0,
+                    "latest_version": "1.0",
+                    "versions_seen": ["1.0"],
+                    "first_event_at": "2026-12-30T10:05:00Z",
+                    "last_event_at": "2026-12-30T10:05:00Z",
+                },
+            ],
+            "by_version": [
+                {
+                    "version": "1.0",
+                    "total_events": 2,
+                    "granted_count": 2,
+                    "revoked_count": 0,
+                    "scopes": ["digital", "pesquisa"],
+                }
+            ],
+            "events": [
+                {
+                    "event_id": "evt-1",
+                    "source_table": "consent_events",
+                    "scope": "pesquisa",
+                    "action": "granted",
+                    "version": "1.0",
+                    "recorded_at": "2026-12-30T10:00:00Z",
+                    "linked_runs_count": 1,
+                },
+                {
+                    "event_id": "evt-2",
+                    "source_table": "consent_events",
+                    "scope": "digital",
+                    "action": "granted",
+                    "version": "1.0",
+                    "recorded_at": "2026-12-30T10:05:00Z",
+                    "linked_runs_count": 0,
+                },
+            ],
+            "governance_sha256": "",
+            "abstention": "Abstenção explícita de inferência conjunta: registro descritivo de eventos de consentimento.",
+        }
+        hicg["governance_sha256"] = verifier.compute_consent_governance_sha256(hicg)
+        return hicg
+
+    @staticmethod
+    def _build_valid_hisi() -> dict:
+        tables = [
+            "consent_events",
+            "digital_observations",
+            "digital_sources",
+            "evidence_links",
+            "hmaa_sessions",
+            "investigation_plans",
+            "personal_entries",
+            "personal_profile",
+            "professional_results",
+            "runs",
+            "self_assessment_responses",
+            "sessions",
+        ]
+        hisi = {
+            "version": "1.0.0",
+            "schema": verifier.STRUCTURAL_INTEGRITY_SCHEMA,
+            "ontology_release": "0.200.0",
+            "generated_at": "2026-12-31T10:00:00Z",
+            "tables_covered_count": 12,
+            "tables_covered": tables,
+            "total_checks": 2,
+            "checks_ok": 2,
+            "checks_with_findings": 0,
+            "checks_not_applicable": 0,
+            "total_findings_count": 0,
+            "personal_entries_narrative_read": False,
+            "personal_profile_alias_read": False,
+            "checks": [
+                {
+                    "check_key": "orphan_evidence_links",
+                    "category": "referential",
+                    "label": "Vínculos órfãos",
+                    "tables_inspected": ["evidence_links", "runs"],
+                    "status": "ok",
+                    "inspected_count": 3,
+                    "finding_count": 0,
+                    "detail": "Nenhum vínculo órfão detectado.",
+                },
+                {
+                    "check_key": "temporal_order",
+                    "category": "temporal",
+                    "label": "Ordem temporal",
+                    "tables_inspected": ["consent_events"],
+                    "status": "ok",
+                    "inspected_count": 2,
+                    "finding_count": 0,
+                    "detail": "Timestamps coerentes.",
+                },
+            ],
+            "version_diversity": [
+                {
+                    "table_name": "consent_events",
+                    "column_name": "version",
+                    "row_count": 2,
+                    "distinct_versions_count": 1,
+                    "versions": ["1.0"],
+                }
+            ],
+            "structural_integrity_sha256": "",
+            "abstention": "Abstenção explícita de inferência conjunta: auditoria exclusivamente estrutural.",
+        }
+        hisi["structural_integrity_sha256"] = verifier.compute_structural_integrity_sha256(hisi)
+        return hisi
+
+    def test_hicg_valid_tampered_pii_and_cli_html_report(self) -> None:
+        hicg = self._build_valid_hicg()
+        res = verifier.verify_consent_governance_audit(hicg)
+        self.assertTrue(res["governance_valid"])
+        self.assertEqual(res["schema"], verifier.CONSENT_GOVERNANCE_VERIFICATION_SCHEMA)
+        self.assertEqual(res["declared_governance_sha256"], res["recomputed_governance_sha256"])
+
+        tampered = copy.deepcopy(hicg)
+        tampered["granted_events"] = 1
+        res_bad = verifier.verify_consent_governance_audit(tampered)
+        self.assertFalse(res_bad["governance_valid"])
+        self.assertFalse(res_bad["governance_sha256_valid"])
+
+        pii = copy.deepcopy(hicg)
+        pii["alias"] = "proibido"
+        res_pii = verifier.verify_consent_governance_audit(pii)
+        self.assertFalse(res_pii["governance_valid"])
+        self.assertFalse(res_pii["privacy_hygiene_valid"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "hicg.json"
+            h = Path(tmp) / "hicg.html"
+            p.write_text(json.dumps(hicg), encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = verifier.main(["--verify-consent-governance", str(p), "--json", "--html-report", str(h)])
+            self.assertEqual(rc, 0)
+            out = json.loads(buf.getvalue())
+            self.assertTrue(out["governance_valid"])
+            html_txt = h.read_text(encoding="utf-8")
+            self.assertIn(hicg["governance_sha256"], html_txt)
+            self.assertNotIn("<script", html_txt.lower())
+
+    def test_hisi_valid_tampered_pii_and_cli_html_report(self) -> None:
+        hisi = self._build_valid_hisi()
+        res = verifier.verify_structural_integrity_audit(hisi)
+        self.assertTrue(res["structural_integrity_valid"])
+        self.assertEqual(res["schema"], verifier.STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA)
+
+        tampered = copy.deepcopy(hisi)
+        tampered["checks_ok"] = 1
+        res_bad = verifier.verify_structural_integrity_audit(tampered)
+        self.assertFalse(res_bad["structural_integrity_valid"])
+        self.assertFalse(res_bad["structural_integrity_sha256_valid"])
+        self.assertFalse(res_bad["counts_consistent"])
+
+        pii = copy.deepcopy(hisi)
+        pii["personal_entries_narrative_read"] = True
+        pii["structural_integrity_sha256"] = verifier.compute_structural_integrity_sha256(pii)
+        res_pii = verifier.verify_structural_integrity_audit(pii)
+        self.assertFalse(res_pii["structural_integrity_valid"])
+        self.assertFalse(res_pii["privacy_hygiene_valid"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "hisi.json"
+            h = Path(tmp) / "hisi.html"
+            p.write_text(json.dumps(hisi), encoding="utf-8")
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = verifier.main(["--verify-structural-integrity", str(p), "--json", "--html-report", str(h)])
+            self.assertEqual(rc, 0)
+            out = json.loads(buf.getvalue())
+            self.assertTrue(out["structural_integrity_valid"])
+            html_txt = h.read_text(encoding="utf-8")
+            self.assertIn(hisi["structural_integrity_sha256"], html_txt)
+            self.assertNotIn("<script", html_txt.lower())
+
+    def test_hicg_and_hisi_custody_chain_batch_audit_and_append(self) -> None:
+        hicg = self._build_valid_hicg()
+        hisi = self._build_valid_hisi()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            p_hicg = tmp_dir / "hicg.json"
+            p_hisi = tmp_dir / "hisi.json"
+            p_hicg.write_text(json.dumps(hicg), encoding="utf-8")
+            p_hisi.write_text(json.dumps(hisi), encoding="utf-8")
+
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = verifier.main(["--batch-audit", str(p_hicg), "--json"])
+            self.assertEqual(rc, 0)
+            ledger1 = json.loads(buf.getvalue())
+            self.assertEqual(ledger1["entries"][0]["artifact_kind"], "consent_governance_audit")
+            self.assertEqual(ledger1["entries"][0]["canonical_sha256"], hicg["governance_sha256"])
+
+            ledger_path = tmp_dir / "ledger.json"
+            ledger_path.write_text(json.dumps(ledger1), encoding="utf-8")
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                rc2 = verifier.main(["--append-ledger", str(ledger_path), str(p_hisi), "--json"])
+            self.assertEqual(rc2, 0)
+            ledger2 = json.loads(buf2.getvalue())
+            self.assertEqual(len(ledger2["entries"]), 2)
+            self.assertEqual(ledger2["entries"][1]["artifact_kind"], "structural_integrity_audit")
+            self.assertEqual(ledger2["entries"][1]["canonical_sha256"], hisi["structural_integrity_sha256"])
+            self.assertTrue(verifier.verify_custody_ledger(ledger2)["ledger_valid"])
+
+    def test_hirp_reconciliation_with_hicg_and_hisi_order_independent_and_detects_divergence(self) -> None:
+        hicg = self._build_valid_hicg()
+        hisi = self._build_valid_hisi()
+
+        bundle = TestHIARBundleAttestationIntegration()._bundle_with_attestation()
+        dossier = bundle["consolidated_dossier"]
+        for d in dossier["domains"]:
+            if d["phase_code"] == "HICG":
+                d["source_audit_sha256"] = hicg["governance_sha256"]
+                d["record_count"] = hicg["total_events"]
+                d["revoked_count"] = hicg["revoked_events"]
+                d["domain_sha256"] = verifier.compute_domain_sha256(d)
+            elif d["phase_code"] == "HISI":
+                d["source_audit_sha256"] = hisi["structural_integrity_sha256"]
+                d["record_count"] = hisi["total_checks"]
+                d["tables_covered"] = list(hisi["tables_covered"])
+                d["domain_sha256"] = verifier.compute_domain_sha256(d)
+        dossier["master_sha256"] = verifier.compute_master_sha256([(d["domain_key"], d["domain_sha256"]) for d in dossier["domains"]], dossier["table_counts"], dossier["integrity_hygiene"])
+
+        manifest = bundle["manifest"]
+        manifest["master_sha256"] = dossier["master_sha256"]
+        d_by_key = {d["domain_key"]: d for d in dossier["domains"]}
+        for md in manifest["domains"]:
+            dd = d_by_key[md["domain_key"]]
+            md["record_count"] = dd["record_count"]
+            md["domain_sha256"] = dd["domain_sha256"]
+        for c in manifest["component_digests"]:
+            if c["component_key"] == "consolidated_dossier_master":
+                c["sha256"] = dossier["master_sha256"]
+            elif c["component_key"] == "hicg_governance":
+                c["sha256"] = hicg["governance_sha256"]
+            elif c["component_key"] == "hisi_structural_integrity":
+                c["sha256"] = hisi["structural_integrity_sha256"]
+        manifest["manifest_sha256"] = verifier.compute_manifest_sha256(
+            version=manifest["version"],
+            total_domains=manifest["total_domains"],
+            populated_domains=manifest["populated_domains"],
+            empty_domains=manifest["empty_domains"],
+            total_tables=manifest["total_tables"],
+            master_sha256=manifest["master_sha256"],
+            component_digests=manifest["component_digests"],
+            table_counts=manifest["table_counts"],
+            recomputed_domains=[(d["domain_key"], d["domain_sha256"]) for d in dossier["domains"]],
+            privacy_guarantees=manifest["privacy_guarantees"],
+        )
+
+        att = bundle["compliance_attestation"]
+        att["source_digests"]["master_sha256"] = dossier["master_sha256"]
+        att["source_digests"]["manifest_sha256"] = manifest["manifest_sha256"]
+        att["source_digests"]["governance_sha256"] = hicg["governance_sha256"]
+        att["source_digests"]["structural_integrity_sha256"] = hisi["structural_integrity_sha256"]
+        for inv in att["invariants"]:
+            if inv["invariant_id"] == "consent_governance_active":
+                inv["observed_counts"]["total_events"] = hicg["total_events"]
+                inv["observed_counts"]["active_scopes_count"] = hicg["active_scopes_count"]
+                inv["observed_counts"]["distinct_versions"] = hicg["distinct_versions"]
+            elif inv["invariant_id"] == "structural_referential_integrity":
+                inv["observed_counts"]["tables_audited_count"] = hisi["tables_covered_count"]
+                inv["observed_counts"]["structural_checks_total"] = hisi["total_checks"]
+                inv["observed_counts"]["structural_checks_ok"] = hisi["checks_ok"]
+                inv["observed_counts"]["structural_findings_count"] = hisi["total_findings_count"]
+        att["integrity"]["attestation_sha256"] = verifier.compute_compliance_attestation_sha256(att)
+
+        bundle["integrity_cross_check"]["dossier_master_sha256"] = dossier["master_sha256"]
+        bundle["integrity_cross_check"]["manifest_master_sha256"] = manifest["master_sha256"]
+        bundle["integrity_cross_check"]["manifest_sha256"] = manifest["manifest_sha256"]
+        bundle["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(bundle)
+
+        r1 = verifier.reconcile_artifacts([
+            ("dossie.json", dossier),
+            ("manifesto.json", manifest),
+            ("atestado.json", att),
+            ("hicg.json", hicg),
+            ("hisi.json", hisi),
+        ])
+        r2 = verifier.reconcile_artifacts([
+            ("hisi.json", hisi),
+            ("hicg.json", hicg),
+            ("atestado.json", att),
+            ("manifesto.json", manifest),
+            ("dossie.json", dossier),
+        ])
+        self.assertTrue(r1["reconciliation_valid"], r1["errors"])
+        self.assertEqual(r1["reconciliation_sha256"], r2["reconciliation_sha256"])
+        check_map = {c["check_id"]: c for c in r1["coverage_checks"]}
+        for cid in (
+            "hicg_vs_hicp_counts",
+            "hicg_vs_hiat_consent_invariant",
+            "hisi_vs_hicp_counts",
+            "hisi_vs_hiat_structural_invariant",
+        ):
+            self.assertIn(cid, check_map)
+            self.assertEqual(check_map[cid]["status"], "conciliado")
+
+        # Divergência: HICG diferente (válido por si só, porém com contagem/hash diferente do HICP/HIAT)
+        hicg_other = copy.deepcopy(hicg)
+        hicg_other["events"][0]["linked_runs_count"] = 99
+        hicg_other["governance_sha256"] = verifier.compute_consent_governance_sha256(hicg_other)
+        r_div = verifier.reconcile_artifacts([
+            ("dossie.json", dossier),
+            ("hicg.json", hicg_other),
+        ])
+        self.assertFalse(r_div["reconciliation_valid"])
+        gov_anchor = next(a for a in r_div["anchor_checks"] if a["anchor_key"] == "governance_sha256")
+        self.assertEqual(gov_anchor["status"], "divergente")
