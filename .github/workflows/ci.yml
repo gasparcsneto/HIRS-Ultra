@@ -4,14 +4,18 @@ on:
   pull_request:
   push:
 
+concurrency:
+  group: hirs-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') }}
+
 permissions:
   contents: read
 
 jobs:
-  synthetic:
-    name: Testes sintéticos
+  rust-python:
+    name: Rust, SQLCipher, Python e pacote web
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -19,75 +23,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - name: Preparar dependências web
-        id: playwright-version
-        run: |
-          npm --prefix web ci
-          version=$(node -p 'require("./web/package-lock.json").packages["node_modules/@playwright/test"].version')
-          test -n "$version"
-          echo "key=playwright-v1-$RUNNER_OS-ubuntu24.04-$RUNNER_ARCH-$version" >> "$GITHUB_OUTPUT"
-      - name: Restaurar cache dos navegadores e pacotes do sistema
-        id: playwright-cache
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            ~/.cache/ms-playwright
-            ~/playwright-apt-cache
-          key: ${{ steps.playwright-version.outputs.key }}
-      - name: Instalar dependências do sistema e navegadores
-        timeout-minutes: 20
-        run: |
-          set -euo pipefail
-          sudo tee /etc/apt/apt.conf.d/99-hirs-playwright >/dev/null <<'EOF'
-          Acquire::Retries "3";
-          Acquire::http::Timeout "20";
-          Acquire::https::Timeout "20";
-          APT::Keep-Downloaded-Packages "true";
-          EOF
-
-          mkdir -p "$HOME/playwright-apt-cache"
-          shopt -s nullglob
-          cached=("$HOME"/playwright-apt-cache/*.deb)
-          if (( ${#cached[@]} > 0 )); then
-            sudo cp -a "${cached[@]}" /var/cache/apt/archives/
-          fi
-
-          # Baixar antes de instalar permite interromper um download lento sem interromper o dpkg.
-          echo 'APT::Get::Download-Only "true";' | sudo tee /etc/apt/apt.conf.d/99-hirs-playwright-download >/dev/null
-          download_deps() {
-            (cd web && sudo env "PATH=$PATH" timeout --kill-after=10s "$1" node "$GITHUB_WORKSPACE/web/node_modules/@playwright/test/cli.js" install-deps chromium webkit)
-          }
-          if ! download_deps 6m; then
-            echo "::warning::Download dos pacotes do sistema falhou ou excedeu 6 minutos; tentando o espelho oficial archive.ubuntu.com."
-            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
-              if [ -f "$file" ]; then
-                sudo sed -i -E 's#http://(azure\.archive|us-east-2\.ec2\.archive)\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$file"
-              fi
-            done
-            sleep 2
-            download_deps 8m
-          fi
-          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright-download
-          (cd web && npx playwright install-deps chromium webkit)
-          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright
-
-          downloaded=(/var/cache/apt/archives/*.deb)
-          if (( ${#downloaded[@]} > 0 )); then
-            cp -a "${downloaded[@]}" "$HOME/playwright-apt-cache/"
-          fi
-          shopt -u nullglob
-
-          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
-            (cd web && npx playwright install chromium webkit)
-          fi
-      - name: Salvar cache dos navegadores e pacotes do sistema
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
-        with:
-          path: |
-            ~/.cache/ms-playwright
-            ~/playwright-apt-cache
-          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
       - name: Restaurar cache de downloads do Cargo
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
@@ -96,6 +31,10 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
           key: cargo-downloads-v1-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+      - name: Preparar e compilar interface web
+        run: |
+          npm --prefix web ci
+          npm --prefix web run build
       - name: Rust e SQLCipher
         run: |
           cargo fmt --all -- --check
@@ -117,10 +56,146 @@ jobs:
             ~/.cargo/registry/cache
             ~/.cargo/git/db
           key: cargo-downloads-v1-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
-      - name: Interface e navegadores
+      - name: Publicar binário e pacote web para os shards E2E
+        if: success()
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            target/debug/hirs-server
+            web/dist
+          key: hirs-e2e-artifacts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+  e2e:
+    name: Navegadores E2E (${{ matrix.project }} ${{ matrix.shard }})
+    needs: [rust-python]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: chromium-desktop
+            browser: chromium
+            shard: 1/2
+          - project: chromium-desktop
+            browser: chromium
+            shard: 2/2
+          - project: webkit-iphone
+            browser: webkit
+            shard: 1/2
+          - project: webkit-iphone
+            browser: webkit
+            shard: 2/2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Restaurar binário e pacote web desta execução
+        id: e2e-artifacts
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            target/debug/hirs-server
+            web/dist
+          key: hirs-e2e-artifacts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          fail-on-cache-miss: true
+      - name: Preparar dependências web
+        id: playwright-version
         run: |
-          npm --prefix web run build
-          npm --prefix web test
+          npm --prefix web ci
+          version=$(node -p 'require("./web/package-lock.json").packages["node_modules/@playwright/test"].version')
+          test -n "$version"
+          echo "key=playwright-v1-$RUNNER_OS-ubuntu24.04-$RUNNER_ARCH-$version" >> "$GITHUB_OUTPUT"
+      - name: Restaurar cache dos navegadores e pacotes do sistema
+        id: playwright-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            ~/playwright-apt-cache
+          key: ${{ steps.playwright-version.outputs.key }}
+      - name: Instalar dependências do sistema e navegadores
+        timeout-minutes: 20
+        env:
+          HIRS_BROWSER: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          sudo tee /etc/apt/apt.conf.d/99-hirs-playwright >/dev/null <<'EOF'
+          Acquire::Retries "3";
+          Acquire::http::Timeout "20";
+          Acquire::https::Timeout "20";
+          APT::Keep-Downloaded-Packages "true";
+          EOF
+
+          mkdir -p "$HOME/playwright-apt-cache"
+          shopt -s nullglob
+          cached=("$HOME"/playwright-apt-cache/*.deb)
+          if (( ${#cached[@]} > 0 )); then
+            sudo cp -a "${cached[@]}" /var/cache/apt/archives/
+          fi
+
+          # Baixar antes de instalar permite interromper um download lento sem interromper o dpkg.
+          echo 'APT::Get::Download-Only "true";' | sudo tee /etc/apt/apt.conf.d/99-hirs-playwright-download >/dev/null
+          download_deps() {
+            (cd web && sudo env "PATH=$PATH" timeout --kill-after=10s "$1" node "$GITHUB_WORKSPACE/web/node_modules/@playwright/test/cli.js" install-deps "$HIRS_BROWSER")
+          }
+          if ! download_deps 6m; then
+            echo "::warning::Download dos pacotes do sistema falhou ou excedeu 6 minutos; tentando o espelho oficial archive.ubuntu.com."
+            for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+              if [ -f "$file" ]; then
+                sudo sed -i -E 's#http://(azure\.archive|us-east-2\.ec2\.archive)\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$file"
+              fi
+            done
+            sleep 2
+            download_deps 8m
+          fi
+          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright-download
+          (cd web && npx playwright install-deps "$HIRS_BROWSER")
+          sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright
+
+          downloaded=(/var/cache/apt/archives/*.deb)
+          if (( ${#downloaded[@]} > 0 )); then
+            cp -a "${downloaded[@]}" "$HOME/playwright-apt-cache/"
+          fi
+          shopt -u nullglob
+
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            (cd web && npx playwright install "$HIRS_BROWSER")
+          fi
+      - name: Executar suíte E2E (${{ matrix.project }} ${{ matrix.shard }})
+        env:
+          HIRS_E2E_SINGLE_SERVER: "1"
+          HIRS_PROJECT: ${{ matrix.project }}
+          HIRS_SHARD: ${{ matrix.shard }}
+        run: |
+          chmod +x target/debug/hirs-server
+          (cd web && npx playwright test --project="$HIRS_PROJECT" --shard="$HIRS_SHARD" --workers=1 --retries=0)
+
+  synthetic:
+    name: Testes sintéticos
+    needs: [rust-python, e2e]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    env:
+      HIRS_RUST_PYTHON: ${{ needs.rust-python.result }}
+      HIRS_E2E: ${{ needs.e2e.result }}
+    steps:
+      - name: Consolidar resultado dos testes sintéticos
+        run: |
+          {
+            printf '### Testes sintéticos (consolidado)\n\n'
+            printf -- '- Rust, SQLCipher, Python e pacote web: `%s`\n' "$HIRS_RUST_PYTHON"
+            printf -- '- Navegadores E2E (4 shards): `%s`\n' "$HIRS_E2E"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$HIRS_RUST_PYTHON" != success || "$HIRS_E2E" != success ]]; then
+            echo "::error::Testes sintéticos falharam em rust-python ($HIRS_RUST_PYTHON) ou e2e ($HIRS_E2E)."
+            exit 1
+          fi
 
   secrets:
     name: Varredura de segredos
