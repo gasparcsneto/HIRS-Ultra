@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { planningMethods, type Foundation } from './api'
-import { atlasHref } from './evidence-integration'
+import { atlasHref } from './atlas-links'
 
 const examples = [
   { id: 'rotina_uma_atividade', observation: 'Uma leitura fictícia foi registrada como atividade de estudo.' },

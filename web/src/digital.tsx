@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import fieldCatalogue from '../../catalog/dpe-indicator-fields.json'
 import { api, send, type Foundation } from './api'
-import { analysisHref, atlasHref } from './evidence-integration'
+import { analysisHref, atlasHref } from './atlas-links'
 
 type Channel = 'arquivo_txt' | 'arquivo_json' | 'arquivo_csv' | 'texto_colado'
 type Observation = {
