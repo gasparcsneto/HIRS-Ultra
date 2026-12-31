@@ -78,6 +78,31 @@ COMPLIANCE_ATTESTATION_ABSTENTION_TEXT = (
     "canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca implicando "
     "nota, percentual de conformidade, escore psicométrico, confiabilidade, tendência ou diagnóstico."
 )
+
+ATLAS_DOMAIN_COVERAGE_SCHEMA = "hirs-ultra.evidence.atlas-domain-coverage/v1"
+ATLAS_COVERAGE_VERIFICATION_SCHEMA = "hirs-ultra.analysis.atlas-coverage-verification/v1"
+PROVENANCE_RECONCILIATION_SCHEMA = "hirs-ultra.analysis.provenance-reconciliation/v1"
+PROVENANCE_RECONCILIATION_VERSION = "1.0.0"
+PROVENANCE_RECONCILIATION_ANCHOR_KEYS = (
+    "master_sha256",
+    "manifest_sha256",
+    "governance_sha256",
+    "structural_integrity_sha256",
+    "atlas_coverage_sha256",
+    "attestation_sha256",
+)
+ATLAS_COVERAGE_ABSTENTION_TEXT = (
+    "Verificação offline estritamente descritiva do Mapa de Cobertura Ontológica Atlas ↔ 12 domínios (HIAC). "
+    "Confere exclusivamente contagens inteiras de perspectivas, nós e vínculos, exclusão estrutural de PII e "
+    "integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca "
+    "representando intensidade de traço, confiabilidade psicométrica, índice composto, ranking ou diagnóstico."
+)
+PROVENANCE_RECONCILIATION_ABSTENTION_TEXT = (
+    "Reconciliação determinística offline estritamente descritiva de proveniência criptográfica (SHA-256), "
+    "contagens de cobertura e inclusão em cadeia de custódia entre artefatos HIRS Ultra. Mantém abstenção "
+    "explícita de inferência conjunta ou clínica e nunca produz escore psicométrico, índice composto, "
+    "confiabilidade, tendência longitudinal, progressão clínica, ranking ou diagnóstico."
+)
 CUSTODY_ABSTENTION_TEXT = (
     "Livro-razão criptográfico estritamente descritivo de cadeia de custódia para auditoria "
     "e reprodutibilidade offline de artefatos HIRS Ultra. Registra exclusivamente hashes "
@@ -143,6 +168,12 @@ def _require_opt_str(value: Any, field_name: str) -> str | None:
 def _require_non_neg_int(value: Any, field_name: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise SnapshotValidationError(f"Campo '{field_name}' deve ser inteiro não negativo.")
+    return value
+
+
+def _require_int(value: Any, field_name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise SnapshotValidationError(f"Campo '{field_name}' deve ser um inteiro não negativo.")
     return value
 
 
@@ -2562,6 +2593,14 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
                 canonical_sha256 = ver["recomputed_attestation_sha256"]
                 valid = bool(ver["attestation_valid"])
                 errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == ATLAS_DOMAIN_COVERAGE_SCHEMA:
+                ver = verify_atlas_domain_coverage(raw_json)
+                artifact_kind = "atlas_domain_coverage"
+                detected_schema = ver["atlas_coverage_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_atlas_coverage_sha256"]
+                valid = bool(ver["atlas_coverage_valid"])
+                errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
                 is_archival = bool(ver.get("is_archival_manifest"))
@@ -2708,6 +2747,14 @@ def _audit_custody_artifact_paths(
                 generated_at = ver["generated_at"]
                 canonical_sha256 = ver["recomputed_attestation_sha256"]
                 valid = bool(ver["attestation_valid"])
+                errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == ATLAS_DOMAIN_COVERAGE_SCHEMA:
+                ver = verify_atlas_domain_coverage(raw_json)
+                artifact_kind = "atlas_domain_coverage"
+                detected_schema = ver["atlas_coverage_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_atlas_coverage_sha256"]
+                valid = bool(ver["atlas_coverage_valid"])
                 errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
@@ -3952,6 +3999,1007 @@ def _format_human_attestation(result: dict[str, Any], source_label: str) -> str:
     return "\n".join(lines)
 
 
+
+# ── HIAC: Verificação Offline Canônica do Mapa de Cobertura Atlas ↔ 12 Domínios ──
+
+
+def _build_atlas_coverage_hash_payload(raw: dict[str, Any]) -> dict[str, Any]:
+    """Reconstrói byte a byte AtlasDomainCoverageHashPayload na ordem exata da struct Rust."""
+    schema = _require_str(raw.get("schema"), "schema")
+    if "ontology_release" not in raw:
+        raise SnapshotValidationError("Campo obrigatório 'ontology_release' ausente no artefato HIAC.")
+    ontology_release = raw["ontology_release"]
+    summary_raw = _require_dict(raw.get("summary"), "summary")
+    summary = {
+        "total_atlas_perspectives": _require_int(summary_raw.get("total_atlas_perspectives"), "summary.total_atlas_perspectives"),
+        "perspectives_with_links": _require_int(summary_raw.get("perspectives_with_links"), "summary.perspectives_with_links"),
+        "perspectives_without_links": _require_int(summary_raw.get("perspectives_without_links"), "summary.perspectives_without_links"),
+        "total_atlas_nodes": _require_int(summary_raw.get("total_atlas_nodes"), "summary.total_atlas_nodes"),
+        "nodes_with_links": _require_int(summary_raw.get("nodes_with_links"), "summary.nodes_with_links"),
+        "nodes_without_links": _require_int(summary_raw.get("nodes_without_links"), "summary.nodes_without_links"),
+        "total_evidence_links": _require_int(summary_raw.get("total_evidence_links"), "summary.total_evidence_links"),
+        "distinct_source_methods_linked": _require_int(summary_raw.get("distinct_source_methods_linked"), "summary.distinct_source_methods_linked"),
+        "consolidated_domains_total": _require_int(summary_raw.get("consolidated_domains_total"), "summary.consolidated_domains_total"),
+        "consolidated_domains_with_records": _require_int(summary_raw.get("consolidated_domains_with_records"), "summary.consolidated_domains_with_records"),
+    }
+
+    perspectives_raw = _require_list(raw.get("perspectives"), "perspectives")
+    perspectives: list[dict[str, Any]] = []
+    for idx, p in enumerate(perspectives_raw):
+        pd = _require_dict(p, f"perspectives[{idx}]")
+        perspectives.append(
+            {
+                "perspective_key": _require_str(pd.get("perspective_key"), f"perspectives[{idx}].perspective_key"),
+                "perspective_label": _require_str(pd.get("perspective_label"), f"perspectives[{idx}].perspective_label"),
+                "total_nodes": _require_int(pd.get("total_nodes"), f"perspectives[{idx}].total_nodes"),
+                "nodes_with_links": _require_int(pd.get("nodes_with_links"), f"perspectives[{idx}].nodes_with_links"),
+                "nodes_without_links": _require_int(pd.get("nodes_without_links"), f"perspectives[{idx}].nodes_without_links"),
+                "evidence_link_count": _require_int(pd.get("evidence_link_count"), f"perspectives[{idx}].evidence_link_count"),
+                "distinct_methods": [_require_str(m, f"perspectives[{idx}].distinct_methods[{mi}]") for mi, m in enumerate(_require_list(pd.get("distinct_methods"), f"perspectives[{idx}].distinct_methods"))],
+                "related_domain_codes": [_require_str(c, f"perspectives[{idx}].related_domain_codes[{ci}]") for ci, c in enumerate(_require_list(pd.get("related_domain_codes"), f"perspectives[{idx}].related_domain_codes"))],
+            }
+        )
+
+    nodes_raw = _require_list(raw.get("nodes"), "nodes")
+    nodes: list[dict[str, Any]] = []
+    for idx, n in enumerate(nodes_raw):
+        nd = _require_dict(n, f"nodes[{idx}]")
+        nodes.append(
+            {
+                "node_id": _require_str(nd.get("node_id"), f"nodes[{idx}].node_id"),
+                "node_label": _require_str(nd.get("node_label"), f"nodes[{idx}].node_label"),
+                "perspective_key": _require_str(nd.get("perspective_key"), f"nodes[{idx}].perspective_key"),
+                "evidence_link_count": _require_int(nd.get("evidence_link_count"), f"nodes[{idx}].evidence_link_count"),
+                "distinct_methods": [_require_str(m, f"nodes[{idx}].distinct_methods[{mi}]") for mi, m in enumerate(_require_list(nd.get("distinct_methods"), f"nodes[{idx}].distinct_methods"))],
+                "has_links": _require_bool(nd.get("has_links"), f"nodes[{idx}].has_links"),
+                "coverage_status": _require_str(nd.get("coverage_status"), f"nodes[{idx}].coverage_status"),
+            }
+        )
+
+    bridge_raw = _require_list(raw.get("domain_bridge"), "domain_bridge")
+    domain_bridge: list[dict[str, Any]] = []
+    for idx, b in enumerate(bridge_raw):
+        bd = _require_dict(b, f"domain_bridge[{idx}]")
+        domain_bridge.append(
+            {
+                "phase_code": _require_str(bd.get("phase_code"), f"domain_bridge[{idx}].phase_code"),
+                "domain_key": _require_str(bd.get("domain_key"), f"domain_bridge[{idx}].domain_key"),
+                "section_anchor": _require_str(bd.get("section_anchor"), f"domain_bridge[{idx}].section_anchor"),
+                "record_count": _require_int(bd.get("record_count"), f"domain_bridge[{idx}].record_count"),
+                "evidence_link_count": _require_int(bd.get("evidence_link_count"), f"domain_bridge[{idx}].evidence_link_count"),
+                "covered_perspectives": [_require_str(cp, f"domain_bridge[{idx}].covered_perspectives[{ci}]") for ci, cp in enumerate(_require_list(bd.get("covered_perspectives"), f"domain_bridge[{idx}].covered_perspectives"))],
+            }
+        )
+
+    privacy_raw = _require_dict(raw.get("privacy_hygiene"), "privacy_hygiene")
+    privacy_hygiene = {
+        "personal_entries_narrative_read": _require_bool(
+            privacy_raw.get("personal_entries_narrative_read"),
+            "privacy_hygiene.personal_entries_narrative_read",
+        ),
+        "personal_profile_alias_read": _require_bool(
+            privacy_raw.get("personal_profile_alias_read"),
+            "privacy_hygiene.personal_profile_alias_read",
+        ),
+    }
+
+    abstention = _require_str(raw.get("abstention"), "abstention")
+
+    return {
+        "schema": schema,
+        "ontology_release": ontology_release,
+        "summary": summary,
+        "perspectives": perspectives,
+        "nodes": nodes,
+        "domain_bridge": domain_bridge,
+        "privacy_hygiene": privacy_hygiene,
+        "abstention": abstention,
+    }
+
+
+def compute_atlas_coverage_sha256(raw: dict[str, Any]) -> str:
+    payload = _build_atlas_coverage_hash_payload(raw)
+    canonical_bytes = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return sha256_hex(canonical_bytes)
+
+
+def verify_atlas_domain_coverage(raw: Any) -> dict[str, Any]:
+    """Verifica offline e determinísticamente um artefato HIAC (atlas-domain-coverage/v1)."""
+    obj = _require_dict(raw, "atlas_domain_coverage")
+    schema = _require_str(obj.get("schema"), "schema")
+    if schema != ATLAS_DOMAIN_COVERAGE_SCHEMA:
+        raise SnapshotValidationError(
+            f"Esquema HIAC não suportado: '{schema}'. Esperado '{ATLAS_DOMAIN_COVERAGE_SCHEMA}'."
+        )
+    version = _require_str(obj.get("version"), "version")
+    generated_at = _require_str(obj.get("generated_at"), "generated_at")
+    declared_sha = _require_str(obj.get("atlas_coverage_sha256"), "atlas_coverage_sha256")
+
+    payload = _build_atlas_coverage_hash_payload(obj)
+    canonical_bytes = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    recomputed_sha = sha256_hex(canonical_bytes)
+
+    errors: list[str] = []
+    sha_valid = declared_sha == recomputed_sha
+    if not sha_valid:
+        errors.append(
+            f"atlas_coverage_sha256 divergente: declarado='{declared_sha}', recalculado='{recomputed_sha}'."
+        )
+
+    summary = payload["summary"]
+    perspectives = payload["perspectives"]
+    nodes = payload["nodes"]
+    domain_bridge = payload["domain_bridge"]
+    privacy = payload["privacy_hygiene"]
+    abstention = payload["abstention"]
+
+    summary_valid = True
+    if summary["total_atlas_perspectives"] != len(perspectives):
+        summary_valid = False
+        errors.append(
+            f"summary.total_atlas_perspectives ({summary['total_atlas_perspectives']}) difere de len(perspectives) ({len(perspectives)})."
+        )
+    if summary["perspectives_with_links"] + summary["perspectives_without_links"] != summary["total_atlas_perspectives"]:
+        summary_valid = False
+        errors.append("Soma perspectives_with_links + perspectives_without_links difere de total_atlas_perspectives.")
+    actual_persp_linked = sum(1 for p in perspectives if p["nodes_with_links"] > 0)
+    if actual_persp_linked != summary["perspectives_with_links"]:
+        summary_valid = False
+        errors.append(
+            f"Contagem efetiva de perspectivas com vínculos ({actual_persp_linked}) difere de summary.perspectives_with_links ({summary['perspectives_with_links']})."
+        )
+    for p in perspectives:
+        if p["nodes_with_links"] + p["nodes_without_links"] != p["total_nodes"]:
+            summary_valid = False
+            errors.append(
+                f"Perspectiva '{p['perspective_key']}': nodes_with_links + nodes_without_links != total_nodes."
+            )
+
+    if summary["total_atlas_nodes"] != len(nodes):
+        summary_valid = False
+        errors.append(
+            f"summary.total_atlas_nodes ({summary['total_atlas_nodes']}) difere de len(nodes) ({len(nodes)})."
+        )
+    if summary["nodes_with_links"] + summary["nodes_without_links"] != summary["total_atlas_nodes"]:
+        summary_valid = False
+        errors.append("Soma nodes_with_links + nodes_without_links difere de total_atlas_nodes.")
+    actual_nodes_linked = sum(1 for n in nodes if n["has_links"])
+    if actual_nodes_linked != summary["nodes_with_links"]:
+        summary_valid = False
+        errors.append(
+            f"Contagem efetiva de nós com vínculos ({actual_nodes_linked}) difere de summary.nodes_with_links ({summary['nodes_with_links']})."
+        )
+    for n in nodes:
+        expected_has_links = n["evidence_link_count"] > 0
+        expected_status = "com_vinculos" if expected_has_links else "sem_vinculos"
+        if n["has_links"] != expected_has_links or n["coverage_status"] != expected_status:
+            summary_valid = False
+            errors.append(
+                f"Nó '{n['node_id']}': inconsistência entre evidence_link_count={n['evidence_link_count']}, has_links={n['has_links']} e coverage_status='{n['coverage_status']}'."
+            )
+
+    if summary["consolidated_domains_total"] != len(domain_bridge):
+        summary_valid = False
+        errors.append(
+            f"summary.consolidated_domains_total ({summary['consolidated_domains_total']}) difere de len(domain_bridge) ({len(domain_bridge)})."
+        )
+    actual_domains_with_records = sum(1 for d in domain_bridge if d["record_count"] > 0)
+    if actual_domains_with_records != summary["consolidated_domains_with_records"]:
+        summary_valid = False
+        errors.append(
+            f"Contagem efetiva de domínios com registros ({actual_domains_with_records}) difere de summary.consolidated_domains_with_records ({summary['consolidated_domains_with_records']})."
+        )
+
+    privacy_valid = (
+        privacy["personal_entries_narrative_read"] is False
+        and privacy["personal_profile_alias_read"] is False
+    )
+    if not privacy_valid:
+        errors.append(
+            "Violação de higiene de privacidade HIAC: personal_entries_narrative_read e personal_profile_alias_read devem ser false."
+        )
+
+    abstention_present = bool(abstention.strip())
+    if not abstention_present:
+        errors.append("Declaração de abstenção científica ausente ou vazia no artefato HIAC.")
+
+    atlas_coverage_valid = (
+        sha_valid and summary_valid and privacy_valid and abstention_present and len(errors) == 0
+    )
+
+    return {
+        "schema": ATLAS_COVERAGE_VERIFICATION_SCHEMA,
+        "atlas_coverage_schema": schema,
+        "atlas_coverage_version": version,
+        "generated_at": generated_at,
+        "atlas_coverage_valid": atlas_coverage_valid,
+        "atlas_coverage_sha256_valid": sha_valid,
+        "summary_counts_valid": summary_valid,
+        "privacy_hygiene_valid": privacy_valid,
+        "abstention_present": abstention_present,
+        "declared_atlas_coverage_sha256": declared_sha,
+        "recomputed_atlas_coverage_sha256": recomputed_sha,
+        "summary": summary,
+        "private_fields_excluded": list(COMPLIANCE_ATTESTATION_PRIVATE_FIELDS),
+        "errors": errors,
+        "abstention_statement": ATLAS_COVERAGE_ABSTENTION_TEXT,
+    }
+
+
+def render_atlas_coverage_html_report(result: dict[str, Any], source_label: str) -> str:
+    esc = html.escape
+    status_label = "VÁLIDO" if result["atlas_coverage_valid"] else "INVÁLIDO"
+    s = result["summary"]
+    error_rows = "".join(f"<li>{esc(err)}</li>" for err in result["errors"])
+    errors_html = (
+        f"<section><h2>Achados e divergências</h2><ul>{error_rows}</ul></section>"
+        if result["errors"]
+        else "<section><h2>Achados e divergências</h2><p>Nenhuma divergência estrutural ou criptográfica detectada.</p></section>"
+    )
+    return "\n".join(
+        [
+            "<!DOCTYPE html>",
+            '<html lang="pt-BR">',
+            "<head>",
+            '<meta charset="utf-8">',
+            "<title>HIRS Ultra — Verificação Offline HIAC (Cobertura Atlas ↔ 12 Domínios)</title>",
+            "<style>",
+            "body{font-family:system-ui,-apple-system,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#111827;line-height:1.5}",
+            "h1,h2{color:#0f172a}table{width:100%;border-collapse:collapse;margin:1rem 0}",
+            "th,td{border:1px solid #cbd5e1;padding:0.5rem;text-align:left;word-break:break-word}",
+            "th{background:#f1f5f9}code{font-family:ui-monospace,monospace;font-size:0.9em}",
+            ".ok{color:#065f46;font-weight:700}.fail{color:#991b1b;font-weight:700}",
+            "</style>",
+            "</head>",
+            "<body>",
+            "<h1>HIRS Ultra — Verificação Offline do Mapa de Cobertura Ontológica (HIAC)</h1>",
+            f"<p><strong>Arquivo:</strong> {esc(source_label)} | <strong>Estado:</strong> <span class='{'ok' if result['atlas_coverage_valid'] else 'fail'}'>{status_label}</span></p>",
+            f"<p><strong>Abstenção científica explícita:</strong> {esc(result['abstention_statement'])}</p>",
+            "<section><h2>Contagens factuais verificadas</h2><table><tbody>",
+            f"<tr><th>Perspectivas (macrodomínios)</th><td>{s['total_atlas_perspectives']} total ({s['perspectives_with_links']} com vínculos, {s['perspectives_without_links']} sem vínculos)</td></tr>",
+            f"<tr><th>Nós ontológicos ativos</th><td>{s['total_atlas_nodes']} total ({s['nodes_with_links']} com vínculos, {s['nodes_without_links']} sem vínculos)</td></tr>",
+            f"<tr><th>Vínculos de evidência</th><td>{s['total_evidence_links']} ({s['distinct_source_methods_linked']} métodos distintos)</td></tr>",
+            f"<tr><th>Domínios consolidados na ponte</th><td>{s['consolidated_domains_with_records']} / {s['consolidated_domains_total']} com registros</td></tr>",
+            "</tbody></table></section>",
+            "<section><h2>Integridade SHA-256 canônica</h2><table><tbody>",
+            f"<tr><th>atlas_coverage_sha256 declarado</th><td><code>{esc(result['declared_atlas_coverage_sha256'])}</code></td></tr>",
+            f"<tr><th>atlas_coverage_sha256 recalculado</th><td><code>{esc(result['recomputed_atlas_coverage_sha256'])}</code></td></tr>",
+            f"<tr><th>Higiene de privacidade (zero PII)</th><td>{'OK (narrative e alias excluídos)' if result['privacy_hygiene_valid'] else 'FALHA'}</td></tr>",
+            "</tbody></table></section>",
+            errors_html,
+            "</body>",
+            "</html>",
+        ]
+    ) + "\n"
+
+
+def _format_human_atlas_coverage(result: dict[str, Any], source_label: str) -> str:
+    status = "VÁLIDO" if result["atlas_coverage_valid"] else "INVÁLIDO"
+    s = result["summary"]
+    lines = [
+        f"Mapa de Cobertura Ontológica Atlas ↔ 12 Domínios (HIAC): {status}",
+        f"  Arquivo: {source_label}",
+        f"  Esquema: {result['atlas_coverage_schema']} (v{result['atlas_coverage_version']})",
+        f"  Gerado em: {result['generated_at']}",
+        f"  Perspectivas: {s['total_atlas_perspectives']} ({s['perspectives_with_links']} com vínculos) | Nós: {s['total_atlas_nodes']} ({s['nodes_with_links']} com vínculos) | Vínculos: {s['total_evidence_links']}",
+        f"  atlas_coverage_sha256 declarado:   {result['declared_atlas_coverage_sha256']}",
+        f"  atlas_coverage_sha256 recalculado: {result['recomputed_atlas_coverage_sha256']}",
+    ]
+    if result["errors"]:
+        lines.append("  Erros:")
+        for err in result["errors"]:
+            lines.append(f"    - {err}")
+    return "\n".join(lines)
+
+
+# ── HIRP: Reconciliação Determinística Cruzada de Proveniência e Cobertura ─────
+
+
+def _extract_dossier_anchors(
+    raw_json: dict[str, Any],
+    artifact_label: str,
+    artifact_kind: str,
+    prefix: str,
+    anchors: dict[str, list[dict[str, str]]],
+) -> dict[str, Any]:
+    """Extrai digests e contagens de um payload HICP (API, UI bundle ou UI snapshot)."""
+    container = raw_json.get("dossier") if isinstance(raw_json.get("dossier"), dict) else raw_json
+    meta: dict[str, Any] = {
+        "domain_count": None,
+        "hiac_record_count": None,
+        "hiac_evidence_link_count": None,
+    }
+    master_sha = container.get("master_sha256")
+    if isinstance(master_sha, str) and master_sha:
+        anchors["master_sha256"].append(
+            {
+                "artifact_label": artifact_label,
+                "artifact_kind": artifact_kind,
+                "field_path": f"{prefix}master_sha256",
+                "digest": master_sha,
+            }
+        )
+    domains = container.get("domains")
+    if isinstance(domains, list):
+        meta["domain_count"] = len(domains)
+        phase_to_anchor = {
+            "HICG": "governance_sha256",
+            "HISI": "structural_integrity_sha256",
+            "HIAC": "atlas_coverage_sha256",
+        }
+        for d in domains:
+            if not isinstance(d, dict):
+                continue
+            pcode = d.get("phase_code")
+            src_sha = d.get("source_audit_sha256")
+            if pcode in phase_to_anchor and isinstance(src_sha, str) and src_sha:
+                anchors[phase_to_anchor[pcode]].append(
+                    {
+                        "artifact_label": artifact_label,
+                        "artifact_kind": artifact_kind,
+                        "field_path": f"{prefix}domains[{pcode}].source_audit_sha256",
+                        "digest": src_sha,
+                    }
+                )
+            if pcode == "HIAC":
+                if isinstance(d.get("record_count"), int):
+                    meta["hiac_record_count"] = d["record_count"]
+                if isinstance(d.get("evidence_link_count"), int):
+                    meta["hiac_evidence_link_count"] = d["evidence_link_count"]
+    return meta
+
+
+def _extract_manifest_anchors(
+    raw_json: dict[str, Any],
+    artifact_label: str,
+    artifact_kind: str,
+    prefix: str,
+    anchors: dict[str, list[dict[str, str]]],
+) -> dict[str, Any]:
+    """Extrai digests e contagens de um payload HIAE (manifesto ou bundle arquivável)."""
+    container = raw_json.get("manifest") if isinstance(raw_json.get("manifest"), dict) else raw_json
+    meta: dict[str, Any] = {"domain_count": None}
+    master_sha = container.get("master_sha256")
+    if isinstance(master_sha, str) and master_sha:
+        anchors["master_sha256"].append(
+            {
+                "artifact_label": artifact_label,
+                "artifact_kind": artifact_kind,
+                "field_path": f"{prefix}master_sha256",
+                "digest": master_sha,
+            }
+        )
+    manifest_sha = container.get("manifest_sha256")
+    if isinstance(manifest_sha, str) and manifest_sha:
+        anchors["manifest_sha256"].append(
+            {
+                "artifact_label": artifact_label,
+                "artifact_kind": artifact_kind,
+                "field_path": f"{prefix}manifest_sha256",
+                "digest": manifest_sha,
+            }
+        )
+    domains = container.get("domains")
+    if isinstance(domains, list):
+        meta["domain_count"] = len(domains)
+    comp_to_anchor = {
+        "consolidated_dossier_master": "master_sha256",
+        "hicg_governance": "governance_sha256",
+        "hisi_structural_integrity": "structural_integrity_sha256",
+        "hiac_atlas_coverage": "atlas_coverage_sha256",
+    }
+    comp_digests = container.get("component_digests")
+    if isinstance(comp_digests, list):
+        for comp in comp_digests:
+            if not isinstance(comp, dict):
+                continue
+            ckey = comp.get("component_key")
+            csha = comp.get("sha256")
+            if ckey in comp_to_anchor and isinstance(csha, str) and csha:
+                anchors[comp_to_anchor[ckey]].append(
+                    {
+                        "artifact_label": artifact_label,
+                        "artifact_kind": artifact_kind,
+                        "field_path": f"{prefix}component_digests[{ckey}].sha256",
+                        "digest": csha,
+                    }
+                )
+    return meta
+
+
+def _extract_attestation_anchors(
+    raw_att: dict[str, Any],
+    artifact_label: str,
+    artifact_kind: str,
+    prefix: str,
+    anchors: dict[str, list[dict[str, str]]],
+) -> dict[str, Any]:
+    """Extrai digests e invariante ontology_atlas_coverage de um artefato HIAT."""
+    meta: dict[str, Any] = {"ontology_invariant_status": None}
+    src = raw_att.get("source_digests")
+    if isinstance(src, dict):
+        for key in COMPLIANCE_ATTESTATION_SOURCE_DIGEST_KEYS:
+            val = src.get(key)
+            if isinstance(val, str) and val:
+                anchors[key].append(
+                    {
+                        "artifact_label": artifact_label,
+                        "artifact_kind": artifact_kind,
+                        "field_path": f"{prefix}source_digests.{key}",
+                        "digest": val,
+                    }
+                )
+    integrity = raw_att.get("integrity")
+    if isinstance(integrity, dict):
+        att_sha = integrity.get("attestation_sha256")
+        if isinstance(att_sha, str) and att_sha:
+            anchors["attestation_sha256"].append(
+                {
+                    "artifact_label": artifact_label,
+                    "artifact_kind": artifact_kind,
+                    "field_path": f"{prefix}integrity.attestation_sha256",
+                    "digest": att_sha,
+                }
+            )
+    invs = raw_att.get("invariants")
+    if isinstance(invs, list):
+        for inv in invs:
+            if isinstance(inv, dict) and inv.get("invariant_id") == "ontology_atlas_coverage":
+                status = inv.get("status")
+                if isinstance(status, str):
+                    meta["ontology_invariant_status"] = status
+    return meta
+
+
+def compute_reconciliation_sha256(payload: dict[str, Any]) -> str:
+    canonical_payload = {
+        "schema": payload["schema"],
+        "version": payload["version"],
+        "abstention_statement": payload["abstention_statement"],
+        "private_fields_excluded": payload["private_fields_excluded"],
+        "summary": payload["summary"],
+        "artifacts": payload["artifacts"],
+        "anchor_checks": payload["anchor_checks"],
+        "coverage_checks": payload["coverage_checks"],
+        "custody_inclusion": payload["custody_inclusion"],
+    }
+    return sha256_hex(
+        json.dumps(canonical_payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    )
+
+
+def reconcile_artifacts(
+    inputs: list[tuple[str, Any]],
+    *,
+    zip_paths: dict[int, Path] | None = None,
+) -> dict[str, Any]:
+    """Reconcilia determinísticamente proveniência SHA-256, cobertura e custódia entre 2+ artefatos."""
+    if len(inputs) < 2:
+        raise SnapshotValidationError(
+            "Uso inválido de reconciliação: informe pelo menos 2 artefatos HIRS Ultra."
+        )
+
+    anchors: dict[str, list[dict[str, str]]] = {
+        key: [] for key in PROVENANCE_RECONCILIATION_ANCHOR_KEYS
+    }
+    artifacts_out: list[dict[str, Any]] = []
+    ledger_canonical_sets: list[tuple[str, set[str]]] = []
+    hiac_summaries: list[tuple[str, dict[str, Any]]] = []
+    hicp_hiac_counts: list[tuple[str, int, int]] = []
+    hiat_ontology_statuses: list[tuple[str, str]] = []
+    domain_count_observations: list[tuple[str, str, int]] = []
+    global_errors: list[str] = []
+    all_zero_pii = True
+
+    for idx, (artifact_label, raw_item) in enumerate(inputs):
+        zip_path = (zip_paths or {}).get(idx)
+        if zip_path is not None:
+            ver = verify_reproducibility_zip(zip_path)
+            artifact_kind = "reproducibility_zip"
+            detected_schema = ver["bundle_schema"]
+            generated_at = ver["generated_at"]
+            canonical_sha256 = ver["recomputed_bundle_sha256"]
+            valid = bool(ver["archive_valid"])
+            errors = _collect_bundle_errors(ver)
+            zero_pii = bool(ver.get("privacy_guards_intact", False))
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                raw_json = json.loads(zf.read("bundle.json").decode("utf-8"))
+        else:
+            raw_json = _require_dict(raw_item, f"artifact[{idx}]")
+            schema = raw_json.get("schema")
+            if schema == REPRODUCIBILITY_BUNDLE_SCHEMA:
+                ver = verify_reproducibility_bundle(raw_json)
+                artifact_kind = "reproducibility_bundle"
+                detected_schema = ver["bundle_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_bundle_sha256"]
+                valid = bool(ver["bundle_valid"])
+                errors = _collect_bundle_errors(ver)
+                zero_pii = bool(ver.get("privacy_guards_intact", False))
+            elif schema == COMPLIANCE_ATTESTATION_SCHEMA:
+                ver = verify_compliance_attestation(raw_json)
+                artifact_kind = "compliance_attestation"
+                detected_schema = ver["attestation_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_attestation_sha256"]
+                valid = bool(ver["attestation_valid"])
+                errors = list(ver["errors"])
+                zero_pii = bool(ver.get("private_fields_excluded_valid", False))
+            elif schema == ATLAS_DOMAIN_COVERAGE_SCHEMA:
+                ver = verify_atlas_domain_coverage(raw_json)
+                artifact_kind = "atlas_domain_coverage"
+                detected_schema = ver["atlas_coverage_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_atlas_coverage_sha256"]
+                valid = bool(ver["atlas_coverage_valid"])
+                errors = list(ver["errors"])
+                zero_pii = bool(ver.get("privacy_hygiene_valid", False))
+            elif schema == CUSTODY_LEDGER_SCHEMA:
+                ver = verify_custody_ledger(raw_json)
+                artifact_kind = "custody_ledger"
+                detected_schema = ver["ledger_schema"]
+                generated_at = None
+                canonical_sha256 = ver["recomputed_ledger_sha256"]
+                valid = bool(ver["ledger_valid"])
+                errors = list(ver.get("errors", []))
+                zero_pii = True
+                if valid:
+                    entry_hashes = {
+                        e["canonical_sha256"]
+                        for e in ver["entry_checks"]
+                        if isinstance(e.get("canonical_sha256"), str)
+                    }
+                    ledger_canonical_sets.append((artifact_label, entry_hashes))
+            else:
+                ver = verify_snapshot(raw_json)
+                is_archival = bool(ver.get("is_archival_manifest"))
+                artifact_kind = "archival_manifest" if is_archival else "consolidated_dossier"
+                detected_schema = ver["snapshot_schema"]
+                generated_at = ver["snapshot_generated_at"]
+                canonical_sha256 = (
+                    ver["recomputed_manifest_sha256"]
+                    if is_archival
+                    else ver["recomputed_master_sha256"]
+                )
+                valid = bool(ver["self_integrity_valid"])
+                errors = _collect_snapshot_errors(ver)
+                zero_pii = bool(ver.get("privacy_guards_intact", False)) and (bool(ver.get("privacy_guarantees_valid", True)) if is_archival else True)
+
+        if not zero_pii:
+            all_zero_pii = False
+
+        # Extract cross-artifact provenance anchors & structural metadata
+        if artifact_kind == "consolidated_dossier":
+            dmeta = _extract_dossier_anchors(raw_json, artifact_label, artifact_kind, "", anchors)
+            if dmeta["domain_count"] is not None:
+                domain_count_observations.append((artifact_label, artifact_kind, dmeta["domain_count"]))
+            if dmeta["hiac_record_count"] is not None and dmeta["hiac_evidence_link_count"] is not None:
+                hicp_hiac_counts.append(
+                    (artifact_label, dmeta["hiac_record_count"], dmeta["hiac_evidence_link_count"])
+                )
+        elif artifact_kind == "archival_manifest":
+            mmeta = _extract_manifest_anchors(raw_json, artifact_label, artifact_kind, "", anchors)
+            if mmeta["domain_count"] is not None:
+                domain_count_observations.append((artifact_label, artifact_kind, mmeta["domain_count"]))
+        elif artifact_kind in ("reproducibility_bundle", "reproducibility_zip"):
+            if isinstance(raw_json.get("consolidated_dossier"), dict):
+                dmeta = _extract_dossier_anchors(
+                    raw_json["consolidated_dossier"],
+                    artifact_label,
+                    artifact_kind,
+                    "consolidated_dossier.",
+                    anchors,
+                )
+                if dmeta["domain_count"] is not None:
+                    domain_count_observations.append((artifact_label, f"{artifact_kind}.dossier", dmeta["domain_count"]))
+                if dmeta["hiac_record_count"] is not None and dmeta["hiac_evidence_link_count"] is not None:
+                    hicp_hiac_counts.append(
+                        (f"{artifact_label} (consolidated_dossier)", dmeta["hiac_record_count"], dmeta["hiac_evidence_link_count"])
+                    )
+            if isinstance(raw_json.get("manifest"), dict):
+                mmeta = _extract_manifest_anchors(
+                    raw_json["manifest"],
+                    artifact_label,
+                    artifact_kind,
+                    "manifest.",
+                    anchors,
+                )
+                if mmeta["domain_count"] is not None:
+                    domain_count_observations.append((artifact_label, f"{artifact_kind}.manifest", mmeta["domain_count"]))
+            if isinstance(raw_json.get("compliance_attestation"), dict):
+                ameta = _extract_attestation_anchors(
+                    raw_json["compliance_attestation"],
+                    artifact_label,
+                    artifact_kind,
+                    "compliance_attestation.",
+                    anchors,
+                )
+                if ameta["ontology_invariant_status"] is not None:
+                    hiat_ontology_statuses.append(
+                        (f"{artifact_label} (compliance_attestation)", ameta["ontology_invariant_status"])
+                    )
+        elif artifact_kind == "compliance_attestation":
+            ameta = _extract_attestation_anchors(raw_json, artifact_label, artifact_kind, "", anchors)
+            if ameta["ontology_invariant_status"] is not None:
+                hiat_ontology_statuses.append((artifact_label, ameta["ontology_invariant_status"]))
+        elif artifact_kind == "atlas_domain_coverage":
+            declared_atlas_sha = raw_json.get("atlas_coverage_sha256")
+            if isinstance(declared_atlas_sha, str) and declared_atlas_sha:
+                anchors["atlas_coverage_sha256"].append(
+                    {
+                        "artifact_label": artifact_label,
+                        "artifact_kind": artifact_kind,
+                        "field_path": "atlas_coverage_sha256",
+                        "digest": declared_atlas_sha,
+                    }
+                )
+            if isinstance(raw_json.get("summary"), dict):
+                hiac_summaries.append((artifact_label, raw_json["summary"]))
+
+        artifacts_out.append(
+            {
+                "artifact_label": artifact_label,
+                "artifact_kind": artifact_kind,
+                "detected_schema": detected_schema,
+                "generated_at": generated_at,
+                "canonical_sha256": canonical_sha256,
+                "valid": valid,
+                "zero_pii": zero_pii,
+                "errors": sorted(errors),
+            }
+        )
+
+    artifacts_out.sort(
+        key=lambda a: (a["artifact_kind"], a["detected_schema"], a["canonical_sha256"], a["artifact_label"])
+    )
+
+    # 1. Build deterministic anchor checks
+    anchor_checks: list[dict[str, Any]] = []
+    for anchor_key in PROVENANCE_RECONCILIATION_ANCHOR_KEYS:
+        obs = sorted(
+            anchors[anchor_key],
+            key=lambda o: (o["artifact_kind"], o["artifact_label"], o["field_path"], o["digest"]),
+        )
+        distinct_digests = sorted({o["digest"] for o in obs})
+        sources_checked = len(obs)
+        if sources_checked == 0:
+            status = "ausente"
+            consistent = True
+        elif sources_checked == 1:
+            status = "fonte_unica"
+            consistent = True
+        elif len(distinct_digests) == 1:
+            status = "conciliado"
+            consistent = True
+        else:
+            status = "divergente"
+            consistent = False
+            global_errors.append(
+                f"Âncora criptográfica '{anchor_key}' divergente entre {sources_checked} observações ({len(distinct_digests)} digests distintos)."
+            )
+        anchor_checks.append(
+            {
+                "anchor_key": anchor_key,
+                "sources_checked": sources_checked,
+                "distinct_digests": distinct_digests,
+                "status": status,
+                "consistent": consistent,
+                "observations": obs,
+            }
+        )
+
+    # 2. Build deterministic coverage & structural cross-checks
+    coverage_checks: list[dict[str, Any]] = []
+
+    # 2a. HIAC summary vs HICP HIAC domain counts
+    if hiac_summaries and hicp_hiac_counts:
+        hiac_pairs = sorted(
+            (lbl, int(s["total_atlas_nodes"]), int(s["total_evidence_links"]))
+            for lbl, s in hiac_summaries
+        )
+        hicp_pairs = sorted(hicp_hiac_counts)
+        hiac_vals = {(n, e) for _, n, e in hiac_pairs}
+        hicp_vals = {(n, e) for _, n, e in hicp_pairs}
+        consistent = len(hiac_vals) == 1 and hiac_vals == hicp_vals
+        if not consistent:
+            global_errors.append(
+                "Divergência de cobertura entre HIAC (total_atlas_nodes/total_evidence_links) e domínio HIAC no HICP."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "hiac_vs_hicp_counts",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": (
+                    f"HIAC={sorted(list(hiac_vals))}, HICP[HIAC]={sorted(list(hicp_vals))} "
+                    "(tuplas [total_atlas_nodes, total_evidence_links])."
+                ),
+            }
+        )
+    else:
+        coverage_checks.append(
+            {
+                "check_id": "hiac_vs_hicp_counts",
+                "status": "nao_aplicavel",
+                "consistent": True,
+                "detail": "Requer ao menos um artefato HIAC e um artefato HICP/HIAB no conjunto.",
+            }
+        )
+
+    # 2b. HIAC nodes_with_links vs HIAT ontology_atlas_coverage invariant
+    if hiac_summaries and hiat_ontology_statuses:
+        expected_statuses = sorted(
+            {"atendido" if int(s["nodes_with_links"]) > 0 else "observacao_descritiva" for _, s in hiac_summaries}
+        )
+        observed_statuses = sorted({st for _, st in hiat_ontology_statuses})
+        consistent = len(expected_statuses) == 1 and expected_statuses == observed_statuses
+        if not consistent:
+            global_errors.append(
+                f"Invariante HIAT ontology_atlas_coverage ({observed_statuses}) diverge da cobertura HIAC ({expected_statuses})."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "hiac_vs_hiat_ontology_invariant",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": f"Esperado por HIAC={expected_statuses}, observado em HIAT={observed_statuses}.",
+            }
+        )
+    else:
+        coverage_checks.append(
+            {
+                "check_id": "hiac_vs_hiat_ontology_invariant",
+                "status": "nao_aplicavel",
+                "consistent": True,
+                "detail": "Requer ao menos um artefato HIAC e um artefato HIAT/HIAB no conjunto.",
+            }
+        )
+
+    # 2c. Multidomain count alignment across HICP / HIAE / HIAB
+    if len(domain_count_observations) >= 2:
+        distinct_counts = sorted({cnt for _, _, cnt in domain_count_observations})
+        consistent = len(distinct_counts) == 1
+        if not consistent:
+            global_errors.append(
+                f"Contagem de domínios consolidados divergente entre artefatos: {distinct_counts}."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "multidomain_count_alignment",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": f"Contagens observadas em {len(domain_count_observations)} fontes: {distinct_counts}.",
+            }
+        )
+    else:
+        coverage_checks.append(
+            {
+                "check_id": "multidomain_count_alignment",
+                "status": "nao_aplicavel",
+                "consistent": True,
+                "detail": "Requer pelo menos 2 fontes de domínios consolidados (HICP/HIAE/HIAB).",
+            }
+        )
+
+    # 3. Custody ledger inclusion reconciliation
+    ledger_canonical_sets.sort(key=lambda item: item[0])
+    non_ledger_artifacts = [a for a in artifacts_out if a["artifact_kind"] != "custody_ledger"]
+    inclusion_items: list[dict[str, Any]] = []
+    covered_count = 0
+    missing_count = 0
+    for a in non_ledger_artifacts:
+        matching = [lbl for lbl, hset in ledger_canonical_sets if a["canonical_sha256"] in hset]
+        in_ledger = len(matching) > 0
+        if ledger_canonical_sets:
+            if in_ledger:
+                covered_count += 1
+            else:
+                missing_count += 1
+                global_errors.append(
+                    f"Artefato '{a['artifact_label']}' ({a['artifact_kind']}) não encontrado em nenhum livro-razão HIAG fornecido."
+                )
+        inclusion_items.append(
+            {
+                "artifact_label": a["artifact_label"],
+                "artifact_kind": a["artifact_kind"],
+                "canonical_sha256": a["canonical_sha256"],
+                "in_ledger": in_ledger,
+                "matching_ledgers": matching,
+            }
+        )
+
+    ledgers_provided = sum(1 for a in artifacts_out if a["artifact_kind"] == "custody_ledger")
+    all_covered = (ledgers_provided == 0) or (missing_count == 0 and len(ledger_canonical_sets) == ledgers_provided)
+    custody_inclusion = {
+        "ledgers_provided": ledgers_provided,
+        "non_ledger_artifacts_total": len(non_ledger_artifacts),
+        "covered_in_ledger": covered_count,
+        "missing_from_ledger": missing_count,
+        "all_covered": all_covered,
+        "items": inclusion_items,
+    }
+
+    total_artifacts = len(artifacts_out)
+    valid_artifacts = sum(1 for a in artifacts_out if a["valid"])
+    invalid_artifacts = total_artifacts - valid_artifacts
+    reconciled_anchors = sum(1 for c in anchor_checks if c["status"] == "conciliado")
+    divergent_anchors = sum(1 for c in anchor_checks if c["status"] == "divergente")
+    single_source_anchors = sum(1 for c in anchor_checks if c["status"] == "fonte_unica")
+    absent_anchors = sum(1 for c in anchor_checks if c["status"] == "ausente")
+    divergent_coverage = sum(1 for c in coverage_checks if not c["consistent"])
+
+    for a in artifacts_out:
+        if not a["valid"]:
+            global_errors.append(
+                f"Artefato inválido '{a['artifact_label']}' ({a['artifact_kind']}): {'; '.join(a['errors'])}"
+            )
+    if not all_zero_pii:
+        global_errors.append(
+            "Contrato zero-PII violado em ao menos um artefato do conjunto reconciliado."
+        )
+
+    reconciliation_valid = (
+        invalid_artifacts == 0
+        and divergent_anchors == 0
+        and divergent_coverage == 0
+        and all_covered
+        and all_zero_pii
+        and len(global_errors) == 0
+    )
+
+    summary = {
+        "total_artifacts": total_artifacts,
+        "valid_artifacts": valid_artifacts,
+        "invalid_artifacts": invalid_artifacts,
+        "reconciled_anchors": reconciled_anchors,
+        "divergent_anchors": divergent_anchors,
+        "single_source_anchors": single_source_anchors,
+        "absent_anchors": absent_anchors,
+        "coverage_checks_divergent": divergent_coverage,
+        "all_artifacts_valid": invalid_artifacts == 0,
+        "all_anchors_consistent": divergent_anchors == 0,
+        "all_coverage_checks_consistent": divergent_coverage == 0,
+        "all_zero_pii": all_zero_pii,
+        "reconciliation_valid": reconciliation_valid,
+    }
+
+    report: dict[str, Any] = {
+        "schema": PROVENANCE_RECONCILIATION_SCHEMA,
+        "version": PROVENANCE_RECONCILIATION_VERSION,
+        "hash_algorithm": "sha256",
+        "canonicalization": "rfc8785_sorted_keys_utf8",
+        "reconciliation_valid": reconciliation_valid,
+        "abstention_statement": PROVENANCE_RECONCILIATION_ABSTENTION_TEXT,
+        "private_fields_excluded": list(COMPLIANCE_ATTESTATION_PRIVATE_FIELDS),
+        "summary": summary,
+        "artifacts": artifacts_out,
+        "anchor_checks": anchor_checks,
+        "coverage_checks": coverage_checks,
+        "custody_inclusion": custody_inclusion,
+        "errors": sorted(set(global_errors)),
+    }
+    report["reconciliation_sha256"] = compute_reconciliation_sha256(report)
+    return report
+
+
+def reconcile_artifact_paths(paths: list[Path]) -> dict[str, Any]:
+    if len(paths) < 2:
+        raise SnapshotValidationError(
+            "Uso inválido de --reconcile-artifacts: informe pelo menos 2 arquivos de artefatos."
+        )
+    inputs: list[tuple[str, Any]] = []
+    zip_paths: dict[int, Path] = {}
+    for idx, path in enumerate(paths):
+        try:
+            raw_bytes = path.read_bytes()
+        except OSError as exc:
+            raise SnapshotValidationError(f"Não foi possível ler '{path}': {exc}") from exc
+        if _is_zip_artifact(path, raw_bytes):
+            zip_paths[idx] = path
+            inputs.append((path.name, None))
+        else:
+            try:
+                raw_json = json.loads(raw_bytes.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                raise SnapshotValidationError(f"JSON inválido em '{path}': {exc}") from exc
+            inputs.append((path.name, raw_json))
+    return reconcile_artifacts(inputs, zip_paths=zip_paths)
+
+
+def render_reconciliation_html_report(result: dict[str, Any], source_label: str) -> str:
+    esc = html.escape
+    status_label = "CONCILIADO" if result["reconciliation_valid"] else "DIVERGENTE / INVÁLIDO"
+    s = result["summary"]
+    art_rows = "".join(
+        f"<tr><td>{esc(a['artifact_label'])}</td><td><code>{esc(a['artifact_kind'])}</code></td>"
+        f"<td><code>{esc(a['detected_schema'])}</code></td>"
+        f"<td class='{'ok' if a['valid'] else 'fail'}'>{'OK' if a['valid'] else 'FALHA'}</td>"
+        f"<td><code>{esc(a['canonical_sha256'])}</code></td></tr>"
+        for a in result["artifacts"]
+    )
+    anchor_rows = "".join(
+        f"<tr><td><code>{esc(c['anchor_key'])}</code></td><td>{c['sources_checked']}</td>"
+        f"<td class='{'ok' if c['consistent'] else 'fail'}'>{esc(c['status'])}</td>"
+        f"<td>{'<br>'.join('<code>' + esc(d) + '</code>' for d in c['distinct_digests']) or '—'}</td></tr>"
+        for c in result["anchor_checks"]
+    )
+    cov_rows = "".join(
+        f"<tr><td><code>{esc(c['check_id'])}</code></td>"
+        f"<td class='{'ok' if c['consistent'] else 'fail'}'>{esc(c['status'])}</td>"
+        f"<td>{esc(c['detail'])}</td></tr>"
+        for c in result["coverage_checks"]
+    )
+    ci = result["custody_inclusion"]
+    ci_rows = "".join(
+        f"<tr><td>{esc(item['artifact_label'])}</td><td><code>{esc(item['artifact_kind'])}</code></td>"
+        f"<td>{'Sim (' + esc(', '.join(item['matching_ledgers'])) + ')' if item['in_ledger'] else ('Não' if ci['ledgers_provided'] > 0 else 'Sem livro-razão')}</td>"
+        f"<td><code>{esc(item['canonical_sha256'])}</code></td></tr>"
+        for item in ci["items"]
+    )
+    err_html = (
+        "<section><h2>Divergências e achados</h2><ul>"
+        + "".join(f"<li>{esc(e)}</li>" for e in result["errors"])
+        + "</ul></section>"
+        if result["errors"]
+        else "<section><h2>Divergências e achados</h2><p>Nenhuma divergência detectada entre os artefatos.</p></section>"
+    )
+    return "\n".join(
+        [
+            "<!DOCTYPE html>",
+            '<html lang="pt-BR">',
+            "<head>",
+            '<meta charset="utf-8">',
+            "<title>HIRS Ultra — Reconciliação Determinística de Proveniência (HIRP)</title>",
+            "<style>",
+            "body{font-family:system-ui,-apple-system,sans-serif;max-width:1040px;margin:2rem auto;padding:0 1rem;color:#111827;line-height:1.5}",
+            "h1,h2{color:#0f172a}table{width:100%;border-collapse:collapse;margin:1rem 0}",
+            "th,td{border:1px solid #cbd5e1;padding:0.5rem;text-align:left;word-break:break-word}",
+            "th{background:#f1f5f9}code{font-family:ui-monospace,monospace;font-size:0.88em}",
+            ".ok{color:#065f46;font-weight:700}.fail{color:#991b1b;font-weight:700}",
+            "</style>",
+            "</head>",
+            "<body>",
+            "<h1>HIRS Ultra — Reconciliação Determinística de Proveniência e Cobertura (HIRP)</h1>",
+            f"<p><strong>Entradas:</strong> {esc(source_label)} | <strong>Estado:</strong> <span class='{'ok' if result['reconciliation_valid'] else 'fail'}'>{status_label}</span></p>",
+            f"<p><strong>reconciliation_sha256:</strong> <code>{esc(result['reconciliation_sha256'])}</code></p>",
+            f"<p><strong>Abstenção científica explícita:</strong> {esc(result['abstention_statement'])}</p>",
+            f"<p><strong>Resumo factual:</strong> {s['valid_artifacts']}/{s['total_artifacts']} artefatos válidos | {s['reconciled_anchors']} âncoras conciliadas | {s['divergent_anchors']} âncoras divergentes | zero PII: {'sim' if s['all_zero_pii'] else 'não'}.</p>",
+            "<section><h2>Artefatos auditados</h2><table><thead><tr><th>Artefato</th><th>Tipo</th><th>Esquema</th><th>Estado</th><th>SHA-256 canônico</th></tr></thead><tbody>"
+            + art_rows
+            + "</tbody></table></section>",
+            "<section><h2>Âncoras criptográficas cruzadas</h2><table><thead><tr><th>Âncora</th><th>Fontes</th><th>Estado</th><th>Digests observados</th></tr></thead><tbody>"
+            + anchor_rows
+            + "</tbody></table></section>",
+            "<section><h2>Checagens de cobertura e alinhamento estrutural</h2><table><thead><tr><th>Checagem</th><th>Estado</th><th>Detalhe factual</th></tr></thead><tbody>"
+            + cov_rows
+            + "</tbody></table></section>",
+            f"<section><h2>Inclusão na cadeia de custódia (HIAG)</h2><p>Livros-razão fornecidos: {ci['ledgers_provided']} | Cobertos: {ci['covered_in_ledger']} | Ausentes: {ci['missing_from_ledger']}</p>"
+            + "<table><thead><tr><th>Artefato</th><th>Tipo</th><th>Presente na cadeia</th><th>SHA-256 canônico</th></tr></thead><tbody>"
+            + ci_rows
+            + "</tbody></table></section>",
+            err_html,
+            "</body>",
+            "</html>",
+        ]
+    ) + "\n"
+
+
+def _format_human_reconciliation(result: dict[str, Any], source_label: str) -> str:
+    status = "CONCILIADO" if result["reconciliation_valid"] else "DIVERGENTE / INVÁLIDO"
+    s = result["summary"]
+    lines = [
+        f"Reconciliação Determinística de Proveniência (HIRP): {status}",
+        f"  Entradas: {source_label}",
+        f"  Artefatos: {s['valid_artifacts']}/{s['total_artifacts']} válidos",
+        f"  Âncoras SHA-256: {s['reconciled_anchors']} conciliadas, {s['single_source_anchors']} fonte única, {s['divergent_anchors']} divergentes, {s['absent_anchors']} ausentes",
+        f"  reconciliation_sha256: {result['reconciliation_sha256']}",
+    ]
+    if result["errors"]:
+        lines.append("  Divergências / Erros:")
+        for err in result["errors"]:
+            lines.append(f"    - {err}")
+    return "\n".join(lines)
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -4049,6 +5097,21 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica offline um atestado descritivo de conformidade científica (hirs-ultra.analysis.compliance-attestation/v1).",
     )
     parser.add_argument(
+        "--verify-atlas-coverage",
+        type=Path,
+        default=None,
+        metavar="ATLAS_COVERAGE_JSON",
+        help="Verifica offline um mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios (hirs-ultra.evidence.atlas-domain-coverage/v1).",
+    )
+    parser.add_argument(
+        "--reconcile-artifacts",
+        type=Path,
+        nargs="+",
+        default=None,
+        metavar="ARTIFACT",
+        help="Reconcilia determinísticamente proveniência SHA-256, cobertura e custódia entre 2+ artefatos HIRS Ultra (HICP, HIAE, HIAB JSON/ZIP, HIAT, HIAC, HIAG).",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite resultado estruturado em JSON.",
@@ -4074,6 +5137,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.verify_ledger,
                 args.compare_ledgers,
                 args.verify_attestation,
+                args.verify_atlas_coverage,
+                args.reconcile_artifacts,
             )
             if flag is not None
         )
@@ -4081,8 +5146,48 @@ def main(argv: list[str] | None = None) -> int:
             special_modes == 1 and (args.series is not None or args.diff is not None or args.snapshot is not None)
         ):
             raise SnapshotValidationError(
-                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --append-ledger, --verify-ledger, --compare-ledgers e --verify-attestation são mutuamente exclusivos entre si e com outros modos."
+                "Modos --verify-bundle, --export-zip, --verify-zip, --batch-audit, --append-ledger, --verify-ledger, --compare-ledgers, --verify-attestation, --verify-atlas-coverage e --reconcile-artifacts são mutuamente exclusivos entre si e com outros modos."
             )
+
+        if args.verify_atlas_coverage is not None:
+            raw_hiac = _load_json_file(args.verify_atlas_coverage)
+            result = verify_atlas_domain_coverage(raw_hiac)
+            ok = bool(result["atlas_coverage_valid"])
+            if args.html_report is not None:
+                html_content = render_atlas_coverage_html_report(
+                    result, str(args.verify_atlas_coverage)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML HIAC em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_atlas_coverage(result, str(args.verify_atlas_coverage)))
+            return 0 if ok else 1
+
+        if args.reconcile_artifacts is not None:
+            result = reconcile_artifact_paths(args.reconcile_artifacts)
+            ok = bool(result["reconciliation_valid"])
+            source_label = ", ".join(p.name for p in args.reconcile_artifacts)
+            if args.html_report is not None:
+                html_content = render_reconciliation_html_report(result, source_label)
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML de reconciliação em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_reconciliation(result, source_label))
+            return 0 if ok else 1
 
         if args.verify_attestation is not None:
             raw_att = _load_json_file(args.verify_attestation)

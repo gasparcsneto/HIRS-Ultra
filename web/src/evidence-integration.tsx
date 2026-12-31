@@ -3499,6 +3499,7 @@ export type CustodyArtifactKind =
   | 'reproducibility_bundle'
   | 'reproducibility_zip'
   | 'compliance_attestation'
+  | 'atlas_domain_coverage'
 
 export interface CustodyLedgerEntry {
   sequence_index: number
@@ -3709,6 +3710,19 @@ export async function buildCustodyLedgerOffline(
         raw_file_sha256: item.rawFileSha256 ?? null,
         valid: ver.valid,
         errors: ver.reasons,
+      })
+    } else if (obj.schema === ATLAS_DOMAIN_COVERAGE_SCHEMA) {
+      const ver = await verifyAtlasDomainCoverageOffline(item.raw, item.label)
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: 'atlas_domain_coverage',
+        detected_schema: ATLAS_DOMAIN_COVERAGE_SCHEMA,
+        generated_at: ver.generated_at,
+        canonical_sha256: ver.recomputed_atlas_coverage_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.atlas_coverage_valid,
+        errors: ver.errors,
       })
     } else {
       const ver = await verifyLocalSnapshotOffline(item.raw, item.label)
@@ -4871,4 +4885,1056 @@ export function buildPrintableComplianceAttestationHtml(
     '</body>',
     '</html>',
   ].join('\n') + '\n'
+}
+
+
+// ── HIAC + HIRP: Verificação Offline Canônica HIAC e Reconciliação Cruzada ────
+
+export const ATLAS_DOMAIN_COVERAGE_SCHEMA = 'hirs-ultra.evidence.atlas-domain-coverage/v1'
+export const ATLAS_COVERAGE_VERIFICATION_SCHEMA = 'hirs-ultra.analysis.atlas-coverage-verification/v1'
+export const PROVENANCE_RECONCILIATION_SCHEMA = 'hirs-ultra.analysis.provenance-reconciliation/v1'
+export const PROVENANCE_RECONCILIATION_VERSION = '1.0.0'
+
+export const PROVENANCE_RECONCILIATION_ANCHOR_KEYS = [
+  'master_sha256',
+  'manifest_sha256',
+  'governance_sha256',
+  'structural_integrity_sha256',
+  'atlas_coverage_sha256',
+  'attestation_sha256',
+] as const
+
+export type ProvenanceReconciliationAnchorKey = (typeof PROVENANCE_RECONCILIATION_ANCHOR_KEYS)[number]
+
+export const ATLAS_COVERAGE_ABSTENTION_TEXT =
+  'Verificação offline estritamente descritiva do Mapa de Cobertura Ontológica Atlas ↔ 12 domínios (HIAC). ' +
+  'Confere exclusivamente contagens inteiras de perspectivas, nós e vínculos, exclusão estrutural de PII e ' +
+  'integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca ' +
+  'representando intensidade de traço, confiabilidade psicométrica, índice composto, ranking ou diagnóstico.'
+
+export const PROVENANCE_RECONCILIATION_ABSTENTION_TEXT =
+  'Reconciliação determinística offline estritamente descritiva de proveniência criptográfica (SHA-256), ' +
+  'contagens de cobertura e inclusão em cadeia de custódia entre artefatos HIRS Ultra. Mantém abstenção ' +
+  'explícita de inferência conjunta ou clínica e nunca produz escore psicométrico, índice composto, ' +
+  'confiabilidade, tendência longitudinal, progressão clínica, ranking ou diagnóstico.'
+
+const RECONCILIATION_PRIVATE_FIELDS = ['personal_entries.narrative', 'personal_profile.alias'] as const
+
+export interface AtlasCoverageVerification {
+  schema: typeof ATLAS_COVERAGE_VERIFICATION_SCHEMA
+  file_name: string
+  atlas_coverage_schema: string
+  atlas_coverage_version: string
+  generated_at: string
+  atlas_coverage_valid: boolean
+  atlas_coverage_sha256_valid: boolean
+  summary_counts_valid: boolean
+  privacy_hygiene_valid: boolean
+  abstention_present: boolean
+  declared_atlas_coverage_sha256: string
+  recomputed_atlas_coverage_sha256: string
+  summary: AtlasDomainCoverage['summary']
+  private_fields_excluded: string[]
+  errors: string[]
+  abstention_statement: string
+}
+
+function asNonNegInt(value: unknown, field: string): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) {
+    throw new Error(`Campo '${field}' deve ser um inteiro não negativo.`)
+  }
+  return value
+}
+
+function asStrictString(value: unknown, field: string): string {
+  if (typeof value !== 'string') {
+    throw new Error(`Campo '${field}' deve ser uma string.`)
+  }
+  return value
+}
+
+function asStrictBool(value: unknown, field: string): boolean {
+  if (typeof value !== 'boolean') {
+    throw new Error(`Campo '${field}' deve ser booleano.`)
+  }
+  return value
+}
+
+function asStrictStringArray(value: unknown, field: string): string[] {
+  if (!Array.isArray(value) || value.some((item) => typeof item !== 'string')) {
+    throw new Error(`Campo '${field}' deve ser uma lista de strings.`)
+  }
+  return value as string[]
+}
+
+function buildAtlasCoverageHashPayload(obj: Record<string, unknown>) {
+  const schema = asStrictString(obj.schema, 'schema')
+  if (!('ontology_release' in obj)) {
+    throw new Error("Campo obrigatório 'ontology_release' ausente no artefato HIAC.")
+  }
+  const summaryRaw = obj.summary
+  if (!summaryRaw || typeof summaryRaw !== 'object' || Array.isArray(summaryRaw)) {
+    throw new Error("Campo 'summary' inválido no artefato HIAC.")
+  }
+  const sr = summaryRaw as Record<string, unknown>
+  const summary = {
+    total_atlas_perspectives: asNonNegInt(sr.total_atlas_perspectives, 'summary.total_atlas_perspectives'),
+    perspectives_with_links: asNonNegInt(sr.perspectives_with_links, 'summary.perspectives_with_links'),
+    perspectives_without_links: asNonNegInt(sr.perspectives_without_links, 'summary.perspectives_without_links'),
+    total_atlas_nodes: asNonNegInt(sr.total_atlas_nodes, 'summary.total_atlas_nodes'),
+    nodes_with_links: asNonNegInt(sr.nodes_with_links, 'summary.nodes_with_links'),
+    nodes_without_links: asNonNegInt(sr.nodes_without_links, 'summary.nodes_without_links'),
+    total_evidence_links: asNonNegInt(sr.total_evidence_links, 'summary.total_evidence_links'),
+    distinct_source_methods_linked: asNonNegInt(sr.distinct_source_methods_linked, 'summary.distinct_source_methods_linked'),
+    consolidated_domains_total: asNonNegInt(sr.consolidated_domains_total, 'summary.consolidated_domains_total'),
+    consolidated_domains_with_records: asNonNegInt(sr.consolidated_domains_with_records, 'summary.consolidated_domains_with_records'),
+  }
+
+  if (!Array.isArray(obj.perspectives)) {
+    throw new Error("Campo 'perspectives' inválido no artefato HIAC.")
+  }
+  const perspectives = obj.perspectives.map((p, idx) => {
+    if (!p || typeof p !== 'object' || Array.isArray(p)) {
+      throw new Error(`Campo 'perspectives[${idx}]' deve ser objeto.`)
+    }
+    const pd = p as Record<string, unknown>
+    return {
+      perspective_key: asStrictString(pd.perspective_key, `perspectives[${idx}].perspective_key`),
+      perspective_label: asStrictString(pd.perspective_label, `perspectives[${idx}].perspective_label`),
+      total_nodes: asNonNegInt(pd.total_nodes, `perspectives[${idx}].total_nodes`),
+      nodes_with_links: asNonNegInt(pd.nodes_with_links, `perspectives[${idx}].nodes_with_links`),
+      nodes_without_links: asNonNegInt(pd.nodes_without_links, `perspectives[${idx}].nodes_without_links`),
+      evidence_link_count: asNonNegInt(pd.evidence_link_count, `perspectives[${idx}].evidence_link_count`),
+      distinct_methods: asStrictStringArray(pd.distinct_methods, `perspectives[${idx}].distinct_methods`),
+      related_domain_codes: asStrictStringArray(pd.related_domain_codes, `perspectives[${idx}].related_domain_codes`),
+    }
+  })
+
+  if (!Array.isArray(obj.nodes)) {
+    throw new Error("Campo 'nodes' inválido no artefato HIAC.")
+  }
+  const nodes = obj.nodes.map((n, idx) => {
+    if (!n || typeof n !== 'object' || Array.isArray(n)) {
+      throw new Error(`Campo 'nodes[${idx}]' deve ser objeto.`)
+    }
+    const nd = n as Record<string, unknown>
+    return {
+      node_id: asStrictString(nd.node_id, `nodes[${idx}].node_id`),
+      node_label: asStrictString(nd.node_label, `nodes[${idx}].node_label`),
+      perspective_key: asStrictString(nd.perspective_key, `nodes[${idx}].perspective_key`),
+      evidence_link_count: asNonNegInt(nd.evidence_link_count, `nodes[${idx}].evidence_link_count`),
+      distinct_methods: asStrictStringArray(nd.distinct_methods, `nodes[${idx}].distinct_methods`),
+      has_links: asStrictBool(nd.has_links, `nodes[${idx}].has_links`),
+      coverage_status: asStrictString(nd.coverage_status, `nodes[${idx}].coverage_status`),
+    }
+  })
+
+  if (!Array.isArray(obj.domain_bridge)) {
+    throw new Error("Campo 'domain_bridge' inválido no artefato HIAC.")
+  }
+  const domain_bridge = obj.domain_bridge.map((b, idx) => {
+    if (!b || typeof b !== 'object' || Array.isArray(b)) {
+      throw new Error(`Campo 'domain_bridge[${idx}]' deve ser objeto.`)
+    }
+    const bd = b as Record<string, unknown>
+    return {
+      phase_code: asStrictString(bd.phase_code, `domain_bridge[${idx}].phase_code`),
+      domain_key: asStrictString(bd.domain_key, `domain_bridge[${idx}].domain_key`),
+      section_anchor: asStrictString(bd.section_anchor, `domain_bridge[${idx}].section_anchor`),
+      record_count: asNonNegInt(bd.record_count, `domain_bridge[${idx}].record_count`),
+      evidence_link_count: asNonNegInt(bd.evidence_link_count, `domain_bridge[${idx}].evidence_link_count`),
+      covered_perspectives: asStrictStringArray(bd.covered_perspectives, `domain_bridge[${idx}].covered_perspectives`),
+    }
+  })
+
+  const privacyRaw = obj.privacy_hygiene
+  if (!privacyRaw || typeof privacyRaw !== 'object' || Array.isArray(privacyRaw)) {
+    throw new Error("Campo 'privacy_hygiene' inválido no artefato HIAC.")
+  }
+  const pr = privacyRaw as Record<string, unknown>
+  const privacy_hygiene = {
+    personal_entries_narrative_read: asStrictBool(pr.personal_entries_narrative_read, 'privacy_hygiene.personal_entries_narrative_read'),
+    personal_profile_alias_read: asStrictBool(pr.personal_profile_alias_read, 'privacy_hygiene.personal_profile_alias_read'),
+  }
+  const abstention = asStrictString(obj.abstention, 'abstention')
+
+  return {
+    schema,
+    ontology_release: obj.ontology_release,
+    summary,
+    perspectives,
+    nodes,
+    domain_bridge,
+    privacy_hygiene,
+    abstention,
+  }
+}
+
+export async function computeAtlasDomainCoverageSha256(raw: Record<string, unknown>): Promise<string> {
+  const payload = buildAtlasCoverageHashPayload(raw)
+  return sha256HexRawText(JSON.stringify(payload))
+}
+
+export async function verifyAtlasDomainCoverageOffline(
+  raw: unknown,
+  fileName: string,
+): Promise<AtlasCoverageVerification> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('O arquivo selecionado não contém um objeto JSON válido de cobertura HIAC.')
+  }
+  const obj = raw as Record<string, unknown>
+  const schema = asStrictString(obj.schema, 'schema')
+  if (schema !== ATLAS_DOMAIN_COVERAGE_SCHEMA) {
+    throw new Error(`Esquema HIAC não suportado: '${schema}'. Esperado '${ATLAS_DOMAIN_COVERAGE_SCHEMA}'.`)
+  }
+  const version = asStrictString(obj.version, 'version')
+  const generated_at = asStrictString(obj.generated_at, 'generated_at')
+  const declaredSha = asStrictString(obj.atlas_coverage_sha256, 'atlas_coverage_sha256')
+  const payload = buildAtlasCoverageHashPayload(obj)
+  const recomputedSha = await sha256HexRawText(JSON.stringify(payload))
+
+  const errors: string[] = []
+  const shaValid = declaredSha === recomputedSha
+  if (!shaValid) {
+    errors.push(`atlas_coverage_sha256 divergente: declarado='${declaredSha}', recalculado='${recomputedSha}'.`)
+  }
+
+  const { summary, perspectives, nodes, domain_bridge, privacy_hygiene, abstention } = payload
+  let summaryValid = true
+  if (summary.total_atlas_perspectives !== perspectives.length) {
+    summaryValid = false
+    errors.push(`summary.total_atlas_perspectives (${summary.total_atlas_perspectives}) difere de len(perspectives) (${perspectives.length}).`)
+  }
+  if (summary.perspectives_with_links + summary.perspectives_without_links !== summary.total_atlas_perspectives) {
+    summaryValid = false
+    errors.push('Soma perspectives_with_links + perspectives_without_links difere de total_atlas_perspectives.')
+  }
+  const actualPerspLinked = perspectives.filter((p) => p.nodes_with_links > 0).length
+  if (actualPerspLinked !== summary.perspectives_with_links) {
+    summaryValid = false
+    errors.push(`Contagem efetiva de perspectivas com vínculos (${actualPerspLinked}) difere de summary.perspectives_with_links (${summary.perspectives_with_links}).`)
+  }
+  for (const p of perspectives) {
+    if (p.nodes_with_links + p.nodes_without_links !== p.total_nodes) {
+      summaryValid = false
+      errors.push(`Perspectiva '${p.perspective_key}': nodes_with_links + nodes_without_links != total_nodes.`)
+    }
+  }
+  if (summary.total_atlas_nodes !== nodes.length) {
+    summaryValid = false
+    errors.push(`summary.total_atlas_nodes (${summary.total_atlas_nodes}) difere de len(nodes) (${nodes.length}).`)
+  }
+  if (summary.nodes_with_links + summary.nodes_without_links !== summary.total_atlas_nodes) {
+    summaryValid = false
+    errors.push('Soma nodes_with_links + nodes_without_links difere de total_atlas_nodes.')
+  }
+  const actualNodesLinked = nodes.filter((n) => n.has_links).length
+  if (actualNodesLinked !== summary.nodes_with_links) {
+    summaryValid = false
+    errors.push(`Contagem efetiva de nós com vínculos (${actualNodesLinked}) difere de summary.nodes_with_links (${summary.nodes_with_links}).`)
+  }
+  for (const n of nodes) {
+    const expectedHasLinks = n.evidence_link_count > 0
+    const expectedStatus = expectedHasLinks ? 'com_vinculos' : 'sem_vinculos'
+    if (n.has_links !== expectedHasLinks || n.coverage_status !== expectedStatus) {
+      summaryValid = false
+      errors.push(`Nó '${n.node_id}': inconsistência entre evidence_link_count=${n.evidence_link_count}, has_links=${n.has_links} e coverage_status='${n.coverage_status}'.`)
+    }
+  }
+  if (summary.consolidated_domains_total !== domain_bridge.length) {
+    summaryValid = false
+    errors.push(`summary.consolidated_domains_total (${summary.consolidated_domains_total}) difere de len(domain_bridge) (${domain_bridge.length}).`)
+  }
+  const actualDomainsWithRecords = domain_bridge.filter((d) => d.record_count > 0).length
+  if (actualDomainsWithRecords !== summary.consolidated_domains_with_records) {
+    summaryValid = false
+    errors.push(`Contagem efetiva de domínios com registros (${actualDomainsWithRecords}) difere de summary.consolidated_domains_with_records (${summary.consolidated_domains_with_records}).`)
+  }
+
+  const privacyValid =
+    privacy_hygiene.personal_entries_narrative_read === false &&
+    privacy_hygiene.personal_profile_alias_read === false
+  if (!privacyValid) {
+    errors.push('Violação de higiene de privacidade HIAC: personal_entries_narrative_read e personal_profile_alias_read devem ser false.')
+  }
+
+  const abstentionPresent = abstention.trim().length > 0
+  if (!abstentionPresent) {
+    errors.push('Declaração de abstenção científica ausente ou vazia no artefato HIAC.')
+  }
+
+  const valid = shaValid && summaryValid && privacyValid && abstentionPresent && errors.length === 0
+
+  return {
+    schema: ATLAS_COVERAGE_VERIFICATION_SCHEMA,
+    file_name: fileName,
+    atlas_coverage_schema: schema,
+    atlas_coverage_version: version,
+    generated_at,
+    atlas_coverage_valid: valid,
+    atlas_coverage_sha256_valid: shaValid,
+    summary_counts_valid: summaryValid,
+    privacy_hygiene_valid: privacyValid,
+    abstention_present: abstentionPresent,
+    declared_atlas_coverage_sha256: declaredSha,
+    recomputed_atlas_coverage_sha256: recomputedSha,
+    summary,
+    private_fields_excluded: [...RECONCILIATION_PRIVATE_FIELDS],
+    errors,
+    abstention_statement: ATLAS_COVERAGE_ABSTENTION_TEXT,
+  }
+}
+
+export interface LocalReconciliationArtifactInput {
+  label: string
+  raw: unknown
+}
+
+export interface ProvenanceReconciliationArtifactItem {
+  artifact_label: string
+  artifact_kind: string
+  detected_schema: string
+  generated_at: string | null
+  canonical_sha256: string
+  valid: boolean
+  zero_pii: boolean
+  errors: string[]
+}
+
+export interface ProvenanceReconciliationAnchorObservation {
+  artifact_label: string
+  artifact_kind: string
+  field_path: string
+  digest: string
+}
+
+export interface ProvenanceReconciliationAnchorCheck {
+  anchor_key: ProvenanceReconciliationAnchorKey
+  sources_checked: number
+  distinct_digests: string[]
+  status: 'conciliado' | 'divergente' | 'fonte_unica' | 'ausente'
+  consistent: boolean
+  observations: ProvenanceReconciliationAnchorObservation[]
+}
+
+export interface ProvenanceReconciliationCoverageCheck {
+  check_id: string
+  status: 'conciliado' | 'divergente' | 'nao_aplicavel'
+  consistent: boolean
+  detail: string
+}
+
+export interface ProvenanceReconciliationCustodyItem {
+  artifact_label: string
+  artifact_kind: string
+  canonical_sha256: string
+  in_ledger: boolean
+  matching_ledgers: string[]
+}
+
+export interface ProvenanceReconciliationReport {
+  schema: typeof PROVENANCE_RECONCILIATION_SCHEMA
+  version: typeof PROVENANCE_RECONCILIATION_VERSION
+  hash_algorithm: 'sha256'
+  canonicalization: 'rfc8785_sorted_keys_utf8'
+  reconciliation_valid: boolean
+  abstention_statement: string
+  private_fields_excluded: string[]
+  summary: {
+    total_artifacts: number
+    valid_artifacts: number
+    invalid_artifacts: number
+    reconciled_anchors: number
+    divergent_anchors: number
+    single_source_anchors: number
+    absent_anchors: number
+    coverage_checks_divergent: number
+    all_artifacts_valid: boolean
+    all_anchors_consistent: boolean
+    all_coverage_checks_consistent: boolean
+    all_zero_pii: boolean
+    reconciliation_valid: boolean
+  }
+  artifacts: ProvenanceReconciliationArtifactItem[]
+  anchor_checks: ProvenanceReconciliationAnchorCheck[]
+  coverage_checks: ProvenanceReconciliationCoverageCheck[]
+  custody_inclusion: {
+    ledgers_provided: number
+    non_ledger_artifacts_total: number
+    covered_in_ledger: number
+    missing_from_ledger: number
+    all_covered: boolean
+    items: ProvenanceReconciliationCustodyItem[]
+  }
+  errors: string[]
+  reconciliation_sha256: string
+}
+
+function cmpAscii(a: string, b: string): number {
+  return a < b ? -1 : a > b ? 1 : 0
+}
+
+function extractDossierAnchorsWeb(
+  rawJson: Record<string, unknown>,
+  artifactLabel: string,
+  artifactKind: string,
+  prefix: string,
+  anchors: Record<ProvenanceReconciliationAnchorKey, ProvenanceReconciliationAnchorObservation[]>,
+) {
+  const container =
+    rawJson.dossier && typeof rawJson.dossier === 'object' && !Array.isArray(rawJson.dossier)
+      ? (rawJson.dossier as Record<string, unknown>)
+      : rawJson
+  const meta: { domain_count: number | null; hiac_record_count: number | null; hiac_evidence_link_count: number | null } = {
+    domain_count: null,
+    hiac_record_count: null,
+    hiac_evidence_link_count: null,
+  }
+  if (typeof container.master_sha256 === 'string' && container.master_sha256) {
+    anchors.master_sha256.push({
+      artifact_label: artifactLabel,
+      artifact_kind: artifactKind,
+      field_path: `${prefix}master_sha256`,
+      digest: container.master_sha256,
+    })
+  }
+  if (Array.isArray(container.domains)) {
+    meta.domain_count = container.domains.length
+    const phaseToAnchor: Record<string, ProvenanceReconciliationAnchorKey> = {
+      HICG: 'governance_sha256',
+      HISI: 'structural_integrity_sha256',
+      HIAC: 'atlas_coverage_sha256',
+    }
+    for (const d of container.domains) {
+      if (!d || typeof d !== 'object' || Array.isArray(d)) continue
+      const dm = d as Record<string, unknown>
+      const pcode = typeof dm.phase_code === 'string' ? dm.phase_code : ''
+      const srcSha = typeof dm.source_audit_sha256 === 'string' ? dm.source_audit_sha256 : ''
+      if (pcode in phaseToAnchor && srcSha) {
+        anchors[phaseToAnchor[pcode]].push({
+          artifact_label: artifactLabel,
+          artifact_kind: artifactKind,
+          field_path: `${prefix}domains[${pcode}].source_audit_sha256`,
+          digest: srcSha,
+        })
+      }
+      if (pcode === 'HIAC') {
+        if (typeof dm.record_count === 'number' && Number.isInteger(dm.record_count)) {
+          meta.hiac_record_count = dm.record_count
+        }
+        if (typeof dm.evidence_link_count === 'number' && Number.isInteger(dm.evidence_link_count)) {
+          meta.hiac_evidence_link_count = dm.evidence_link_count
+        }
+      }
+    }
+  }
+  return meta
+}
+
+function extractManifestAnchorsWeb(
+  rawJson: Record<string, unknown>,
+  artifactLabel: string,
+  artifactKind: string,
+  prefix: string,
+  anchors: Record<ProvenanceReconciliationAnchorKey, ProvenanceReconciliationAnchorObservation[]>,
+) {
+  const container =
+    rawJson.manifest && typeof rawJson.manifest === 'object' && !Array.isArray(rawJson.manifest)
+      ? (rawJson.manifest as Record<string, unknown>)
+      : rawJson
+  const meta: { domain_count: number | null } = { domain_count: null }
+  if (typeof container.master_sha256 === 'string' && container.master_sha256) {
+    anchors.master_sha256.push({
+      artifact_label: artifactLabel,
+      artifact_kind: artifactKind,
+      field_path: `${prefix}master_sha256`,
+      digest: container.master_sha256,
+    })
+  }
+  if (typeof container.manifest_sha256 === 'string' && container.manifest_sha256) {
+    anchors.manifest_sha256.push({
+      artifact_label: artifactLabel,
+      artifact_kind: artifactKind,
+      field_path: `${prefix}manifest_sha256`,
+      digest: container.manifest_sha256,
+    })
+  }
+  if (Array.isArray(container.domains)) {
+    meta.domain_count = container.domains.length
+  }
+  const compToAnchor: Record<string, ProvenanceReconciliationAnchorKey> = {
+    consolidated_dossier_master: 'master_sha256',
+    hicg_governance: 'governance_sha256',
+    hisi_structural_integrity: 'structural_integrity_sha256',
+    hiac_atlas_coverage: 'atlas_coverage_sha256',
+  }
+  if (Array.isArray(container.component_digests)) {
+    for (const c of container.component_digests) {
+      if (!c || typeof c !== 'object' || Array.isArray(c)) continue
+      const cm = c as Record<string, unknown>
+      const ckey = typeof cm.component_key === 'string' ? cm.component_key : ''
+      const csha = typeof cm.sha256 === 'string' ? cm.sha256 : ''
+      if (ckey in compToAnchor && csha) {
+        anchors[compToAnchor[ckey]].push({
+          artifact_label: artifactLabel,
+          artifact_kind: artifactKind,
+          field_path: `${prefix}component_digests[${ckey}].sha256`,
+          digest: csha,
+        })
+      }
+    }
+  }
+  return meta
+}
+
+function extractAttestationAnchorsWeb(
+  rawAtt: Record<string, unknown>,
+  artifactLabel: string,
+  artifactKind: string,
+  prefix: string,
+  anchors: Record<ProvenanceReconciliationAnchorKey, ProvenanceReconciliationAnchorObservation[]>,
+) {
+  const meta: { ontology_invariant_status: string | null } = { ontology_invariant_status: null }
+  const srcKeys: ProvenanceReconciliationAnchorKey[] = [
+    'master_sha256',
+    'manifest_sha256',
+    'governance_sha256',
+    'structural_integrity_sha256',
+    'atlas_coverage_sha256',
+  ]
+  if (rawAtt.source_digests && typeof rawAtt.source_digests === 'object' && !Array.isArray(rawAtt.source_digests)) {
+    const sd = rawAtt.source_digests as Record<string, unknown>
+    for (const key of srcKeys) {
+      const val = sd[key]
+      if (typeof val === 'string' && val) {
+        anchors[key].push({
+          artifact_label: artifactLabel,
+          artifact_kind: artifactKind,
+          field_path: `${prefix}source_digests.${key}`,
+          digest: val,
+        })
+      }
+    }
+  }
+  if (rawAtt.integrity && typeof rawAtt.integrity === 'object' && !Array.isArray(rawAtt.integrity)) {
+    const integ = rawAtt.integrity as Record<string, unknown>
+    if (typeof integ.attestation_sha256 === 'string' && integ.attestation_sha256) {
+      anchors.attestation_sha256.push({
+        artifact_label: artifactLabel,
+        artifact_kind: artifactKind,
+        field_path: `${prefix}integrity.attestation_sha256`,
+        digest: integ.attestation_sha256,
+      })
+    }
+  }
+  if (Array.isArray(rawAtt.invariants)) {
+    for (const inv of rawAtt.invariants) {
+      if (inv && typeof inv === 'object' && !Array.isArray(inv)) {
+        const im = inv as Record<string, unknown>
+        if (im.invariant_id === 'ontology_atlas_coverage' && typeof im.status === 'string') {
+          meta.ontology_invariant_status = im.status
+        }
+      }
+    }
+  }
+  return meta
+}
+
+export async function computeProvenanceReconciliationSha256(
+  report: Omit<ProvenanceReconciliationReport, 'reconciliation_sha256'>,
+): Promise<string> {
+  const canonicalPayload = {
+    schema: report.schema,
+    version: report.version,
+    abstention_statement: report.abstention_statement,
+    private_fields_excluded: report.private_fields_excluded,
+    summary: report.summary,
+    artifacts: report.artifacts,
+    anchor_checks: report.anchor_checks,
+    coverage_checks: report.coverage_checks,
+    custody_inclusion: report.custody_inclusion,
+  }
+  return sha256HexRawText(JSON.stringify(sortJsonKeysDeep(canonicalPayload)))
+}
+
+export async function reconcileArtifactsOffline(
+  inputs: LocalReconciliationArtifactInput[],
+): Promise<ProvenanceReconciliationReport> {
+  if (inputs.length < 2) {
+    throw new Error('Uso inválido de reconciliação: informe pelo menos 2 artefatos HIRS Ultra.')
+  }
+
+  const anchors: Record<ProvenanceReconciliationAnchorKey, ProvenanceReconciliationAnchorObservation[]> = {
+    master_sha256: [],
+    manifest_sha256: [],
+    governance_sha256: [],
+    structural_integrity_sha256: [],
+    atlas_coverage_sha256: [],
+    attestation_sha256: [],
+  }
+
+  const artifactsOut: ProvenanceReconciliationArtifactItem[] = []
+  const ledgerCanonicalSets: Array<[string, Set<string>]> = []
+  const hiacSummaries: Array<[string, AtlasDomainCoverage['summary']]> = []
+  const hicpHiacCounts: Array<[string, number, number]> = []
+  const hiatOntologyStatuses: Array<[string, string]> = []
+  const domainCountObservations: Array<[string, string, number]> = []
+  const globalErrors: string[] = []
+  let allZeroPii = true
+
+  for (let i = 0; i < inputs.length; i += 1) {
+    const item = inputs[i]
+    if (!item.raw || typeof item.raw !== 'object' || Array.isArray(item.raw)) {
+      throw new Error(`Artefato '${item.label}' não contém um objeto JSON válido.`)
+    }
+    const rawJson = item.raw as Record<string, unknown>
+    const schema = rawJson.schema
+
+    let artifactKind: string
+    let detectedSchema: string
+    let generatedAt: string | null
+    let canonicalSha: string
+    let valid: boolean
+    let zeroPii: boolean
+    let errors: string[]
+
+    if (schema === REPRODUCIBILITY_BUNDLE_SCHEMA) {
+      const ver = await verifyReproducibilityBundleOffline(rawJson, item.label)
+      artifactKind = 'reproducibility_bundle'
+      detectedSchema = REPRODUCIBILITY_BUNDLE_SCHEMA
+      generatedAt = ver.generated_at
+      canonicalSha = ver.recomputed_bundle_sha256
+      valid = ver.valid
+      zeroPii = ver.privacy_guards_intact
+      errors = [...ver.reasons]
+    } else if (schema === COMPLIANCE_ATTESTATION_SCHEMA) {
+      const ver = await verifyComplianceAttestationOffline(rawJson, item.label)
+      artifactKind = 'compliance_attestation'
+      detectedSchema = COMPLIANCE_ATTESTATION_SCHEMA
+      generatedAt = ver.generated_at
+      canonicalSha = ver.recomputed_attestation_sha256
+      valid = ver.valid
+      zeroPii = ver.private_fields_excluded_valid
+      errors = [...ver.reasons]
+    } else if (schema === ATLAS_DOMAIN_COVERAGE_SCHEMA) {
+      const ver = await verifyAtlasDomainCoverageOffline(rawJson, item.label)
+      artifactKind = 'atlas_domain_coverage'
+      detectedSchema = ver.atlas_coverage_schema
+      generatedAt = ver.generated_at
+      canonicalSha = ver.recomputed_atlas_coverage_sha256
+      valid = ver.atlas_coverage_valid
+      zeroPii = ver.privacy_hygiene_valid
+      errors = [...ver.errors]
+    } else if (schema === CUSTODY_LEDGER_SCHEMA) {
+      const ver = await verifyCustodyLedgerOffline(rawJson, item.label)
+      artifactKind = 'custody_ledger'
+      detectedSchema = ver.ledger_schema
+      generatedAt = null
+      canonicalSha = ver.recomputed_ledger_sha256
+      valid = ver.ledger_valid
+      zeroPii = true
+      errors = [...ver.reasons]
+      if (valid) {
+        ledgerCanonicalSets.push([
+          item.label,
+          new Set(ver.entry_checks.map((e) => e.canonical_sha256)),
+        ])
+      }
+    } else {
+      const ver = await verifyLocalSnapshotOffline(rawJson, item.label)
+      const isArchival = ver.is_archival_manifest
+      artifactKind = isArchival ? 'archival_manifest' : 'consolidated_dossier'
+      detectedSchema = ver.snapshot_schema
+      generatedAt = ver.snapshot_generated_at
+      canonicalSha = isArchival
+        ? (ver.recomputed_manifest_sha256 ?? ver.recomputed_master_sha256)
+        : ver.recomputed_master_sha256
+      valid = ver.self_integrity_valid
+      zeroPii = ver.privacy_guards_intact
+      const errs: string[] = []
+      if (!ver.master_sha256_valid) errs.push('master_sha256 inválido')
+      if (!ver.all_domain_hashes_valid) errs.push('divergência em domain_sha256')
+      if (!ver.privacy_guards_intact) errs.push('violação de salvaguarda de privacidade')
+      if (isArchival) {
+        if (ver.manifest_sha256_valid === false) errs.push('manifest_sha256 inválido')
+        if (ver.component_digests_valid === false) errs.push('component_digests inválido')
+      }
+      errors = errs
+    }
+
+    if (!zeroPii) allZeroPii = false
+
+    if (artifactKind === 'consolidated_dossier') {
+      const dmeta = extractDossierAnchorsWeb(rawJson, item.label, artifactKind, '', anchors)
+      if (dmeta.domain_count !== null) domainCountObservations.push([item.label, artifactKind, dmeta.domain_count])
+      if (dmeta.hiac_record_count !== null && dmeta.hiac_evidence_link_count !== null) {
+        hicpHiacCounts.push([item.label, dmeta.hiac_record_count, dmeta.hiac_evidence_link_count])
+      }
+    } else if (artifactKind === 'archival_manifest') {
+      const mmeta = extractManifestAnchorsWeb(rawJson, item.label, artifactKind, '', anchors)
+      if (mmeta.domain_count !== null) domainCountObservations.push([item.label, artifactKind, mmeta.domain_count])
+    } else if (artifactKind === 'reproducibility_bundle') {
+      if (rawJson.consolidated_dossier && typeof rawJson.consolidated_dossier === 'object' && !Array.isArray(rawJson.consolidated_dossier)) {
+        const dmeta = extractDossierAnchorsWeb(
+          rawJson.consolidated_dossier as Record<string, unknown>,
+          item.label,
+          artifactKind,
+          'consolidated_dossier.',
+          anchors,
+        )
+        if (dmeta.domain_count !== null) domainCountObservations.push([item.label, `${artifactKind}.dossier`, dmeta.domain_count])
+        if (dmeta.hiac_record_count !== null && dmeta.hiac_evidence_link_count !== null) {
+          hicpHiacCounts.push([`${item.label} (consolidated_dossier)`, dmeta.hiac_record_count, dmeta.hiac_evidence_link_count])
+        }
+      }
+      if (rawJson.manifest && typeof rawJson.manifest === 'object' && !Array.isArray(rawJson.manifest)) {
+        const mmeta = extractManifestAnchorsWeb(
+          rawJson.manifest as Record<string, unknown>,
+          item.label,
+          artifactKind,
+          'manifest.',
+          anchors,
+        )
+        if (mmeta.domain_count !== null) domainCountObservations.push([item.label, `${artifactKind}.manifest`, mmeta.domain_count])
+      }
+      if (rawJson.compliance_attestation && typeof rawJson.compliance_attestation === 'object' && !Array.isArray(rawJson.compliance_attestation)) {
+        const ameta = extractAttestationAnchorsWeb(
+          rawJson.compliance_attestation as Record<string, unknown>,
+          item.label,
+          artifactKind,
+          'compliance_attestation.',
+          anchors,
+        )
+        if (ameta.ontology_invariant_status !== null) {
+          hiatOntologyStatuses.push([`${item.label} (compliance_attestation)`, ameta.ontology_invariant_status])
+        }
+      }
+    } else if (artifactKind === 'compliance_attestation') {
+      const ameta = extractAttestationAnchorsWeb(rawJson, item.label, artifactKind, '', anchors)
+      if (ameta.ontology_invariant_status !== null) {
+        hiatOntologyStatuses.push([item.label, ameta.ontology_invariant_status])
+      }
+    } else if (artifactKind === 'atlas_domain_coverage') {
+      if (typeof rawJson.atlas_coverage_sha256 === 'string' && rawJson.atlas_coverage_sha256) {
+        anchors.atlas_coverage_sha256.push({
+          artifact_label: item.label,
+          artifact_kind: artifactKind,
+          field_path: 'atlas_coverage_sha256',
+          digest: rawJson.atlas_coverage_sha256,
+        })
+      }
+      if (rawJson.summary && typeof rawJson.summary === 'object' && !Array.isArray(rawJson.summary)) {
+        hiacSummaries.push([item.label, rawJson.summary as AtlasDomainCoverage['summary']])
+      }
+    }
+
+    artifactsOut.push({
+      artifact_label: item.label,
+      artifact_kind: artifactKind,
+      detected_schema: detectedSchema,
+      generated_at: generatedAt,
+      canonical_sha256: canonicalSha,
+      valid,
+      zero_pii: zeroPii,
+      errors: [...errors].sort(cmpAscii),
+    })
+  }
+
+  artifactsOut.sort((a, b) =>
+    cmpAscii(a.artifact_kind, b.artifact_kind)
+    || cmpAscii(a.detected_schema, b.detected_schema)
+    || cmpAscii(a.canonical_sha256, b.canonical_sha256)
+    || cmpAscii(a.artifact_label, b.artifact_label),
+  )
+
+  const anchor_checks: ProvenanceReconciliationAnchorCheck[] = PROVENANCE_RECONCILIATION_ANCHOR_KEYS.map((anchorKey) => {
+    const obs = [...anchors[anchorKey]].sort((a, b) =>
+      cmpAscii(a.artifact_kind, b.artifact_kind)
+      || cmpAscii(a.artifact_label, b.artifact_label)
+      || cmpAscii(a.field_path, b.field_path)
+      || cmpAscii(a.digest, b.digest),
+    )
+    const distinctDigests = Array.from(new Set(obs.map((o) => o.digest))).sort(cmpAscii)
+    const sourcesChecked = obs.length
+    let status: ProvenanceReconciliationAnchorCheck['status']
+    let consistent: boolean
+    if (sourcesChecked === 0) {
+      status = 'ausente'
+      consistent = true
+    } else if (sourcesChecked === 1) {
+      status = 'fonte_unica'
+      consistent = true
+    } else if (distinctDigests.length === 1) {
+      status = 'conciliado'
+      consistent = true
+    } else {
+      status = 'divergente'
+      consistent = false
+      globalErrors.push(
+        `Âncora criptográfica '${anchorKey}' divergente entre ${sourcesChecked} observações (${distinctDigests.length} digests distintos).`,
+      )
+    }
+    return {
+      anchor_key: anchorKey,
+      sources_checked: sourcesChecked,
+      distinct_digests: distinctDigests,
+      status,
+      consistent,
+      observations: obs,
+    }
+  })
+
+  const coverage_checks: ProvenanceReconciliationCoverageCheck[] = []
+
+  // 1. HIAC vs HICP counts
+  if (hiacSummaries.length > 0 && hicpHiacCounts.length > 0) {
+    const hiacVals = Array.from(new Set(hiacSummaries.map(([, s]) => `(${s.total_atlas_nodes}, ${s.total_evidence_links})`))).sort(cmpAscii)
+    const hicpVals = Array.from(new Set(hicpHiacCounts.map(([, n, e]) => `(${n}, ${e})`))).sort(cmpAscii)
+    const consistent = hiacVals.length === 1 && hicpVals.length === 1 && hiacVals[0] === hicpVals[0]
+    if (!consistent) {
+      globalErrors.push('Divergência de cobertura entre HIAC (total_atlas_nodes/total_evidence_links) e domínio HIAC no HICP.')
+    }
+    coverage_checks.push({
+      check_id: 'hiac_vs_hicp_counts',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `HIAC=[${hiacVals.join(', ')}], HICP[HIAC]=[${hicpVals.join(', ')}] (tuplas [total_atlas_nodes, total_evidence_links]).`,
+    })
+  } else {
+    coverage_checks.push({
+      check_id: 'hiac_vs_hicp_counts',
+      status: 'nao_aplicavel',
+      consistent: true,
+      detail: 'Requer ao menos um artefato HIAC e um artefato HICP/HIAB no conjunto.',
+    })
+  }
+
+  // 2. HIAC vs HIAT ontology_atlas_coverage invariant
+  if (hiacSummaries.length > 0 && hiatOntologyStatuses.length > 0) {
+    const expectedStatuses = Array.from(
+      new Set(hiacSummaries.map(([, s]) => (s.nodes_with_links > 0 ? 'atendido' : 'observacao_descritiva'))),
+    ).sort(cmpAscii)
+    const observedStatuses = Array.from(new Set(hiatOntologyStatuses.map(([, st]) => st))).sort(cmpAscii)
+    const consistent =
+      expectedStatuses.length === 1 &&
+      observedStatuses.length === 1 &&
+      expectedStatuses[0] === observedStatuses[0]
+    if (!consistent) {
+      globalErrors.push(
+        `Invariante HIAT ontology_atlas_coverage ([${observedStatuses.map((s) => `'${s}'`).join(', ')}]) diverge da cobertura HIAC ([${expectedStatuses.map((s) => `'${s}'`).join(', ')}]).`,
+      )
+    }
+    coverage_checks.push({
+      check_id: 'hiac_vs_hiat_ontology_invariant',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `Esperado por HIAC=[${expectedStatuses.map((s) => `'${s}'`).join(', ')}], observado em HIAT=[${observedStatuses.map((s) => `'${s}'`).join(', ')}].`,
+    })
+  } else {
+    coverage_checks.push({
+      check_id: 'hiac_vs_hiat_ontology_invariant',
+      status: 'nao_aplicavel',
+      consistent: true,
+      detail: 'Requer ao menos um artefato HIAC e um artefato HIAT/HIAB no conjunto.',
+    })
+  }
+
+  // 3. Multidomain count alignment
+  if (domainCountObservations.length >= 2) {
+    const distinctCounts = Array.from(new Set(domainCountObservations.map(([, , cnt]) => cnt))).sort((a, b) => a - b)
+    const consistent = distinctCounts.length === 1
+    if (!consistent) {
+      globalErrors.push(`Contagem de domínios consolidados divergente entre artefatos: [${distinctCounts.join(', ')}].`)
+    }
+    coverage_checks.push({
+      check_id: 'multidomain_count_alignment',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `Contagens observadas em ${domainCountObservations.length} fontes: [${distinctCounts.join(', ')}].`,
+    })
+  } else {
+    coverage_checks.push({
+      check_id: 'multidomain_count_alignment',
+      status: 'nao_aplicavel',
+      consistent: true,
+      detail: 'Requer pelo menos 2 fontes de domínios consolidados (HICP/HIAE/HIAB).',
+    })
+  }
+
+  // 4. Custody ledger inclusion
+  ledgerCanonicalSets.sort((a, b) => cmpAscii(a[0], b[0]))
+  const nonLedgerArtifacts = artifactsOut.filter((a) => a.artifact_kind !== 'custody_ledger')
+  let coveredCount = 0
+  let missingCount = 0
+  const inclusionItems: ProvenanceReconciliationCustodyItem[] = nonLedgerArtifacts.map((a) => {
+    const matching = ledgerCanonicalSets
+      .filter(([, hset]) => hset.has(a.canonical_sha256))
+      .map(([lbl]) => lbl)
+    const inLedger = matching.length > 0
+    if (ledgerCanonicalSets.length > 0) {
+      if (inLedger) {
+        coveredCount += 1
+      } else {
+        missingCount += 1
+        globalErrors.push(
+          `Artefato '${a.artifact_label}' (${a.artifact_kind}) não encontrado em nenhum livro-razão HIAG fornecido.`,
+        )
+      }
+    }
+    return {
+      artifact_label: a.artifact_label,
+      artifact_kind: a.artifact_kind,
+      canonical_sha256: a.canonical_sha256,
+      in_ledger: inLedger,
+      matching_ledgers: matching,
+    }
+  })
+
+  const ledgersProvided = artifactsOut.filter((a) => a.artifact_kind === 'custody_ledger').length
+  const allCovered = ledgersProvided === 0 || (missingCount === 0 && ledgerCanonicalSets.length === ledgersProvided)
+  const custody_inclusion = {
+    ledgers_provided: ledgersProvided,
+    non_ledger_artifacts_total: nonLedgerArtifacts.length,
+    covered_in_ledger: coveredCount,
+    missing_from_ledger: missingCount,
+    all_covered: allCovered,
+    items: inclusionItems,
+  }
+
+  const totalArtifacts = artifactsOut.length
+  const validArtifacts = artifactsOut.filter((a) => a.valid).length
+  const invalidArtifacts = totalArtifacts - validArtifacts
+  const reconciledAnchors = anchor_checks.filter((c) => c.status === 'conciliado').length
+  const divergentAnchors = anchor_checks.filter((c) => c.status === 'divergente').length
+  const singleSourceAnchors = anchor_checks.filter((c) => c.status === 'fonte_unica').length
+  const absentAnchors = anchor_checks.filter((c) => c.status === 'ausente').length
+  const divergentCoverage = coverage_checks.filter((c) => !c.consistent).length
+
+  for (const a of artifactsOut) {
+    if (!a.valid) {
+      globalErrors.push(`Artefato inválido '${a.artifact_label}' (${a.artifact_kind}): ${a.errors.join('; ')}`)
+    }
+  }
+  if (!allZeroPii) {
+    globalErrors.push('Contrato zero-PII violado em ao menos um artefato do conjunto reconciliado.')
+  }
+
+  const reconciliationValid =
+    invalidArtifacts === 0 &&
+    divergentAnchors === 0 &&
+    divergentCoverage === 0 &&
+    allCovered &&
+    allZeroPii &&
+    globalErrors.length === 0
+
+  const baseReport: Omit<ProvenanceReconciliationReport, 'reconciliation_sha256'> = {
+    schema: PROVENANCE_RECONCILIATION_SCHEMA,
+    version: PROVENANCE_RECONCILIATION_VERSION,
+    hash_algorithm: 'sha256',
+    canonicalization: 'rfc8785_sorted_keys_utf8',
+    reconciliation_valid: reconciliationValid,
+    abstention_statement: PROVENANCE_RECONCILIATION_ABSTENTION_TEXT,
+    private_fields_excluded: [...RECONCILIATION_PRIVATE_FIELDS],
+    summary: {
+      total_artifacts: totalArtifacts,
+      valid_artifacts: validArtifacts,
+      invalid_artifacts: invalidArtifacts,
+      reconciled_anchors: reconciledAnchors,
+      divergent_anchors: divergentAnchors,
+      single_source_anchors: singleSourceAnchors,
+      absent_anchors: absentAnchors,
+      coverage_checks_divergent: divergentCoverage,
+      all_artifacts_valid: invalidArtifacts === 0,
+      all_anchors_consistent: divergentAnchors === 0,
+      all_coverage_checks_consistent: divergentCoverage === 0,
+      all_zero_pii: allZeroPii,
+      reconciliation_valid: reconciliationValid,
+    },
+    artifacts: artifactsOut,
+    anchor_checks,
+    coverage_checks,
+    custody_inclusion,
+    errors: Array.from(new Set(globalErrors)).sort(cmpAscii),
+  }
+
+  const reconciliation_sha256 = await computeProvenanceReconciliationSha256(baseReport)
+  return { ...baseReport, reconciliation_sha256 }
+}
+
+export function buildPrintableProvenanceReconciliationHtml(
+  report: ProvenanceReconciliationReport,
+  sourceLabel: string,
+): string {
+  const esc = escapeArchivalHtml
+  const statusLabel = report.reconciliation_valid ? 'CONCILIADO' : 'DIVERGENTE / INVÁLIDO'
+  const s = report.summary
+  const artRows = report.artifacts
+    .map(
+      (a) =>
+        `<tr><td>${esc(a.artifact_label)}</td><td><code>${esc(a.artifact_kind)}</code></td>` +
+        `<td><code>${esc(a.detected_schema)}</code></td>` +
+        `<td class='${a.valid ? 'ok' : 'fail'}'>${a.valid ? 'OK' : 'FALHA'}</td>` +
+        `<td><code>${esc(a.canonical_sha256)}</code></td></tr>`,
+    )
+    .join('')
+  const anchorRows = report.anchor_checks
+    .map(
+      (c) =>
+        `<tr><td><code>${esc(c.anchor_key)}</code></td><td>${c.sources_checked}</td>` +
+        `<td class='${c.consistent ? 'ok' : 'fail'}'>${esc(c.status)}</td>` +
+        `<td>${c.distinct_digests.map((d) => `<code>${esc(d)}</code>`).join('<br>') || '—'}</td></tr>`,
+    )
+    .join('')
+  const covRows = report.coverage_checks
+    .map(
+      (c) =>
+        `<tr><td><code>${esc(c.check_id)}</code></td>` +
+        `<td class='${c.consistent ? 'ok' : 'fail'}'>${esc(c.status)}</td>` +
+        `<td>${esc(c.detail)}</td></tr>`,
+    )
+    .join('')
+  const ci = report.custody_inclusion
+  const ciRows = ci.items
+    .map(
+      (item) =>
+        `<tr><td>${esc(item.artifact_label)}</td><td><code>${esc(item.artifact_kind)}</code></td>` +
+        `<td>${item.in_ledger ? `Sim (${esc(item.matching_ledgers.join(', '))})` : ci.ledgers_provided > 0 ? 'Não' : 'Sem livro-razão'}</td>` +
+        `<td><code>${esc(item.canonical_sha256)}</code></td></tr>`,
+    )
+    .join('')
+  const errHtml =
+    report.errors.length > 0
+      ? `<section><h2>Divergências e achados</h2><ul>${report.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></section>`
+      : '<section><h2>Divergências e achados</h2><p>Nenhuma divergência detectada entre os artefatos.</p></section>'
+
+  return (
+    [
+      '<!DOCTYPE html>',
+      '<html lang="pt-BR">',
+      '<head>',
+      '<meta charset="utf-8">',
+      '<title>HIRS Ultra — Reconciliação Determinística de Proveniência (HIRP)</title>',
+      '<style>',
+      'body{font-family:system-ui,-apple-system,sans-serif;max-width:1040px;margin:2rem auto;padding:0 1rem;color:#111827;line-height:1.5}',
+      'h1,h2{color:#0f172a}table{width:100%;border-collapse:collapse;margin:1rem 0}',
+      'th,td{border:1px solid #cbd5e1;padding:0.5rem;text-align:left;word-break:break-word}',
+      'th{background:#f1f5f9}code{font-family:ui-monospace,monospace;font-size:0.88em}',
+      '.ok{color:#065f46;font-weight:700}.fail{color:#991b1b;font-weight:700}',
+      '</style>',
+      '</head>',
+      '<body>',
+      '<h1>HIRS Ultra — Reconciliação Determinística de Proveniência e Cobertura (HIRP)</h1>',
+      `<p><strong>Entradas:</strong> ${esc(sourceLabel)} | <strong>Estado:</strong> <span class='${report.reconciliation_valid ? 'ok' : 'fail'}'>${statusLabel}</span></p>`,
+      `<p><strong>reconciliation_sha256:</strong> <code>${esc(report.reconciliation_sha256)}</code></p>`,
+      `<p><strong>Abstenção científica explícita:</strong> ${esc(report.abstention_statement)}</p>`,
+      `<p><strong>Resumo factual:</strong> ${s.valid_artifacts}/${s.total_artifacts} artefatos válidos | ${s.reconciled_anchors} âncoras conciliadas | ${s.divergent_anchors} âncoras divergentes | zero PII: ${s.all_zero_pii ? 'sim' : 'não'}.</p>`,
+      '<section><h2>Artefatos auditados</h2><table><thead><tr><th>Artefato</th><th>Tipo</th><th>Esquema</th><th>Estado</th><th>SHA-256 canônico</th></tr></thead><tbody>' + artRows + '</tbody></table></section>',
+      '<section><h2>Âncoras criptográficas cruzadas</h2><table><thead><tr><th>Âncora</th><th>Fontes</th><th>Estado</th><th>Digests observados</th></tr></thead><tbody>' + anchorRows + '</tbody></table></section>',
+      '<section><h2>Checagens de cobertura e alinhamento estrutural</h2><table><thead><tr><th>Checagem</th><th>Estado</th><th>Detalhe factual</th></tr></thead><tbody>' + covRows + '</tbody></table></section>',
+      `<section><h2>Inclusão na cadeia de custódia (HIAG)</h2><p>Livros-razão fornecidos: ${ci.ledgers_provided} | Cobertos: ${ci.covered_in_ledger} | Ausentes: ${ci.missing_from_ledger}</p><table><thead><tr><th>Artefato</th><th>Tipo</th><th>Presente na cadeia</th><th>SHA-256 canônico</th></tr></thead><tbody>${ciRows}</tbody></table></section>`,
+      errHtml,
+      '</body>',
+      '</html>',
+    ].join('\n') + '\n'
+  )
 }
