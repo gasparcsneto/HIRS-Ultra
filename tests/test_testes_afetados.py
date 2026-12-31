@@ -117,6 +117,18 @@ class SelecaoTest(unittest.TestCase):
         self.assertEqual(res["suites"], ["python"])
         self.assertEqual(res["python"], ["tests.test_protocol_indicator_matrix"])
 
+    def test_build_hmaa_family_matrix_seleciona_modulo(self):
+        res = ta.select(["scripts/build_hmaa_family_matrix.py"])
+        self.assertEqual(res["modo"], "parcial")
+        self.assertEqual(res["suites"], ["python"])
+        self.assertEqual(res["python"], ["tests.test_hmaa_family_matrix"])
+
+    def test_build_unified_catalog_matrix_seleciona_modulo(self):
+        res = ta.select(["scripts/build_unified_catalog_matrix.py"])
+        self.assertEqual(res["modo"], "parcial")
+        self.assertEqual(res["suites"], ["python"])
+        self.assertEqual(res["python"], ["tests.test_unified_catalog_matrix"])
+
 class GitTest(unittest.TestCase):
     def git(self, repo, *args):
         return subprocess.run(["git", "-c", "user.name=Teste", "-c", "user.email=teste@example.invalid",
