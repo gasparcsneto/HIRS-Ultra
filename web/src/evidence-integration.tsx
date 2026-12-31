@@ -3500,6 +3500,8 @@ export type CustodyArtifactKind =
   | 'reproducibility_zip'
   | 'compliance_attestation'
   | 'atlas_domain_coverage'
+  | 'consent_governance_audit'
+  | 'structural_integrity_audit'
 
 export interface CustodyLedgerEntry {
   sequence_index: number
@@ -3722,6 +3724,32 @@ export async function buildCustodyLedgerOffline(
         canonical_sha256: ver.recomputed_atlas_coverage_sha256,
         raw_file_sha256: item.rawFileSha256 ?? null,
         valid: ver.atlas_coverage_valid,
+        errors: ver.errors,
+      })
+    } else if (obj.schema === CONSENT_GOVERNANCE_SCHEMA) {
+      const ver = await verifyConsentGovernanceOffline(item.raw, item.label)
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: 'consent_governance_audit',
+        detected_schema: CONSENT_GOVERNANCE_SCHEMA,
+        generated_at: ver.generated_at,
+        canonical_sha256: ver.recomputed_governance_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.governance_valid,
+        errors: ver.errors,
+      })
+    } else if (obj.schema === STRUCTURAL_INTEGRITY_SCHEMA) {
+      const ver = await verifyStructuralIntegrityOffline(item.raw, item.label)
+      collected.push({
+        input_index: i,
+        artifact_label: item.label,
+        artifact_kind: 'structural_integrity_audit',
+        detected_schema: STRUCTURAL_INTEGRITY_SCHEMA,
+        generated_at: ver.generated_at,
+        canonical_sha256: ver.recomputed_structural_integrity_sha256,
+        raw_file_sha256: item.rawFileSha256 ?? null,
+        valid: ver.structural_integrity_valid,
         errors: ver.errors,
       })
     } else {
@@ -5274,6 +5302,374 @@ function cmpAscii(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0
 }
 
+export const CONSENT_GOVERNANCE_SCHEMA = 'hirs-ultra.evidence.consent-governance-audit/v1'
+export const CONSENT_GOVERNANCE_VERIFICATION_SCHEMA = 'hirs-ultra.analysis.consent-governance-verification/v1'
+export const STRUCTURAL_INTEGRITY_SCHEMA = 'hirs-ultra.evidence.structural-integrity-audit/v1'
+export const STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA = 'hirs-ultra.analysis.structural-integrity-verification/v1'
+
+const CONSENT_GOVERNANCE_ABSTENTION_TEXT =
+  'Verificação offline estritamente descritiva da Trilha de Governança de Consentimento (HICG). ' +
+  'Confere exclusivamente contagens inteiras de eventos, escopos e versões, exclusão estrutural de PII e ' +
+  'integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca ' +
+  'implicando certificação jurídica, escore de confiança, ranking ou diagnóstico.'
+
+const STRUCTURAL_INTEGRITY_ABSTENTION_TEXT =
+  'Verificação offline estritamente descritiva da Auditoria de Integridade Estrutural (HISI). ' +
+  'Confere exclusivamente contagens inteiras de tabelas, checagens e achados técnicos, exclusão estrutural ' +
+  'de PII e integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e ' +
+  'nunca implicando confiabilidade psicométrica, validade clínica, índice composto, ranking ou diagnóstico.'
+
+export interface ConsentGovernanceVerificationReport {
+  schema: string
+  version: string
+  governance_schema: string
+  governance_version: string
+  generated_at: string
+  source_label: string
+  declared_governance_sha256: string
+  recomputed_governance_sha256: string
+  governance_sha256_valid: boolean
+  counts_consistent: boolean
+  privacy_hygiene_valid: boolean
+  abstention_present: boolean
+  governance_valid: boolean
+  summary: {
+    consent_events_table_rows: number
+    total_events: number
+    distinct_scopes: number
+    distinct_versions: number
+    granted_events: number
+    revoked_events: number
+    active_scopes_count: number
+    revoked_scopes_count: number
+  }
+  private_fields_excluded: string[]
+  abstention_statement: string
+  errors: string[]
+}
+
+export interface StructuralIntegrityVerificationReport {
+  schema: string
+  version: string
+  structural_integrity_schema: string
+  structural_integrity_version: string
+  generated_at: string
+  source_label: string
+  declared_structural_integrity_sha256: string
+  recomputed_structural_integrity_sha256: string
+  structural_integrity_sha256_valid: boolean
+  counts_consistent: boolean
+  privacy_hygiene_valid: boolean
+  abstention_present: boolean
+  structural_integrity_valid: boolean
+  summary: {
+    tables_covered_count: number
+    total_checks: number
+    checks_ok: number
+    checks_with_findings: number
+    checks_not_applicable: number
+    total_findings_count: number
+    version_diversity_entries: number
+  }
+  private_fields_excluded: string[]
+  abstention_statement: string
+  errors: string[]
+}
+
+export async function verifyConsentGovernanceOffline(
+  raw: unknown,
+  sourceLabel = 'hicg.json',
+): Promise<ConsentGovernanceVerificationReport> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('Artefato HICG deve ser um objeto JSON válido.')
+  }
+  const obj = raw as Record<string, unknown>
+  const schema = typeof obj.schema === 'string' ? obj.schema : ''
+  if (schema !== CONSENT_GOVERNANCE_SCHEMA) {
+    throw new Error(`Esquema HICG não suportado: '${schema}'. Esperado '${CONSENT_GOVERNANCE_SCHEMA}'.`)
+  }
+  const version = typeof obj.version === 'string' ? obj.version : '1.0.0'
+  const generated_at = typeof obj.generated_at === 'string' ? obj.generated_at : ''
+  const declared_sha = typeof obj.governance_sha256 === 'string' ? obj.governance_sha256 : ''
+  const abstention = typeof obj.abstention === 'string' ? obj.abstention : ''
+
+  const byScopeRaw = Array.isArray(obj.by_scope) ? obj.by_scope : []
+  const by_scope = byScopeRaw.map((item) => {
+    const m = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>
+    return {
+      scope: String(m.scope ?? ''),
+      current_status: String(m.current_status ?? ''),
+      total_events: Number(m.total_events ?? 0),
+      granted_count: Number(m.granted_count ?? 0),
+      revoked_count: Number(m.revoked_count ?? 0),
+      latest_version: String(m.latest_version ?? ''),
+      versions_seen: Array.isArray(m.versions_seen) ? m.versions_seen.map(String) : [],
+      first_event_at: String(m.first_event_at ?? ''),
+      last_event_at: String(m.last_event_at ?? ''),
+    }
+  })
+
+  const byVersionRaw = Array.isArray(obj.by_version) ? obj.by_version : []
+  const by_version = byVersionRaw.map((item) => {
+    const m = (item && typeof item === 'object' ? item : {}) as Record<string, unknown>
+    return {
+      version: String(m.version ?? ''),
+      total_events: Number(m.total_events ?? 0),
+      granted_count: Number(m.granted_count ?? 0),
+      revoked_count: Number(m.revoked_count ?? 0),
+      scopes: Array.isArray(m.scopes) ? m.scopes.map(String) : [],
+    }
+  })
+
+  const eventsRaw = Array.isArray(obj.events) ? obj.events : []
+  const events = eventsRaw.map((ev) => {
+    const m = (ev && typeof ev === 'object' ? ev : {}) as Record<string, unknown>
+    return {
+      event_id: String(m.event_id ?? ''),
+      source_table: String(m.source_table ?? ''),
+      scope: String(m.scope ?? ''),
+      action: String(m.action ?? ''),
+      version: String(m.version ?? ''),
+      recorded_at: String(m.recorded_at ?? ''),
+      linked_runs_count: Number(m.linked_runs_count ?? 0),
+    }
+  })
+
+  const payload = {
+    schema,
+    consent_events_table_rows: Number(obj.consent_events_table_rows ?? 0),
+    total_events: Number(obj.total_events ?? 0),
+    distinct_scopes: Number(obj.distinct_scopes ?? 0),
+    distinct_versions: Number(obj.distinct_versions ?? 0),
+    granted_events: Number(obj.granted_events ?? 0),
+    revoked_events: Number(obj.revoked_events ?? 0),
+    active_scopes_count: Number(obj.active_scopes_count ?? 0),
+    revoked_scopes_count: Number(obj.revoked_scopes_count ?? 0),
+    earliest_event_at: typeof obj.earliest_event_at === 'string' ? obj.earliest_event_at : null,
+    latest_event_at: typeof obj.latest_event_at === 'string' ? obj.latest_event_at : null,
+    by_scope,
+    by_version,
+    events,
+  }
+
+  const recomputed_sha = await sha256HexRawText(JSON.stringify(payload))
+  const errors: string[] = []
+  const sha_valid = declared_sha === recomputed_sha
+  if (!sha_valid) {
+    errors.push(`governance_sha256 divergente: declarado='${declared_sha}', recalculado='${recomputed_sha}'.`)
+  }
+
+  let counts_valid = true
+  if (payload.total_events !== events.length) {
+    counts_valid = false
+    errors.push(`total_events (${payload.total_events}) difere de len(events) (${events.length}).`)
+  }
+  if (payload.distinct_scopes !== by_scope.length) {
+    counts_valid = false
+    errors.push(`distinct_scopes (${payload.distinct_scopes}) difere de len(by_scope) (${by_scope.length}).`)
+  }
+  if (payload.distinct_versions !== by_version.length) {
+    counts_valid = false
+    errors.push(`distinct_versions (${payload.distinct_versions}) difere de len(by_version) (${by_version.length}).`)
+  }
+  if (payload.active_scopes_count + payload.revoked_scopes_count !== payload.distinct_scopes) {
+    counts_valid = false
+    errors.push('active_scopes_count + revoked_scopes_count difere de distinct_scopes.')
+  }
+  if (by_scope.reduce((acc, s) => acc + s.total_events, 0) !== payload.total_events) {
+    counts_valid = false
+    errors.push('Soma de by_scope[].total_events difere de total_events.')
+  }
+  if (by_version.reduce((acc, v) => acc + v.total_events, 0) !== payload.total_events) {
+    counts_valid = false
+    errors.push('Soma de by_version[].total_events difere de total_events.')
+  }
+
+  const privacy_valid = !('alias' in obj) && !('narrative' in obj)
+  if (!privacy_valid) {
+    errors.push("Violação de higiene de privacidade HICG: campos proibidos ('alias'/'narrative') detectados.")
+  }
+
+  const abstention_present = abstention.trim().length > 0
+  if (!abstention_present) {
+    errors.push('Declaração de abstenção científica ausente ou vazia no artefato HICG.')
+  }
+
+  return {
+    schema: CONSENT_GOVERNANCE_VERIFICATION_SCHEMA,
+    version: '1.0.0',
+    governance_schema: schema,
+    governance_version: version,
+    generated_at,
+    source_label: sourceLabel,
+    declared_governance_sha256: declared_sha,
+    recomputed_governance_sha256: recomputed_sha,
+    governance_sha256_valid: sha_valid,
+    counts_consistent: counts_valid,
+    privacy_hygiene_valid: privacy_valid,
+    abstention_present,
+    governance_valid: sha_valid && counts_valid && privacy_valid && abstention_present && errors.length === 0,
+    summary: {
+      consent_events_table_rows: payload.consent_events_table_rows,
+      total_events: payload.total_events,
+      distinct_scopes: payload.distinct_scopes,
+      distinct_versions: payload.distinct_versions,
+      granted_events: payload.granted_events,
+      revoked_events: payload.revoked_events,
+      active_scopes_count: payload.active_scopes_count,
+      revoked_scopes_count: payload.revoked_scopes_count,
+    },
+    private_fields_excluded: ['personal_entries.narrative', 'personal_profile.alias'],
+    abstention_statement: CONSENT_GOVERNANCE_ABSTENTION_TEXT,
+    errors,
+  }
+}
+
+export async function verifyStructuralIntegrityOffline(
+  raw: unknown,
+  sourceLabel = 'hisi.json',
+): Promise<StructuralIntegrityVerificationReport> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    throw new Error('Artefato HISI deve ser um objeto JSON válido.')
+  }
+  const obj = raw as Record<string, unknown>
+  const schema = typeof obj.schema === 'string' ? obj.schema : ''
+  if (schema !== STRUCTURAL_INTEGRITY_SCHEMA) {
+    throw new Error(`Esquema HISI não suportado: '${schema}'. Esperado '${STRUCTURAL_INTEGRITY_SCHEMA}'.`)
+  }
+  const version = typeof obj.version === 'string' ? obj.version : '1.0.0'
+  const generated_at = typeof obj.generated_at === 'string' ? obj.generated_at : ''
+  const declared_sha = typeof obj.structural_integrity_sha256 === 'string' ? obj.structural_integrity_sha256 : ''
+  const abstention = typeof obj.abstention === 'string' ? obj.abstention : ''
+
+  const tables_covered = Array.isArray(obj.tables_covered) ? obj.tables_covered.map(String) : []
+  const checksRaw = Array.isArray(obj.checks) ? obj.checks : []
+  const checks = checksRaw.map((c) => {
+    const m = (c && typeof c === 'object' ? c : {}) as Record<string, unknown>
+    return {
+      check_key: String(m.check_key ?? ''),
+      category: String(m.category ?? ''),
+      label: String(m.label ?? ''),
+      tables_inspected: Array.isArray(m.tables_inspected) ? m.tables_inspected.map(String) : [],
+      status: String(m.status ?? ''),
+      inspected_count: Number(m.inspected_count ?? 0),
+      finding_count: Number(m.finding_count ?? 0),
+      detail: String(m.detail ?? ''),
+    }
+  })
+
+  const vdRaw = Array.isArray(obj.version_diversity) ? obj.version_diversity : []
+  const version_diversity = vdRaw.map((v) => {
+    const m = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>
+    return {
+      table_name: String(m.table_name ?? ''),
+      column_name: String(m.column_name ?? ''),
+      row_count: Number(m.row_count ?? 0),
+      distinct_versions_count: Number(m.distinct_versions_count ?? 0),
+      versions: Array.isArray(m.versions) ? m.versions.map(String) : [],
+    }
+  })
+
+  const payload = {
+    schema,
+    tables_covered_count: Number(obj.tables_covered_count ?? 0),
+    tables_covered,
+    total_checks: Number(obj.total_checks ?? 0),
+    checks_ok: Number(obj.checks_ok ?? 0),
+    checks_with_findings: Number(obj.checks_with_findings ?? 0),
+    checks_not_applicable: Number(obj.checks_not_applicable ?? 0),
+    total_findings_count: Number(obj.total_findings_count ?? 0),
+    personal_entries_narrative_read: Boolean(obj.personal_entries_narrative_read),
+    personal_profile_alias_read: Boolean(obj.personal_profile_alias_read),
+    checks,
+    version_diversity,
+  }
+
+  const recomputed_sha = await sha256HexRawText(JSON.stringify(payload))
+  const errors: string[] = []
+  const sha_valid = declared_sha === recomputed_sha
+  if (!sha_valid) {
+    errors.push(`structural_integrity_sha256 divergente: declarado='${declared_sha}', recalculado='${recomputed_sha}'.`)
+  }
+
+  let counts_valid = true
+  if (payload.tables_covered_count !== tables_covered.length) {
+    counts_valid = false
+    errors.push(`tables_covered_count (${payload.tables_covered_count}) difere de len(tables_covered) (${tables_covered.length}).`)
+  }
+  if (payload.total_checks !== checks.length) {
+    counts_valid = false
+    errors.push(`total_checks (${payload.total_checks}) difere de len(checks) (${checks.length}).`)
+  }
+  if (payload.checks_ok + payload.checks_with_findings + payload.checks_not_applicable !== payload.total_checks) {
+    counts_valid = false
+    errors.push('Soma checks_ok + checks_with_findings + checks_not_applicable difere de total_checks.')
+  }
+  const actualFindings = checks.reduce((acc, c) => acc + c.finding_count, 0)
+  if (actualFindings !== payload.total_findings_count) {
+    counts_valid = false
+    errors.push(`Soma de checks[].finding_count (${actualFindings}) difere de total_findings_count (${payload.total_findings_count}).`)
+  }
+
+  const privacy_valid =
+    payload.personal_entries_narrative_read === false && payload.personal_profile_alias_read === false
+  if (!privacy_valid) {
+    errors.push(
+      'Violação de higiene de privacidade HISI: personal_entries_narrative_read e personal_profile_alias_read devem ser false.',
+    )
+  }
+
+  const abstention_present = abstention.trim().length > 0
+  if (!abstention_present) {
+    errors.push('Declaração de abstenção científica ausente ou vazia no artefato HISI.')
+  }
+
+  return {
+    schema: STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA,
+    version: '1.0.0',
+    structural_integrity_schema: schema,
+    structural_integrity_version: version,
+    generated_at,
+    source_label: sourceLabel,
+    declared_structural_integrity_sha256: declared_sha,
+    recomputed_structural_integrity_sha256: recomputed_sha,
+    structural_integrity_sha256_valid: sha_valid,
+    counts_consistent: counts_valid,
+    privacy_hygiene_valid: privacy_valid,
+    abstention_present,
+    structural_integrity_valid: sha_valid && counts_valid && privacy_valid && abstention_present && errors.length === 0,
+    summary: {
+      tables_covered_count: payload.tables_covered_count,
+      total_checks: payload.total_checks,
+      checks_ok: payload.checks_ok,
+      checks_with_findings: payload.checks_with_findings,
+      checks_not_applicable: payload.checks_not_applicable,
+      total_findings_count: payload.total_findings_count,
+      version_diversity_entries: version_diversity.length,
+    },
+    private_fields_excluded: ['personal_entries.narrative', 'personal_profile.alias'],
+    abstention_statement: STRUCTURAL_INTEGRITY_ABSTENTION_TEXT,
+    errors,
+  }
+}
+
+function sortIntTuples<T extends number[]>(tuples: T[]): T[] {
+  const seen = new Map<string, T>()
+  for (const t of tuples) {
+    seen.set(t.join(','), t)
+  }
+  return Array.from(seen.values()).sort((a, b) => {
+    for (let i = 0; i < Math.min(a.length, b.length); i += 1) {
+      if (a[i] !== b[i]) return a[i] - b[i]
+    }
+    return a.length - b.length
+  })
+}
+
+function formatPyTuples(tuples: number[][]): string {
+  return `[${tuples.map((t) => `(${t.join(', ')})`).join(', ')}]`
+}
+
 function extractDossierAnchorsWeb(
   rawJson: Record<string, unknown>,
   artifactLabel: string,
@@ -5285,10 +5681,22 @@ function extractDossierAnchorsWeb(
     rawJson.dossier && typeof rawJson.dossier === 'object' && !Array.isArray(rawJson.dossier)
       ? (rawJson.dossier as Record<string, unknown>)
       : rawJson
-  const meta: { domain_count: number | null; hiac_record_count: number | null; hiac_evidence_link_count: number | null } = {
+  const meta: {
+    domain_count: number | null
+    hiac_record_count: number | null
+    hiac_evidence_link_count: number | null
+    hicg_record_count: number | null
+    hicg_revoked_count: number | null
+    hisi_record_count: number | null
+    hisi_tables_covered_count: number | null
+  } = {
     domain_count: null,
     hiac_record_count: null,
     hiac_evidence_link_count: null,
+    hicg_record_count: null,
+    hicg_revoked_count: null,
+    hisi_record_count: null,
+    hisi_tables_covered_count: null,
   }
   if (typeof container.master_sha256 === 'string' && container.master_sha256) {
     anchors.master_sha256.push({
@@ -5324,6 +5732,20 @@ function extractDossierAnchorsWeb(
         }
         if (typeof dm.evidence_link_count === 'number' && Number.isInteger(dm.evidence_link_count)) {
           meta.hiac_evidence_link_count = dm.evidence_link_count
+        }
+      } else if (pcode === 'HICG') {
+        if (typeof dm.record_count === 'number' && Number.isInteger(dm.record_count)) {
+          meta.hicg_record_count = dm.record_count
+        }
+        if (typeof dm.revoked_count === 'number' && Number.isInteger(dm.revoked_count)) {
+          meta.hicg_revoked_count = dm.revoked_count
+        }
+      } else if (pcode === 'HISI') {
+        if (typeof dm.record_count === 'number' && Number.isInteger(dm.record_count)) {
+          meta.hisi_record_count = dm.record_count
+        }
+        if (Array.isArray(dm.tables_covered)) {
+          meta.hisi_tables_covered_count = dm.tables_covered.length
         }
       }
     }
@@ -5394,7 +5816,15 @@ function extractAttestationAnchorsWeb(
   prefix: string,
   anchors: Record<ProvenanceReconciliationAnchorKey, ProvenanceReconciliationAnchorObservation[]>,
 ) {
-  const meta: { ontology_invariant_status: string | null } = { ontology_invariant_status: null }
+  const meta: {
+    ontology_invariant_status: string | null
+    consent_invariant_counts: [number, number, number] | null
+    structural_invariant_counts: [number, number, number, number] | null
+  } = {
+    ontology_invariant_status: null,
+    consent_invariant_counts: null,
+    structural_invariant_counts: null,
+  }
   const srcKeys: ProvenanceReconciliationAnchorKey[] = [
     'master_sha256',
     'manifest_sha256',
@@ -5433,6 +5863,30 @@ function extractAttestationAnchorsWeb(
         const im = inv as Record<string, unknown>
         if (im.invariant_id === 'ontology_atlas_coverage' && typeof im.status === 'string') {
           meta.ontology_invariant_status = im.status
+        } else if (im.invariant_id === 'consent_governance_active' && im.observed_counts && typeof im.observed_counts === 'object' && !Array.isArray(im.observed_counts)) {
+          const c = im.observed_counts as Record<string, unknown>
+          if (
+            typeof c.total_events === 'number' && Number.isInteger(c.total_events) &&
+            typeof c.active_scopes_count === 'number' && Number.isInteger(c.active_scopes_count) &&
+            typeof c.distinct_versions === 'number' && Number.isInteger(c.distinct_versions)
+          ) {
+            meta.consent_invariant_counts = [c.total_events, c.active_scopes_count, c.distinct_versions]
+          }
+        } else if (im.invariant_id === 'structural_referential_integrity' && im.observed_counts && typeof im.observed_counts === 'object' && !Array.isArray(im.observed_counts)) {
+          const c = im.observed_counts as Record<string, unknown>
+          if (
+            typeof c.tables_audited_count === 'number' && Number.isInteger(c.tables_audited_count) &&
+            typeof c.structural_checks_total === 'number' && Number.isInteger(c.structural_checks_total) &&
+            typeof c.structural_checks_ok === 'number' && Number.isInteger(c.structural_checks_ok) &&
+            typeof c.structural_findings_count === 'number' && Number.isInteger(c.structural_findings_count)
+          ) {
+            meta.structural_invariant_counts = [
+              c.tables_audited_count,
+              c.structural_checks_total,
+              c.structural_checks_ok,
+              c.structural_findings_count,
+            ]
+          }
         }
       }
     }
@@ -5476,8 +5930,14 @@ export async function reconcileArtifactsOffline(
   const artifactsOut: ProvenanceReconciliationArtifactItem[] = []
   const ledgerCanonicalSets: Array<[string, Set<string>]> = []
   const hiacSummaries: Array<[string, AtlasDomainCoverage['summary']]> = []
+  const hicgSummaries: Array<[string, ConsentGovernanceVerificationReport['summary']]> = []
+  const hisiSummaries: Array<[string, StructuralIntegrityVerificationReport['summary']]> = []
   const hicpHiacCounts: Array<[string, number, number]> = []
+  const hicpHicgCounts: Array<[string, number, number]> = []
+  const hicpHisiCounts: Array<[string, number, number]> = []
   const hiatOntologyStatuses: Array<[string, string]> = []
+  const hiatConsentCounts: Array<[string, number, number, number]> = []
+  const hiatStructuralCounts: Array<[string, number, number, number, number]> = []
   const domainCountObservations: Array<[string, string, number]> = []
   const globalErrors: string[] = []
   let allZeroPii = true
@@ -5525,6 +5985,26 @@ export async function reconcileArtifactsOffline(
       valid = ver.atlas_coverage_valid
       zeroPii = ver.privacy_hygiene_valid
       errors = [...ver.errors]
+    } else if (schema === CONSENT_GOVERNANCE_SCHEMA) {
+      const ver = await verifyConsentGovernanceOffline(rawJson, item.label)
+      artifactKind = 'consent_governance_audit'
+      detectedSchema = ver.governance_schema
+      generatedAt = ver.generated_at
+      canonicalSha = ver.recomputed_governance_sha256
+      valid = ver.governance_valid
+      zeroPii = ver.privacy_hygiene_valid
+      errors = [...ver.errors]
+      hicgSummaries.push([item.label, ver.summary])
+    } else if (schema === STRUCTURAL_INTEGRITY_SCHEMA) {
+      const ver = await verifyStructuralIntegrityOffline(rawJson, item.label)
+      artifactKind = 'structural_integrity_audit'
+      detectedSchema = ver.structural_integrity_schema
+      generatedAt = ver.generated_at
+      canonicalSha = ver.recomputed_structural_integrity_sha256
+      valid = ver.structural_integrity_valid
+      zeroPii = ver.privacy_hygiene_valid
+      errors = [...ver.errors]
+      hisiSummaries.push([item.label, ver.summary])
     } else if (schema === CUSTODY_LEDGER_SCHEMA) {
       const ver = await verifyCustodyLedgerOffline(rawJson, item.label)
       artifactKind = 'custody_ledger'
@@ -5570,6 +6050,12 @@ export async function reconcileArtifactsOffline(
       if (dmeta.hiac_record_count !== null && dmeta.hiac_evidence_link_count !== null) {
         hicpHiacCounts.push([item.label, dmeta.hiac_record_count, dmeta.hiac_evidence_link_count])
       }
+      if (dmeta.hicg_record_count !== null && dmeta.hicg_revoked_count !== null) {
+        hicpHicgCounts.push([item.label, dmeta.hicg_record_count, dmeta.hicg_revoked_count])
+      }
+      if (dmeta.hisi_record_count !== null && dmeta.hisi_tables_covered_count !== null) {
+        hicpHisiCounts.push([item.label, dmeta.hisi_record_count, dmeta.hisi_tables_covered_count])
+      }
     } else if (artifactKind === 'archival_manifest') {
       const mmeta = extractManifestAnchorsWeb(rawJson, item.label, artifactKind, '', anchors)
       if (mmeta.domain_count !== null) domainCountObservations.push([item.label, artifactKind, mmeta.domain_count])
@@ -5585,6 +6071,12 @@ export async function reconcileArtifactsOffline(
         if (dmeta.domain_count !== null) domainCountObservations.push([item.label, `${artifactKind}.dossier`, dmeta.domain_count])
         if (dmeta.hiac_record_count !== null && dmeta.hiac_evidence_link_count !== null) {
           hicpHiacCounts.push([`${item.label} (consolidated_dossier)`, dmeta.hiac_record_count, dmeta.hiac_evidence_link_count])
+        }
+        if (dmeta.hicg_record_count !== null && dmeta.hicg_revoked_count !== null) {
+          hicpHicgCounts.push([`${item.label} (consolidated_dossier)`, dmeta.hicg_record_count, dmeta.hicg_revoked_count])
+        }
+        if (dmeta.hisi_record_count !== null && dmeta.hisi_tables_covered_count !== null) {
+          hicpHisiCounts.push([`${item.label} (consolidated_dossier)`, dmeta.hisi_record_count, dmeta.hisi_tables_covered_count])
         }
       }
       if (rawJson.manifest && typeof rawJson.manifest === 'object' && !Array.isArray(rawJson.manifest)) {
@@ -5608,11 +6100,23 @@ export async function reconcileArtifactsOffline(
         if (ameta.ontology_invariant_status !== null) {
           hiatOntologyStatuses.push([`${item.label} (compliance_attestation)`, ameta.ontology_invariant_status])
         }
+        if (ameta.consent_invariant_counts !== null) {
+          hiatConsentCounts.push([`${item.label} (compliance_attestation)`, ...ameta.consent_invariant_counts])
+        }
+        if (ameta.structural_invariant_counts !== null) {
+          hiatStructuralCounts.push([`${item.label} (compliance_attestation)`, ...ameta.structural_invariant_counts])
+        }
       }
     } else if (artifactKind === 'compliance_attestation') {
       const ameta = extractAttestationAnchorsWeb(rawJson, item.label, artifactKind, '', anchors)
       if (ameta.ontology_invariant_status !== null) {
         hiatOntologyStatuses.push([item.label, ameta.ontology_invariant_status])
+      }
+      if (ameta.consent_invariant_counts !== null) {
+        hiatConsentCounts.push([item.label, ...ameta.consent_invariant_counts])
+      }
+      if (ameta.structural_invariant_counts !== null) {
+        hiatStructuralCounts.push([item.label, ...ameta.structural_invariant_counts])
       }
     } else if (artifactKind === 'atlas_domain_coverage') {
       if (typeof rawJson.atlas_coverage_sha256 === 'string' && rawJson.atlas_coverage_sha256) {
@@ -5625,6 +6129,24 @@ export async function reconcileArtifactsOffline(
       }
       if (rawJson.summary && typeof rawJson.summary === 'object' && !Array.isArray(rawJson.summary)) {
         hiacSummaries.push([item.label, rawJson.summary as AtlasDomainCoverage['summary']])
+      }
+    } else if (artifactKind === 'consent_governance_audit') {
+      if (typeof rawJson.governance_sha256 === 'string' && rawJson.governance_sha256) {
+        anchors.governance_sha256.push({
+          artifact_label: item.label,
+          artifact_kind: artifactKind,
+          field_path: 'governance_sha256',
+          digest: rawJson.governance_sha256,
+        })
+      }
+    } else if (artifactKind === 'structural_integrity_audit') {
+      if (typeof rawJson.structural_integrity_sha256 === 'string' && rawJson.structural_integrity_sha256) {
+        anchors.structural_integrity_sha256.push({
+          artifact_label: item.label,
+          artifact_kind: artifactKind,
+          field_path: 'structural_integrity_sha256',
+          digest: rawJson.structural_integrity_sha256,
+        })
       }
     }
 
@@ -5759,6 +6281,117 @@ export async function reconcileArtifactsOffline(
       consistent: true,
       detail: 'Requer pelo menos 2 fontes de domínios consolidados (HICP/HIAE/HIAB).',
     })
+  }
+
+  // 4-7. Checagens cruzadas HICG e HISI (emitidas somente quando HICG ou HISI estão presentes)
+  if (hicgSummaries.length > 0) {
+    if (hicpHicgCounts.length > 0) {
+      const hicgVals = sortIntTuples(hicgSummaries.map(([, s]) => [s.total_events, s.revoked_events]))
+      const hicpVals = sortIntTuples(hicpHicgCounts.map(([, r, rev]) => [r, rev]))
+      const consistent =
+        hicgVals.length === 1 &&
+        hicpVals.length === 1 &&
+        hicgVals[0][0] === hicpVals[0][0] &&
+        hicgVals[0][1] === hicpVals[0][1]
+      if (!consistent) {
+        globalErrors.push('Divergência de governança entre HICG (total_events/revoked_events) e domínio HICG no HICP.')
+      }
+      coverage_checks.push({
+        check_id: 'hicg_vs_hicp_counts',
+        status: consistent ? 'conciliado' : 'divergente',
+        consistent,
+        detail: `HICG=${formatPyTuples(hicgVals)}, HICP[HICG]=${formatPyTuples(hicpVals)} (tuplas [total_events, revoked_events]).`,
+      })
+    } else {
+      coverage_checks.push({
+        check_id: 'hicg_vs_hicp_counts',
+        status: 'nao_aplicavel',
+        consistent: true,
+        detail: 'Requer ao menos um artefato HICG e um artefato HICP/HIAB no conjunto.',
+      })
+    }
+
+    if (hiatConsentCounts.length > 0) {
+      const hicgInvVals = sortIntTuples(
+        hicgSummaries.map(([, s]) => [s.total_events, s.active_scopes_count, s.distinct_versions]),
+      )
+      const hiatInvVals = sortIntTuples(hiatConsentCounts.map(([, t, a, v]) => [t, a, v]))
+      const consistent =
+        hicgInvVals.length === 1 &&
+        hiatInvVals.length === 1 &&
+        hicgInvVals[0].every((val, idx) => val === hiatInvVals[0][idx])
+      if (!consistent) {
+        globalErrors.push('Divergência entre contagens HICG e invariante HIAT consent_governance_active.')
+      }
+      coverage_checks.push({
+        check_id: 'hicg_vs_hiat_consent_invariant',
+        status: consistent ? 'conciliado' : 'divergente',
+        consistent,
+        detail: `HICG=${formatPyTuples(hicgInvVals)}, HIAT=${formatPyTuples(hiatInvVals)} (tuplas [total_events, active_scopes_count, distinct_versions]).`,
+      })
+    } else {
+      coverage_checks.push({
+        check_id: 'hicg_vs_hiat_consent_invariant',
+        status: 'nao_aplicavel',
+        consistent: true,
+        detail: 'Requer ao menos um artefato HICG e um artefato HIAT/HIAB no conjunto.',
+      })
+    }
+  }
+
+  if (hisiSummaries.length > 0) {
+    if (hicpHisiCounts.length > 0) {
+      const hisiVals = sortIntTuples(hisiSummaries.map(([, s]) => [s.total_checks, s.tables_covered_count]))
+      const hicpVals = sortIntTuples(hicpHisiCounts.map(([, chk, tbl]) => [chk, tbl]))
+      const consistent =
+        hisiVals.length === 1 &&
+        hicpVals.length === 1 &&
+        hisiVals[0][0] === hicpVals[0][0] &&
+        hisiVals[0][1] === hicpVals[0][1]
+      if (!consistent) {
+        globalErrors.push('Divergência estrutural entre HISI (total_checks/tables_covered_count) e domínio HISI no HICP.')
+      }
+      coverage_checks.push({
+        check_id: 'hisi_vs_hicp_counts',
+        status: consistent ? 'conciliado' : 'divergente',
+        consistent,
+        detail: `HISI=${formatPyTuples(hisiVals)}, HICP[HISI]=${formatPyTuples(hicpVals)} (tuplas [total_checks, tables_covered_count]).`,
+      })
+    } else {
+      coverage_checks.push({
+        check_id: 'hisi_vs_hicp_counts',
+        status: 'nao_aplicavel',
+        consistent: true,
+        detail: 'Requer ao menos um artefato HISI e um artefato HICP/HIAB no conjunto.',
+      })
+    }
+
+    if (hiatStructuralCounts.length > 0) {
+      const hisiInvVals = sortIntTuples(
+        hisiSummaries.map(([, s]) => [s.tables_covered_count, s.total_checks, s.checks_ok, s.total_findings_count]),
+      )
+      const hiatInvVals = sortIntTuples(hiatStructuralCounts.map(([, tbl, tot, ok, fnd]) => [tbl, tot, ok, fnd]))
+      const consistent =
+        hisiInvVals.length === 1 &&
+        hiatInvVals.length === 1 &&
+        hisiInvVals[0].every((val, idx) => val === hiatInvVals[0][idx])
+      if (!consistent) {
+        globalErrors.push('Divergência entre contagens HISI e invariante HIAT structural_referential_integrity.')
+      }
+      coverage_checks.push({
+        check_id: 'hisi_vs_hiat_structural_invariant',
+        status: consistent ? 'conciliado' : 'divergente',
+        consistent,
+        detail: `HISI=${formatPyTuples(hisiInvVals)}, HIAT=${formatPyTuples(hiatInvVals)} (tuplas [tables_covered_count, total_checks, checks_ok, total_findings_count]).`,
+      })
+    } else {
+      coverage_checks.push({
+        check_id: 'hisi_vs_hiat_structural_invariant',
+        status: 'nao_aplicavel',
+        consistent: true,
+        detail: 'Requer ao menos um artefato HISI e um artefato HIAT/HIAB no conjunto.',
+      })
+    }
   }
 
   // 4. Custody ledger inclusion

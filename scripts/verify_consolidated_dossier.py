@@ -97,6 +97,24 @@ ATLAS_COVERAGE_ABSTENTION_TEXT = (
     "integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca "
     "representando intensidade de traço, confiabilidade psicométrica, índice composto, ranking ou diagnóstico."
 )
+
+CONSENT_GOVERNANCE_SCHEMA = "hirs-ultra.evidence.consent-governance-audit/v1"
+CONSENT_GOVERNANCE_VERIFICATION_SCHEMA = "hirs-ultra.analysis.consent-governance-verification/v1"
+CONSENT_GOVERNANCE_ABSTENTION_TEXT = (
+    "Verificação offline estritamente descritiva da Trilha de Governança de Consentimento (HICG). "
+    "Confere exclusivamente contagens inteiras de eventos, escopos e versões, exclusão estrutural de PII e "
+    "integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e nunca "
+    "implicando certificação jurídica, escore de confiança, ranking ou diagnóstico."
+)
+
+STRUCTURAL_INTEGRITY_SCHEMA = "hirs-ultra.evidence.structural-integrity-audit/v1"
+STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA = "hirs-ultra.analysis.structural-integrity-verification/v1"
+STRUCTURAL_INTEGRITY_ABSTENTION_TEXT = (
+    "Verificação offline estritamente descritiva da Auditoria de Integridade Estrutural (HISI). "
+    "Confere exclusivamente contagens inteiras de tabelas, checagens e achados técnicos, exclusão estrutural "
+    "de PII e integridade SHA-256 canônica, mantendo abstenção explícita de inferência conjunta ou clínica e "
+    "nunca implicando confiabilidade psicométrica, validade clínica, índice composto, ranking ou diagnóstico."
+)
 PROVENANCE_RECONCILIATION_ABSTENTION_TEXT = (
     "Reconciliação determinística offline estritamente descritiva de proveniência criptográfica (SHA-256), "
     "contagens de cobertura e inclusão em cadeia de custódia entre artefatos HIRS Ultra. Mantém abstenção "
@@ -2601,6 +2619,22 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
                 canonical_sha256 = ver["recomputed_atlas_coverage_sha256"]
                 valid = bool(ver["atlas_coverage_valid"])
                 errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == CONSENT_GOVERNANCE_SCHEMA:
+                ver = verify_consent_governance_audit(raw_json)
+                artifact_kind = "consent_governance_audit"
+                detected_schema = ver["governance_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_governance_sha256"]
+                valid = bool(ver["governance_valid"])
+                errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == STRUCTURAL_INTEGRITY_SCHEMA:
+                ver = verify_structural_integrity_audit(raw_json)
+                artifact_kind = "structural_integrity_audit"
+                detected_schema = ver["structural_integrity_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
+                valid = bool(ver["structural_integrity_valid"])
+                errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
                 is_archival = bool(ver.get("is_archival_manifest"))
@@ -2755,6 +2789,22 @@ def _audit_custody_artifact_paths(
                 generated_at = ver["generated_at"]
                 canonical_sha256 = ver["recomputed_atlas_coverage_sha256"]
                 valid = bool(ver["atlas_coverage_valid"])
+                errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == CONSENT_GOVERNANCE_SCHEMA:
+                ver = verify_consent_governance_audit(raw_json)
+                artifact_kind = "consent_governance_audit"
+                detected_schema = ver["governance_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_governance_sha256"]
+                valid = bool(ver["governance_valid"])
+                errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") == STRUCTURAL_INTEGRITY_SCHEMA:
+                ver = verify_structural_integrity_audit(raw_json)
+                artifact_kind = "structural_integrity_audit"
+                detected_schema = ver["structural_integrity_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
+                valid = bool(ver["structural_integrity_valid"])
                 errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
@@ -4295,6 +4345,431 @@ def _format_human_atlas_coverage(result: dict[str, Any], source_label: str) -> s
 # ── HIRP: Reconciliação Determinística Cruzada de Proveniência e Cobertura ─────
 
 
+def _build_consent_governance_hash_payload(raw: dict[str, Any]) -> dict[str, Any]:
+    """Reproduz byte a byte serde_json::to_vec(&ConsentGovernanceHashPayload) do servidor Rust."""
+    by_scope_raw = _require_list(raw.get("by_scope"), "by_scope")
+    by_scope = [
+        {
+            "scope": _require_str(_require_dict(item, f"by_scope[{i}]").get("scope"), f"by_scope[{i}].scope"),
+            "current_status": _require_str(item.get("current_status"), f"by_scope[{i}].current_status"),
+            "total_events": _require_int(item.get("total_events"), f"by_scope[{i}].total_events"),
+            "granted_count": _require_int(item.get("granted_count"), f"by_scope[{i}].granted_count"),
+            "revoked_count": _require_int(item.get("revoked_count"), f"by_scope[{i}].revoked_count"),
+            "latest_version": _require_str(item.get("latest_version"), f"by_scope[{i}].latest_version"),
+            "versions_seen": [
+                _require_str(v, f"by_scope[{i}].versions_seen[{j}]")
+                for j, v in enumerate(_require_list(item.get("versions_seen"), f"by_scope[{i}].versions_seen"))
+            ],
+            "first_event_at": _require_str(item.get("first_event_at"), f"by_scope[{i}].first_event_at"),
+            "last_event_at": _require_str(item.get("last_event_at"), f"by_scope[{i}].last_event_at"),
+        }
+        for i, item in enumerate(by_scope_raw)
+    ]
+
+    by_version_raw = _require_list(raw.get("by_version"), "by_version")
+    by_version = [
+        {
+            "version": _require_str(_require_dict(item, f"by_version[{i}]").get("version"), f"by_version[{i}].version"),
+            "total_events": _require_int(item.get("total_events"), f"by_version[{i}].total_events"),
+            "granted_count": _require_int(item.get("granted_count"), f"by_version[{i}].granted_count"),
+            "revoked_count": _require_int(item.get("revoked_count"), f"by_version[{i}].revoked_count"),
+            "scopes": [
+                _require_str(s, f"by_version[{i}].scopes[{j}]")
+                for j, s in enumerate(_require_list(item.get("scopes"), f"by_version[{i}].scopes"))
+            ],
+        }
+        for i, item in enumerate(by_version_raw)
+    ]
+
+    events_raw = _require_list(raw.get("events"), "events")
+    events = [
+        {
+            "event_id": _require_str(_require_dict(ev, f"events[{i}]").get("event_id"), f"events[{i}].event_id"),
+            "source_table": _require_str(ev.get("source_table"), f"events[{i}].source_table"),
+            "scope": _require_str(ev.get("scope"), f"events[{i}].scope"),
+            "action": _require_str(ev.get("action"), f"events[{i}].action"),
+            "version": _require_str(ev.get("version"), f"events[{i}].version"),
+            "recorded_at": _require_str(ev.get("recorded_at"), f"events[{i}].recorded_at"),
+            "linked_runs_count": _require_int(ev.get("linked_runs_count"), f"events[{i}].linked_runs_count"),
+        }
+        for i, ev in enumerate(events_raw)
+    ]
+
+    earliest = raw.get("earliest_event_at")
+    if earliest is not None and not isinstance(earliest, str):
+        raise SnapshotValidationError("Campo 'earliest_event_at' deve ser string ou null.")
+    latest = raw.get("latest_event_at")
+    if latest is not None and not isinstance(latest, str):
+        raise SnapshotValidationError("Campo 'latest_event_at' deve ser string ou null.")
+
+    return {
+        "schema": _require_str(raw.get("schema"), "schema"),
+        "consent_events_table_rows": _require_int(raw.get("consent_events_table_rows"), "consent_events_table_rows"),
+        "total_events": _require_int(raw.get("total_events"), "total_events"),
+        "distinct_scopes": _require_int(raw.get("distinct_scopes"), "distinct_scopes"),
+        "distinct_versions": _require_int(raw.get("distinct_versions"), "distinct_versions"),
+        "granted_events": _require_int(raw.get("granted_events"), "granted_events"),
+        "revoked_events": _require_int(raw.get("revoked_events"), "revoked_events"),
+        "active_scopes_count": _require_int(raw.get("active_scopes_count"), "active_scopes_count"),
+        "revoked_scopes_count": _require_int(raw.get("revoked_scopes_count"), "revoked_scopes_count"),
+        "earliest_event_at": earliest,
+        "latest_event_at": latest,
+        "by_scope": by_scope,
+        "by_version": by_version,
+        "events": events,
+    }
+
+
+def compute_consent_governance_sha256(raw: dict[str, Any]) -> str:
+    payload = _build_consent_governance_hash_payload(raw)
+    canonical_bytes = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return sha256_hex(canonical_bytes)
+
+
+def verify_consent_governance_audit(raw: Any) -> dict[str, Any]:
+    """Verifica offline e determinísticamente um artefato HICG (consent-governance-audit/v1)."""
+    obj = _require_dict(raw, "consent_governance_audit")
+    schema = _require_str(obj.get("schema"), "schema")
+    if schema != CONSENT_GOVERNANCE_SCHEMA:
+        raise SnapshotValidationError(
+            f"Esquema HICG não suportado: '{schema}'. Esperado '{CONSENT_GOVERNANCE_SCHEMA}'."
+        )
+    version = _require_str(obj.get("version"), "version")
+    generated_at = _require_str(obj.get("generated_at"), "generated_at")
+    declared_sha = _require_str(obj.get("governance_sha256"), "governance_sha256")
+    abstention = _require_str(obj.get("abstention"), "abstention")
+
+    payload = _build_consent_governance_hash_payload(obj)
+    canonical_bytes = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    recomputed_sha = sha256_hex(canonical_bytes)
+
+    errors: list[str] = []
+    sha_valid = declared_sha == recomputed_sha
+    if not sha_valid:
+        errors.append(
+            f"governance_sha256 divergente: declarado='{declared_sha}', recalculado='{recomputed_sha}'."
+        )
+
+    counts_valid = True
+    if payload["total_events"] != len(payload["events"]):
+        counts_valid = False
+        errors.append(
+            f"total_events ({payload['total_events']}) difere de len(events) ({len(payload['events'])})."
+        )
+    if payload["distinct_scopes"] != len(payload["by_scope"]):
+        counts_valid = False
+        errors.append(
+            f"distinct_scopes ({payload['distinct_scopes']}) difere de len(by_scope) ({len(payload['by_scope'])})."
+        )
+    if payload["distinct_versions"] != len(payload["by_version"]):
+        counts_valid = False
+        errors.append(
+            f"distinct_versions ({payload['distinct_versions']}) difere de len(by_version) ({len(payload['by_version'])})."
+        )
+    if payload["active_scopes_count"] + payload["revoked_scopes_count"] != payload["distinct_scopes"]:
+        counts_valid = False
+        errors.append("active_scopes_count + revoked_scopes_count difere de distinct_scopes.")
+    if sum(s["total_events"] for s in payload["by_scope"]) != payload["total_events"]:
+        counts_valid = False
+        errors.append("Soma de by_scope[].total_events difere de total_events.")
+    if sum(v["total_events"] for v in payload["by_version"]) != payload["total_events"]:
+        counts_valid = False
+        errors.append("Soma de by_version[].total_events difere de total_events.")
+
+    pii_keys = {"alias", "narrative"}
+    privacy_valid = not any(k in obj for k in pii_keys)
+    if not privacy_valid:
+        errors.append("Violação de higiene de privacidade HICG: campos proibidos ('alias'/'narrative') detectados.")
+
+    abstention_present = bool(abstention.strip())
+    if not abstention_present:
+        errors.append("Declaração de abstenção científica ausente ou vazia no artefato HICG.")
+
+    governance_valid = sha_valid and counts_valid and privacy_valid and abstention_present and len(errors) == 0
+    return {
+        "schema": CONSENT_GOVERNANCE_VERIFICATION_SCHEMA,
+        "version": "1.0.0",
+        "governance_schema": schema,
+        "governance_version": version,
+        "generated_at": generated_at,
+        "declared_governance_sha256": declared_sha,
+        "recomputed_governance_sha256": recomputed_sha,
+        "governance_sha256_valid": sha_valid,
+        "counts_consistent": counts_valid,
+        "privacy_hygiene_valid": privacy_valid,
+        "abstention_present": abstention_present,
+        "governance_valid": governance_valid,
+        "summary": {
+            "consent_events_table_rows": payload["consent_events_table_rows"],
+            "total_events": payload["total_events"],
+            "distinct_scopes": payload["distinct_scopes"],
+            "distinct_versions": payload["distinct_versions"],
+            "granted_events": payload["granted_events"],
+            "revoked_events": payload["revoked_events"],
+            "active_scopes_count": payload["active_scopes_count"],
+            "revoked_scopes_count": payload["revoked_scopes_count"],
+        },
+        "private_fields_excluded": ["personal_entries.narrative", "personal_profile.alias"],
+        "abstention_statement": CONSENT_GOVERNANCE_ABSTENTION_TEXT,
+        "errors": errors,
+    }
+
+
+def render_consent_governance_html_report(report: dict[str, Any], source_label: str) -> str:
+    esc = html.escape
+    s = report["summary"]
+    status = "Íntegro (SHA-256 verificado)" if report["governance_valid"] else "Divergência detectada"
+    err_html = "".join(f"<li>{esc(e)}</li>" for e in report["errors"]) or "<li>Nenhum erro detectado.</li>"
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificação Offline HICG — Governança de Consentimento</title>
+<style>
+body {{ font-family: system-ui, -apple-system, sans-serif; margin: 1.5rem; color: #1a202c; line-height: 1.5; }}
+h1, h2 {{ color: #102a43; }}
+.grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0; }}
+.card {{ border: 1px solid #cbd5e0; border-radius: 6px; padding: 0.75rem; background: #f8fafc; }}
+code {{ font-family: ui-monospace, SFMono-Regular, monospace; word-break: break-all; }}
+.abstention {{ border-left: 4px solid #2b6cb0; background: #ebf8ff; padding: 0.75rem 1rem; margin: 1rem 0; }}
+</style>
+</head>
+<body>
+<h1>Verificação Offline HICG — Governança de Consentimento</h1>
+<p><strong>Fonte:</strong> <code>{esc(source_label)}</code> | <strong>Estado:</strong> {esc(status)}</p>
+<p><strong>governance_sha256 (declarado):</strong> <code>{esc(report['declared_governance_sha256'])}</code></p>
+<p><strong>governance_sha256 (recalculado):</strong> <code>{esc(report['recomputed_governance_sha256'])}</code></p>
+<div class="abstention">{esc(report['abstention_statement'])}</div>
+<div class="grid">
+  <div class="card"><div>Total de eventos</div><strong>{s['total_events']}</strong></div>
+  <div class="card"><div>Concedidos / Revogados</div><strong>{s['granted_events']} / {s['revoked_events']}</strong></div>
+  <div class="card"><div>Escopos ativos / revogados</div><strong>{s['active_scopes_count']} / {s['revoked_scopes_count']}</strong></div>
+  <div class="card"><div>Versões distintas</div><strong>{s['distinct_versions']}</strong></div>
+</div>
+<h2>Diagnóstico</h2>
+<ul>{err_html}</ul>
+</body>
+</html>
+"""
+
+
+def _format_human_consent_governance(report: dict[str, Any], source_label: str) -> str:
+    s = report["summary"]
+    lines = [
+        f"Verificação HICG ({source_label}): {'VÁLIDO' if report['governance_valid'] else 'INVÁLIDO'}",
+        f"  governance_sha256 declarado   : {report['declared_governance_sha256']}",
+        f"  governance_sha256 recalculado : {report['recomputed_governance_sha256']}",
+        f"  eventos={s['total_events']} (concedidos={s['granted_events']}, revogados={s['revoked_events']}), "
+        f"escopos={s['distinct_scopes']} (ativos={s['active_scopes_count']}), versões={s['distinct_versions']}",
+    ]
+    for err in report["errors"]:
+        lines.append(f"  ERRO: {err}")
+    return "\n".join(lines)
+
+
+def _build_structural_integrity_hash_payload(raw: dict[str, Any]) -> dict[str, Any]:
+    """Reproduz byte a byte serde_json::to_vec(&StructuralIntegrityHashPayload) do servidor Rust."""
+    tables_covered = [
+        _require_str(t, f"tables_covered[{i}]")
+        for i, t in enumerate(_require_list(raw.get("tables_covered"), "tables_covered"))
+    ]
+    checks_raw = _require_list(raw.get("checks"), "checks")
+    checks = [
+        {
+            "check_key": _require_str(_require_dict(c, f"checks[{i}]").get("check_key"), f"checks[{i}].check_key"),
+            "category": _require_str(c.get("category"), f"checks[{i}].category"),
+            "label": _require_str(c.get("label"), f"checks[{i}].label"),
+            "tables_inspected": [
+                _require_str(t, f"checks[{i}].tables_inspected[{j}]")
+                for j, t in enumerate(_require_list(c.get("tables_inspected"), f"checks[{i}].tables_inspected"))
+            ],
+            "status": _require_str(c.get("status"), f"checks[{i}].status"),
+            "inspected_count": _require_int(c.get("inspected_count"), f"checks[{i}].inspected_count"),
+            "finding_count": _require_int(c.get("finding_count"), f"checks[{i}].finding_count"),
+            "detail": _require_str(c.get("detail"), f"checks[{i}].detail"),
+        }
+        for i, c in enumerate(checks_raw)
+    ]
+    vd_raw = _require_list(raw.get("version_diversity"), "version_diversity")
+    version_diversity = [
+        {
+            "table_name": _require_str(_require_dict(v, f"version_diversity[{i}]").get("table_name"), f"version_diversity[{i}].table_name"),
+            "column_name": _require_str(v.get("column_name"), f"version_diversity[{i}].column_name"),
+            "row_count": _require_int(v.get("row_count"), f"version_diversity[{i}].row_count"),
+            "distinct_versions_count": _require_int(v.get("distinct_versions_count"), f"version_diversity[{i}].distinct_versions_count"),
+            "versions": [
+                _require_str(ver, f"version_diversity[{i}].versions[{j}]")
+                for j, ver in enumerate(_require_list(v.get("versions"), f"version_diversity[{i}].versions"))
+            ],
+        }
+        for i, v in enumerate(vd_raw)
+    ]
+
+    return {
+        "schema": _require_str(raw.get("schema"), "schema"),
+        "tables_covered_count": _require_int(raw.get("tables_covered_count"), "tables_covered_count"),
+        "tables_covered": tables_covered,
+        "total_checks": _require_int(raw.get("total_checks"), "total_checks"),
+        "checks_ok": _require_int(raw.get("checks_ok"), "checks_ok"),
+        "checks_with_findings": _require_int(raw.get("checks_with_findings"), "checks_with_findings"),
+        "checks_not_applicable": _require_int(raw.get("checks_not_applicable"), "checks_not_applicable"),
+        "total_findings_count": _require_int(raw.get("total_findings_count"), "total_findings_count"),
+        "personal_entries_narrative_read": _require_bool(raw.get("personal_entries_narrative_read"), "personal_entries_narrative_read"),
+        "personal_profile_alias_read": _require_bool(raw.get("personal_profile_alias_read"), "personal_profile_alias_read"),
+        "checks": checks,
+        "version_diversity": version_diversity,
+    }
+
+
+def compute_structural_integrity_sha256(raw: dict[str, Any]) -> str:
+    payload = _build_structural_integrity_hash_payload(raw)
+    canonical_bytes = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    return sha256_hex(canonical_bytes)
+
+
+def verify_structural_integrity_audit(raw: Any) -> dict[str, Any]:
+    """Verifica offline e determinísticamente um artefato HISI (structural-integrity-audit/v1)."""
+    obj = _require_dict(raw, "structural_integrity_audit")
+    schema = _require_str(obj.get("schema"), "schema")
+    if schema != STRUCTURAL_INTEGRITY_SCHEMA:
+        raise SnapshotValidationError(
+            f"Esquema HISI não suportado: '{schema}'. Esperado '{STRUCTURAL_INTEGRITY_SCHEMA}'."
+        )
+    version = _require_str(obj.get("version"), "version")
+    generated_at = _require_str(obj.get("generated_at"), "generated_at")
+    declared_sha = _require_str(obj.get("structural_integrity_sha256"), "structural_integrity_sha256")
+    abstention = _require_str(obj.get("abstention"), "abstention")
+
+    payload = _build_structural_integrity_hash_payload(obj)
+    canonical_bytes = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    recomputed_sha = sha256_hex(canonical_bytes)
+
+    errors: list[str] = []
+    sha_valid = declared_sha == recomputed_sha
+    if not sha_valid:
+        errors.append(
+            f"structural_integrity_sha256 divergente: declarado='{declared_sha}', recalculado='{recomputed_sha}'."
+        )
+
+    counts_valid = True
+    if payload["tables_covered_count"] != len(payload["tables_covered"]):
+        counts_valid = False
+        errors.append(
+            f"tables_covered_count ({payload['tables_covered_count']}) difere de len(tables_covered) ({len(payload['tables_covered'])})."
+        )
+    if payload["total_checks"] != len(payload["checks"]):
+        counts_valid = False
+        errors.append(
+            f"total_checks ({payload['total_checks']}) difere de len(checks) ({len(payload['checks'])})."
+        )
+    if (
+        payload["checks_ok"] + payload["checks_with_findings"] + payload["checks_not_applicable"]
+        != payload["total_checks"]
+    ):
+        counts_valid = False
+        errors.append("Soma checks_ok + checks_with_findings + checks_not_applicable difere de total_checks.")
+    actual_findings = sum(c["finding_count"] for c in payload["checks"])
+    if actual_findings != payload["total_findings_count"]:
+        counts_valid = False
+        errors.append(
+            f"Soma de checks[].finding_count ({actual_findings}) difere de total_findings_count ({payload['total_findings_count']})."
+        )
+
+    privacy_valid = (
+        payload["personal_entries_narrative_read"] is False
+        and payload["personal_profile_alias_read"] is False
+    )
+    if not privacy_valid:
+        errors.append(
+            "Violação de higiene de privacidade HISI: personal_entries_narrative_read e personal_profile_alias_read devem ser false."
+        )
+
+    abstention_present = bool(abstention.strip())
+    if not abstention_present:
+        errors.append("Declaração de abstenção científica ausente ou vazia no artefato HISI.")
+
+    structural_valid = sha_valid and counts_valid and privacy_valid and abstention_present and len(errors) == 0
+    return {
+        "schema": STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA,
+        "version": "1.0.0",
+        "structural_integrity_schema": schema,
+        "structural_integrity_version": version,
+        "generated_at": generated_at,
+        "declared_structural_integrity_sha256": declared_sha,
+        "recomputed_structural_integrity_sha256": recomputed_sha,
+        "structural_integrity_sha256_valid": sha_valid,
+        "counts_consistent": counts_valid,
+        "privacy_hygiene_valid": privacy_valid,
+        "abstention_present": abstention_present,
+        "structural_integrity_valid": structural_valid,
+        "summary": {
+            "tables_covered_count": payload["tables_covered_count"],
+            "total_checks": payload["total_checks"],
+            "checks_ok": payload["checks_ok"],
+            "checks_with_findings": payload["checks_with_findings"],
+            "checks_not_applicable": payload["checks_not_applicable"],
+            "total_findings_count": payload["total_findings_count"],
+            "version_diversity_entries": len(payload["version_diversity"]),
+        },
+        "private_fields_excluded": ["personal_entries.narrative", "personal_profile.alias"],
+        "abstention_statement": STRUCTURAL_INTEGRITY_ABSTENTION_TEXT,
+        "errors": errors,
+    }
+
+
+def render_structural_integrity_html_report(report: dict[str, Any], source_label: str) -> str:
+    esc = html.escape
+    s = report["summary"]
+    status = "Íntegro (SHA-256 verificado)" if report["structural_integrity_valid"] else "Divergência detectada"
+    err_html = "".join(f"<li>{esc(e)}</li>" for e in report["errors"]) or "<li>Nenhum erro detectado.</li>"
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificação Offline HISI — Integridade Estrutural</title>
+<style>
+body {{ font-family: system-ui, -apple-system, sans-serif; margin: 1.5rem; color: #1a202c; line-height: 1.5; }}
+h1, h2 {{ color: #102a43; }}
+.grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.75rem; margin: 1rem 0; }}
+.card {{ border: 1px solid #cbd5e0; border-radius: 6px; padding: 0.75rem; background: #f8fafc; }}
+code {{ font-family: ui-monospace, SFMono-Regular, monospace; word-break: break-all; }}
+.abstention {{ border-left: 4px solid #2b6cb0; background: #ebf8ff; padding: 0.75rem 1rem; margin: 1rem 0; }}
+</style>
+</head>
+<body>
+<h1>Verificação Offline HISI — Integridade Estrutural</h1>
+<p><strong>Fonte:</strong> <code>{esc(source_label)}</code> | <strong>Estado:</strong> {esc(status)}</p>
+<p><strong>structural_integrity_sha256 (declarado):</strong> <code>{esc(report['declared_structural_integrity_sha256'])}</code></p>
+<p><strong>structural_integrity_sha256 (recalculado):</strong> <code>{esc(report['recomputed_structural_integrity_sha256'])}</code></p>
+<div class="abstention">{esc(report['abstention_statement'])}</div>
+<div class="grid">
+  <div class="card"><div>Tabelas cobertas</div><strong>{s['tables_covered_count']}</strong></div>
+  <div class="card"><div>Checagens totais / OK</div><strong>{s['total_checks']} / {s['checks_ok']}</strong></div>
+  <div class="card"><div>Com achados / N/A</div><strong>{s['checks_with_findings']} / {s['checks_not_applicable']}</strong></div>
+  <div class="card"><div>Total de achados</div><strong>{s['total_findings_count']}</strong></div>
+</div>
+<h2>Diagnóstico</h2>
+<ul>{err_html}</ul>
+</body>
+</html>
+"""
+
+
+def _format_human_structural_integrity(report: dict[str, Any], source_label: str) -> str:
+    s = report["summary"]
+    lines = [
+        f"Verificação HISI ({source_label}): {'VÁLIDO' if report['structural_integrity_valid'] else 'INVÁLIDO'}",
+        f"  structural_integrity_sha256 declarado   : {report['declared_structural_integrity_sha256']}",
+        f"  structural_integrity_sha256 recalculado : {report['recomputed_structural_integrity_sha256']}",
+        f"  tabelas={s['tables_covered_count']}, checagens={s['total_checks']} (ok={s['checks_ok']}, achados={s['total_findings_count']})",
+    ]
+    for err in report["errors"]:
+        lines.append(f"  ERRO: {err}")
+    return "\n".join(lines)
+
+
 def _extract_dossier_anchors(
     raw_json: dict[str, Any],
     artifact_label: str,
@@ -4308,6 +4783,10 @@ def _extract_dossier_anchors(
         "domain_count": None,
         "hiac_record_count": None,
         "hiac_evidence_link_count": None,
+        "hicg_record_count": None,
+        "hicg_revoked_count": None,
+        "hisi_record_count": None,
+        "hisi_tables_covered_count": None,
     }
     master_sha = container.get("master_sha256")
     if isinstance(master_sha, str) and master_sha:
@@ -4346,6 +4825,16 @@ def _extract_dossier_anchors(
                     meta["hiac_record_count"] = d["record_count"]
                 if isinstance(d.get("evidence_link_count"), int):
                     meta["hiac_evidence_link_count"] = d["evidence_link_count"]
+            elif pcode == "HICG":
+                if isinstance(d.get("record_count"), int):
+                    meta["hicg_record_count"] = d["record_count"]
+                if isinstance(d.get("revoked_count"), int):
+                    meta["hicg_revoked_count"] = d["revoked_count"]
+            elif pcode == "HISI":
+                if isinstance(d.get("record_count"), int):
+                    meta["hisi_record_count"] = d["record_count"]
+                if isinstance(d.get("tables_covered"), list):
+                    meta["hisi_tables_covered_count"] = len(d["tables_covered"])
     return meta
 
 
@@ -4415,7 +4904,11 @@ def _extract_attestation_anchors(
     anchors: dict[str, list[dict[str, str]]],
 ) -> dict[str, Any]:
     """Extrai digests e invariante ontology_atlas_coverage de um artefato HIAT."""
-    meta: dict[str, Any] = {"ontology_invariant_status": None}
+    meta: dict[str, Any] = {
+        "ontology_invariant_status": None,
+        "consent_invariant_counts": None,
+        "structural_invariant_counts": None,
+    }
     src = raw_att.get("source_digests")
     if isinstance(src, dict):
         for key in COMPLIANCE_ATTESTATION_SOURCE_DIGEST_KEYS:
@@ -4444,10 +4937,38 @@ def _extract_attestation_anchors(
     invs = raw_att.get("invariants")
     if isinstance(invs, list):
         for inv in invs:
-            if isinstance(inv, dict) and inv.get("invariant_id") == "ontology_atlas_coverage":
+            if not isinstance(inv, dict):
+                continue
+            inv_id = inv.get("invariant_id")
+            if inv_id == "ontology_atlas_coverage":
                 status = inv.get("status")
                 if isinstance(status, str):
                     meta["ontology_invariant_status"] = status
+            elif inv_id == "consent_governance_active" and isinstance(inv.get("observed_counts"), dict):
+                c = inv["observed_counts"]
+                if all(isinstance(c.get(k), int) for k in ("total_events", "active_scopes_count", "distinct_versions")):
+                    meta["consent_invariant_counts"] = (
+                        int(c["total_events"]),
+                        int(c["active_scopes_count"]),
+                        int(c["distinct_versions"]),
+                    )
+            elif inv_id == "structural_referential_integrity" and isinstance(inv.get("observed_counts"), dict):
+                c = inv["observed_counts"]
+                if all(
+                    isinstance(c.get(k), int)
+                    for k in (
+                        "tables_audited_count",
+                        "structural_checks_total",
+                        "structural_checks_ok",
+                        "structural_findings_count",
+                    )
+                ):
+                    meta["structural_invariant_counts"] = (
+                        int(c["tables_audited_count"]),
+                        int(c["structural_checks_total"]),
+                        int(c["structural_checks_ok"]),
+                        int(c["structural_findings_count"]),
+                    )
     return meta
 
 
@@ -4485,8 +5006,14 @@ def reconcile_artifacts(
     artifacts_out: list[dict[str, Any]] = []
     ledger_canonical_sets: list[tuple[str, set[str]]] = []
     hiac_summaries: list[tuple[str, dict[str, Any]]] = []
+    hicg_summaries: list[tuple[str, dict[str, Any]]] = []
+    hisi_summaries: list[tuple[str, dict[str, Any]]] = []
     hicp_hiac_counts: list[tuple[str, int, int]] = []
+    hicp_hicg_counts: list[tuple[str, int, int]] = []
+    hicp_hisi_counts: list[tuple[str, int, int]] = []
     hiat_ontology_statuses: list[tuple[str, str]] = []
+    hiat_consent_counts: list[tuple[str, int, int, int]] = []
+    hiat_structural_counts: list[tuple[str, int, int, int, int]] = []
     domain_count_observations: list[tuple[str, str, int]] = []
     global_errors: list[str] = []
     all_zero_pii = True
@@ -4534,6 +5061,24 @@ def reconcile_artifacts(
                 valid = bool(ver["atlas_coverage_valid"])
                 errors = list(ver["errors"])
                 zero_pii = bool(ver.get("privacy_hygiene_valid", False))
+            elif schema == CONSENT_GOVERNANCE_SCHEMA:
+                ver = verify_consent_governance_audit(raw_json)
+                artifact_kind = "consent_governance_audit"
+                detected_schema = ver["governance_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_governance_sha256"]
+                valid = bool(ver["governance_valid"])
+                errors = list(ver["errors"])
+                zero_pii = bool(ver.get("privacy_hygiene_valid", False))
+            elif schema == STRUCTURAL_INTEGRITY_SCHEMA:
+                ver = verify_structural_integrity_audit(raw_json)
+                artifact_kind = "structural_integrity_audit"
+                detected_schema = ver["structural_integrity_schema"]
+                generated_at = ver["generated_at"]
+                canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
+                valid = bool(ver["structural_integrity_valid"])
+                errors = list(ver["errors"])
+                zero_pii = bool(ver.get("privacy_hygiene_valid", False))
             elif schema == CUSTODY_LEDGER_SCHEMA:
                 ver = verify_custody_ledger(raw_json)
                 artifact_kind = "custody_ledger"
@@ -4577,6 +5122,14 @@ def reconcile_artifacts(
                 hicp_hiac_counts.append(
                     (artifact_label, dmeta["hiac_record_count"], dmeta["hiac_evidence_link_count"])
                 )
+            if dmeta["hicg_record_count"] is not None and dmeta["hicg_revoked_count"] is not None:
+                hicp_hicg_counts.append(
+                    (artifact_label, dmeta["hicg_record_count"], dmeta["hicg_revoked_count"])
+                )
+            if dmeta["hisi_record_count"] is not None and dmeta["hisi_tables_covered_count"] is not None:
+                hicp_hisi_counts.append(
+                    (artifact_label, dmeta["hisi_record_count"], dmeta["hisi_tables_covered_count"])
+                )
         elif artifact_kind == "archival_manifest":
             mmeta = _extract_manifest_anchors(raw_json, artifact_label, artifact_kind, "", anchors)
             if mmeta["domain_count"] is not None:
@@ -4595,6 +5148,14 @@ def reconcile_artifacts(
                 if dmeta["hiac_record_count"] is not None and dmeta["hiac_evidence_link_count"] is not None:
                     hicp_hiac_counts.append(
                         (f"{artifact_label} (consolidated_dossier)", dmeta["hiac_record_count"], dmeta["hiac_evidence_link_count"])
+                    )
+                if dmeta["hicg_record_count"] is not None and dmeta["hicg_revoked_count"] is not None:
+                    hicp_hicg_counts.append(
+                        (f"{artifact_label} (consolidated_dossier)", dmeta["hicg_record_count"], dmeta["hicg_revoked_count"])
+                    )
+                if dmeta["hisi_record_count"] is not None and dmeta["hisi_tables_covered_count"] is not None:
+                    hicp_hisi_counts.append(
+                        (f"{artifact_label} (consolidated_dossier)", dmeta["hisi_record_count"], dmeta["hisi_tables_covered_count"])
                     )
             if isinstance(raw_json.get("manifest"), dict):
                 mmeta = _extract_manifest_anchors(
@@ -4618,10 +5179,18 @@ def reconcile_artifacts(
                     hiat_ontology_statuses.append(
                         (f"{artifact_label} (compliance_attestation)", ameta["ontology_invariant_status"])
                     )
+                if ameta["consent_invariant_counts"] is not None:
+                    hiat_consent_counts.append((f"{artifact_label} (compliance_attestation)", *ameta["consent_invariant_counts"]))
+                if ameta["structural_invariant_counts"] is not None:
+                    hiat_structural_counts.append((f"{artifact_label} (compliance_attestation)", *ameta["structural_invariant_counts"]))
         elif artifact_kind == "compliance_attestation":
             ameta = _extract_attestation_anchors(raw_json, artifact_label, artifact_kind, "", anchors)
             if ameta["ontology_invariant_status"] is not None:
                 hiat_ontology_statuses.append((artifact_label, ameta["ontology_invariant_status"]))
+            if ameta["consent_invariant_counts"] is not None:
+                hiat_consent_counts.append((artifact_label, *ameta["consent_invariant_counts"]))
+            if ameta["structural_invariant_counts"] is not None:
+                hiat_structural_counts.append((artifact_label, *ameta["structural_invariant_counts"]))
         elif artifact_kind == "atlas_domain_coverage":
             declared_atlas_sha = raw_json.get("atlas_coverage_sha256")
             if isinstance(declared_atlas_sha, str) and declared_atlas_sha:
@@ -4635,6 +5204,32 @@ def reconcile_artifacts(
                 )
             if isinstance(raw_json.get("summary"), dict):
                 hiac_summaries.append((artifact_label, raw_json["summary"]))
+        elif artifact_kind == "consent_governance_audit":
+            declared_gov_sha = raw_json.get("governance_sha256")
+            if isinstance(declared_gov_sha, str) and declared_gov_sha:
+                anchors["governance_sha256"].append(
+                    {
+                        "artifact_label": artifact_label,
+                        "artifact_kind": artifact_kind,
+                        "field_path": "governance_sha256",
+                        "digest": declared_gov_sha,
+                    }
+                )
+            if isinstance(ver.get("summary"), dict):
+                hicg_summaries.append((artifact_label, ver["summary"]))
+        elif artifact_kind == "structural_integrity_audit":
+            declared_struct_sha = raw_json.get("structural_integrity_sha256")
+            if isinstance(declared_struct_sha, str) and declared_struct_sha:
+                anchors["structural_integrity_sha256"].append(
+                    {
+                        "artifact_label": artifact_label,
+                        "artifact_kind": artifact_kind,
+                        "field_path": "structural_integrity_sha256",
+                        "digest": declared_struct_sha,
+                    }
+                )
+            if isinstance(ver.get("summary"), dict):
+                hisi_summaries.append((artifact_label, ver["summary"]))
 
         artifacts_out.append(
             {
@@ -4780,6 +5375,136 @@ def reconcile_artifacts(
                 "detail": "Requer pelo menos 2 fontes de domínios consolidados (HICP/HIAE/HIAB).",
             }
         )
+
+    # 2d-2g. Checagens cruzadas HICG e HISI (emitidas quando HICG ou HISI estão presentes no conjunto)
+    if hicg_summaries:
+        if hicp_hicg_counts:
+            hicg_vals = {(int(s["total_events"]), int(s["revoked_events"])) for _, s in hicg_summaries}
+            hicp_vals = {(r, rev) for _, r, rev in hicp_hicg_counts}
+            consistent = len(hicg_vals) == 1 and hicg_vals == hicp_vals
+            if not consistent:
+                global_errors.append(
+                    "Divergência de governança entre HICG (total_events/revoked_events) e domínio HICG no HICP."
+                )
+            coverage_checks.append(
+                {
+                    "check_id": "hicg_vs_hicp_counts",
+                    "status": "conciliado" if consistent else "divergente",
+                    "consistent": consistent,
+                    "detail": (
+                        f"HICG={sorted(list(hicg_vals))}, HICP[HICG]={sorted(list(hicp_vals))} "
+                        "(tuplas [total_events, revoked_events])."
+                    ),
+                }
+            )
+        else:
+            coverage_checks.append(
+                {
+                    "check_id": "hicg_vs_hicp_counts",
+                    "status": "nao_aplicavel",
+                    "consistent": True,
+                    "detail": "Requer ao menos um artefato HICG e um artefato HICP/HIAB no conjunto.",
+                }
+            )
+
+        if hiat_consent_counts:
+            hicg_inv_vals = {
+                (int(s["total_events"]), int(s["active_scopes_count"]), int(s["distinct_versions"]))
+                for _, s in hicg_summaries
+            }
+            hiat_inv_vals = {(t, a, v) for _, t, a, v in hiat_consent_counts}
+            consistent = len(hicg_inv_vals) == 1 and hicg_inv_vals == hiat_inv_vals
+            if not consistent:
+                global_errors.append(
+                    "Divergência entre contagens HICG e invariante HIAT consent_governance_active."
+                )
+            coverage_checks.append(
+                {
+                    "check_id": "hicg_vs_hiat_consent_invariant",
+                    "status": "conciliado" if consistent else "divergente",
+                    "consistent": consistent,
+                    "detail": (
+                        f"HICG={sorted(list(hicg_inv_vals))}, HIAT={sorted(list(hiat_inv_vals))} "
+                        "(tuplas [total_events, active_scopes_count, distinct_versions])."
+                    ),
+                }
+            )
+        else:
+            coverage_checks.append(
+                {
+                    "check_id": "hicg_vs_hiat_consent_invariant",
+                    "status": "nao_aplicavel",
+                    "consistent": True,
+                    "detail": "Requer ao menos um artefato HICG e um artefato HIAT/HIAB no conjunto.",
+                }
+            )
+
+    if hisi_summaries:
+        if hicp_hisi_counts:
+            hisi_vals = {(int(s["total_checks"]), int(s["tables_covered_count"])) for _, s in hisi_summaries}
+            hicp_vals = {(chk, tbl) for _, chk, tbl in hicp_hisi_counts}
+            consistent = len(hisi_vals) == 1 and hisi_vals == hicp_vals
+            if not consistent:
+                global_errors.append(
+                    "Divergência estrutural entre HISI (total_checks/tables_covered_count) e domínio HISI no HICP."
+                )
+            coverage_checks.append(
+                {
+                    "check_id": "hisi_vs_hicp_counts",
+                    "status": "conciliado" if consistent else "divergente",
+                    "consistent": consistent,
+                    "detail": (
+                        f"HISI={sorted(list(hisi_vals))}, HICP[HISI]={sorted(list(hicp_vals))} "
+                        "(tuplas [total_checks, tables_covered_count])."
+                    ),
+                }
+            )
+        else:
+            coverage_checks.append(
+                {
+                    "check_id": "hisi_vs_hicp_counts",
+                    "status": "nao_aplicavel",
+                    "consistent": True,
+                    "detail": "Requer ao menos um artefato HISI e um artefato HICP/HIAB no conjunto.",
+                }
+            )
+
+        if hiat_structural_counts:
+            hisi_inv_vals = {
+                (
+                    int(s["tables_covered_count"]),
+                    int(s["total_checks"]),
+                    int(s["checks_ok"]),
+                    int(s["total_findings_count"]),
+                )
+                for _, s in hisi_summaries
+            }
+            hiat_inv_vals = {(tbl, tot, ok, fnd) for _, tbl, tot, ok, fnd in hiat_structural_counts}
+            consistent = len(hisi_inv_vals) == 1 and hisi_inv_vals == hiat_inv_vals
+            if not consistent:
+                global_errors.append(
+                    "Divergência entre contagens HISI e invariante HIAT structural_referential_integrity."
+                )
+            coverage_checks.append(
+                {
+                    "check_id": "hisi_vs_hiat_structural_invariant",
+                    "status": "conciliado" if consistent else "divergente",
+                    "consistent": consistent,
+                    "detail": (
+                        f"HISI={sorted(list(hisi_inv_vals))}, HIAT={sorted(list(hiat_inv_vals))} "
+                        "(tuplas [tables_covered_count, total_checks, checks_ok, total_findings_count])."
+                    ),
+                }
+            )
+        else:
+            coverage_checks.append(
+                {
+                    "check_id": "hisi_vs_hiat_structural_invariant",
+                    "status": "nao_aplicavel",
+                    "consistent": True,
+                    "detail": "Requer ao menos um artefato HISI e um artefato HIAT/HIAB no conjunto.",
+                }
+            )
 
     # 3. Custody ledger inclusion reconciliation
     ledger_canonical_sets.sort(key=lambda item: item[0])
@@ -5104,6 +5829,20 @@ def main(argv: list[str] | None = None) -> int:
         help="Verifica offline um mapa descritivo de cobertura ontológica Atlas ↔ 12 domínios (hirs-ultra.evidence.atlas-domain-coverage/v1).",
     )
     parser.add_argument(
+        "--verify-consent-governance",
+        type=Path,
+        default=None,
+        metavar="HICG_JSON",
+        help="Verifica offline um artefato HICG (hirs-ultra.evidence.consent-governance-audit/v1).",
+    )
+    parser.add_argument(
+        "--verify-structural-integrity",
+        type=Path,
+        default=None,
+        metavar="HISI_JSON",
+        help="Verifica offline um artefato HISI (hirs-ultra.evidence.structural-integrity-audit/v1).",
+    )
+    parser.add_argument(
         "--reconcile-artifacts",
         type=Path,
         nargs="+",
@@ -5138,6 +5877,8 @@ def main(argv: list[str] | None = None) -> int:
                 args.compare_ledgers,
                 args.verify_attestation,
                 args.verify_atlas_coverage,
+                args.verify_consent_governance,
+                args.verify_structural_integrity,
                 args.reconcile_artifacts,
             )
             if flag is not None
@@ -5168,6 +5909,48 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(result, ensure_ascii=False, indent=2))
             else:
                 print(_format_human_atlas_coverage(result, str(args.verify_atlas_coverage)))
+            return 0 if ok else 1
+
+        if args.verify_consent_governance is not None:
+            raw_hicg = _load_json_file(args.verify_consent_governance)
+            result = verify_consent_governance_audit(raw_hicg)
+            ok = bool(result["governance_valid"])
+            if args.html_report is not None:
+                html_content = render_consent_governance_html_report(
+                    result, str(args.verify_consent_governance)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML HICG em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_consent_governance(result, str(args.verify_consent_governance)))
+            return 0 if ok else 1
+
+        if args.verify_structural_integrity is not None:
+            raw_hisi = _load_json_file(args.verify_structural_integrity)
+            result = verify_structural_integrity_audit(raw_hisi)
+            ok = bool(result["structural_integrity_valid"])
+            if args.html_report is not None:
+                html_content = render_structural_integrity_html_report(
+                    result, str(args.verify_structural_integrity)
+                )
+                try:
+                    args.html_report.parent.mkdir(parents=True, exist_ok=True)
+                    args.html_report.write_text(html_content, encoding="utf-8")
+                except OSError as exc:
+                    raise SnapshotValidationError(
+                        f"Não foi possível gravar relatório HTML HISI em '{args.html_report}': {exc}"
+                    ) from exc
+            if args.json:
+                print(json.dumps(result, ensure_ascii=False, indent=2))
+            else:
+                print(_format_human_structural_integrity(result, str(args.verify_structural_integrity)))
             return 0 if ok else 1
 
         if args.reconcile_artifacts is not None:
