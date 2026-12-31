@@ -250,3 +250,54 @@ novos arquivos ficam em `/assets/` na mesma origem, portanto são permitidos. O
 servidor entrega `web/dist` (ou `HIRS_WEB_DIR`) por `ServeDir` como fallback,
 sem lista fixa de arquivos, então os novos arquivos são servidos como os demais.
 O pacote de release copia `web/dist` inteiro.
+
+## Perfil Accelerated: seleção de testes e cache de downloads do Cargo
+
+O primeiro lote da metodologia Accelerated acrescenta ferramentas de apoio ao
+desenvolvimento. O perfil está descrito em
+[Perfil Accelerated do HAES](perfil-accelerated-haes.md).
+
+`scripts/testes_afetados.py` lista as suítes Rust, Python e Playwright
+afetadas pelos arquivos alterados em relação a uma base Git, incluindo
+alterações locais e arquivos novos não rastreados. Alterações no workflow da
+CI, migrações, armazenamento, autenticação, manutenção, manifestos,
+lockfiles, configuração do Playwright, verificação obrigatória, nomes ligados
+a consentimento, criptografia, autenticação, permissões ou segredos, e
+qualquer caminho desconhecido devolvem a bateria integral. `--json` produz a
+mesma seleção em formato estruturado, `--arquivo CAMINHO` classifica caminhos
+sem consultar o Git e `--executar` roda os comandos selecionados em sequência,
+parando na primeira falha. Os testes do seletor ficam em
+`tests/test_testes_afetados.py`.
+
+```sh
+python3 scripts/testes_afetados.py --base origin/main
+```
+
+O seletor é auxílio durante o lote. Ele não é chamado pela CI. Ao fim do lote,
+a bateria integral continua obrigatória, e a CI continua executando a suíte
+completa em `push` e em `pull_request`, com os jobs **Testes sintéticos**,
+**Varredura de segredos** e **Resultado da verificação**.
+
+A CI passou a restaurar, antes de **Rust e SQLCipher**, um cache de
+`~/.cargo/registry/index`, `~/.cargo/registry/cache` e `~/.cargo/git/db`, com
+chave formada pelo sistema, pelo hash de `Cargo.lock` e de
+`rust-toolchain.toml`. O cache guarda apenas downloads de dependências. O
+diretório `target` não é guardado entre execuções, porque cada checkout deve
+manter seu próprio diretório de artefatos e binário de teste. O cache é salvo
+depois das etapas Rust e Python quando elas passam. Uma falha ao salvar o
+cache reprova o job, sem ocultar resultado. Os comandos `cargo fmt`,
+`cargo clippy`, `cargo test`, `cargo build` e o preflight de permissões
+continuam iguais, com `--locked`.
+
+O cargo-nextest 0.9.155 foi instalado localmente a partir do binário oficial e
+executou os mesmos 156 testes Rust. A execução medida levou 111,8 s, enquanto
+o Playwright da linha de base rodava ao mesmo tempo, contra 105,28 s de
+`cargo test --locked` na linha de base sem essa concorrência. Como não houve
+ganho medido em condição comparável, e o nextest não executa doctests, ele não
+foi adotado na CI nem no preflight.
+
+A paralelização dos testes Python não foi adotada: a suíte padrão
+`unittest discover` permanece serial. Os testes de navegador continuam com
+`workers: 1` e um único servidor em `127.0.0.1:3419`; dividir o Playwright em
+partes paralelas exigiria portas distintas ou jobs adicionais, e não foi
+feito neste lote.
