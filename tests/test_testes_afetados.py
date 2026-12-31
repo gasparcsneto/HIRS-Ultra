@@ -1,0 +1,164 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts import testes_afetados as ta  # noqa: E402
+
+
+class SelecaoTest(unittest.TestCase):
+    def test_sem_alteracoes_nao_seleciona_suites(self):
+        plan = ta.select([])
+        self.assertEqual(plan["modo"], "nenhum")
+        self.assertEqual(plan["suites"], [])
+        self.assertEqual(plan["comandos"], [])
+
+    def test_documentacao_nao_seleciona_suites(self):
+        plan = ta.select(["docs/engenharia-ci.md", "README.md"])
+        self.assertEqual(plan["modo"], "nenhum")
+        self.assertEqual(plan["suites"], [])
+
+    def test_interface_seleciona_playwright(self):
+        plan = ta.select(["web/src/analysis.tsx", "web/src/style.css"])
+        self.assertEqual(plan["modo"], "parcial")
+        self.assertEqual(plan["suites"], ["playwright"])
+        self.assertIn("npm --prefix web run build", plan["comandos"])
+        self.assertIn("cargo build --locked", plan["comandos"])
+
+    def test_pesquisa_rust_seleciona_rust_e_playwright(self):
+        plan = ta.select(["server/src/research/graph.rs"])
+        self.assertEqual(plan["suites"], ["rust", "playwright"])
+
+    def test_catalogo_seleciona_todas_as_suites_sem_modo_integral_por_risco(self):
+        plan = ta.select(["catalog/ontology.json", "schemas/ontology.schema.json"])
+        self.assertEqual(plan["modo"], "parcial")
+        self.assertEqual(plan["suites"], ["rust", "python", "playwright"])
+        self.assertEqual(plan["python"], ["tests"])
+
+    def test_script_seleciona_modulos_python_relacionados(self):
+        plan = ta.select(["scripts/haes.py", "scripts/tpae.py"])
+        self.assertEqual(plan["suites"], ["python"])
+        self.assertEqual(plan["python"], ["tests.test_haes", "tests.test_haes_next_lot",
+                                          "tests.test_tpae", "tests.test_tpae_workbench"])
+        self.assertEqual(plan["comandos"], [
+            "python3 -m unittest -v tests.test_haes tests.test_haes_next_lot tests.test_tpae tests.test_tpae_workbench"
+        ])
+
+    def test_arquivo_de_teste_python_seleciona_o_proprio_modulo(self):
+        plan = ta.select(["tests/test_skae.py"])
+        self.assertEqual(plan["python"], ["tests.test_skae"])
+
+    def test_uniao_de_areas_diferentes(self):
+        plan = ta.select(["web/src/main.tsx", "scripts/skae.py"])
+        self.assertEqual(plan["suites"], ["python", "playwright"])
+        self.assertEqual(plan["python"], ["tests.test_skae"])
+
+    def test_deterministico_independe_da_ordem_e_de_repeticoes(self):
+        a = ta.select(["scripts/tpae.py", "web/src/main.tsx", "scripts/tpae.py"])
+        b = ta.select(["web/src/main.tsx", "scripts/tpae.py"])
+        self.assertEqual(json.dumps(a, sort_keys=True), json.dumps(b, sort_keys=True))
+
+    def test_caminhos_criticos_exigem_bateria_integral(self):
+        casos = {
+            ".github/workflows/ci.yml": "workflow da CI",
+            "server/migrations/0013_nova.sql": "migração",
+            "server/src/storage/personal.rs": "armazenamento, criptografia ou consentimento",
+            "server/src/auth.rs": "autenticação e permissões",
+            "server/src/http.rs": "autenticação, permissões e consentimento na API",
+            "Cargo.lock": "dependências travadas",
+            "web/playwright.config.ts": "configuração dos testes de navegador",
+            "scripts/preflight": "verificação obrigatória",
+            "web/src/consent-panel.tsx": "consentimento",
+            "server/src/research/crypto_helpers.rs": "criptografia",
+        }
+        for path, motivo in casos.items():
+            with self.subTest(path=path):
+                plan = ta.select(["docs/engenharia-ci.md", path])
+                self.assertEqual(plan["modo"], "integral")
+                self.assertEqual(plan["suites"], ["rust", "python", "playwright"])
+                self.assertEqual(plan["python"], ["tests"])
+                self.assertIn({"arquivo": path, "motivo": motivo}, plan["motivos_integral"])
+                self.assertIn("python3 -m unittest discover -s tests -v", plan["comandos"])
+                self.assertIn("cargo test --locked", plan["comandos"])
+
+    def test_caminho_desconhecido_exige_bateria_integral(self):
+        for path in ["novo/arquivo.txt", "scripts/compare_research.py", "web/vite.config.ts", "tests/dados.json"]:
+            with self.subTest(path=path):
+                plan = ta.select([path])
+                self.assertEqual(plan["modo"], "integral")
+                self.assertEqual(plan["motivos_integral"][0]["motivo"], "caminho desconhecido")
+
+    def test_documentacao_com_palavra_critica_continua_documentacao(self):
+        plan = ta.select(["docs/verificacao-governanca-consentimento.md"])
+        self.assertEqual(plan["modo"], "nenhum")
+
+    def test_todo_arquivo_rastreado_e_classificado_de_forma_estavel(self):
+        tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, check=True,
+                                 capture_output=True, text=True).stdout.split("\0")
+        tracked = [p for p in tracked if p]
+        self.assertGreater(len(tracked), 100)
+        first = ta.select(tracked)
+        second = ta.select(list(reversed(tracked)))
+        self.assertEqual(first, second)
+        # O workflow da CI está entre os arquivos rastreados e força a bateria integral.
+        self.assertEqual(first["modo"], "integral")
+        conhecidos = [d for d in first["detalhes"] if d["integral"] != "caminho desconhecido"]
+        self.assertGreater(len(conhecidos), len(first["detalhes"]) // 2)
+
+
+class GitTest(unittest.TestCase):
+    def git(self, repo, *args):
+        return subprocess.run(["git", "-c", "user.name=Teste", "-c", "user.email=teste@example.invalid",
+                               "-c", "commit.gpgSign=false", *args], cwd=repo, check=True,
+                              capture_output=True, text=True).stdout
+
+    def test_lista_commits_alteracoes_locais_e_nao_rastreados(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.git(repo, "init", "--quiet")
+            (repo / "docs").mkdir()
+            (repo / "docs" / "a.md").write_text("a\n")
+            self.git(repo, "add", ".")
+            self.git(repo, "commit", "--quiet", "-m", "base")
+            base = self.git(repo, "rev-parse", "HEAD").strip()
+            (repo / "web" / "src").mkdir(parents=True)
+            (repo / "web" / "src" / "novo.ts").write_text("export {}\n")
+            self.git(repo, "add", ".")
+            self.git(repo, "commit", "--quiet", "-m", "commit")
+            (repo / "docs" / "a.md").write_text("b\n")
+            (repo / "scripts").mkdir()
+            (repo / "scripts" / "skae.py").write_text("# sintético\n")
+            self.assertEqual(ta.changed_files(repo, base),
+                             ["docs/a.md", "scripts/skae.py", "web/src/novo.ts"])
+
+    def test_renomeacao_inclui_o_caminho_antigo(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            self.git(repo, "init", "--quiet")
+            (repo / "server" / "migrations").mkdir(parents=True)
+            (repo / "server" / "migrations" / "0001.sql").write_text("-- sintético\n")
+            self.git(repo, "add", ".")
+            self.git(repo, "commit", "--quiet", "-m", "base")
+            base = self.git(repo, "rev-parse", "HEAD").strip()
+            (repo / "docs").mkdir()
+            self.git(repo, "mv", "server/migrations/0001.sql", "docs/0001.sql")
+            changed = ta.changed_files(repo, base)
+            self.assertEqual(changed, ["docs/0001.sql", "server/migrations/0001.sql"])
+            self.assertEqual(ta.select(changed)["modo"], "integral")
+
+    def test_linha_de_comando_json_com_arquivos(self):
+        proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "testes_afetados.py"), "--json",
+                               "--arquivo", "web/src/main.tsx"], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        plan = json.loads(proc.stdout)
+        self.assertEqual(plan["suites"], ["playwright"])
+        self.assertIsNone(plan["base"])
+
+
+if __name__ == "__main__":
+    unittest.main()
