@@ -2632,3 +2632,63 @@ dd { margin: 0; overflow-wrap: anywhere; }
   margin-top: 0.35rem;
   max-width: 100%;
 }
+
+
+/* Lote Accelerated 08: Explorador parametrizado de protocolos e exportação estruturada HMAA */
+.protocol-explorer-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.protocol-explorer-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.protocol-explorer-filters select,
+.protocol-explorer-filters input[type="search"],
+.protocol-explorer-filters .button {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+.protocol-dist-card {
+  margin: 0 0 16px;
+}
+
+.protocol-dist-svg {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+.protocol-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.protocol-export-actions .button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.hmaa-report-export {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.dashboard-protocol-shortcut {
+  margin-top: 16px;
+}
