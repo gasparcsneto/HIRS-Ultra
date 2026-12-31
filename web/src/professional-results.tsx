@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { api, send } from './api'
-import { analysisHref } from './evidence-integration'
+import { analysisHref } from './atlas-links'
 
 interface Result {
   id: string

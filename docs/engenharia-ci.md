@@ -204,3 +204,49 @@ O GitHub limita o acesso ao cache à branch atual, à branch padrão e, em
 pull requests, à branch base. Por isso, a primeira execução de uma nova
 branch empilhada pode começar sem cache; a troca de espelho também se aplica
 nesse caso.
+
+## Divisão do pacote web por carregamento sob demanda (HIDP)
+
+A fase **HIDP** reduz o arquivo JavaScript inicial da interface. Antes dela,
+`npm run build` em `web/` avisava que `dist/assets/index-*.js` tinha cerca de
+799 kB (201 kB gzip), acima do limite de 500 kB do Vite, porque a página de
+Análise (`analysis.tsx`) e a integração de evidências do Atlas
+(`evidence-integration.tsx`) entravam no pacote de entrada.
+
+As duas visões passaram a ser carregadas com `React.lazy` e `import()`
+dinâmico, envolvidas pelo `DeferredView` já usado por pesquisa pessoal, DCHIM e
+atividade cognitiva. O estado de carregamento usa `role="status"` e a falha de
+carregamento usa `role="alert"` com o botão "Recarregar página". Para que a
+entrada não precisasse importar `evidence-integration.tsx` só pelos links e
+rótulos, os auxiliares leves (`analysisHref`, `atlasHref`,
+`assessmentReportHref`, `assessmentProtocolHref`, `normalizeAtlasSearch`,
+`observationDateOrigin`, `observationContext`, `observationVersions`,
+`perspectives`, `resultKinds` e os tipos `Coverage`, `Perspective` e
+`RecordedProtocolVersions`) foram movidos, sem alteração, para
+`web/src/atlas-links.ts`. `evidence-integration.tsx` continua reexportando esses
+nomes, então os demais módulos mantêm o mesmo comportamento.
+
+Tamanhos informados pelo Vite (kB, como o Vite calcula, em base 1000):
+
+| Arquivo | Antes (bruto / gzip) | Depois (bruto / gzip) |
+| --- | --- | --- |
+| `index-*.js` (entrada) | 798,54 / 201,02 | 350,44 / 108,13 |
+| `analysis-*.js` | — | 339,16 / 65,36 |
+| `evidence-integration-*.js` | — | 106,90 / 27,27 |
+| `personal-planner-*.js` (compartilhado) | — | 4,17 / 1,78 |
+| `personal-*.js` | 26,44 / 8,26 | 26,48 / 8,28 |
+| `dchim-*.js` | 40,77 / 10,27 | 40,77 / 10,27 |
+| `cognitive-activity-*.js` | 127,15 / 27,90 | 127,15 / 27,90 |
+| `index-*.css` | 49,28 / 8,61 | 49,28 / 8,61 |
+
+Depois da divisão, nenhum arquivo ultrapassa 500 kB e o aviso do Vite deixa de
+aparecer. Não foi usado `manualChunks`.
+
+O comportamento permanece o mesmo: as rotas por hash, os links diretos como
+`#analise?secao=...` e as âncoras de seção continuam funcionando, porque a visão
+recebe a rota atual quando termina de carregar e então rola até a seção pedida.
+Nenhum `style=` inline foi acrescentado. A CSP mantém `script-src 'self'`, e os
+novos arquivos ficam em `/assets/` na mesma origem, portanto são permitidos. O
+servidor entrega `web/dist` (ou `HIRS_WEB_DIR`) por `ServeDir` como fallback,
+sem lista fixa de arquivos, então os novos arquivos são servidos como os demais.
+O pacote de release copia `web/dist` inteiro.
