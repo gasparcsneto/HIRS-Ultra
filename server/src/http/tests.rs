@@ -9451,3 +9451,39 @@ async fn evidence_custody_ledger_chains_four_canonical_artifacts_with_consent_an
         StatusCode::FORBIDDEN
     );
 }
+
+#[tokio::test]
+async fn foundation_exposes_skae_lineage_catalog() {
+    let dir = private_test_root();
+    let store = Store::open(dir.path(), &key()).expect("banco local");
+    let router = app(store, &dir);
+    let (status, body) = local(&router, Method::GET, "/api/foundation", Value::Null).await;
+    assert_eq!(status, StatusCode::OK);
+    let lineage = &body["skae_lineage"];
+    assert_eq!(
+        lineage["version"].as_str(),
+        crate::catalog::INSTRUMENT_LINEAGE["version"].as_str()
+    );
+    let identities = lineage["identities"]
+        .as_object()
+        .expect("identidades de linhagem SKAE");
+    let records = lineage["records"]
+        .as_object()
+        .expect("registros de linhagem SKAE");
+    assert_eq!(
+        identities.len(),
+        crate::catalog::INSTRUMENT_LINEAGE["identities"]
+            .as_object()
+            .unwrap()
+            .len()
+    );
+    assert_eq!(
+        records.len(),
+        crate::catalog::INSTRUMENT_LINEAGE["records"]
+            .as_object()
+            .unwrap()
+            .len()
+    );
+    assert!(identities.contains_key("inst-ipip-bffm"));
+    assert!(records.contains_key("ipip-bffm-50-en"));
+}
