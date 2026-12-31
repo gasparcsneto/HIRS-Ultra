@@ -8882,3 +8882,148 @@ test('Lote Accelerated 01: navegação agrupada/buscável, atalhos do painel, in
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+test('Lote Accelerated 02: HIAC na cadeia de custódia e reconciliação determinística de proveniência (HIRP) com paridade WebCrypto ↔ CLI Python', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  const aliasSentinel = 'SENTINELA_ACC02_APELIDO_9201'
+  const narrativeSentinel = 'SENTINELA_ACC02_NARRATIVA_9202'
+  const entryId = '99999999-9999-4999-8999-999999999902'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.evaluate(() => { location.hash = '#analise?secao=reconciliacao-proveniencia' })
+
+  const recSection = page.locator('#reconciliacao-proveniencia')
+  await expect(recSection).toBeVisible()
+  await expect(recSection.getByTestId('reconciliation-abstention')).toContainText('Abstenção científica explícita')
+
+  // 1) HIAC 1-clique na cadeia de custódia e filtro descritivo por atlas_domain_coverage
+  const custodySection = page.locator('#cadeia-custodia')
+  await custodySection.getByTestId('custody-add-live-hiac-btn').click()
+  await expect(custodySection.getByTestId('custody-ledger-total')).toHaveText('1')
+  await custodySection.getByTestId('custody-filter-kind').selectOption('atlas_domain_coverage')
+  await expect(custodySection.getByTestId('custody-ledger-table').locator('tbody tr')).toHaveCount(1)
+  await custodySection.getByTestId('custody-filter-clear').click()
+
+  // 2) Reconciliação determinística 1-clique do kit vivo completo (HICP + HIAE + HIAB + HIAT + HIAC + HIAG)
+  await recSection.getByTestId('reconciliation-run-live-btn').click()
+  await expect(recSection.getByTestId('reconciliation-valid-state')).toContainText('CONCILIADO')
+  await expect(recSection.getByTestId('reconciliation-artifact-count')).toHaveText('6 / 6')
+  await expect(recSection.getByTestId('reconciliation-anchors-count')).toContainText('6 conciliadas / 0 divergentes')
+  const browserReconciliationSha = (await recSection.getByTestId('reconciliation-sha256').innerText()).trim()
+  expect(browserReconciliationSha).toMatch(/^[0-9a-f]{64}$/)
+
+  await recSection.getByTestId('copy-reconciliation-sha256').click()
+  await expect(recSection.locator('[role="status"]').filter({ hasText: 'reconciliation_sha256' }).first()).toBeVisible()
+
+  // 3) Exportação JSON e HTML sem exposição de alias/narrative
+  const [jsonDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    recSection.getByTestId('reconciliation-export-json-btn').click(),
+  ])
+  let jsonText = ''
+  for await (const chunk of (await jsonDownload.createReadStream())!) jsonText += chunk.toString('utf-8')
+  const exportedRec = JSON.parse(jsonText)
+  expect(exportedRec.schema).toBe('hirs-ultra.analysis.provenance-reconciliation/v1')
+  expect(exportedRec.reconciliation_valid).toBe(true)
+  expect(exportedRec.reconciliation_sha256).toBe(browserReconciliationSha)
+  expect(jsonText).not.toContain(aliasSentinel)
+  expect(jsonText).not.toContain(narrativeSentinel)
+
+  const [htmlDownload] = await Promise.all([
+    page.waitForEvent('download'),
+    recSection.getByTestId('reconciliation-export-html-btn').click(),
+  ])
+  let htmlText = ''
+  for await (const chunk of (await htmlDownload.createReadStream())!) htmlText += chunk.toString('utf-8')
+  expect(htmlText).toContain('CONCILIADO')
+  expect(htmlText).toContain(browserReconciliationSha)
+  expect(htmlText).not.toContain(aliasSentinel)
+  expect(htmlText).not.toContain(narrativeSentinel)
+
+  // 4) Paridade byte a byte Rust ↔ WebCrypto ↔ CLI Python para HIAC e HIRP
+  const liveBundle = await (await page.request.get('/api/personal/evidence/reproducibility-bundle')).json()
+  const liveHiac = await (await page.request.get('/api/personal/evidence/atlas-domain-coverage')).json()
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs')
+  const osMod = await import('node:os')
+  const pathMod = await import('node:path')
+  const { execFileSync } = await import('node:child_process')
+  const tmpDir = mkdtempSync(pathMod.join(osMod.tmpdir(), 'hirs-hirp-parity-'))
+  try {
+    const dp = pathMod.join(tmpDir, 'dossie-hicp-vivo.json')
+    const mp = pathMod.join(tmpDir, 'manifesto-hiae-vivo.json')
+    const bp = pathMod.join(tmpDir, 'pacote-hiab-vivo.json')
+    const ap = pathMod.join(tmpDir, 'atestado-hiat-vivo.json')
+    const hp = pathMod.join(tmpDir, 'cobertura-hiac-vivo.json')
+    const lp = pathMod.join(tmpDir, 'cadeia-hiag-viva.json')
+    writeFileSync(dp, JSON.stringify(liveBundle.consolidated_dossier), 'utf-8')
+    writeFileSync(mp, JSON.stringify(liveBundle.manifest), 'utf-8')
+    writeFileSync(bp, JSON.stringify(liveBundle), 'utf-8')
+    writeFileSync(ap, JSON.stringify(liveBundle.compliance_attestation), 'utf-8')
+    writeFileSync(hp, JSON.stringify(liveHiac), 'utf-8')
+
+    const pyScript = pathMod.resolve(process.cwd(), '../scripts/verify_consolidated_dossier.py')
+    const hiacCli = execFileSync('python3', [pyScript, '--verify-atlas-coverage', hp, '--json'], { encoding: 'utf-8' })
+    const hiacVer = JSON.parse(hiacCli)
+    expect(hiacVer.atlas_coverage_valid).toBe(true)
+    expect(hiacVer.recomputed_atlas_coverage_sha256).toBe(liveHiac.atlas_coverage_sha256)
+
+    const ledgerCli = execFileSync('python3', [pyScript, '--batch-audit', dp, mp, bp, ap, hp, '--json'], { encoding: 'utf-8' })
+    writeFileSync(lp, ledgerCli, 'utf-8')
+
+    const recCli = execFileSync(
+      'python3',
+      [pyScript, '--reconcile-artifacts', dp, mp, bp, ap, hp, lp, '--json'],
+      { encoding: 'utf-8' },
+    )
+    const pyRec = JSON.parse(recCli)
+    expect(pyRec.reconciliation_valid).toBe(true)
+
+    // Enviar os mesmos 6 arquivos exatos ao seletor local do navegador para comprovar paridade byte a byte WebCrypto ↔ CLI Python
+    await recSection.getByTestId('reconciliation-files-input').setInputFiles([dp, mp, bp, ap, hp, lp])
+    await expect(recSection.getByTestId('reconciliation-status')).toContainText('Reconciliação local concluída')
+    await expect(recSection.getByTestId('reconciliation-valid-state')).toContainText('CONCILIADO')
+    const browserFileSha = (await recSection.getByTestId('reconciliation-sha256').innerText()).trim()
+    expect(browserFileSha).toBe(pyRec.reconciliation_sha256)
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true })
+  }
+
+  // 5) Layout seguro a 320px e zero style= inline em #reconciliacao-proveniencia
+  const inlineStyles = await recSection.locator('[style]').count()
+  expect(inlineStyles).toBe(0)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})
