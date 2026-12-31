@@ -108,6 +108,14 @@ CONSENT_GOVERNANCE_ABSTENTION_TEXT = (
 )
 
 STRUCTURAL_INTEGRITY_SCHEMA = "hirs-ultra.evidence.structural-integrity-audit/v1"
+ONTOLOGY_INTEGRITY_AUDIT_SCHEMA = "hirs-ultra.analysis.ontology-integrity-audit/v1"
+SCIENTIFIC_REFERENCE_AUDIT_SCHEMA = "hirs-ultra.analysis.scientific-reference-audit/v1"
+PROTOCOL_INDICATOR_AUDIT_SCHEMA = "hirs-ultra.analysis.protocol-indicator-audit/v1"
+CATALOG_AUDIT_SCHEMA_TO_KIND: dict[str, str] = {
+    ONTOLOGY_INTEGRITY_AUDIT_SCHEMA: "ontology_integrity_audit",
+    SCIENTIFIC_REFERENCE_AUDIT_SCHEMA: "scientific_reference_audit",
+    PROTOCOL_INDICATOR_AUDIT_SCHEMA: "protocol_indicator_audit",
+}
 STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA = "hirs-ultra.analysis.structural-integrity-verification/v1"
 STRUCTURAL_INTEGRITY_ABSTENTION_TEXT = (
     "Verificação offline estritamente descritiva da Auditoria de Integridade Estrutural (HISI). "
@@ -2635,6 +2643,14 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
                 canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
                 valid = bool(ver["structural_integrity_valid"])
                 errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") in CATALOG_AUDIT_SCHEMA_TO_KIND:
+                ver = verify_catalog_audit(raw_json)
+                artifact_kind = CATALOG_AUDIT_SCHEMA_TO_KIND[str(raw_json.get("schema"))]
+                detected_schema = ver["detected_schema"]
+                generated_at = raw_json.get("generated_at") if isinstance(raw_json.get("generated_at"), str) else None
+                canonical_sha256 = ver["recomputed_audit_sha256"]
+                valid = bool(ver["catalog_audit_valid"])
+                errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
                 is_archival = bool(ver.get("is_archival_manifest"))
@@ -2805,6 +2821,14 @@ def _audit_custody_artifact_paths(
                 generated_at = ver["generated_at"]
                 canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
                 valid = bool(ver["structural_integrity_valid"])
+                errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and raw_json.get("schema") in CATALOG_AUDIT_SCHEMA_TO_KIND:
+                ver = verify_catalog_audit(raw_json)
+                artifact_kind = CATALOG_AUDIT_SCHEMA_TO_KIND[str(raw_json.get("schema"))]
+                detected_schema = ver["detected_schema"]
+                generated_at = raw_json.get("generated_at") if isinstance(raw_json.get("generated_at"), str) else None
+                canonical_sha256 = ver["recomputed_audit_sha256"]
+                valid = bool(ver["catalog_audit_valid"])
                 errors = list(ver["errors"])
             else:
                 ver = verify_snapshot(raw_json)
@@ -5008,6 +5032,9 @@ def reconcile_artifacts(
     hiac_summaries: list[tuple[str, dict[str, Any]]] = []
     hicg_summaries: list[tuple[str, dict[str, Any]]] = []
     hisi_summaries: list[tuple[str, dict[str, Any]]] = []
+    ontology_audit_summaries: list[tuple[str, dict[str, Any]]] = []
+    reference_audit_summaries: list[tuple[str, dict[str, Any]]] = []
+    protocol_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     hicp_hiac_counts: list[tuple[str, int, int]] = []
     hicp_hicg_counts: list[tuple[str, int, int]] = []
     hicp_hisi_counts: list[tuple[str, int, int]] = []
@@ -5079,6 +5106,15 @@ def reconcile_artifacts(
                 valid = bool(ver["structural_integrity_valid"])
                 errors = list(ver["errors"])
                 zero_pii = bool(ver.get("privacy_hygiene_valid", False))
+            elif schema in CATALOG_AUDIT_SCHEMA_TO_KIND:
+                ver = verify_catalog_audit(raw_json)
+                artifact_kind = CATALOG_AUDIT_SCHEMA_TO_KIND[str(schema)]
+                detected_schema = ver["detected_schema"]
+                generated_at = raw_json.get("generated_at") if isinstance(raw_json.get("generated_at"), str) else None
+                canonical_sha256 = ver["recomputed_audit_sha256"]
+                valid = bool(ver["catalog_audit_valid"])
+                errors = list(ver["errors"])
+                zero_pii = bool(ver.get("privacy_hygiene_ok", False))
             elif schema == CUSTODY_LEDGER_SCHEMA:
                 ver = verify_custody_ledger(raw_json)
                 artifact_kind = "custody_ledger"
@@ -5230,6 +5266,15 @@ def reconcile_artifacts(
                 )
             if isinstance(ver.get("summary"), dict):
                 hisi_summaries.append((artifact_label, ver["summary"]))
+        elif artifact_kind == "ontology_integrity_audit":
+            if isinstance(raw_json.get("summary"), dict):
+                ontology_audit_summaries.append((artifact_label, raw_json["summary"]))
+        elif artifact_kind == "scientific_reference_audit":
+            if isinstance(raw_json.get("summary"), dict):
+                reference_audit_summaries.append((artifact_label, raw_json["summary"]))
+        elif artifact_kind == "protocol_indicator_audit":
+            if isinstance(raw_json.get("summary"), dict):
+                protocol_audit_summaries.append((artifact_label, raw_json["summary"]))
 
         artifacts_out.append(
             {
@@ -5506,6 +5551,73 @@ def reconcile_artifacts(
                 }
             )
 
+    # 2f. Cross-checks aditivos de auditorias determinísticas de catálogos (emitidos somente quando presentes)
+    if ontology_audit_summaries and protocol_audit_summaries:
+        ont_prot_vals = {
+            (int(s.get("unique_node_ids", -1)), int(s.get("total_indicators", -1)))
+            for _, s in ontology_audit_summaries
+        }
+        prot_vals = {
+            (int(s.get("ontology_nodes_indexed", -1)), int(s.get("ontology_indicators_indexed", -1)))
+            for _, s in protocol_audit_summaries
+        }
+        consistent = len(ont_prot_vals) == 1 and ont_prot_vals == prot_vals
+        if not consistent:
+            global_errors.append(
+                "Divergência de contagem ontológica entre auditoria de integridade da ontologia e auditoria de protocolos/indicadores."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "ontology_vs_protocol_audit_counts",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": (
+                    f"Ontologia={sorted(list(ont_prot_vals))}, Protocolos={sorted(list(prot_vals))} "
+                    "(tuplas [unique_node_ids, total_indicators])."
+                ),
+            }
+        )
+
+    if ontology_audit_summaries and reference_audit_summaries:
+        ont_src_vals = sorted({int(s.get("total_sources", -1)) for _, s in ontology_audit_summaries})
+        ref_src_vals = sorted({int(s.get("ontology_sources_total", -1)) for _, s in reference_audit_summaries})
+        consistent = len(ont_src_vals) == 1 and ont_src_vals == ref_src_vals
+        if not consistent:
+            global_errors.append(
+                "Divergência de contagem de fontes entre auditoria da ontologia e auditoria de referências científicas."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "ontology_vs_reference_audit_sources",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": (
+                    f"Ontologia={ont_src_vals}, Referências={ref_src_vals} "
+                    "(valores [total_sources])."
+                ),
+            }
+        )
+
+    if ontology_audit_summaries and hiac_summaries:
+        ont_node_vals = sorted({int(s.get("unique_node_ids", -1)) for _, s in ontology_audit_summaries})
+        hiac_node_vals = sorted({int(s.get("total_atlas_nodes", -1)) for _, s in hiac_summaries})
+        consistent = len(ont_node_vals) == 1 and ont_node_vals == hiac_node_vals
+        if not consistent:
+            global_errors.append(
+                "Divergência de contagem de nós entre auditoria da ontologia (unique_node_ids) e mapa HIAC (total_atlas_nodes)."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "ontology_audit_vs_hiac_nodes",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": (
+                    f"AuditoriaOntologia={ont_node_vals}, HIAC={hiac_node_vals} "
+                    "(valores [total_atlas_nodes])."
+                ),
+            }
+        )
+
     # 3. Custody ledger inclusion reconciliation
     ledger_canonical_sets.sort(key=lambda item: item[0])
     non_ledger_artifacts = [a for a in artifacts_out if a["artifact_kind"] != "custody_ledger"]
@@ -5755,7 +5867,25 @@ def verify_catalog_audit(raw: Any) -> dict[str, Any]:
     abstention_present = bool(abstention)
     private_excluded = raw.get("private_fields_excluded")
     required_private = {"personal_entries.narrative", "personal_profile.alias"}
-    privacy_declared = isinstance(private_excluded, list) and required_private.issubset(set(private_excluded))
+    def _has_forbidden_pii_key(val: Any) -> bool:
+        if isinstance(val, dict):
+            for k, v in val.items():
+                if k in required_private:
+                    return True
+                if _has_forbidden_pii_key(v):
+                    return True
+        elif isinstance(val, list):
+            return any(_has_forbidden_pii_key(item) for item in val)
+        return False
+    no_pii_keys = not _has_forbidden_pii_key(raw)
+    if schema == ONTOLOGY_INTEGRITY_AUDIT_SCHEMA and private_excluded is None:
+        privacy_declared = no_pii_keys
+    else:
+        privacy_declared = (
+            no_pii_keys
+            and isinstance(private_excluded, list)
+            and required_private.issubset(set(private_excluded))
+        )
 
     summary = raw.get("summary") if isinstance(raw.get("summary"), dict) else {}
     structural_valid = bool(summary.get("structural_integrity_valid", False))

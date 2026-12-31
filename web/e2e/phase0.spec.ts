@@ -9217,3 +9217,83 @@ test('Lote Accelerated 04: verificação offline WebCrypto de auditorias de cat�
 
   expect(errors).toEqual([])
 })
+
+
+test('Lote Accelerated 05: custódia HIAG, reconciliação HIRP de auditorias de catálogos (CLI ↔ WebCrypto) e responsividade 320 px', async ({ page, baseURL }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+
+  const profileRes = await page.request.post('/api/personal/profile', {
+    headers: { Origin: baseURL! },
+    data: { alias: 'SENTINELA_LOTE05_ALIAS', accepted: true, consent_version: '1.0.0' },
+  })
+  expect([204, 409]).toContain(profileRes.status())
+
+  const { mkdtempSync, readFileSync, rmSync } = await import('node:fs')
+  const { tmpdir } = await import('node:os')
+  const { join, dirname } = await import('node:path')
+  const { fileURLToPath } = await import('node:url')
+  const { execFileSync } = await import('node:child_process')
+  const currentDir = dirname(fileURLToPath(import.meta.url))
+  const tmpDir = mkdtempSync(join(tmpdir(), 'hirs-lote05-'))
+  try {
+    const repoRoot = join(currentDir, '..', '..')
+    const govScript = join(repoRoot, 'scripts', 'audit_catalog_governance.py')
+    execFileSync('python3', [govScript, '--write-bundle-dir', tmpDir, '--json'], { encoding: 'utf-8' })
+
+    const ontPath = join(tmpDir, 'ontology-integrity-audit.json')
+    const refPath = join(tmpDir, 'scientific-reference-audit.json')
+    const protPath = join(tmpDir, 'protocol-indicator-audit.json')
+    const ledgerPath = join(tmpDir, 'catalog-custody-ledger.json')
+    const pyRecPath = join(tmpDir, 'catalog-provenance-reconciliation.json')
+
+    const ontJson = JSON.parse(readFileSync(ontPath, 'utf-8'))
+    const pyRec = JSON.parse(readFileSync(pyRecPath, 'utf-8'))
+    expect(pyRec.reconciliation_valid).toBe(true)
+
+    // 1) Verifica auditoria viva da ontologia offline via WebCrypto e anexa em 1 clique à cadeia HIAG
+    await page.goto('/#analise?secao=auditoria-catalogos')
+    const catSection = page.locator('#auditoria-catalogos')
+    await expect(catSection).toBeVisible()
+    await catSection.getByTestId('catalog-audit-file-input').setInputFiles(ontPath)
+    await expect(catSection.getByTestId('catalog-audit-status')).toContainText('Auditoria íntegra (WebCrypto OK)')
+    await expect(catSection.getByTestId('catalog-audit-sha256')).toHaveText(ontJson.audit_sha256)
+
+    const appendBtn = catSection.getByTestId('catalog-audit-append-custody-btn')
+    await expect(appendBtn).toBeVisible()
+    await appendBtn.click()
+
+    const custodySection = page.locator('#cadeia-custodia')
+    await expect(custodySection).toBeVisible()
+    await custodySection.getByTestId('custody-filter-kind').selectOption('ontology_integrity_audit')
+    await expect(custodySection).toContainText('ontology-integrity-audit.json')
+    expect(await custodySection.locator('[style]').count()).toBe(0)
+
+    // 2) Reconciliação HIRP offline (3 auditorias de catálogos + livro-razão HIAG) com paridade byte a byte CLI ↔ WebCrypto
+    const recSection = page.locator('#reconciliacao-proveniencia')
+    await page.evaluate(() => { location.hash = '#analise?secao=reconciliacao-proveniencia' })
+    await expect(recSection).toBeVisible()
+    await recSection.getByTestId('reconciliation-files-input').setInputFiles([ontPath, refPath, protPath, ledgerPath])
+    await expect(recSection.getByTestId('reconciliation-status')).toContainText('Reconciliação local concluída')
+    await expect(recSection.getByTestId('reconciliation-valid-state')).toContainText('CONCILIADO')
+    await expect(recSection.getByTestId('reconciliation-artifact-count')).toHaveText('4 / 4')
+    const browserRecSha = (await recSection.getByTestId('reconciliation-sha256').innerText()).trim()
+    expect(browserRecSha).toBe(pyRec.reconciliation_sha256)
+
+    // 3) Zero style= inline e responsividade 320px
+    expect(await catSection.locator('[style]').count()).toBe(0)
+    expect(await recSection.locator('[style]').count()).toBe(0)
+    await page.setViewportSize({ width: 320, height: 740 })
+    await page.waitForTimeout(120)
+    const overflow = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }))
+    expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+  } finally {
+    rmSync(tmpDir, { recursive: true, force: true })
+  }
+
+  expect((await page.request.post('/api/personal/revoke', { headers: { Origin: baseURL! }, data: {} })).status()).toBe(204)
+  expect(errors).toEqual([])
+})
