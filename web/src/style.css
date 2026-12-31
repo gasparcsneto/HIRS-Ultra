@@ -2692,3 +2692,87 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .dashboard-protocol-shortcut {
   margin-top: 16px;
 }
+
+/* Lote Accelerated 09: Matriz parametrizada de linhagem e instrumentos SKAE */
+.skae-lineage-explorer {
+  margin-top: 16px;
+}
+
+.skae-lineage-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.skae-lineage-kpi {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.skae-lineage-kpi-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.skae-lineage-kpi-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.skae-lineage-digest,
+.skae-lineage-digest code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.skae-lineage-crosslinks {
+  margin: 8px 0 14px;
+}
+
+.skae-lineage-family-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.skae-lineage-family-card,
+.skae-lineage-unlinked {
+  padding: 10px 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.skae-lineage-family-card summary,
+.skae-lineage-unlinked summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.skae-lineage-family-body {
+  margin-top: 8px;
+}
+
+.skae-lineage-members {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skae-lineage-members li {
+  overflow-wrap: anywhere;
+}
+
+.skae-lineage-unlinked {
+  margin-top: 12px;
+}

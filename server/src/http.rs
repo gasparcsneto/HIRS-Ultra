@@ -321,6 +321,7 @@ static FOUNDATION_JSON: LazyLock<Bytes> = LazyLock::new(|| {
         "skae": &*catalog::SKAE,
         "skae_ota": &*catalog::SKAE_OTA,
         "skae_expansion": &*catalog::SKAE_EXPANSION,
+        "skae_lineage": &*catalog::INSTRUMENT_LINEAGE,
         "tpae": &*catalog::TPAE,
         "scientific_roles": &*catalog::SCIENTIFIC_ROLES,
         "modules": &*catalog::MODULES,

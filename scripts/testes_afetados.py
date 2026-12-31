@@ -85,6 +85,7 @@ SCRIPT_TESTS = {
     "scripts/audit_auxiliary_catalogs.py": ("tests.test_auxiliary_catalogs",),
     "scripts/audit_operational_catalogs.py": ("tests.test_operational_catalogs",),
     "scripts/build_protocol_indicator_matrix.py": ("tests.test_protocol_indicator_matrix",),
+    "scripts/build_skae_lineage_matrix.py": ("tests.test_skae_lineage_matrix",),
     "scripts/audit_catalog_governance.py": ("tests.test_audit_catalog_governance",),
     "scripts/audit_scientific_coverage.py": ("tests.test_ontology_expansion", "tests.test_scientific_coverage"),
     "scripts/review_ontology.py": ("tests.test_ontology_review",),

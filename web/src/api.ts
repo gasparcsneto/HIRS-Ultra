@@ -45,6 +45,7 @@ export interface Foundation {
   }
   skae_expansion: { version: string; candidates: DiscoveryCandidate[] }
   skae_ota: { version: string; candidates: DiscoveryCandidate[] }
+  skae_lineage?: SkaeLineage
   modules: { id: string; name: string; stage: 'inicial' | 'previsto'; scope: string }[]
   curriculum: { name: string; practice: string; exercise?: string; deliverable?: string }[]
   reading: { title: string; url: string; purpose: string }[]
@@ -66,6 +67,24 @@ export class ApiError extends Error {
   }
 }
 
+export interface SkaeLineageIdentity {
+  label: string
+  source: string
+}
+
+export interface SkaeLineageRecord {
+  canonical_id: string
+  relation: string
+  source: string
+  note?: string
+}
+
+export interface SkaeLineage {
+  version: string
+  identities: Record<string, SkaeLineageIdentity>
+  records: Record<string, SkaeLineageRecord>
+}
+
 export interface DiscoveryCandidate {
   id: string
   title: string
@@ -73,6 +92,8 @@ export interface DiscoveryCandidate {
   construct_ids: string[]
   language?: string
   evidence?: string
+  status?: string
+  publication_year?: number
   kind: 'instrumento' | 'versao' | 'familia'
 }
 
@@ -82,6 +103,7 @@ export interface CatalogEntry {
   version: string
   edition?: string
   source: string
+  construct_ids?: string[]
   license: string
   language: string
   administration: { status: string; restrictions: string }
