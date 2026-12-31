@@ -884,6 +884,120 @@ dd { margin: 0; overflow-wrap: anywhere; }
   outline-offset: 2px;
 }
 
+.section-jump-link.active,
+.section-jump-link[aria-current="location"] {
+  border-color: var(--accent);
+  background: var(--accent-soft, var(--surface-alt, var(--surface)));
+  font-weight: 600;
+}
+
+.section-jump-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.section-jump-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.section-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.section-jump-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft, var(--surface-alt, var(--surface)));
+  font-weight: 600;
+}
+
+.section-jump-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.section-jump-search-input {
+  flex: 1 1 180px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.section-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.section-heading-row h2 {
+  margin: 0;
+  min-width: 0;
+}
+
+.analysis-shortcut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.custody-table-filters,
+.compliance-table-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 12px;
+  margin: 12px 0;
+}
+
+.custody-table-filters label,
+.compliance-table-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 160px;
+  font-size: 0.85rem;
+}
+
+.compliance-required-toggle {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  min-height: 44px;
+}
+
+.digest-copy-btn {
+  margin-top: 8px;
+}
+
 .provenance-hash-box {
   display: flex;
   flex-wrap: wrap;
