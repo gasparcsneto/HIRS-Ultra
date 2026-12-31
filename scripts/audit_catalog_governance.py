@@ -30,6 +30,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.audit_auxiliary_catalogs import audit_auxiliary_catalogs
+from scripts.audit_operational_catalogs import audit_operational_catalogs
 from scripts.audit_ontology_integrity import (
     _load_json as _load_ontology_json,
     audit_ontology_integrity,
@@ -63,6 +64,7 @@ def run_catalog_governance_audit(
     catalog_dir: Path,
     write_bundle_dir: Path | None = None,
     include_auxiliary: bool = False,
+    include_operational: bool = False,
 ) -> dict[str, Any]:
     """Executa os auditores de catálogo, gera cadeia HIAG e reconcilia via HIRP."""
     cat_dir = catalog_dir.resolve()
@@ -82,11 +84,13 @@ def run_catalog_governance_audit(
     reference_audit = audit_scientific_references(cat_dir)
     protocol_audit = audit_protocols_and_indicators(cat_dir)
     auxiliary_audit = audit_auxiliary_catalogs(cat_dir) if include_auxiliary else None
+    operational_audit = audit_operational_catalogs(cat_dir) if include_operational else None
 
     ver_ontology = verify_catalog_audit(ontology_audit)
     ver_reference = verify_catalog_audit(reference_audit)
     ver_protocol = verify_catalog_audit(protocol_audit)
     ver_auxiliary = verify_catalog_audit(auxiliary_audit) if auxiliary_audit is not None else None
+    ver_operational = verify_catalog_audit(operational_audit) if operational_audit is not None else None
 
     def _build_custody_and_reconcile(out_dir: Path) -> tuple[dict[str, Any], dict[str, Any]]:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -108,6 +112,11 @@ def run_catalog_governance_audit(
             aux_path.write_text(json.dumps(auxiliary_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             batch_paths.append(aux_path)
             rec_inputs.append((aux_path.name, auxiliary_audit))
+        if operational_audit is not None:
+            op_path = out_dir / "operational-catalogs-audit.json"
+            op_path.write_text(json.dumps(operational_audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            batch_paths.append(op_path)
+            rec_inputs.append((op_path.name, operational_audit))
 
         ledger = audit_custody_batch(batch_paths)
         ledger_path = out_dir / "catalog-custody-ledger.json"
@@ -162,6 +171,17 @@ def run_catalog_governance_audit(
                 "structural_errors_count": ver_auxiliary["structural_errors_count"],
             }
         )
+    if operational_audit is not None and ver_operational is not None:
+        audits_meta.append(
+            {
+                "artifact_kind": "operational_catalog_audit",
+                "schema": operational_audit["schema"],
+                "audit_sha256": ver_operational["recomputed_audit_sha256"],
+                "verification_valid": ver_operational["catalog_audit_valid"],
+                "structural_integrity_valid": ver_operational["structural_integrity_valid"],
+                "structural_errors_count": ver_operational["structural_errors_count"],
+            }
+        )
 
     all_audits_valid = all(a["verification_valid"] and a["structural_integrity_valid"] for a in audits_meta)
     custody_valid = bool(ledger["summary"]["all_artifacts_valid"])
@@ -196,6 +216,19 @@ def run_catalog_governance_audit(
         summary_block["auxiliary_sire_dossiers"] = int(auxiliary_audit["summary"]["sire_dossiers_total"])
         summary_block["auxiliary_reading_entries"] = int(auxiliary_audit["summary"]["reading_entries_total"])
         summary_block["auxiliary_modules_total"] = int(auxiliary_audit["summary"]["modules_total"])
+    if operational_audit is not None:
+        summary_block["operational_catalogs_present"] = int(
+            operational_audit["summary"]["catalogs_present_total"]
+        )
+        summary_block["operational_skae_candidates"] = int(
+            operational_audit["summary"]["skae_candidates_total"]
+        )
+        summary_block["operational_hmaa_guide_variants"] = int(
+            operational_audit["summary"]["hmaa_guide_variants_total"]
+        )
+        summary_block["operational_curation_candidates"] = int(
+            operational_audit["summary"]["curation_candidates_total"]
+        )
 
     payload: dict[str, Any] = {
         "schema": CATALOG_GOVERNANCE_SUMMARY_SCHEMA,
@@ -295,6 +328,11 @@ def main(argv: list[str] | None = None) -> int:
         help="Inclui também a auditoria dos catálogos auxiliares (scientific-classes, sire, reading, modules).",
     )
     parser.add_argument(
+        "--include-operational",
+        action="store_true",
+        help="Inclui também a auditoria determinística dos 14 catálogos operacionais (operational-catalogs-audit/v1).",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Emite o resumo composto em JSON canônico no stdout.",
@@ -317,6 +355,7 @@ def main(argv: list[str] | None = None) -> int:
         args.catalog_dir,
         write_bundle_dir=args.write_bundle_dir,
         include_auxiliary=args.include_auxiliary,
+        include_operational=args.include_operational,
     )
     if args.html_report is not None:
         args.html_report.parent.mkdir(parents=True, exist_ok=True)

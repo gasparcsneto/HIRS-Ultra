@@ -112,12 +112,14 @@ ONTOLOGY_INTEGRITY_AUDIT_SCHEMA = "hirs-ultra.analysis.ontology-integrity-audit/
 SCIENTIFIC_REFERENCE_AUDIT_SCHEMA = "hirs-ultra.analysis.scientific-reference-audit/v1"
 PROTOCOL_INDICATOR_AUDIT_SCHEMA = "hirs-ultra.analysis.protocol-indicator-audit/v1"
 AUXILIARY_CATALOG_AUDIT_SCHEMA = "hirs-ultra.analysis.auxiliary-catalog-audit/v1"
+OPERATIONAL_CATALOG_AUDIT_SCHEMA = "hirs-ultra.analysis.operational-catalogs-audit/v1"
 CATALOG_GOVERNANCE_SUMMARY_SCHEMA = "hirs-ultra.analysis.catalog-governance-summary/v1"
 CATALOG_AUDIT_SCHEMA_TO_KIND: dict[str, str] = {
     ONTOLOGY_INTEGRITY_AUDIT_SCHEMA: "ontology_integrity_audit",
     SCIENTIFIC_REFERENCE_AUDIT_SCHEMA: "scientific_reference_audit",
     PROTOCOL_INDICATOR_AUDIT_SCHEMA: "protocol_indicator_audit",
     AUXILIARY_CATALOG_AUDIT_SCHEMA: "auxiliary_catalog_audit",
+    OPERATIONAL_CATALOG_AUDIT_SCHEMA: "operational_catalog_audit",
     CATALOG_GOVERNANCE_SUMMARY_SCHEMA: "catalog_governance_summary",
 }
 STRUCTURAL_INTEGRITY_VERIFICATION_SCHEMA = "hirs-ultra.analysis.structural-integrity-verification/v1"
@@ -5040,6 +5042,7 @@ def reconcile_artifacts(
     reference_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     protocol_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     auxiliary_audit_summaries: list[tuple[str, dict[str, Any]]] = []
+    operational_audit_summaries: list[tuple[str, dict[str, Any]]] = []
     hicp_hiac_counts: list[tuple[str, int, int]] = []
     hicp_hicg_counts: list[tuple[str, int, int]] = []
     hicp_hisi_counts: list[tuple[str, int, int]] = []
@@ -5283,6 +5286,9 @@ def reconcile_artifacts(
         elif artifact_kind == "auxiliary_catalog_audit":
             if isinstance(raw_json.get("summary"), dict):
                 auxiliary_audit_summaries.append((artifact_label, raw_json["summary"]))
+        elif artifact_kind == "operational_catalog_audit":
+            if isinstance(raw_json.get("summary"), dict):
+                operational_audit_summaries.append((artifact_label, raw_json["summary"]))
 
         artifacts_out.append(
             {
@@ -5626,6 +5632,26 @@ def reconcile_artifacts(
             }
         )
 
+    if ontology_audit_summaries and operational_audit_summaries:
+        ont_op_vals = sorted({int(s.get("unique_node_ids", -1)) for _, s in ontology_audit_summaries})
+        op_node_vals = sorted({int(s.get("ontology_nodes_indexed", -1)) for _, s in operational_audit_summaries})
+        consistent = len(ont_op_vals) == 1 and ont_op_vals == op_node_vals
+        if not consistent:
+            global_errors.append(
+                "Divergência de contagem de nós entre auditoria da ontologia (unique_node_ids) e auditoria de catálogos operacionais (ontology_nodes_indexed)."
+            )
+        coverage_checks.append(
+            {
+                "check_id": "ontology_vs_operational_catalog_nodes",
+                "status": "conciliado" if consistent else "divergente",
+                "consistent": consistent,
+                "detail": (
+                    f"Ontologia={ont_op_vals}, Catálogos Operacionais={op_node_vals} "
+                    "(valores [unique_node_ids vs ontology_nodes_indexed])."
+                ),
+            }
+        )
+
     if ontology_audit_summaries and hiac_summaries:
         ont_node_vals = sorted({int(s.get("unique_node_ids", -1)) for _, s in ontology_audit_summaries})
         hiac_node_vals = sorted({int(s.get("total_atlas_nodes", -1)) for _, s in hiac_summaries})
@@ -5871,6 +5897,7 @@ CATALOG_AUDIT_SCHEMAS = (
     "hirs-ultra.analysis.scientific-reference-audit/v1",
     "hirs-ultra.analysis.protocol-indicator-audit/v1",
     "hirs-ultra.analysis.auxiliary-catalog-audit/v1",
+    "hirs-ultra.analysis.operational-catalogs-audit/v1",
     "hirs-ultra.analysis.catalog-governance-summary/v1",
 )
 CATALOG_AUDIT_VERIFICATION_SCHEMA = "hirs-ultra.analysis.catalog-audit-verification/v1"
