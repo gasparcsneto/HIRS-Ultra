@@ -22,6 +22,9 @@ import {
   PROVENANCE_RECONCILIATION_ABSTENTION_TEXT,
   buildPrintableProvenanceReconciliationHtml,
   reconcileArtifactsOffline,
+  verifyCatalogAuditOffline,
+  buildPrintableCatalogAuditVerificationHtml,
+  type LocalCatalogAuditVerification,
   type ProvenanceReconciliationReport,
   type LocalReconciliationArtifactInput,
   type ComplianceAttestation,
@@ -840,6 +843,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [sectionSearch, setSectionSearch] = useState('')
   const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit'>('todos')
   const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
+  const [catalogAuditVer, setCatalogAuditVer] = useState<LocalCatalogAuditVerification | null>(null)
+  const [catalogAuditStatus, setCatalogAuditStatus] = useState<string | null>(null)
+  const [catalogAuditError, setCatalogAuditError] = useState<string | null>(null)
+  const [catalogAuditBusy, setCatalogAuditBusy] = useState(false)
   const [reconciliationSourceLabel, setReconciliationSourceLabel] = useState('')
   const [reconciliationBusy, setReconciliationBusy] = useState(false)
   const [reconciliationError, setReconciliationError] = useState('')
@@ -1038,6 +1045,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       }
     } else if (targetSection === 'conformidade-cientifica' && complianceAttestation) {
       const section = document.getElementById('conformidade-cientifica')
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      section?.focus()
+    } else if (targetSection === 'auditoria-catalogos') {
+      const section = document.getElementById('auditoria-catalogos')
       section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       section?.focus()
     } else if (targetSection === 'reconciliacao-proveniencia' && (reproBundle || archivalManifest || consolidatedDossier || complianceAttestation || atlasDomainCoverage)) {
@@ -4167,6 +4178,56 @@ const HIAT_CLI_COMMAND = [
       setReconciliationBusy(false)
     }
   }
+  async function handleCatalogAuditFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    setCatalogAuditBusy(true)
+    setCatalogAuditError(null)
+    setCatalogAuditStatus(null)
+    try {
+      const text = await file.text()
+      const parsed = JSON.parse(text)
+      const result = await verifyCatalogAuditOffline(parsed, file.name)
+      setCatalogAuditVer(result)
+      setCatalogAuditStatus(
+        result.catalog_audit_valid
+          ? `Auditoria de catálogo verificada offline via WebCrypto (audit_sha256 ${result.recomputed_audit_sha256.slice(0, 12)}…).`
+          : 'Divergência criptográfica ou estrutural detectada na auditoria de catálogo.',
+      )
+    } catch (err) {
+      setCatalogAuditVer(null)
+      setCatalogAuditError(err instanceof Error ? err.message : 'Falha ao verificar auditoria de catálogo.')
+    } finally {
+      setCatalogAuditBusy(false)
+    }
+  }
+
+  function exportCatalogAuditVerificationJson() {
+    if (!catalogAuditVer) return
+    const blob = new Blob([JSON.stringify(catalogAuditVer, null, 2)], { type: 'application/json;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `hirs-verificacao-auditoria-catalogo-${catalogAuditVer.recomputed_audit_sha256.slice(0, 12)}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+    setCatalogAuditStatus('Relatório JSON de verificação de catálogo exportado.')
+  }
+
+  function exportCatalogAuditVerificationHtml() {
+    if (!catalogAuditVer) return
+    const html = buildPrintableCatalogAuditVerificationHtml(catalogAuditVer)
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `hirs-verificacao-auditoria-catalogo-${catalogAuditVer.recomputed_audit_sha256.slice(0, 12)}.html`
+    link.click()
+    URL.revokeObjectURL(url)
+    setCatalogAuditStatus('Relatório HTML autocontido de verificação de catálogo exportado.')
+  }
+
 
   const clearReconciliation = () => {
     setReconciliationReport(null)
@@ -4269,6 +4330,7 @@ const HIAT_CLI_COMMAND = [
       { id: 'cadeia-custodia', label: 'Cadeia de custódia', group: 'integridade', available: Boolean(reproBundle || archivalManifest || consolidatedDossier) },
       { id: 'conformidade-cientifica', label: 'Conformidade científica', group: 'integridade', available: Boolean(complianceAttestation) },
       { id: 'reconciliacao-proveniencia', label: 'Reconciliação de proveniência', group: 'integridade', available: Boolean(reproBundle || archivalManifest || consolidatedDossier || complianceAttestation || atlasDomainCoverage) },
+      { id: 'auditoria-catalogos', label: 'Auditoria de catálogos (offline)', group: 'integridade', available: true },
     ]
     return items.filter((item) => item.available)
   }, [
@@ -11741,6 +11803,68 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               </div>
             </section>
             )}
+
+          <section id="auditoria-catalogos" className="section-card" tabIndex={-1} aria-labelledby="catalog-audit-verifier-title">
+            <h2 id="catalog-audit-verifier-title">Verificação offline de auditorias de catálogos (WebCrypto)</h2>
+            <p className="muted small">
+              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas e protocolos/indicadores). Estritamente descritivo; sem escores, rankings ou inferência clínica.
+            </p>
+            <div className="analysis-export-bar" role="group" aria-label="Carregar auditoria de catálogo JSON">
+              <label className="button secondary">
+                Selecionar auditoria de catálogo (JSON)
+                <input
+                  type="file"
+                  accept="application/json,.json"
+                  hidden
+                  data-testid="catalog-audit-file-input"
+                  onChange={(e) => void handleCatalogAuditFileChange(e)}
+                  disabled={catalogAuditBusy}
+                />
+              </label>
+              {catalogAuditVer && (
+                <>
+                  <button type="button" className="button secondary" data-testid="catalog-audit-export-json-btn" onClick={exportCatalogAuditVerificationJson}>
+                    Exportar verificação (JSON)
+                  </button>
+                  <button type="button" className="button secondary" data-testid="catalog-audit-export-html-btn" onClick={exportCatalogAuditVerificationHtml}>
+                    Exportar verificação (HTML)
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    onClick={() => { setCatalogAuditVer(null); setCatalogAuditStatus(null); setCatalogAuditError(null) }}
+                  >
+                    Limpar verificação de catálogo
+                  </button>
+                </>
+              )}
+            </div>
+            {catalogAuditStatus && <p className="muted small" role="status">{catalogAuditStatus}</p>}
+            {catalogAuditError && <p className="error small" role="alert" data-testid="catalog-audit-error">{catalogAuditError}</p>}
+            {catalogAuditVer && (
+              <div className="card" data-testid="catalog-audit-result">
+                <dl>
+                  <dt>Estado criptográfico</dt>
+                  <dd data-testid="catalog-audit-status">
+                    {catalogAuditVer.catalog_audit_valid ? 'Auditoria íntegra (WebCrypto OK)' : 'Auditoria adulterada ou inválida (WebCrypto FALHA)'}
+                  </dd>
+                  <dt>Esquema auditado</dt>
+                  <dd><code>{catalogAuditVer.detected_schema}</code></dd>
+                  <dt>SHA-256 canônico recalculado</dt>
+                  <dd><code data-testid="catalog-audit-sha256">{catalogAuditVer.recomputed_audit_sha256}</code></dd>
+                  <dt>Integridade estrutural reportada</dt>
+                  <dd>{catalogAuditVer.structural_integrity_valid ? 'Íntegro' : 'Com inconsistências'} ({catalogAuditVer.structural_errors_count} erros)</dd>
+                  <dt>Higiene de privacidade (zero PII)</dt>
+                  <dd>{catalogAuditVer.privacy_hygiene_ok ? 'Confirmada (narrative e alias excluídos)' : 'Incompleta'}</dd>
+                </dl>
+                {catalogAuditVer.errors.length > 0 && (
+                  <ul>
+                    {catalogAuditVer.errors.map((err, idx) => <li key={idx}>{err}</li>)}
+                  </ul>
+                )}
+              </div>
+            )}
+          </section>
 
           <section className="section-card" aria-labelledby="analysis-summary-title">
             <h2 id="analysis-summary-title">Resumo descritivo</h2>

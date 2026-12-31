@@ -6571,3 +6571,163 @@ export function buildPrintableProvenanceReconciliationHtml(
     ].join('\n') + '\n'
   )
 }
+
+
+export const CATALOG_AUDIT_SCHEMAS = [
+  'hirs-ultra.analysis.ontology-integrity-audit/v1',
+  'hirs-ultra.analysis.scientific-reference-audit/v1',
+  'hirs-ultra.analysis.protocol-indicator-audit/v1',
+] as const
+
+export type CatalogAuditSchema = (typeof CATALOG_AUDIT_SCHEMAS)[number]
+
+export interface LocalCatalogAuditVerification {
+  schema: 'hirs-ultra.analysis.catalog-audit-verification/v1'
+  version: '1.0.0'
+  source_label: string
+  detected_schema: string
+  catalog_audit_valid: boolean
+  hash_match: boolean
+  declared_audit_sha256: string
+  recomputed_audit_sha256: string
+  structural_integrity_valid: boolean
+  structural_errors_count: number
+  abstention_present: boolean
+  privacy_hygiene_ok: boolean
+  private_fields_excluded: string[]
+  abstention_statement: string
+  summary_entries: Array<{ key: string; value: string }>
+  errors: string[]
+  verification_sha256: string
+}
+
+export async function verifyCatalogAuditOffline(
+  raw: unknown,
+  sourceLabel: string,
+): Promise<LocalCatalogAuditVerification> {
+  const root = asRecord(raw, sourceLabel)
+  const detectedSchema = typeof root.schema === 'string' ? root.schema.trim() : ''
+  if (!CATALOG_AUDIT_SCHEMAS.includes(detectedSchema as CatalogAuditSchema)) {
+    throw new Error(
+      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1 ou protocol-indicator-audit/v1.`,
+    )
+  }
+  const declaredSha = typeof root.audit_sha256 === 'string' ? root.audit_sha256.trim() : ''
+  if (!/^[a-f0-9]{64}$/.test(declaredSha)) {
+    throw new Error("Campo 'audit_sha256' ausente ou inválido na auditoria de catálogo.")
+  }
+
+  const payloadWithoutHash: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(root)) {
+    if (k !== 'audit_sha256') payloadWithoutHash[k] = v
+  }
+  const recomputedSha = await sha256HexUtf8(sortJsonKeysDeep(payloadWithoutHash))
+  const hashMatch = recomputedSha === declaredSha
+
+  const abstention = typeof root.abstention_statement === 'string' ? root.abstention_statement.trim() : ''
+  const abstentionPresent = abstention.length > 0
+  const privRaw = Array.isArray(root.private_fields_excluded)
+    ? root.private_fields_excluded.filter((v): v is string => typeof v === 'string')
+    : []
+  const privacyOk =
+    privRaw.includes('personal_entries.narrative') && privRaw.includes('personal_profile.alias')
+
+  const summaryObj =
+    root.summary && typeof root.summary === 'object' && !Array.isArray(root.summary)
+      ? (root.summary as Record<string, unknown>)
+      : {}
+  const structuralValid = Boolean(summaryObj.structural_integrity_valid)
+  const structuralErrorsCount =
+    typeof summaryObj.structural_errors_count === 'number' ? summaryObj.structural_errors_count : 0
+
+  const summaryEntries = Object.keys(summaryObj)
+    .sort()
+    .map((k) => ({ key: k, value: String(summaryObj[k]) }))
+
+  const errors: string[] = []
+  if (!hashMatch) {
+    errors.push(
+      `Digest audit_sha256 divergente: declarado='${declaredSha}', recalculado='${recomputedSha}'.`,
+    )
+  }
+  if (!abstentionPresent) errors.push('Declaração de abstenção científica ausente.')
+  if (!privacyOk) {
+    errors.push('Exclusão declarada de campos privados (narrative/alias) ausente ou incompleta.')
+  }
+
+  const baseResult = {
+    schema: 'hirs-ultra.analysis.catalog-audit-verification/v1' as const,
+    version: '1.0.0' as const,
+    detected_schema: detectedSchema,
+    catalog_audit_valid: hashMatch && abstentionPresent && privacyOk,
+    hash_match: hashMatch,
+    declared_audit_sha256: declaredSha,
+    recomputed_audit_sha256: recomputedSha,
+    structural_integrity_valid: structuralValid,
+    structural_errors_count: structuralErrorsCount,
+    abstention_present: abstentionPresent,
+    privacy_hygiene_ok: privacyOk,
+    private_fields_excluded: ['personal_entries.narrative', 'personal_profile.alias'],
+    abstention_statement:
+      'Verificação criptográfica offline (SHA-256 canônico RFC 8785) de auditoria determinística de catálogo. Estritamente descritiva; não gera escores, rankings ou inferência clínica.',
+    errors,
+  }
+  const verificationSha = await sha256HexUtf8(sortJsonKeysDeep(baseResult))
+  return {
+    ...baseResult,
+    source_label: sourceLabel,
+    summary_entries: summaryEntries,
+    verification_sha256: verificationSha,
+  }
+}
+
+export function buildPrintableCatalogAuditVerificationHtml(
+  result: LocalCatalogAuditVerification,
+): string {
+  const esc = (s: string) =>
+    s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+  const statusLabel = result.catalog_audit_valid ? 'VÁLIDO (WebCrypto OK)' : 'INVÁLIDO / ADULTERADO'
+  const rows = result.summary_entries
+    .map((e) => `<tr><td><code>${esc(e.key)}</code></td><td>${esc(e.value)}</td></tr>`)
+    .join('')
+  const errs =
+    result.errors.length > 0
+      ? result.errors.map((e) => `<li>${esc(e)}</li>`).join('')
+      : '<li>Nenhuma divergência detectada.</li>'
+  return [
+    '<!DOCTYPE html>',
+    '<html lang="pt-BR">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<title>Verificação Offline de Auditoria de Catálogo — HIRS Ultra</title>',
+    '<style>',
+    'body { font-family: system-ui, -apple-system, sans-serif; margin: 1.5rem; color: #1b2430; background: #fff; line-height: 1.5; }',
+    '.box { border: 1px solid #d9e2ec; border-radius: 8px; padding: 1rem; margin: 1rem 0; background: #f8fafc; }',
+    '.ok { color: #166534; font-weight: 600; } .fail { color: #991b1b; font-weight: 600; }',
+    'table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.92rem; }',
+    'th, td { border: 1px solid #d9e2ec; padding: 0.45rem 0.6rem; text-align: left; word-break: break-word; }',
+    'th { background: #f0f4f8; } code { font-family: ui-monospace, monospace; font-size: 0.88em; word-break: break-all; }',
+    '</style>',
+    '</head>',
+    '<body>',
+    '<h1>Verificação Offline de Auditoria de Catálogo (HIRS Ultra)</h1>',
+    '<div class="box">',
+    `<p><strong>Arquivo:</strong> <code>${esc(result.source_label)}</code></p>`,
+    `<p><strong>Esquema auditado:</strong> <code>${esc(result.detected_schema)}</code></p>`,
+    `<p><strong>Estado criptográfico:</strong> <span class="${result.catalog_audit_valid ? 'ok' : 'fail'}">${statusLabel}</span></p>`,
+    `<p><strong>SHA-256 declarado:</strong> <code>${esc(result.declared_audit_sha256)}</code></p>`,
+    `<p><strong>SHA-256 recalculado:</strong> <code>${esc(result.recomputed_audit_sha256)}</code></p>`,
+    `<p><strong>Abstenção:</strong> ${esc(result.abstention_statement)}</p>`,
+    '</div>',
+    '<h2>Resumo descritivo</h2>',
+    `<table><thead><tr><th>Chave</th><th>Valor</th></tr></thead><tbody>${rows}</tbody></table>`,
+    `<h2>Observações</h2><ul>${errs}</ul>`,
+    '</body>',
+    '</html>',
+  ].join('\n') + '\n'
+}
