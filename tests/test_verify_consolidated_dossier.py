@@ -2154,3 +2154,140 @@ class TestHIALIncrementalCustodyLedger(unittest.TestCase):
         self.assertTrue(res["bundle_valid"])
         self.assertTrue(res["schema_registry_valid"])
         self.assertEqual(res["schema_registry_count"], len(bundle["schema_registry"]))
+
+
+class TestHICLCustodyLedgerComparison(unittest.TestCase):
+    """Testes unitários da fase HICL: comparação offline descritiva --compare-ledgers."""
+
+    def _base(self) -> dict:
+        return TestHIALIncrementalCustodyLedger._build_live_four_entry_ledger()
+
+    def _extend(self, base: dict, paths_content: list[tuple[str, dict]], tmp_dir: Path) -> dict:
+        base_path = tmp_dir / f"base-{len(list(tmp_dir.iterdir()))}.json"
+        base_path.write_text(json.dumps(base), encoding="utf-8")
+        artifact_paths = []
+        for name, content in paths_content:
+            p = tmp_dir / name
+            p.write_text(json.dumps(content), encoding="utf-8")
+            artifact_paths.append(p)
+        return verifier.append_custody_ledger(base_path, artifact_paths)
+
+    def test_identical_ledgers(self) -> None:
+        base = self._base()
+        res = verifier.compare_custody_ledgers(base, "a.json", copy.deepcopy(base), "b.json")
+        self.assertEqual(res["schema"], "hirs-ultra.analysis.custody-ledger-comparison/v1")
+        self.assertTrue(res["both_ledgers_valid"])
+        self.assertTrue(res["comparison_performed"])
+        self.assertEqual(res["relationship"], "identical")
+        self.assertTrue(res["identical"])
+        self.assertEqual(res["shared_prefix_length"], 4)
+        self.assertIsNone(res["first_divergence_index"])
+        self.assertIsNone(res["first_divergence"])
+        self.assertEqual(res["entries_only_in_a"], 0)
+        self.assertEqual(res["entries_only_in_b"], 0)
+        self.assertFalse(res["a_is_strict_prefix_of_b"])
+        self.assertFalse(res["b_is_strict_prefix_of_a"])
+
+    def test_strict_extension_both_directions_and_cli(self) -> None:
+        base = self._base()
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            extended = self._extend(base, [("extra-atestado-hicl.json", att)], tmp_dir)
+            self.assertEqual(extended["summary"]["total_artifacts"], 5)
+            res = verifier.compare_custody_ledgers(base, "a.json", extended, "b.json")
+            self.assertEqual(res["relationship"], "a_strict_prefix_of_b")
+            self.assertTrue(res["a_is_strict_prefix_of_b"])
+            self.assertEqual(res["shared_prefix_length"], 4)
+            self.assertEqual(res["first_divergence_index"], 5)
+            self.assertFalse(res["first_divergence"]["side_a"]["present"])
+            self.assertTrue(res["first_divergence"]["side_b"]["present"])
+            self.assertEqual(res["first_divergence"]["side_b"]["artifact_label"], "extra-atestado-hicl.json")
+            self.assertEqual(res["first_divergence"]["side_b"]["artifact_kind"], "compliance_attestation")
+            self.assertEqual(res["first_divergence"]["side_b"]["entry_sha256"], extended["entries"][4]["entry_sha256"])
+            self.assertEqual(res["entries_only_in_a"], 0)
+            self.assertEqual(res["entries_only_in_b"], 1)
+            self.assertEqual(res["side_a"]["entry_count"], 4)
+            self.assertEqual(res["side_b"]["entry_count"], 5)
+
+            rev = verifier.compare_custody_ledgers(extended, "b.json", base, "a.json")
+            self.assertEqual(rev["relationship"], "b_strict_prefix_of_a")
+            self.assertTrue(rev["b_is_strict_prefix_of_a"])
+            self.assertEqual(rev["entries_only_in_a"], 1)
+            self.assertEqual(rev["entries_only_in_b"], 0)
+
+            a_path = tmp_dir / "lado-a.json"
+            b_path = tmp_dir / "lado-b.json"
+            html_path = tmp_dir / "comparacao.html"
+            a_path.write_text(json.dumps(base), encoding="utf-8")
+            b_path.write_text(json.dumps(extended), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                rc = verifier.main(["--compare-ledgers", str(a_path), str(b_path), "--json", "--html-report", str(html_path)])
+            self.assertEqual(rc, 0)
+            cli = json.loads(out.getvalue())
+            self.assertEqual(cli["relationship"], "a_strict_prefix_of_b")
+            self.assertEqual(cli["side_a"]["source_label"], "lado-a.json")
+            html_text = html_path.read_text(encoding="utf-8")
+            self.assertNotIn("<script", html_text.lower())
+            self.assertIn("HICL", html_text)
+            self.assertIn(extended["entries"][4]["entry_sha256"], html_text)
+            out2 = io.StringIO()
+            with contextlib.redirect_stdout(out2):
+                rc2 = verifier.main(["--compare-ledgers", str(a_path), str(b_path)])
+            self.assertEqual(rc2, 0)
+            self.assertIn("Prefixo compartilhado", out2.getvalue())
+
+    def test_divergence_reports_first_index_and_both_sides(self) -> None:
+        base = self._base()
+        att = TestHIAGCustodyLedger()._build_valid_compliance_attestation()
+        dossier = VerifyConsolidatedDossierTests()._build_valid_reproducibility_bundle()["consolidated_dossier"]
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            ext_att = self._extend(base, [("extra-atestado-hicl.json", att)], tmp_dir)
+            ext_doss = self._extend(base, [("extra-dossie-hicl.json", dossier)], tmp_dir)
+            res = verifier.compare_custody_ledgers(ext_att, "a.json", ext_doss, "b.json")
+            self.assertEqual(res["relationship"], "divergent")
+            self.assertEqual(res["shared_prefix_length"], 4)
+            self.assertEqual(res["first_divergence_index"], 5)
+            self.assertEqual(res["first_divergence"]["side_a"]["artifact_label"], "extra-atestado-hicl.json")
+            self.assertEqual(res["first_divergence"]["side_b"]["artifact_label"], "extra-dossie-hicl.json")
+            self.assertNotEqual(
+                res["first_divergence"]["side_a"]["entry_sha256"],
+                res["first_divergence"]["side_b"]["entry_sha256"],
+            )
+            self.assertEqual(res["entries_only_in_a"], 1)
+            self.assertEqual(res["entries_only_in_b"], 1)
+            self.assertFalse(res["identical"])
+
+    def test_tampered_ledger_blocks_comparison_exit_1_and_malformed_exit_2(self) -> None:
+        base = self._base()
+        tampered = copy.deepcopy(base)
+        tampered["entries"][1]["artifact_label"] = "adulterado-hicl.json"
+        res = verifier.compare_custody_ledgers(base, "a.json", tampered, "b.json")
+        self.assertFalse(res["both_ledgers_valid"])
+        self.assertTrue(res["side_a"]["ledger_valid"])
+        self.assertFalse(res["side_b"]["ledger_valid"])
+        self.assertTrue(len(res["side_b"]["reasons"]) > 0)
+        self.assertFalse(res["comparison_performed"])
+        self.assertEqual(res["relationship"], "not_compared")
+        self.assertIsNone(res["shared_prefix_length"])
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            a_path = tmp_dir / "a.json"
+            t_path = tmp_dir / "t.json"
+            m_path = tmp_dir / "m.json"
+            a_path.write_text(json.dumps(base), encoding="utf-8")
+            t_path.write_text(json.dumps(tampered), encoding="utf-8")
+            m_path.write_text("{ nao e json", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(verifier.main(["--compare-ledgers", str(a_path), str(t_path), "--json"]), 1)
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(verifier.main(["--compare-ledgers", str(a_path), str(m_path)]), 2)
+            proc = subprocess.run(
+                [sys.executable, str(CLI_SCRIPT), "--compare-ledgers", str(a_path)],
+                capture_output=True, text=True, cwd=REPO_ROOT,
+            )
+            self.assertEqual(proc.returncode, 2)
+            with contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(verifier.main(["--compare-ledgers", str(a_path), str(a_path), "--verify-ledger", str(a_path)]), 2)

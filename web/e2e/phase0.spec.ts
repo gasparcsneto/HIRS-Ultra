@@ -8563,3 +8563,198 @@ test('carregamento de livro-razão exportado como cadeia em tela (HILC) retoma a
   expect((await post('/api/personal/revoke', {})).status()).toBe(204)
   expect(errors).toEqual([])
 })
+
+
+test('comparação offline de livros-razão de custódia (HICL) verifica ambos via WebCrypto, relata prefixo, divergência e extensão, rejeita adulteração e respeita 320px', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/', { waitUntil: 'networkidle' })
+
+  const origin = new URL(page.url()).origin
+  const post = (path: string, body: unknown) =>
+    page.request.post(path, { data: body, headers: { Origin: origin } })
+  const getApi = (path: string) =>
+    page.request.get(path, { headers: { Origin: origin } })
+
+  await page.request.delete('/api/data', { headers: { Origin: origin } })
+  await post('/api/personal/revoke', {})
+  const aliasSentinel = 'SENTINELA_HICL_E2E_APELIDO_8401'
+  const narrativeSentinel = 'SENTINELA_HICL_E2E_NARRATIVA_8402'
+  const entryId = '88888888-8888-4888-8888-888888888804'
+  expect((await post('/api/personal/profile', { alias: aliasSentinel, accepted: true, consent_version: '1.0.0' })).status()).toBe(204)
+  expect((await post('/api/consent', { protocol_version: '1.0.0', accepted: true })).status()).toBe(204)
+  expect((await post('/api/personal/entries', {
+    id: entryId,
+    activity_id: 'diario',
+    activity_version: '1.0.0',
+    narrative: narrativeSentinel,
+  })).status()).toBe(200)
+  expect((await post('/api/personal/evidence', {
+    node_id: 'bem-estar-mental',
+    node_version: 1,
+    method: 'caderno',
+    source_id: entryId,
+    direction: 'relacionada',
+    accepted: true,
+  })).status()).toBe(204)
+
+  const liveLedgerResp = await getApi('/api/personal/evidence/custody-ledger')
+  expect(liveLedgerResp.status()).toBe(200)
+  const liveLedgerText = await liveLedgerResp.text()
+  const liveLedger = JSON.parse(liveLedgerText)
+  expect(liveLedger.summary.total_artifacts).toBe(4)
+  const attResp = await getApi('/api/personal/evidence/compliance-attestation')
+  expect(attResp.status()).toBe(200)
+  const liveAttText = await attResp.text()
+  const manifestResp = await getApi('/api/personal/evidence/archival-dossier-manifest')
+  expect(manifestResp.status()).toBe(200)
+  const manifestText = await manifestResp.text()
+
+  await page.evaluate(() => { location.hash = '#analise?secao=cadeia-custodia' })
+  const section = page.locator('#cadeia-custodia')
+  await expect(section).toBeVisible()
+  const compareCard = section.getByTestId('custody-compare-card')
+  await expect(compareCard.getByTestId('custody-compare-note')).toContainText('Compare dois livros-razão de custódia')
+  await expect(compareCard.getByTestId('custody-compare-use-screen-a')).toBeDisabled()
+
+  const downloadText = async (button: ReturnType<typeof section.getByRole> | ReturnType<typeof section.getByTestId>) => {
+    const [dl] = await Promise.all([page.waitForEvent('download'), button.click()])
+    let text = ''
+    for await (const chunk of (await dl.createReadStream())!) text += chunk.toString('utf-8')
+    return text
+  }
+  const jsonFile = (name: string, text: string) => ({ name, mimeType: 'application/json', buffer: Buffer.from(text, 'utf-8') })
+
+  // Monta duas extensões distintas do livro-razão vivo (4 -> 5) pelo painel HIAL
+  const appendCard = section.getByTestId('custody-append-card')
+  const extendLive = async (artifactName: string, artifactText: string) => {
+    await appendCard.getByTestId('custody-append-base-input').setInputFiles(jsonFile('hirs-livro-razao-vivo.json', liveLedgerText))
+    await appendCard.getByTestId('custody-append-artifacts-input').setInputFiles(jsonFile(artifactName, artifactText))
+    await appendCard.getByTestId('custody-append-btn').click()
+    await expect(section.getByTestId('custody-ledger-total')).toHaveText('5')
+    const text = await downloadText(section.getByRole('button', { name: 'Exportar cadeia de custódia (JSON)', exact: true }))
+    await section.getByRole('button', { name: 'Limpar cadeia de custódia', exact: true }).click()
+    await expect(section.getByTestId('custody-ledger-total')).toHaveCount(0)
+    return text
+  }
+  const extAttText = await extendLive('extra-atestado-hicl.json', liveAttText)
+  const extManifestText = await extendLive('extra-manifesto-hicl.json', manifestText)
+  const extAtt = JSON.parse(extAttText)
+  const extManifest = JSON.parse(extManifestText)
+  expect(extAtt.entries.slice(0, 4).map((e: { entry_sha256: string }) => e.entry_sha256)).toEqual(liveLedger.entries.map((e: { entry_sha256: string }) => e.entry_sha256))
+
+  const setSides = async (aName: string, aText: string, bName: string, bText: string) => {
+    await compareCard.getByTestId('custody-compare-a-input').setInputFiles(jsonFile(aName, aText))
+    await compareCard.getByTestId('custody-compare-b-input').setInputFiles(jsonFile(bName, bText))
+    await compareCard.getByTestId('custody-compare-btn').click()
+    await expect(compareCard.getByTestId('custody-compare-result')).toBeVisible()
+  }
+
+  // 1) Livros-razão idênticos
+  await setSides('vivo-a-hicl.json', liveLedgerText, 'vivo-b-hicl.json', liveLedgerText)
+  await expect(compareCard.getByTestId('custody-compare-valid-a')).toContainText('VÁLIDO')
+  await expect(compareCard.getByTestId('custody-compare-valid-b')).toContainText('VÁLIDO')
+  await expect(compareCard.getByTestId('custody-compare-relationship')).toHaveAttribute('data-relationship', 'identical')
+  await expect(compareCard.getByTestId('custody-compare-prefix')).toHaveText('4')
+  await expect(compareCard.getByTestId('custody-compare-divergence-index')).toHaveText('Nenhuma')
+  await expect(compareCard.getByTestId('custody-compare-divergence')).toHaveCount(0)
+  await expect(compareCard.getByTestId('custody-compare-only-a')).toHaveText('0')
+  await expect(compareCard.getByTestId('custody-compare-only-b')).toHaveText('0')
+
+  // 2) Extensão estrita: vivo (4) vs vivo + atestado (5)
+  await setSides('vivo-a-hicl.json', liveLedgerText, 'extensao-atestado-hicl.json', extAttText)
+  await expect(compareCard.getByTestId('custody-compare-relationship')).toHaveAttribute('data-relationship', 'a_strict_prefix_of_b')
+  await expect(compareCard.getByTestId('custody-compare-prefix')).toHaveText('4')
+  await expect(compareCard.getByTestId('custody-compare-divergence-index')).toHaveText('5')
+  await expect(compareCard.getByTestId('custody-compare-count-a')).toHaveText('4')
+  await expect(compareCard.getByTestId('custody-compare-count-b')).toHaveText('5')
+  await expect(compareCard.getByTestId('custody-compare-only-a')).toHaveText('0')
+  await expect(compareCard.getByTestId('custody-compare-only-b')).toHaveText('1')
+  await expect(compareCard.getByTestId('custody-compare-divergence-a')).toContainText('Sem entrada neste índice')
+  await expect(compareCard.getByTestId('custody-compare-divergence-b')).toContainText('extra-atestado-hicl.json')
+  await expect(compareCard.getByTestId('custody-compare-divergence-b')).toContainText('compliance_attestation')
+  await expect(compareCard.getByTestId('custody-compare-divergence-b')).toContainText(extAtt.entries[4].entry_sha256)
+
+  // 3) Divergência: duas extensões distintas do mesmo prefixo
+  await setSides('extensao-atestado-hicl.json', extAttText, 'extensao-manifesto-hicl.json', extManifestText)
+  await expect(compareCard.getByTestId('custody-compare-relationship')).toHaveAttribute('data-relationship', 'divergent')
+  await expect(compareCard.getByTestId('custody-compare-prefix')).toHaveText('4')
+  await expect(compareCard.getByTestId('custody-compare-divergence-index')).toHaveText('5')
+  await expect(compareCard.getByTestId('custody-compare-only-a')).toHaveText('1')
+  await expect(compareCard.getByTestId('custody-compare-only-b')).toHaveText('1')
+  const divA = compareCard.getByTestId('custody-compare-divergence-a')
+  const divB = compareCard.getByTestId('custody-compare-divergence-b')
+  await expect(divA).toContainText(extAtt.entries[4].artifact_label)
+  await expect(divA).toContainText(extAtt.entries[4].artifact_kind)
+  await expect(divA).toContainText(extAtt.entries[4].entry_sha256)
+  await expect(divB).toContainText(extManifest.entries[4].artifact_label)
+  await expect(divB).toContainText(extManifest.entries[4].artifact_kind)
+  await expect(divB).toContainText(extManifest.entries[4].entry_sha256)
+  expect(extAtt.entries[4].entry_sha256).not.toBe(extManifest.entries[4].entry_sha256)
+
+  // Exportações JSON e HTML offline do resultado, com zero PII
+  const cmpJsonText = await downloadText(compareCard.getByTestId('custody-compare-export-json'))
+  const cmpJson = JSON.parse(cmpJsonText)
+  expect(cmpJson.schema).toBe('hirs-ultra.analysis.custody-ledger-comparison/v1')
+  expect(cmpJson.relationship).toBe('divergent')
+  expect(cmpJson.shared_prefix_length).toBe(4)
+  expect(cmpJson.first_divergence.index).toBe(5)
+  expect(cmpJson.first_divergence.side_a.entry_sha256).toBe(extAtt.entries[4].entry_sha256)
+  expect(cmpJson.first_divergence.side_b.artifact_kind).toBe(extManifest.entries[4].artifact_kind)
+  const cmpHtmlText = await downloadText(compareCard.getByTestId('custody-compare-export-html'))
+  expect(cmpHtmlText).toContain('Comparação Offline de Livros-Razão de Custódia (HICL)')
+  expect(cmpHtmlText).toContain(extManifest.entries[4].entry_sha256)
+  expect(cmpHtmlText.toLowerCase()).not.toContain('<script')
+  for (const text of [cmpJsonText, cmpHtmlText, await compareCard.innerText()]) {
+    expect(text).not.toContain(aliasSentinel)
+    expect(text).not.toContain(narrativeSentinel)
+  }
+
+  // 4) Cadeia em tela como lado A vs extensão estrita como lado B
+  const loadCard = section.getByTestId('custody-load-card')
+  await loadCard.getByTestId('custody-load-input').setInputFiles(jsonFile('vivo-hicl.json', liveLedgerText))
+  await loadCard.getByTestId('custody-load-btn').click()
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('4')
+  await compareCard.getByTestId('custody-compare-use-screen-a').check()
+  await expect(compareCard.getByTestId('custody-compare-a-input')).toBeDisabled()
+  await expect(compareCard.getByTestId('custody-compare-selected')).toContainText('cadeia em tela')
+  await compareCard.getByTestId('custody-compare-b-input').setInputFiles(jsonFile('extensao-manifesto-hicl.json', extManifestText))
+  await compareCard.getByTestId('custody-compare-btn').click()
+  await expect(compareCard.getByTestId('custody-compare-relationship')).toHaveAttribute('data-relationship', 'a_strict_prefix_of_b')
+  await expect(compareCard.getByTestId('custody-compare-sides')).toContainText('cadeia-de-custodia-em-tela.json')
+  await expect(compareCard.getByTestId('custody-compare-prefix')).toHaveText('4')
+  await expect(section.getByTestId('custody-ledger-total')).toHaveText('4')
+  await compareCard.getByTestId('custody-compare-use-screen-a').uncheck()
+
+  // 5) Livro-razão adulterado é rejeitado: comparação bloqueada, só a validade é relatada
+  const tampered = JSON.parse(extAttText)
+  tampered.entries[2].artifact_label = 'adulterado-hicl.json'
+  await setSides('vivo-a-hicl.json', liveLedgerText, 'adulterado-hicl.json', JSON.stringify(tampered))
+  await expect(compareCard.getByTestId('custody-compare-error')).toContainText('Comparação bloqueada (HICL)')
+  await expect(compareCard.getByTestId('custody-compare-valid-a')).toContainText('VÁLIDO')
+  await expect(compareCard.getByTestId('custody-compare-valid-b')).toContainText('REPROVADO')
+  await expect(compareCard.getByTestId('custody-compare-relationship')).toHaveAttribute('data-relationship', 'not_compared')
+  await expect(compareCard.getByTestId('custody-compare-prefix')).toHaveCount(0)
+  await expect(compareCard.getByTestId('custody-compare-divergence')).toHaveCount(0)
+
+  // JSON malformado é rejeitado
+  await compareCard.getByTestId('custody-compare-b-input').setInputFiles(jsonFile('malformado-hicl.json', '{ isto não é json'))
+  await expect(compareCard.getByTestId('custody-compare-error')).toContainText('não contém um JSON válido')
+  await expect(compareCard.getByTestId('custody-compare-result')).toHaveCount(0)
+
+  // 6) 320px sem overflow horizontal
+  await compareCard.getByTestId('custody-compare-b-input').setInputFiles(jsonFile('extensao-manifesto-hicl.json', extManifestText))
+  await compareCard.getByTestId('custody-compare-a-input').setInputFiles(jsonFile('extensao-atestado-hicl.json', extAttText))
+  await compareCard.getByTestId('custody-compare-btn').click()
+  await expect(compareCard.getByTestId('custody-compare-relationship')).toHaveAttribute('data-relationship', 'divergent')
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForTimeout(150)
+  const overflow = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }))
+  expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth)
+
+  expect((await post('/api/personal/revoke', {})).status()).toBe(204)
+  expect(errors).toEqual([])
+})

@@ -106,3 +106,38 @@ Comportamento a partir da HILC (contrato `hirs-ultra.analysis.custody-ledger/v1`
 6. **Somente navegador:** a CLI (`--batch-audit`, `--verify-ledger`, `--append-ledger`) e o endpoint vivo permanecem inalterados. Nenhum arquivo é enviado ao servidor e os campos privados `personal_entries.narrative` e `personal_profile.alias` continuam estruturalmente excluídos.
 
 A verificação E2E exporta uma cadeia estendida, limpa a cadeia em tela, carrega o arquivo exportado sem anexar artefato, confere que total, `ledger_sha256`, entradas e elos coincidem com o arquivo exportado, anexa um artefato pelos controles HIAG e confere a preservação do prefixo e a continuidade `prev_entry_sha256`, verifica a cadeia reexportada via WebCrypto, cobre a rejeição de livro-razão adulterado e de JSON malformado sem alterar a cadeia em tela e confirma ausência de overflow horizontal em 320px.
+
+
+---
+
+## Comparação Offline de Livros-Razão de Custódia (HICL)
+
+A fase **HICL** acrescenta a comparação offline e estritamente descritiva entre dois livros-razão de custódia (`hirs-ultra.analysis.custody-ledger/v1`), por exemplo uma cadeia exportada antes e depois de uma extensão incremental (HIAL/HIUA) ou duas cadeias retomadas por carregamento (HILC).
+
+Comportamento (contrato `hirs-ultra.analysis.custody-ledger/v1` inalterado e 100% retrocompatível):
+
+1. **Verificação prévia:** ambos os lados são verificados antes da comparação (WebCrypto no navegador via `verifyCustodyLedgerOffline`; `verify_custody_ledger` na CLI Python). Se qualquer lado for reprovado (adulteração, elo quebrado, contagens divergentes ou artefato inválido), a comparação é **bloqueada**: o resultado informa a validade de cada lado e os motivos, com `comparison_performed = false` e `relationship = "not_compared"`. Arquivos com JSON malformado, esquema ou versão incompatível são rejeitados como erro de entrada.
+2. **Fatos descritivos relatados** quando ambos os lados são válidos:
+   - validade de cada livro-razão e seu `ledger_sha256`;
+   - comprimento do **prefixo compartilhado**: quantidade de posições iniciais, a partir da gênesis, em que os `entry_sha256` coincidem posição a posição;
+   - **índice da primeira divergência** (1-based, igual a `sequence_index`) e, nesse índice, o rótulo do artefato (`artifact_label`), o tipo (`artifact_kind`) e o `entry_sha256` de cada lado; quando um lado termina antes desse índice, ele é indicado como "sem entrada neste índice (fim da cadeia)";
+   - contagem de entradas de cada lado e quantidade de entradas que existem apenas em um lado (entradas do lado após o prefixo compartilhado);
+   - relação descritiva: `identical` (livros-razão idênticos), `a_strict_prefix_of_b` (A é prefixo estrito de B, isto é, B é extensão estrita de A), `b_strict_prefix_of_a` ou `divergent` (nenhum lado é prefixo do outro).
+3. **Sem inferência:** nenhum escore, índice de similaridade, ranking, tendência ou diagnóstico é calculado.
+4. **Esquema do resultado:** `hirs-ultra.analysis.custody-ledger-comparison/v1` (versão 1). É um relatório derivado, assim como `hirs-ultra.analysis.custody-ledger-verification/v1`, e não integra o registro de esquemas do pacote HIAB, que permanece com 20 esquemas.
+5. **Interface:** novo painel "Comparação Offline de Livros-Razão de Custódia (HICL)" em `#cadeia-custodia`, com dois seletores de arquivo (lado A e lado B), a opção **Usar a cadeia em tela como lado A** e exportação do resultado em JSON e em HTML offline autocontido.
+6. **Privacidade:** somente navegador/CLI local; nenhum arquivo é enviado ao servidor. Apenas rótulos, tipos e hashes já registrados nos livros-razão são copiados para o resultado; os campos privados `personal_entries.narrative` e `personal_profile.alias` continuam estruturalmente excluídos.
+
+```bash
+# Comparar dois livros-razão exportados e gravar o relatório HTML offline
+python3 scripts/verify_consolidated_dossier.py \
+  --compare-ledgers livro-razao-a.json livro-razao-b.json \
+  --json --html-report comparacao-livros-razao.html
+```
+
+### Códigos de Saída de `--compare-ledgers`
+- `0` — ambos os livros-razão são válidos e a comparação descritiva foi realizada (inclusive quando há divergência entre eles).
+- `1` — ao menos um livro-razão foi reprovado na verificação; a comparação é bloqueada.
+- `2` — erro de uso, arquivo inexistente, JSON malformado ou esquema/versão incompatível.
+
+A verificação E2E cobre livros-razão idênticos, extensão estrita (inclusive usando a cadeia em tela como lado A), divergência com rótulo, tipo e hash de cada lado na primeira divergência, rejeição de livro-razão adulterado, exportações JSON/HTML do resultado com zero PII e ausência de overflow horizontal em 320px.
