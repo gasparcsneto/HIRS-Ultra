@@ -47,3 +47,30 @@ Esta seção foi acrescentada em um commit posterior, depois da conclusão dessa
 - Os tempos acima são de uma única execução desta faixa; não há repetição para estimar variação.
 - Não foram medidos tokens, número de chamadas aos agentes nem tempo de CPU.
 - A comparação com o lote 09 e com a configuração de dois agentes depende das medições registradas pela faixa principal; este documento não declara ganho de velocidade.
+
+## Faixa B — matriz de currículo, questionário e curadoria
+
+A faixa B rodou em paralelo com o lote Accelerated 10, executado por outro agente em `/workspace/HIRS-Ultra`. Usou o worktree git isolado `/workspace/hirs-lane-b`, com a branch local `lane-b-local`, criado a partir de `origin/main` em `1e6eb093e7581d486fc18525999bc743d7b99543`.
+
+Esta faixa adiciona `scripts/build_curriculum_matrix.py`, `tests/test_curriculum_matrix.py` e `docs/matriz-curriculo-questionario-curadoria.md`, e acrescenta esta seção. Não altera `web/`, `server/`, `scripts/testes_afetados.py`, `tests/test_testes_afetados.py`, `scripts/verify_consolidated_dossier.py` nem documentos de outros lotes. Cargo e Playwright não foram executados localmente nesta faixa; a CI executa a suíte completa no SHA publicado.
+
+### Faixa B — tempos de relógio medidos
+
+Medições feitas com `date +%s` no computador do bot, horário de America/Sao_Paulo (UTC-3), em 31/12/2026.
+
+| Etapa | Início | Fim | Duração medida |
+|---|---|---|---|
+| Preparação (fetch e criação do worktree) | 17:41:59 | 17:42:04 | 5 s |
+| Leitura seletiva, implementação, testes novos e documentação da matriz | 17:42:04 | 17:44:47 | 163 s |
+| Verificação em bloco (git diff --check, suíte Python completa, gitleaks nos dois modos) | 17:44:47 | 17:46:52 | 125 s |
+| Suíte Python completa (tempo informado pelo unittest) | — | — | 117,060 s |
+
+A implementação inclui duas correções feitas após os testes direcionados do novo módulo. O fim da preparação foi registrado logo depois da criação do worktree.
+
+### Faixa B — resultado da verificação local
+
+- `git diff --check`: sem problemas.
+- Suíte Python completa (`python -m unittest discover -s tests`): **360 testes, OK**, incluindo os 7 novos da matriz.
+- `gitleaks git --redact .` e `gitleaks dir --redact .`: nenhum vazamento encontrado.
+
+A espera da CI só pode ser medida depois da publicação e será acrescentada em um commit posterior.
