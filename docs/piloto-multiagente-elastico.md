@@ -73,4 +73,17 @@ A implementação inclui duas correções feitas após os testes direcionados do
 - Suíte Python completa (`python -m unittest discover -s tests`): **360 testes, OK**, incluindo os 7 novos da matriz.
 - `gitleaks git --redact .` e `gitleaks dir --redact .`: nenhum vazamento encontrado.
 
-A espera da CI só pode ser medida depois da publicação e será acrescentada em um commit posterior.
+### Faixa B — espera da CI
+
+Publicação: branch `feat/hirs-elastic-lane-b-curriculum` criada a partir de `main` e um único commit `122c55e7496f1fa1fe605cf1a2da2750b06b217d` com os quatro arquivos. PR #84 aberto contra `main`.
+
+| Execução da CI (SHA `122c55e7`) | Evento | Criada (UTC-3) | Concluída (UTC-3) | Duração | Resultado |
+|---|---|---|---|---|---|
+| 53035876283 | push | 17:47:21 | 18:00:14 | 773 s | success |
+| 53035897922 | pull_request | 17:47:31 | 17:58:02 | 631 s | success |
+
+Espera da CI, da criação da primeira execução até a conclusão da última: **773 s**. Todos os 13 jobs de cada uma das duas execuções terminaram com sucesso.
+
+Esta subseção foi acrescentada em um commit posterior, que passa por uma nova rodada de CI cujo tempo não está incluído acima.
+
+As medições desta faixa correspondem a uma única execução; não declaram ganho de velocidade em relação a outra configuração.
