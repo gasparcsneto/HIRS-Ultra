@@ -19,6 +19,11 @@ import {
   fetchComplianceAttestation,
   verifyComplianceAttestationOffline,
   isSupportedConsolidatedDomainCount,
+  PROVENANCE_RECONCILIATION_ABSTENTION_TEXT,
+  buildPrintableProvenanceReconciliationHtml,
+  reconcileArtifactsOffline,
+  type ProvenanceReconciliationReport,
+  type LocalReconciliationArtifactInput,
   type ComplianceAttestation,
   type LocalComplianceAttestationVerification,
   type CustodyLedger,
@@ -833,7 +838,13 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [attestationStatus, setAttestationStatus] = useState('')
   const [sectionGroupFilter, setSectionGroupFilter] = useState<'todas' | 'cobertura' | 'dominios' | 'integridade'>('todas')
   const [sectionSearch, setSectionSearch] = useState('')
-  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation'>('todos')
+  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage'>('todos')
+  const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
+  const [reconciliationSourceLabel, setReconciliationSourceLabel] = useState('')
+  const [reconciliationBusy, setReconciliationBusy] = useState(false)
+  const [reconciliationError, setReconciliationError] = useState('')
+  const [reconciliationStatus, setReconciliationStatus] = useState('')
+  const reconciliationInputRef = useRef<HTMLInputElement | null>(null)
   const [custodyValidityFilter, setCustodyValidityFilter] = useState<'todos' | 'validos' | 'invalidos'>('todos')
   const [custodySearch, setCustodySearch] = useState('')
   const [attestationStatusFilter, setAttestationStatusFilter] = useState<'todos' | 'atendido' | 'pendente' | 'observacao_descritiva'>('todos')
@@ -1027,6 +1038,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       }
     } else if (targetSection === 'conformidade-cientifica' && complianceAttestation) {
       const section = document.getElementById('conformidade-cientifica')
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      section?.focus()
+    } else if (targetSection === 'reconciliacao-proveniencia' && (reproBundle || archivalManifest || consolidatedDossier || complianceAttestation || atlasDomainCoverage)) {
+      const section = document.getElementById('reconciliacao-proveniencia')
       section?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       section?.focus()
     } else if (targetSection === 'pacote-reprodutibilidade' && reproBundle) {
@@ -3477,7 +3492,14 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
-  const HIAT_CLI_COMMAND = [
+  const HIRP_CLI_COMMAND = [
+  '# Reconciliar 2+ artefatos (HICP, HIAE, HIAB JSON/ZIP, HIAT, HIAC, HIAG) offline:',
+  'python3 scripts/verify_consolidated_dossier.py --reconcile-artifacts dossie.json manifesto.json pacote.json atestado.json hiac.json cadeia.json --json --html-report reconciliacao.html',
+  '# Verificar mapa HIAC isoladamente offline:',
+  'python3 scripts/verify_consolidated_dossier.py --verify-atlas-coverage hiac.json --json --html-report hiac.html',
+].join('\n')
+
+const HIAT_CLI_COMMAND = [
     'python3 scripts/verify_consolidated_dossier.py --verify-attestation hirs-atestado-conformidade.json --json --html-report relatorio-conformidade.html',
     'python3 scripts/verify_consolidated_dossier.py --batch-audit dossie.json manifesto.json pacote.json hirs-atestado-conformidade.json --json',
   ].join('\n')
@@ -3991,6 +4013,154 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     }
   }
 
+  const handleAddLiveAtlasCoverageToCustody = async (scrollToCustody = false) => {
+    setCustodyBusy(true)
+    setCustodyError('')
+    try {
+      const liveHiac = await fetchAtlasDomainCoverage()
+      const text = JSON.stringify(liveHiac)
+      const rawFileSha256 = await sha256HexRawText(text)
+      const stamp = liveHiac.generated_at.slice(0, 19).replace(/[:T]/g, '-')
+      const added: LocalCustodyArtifactInput[] = [
+        {
+          label: `mapa-hiac-atual-${stamp}.json`,
+          raw: liveHiac,
+          rawFileSha256,
+        },
+      ]
+      await addArtifactsToCustodyChain(added, {
+        appended: (total) =>
+          `Mapa de cobertura ontológica HIAC anexado à cadeia de custódia em tela (HIUA): ${total} artefato(s) encadeado(s), preservando as entradas e os hashes anteriores.`,
+        built: (total) =>
+          `Mapa de cobertura ontológica HIAC adicionado à cadeia (${total} artefato(s)).`,
+      })
+      if (scrollToCustody) {
+        jumpToAnalysisSection('cadeia-custodia')
+      }
+    } catch (err) {
+      setCustodyError(err instanceof Error ? err.message : 'Falha ao obter o mapa HIAC atual para a cadeia de custódia.')
+      setCustodyBusy(false)
+    }
+  }
+
+  const handleReconcileLiveKit = async () => {
+    setReconciliationBusy(true)
+    setReconciliationError('')
+    setReconciliationStatus('')
+    try {
+      const [liveBundle, liveHiac] = await Promise.all([
+        fetchReproducibilityBundle(),
+        fetchAtlasDomainCoverage(),
+      ])
+      const liveDossier = liveBundle.consolidated_dossier
+      const liveManifest = liveBundle.manifest
+      const liveAttestation = liveBundle.compliance_attestation ?? (await fetchComplianceAttestation())
+
+      const baseItems: LocalCustodyArtifactInput[] = [
+        { label: 'dossie-hicp-vivo.json', raw: liveDossier, rawFileSha256: await sha256HexRawText(JSON.stringify(liveDossier)) },
+        { label: 'manifesto-hiae-vivo.json', raw: liveManifest, rawFileSha256: await sha256HexRawText(JSON.stringify(liveManifest)) },
+        { label: 'pacote-hiab-vivo.json', raw: liveBundle, rawFileSha256: await sha256HexRawText(JSON.stringify(liveBundle)) },
+        { label: 'atestado-hiat-vivo.json', raw: liveAttestation, rawFileSha256: await sha256HexRawText(JSON.stringify(liveAttestation)) },
+        { label: 'cobertura-hiac-vivo.json', raw: liveHiac, rawFileSha256: await sha256HexRawText(JSON.stringify(liveHiac)) },
+      ]
+      const kitLedger = await buildCustodyLedgerOffline(baseItems)
+      const reconcileInputs: LocalReconciliationArtifactInput[] = [
+        ...baseItems.map((item) => ({ label: item.label, raw: item.raw })),
+        { label: 'cadeia-hiag-viva.json', raw: kitLedger },
+      ]
+      const report = await reconcileArtifactsOffline(reconcileInputs)
+      setReconciliationReport(report)
+      setReconciliationSourceLabel('Kit vivo completo (HICP + HIAE + HIAB + HIAT + HIAC + HIAG)')
+      setReconciliationStatus(
+        report.reconciliation_valid
+          ? `Reconciliação concluída via WebCrypto: ${report.summary.valid_artifacts}/${report.summary.total_artifacts} artefatos válidos e ${report.summary.reconciled_anchors} âncoras SHA-256 conciliadas.`
+          : `Reconciliação concluída com divergências (${report.errors.length} achado(s)).`,
+      )
+    } catch (err) {
+      setReconciliationError(err instanceof Error ? err.message : 'Falha ao reconciliar o kit vivo de artefatos.')
+    } finally {
+      setReconciliationBusy(false)
+    }
+  }
+
+  const handleReconcileLocalFiles = async (e: ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files ? Array.from(e.target.files) : []
+    if (files.length === 0) return
+    if (files.length < 2) {
+      setReconciliationError('Selecione pelo menos 2 arquivos JSON de artefatos HIRS Ultra para reconciliação cruzada.')
+      return
+    }
+    setReconciliationBusy(true)
+    setReconciliationError('')
+    setReconciliationStatus('')
+    try {
+      const inputs: LocalReconciliationArtifactInput[] = []
+      for (const file of files) {
+        const text = await file.text()
+        inputs.push({ label: file.name, raw: JSON.parse(text) })
+      }
+      const report = await reconcileArtifactsOffline(inputs)
+      setReconciliationReport(report)
+      setReconciliationSourceLabel(files.map((f) => f.name).join(', '))
+      setReconciliationStatus(
+        report.reconciliation_valid
+          ? `Reconciliação local concluída: ${report.summary.valid_artifacts}/${report.summary.total_artifacts} artefatos válidos, ${report.summary.reconciled_anchors} âncoras conciliadas.`
+          : `Reconciliação local concluída com divergências (${report.errors.length} achado(s)).`,
+      )
+    } catch (err) {
+      setReconciliationError(err instanceof Error ? err.message : 'Falha ao ler ou reconciliar os arquivos JSON selecionados.')
+    } finally {
+      setReconciliationBusy(false)
+    }
+  }
+
+  const clearReconciliation = () => {
+    setReconciliationReport(null)
+    setReconciliationSourceLabel('')
+    setReconciliationError('')
+    setReconciliationStatus('Reconciliação em tela limpa.')
+    if (reconciliationInputRef.current) reconciliationInputRef.current.value = ''
+  }
+
+  const exportReconciliationJson = () => {
+    if (!reconciliationReport) return
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
+    const blob = new Blob([JSON.stringify(reconciliationReport, null, 2)], { type: 'application/json;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `hirs-reconciliacao-proveniencia-${stamp}.json`
+    link.click()
+    URL.revokeObjectURL(url)
+    setReconciliationStatus(`Relatório de reconciliação JSON exportado (reconciliation_sha256 ${reconciliationReport.reconciliation_sha256.slice(0, 12)}…).`)
+  }
+
+  const exportReconciliationHtml = () => {
+    if (!reconciliationReport) return
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')
+    const htmlDoc = buildPrintableProvenanceReconciliationHtml(
+      reconciliationReport,
+      reconciliationSourceLabel || 'artefatos-locais',
+    )
+    const blob = new Blob([htmlDoc], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `hirs-reconciliacao-proveniencia-${stamp}.html`
+    link.click()
+    URL.revokeObjectURL(url)
+    setReconciliationStatus(`Relatório HTML imprimível de reconciliação exportado (reconciliation_sha256 ${reconciliationReport.reconciliation_sha256.slice(0, 12)}…).`)
+  }
+
+  const copyReconciliationCliCommand = async () => {
+    try {
+      await navigator.clipboard.writeText(HIRP_CLI_COMMAND)
+      setReconciliationStatus('Comandos CLI de reconciliação offline copiados.')
+    } catch {
+      setReconciliationStatus('Não foi possível acessar a área de transferência; copie o comando CLI diretamente do bloco exibido.')
+    }
+  }
+
   const copyCanonicalDigest = async (
     label: string,
     digest: string,
@@ -4044,6 +4214,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       { id: 'pacote-reprodutibilidade', label: 'Pacote de reprodutibilidade', group: 'integridade', available: Boolean(reproBundle) },
       { id: 'cadeia-custodia', label: 'Cadeia de custódia', group: 'integridade', available: Boolean(reproBundle || archivalManifest || consolidatedDossier) },
       { id: 'conformidade-cientifica', label: 'Conformidade científica', group: 'integridade', available: Boolean(complianceAttestation) },
+      { id: 'reconciliacao-proveniencia', label: 'Reconciliação de proveniência', group: 'integridade', available: Boolean(reproBundle || archivalManifest || consolidatedDossier || complianceAttestation || atlasDomainCoverage) },
     ]
     return items.filter((item) => item.available)
   }, [
@@ -10586,6 +10757,15 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <button
                     type="button"
                     className="button secondary"
+                    data-testid="custody-add-live-hiac-btn"
+                    disabled={custodyBusy}
+                    onClick={() => void handleAddLiveAtlasCoverageToCustody(false)}
+                  >
+                    Adicionar mapa HIAC atual à cadeia
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
                     onClick={() => clearCustodyChain()}
                   >
                     Limpar cadeia de custódia
@@ -10662,6 +10842,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         <option value="archival_manifest">Manifesto arquivável (HIAE)</option>
                         <option value="reproducibility_bundle">Pacote de reprodutibilidade (HIAB)</option>
                         <option value="compliance_attestation">Atestado de conformidade (HIAT)</option>
+                        <option value="atlas_domain_coverage">Mapa de cobertura Atlas (HIAC)</option>
                       </select>
                     </label>
                     <label>
@@ -11305,6 +11486,183 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </div>
                 <button type="button" className="button secondary" onClick={() => void copyComplianceAttestationCliCommand()}>
                   Copiar comandos CLI de conformidade
+                </button>
+              </div>
+            </section>
+            )}
+
+            {(reproBundle || archivalManifest || consolidatedDossier || complianceAttestation || atlasDomainCoverage) && (
+            <section id="reconciliacao-proveniencia" className="section-card" tabIndex={-1} aria-labelledby="provenance-reconciliation-title">
+              <div className="section-heading-row">
+                <h2 id="provenance-reconciliation-title">Reconciliação determinística de proveniência e cobertura (HIRP)</h2>
+                <button
+                  type="button"
+                  className="button secondary"
+                  data-testid="reconciliation-back-to-top"
+                  onClick={() => jumpToAnalysisSection('')}
+                >
+                  Voltar ao topo
+                </button>
+              </div>
+              <p className="muted">
+                Cruza offline via WebCrypto os digests SHA-256 canônicos, contagens de cobertura ontológica e inclusão em cadeia de custódia entre múltiplos artefatos (HICP, HIAE, HIAB, HIAT, HIAC e HIAG), com paridade byte a byte com a CLI Python e zero exposição de PII.
+              </p>
+              <p className="muted small" data-testid="reconciliation-abstention">
+                <strong>Abstenção científica explícita:</strong> {PROVENANCE_RECONCILIATION_ABSTENTION_TEXT}
+              </p>
+
+              <div className="card">
+                <div className="analysis-export-bar" role="group" aria-label="Ações de reconciliação determinística de proveniência">
+                  <button
+                    type="button"
+                    className="button primary"
+                    data-testid="reconciliation-run-live-btn"
+                    disabled={reconciliationBusy}
+                    onClick={() => void handleReconcileLiveKit()}
+                  >
+                    Reconciliar kit vivo atual (HICP + HIAE + HIAB + HIAT + HIAC + HIAG)
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={reconciliationBusy || !reconciliationReport}
+                    onClick={clearReconciliation}
+                  >
+                    Limpar reconciliação
+                  </button>
+                </div>
+
+                <label className="reconciliation-file-label">
+                  Ou selecionar 2+ arquivos JSON locais para reconciliação offline (sem envio ao servidor)
+                  <input
+                    ref={reconciliationInputRef}
+                    data-testid="reconciliation-files-input"
+                    type="file"
+                    accept=".json,application/json"
+                    multiple
+                    onChange={(e) => void handleReconcileLocalFiles(e)}
+                  />
+                </label>
+
+                {reconciliationBusy && <p className="muted small" role="status">Executando reconciliação determinística via WebCrypto…</p>}
+                {reconciliationError && <p className="error-text small" role="alert">{reconciliationError}</p>}
+                {reconciliationStatus && <p className="muted small" role="status" data-testid="reconciliation-status">{reconciliationStatus}</p>}
+              </div>
+
+              {reconciliationReport && (
+                <>
+                  <div className="custody-ledger-kpis" role="region" aria-label="Indicadores factuais de reconciliação">
+                    <div className="card">
+                      <div className="muted small">Estado global</div>
+                      <strong data-testid="reconciliation-valid-state">
+                        {reconciliationReport.reconciliation_valid ? 'CONCILIADO (100% consistente)' : 'DIVERGENTE / INVÁLIDO'}
+                      </strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Artefatos válidos</div>
+                      <strong data-testid="reconciliation-artifact-count">
+                        {reconciliationReport.summary.valid_artifacts} / {reconciliationReport.summary.total_artifacts}
+                      </strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">Âncoras SHA-256 conciliadas</div>
+                      <strong data-testid="reconciliation-anchors-count">
+                        {reconciliationReport.summary.reconciled_anchors} conciliadas / {reconciliationReport.summary.divergent_anchors} divergentes
+                      </strong>
+                    </div>
+                    <div className="card">
+                      <div className="muted small">reconciliation_sha256</div>
+                      <code data-testid="reconciliation-sha256">{reconciliationReport.reconciliation_sha256}</code>
+                      <div>
+                        <button
+                          type="button"
+                          className="button secondary digest-copy-btn"
+                          data-testid="copy-reconciliation-sha256"
+                          aria-label="Copiar digest reconciliation_sha256"
+                          onClick={() => void copyCanonicalDigest('reconciliation_sha256', reconciliationReport.reconciliation_sha256, setReconciliationStatus)}
+                        >
+                          Copiar digest SHA-256
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="table-wrap">
+                    <table data-testid="reconciliation-anchors-table">
+                      <thead>
+                        <tr>
+                          <th>Âncora SHA-256</th>
+                          <th>Fontes</th>
+                          <th>Estado</th>
+                          <th>Digests distintos</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {reconciliationReport.anchor_checks.map((check) => (
+                          <tr key={check.anchor_key}>
+                            <td><code>{check.anchor_key}</code></td>
+                            <td>{check.sources_checked}</td>
+                            <td>{check.status}</td>
+                            <td>
+                              {check.distinct_digests.length > 0
+                                ? check.distinct_digests.map((d) => <div key={d}><code>{d}</code></div>)
+                                : '—'}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="table-wrap">
+                    <table data-testid="reconciliation-coverage-table">
+                      <thead>
+                        <tr>
+                          <th>Checagem estrutural / cobertura</th>
+                          <th>Estado</th>
+                          <th>Evidência factual</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {reconciliationReport.coverage_checks.map((check) => (
+                          <tr key={check.check_id}>
+                            <td><code>{check.check_id}</code></td>
+                            <td>{check.status}</td>
+                            <td>{check.detail}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <div className="analysis-export-bar" role="group" aria-label="Exportação da reconciliação de proveniência">
+                    <button
+                      type="button"
+                      className="button primary"
+                      data-testid="reconciliation-export-json-btn"
+                      onClick={exportReconciliationJson}
+                    >
+                      Baixar reconciliação (JSON)
+                    </button>
+                    <button
+                      type="button"
+                      className="button secondary"
+                      data-testid="reconciliation-export-html-btn"
+                      onClick={exportReconciliationHtml}
+                    >
+                      Exportar relatório de reconciliação (HTML)
+                    </button>
+                  </div>
+                </>
+              )}
+
+              <div className="card snapshot-comparator-cli">
+                <div className="muted small">Reconciliação cruzada e verificação HIAC offline via CLI Python (zero dependências externas):</div>
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>{HIRP_CLI_COMMAND}</code></pre>
+                </div>
+                <button type="button" className="button secondary" onClick={() => void copyReconciliationCliCommand()}>
+                  Copiar comandos CLI de reconciliação
                 </button>
               </div>
             </section>

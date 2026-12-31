@@ -1977,6 +1977,352 @@ class TestHIATDossierDomainIntegration(unittest.TestCase):
             self.assertTrue(verifier.verify_custody_ledger(json.loads(pb.stdout))["ledger_valid"])
 
 
+
+class TestHIRPProvenanceReconciliationAndHIAC(unittest.TestCase):
+    """Lote Accelerated 02: verificação offline canônica de HIAC, HIAC na cadeia HIAG e reconciliação cruzada HIRP."""
+
+    def _make_valid_hiac(self, *, total_nodes: int = 3, nodes_with_links: int = 2, total_links: int = 5) -> dict:
+        nodes = []
+        for idx in range(total_nodes):
+            has_links = idx < nodes_with_links
+            link_cnt = (total_links - (nodes_with_links - 1)) if (has_links and idx == 0) else (1 if has_links else 0)
+            nodes.append(
+                {
+                    "node_id": f"node-{idx + 1}",
+                    "node_label": f"Nó Sintético {idx + 1}",
+                    "perspective_key": "cognitiva",
+                    "evidence_link_count": link_cnt,
+                    "distinct_methods": ["diario"] if has_links else [],
+                    "has_links": has_links,
+                    "coverage_status": "com_vinculos" if has_links else "sem_vinculos",
+                }
+            )
+        persp_with = 1 if nodes_with_links > 0 else 0
+        perspectives = [
+            {
+                "perspective_key": "cognitiva",
+                "perspective_label": "Cognitiva",
+                "total_nodes": total_nodes,
+                "nodes_with_links": nodes_with_links,
+                "nodes_without_links": total_nodes - nodes_with_links,
+                "evidence_link_count": total_links if nodes_with_links > 0 else 0,
+                "distinct_methods": ["diario"] if nodes_with_links > 0 else [],
+                "related_domain_codes": ["HIAV"],
+            }
+        ]
+        domain_bridge = [
+            {
+                "phase_code": "HIAV",
+                "domain_key": "evidencias-atlas",
+                "section_anchor": "mapa-evidencias",
+                "record_count": total_links,
+                "evidence_link_count": total_links,
+                "covered_perspectives": ["cognitiva"] if nodes_with_links > 0 else [],
+            }
+        ]
+        hiac = {
+            "version": "1.0.0",
+            "schema": verifier.ATLAS_DOMAIN_COVERAGE_SCHEMA,
+            "ontology_release": "2026.01-sintetico",
+            "generated_at": "2026-12-31T08:00:00Z",
+            "consent_version": "fase0-v1",
+            "consent_accepted_at": "2026-12-31T07:00:00Z",
+            "summary": {
+                "total_atlas_perspectives": 1,
+                "perspectives_with_links": persp_with,
+                "perspectives_without_links": 1 - persp_with,
+                "total_atlas_nodes": total_nodes,
+                "nodes_with_links": nodes_with_links,
+                "nodes_without_links": total_nodes - nodes_with_links,
+                "total_evidence_links": total_links if nodes_with_links > 0 else 0,
+                "distinct_source_methods_linked": 1 if nodes_with_links > 0 else 0,
+                "consolidated_domains_total": 1,
+                "consolidated_domains_with_records": 1 if total_links > 0 else 0,
+            },
+            "perspectives": perspectives,
+            "nodes": nodes,
+            "domain_bridge": domain_bridge,
+            "privacy_hygiene": {
+                "personal_entries_narrative_read": False,
+                "personal_profile_alias_read": False,
+            },
+            "abstention": "Abstenção explícita de inferência conjunta: dados estritamente sintéticos e descritivos.",
+        }
+        hiac["atlas_coverage_sha256"] = verifier.compute_atlas_coverage_sha256(hiac)
+        return hiac
+
+    def _make_consistent_kit(self) -> dict:
+        """Constrói um kit coerente com HICP, HIAE, HIAB, HIAT, HIAC e HIAG compartilhando todos os digests."""
+        hiac = self._make_valid_hiac(total_nodes=3, nodes_with_links=2, total_links=5)
+        bundle = TestHIATDossierDomainIntegration()._bundle_14()
+        dossier = bundle["consolidated_dossier"]
+        manifest = bundle["manifest"]
+        att = bundle["compliance_attestation"]
+
+        # Sincronizar HIAC em HICP, HIAE e HIAT
+        for d in dossier["domains"]:
+            if d["phase_code"] == "HIAC":
+                d["record_count"] = hiac["summary"]["total_atlas_nodes"]
+                d["evidence_link_count"] = hiac["summary"]["total_evidence_links"]
+                d["source_audit_sha256"] = hiac["atlas_coverage_sha256"]
+                d["domain_sha256"] = verifier.compute_domain_sha256(d)
+        dossier["master_sha256"] = verifier.compute_master_sha256(
+            [(d["domain_key"], d["domain_sha256"]) for d in dossier["domains"]],
+            dossier["table_counts"],
+            dossier["integrity_hygiene"],
+        )
+
+        manifest["domains"] = copy.deepcopy(dossier["domains"])
+        manifest["master_sha256"] = dossier["master_sha256"]
+        for c in manifest["component_digests"]:
+            if c["component_key"] == "consolidated_dossier_master":
+                c["sha256"] = dossier["master_sha256"]
+            elif c["component_key"] == "hiac_atlas_coverage":
+                c["sha256"] = hiac["atlas_coverage_sha256"]
+        manifest["manifest_sha256"] = verifier.compute_manifest_sha256(
+            version=manifest["version"],
+            total_domains=manifest["total_domains"],
+            populated_domains=manifest["populated_domains"],
+            empty_domains=manifest["empty_domains"],
+            total_tables=manifest["total_tables"],
+            master_sha256=manifest["master_sha256"],
+            component_digests=manifest["component_digests"],
+            table_counts=manifest["table_counts"],
+            recomputed_domains=[(d["domain_key"], d["domain_sha256"]) for d in manifest["domains"]],
+            privacy_guarantees=manifest["privacy_guarantees"],
+        )
+
+        comps = {c["component_key"]: c["sha256"] for c in manifest["component_digests"]}
+        att["source_digests"] = {
+            "master_sha256": dossier["master_sha256"],
+            "manifest_sha256": manifest["manifest_sha256"],
+            "governance_sha256": comps["hicg_governance"],
+            "structural_integrity_sha256": comps["hisi_structural_integrity"],
+            "atlas_coverage_sha256": hiac["atlas_coverage_sha256"],
+        }
+        for inv in att["invariants"]:
+            if inv["invariant_id"] == "ontology_atlas_coverage":
+                inv["status"] = "atendido"
+        att["summary"]["met_count"] = sum(1 for inv in att["invariants"] if inv["status"] == "atendido")
+        att["summary"]["pending_count"] = sum(1 for inv in att["invariants"] if inv["status"] == "pendente")
+        att["summary"]["descriptive_observation_count"] = sum(1 for inv in att["invariants"] if inv["status"] == "observacao_descritiva")
+        att["summary"]["all_mandatory_met"] = all(inv["status"] == "atendido" for inv in att["invariants"] if inv.get("required"))
+        # Atualizar projeção HIAT no domínio 14 após garantir status ontology_atlas_coverage
+        proj_sha = verifier.compute_compliance_domain_projection_sha256(att)
+        for d in dossier["domains"]:
+            if d["phase_code"] == "HIAT":
+                d["source_audit_sha256"] = proj_sha
+                d["domain_sha256"] = verifier.compute_domain_sha256(d)
+        dossier["master_sha256"] = verifier.compute_master_sha256(
+            [(d["domain_key"], d["domain_sha256"]) for d in dossier["domains"]],
+            dossier["table_counts"],
+            dossier["integrity_hygiene"],
+        )
+        manifest["domains"] = copy.deepcopy(dossier["domains"])
+        manifest["master_sha256"] = dossier["master_sha256"]
+        for c in manifest["component_digests"]:
+            if c["component_key"] == "consolidated_dossier_master":
+                c["sha256"] = dossier["master_sha256"]
+        manifest["manifest_sha256"] = verifier.compute_manifest_sha256(
+            version=manifest["version"],
+            total_domains=manifest["total_domains"],
+            populated_domains=manifest["populated_domains"],
+            empty_domains=manifest["empty_domains"],
+            total_tables=manifest["total_tables"],
+            master_sha256=manifest["master_sha256"],
+            component_digests=manifest["component_digests"],
+            table_counts=manifest["table_counts"],
+            recomputed_domains=[(d["domain_key"], d["domain_sha256"]) for d in manifest["domains"]],
+            privacy_guarantees=manifest["privacy_guarantees"],
+        )
+        att["source_digests"]["master_sha256"] = dossier["master_sha256"]
+        att["source_digests"]["manifest_sha256"] = manifest["manifest_sha256"]
+        att["integrity"]["attestation_sha256"] = verifier.compute_compliance_attestation_sha256(att)
+
+        bundle["consolidated_dossier"] = dossier
+        bundle["manifest"] = manifest
+        bundle["compliance_attestation"] = att
+        bundle["integrity"]["manifest_sha256"] = manifest["manifest_sha256"]
+        bundle["integrity"]["dossier_sha256"] = dossier["master_sha256"]
+        bundle["integrity"]["bundle_sha256"] = verifier.compute_reproducibility_bundle_sha256(bundle)
+
+        return {
+            "dossier": dossier,
+            "manifest": manifest,
+            "bundle": bundle,
+            "attestation": att,
+            "hiac": hiac,
+        }
+
+    def test_verify_atlas_domain_coverage_valid_tampered_and_cli_html(self) -> None:
+        hiac = self._make_valid_hiac()
+        res = verifier.verify_atlas_domain_coverage(hiac)
+        self.assertTrue(res["atlas_coverage_valid"], msg=res["errors"])
+        self.assertEqual(res["schema"], verifier.ATLAS_COVERAGE_VERIFICATION_SCHEMA)
+        self.assertTrue(res["atlas_coverage_sha256_valid"])
+        self.assertTrue(res["summary_counts_valid"])
+        self.assertTrue(res["privacy_hygiene_valid"])
+        self.assertEqual(res["declared_atlas_coverage_sha256"], res["recomputed_atlas_coverage_sha256"])
+
+        # Hash adulterado falha
+        bad_sha = copy.deepcopy(hiac)
+        bad_sha["atlas_coverage_sha256"] = "0" * 64
+        bad_sha_res = verifier.verify_atlas_domain_coverage(bad_sha)
+        self.assertFalse(bad_sha_res["atlas_coverage_valid"])
+        self.assertFalse(bad_sha_res["atlas_coverage_sha256_valid"])
+
+        # Violação de privacidade falha mesmo com hash recalculado
+        bad_priv = copy.deepcopy(hiac)
+        bad_priv["privacy_hygiene"]["personal_profile_alias_read"] = True
+        bad_priv["atlas_coverage_sha256"] = verifier.compute_atlas_coverage_sha256(bad_priv)
+        bad_priv_res = verifier.verify_atlas_domain_coverage(bad_priv)
+        self.assertFalse(bad_priv_res["atlas_coverage_valid"])
+        self.assertFalse(bad_priv_res["privacy_hygiene_valid"])
+
+        # CLI --verify-atlas-coverage --json --html-report
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            hiac_path = tmp / "hiac.json"
+            html_path = tmp / "hiac.html"
+            hiac_path.write_text(json.dumps(hiac, ensure_ascii=False), encoding="utf-8")
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(CLI_SCRIPT),
+                    "--verify-atlas-coverage",
+                    str(hiac_path),
+                    "--json",
+                    "--html-report",
+                    str(html_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            out = json.loads(proc.stdout)
+            self.assertTrue(out["atlas_coverage_valid"])
+            html_text = html_path.read_text(encoding="utf-8")
+            self.assertIn("VÁLIDO", html_text)
+            self.assertIn(hiac["atlas_coverage_sha256"], html_text)
+
+    def test_hiac_supported_in_custody_batch_audit_and_append_ledger(self) -> None:
+        kit = self._make_consistent_kit()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            dp = tmp / "dossier.json"
+            hp = tmp / "hiac.json"
+            ap = tmp / "attestation.json"
+            dp.write_text(json.dumps(kit["dossier"], ensure_ascii=False), encoding="utf-8")
+            hp.write_text(json.dumps(kit["hiac"], ensure_ascii=False), encoding="utf-8")
+            ap.write_text(json.dumps(kit["attestation"], ensure_ascii=False), encoding="utf-8")
+
+            ledger = verifier.audit_custody_batch([dp, hp])
+            self.assertTrue(ledger["summary"]["all_artifacts_valid"])
+            self.assertEqual(ledger["summary"]["total_artifacts"], 2)
+            kinds = {e["artifact_kind"] for e in ledger["entries"]}
+            self.assertEqual(kinds, {"consolidated_dossier", "atlas_domain_coverage"})
+            ver = verifier.verify_custody_ledger(ledger)
+            self.assertTrue(ver["ledger_valid"])
+
+            lp = tmp / "ledger.json"
+            lp.write_text(json.dumps(ledger, ensure_ascii=False), encoding="utf-8")
+            extended = verifier.append_custody_ledger(lp, [ap])
+            self.assertTrue(extended["summary"]["all_artifacts_valid"])
+            self.assertEqual(extended["summary"]["total_artifacts"], 3)
+            self.assertTrue(verifier.verify_custody_ledger(extended)["ledger_valid"])
+
+    def test_reconcile_artifacts_full_kit_order_independent_and_cli_zip(self) -> None:
+        kit = self._make_consistent_kit()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            dp = tmp / "dossier.json"
+            mp = tmp / "manifest.json"
+            bp = tmp / "bundle.json"
+            ap = tmp / "attestation.json"
+            hp = tmp / "hiac.json"
+            zp = tmp / "bundle.zip"
+            lp = tmp / "ledger.json"
+            html_path = tmp / "reconciliation.html"
+
+            dp.write_text(json.dumps(kit["dossier"], ensure_ascii=False), encoding="utf-8")
+            mp.write_text(json.dumps(kit["manifest"], ensure_ascii=False), encoding="utf-8")
+            bp.write_text(json.dumps(kit["bundle"], ensure_ascii=False), encoding="utf-8")
+            ap.write_text(json.dumps(kit["attestation"], ensure_ascii=False), encoding="utf-8")
+            hp.write_text(json.dumps(kit["hiac"], ensure_ascii=False), encoding="utf-8")
+
+            ok_zip, _ = verifier.export_reproducibility_zip(bp, zp)
+            self.assertTrue(ok_zip)
+
+            ledger = verifier.audit_custody_batch([dp, mp, bp, ap, hp])
+            lp.write_text(json.dumps(ledger, ensure_ascii=False), encoding="utf-8")
+
+            res1 = verifier.reconcile_artifact_paths([dp, mp, bp, ap, hp, lp])
+            res2 = verifier.reconcile_artifact_paths([lp, hp, ap, bp, mp, dp])
+            self.assertTrue(res1["reconciliation_valid"], msg=res1["errors"])
+            self.assertEqual(res1["schema"], verifier.PROVENANCE_RECONCILIATION_SCHEMA)
+            self.assertEqual(res1["reconciliation_sha256"], res2["reconciliation_sha256"])
+            self.assertEqual(res1["summary"]["reconciled_anchors"], 6)
+            self.assertEqual(res1["summary"]["divergent_anchors"], 0)
+            self.assertTrue(res1["custody_inclusion"]["all_covered"])
+            self.assertEqual(res1["custody_inclusion"]["covered_in_ledger"], 5)
+
+            # CLI com ZIP + HTML report
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    str(CLI_SCRIPT),
+                    "--reconcile-artifacts",
+                    str(zp),
+                    str(ap),
+                    str(hp),
+                    "--json",
+                    "--html-report",
+                    str(html_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, msg=proc.stderr)
+            cli_out = json.loads(proc.stdout)
+            self.assertTrue(cli_out["reconciliation_valid"])
+            self.assertIn(cli_out["reconciliation_sha256"], html_path.read_text(encoding="utf-8"))
+
+    def test_reconcile_artifacts_detects_anchor_divergence_and_missing_ledger(self) -> None:
+        kit = self._make_consistent_kit()
+        # 1. Divergência de atlas_coverage_sha256 entre HIAC diferente e HIAT
+        other_hiac = self._make_valid_hiac(total_nodes=4, nodes_with_links=1, total_links=2)
+        div_res = verifier.reconcile_artifacts(
+            [
+                ("dossier.json", kit["dossier"]),
+                ("hiac_other.json", other_hiac),
+                ("attestation.json", kit["attestation"]),
+            ]
+        )
+        self.assertFalse(div_res["reconciliation_valid"])
+        self.assertGreater(div_res["summary"]["divergent_anchors"], 0)
+        self.assertGreater(div_res["summary"]["coverage_checks_divergent"], 0)
+
+        # 2. Artefato ausente no livro-razão HIAG fornecido
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            dp = tmp / "dossier.json"
+            ap = tmp / "attestation.json"
+            dp.write_text(json.dumps(kit["dossier"], ensure_ascii=False), encoding="utf-8")
+            ap.write_text(json.dumps(kit["attestation"], ensure_ascii=False), encoding="utf-8")
+            partial_ledger = verifier.audit_custody_batch([dp])
+            missing_res = verifier.reconcile_artifacts(
+                [
+                    ("dossier.json", kit["dossier"]),
+                    ("attestation.json", kit["attestation"]),
+                    ("ledger.json", partial_ledger),
+                ]
+            )
+            self.assertFalse(missing_res["reconciliation_valid"])
+            self.assertFalse(missing_res["custody_inclusion"]["all_covered"])
+            self.assertEqual(missing_res["custody_inclusion"]["missing_from_ledger"], 1)
+
 if __name__ == "__main__":
     unittest.main()
 
