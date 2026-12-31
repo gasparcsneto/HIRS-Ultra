@@ -6,6 +6,15 @@ import {
 } from './atlas-links'
 import type { CognitiveKind, Observation } from './cognitive-activity'
 import { DeferredView } from './deferred'
+import {
+  buildHmaaReportHtml,
+  buildHmaaReportPayload,
+  buildHmaaScopesCsv,
+  buildProtocolSliceCsv,
+  buildProtocolSliceHtml,
+  buildProtocolSlicePayload,
+  downloadTextFile,
+} from './protocol-reports'
 
 const CognitiveActivity = lazy(() => import('./cognitive-activity').then(({ CognitiveActivity }) => ({ default: CognitiveActivity })))
 
@@ -482,19 +491,149 @@ export function ModularAssessment() {
   </>
 }
 
+const executionModeLabels: Record<string, string> = {
+  orientado: 'Roteiro no laboratório',
+  experimento: 'Experimento no laboratório',
+  externo: 'Atividade externa',
+}
+
 export function ProtocolLibrary({ protocolId = null, activities, levels, scopes, chooseScope, enabled }: {
   protocolId?: string | null; activities: Activity[]; levels: Level[]; scopes: { id: string; label: string }[]
   chooseScope?: (scope: string) => void; enabled?: (scope: string) => boolean
 }) {
   const highlighted = activities.find((item) => item.id === protocolId)
-  const [level, setLevel] = useState(highlighted?.level ?? 1)
+  const [level, setLevel] = useState<string>(() => String(highlighted?.level ?? 1))
+  const [methodFilter, setMethodFilter] = useState<string>('todos')
+  const [modeFilter, setModeFilter] = useState<string>('todos')
+  const [scopeFilter, setScopeFilter] = useState<string>('todos')
+  const [query, setQuery] = useState<string>('')
+  const [exportStatus, setExportStatus] = useState<string>('')
+
+  const scopeLabels = useMemo(() => new Map(scopes.map((s) => [s.id, s.label])), [scopes])
+
+  const availableScopes = useMemo(() => {
+    const used = new Set(activities.map((a) => a.scope).filter((s): s is string => Boolean(s)))
+    return scopes
+      .filter((s) => used.has(s.id))
+      .slice()
+      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
+  }, [activities, scopes])
+
+  const filtered = useMemo(() => {
+    const needle = query.trim().toLowerCase()
+    return activities.filter((task) => {
+      if (level !== 'todos' && String(task.level) !== level) return false
+      if (methodFilter !== 'todos' && task.method !== methodFilter) return false
+      const mode = task.protocol?.execution.mode ?? 'desconhecido'
+      if (modeFilter !== 'todos' && mode !== modeFilter) return false
+      if (scopeFilter !== 'todos' && task.scope !== scopeFilter) return false
+      if (needle) {
+        const scopeLabel = task.scope ? (scopeLabels.get(task.scope) ?? '') : ''
+        const haystack = [
+          task.id,
+          task.title,
+          task.instruction,
+          task.scope ?? '',
+          scopeLabel,
+          task.protocol?.atlas_node ?? '',
+        ].join(' ').toLowerCase()
+        if (!haystack.includes(needle)) return false
+      }
+      return true
+    })
+  }, [activities, level, methodFilter, modeFilter, scopeFilter, query, scopeLabels])
+
+  const modeCounts = useMemo(() => {
+    const counts = { orientado: 0, experimento: 0, externo: 0 }
+    for (const task of filtered) {
+      const mode = task.protocol?.execution.mode
+      if (mode === 'orientado' || mode === 'experimento' || mode === 'externo') counts[mode] += 1
+    }
+    return counts
+  }, [filtered])
+
+  const maxModeCount = Math.max(modeCounts.orientado, modeCounts.experimento, modeCounts.externo, 1)
+  const hasActiveFilter = level !== String(highlighted?.level ?? 1) || methodFilter !== 'todos' || modeFilter !== 'todos' || scopeFilter !== 'todos' || query.trim() !== ''
+
+  function clearFilters() {
+    setLevel(String(highlighted?.level ?? 1))
+    setMethodFilter('todos')
+    setModeFilter('todos')
+    setScopeFilter('todos')
+    setQuery('')
+    setExportStatus('')
+  }
+
+  async function handleExport(format: 'json' | 'csv' | 'html') {
+    const filters = { level, method: methodFilter, mode: modeFilter, scope: scopeFilter, query: query.trim() }
+    if (format === 'csv') {
+      const csv = buildProtocolSliceCsv(filtered, scopeLabels)
+      downloadTextFile('hirs-protocolos-hmaa.csv', csv, 'text/csv;charset=utf-8')
+      setExportStatus(`Fatia CSV gerada com ${filtered.length} protocolos (sem alias nem narrativa).`)
+      return
+    }
+    const payload = await buildProtocolSlicePayload(filtered, activities.length, filters, scopeLabels)
+    if (format === 'json') {
+      downloadTextFile('hirs-protocolos-hmaa.json', JSON.stringify(payload, null, 2) + '\n', 'application/json;charset=utf-8')
+      setExportStatus(`Fatia JSON gerada (${payload.summary.filtered_protocols} protocolos · SHA-256 ${payload.slice_sha256.slice(0, 16)}).`)
+      return
+    }
+    const htmlDoc = buildProtocolSliceHtml(payload)
+    downloadTextFile('hirs-protocolos-hmaa.html', htmlDoc, 'text/html;charset=utf-8')
+    setExportStatus(`Relatório HTML imprimível gerado (${payload.summary.filtered_protocols} protocolos · SHA-256 ${payload.slice_sha256.slice(0, 16)}).`)
+  }
+
   const contents = <>
-    <label>Nível mínimo do protocolo<select value={level} onChange={(event) => setLevel(Number(event.target.value))}>
-      {levels.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-    </select></label>
-    {activities.filter((task) => task.level === level).map((task) => <details className="panel" key={task.id} open={highlighted?.id === task.id ? true : undefined}>
+    <div className="protocol-explorer-filters" role="search" aria-label="Filtros parametrizados da biblioteca de protocolos">
+      <label>Nível mínimo do protocolo<select value={level} onChange={(event) => setLevel(event.target.value)}>
+        <option value="todos">Todos os níveis</option>
+        {levels.map((item) => <option key={item.id} value={String(item.id)}>{item.name}</option>)}
+      </select></label>
+      <label>Método do protocolo<select value={methodFilter} onChange={(event) => setMethodFilter(event.target.value)}>
+        <option value="todos">Todos os métodos</option>
+        {Object.entries(planningMethods).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select></label>
+      <label>Modo de execução<select value={modeFilter} onChange={(event) => setModeFilter(event.target.value)}>
+        <option value="todos">Todos os modos</option>
+        {Object.entries(executionModeLabels).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select></label>
+      <label>Escopo<select value={scopeFilter} onChange={(event) => setScopeFilter(event.target.value)}>
+        <option value="todos">Todos os escopos</option>
+        {availableScopes.map((scope) => <option key={scope.id} value={scope.id}>{scope.label}</option>)}
+      </select></label>
+      <label>Buscar protocolo, escopo ou característica<input type="search" value={query}
+        placeholder="Ex.: leitura, rotina, chc21..." onChange={(event) => setQuery(event.target.value)} /></label>
+      {hasActiveFilter && <button type="button" className="button secondary" onClick={clearFilters}>Limpar filtros</button>}
+    </div>
+
+    <figure className="chart-card protocol-dist-card" aria-labelledby="protocol-dist-title" aria-describedby="protocol-dist-note">
+      <figcaption><h3 id="protocol-dist-title">Distribuição descritiva da fatia ({filtered.length} de {activities.length} protocolos)</h3></figcaption>
+      <ul className="chart-bars">
+        {(['orientado', 'experimento', 'externo'] as const).map((mode) => (
+          <li key={mode}>
+            <span>{executionModeLabels[mode]}</span>
+            <svg className="coverage-chart protocol-dist-svg" viewBox="0 0 100 8" preserveAspectRatio="none" role="img" aria-label={`${executionModeLabels[mode]}: ${modeCounts[mode]} protocolos`}>
+              <rect x="0" y="0" width="100" height="8" fill="var(--line)" rx="1.5" />
+              <rect x="0" y="0" width={(modeCounts[mode] / maxModeCount) * 100} height="8" className="bar-accent" rx="1.5" opacity="0.85" />
+            </svg>
+            <span className="chart-count">{modeCounts[mode]}</span>
+          </li>
+        ))}
+      </ul>
+      <p id="protocol-dist-note" className="muted small">Contagens inteiras dos protocolos originais existentes no catálogo. Não representam escore, nível psicométrico ou recomendação clínica.</p>
+    </figure>
+
+    <div className="protocol-export-actions">
+      <button type="button" className="button secondary" onClick={() => void handleExport('json')}>Exportar fatia JSON</button>
+      <button type="button" className="button secondary" onClick={() => void handleExport('csv')}>Exportar fatia CSV</button>
+      <button type="button" className="button secondary" onClick={() => void handleExport('html')}>Relatório HTML imprimível</button>
+    </div>
+    {exportStatus && <p className="muted small" role="status">{exportStatus}</p>}
+
+    {filtered.length === 0 && <p className="muted">Nenhum protocolo corresponde aos filtros selecionados.</p>}
+    {filtered.map((task) => <details className="panel" key={task.id} open={highlighted?.id === task.id ? true : undefined}>
       <summary>{task.title}</summary>
-      <p>{scopes.find((scope) => scope.id === task.scope)?.label} · {planningMethods[task.method]} · {task.minutes} min ·
+      <p>{scopeLabels.get(task.scope ?? '') ?? ''} · {planningMethods[task.method]} · {task.minutes} min ·
         {task.eligibility === 'experimento_original_descritivo' ? ' Experimento descritivo' : ' Investigação descritiva'}</p>
       <p>{task.instruction}</p>
       {task.protocol && <ProtocolDetails protocol={task.protocol} />}
@@ -517,7 +656,11 @@ function ProtocolDetails({ protocol }: { protocol: NonNullable<Activity['protoco
       <dt>Consentimento</dt><dd>{protocol.consent}</dd>
       <dt>Execução</dt><dd>{protocol.execution.mode === 'orientado' ? 'Roteiro no laboratório. ' : protocol.execution.mode === 'experimento' ? 'Experimento no laboratório. ' : 'Registro de atividade externa. '}{protocol.execution.reason}</dd>
     </dl>
-    <p><a href={atlasLink(protocol.atlas_node)}>Abrir característica no Atlas</a></p>
+    <p>
+      <a href={atlasLink(protocol.atlas_node)}>Abrir característica no Atlas</a>
+      {' · '}
+      <a href={analysisHref({ busca: protocol.atlas_node })}>Analisar no HIAV</a>
+    </p>
   </>
 }
 
@@ -665,14 +808,35 @@ function contextualFollowUpText(followUp: ContextualFollowUp, mode: Temporality[
 
 function AssessmentReport({ data }: { data: Snapshot }) {
   const { report, eligibility, levels } = data
+  const [reportExportStatus, setReportExportStatus] = useState('')
   const scope = data.scopes.find((entry) => entry.id === report.scope)
   const level = levels.find((entry) => entry.id === report.level)
+
+  async function exportStructuredReport(format: 'json' | 'csv' | 'html') {
+    if (format === 'csv') {
+      const csv = buildHmaaScopesCsv(data)
+      downloadTextFile('hirs-relatorio-hmaa-escopos.csv', csv, 'text/csv;charset=utf-8')
+      setReportExportStatus('CSV de cobertura por escopo HMAA gerado (sem alias nem narrativa).')
+      return
+    }
+    const payload = await buildHmaaReportPayload(data, level)
+    if (format === 'json') {
+      downloadTextFile('hirs-relatorio-hmaa.json', JSON.stringify(payload, null, 2) + '\n', 'application/json;charset=utf-8')
+      setReportExportStatus(`Relatório JSON estruturado gerado (${payload.schema} · SHA-256 ${payload.report_sha256.slice(0, 16)}).`)
+      return
+    }
+    const htmlDoc = buildHmaaReportHtml(payload)
+    downloadTextFile('hirs-relatorio-hmaa.html', htmlDoc, 'text/html;charset=utf-8')
+    setReportExportStatus(`Relatório HTML imprimível gerado (${payload.schema} · SHA-256 ${payload.report_sha256.slice(0, 16)}).`)
+  }
+
   return <>
     <h2 id="hmaa-report" tabIndex={-1}>{level ? 'Relatório ' + level.name : 'Relatório de área desativada'}</h2>
     {level && scope ? <>
       <h3>Objetivo e progresso</h3>
       <p><a href={atlasHref(scope.id, 'estrutural', scope.id)}>Abrir este escopo no Atlas</a>
         {' · '}<a href={atlasHref(scope.id, 'temporal', scope.id)}>Consultar a perspectiva temporal</a>
+        {' · '}<a href={scope.kind === 'macrodominio' ? analysisHref({ macro: scope.id }) : analysisHref()}>Abrir análise descritiva (HIAV)</a>
         {' · '}<a href={'#historico?' + new URLSearchParams({ voltar: assessmentReportHref(scope.id) })}>Abrir histórico pessoal</a></p>
       {data.settings.objective && <p>{data.settings.objective}</p>}
       <p>{scope.label} · {scope.reused} de {scope.protocol_count} protocolos com conclusão reaproveitável · {scope.refused} recusas.</p>
@@ -723,6 +887,16 @@ function AssessmentReport({ data }: { data: Snapshot }) {
         </details>
         <a href="#catalogo">Consultar o registro de instrumentos</a>
       </>}
+      <section className="hmaa-report-export" aria-labelledby="hmaa-structured-export-title">
+        <h3 id="hmaa-structured-export-title">Exportar relatório descritivo estruturado</h3>
+        <p className="muted small">Gera saída determinística com contagens inteiras, proveniência e SHA-256 canônico (WebCrypto), sem narrativa pessoal, alias ou inferência clínica.</p>
+        <div className="protocol-export-actions">
+          <button type="button" className="button secondary" onClick={() => void exportStructuredReport('json')}>Baixar JSON estruturado</button>
+          <button type="button" className="button secondary" onClick={() => void exportStructuredReport('csv')}>Baixar CSV de escopos</button>
+          <button type="button" className="button secondary" onClick={() => void exportStructuredReport('html')}>Baixar relatório HTML imprimível</button>
+        </div>
+        {reportExportStatus && <p className="muted small" role="status">{reportExportStatus}</p>}
+      </section>
     </> : <p>Reative a área na configuração para incluí-la na investigação.</p>}
   </>
 }

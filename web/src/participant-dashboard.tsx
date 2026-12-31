@@ -206,6 +206,14 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
         <ul>{gaps.slice(0, 3).map((scope) => <li key={scope.id}><a href={atlasHref(scope.id, 'processual')}>{scope.label}</a></li>)}</ul>
       </section>}
     </div>}
+    <section className="card panel dashboard-protocol-shortcut" aria-labelledby="dashboard-protocol-shortcut-title">
+      <h2 id="dashboard-protocol-shortcut-title">Biblioteca de protocolos originais</h2>
+      <p className="muted">Explore {foundation.hmaa_library.protocols.length} protocolos descritivos originais distribuídos em {foundation.hmaa_library.levels.length} níveis, com filtros por método, modo de execução e exportação estruturada.</p>
+      <div className="dashboard-empty-actions">
+        <a className="button secondary" href="#biblioteca">Explorar biblioteca de protocolos</a>
+        <a className="text-link" href="#analise">Abrir Análise descritiva (HIAV)</a>
+      </div>
+    </section>
     <section className="history card panel">
       <h2>Seis perspectivas do Atlas</h2>
       <ul className="perspective-links">{(Object.keys(perspectives) as Perspective[]).map((key) =>
