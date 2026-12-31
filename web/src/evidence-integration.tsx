@@ -3505,14 +3505,20 @@ export type CustodyArtifactKind =
   | 'ontology_integrity_audit'
   | 'scientific_reference_audit'
   | 'protocol_indicator_audit'
+  | 'auxiliary_catalog_audit'
+  | 'catalog_governance_summary'
 
 const ONTOLOGY_INTEGRITY_AUDIT_SCHEMA = 'hirs-ultra.analysis.ontology-integrity-audit/v1'
 const SCIENTIFIC_REFERENCE_AUDIT_SCHEMA = 'hirs-ultra.analysis.scientific-reference-audit/v1'
 const PROTOCOL_INDICATOR_AUDIT_SCHEMA = 'hirs-ultra.analysis.protocol-indicator-audit/v1'
+const AUXILIARY_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.auxiliary-catalog-audit/v1'
+const CATALOG_GOVERNANCE_SUMMARY_SCHEMA = 'hirs-ultra.analysis.catalog-governance-summary/v1'
 const CATALOG_AUDIT_SCHEMA_TO_KIND: Record<string, CustodyArtifactKind> = {
   [ONTOLOGY_INTEGRITY_AUDIT_SCHEMA]: 'ontology_integrity_audit',
   [SCIENTIFIC_REFERENCE_AUDIT_SCHEMA]: 'scientific_reference_audit',
   [PROTOCOL_INDICATOR_AUDIT_SCHEMA]: 'protocol_indicator_audit',
+  [AUXILIARY_CATALOG_AUDIT_SCHEMA]: 'auxiliary_catalog_audit',
+  [CATALOG_GOVERNANCE_SUMMARY_SCHEMA]: 'catalog_governance_summary',
 }
 
 export interface CustodyLedgerEntry {
@@ -5960,6 +5966,7 @@ export async function reconcileArtifactsOffline(
   const ontologyAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const referenceAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const protocolAuditSummaries: Array<[string, Record<string, unknown>]> = []
+  const auxiliaryAuditSummaries: Array<[string, Record<string, unknown>]> = []
   const hicpHiacCounts: Array<[string, number, number]> = []
   const hicpHicgCounts: Array<[string, number, number]> = []
   const hicpHisiCounts: Array<[string, number, number]> = []
@@ -6047,6 +6054,7 @@ export async function reconcileArtifactsOffline(
         if (artifactKind === 'ontology_integrity_audit') ontologyAuditSummaries.push([item.label, sObj])
         else if (artifactKind === 'scientific_reference_audit') referenceAuditSummaries.push([item.label, sObj])
         else if (artifactKind === 'protocol_indicator_audit') protocolAuditSummaries.push([item.label, sObj])
+        else if (artifactKind === 'auxiliary_catalog_audit') auxiliaryAuditSummaries.push([item.label, sObj])
       }
     } else if (schema === CUSTODY_LEDGER_SCHEMA) {
       const ver = await verifyCustodyLedgerOffline(rawJson, item.label)
@@ -6499,6 +6507,36 @@ export async function reconcileArtifactsOffline(
     })
   }
 
+  if (ontologyAuditSummaries.length > 0 && auxiliaryAuditSummaries.length > 0) {
+    const ontAuxVals = Array.from(
+      new Set(
+        ontologyAuditSummaries.map(([, s]) =>
+          typeof s.unique_node_ids === 'number' ? Math.trunc(s.unique_node_ids) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const auxNodeVals = Array.from(
+      new Set(
+        auxiliaryAuditSummaries.map(([, s]) =>
+          typeof s.ontology_nodes_indexed === 'number' ? Math.trunc(s.ontology_nodes_indexed) : -1,
+        ),
+      ),
+    ).sort((a, b) => a - b)
+    const consistent =
+      ontAuxVals.length === 1 && auxNodeVals.length === 1 && ontAuxVals[0] === auxNodeVals[0]
+    if (!consistent) {
+      globalErrors.push(
+        'Divergência de contagem de nós entre auditoria da ontologia (unique_node_ids) e auditoria de catálogos auxiliares (ontology_nodes_indexed).',
+      )
+    }
+    coverage_checks.push({
+      check_id: 'ontology_vs_auxiliary_catalog_nodes',
+      status: consistent ? 'conciliado' : 'divergente',
+      consistent,
+      detail: `Ontologia=[${ontAuxVals.join(', ')}], Auxiliares=[${auxNodeVals.join(', ')}] (valores [ontology_nodes_indexed]).`,
+    })
+  }
+
   if (ontologyAuditSummaries.length > 0 && hiacSummaries.length > 0) {
     const ontNodeVals = Array.from(
       new Set(
@@ -6712,9 +6750,35 @@ export const CATALOG_AUDIT_SCHEMAS = [
   'hirs-ultra.analysis.ontology-integrity-audit/v1',
   'hirs-ultra.analysis.scientific-reference-audit/v1',
   'hirs-ultra.analysis.protocol-indicator-audit/v1',
+  'hirs-ultra.analysis.auxiliary-catalog-audit/v1',
+  'hirs-ultra.analysis.catalog-governance-summary/v1',
 ] as const
 
 export type CatalogAuditSchema = (typeof CATALOG_AUDIT_SCHEMAS)[number]
+
+export interface CatalogGovernanceAuditRef {
+  artifact_kind: string
+  schema: string
+  audit_sha256: string
+  verification_valid: boolean
+  structural_integrity_valid: boolean
+  structural_errors_count: number
+}
+
+export interface CatalogGovernanceCrossCheckRef {
+  check_id: string
+  status: string
+  consistent: boolean
+  detail: string
+}
+
+export interface CatalogGovernanceVerificationDetails {
+  custody_ledger_sha256: string
+  reconciliation_sha256: string
+  governance_valid: boolean
+  audits: CatalogGovernanceAuditRef[]
+  cross_checks: CatalogGovernanceCrossCheckRef[]
+}
 
 export interface LocalCatalogAuditVerification {
   schema: 'hirs-ultra.analysis.catalog-audit-verification/v1'
@@ -6732,8 +6796,13 @@ export interface LocalCatalogAuditVerification {
   private_fields_excluded: string[]
   abstention_statement: string
   summary_entries: Array<{ key: string; value: string }>
+  governance_details?: CatalogGovernanceVerificationDetails
   errors: string[]
   verification_sha256: string
+}
+
+function isSha256Hex64(val: unknown): val is string {
+  return typeof val === 'string' && /^[a-f0-9]{64}$/i.test(val.trim())
 }
 
 export async function verifyCatalogAuditOffline(
@@ -6744,17 +6813,19 @@ export async function verifyCatalogAuditOffline(
   const detectedSchema = typeof root.schema === 'string' ? root.schema.trim() : ''
   if (!CATALOG_AUDIT_SCHEMAS.includes(detectedSchema as CatalogAuditSchema)) {
     throw new Error(
-      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1 ou protocol-indicator-audit/v1.`,
+      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1 ou catalog-governance-summary/v1.`,
     )
   }
-  const declaredSha = typeof root.audit_sha256 === 'string' ? root.audit_sha256.trim() : ''
-  if (!/^[a-f0-9]{64}$/.test(declaredSha)) {
-    throw new Error("Campo 'audit_sha256' ausente ou inválido na auditoria de catálogo.")
+  const isGovSummary = detectedSchema === CATALOG_GOVERNANCE_SUMMARY_SCHEMA
+  const hashField = isGovSummary ? 'summary_sha256' : 'audit_sha256'
+  const declaredSha = typeof root[hashField] === 'string' ? (root[hashField] as string).trim() : ''
+  if (!isSha256Hex64(declaredSha)) {
+    throw new Error(`Campo '${hashField}' ausente ou inválido na auditoria de catálogo.`)
   }
 
   const payloadWithoutHash: Record<string, unknown> = {}
   for (const [k, v] of Object.entries(root)) {
-    if (k !== 'audit_sha256') payloadWithoutHash[k] = v
+    if (k !== hashField) payloadWithoutHash[k] = v
   }
   const recomputedSha = await sha256HexUtf8(sortJsonKeysDeep(payloadWithoutHash))
   const hashMatch = recomputedSha === declaredSha
@@ -6786,9 +6857,6 @@ export async function verifyCatalogAuditOffline(
     root.summary && typeof root.summary === 'object' && !Array.isArray(root.summary)
       ? (root.summary as Record<string, unknown>)
       : {}
-  const structuralValid = Boolean(summaryObj.structural_integrity_valid)
-  const structuralErrorsCount =
-    typeof summaryObj.structural_errors_count === 'number' ? summaryObj.structural_errors_count : 0
 
   const summaryEntries = Object.keys(summaryObj)
     .sort()
@@ -6797,7 +6865,7 @@ export async function verifyCatalogAuditOffline(
   const errors: string[] = []
   if (!hashMatch) {
     errors.push(
-      `Digest audit_sha256 divergente: declarado='${declaredSha}', recalculado='${recomputedSha}'.`,
+      `Digest ${hashField} divergente: declarado='${declaredSha}', recalculado='${recomputedSha}'.`,
     )
   }
   if (!abstentionPresent) errors.push('Declaração de abstenção científica ausente.')
@@ -6805,11 +6873,84 @@ export async function verifyCatalogAuditOffline(
     errors.push('Exclusão declarada de campos privados (narrative/alias) ausente ou incompleta.')
   }
 
+  let structuralValid = Boolean(summaryObj.structural_integrity_valid)
+  let structuralErrorsCount =
+    typeof summaryObj.structural_errors_count === 'number' ? summaryObj.structural_errors_count : 0
+  let governanceStructureOk = true
+  let governanceDetails: CatalogGovernanceVerificationDetails | undefined
+
+  if (isGovSummary) {
+    structuralValid = Boolean(summaryObj.governance_valid)
+    structuralErrorsCount = Array.isArray(root.errors) ? root.errors.length : 0
+    const custodySha = typeof root.custody_ledger_sha256 === 'string' ? root.custody_ledger_sha256.trim() : ''
+    const recSha = typeof root.reconciliation_sha256 === 'string' ? root.reconciliation_sha256.trim() : ''
+    if (!isSha256Hex64(custodySha)) {
+      governanceStructureOk = false
+      errors.push("Campo 'custody_ledger_sha256' ausente ou inválido no resumo de governança.")
+    }
+    if (!isSha256Hex64(recSha)) {
+      governanceStructureOk = false
+      errors.push("Campo 'reconciliation_sha256' ausente ou inválido no resumo de governança.")
+    }
+    const auditsOut: CatalogGovernanceAuditRef[] = []
+    if (!Array.isArray(root.audits) || root.audits.length === 0) {
+      governanceStructureOk = false
+      errors.push("Lista 'audits' ausente ou vazia no resumo de governança.")
+    } else {
+      root.audits.forEach((entry, idx) => {
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+          governanceStructureOk = false
+          errors.push(`Entrada audits[${idx}] com 'audit_sha256' inválido no resumo de governança.`)
+          return
+        }
+        const rec = entry as Record<string, unknown>
+        const asha = typeof rec.audit_sha256 === 'string' ? rec.audit_sha256.trim() : ''
+        if (!isSha256Hex64(asha)) {
+          governanceStructureOk = false
+          errors.push(`Entrada audits[${idx}] com 'audit_sha256' inválido no resumo de governança.`)
+        }
+        auditsOut.push({
+          artifact_kind: String(rec.artifact_kind ?? ''),
+          schema: String(rec.schema ?? ''),
+          audit_sha256: asha,
+          verification_valid: Boolean(rec.verification_valid),
+          structural_integrity_valid: Boolean(rec.structural_integrity_valid),
+          structural_errors_count:
+            typeof rec.structural_errors_count === 'number' ? rec.structural_errors_count : 0,
+        })
+      })
+    }
+    const crossOut: CatalogGovernanceCrossCheckRef[] = []
+    if (!Array.isArray(root.cross_checks)) {
+      governanceStructureOk = false
+      errors.push("Lista 'cross_checks' ausente no resumo de governança.")
+    } else {
+      for (const item of root.cross_checks) {
+        if (item && typeof item === 'object' && !Array.isArray(item)) {
+          const c = item as Record<string, unknown>
+          crossOut.push({
+            check_id: String(c.check_id ?? ''),
+            status: String(c.status ?? ''),
+            consistent: Boolean(c.consistent),
+            detail: String(c.detail ?? ''),
+          })
+        }
+      }
+    }
+    governanceDetails = {
+      custody_ledger_sha256: custodySha,
+      reconciliation_sha256: recSha,
+      governance_valid: Boolean(summaryObj.governance_valid),
+      audits: auditsOut,
+      cross_checks: crossOut,
+    }
+  }
+
   const baseResult = {
     schema: 'hirs-ultra.analysis.catalog-audit-verification/v1' as const,
     version: '1.0.0' as const,
     detected_schema: detectedSchema,
-    catalog_audit_valid: hashMatch && abstentionPresent && privacyOk,
+    catalog_audit_valid: hashMatch && abstentionPresent && privacyOk && governanceStructureOk,
     hash_match: hashMatch,
     declared_audit_sha256: declaredSha,
     recomputed_audit_sha256: recomputedSha,
@@ -6827,8 +6968,39 @@ export async function verifyCatalogAuditOffline(
     ...baseResult,
     source_label: sourceLabel,
     summary_entries: summaryEntries,
+    ...(governanceDetails ? { governance_details: governanceDetails } : {}),
     verification_sha256: verificationSha,
   }
+}
+
+export function buildCatalogAuditVerificationCsv(
+  result: LocalCatalogAuditVerification,
+): string {
+  const csvEsc = (v: string) => `"${v.replaceAll('"', '""')}"`
+  const lines: string[] = ['section,key,value']
+  lines.push(['meta', 'source_label', result.source_label].map(csvEsc).join(','))
+  lines.push(['meta', 'detected_schema', result.detected_schema].map(csvEsc).join(','))
+  lines.push(['meta', 'catalog_audit_valid', String(result.catalog_audit_valid)].map(csvEsc).join(','))
+  lines.push(['meta', 'hash_match', String(result.hash_match)].map(csvEsc).join(','))
+  lines.push(['meta', 'declared_audit_sha256', result.declared_audit_sha256].map(csvEsc).join(','))
+  lines.push(['meta', 'recomputed_audit_sha256', result.recomputed_audit_sha256].map(csvEsc).join(','))
+  lines.push(['meta', 'structural_integrity_valid', String(result.structural_integrity_valid)].map(csvEsc).join(','))
+  lines.push(['meta', 'structural_errors_count', String(result.structural_errors_count)].map(csvEsc).join(','))
+  lines.push(['meta', 'privacy_hygiene_ok', String(result.privacy_hygiene_ok)].map(csvEsc).join(','))
+  for (const e of result.summary_entries) {
+    lines.push(['summary', e.key, e.value].map(csvEsc).join(','))
+  }
+  if (result.governance_details) {
+    lines.push(['governance', 'custody_ledger_sha256', result.governance_details.custody_ledger_sha256].map(csvEsc).join(','))
+    lines.push(['governance', 'reconciliation_sha256', result.governance_details.reconciliation_sha256].map(csvEsc).join(','))
+    for (const a of result.governance_details.audits) {
+      lines.push(['governance_audit', a.artifact_kind, `${a.schema} | ${a.audit_sha256} | valid=${a.verification_valid}`].map(csvEsc).join(','))
+    }
+    for (const c of result.governance_details.cross_checks) {
+      lines.push(['governance_cross_check', c.check_id, `${c.status} | ${c.detail}`].map(csvEsc).join(','))
+    }
+  }
+  return lines.join('\n') + '\n'
 }
 
 export function buildPrintableCatalogAuditVerificationHtml(
@@ -6848,6 +7020,33 @@ export function buildPrintableCatalogAuditVerificationHtml(
     result.errors.length > 0
       ? result.errors.map((e) => `<li>${esc(e)}</li>`).join('')
       : '<li>Nenhuma divergência detectada.</li>'
+  const govBlocks: string[] = []
+  if (result.governance_details) {
+    const g = result.governance_details
+    const auditRows = g.audits
+      .map(
+        (a) =>
+          `<tr><td><code>${esc(a.artifact_kind)}</code></td><td><code>${esc(a.schema)}</code></td><td><code>${esc(a.audit_sha256)}</code></td><td>${a.verification_valid && a.structural_integrity_valid ? 'Íntegro' : 'Divergente'}</td></tr>`,
+      )
+      .join('')
+    const checkRows = g.cross_checks
+      .map(
+        (c) =>
+          `<tr><td><code>${esc(c.check_id)}</code></td><td>${esc(c.status)}</td><td>${esc(c.detail)}</td></tr>`,
+      )
+      .join('')
+    govBlocks.push(
+      '<h2>Âncoras do resumo composto de governança</h2>',
+      '<div class="box">',
+      `<p><strong>Cadeia HIAG (SHA-256):</strong> <code>${esc(g.custody_ledger_sha256)}</code></p>`,
+      `<p><strong>Reconciliação HIRP (SHA-256):</strong> <code>${esc(g.reconciliation_sha256)}</code></p>`,
+      '</div>',
+      '<h2>Auditorias componentes verificadas</h2>',
+      `<table><thead><tr><th>Tipo</th><th>Esquema</th><th>SHA-256</th><th>Estado</th></tr></thead><tbody>${auditRows}</tbody></table>`,
+      '<h2>Checagens cruzadas HIRP</h2>',
+      `<table><thead><tr><th>Checagem</th><th>Estado</th><th>Detalhe</th></tr></thead><tbody>${checkRows}</tbody></table>`,
+    )
+  }
   return [
     '<!DOCTYPE html>',
     '<html lang="pt-BR">',
@@ -6876,6 +7075,7 @@ export function buildPrintableCatalogAuditVerificationHtml(
     '</div>',
     '<h2>Resumo descritivo</h2>',
     `<table><thead><tr><th>Chave</th><th>Valor</th></tr></thead><tbody>${rows}</tbody></table>`,
+    ...govBlocks,
     `<h2>Observações</h2><ul>${errs}</ul>`,
     '</body>',
     '</html>',

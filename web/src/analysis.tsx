@@ -23,6 +23,7 @@ import {
   buildPrintableProvenanceReconciliationHtml,
   reconcileArtifactsOffline,
   verifyCatalogAuditOffline,
+  buildCatalogAuditVerificationCsv,
   buildPrintableCatalogAuditVerificationHtml,
   type LocalCatalogAuditVerification,
   type ProvenanceReconciliationReport,
@@ -4257,6 +4258,19 @@ const HIAT_CLI_COMMAND = [
     link.click()
     URL.revokeObjectURL(url)
     setCatalogAuditStatus('Relatório HTML autocontido de verificação de catálogo exportado.')
+  }
+
+  function exportCatalogAuditVerificationCsv() {
+    if (!catalogAuditVer) return
+    const csv = buildCatalogAuditVerificationCsv(catalogAuditVer)
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = `hirs-verificacao-auditoria-catalogo-${catalogAuditVer.recomputed_audit_sha256.slice(0, 12)}.csv`
+    link.click()
+    URL.revokeObjectURL(url)
+    setCatalogAuditStatus('Relatório CSV descritivo de verificação de catálogo exportado.')
   }
 
 
@@ -11841,7 +11855,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
           <section id="auditoria-catalogos" className="section-card" tabIndex={-1} aria-labelledby="catalog-audit-verifier-title">
             <h2 id="catalog-audit-verifier-title">Verificação offline de auditorias de catálogos (WebCrypto)</h2>
             <p className="muted small">
-              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas e protocolos/indicadores). Estritamente descritivo; sem escores, rankings ou inferência clínica.
+              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares e resumo composto catalog-governance-summary/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
             </p>
             <div className="analysis-export-bar" role="group" aria-label="Carregar auditoria de catálogo JSON">
               <label className="button secondary">
@@ -11862,6 +11876,9 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   </button>
                   <button type="button" className="button secondary" data-testid="catalog-audit-export-html-btn" onClick={exportCatalogAuditVerificationHtml}>
                     Exportar verificação (HTML)
+                  </button>
+                  <button type="button" className="button secondary" data-testid="catalog-audit-export-csv-btn" onClick={exportCatalogAuditVerificationCsv}>
+                    Exportar verificação (CSV)
                   </button>
                   <button
                     type="button"
@@ -11900,6 +11917,43 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <dt>Higiene de privacidade (zero PII)</dt>
                   <dd>{catalogAuditVer.privacy_hygiene_ok ? 'Confirmada (narrative e alias excluídos)' : 'Incompleta'}</dd>
                 </dl>
+                {catalogAuditVer.governance_details && (
+                  <div data-testid="catalog-governance-details">
+                    <h3>Detalhes do resumo composto de governança (catalog-governance-summary/v1)</h3>
+                    <dl>
+                      <dt>Cadeia de custódia HIAG (SHA-256)</dt>
+                      <dd><code data-testid="catalog-gov-custody-sha">{catalogAuditVer.governance_details.custody_ledger_sha256}</code></dd>
+                      <dt>Reconciliação HIRP (SHA-256)</dt>
+                      <dd><code data-testid="catalog-gov-reconciliation-sha">{catalogAuditVer.governance_details.reconciliation_sha256}</code></dd>
+                      <dt>Auditorias componentes</dt>
+                      <dd>{catalogAuditVer.governance_details.audits.length}</dd>
+                      <dt>Checagens cruzadas HIRP</dt>
+                      <dd>{catalogAuditVer.governance_details.cross_checks.length}</dd>
+                    </dl>
+                    <div className="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Tipo</th>
+                            <th>Esquema</th>
+                            <th>SHA-256</th>
+                            <th>Estado</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {catalogAuditVer.governance_details.audits.map((a, idx) => (
+                            <tr key={idx}>
+                              <td><code>{a.artifact_kind}</code></td>
+                              <td><code>{a.schema}</code></td>
+                              <td><code>{a.audit_sha256.slice(0, 16)}…</code></td>
+                              <td>{a.verification_valid && a.structural_integrity_valid ? 'Íntegro' : 'Divergente'}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
                 {catalogAuditVer.errors.length > 0 && (
                   <ul>
                     {catalogAuditVer.errors.map((err, idx) => <li key={idx}>{err}</li>)}
