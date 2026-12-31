@@ -79,6 +79,7 @@ SCRIPT_TESTS = {
     "scripts/haes.py": ("tests.test_haes", "tests.test_haes_next_lot"),
     "scripts/haes_next_lot.py": ("tests.test_haes_next_lot",),
     "scripts/acquire_ontology.py": ("tests.test_ontology_expansion",),
+    "scripts/audit_ontology_integrity.py": ("tests.test_ontology_integrity",),
     "scripts/audit_scientific_coverage.py": ("tests.test_ontology_expansion", "tests.test_scientific_coverage"),
     "scripts/review_ontology.py": ("tests.test_ontology_review",),
     "scripts/sire_review.py": ("tests.test_sire_pipeline", "tests.test_skae"),
