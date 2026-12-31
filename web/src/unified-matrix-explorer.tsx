@@ -1,0 +1,252 @@
+import { useMemo, useState } from 'react'
+import { ArrowDownToLine, ArrowRight, Search } from 'lucide-react'
+import type { Foundation } from './api'
+import { analysisHref, atlasHref } from './atlas-links'
+import {
+  buildUnifiedCatalogCrosswalk,
+  buildUnifiedCrosswalkCsv,
+  buildUnifiedCrosswalkHtml,
+  COVERAGE_LABELS,
+  UNIFIED_MATRIX_ABSTENTION,
+  type UnifiedCoverageCategory,
+} from './unified-matrix-reports'
+
+type CoverageFilter = 'todos' | UnifiedCoverageCategory
+
+function downloadText(filename: string, content: string, mime: string) {
+  const blob = new Blob([content], { type: mime })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }) {
+  const crosswalk = useMemo(() => buildUnifiedCatalogCrosswalk(foundation), [foundation])
+  const [coverage, setCoverage] = useState<CoverageFilter>('todos')
+  const [macro, setMacro] = useState<string>('todos')
+  const [query, setQuery] = useState('')
+  const [limit, setLimit] = useState(25)
+  const [exportStatus, setExportStatus] = useState('')
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    return crosswalk.rows.filter((row) => {
+      if (coverage !== 'todos' && row.coverage_category !== coverage) return false
+      if (macro !== 'todos' && row.macrodominio_id !== macro) return false
+      if (q) {
+        const hay = `${row.node_id} ${row.label} ${row.kind} ${row.macrodominio_label}`.toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+  }, [crosswalk.rows, coverage, macro, query])
+
+  const filterSummary = [
+    coverage === 'todos' ? 'todas as coberturas' : COVERAGE_LABELS[coverage],
+    macro === 'todos' ? 'todos os macrodomínios' : crosswalk.macrodominios.find((m) => m.id === macro)?.label ?? macro,
+    query.trim() ? `busca="${query.trim()}"` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+
+  function exportJson() {
+    const payload = {
+      ...crosswalk,
+      filters: { coverage, macrodominio: macro, query: query.trim() || null },
+      filtered_count: filtered.length,
+      rows: filtered,
+    }
+    downloadText('hirs-matriz-unificada-catalogos.json', JSON.stringify(payload, null, 2) + '\n', 'application/json;charset=utf-8')
+    setExportStatus(`Recorte JSON gerado com ${filtered.length} nós (sem alias nem narrativa).`)
+  }
+
+  function exportCsv() {
+    downloadText('hirs-matriz-unificada-catalogos.csv', buildUnifiedCrosswalkCsv(filtered), 'text/csv;charset=utf-8')
+    setExportStatus(`Recorte CSV gerado com ${filtered.length} nós (sem alias nem narrativa).`)
+  }
+
+  function exportHtml() {
+    const html = buildUnifiedCrosswalkHtml(crosswalk, filtered, filterSummary)
+    downloadText('hirs-matriz-unificada-catalogos.html', html, 'text/html;charset=utf-8')
+    setExportStatus(`Relatório HTML imprimível gerado com ${filtered.length} nós (compatível com CSP).`)
+  }
+
+  return (
+    <section className="unified-matrix-page" aria-labelledby="unified-matrix-heading">
+      <div className="heading">
+        <h1 id="unified-matrix-heading">Matriz unificada de catálogos</h1>
+        <p>
+          Cruzamento descritivo entre protocolos originais HMAA, registros e linhagem documental SKAE e nós da ontologia
+          (revisão {crosswalk.ontology_release}).
+        </p>
+      </div>
+
+      <div className="card panel unified-matrix-abstention" role="note" data-testid="unified-matrix-abstention">
+        <strong>Abstenção científica explícita:</strong> {UNIFIED_MATRIX_ABSTENTION}
+      </div>
+
+      <div className="unified-matrix-kpis" aria-label="Resumo descritivo dos catálogos cruzados">
+        <article className="card panel">
+          <h2>Protocolos HMAA</h2>
+          <p className="kpi-value" data-testid="unified-kpi-protocols">{crosswalk.total_protocols_catalog}</p>
+          <p className="muted">Protocolos originais catalogados</p>
+        </article>
+        <article className="card panel">
+          <h2>Registros SKAE</h2>
+          <p className="kpi-value" data-testid="unified-kpi-skae">{crosswalk.total_skae_records_catalog}</p>
+          <p className="muted">{crosswalk.total_skae_canonical_identities} famílias canônicas de linhagem</p>
+        </article>
+        <article className="card panel">
+          <h2>Nós no cruzamento</h2>
+          <p className="kpi-value" data-testid="unified-kpi-nodes">{crosswalk.total_crosswalk_nodes}</p>
+          <p className="muted">
+            {crosswalk.nodes_with_protocol_and_skae} com protocolo+SKAE · {crosswalk.nodes_protocol_only} só protocolo · {crosswalk.nodes_skae_only} só SKAE
+          </p>
+        </article>
+      </div>
+
+      <section className="card panel" aria-labelledby="unified-matrix-filters-title">
+        <h2 id="unified-matrix-filters-title">Filtros descritivos e exportação</h2>
+        <div className="unified-matrix-filters">
+          <label>
+            Cobertura observada
+            <select
+              data-testid="unified-filter-coverage"
+              value={coverage}
+              onChange={(event) => {
+                setCoverage(event.target.value as CoverageFilter)
+                setLimit(25)
+              }}
+            >
+              <option value="todos">Todas as categorias ({crosswalk.total_crosswalk_nodes})</option>
+              <option value="protocolo_e_skae">Protocolo HMAA + SKAE ({crosswalk.nodes_with_protocol_and_skae})</option>
+              <option value="apenas_protocolo">Apenas protocolo HMAA ({crosswalk.nodes_protocol_only})</option>
+              <option value="apenas_skae">Apenas registro SKAE ({crosswalk.nodes_skae_only})</option>
+            </select>
+          </label>
+          <label>
+            Macrodomínio
+            <select
+              data-testid="unified-filter-macro"
+              value={macro}
+              onChange={(event) => {
+                setMacro(event.target.value)
+                setLimit(25)
+              }}
+            >
+              <option value="todos">Todos os macrodomínios ({crosswalk.macrodominios.length})</option>
+              {crosswalk.macrodominios.map((m) => (
+                <option key={m.id} value={m.id}>{m.label}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Buscar nó ou rótulo
+            <span className="search-input-wrap">
+              <Search size={15} aria-hidden="true" />
+              <input
+                type="search"
+                data-testid="unified-filter-query"
+                placeholder="Ex.: atenção, memória, personalidade…"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value)
+                  setLimit(25)
+                }}
+              />
+            </span>
+          </label>
+        </div>
+
+        <div className="actions unified-matrix-actions">
+          <button type="button" className="button secondary" data-testid="unified-export-json" onClick={exportJson}>
+            <ArrowDownToLine size={16} aria-hidden="true" /> Exportar JSON
+          </button>
+          <button type="button" className="button secondary" data-testid="unified-export-csv" onClick={exportCsv}>
+            <ArrowDownToLine size={16} aria-hidden="true" /> Exportar CSV
+          </button>
+          <button type="button" className="button secondary" data-testid="unified-export-html" onClick={exportHtml}>
+            <ArrowDownToLine size={16} aria-hidden="true" /> Relatório HTML imprimível
+          </button>
+        </div>
+        {exportStatus && <p className="muted" role="status" data-testid="unified-export-status">{exportStatus}</p>}
+
+        <div className="panel-links unified-matrix-bridges">
+          <a className="text-link" href="#biblioteca">Biblioteca de protocolos HMAA <ArrowRight size={15} aria-hidden="true" /></a>
+          <a className="text-link" href="#catalogo">Registro e linhagem SKAE <ArrowRight size={15} aria-hidden="true" /></a>
+          <a className="text-link" href="#avaliacoes-modulares">Avaliações modulares <ArrowRight size={15} aria-hidden="true" /></a>
+          <a className="text-link" href={analysisHref({ secao: 'auditoria-catalogos' })}>
+            Verificar resumo offline (WebCrypto) na Análise <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
+      <section className="card panel" aria-labelledby="unified-matrix-table-title">
+        <h2 id="unified-matrix-table-title">
+          Cruzamento por nó ontológico ({filtered.length} {filtered.length === 1 ? 'nó exibido' : 'nós exibidos'})
+        </h2>
+        {filtered.length === 0 ? (
+          <p className="muted">Nenhum nó corresponde aos filtros selecionados.</p>
+        ) : (
+          <>
+            <div className="table-wrap">
+              <table data-testid="unified-crosswalk-table">
+                <thead>
+                  <tr>
+                    <th>Nó / Rótulo</th>
+                    <th>Macrodomínio</th>
+                    <th>Cobertura</th>
+                    <th>Protocolos HMAA</th>
+                    <th>Registros SKAE</th>
+                    <th>Famílias SKAE</th>
+                    <th>Atalhos</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.slice(0, limit).map((row) => (
+                    <tr key={row.node_id}>
+                      <td>
+                        <strong>{row.label}</strong>
+                        <div className="muted"><code>{row.node_id}</code> · {row.kind}</div>
+                      </td>
+                      <td>{row.macrodominio_label}</td>
+                      <td>{COVERAGE_LABELS[row.coverage_category]}</td>
+                      <td>{row.protocol_count}</td>
+                      <td>{row.skae_record_count}</td>
+                      <td>{row.skae_canonical_family_count}</td>
+                      <td>
+                        <a className="text-link" href={atlasHref(row.node_id, 'estrutural')}>Atlas</a>
+                        {row.protocol_count > 0 && (
+                          <>
+                            {' · '}
+                            <a className="text-link" href="#biblioteca">Protocolos</a>
+                          </>
+                        )}
+                        {row.skae_record_count > 0 && (
+                          <>
+                            {' · '}
+                            <a className="text-link" href="#catalogo">SKAE</a>
+                          </>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {filtered.length > limit && (
+              <div className="actions">
+                <button type="button" className="button secondary" onClick={() => setLimit(limit + 25)}>
+                  Mostrar mais nós ({filtered.length - limit} restantes)
+                </button>
+              </div>
+            )}
+          </>
+        )}
+      </section>
+    </section>
+  )
+}

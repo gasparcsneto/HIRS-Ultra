@@ -3515,6 +3515,7 @@ const PROTOCOL_INDICATOR_AUDIT_SCHEMA = 'hirs-ultra.analysis.protocol-indicator-
 const AUXILIARY_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.auxiliary-catalog-audit/v1'
 const OPERATIONAL_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.operational-catalogs-audit/v1'
 const CATALOG_GOVERNANCE_SUMMARY_SCHEMA = 'hirs-ultra.analysis.catalog-governance-summary/v1'
+const UNIFIED_MATRIX_SUMMARY_SCHEMA = 'hirs-ultra.catalog.unified-matrix-summary/v1'
 const CATALOG_AUDIT_SCHEMA_TO_KIND: Record<string, CustodyArtifactKind> = {
   [ONTOLOGY_INTEGRITY_AUDIT_SCHEMA]: 'ontology_integrity_audit',
   [SCIENTIFIC_REFERENCE_AUDIT_SCHEMA]: 'scientific_reference_audit',
@@ -6788,6 +6789,7 @@ export const CATALOG_AUDIT_SCHEMAS = [
   'hirs-ultra.analysis.auxiliary-catalog-audit/v1',
   'hirs-ultra.analysis.operational-catalogs-audit/v1',
   'hirs-ultra.analysis.catalog-governance-summary/v1',
+  'hirs-ultra.catalog.unified-matrix-summary/v1',
 ] as const
 
 export type CatalogAuditSchema = (typeof CATALOG_AUDIT_SCHEMAS)[number]
@@ -6816,6 +6818,20 @@ export interface CatalogGovernanceVerificationDetails {
   cross_checks: CatalogGovernanceCrossCheckRef[]
 }
 
+export interface UnifiedMatrixComponentRef {
+  matrix_id: string
+  schema: string
+  matrix_sha256: string
+  total_items: number
+  total_families: number
+}
+
+export interface UnifiedMatrixVerificationDetails {
+  matrices: UnifiedMatrixComponentRef[]
+  ontology_nodes_in_crosswalk: number
+  nodes_with_protocol_and_skae: number
+}
+
 export interface LocalCatalogAuditVerification {
   schema: 'hirs-ultra.analysis.catalog-audit-verification/v1'
   version: '1.0.0'
@@ -6833,6 +6849,7 @@ export interface LocalCatalogAuditVerification {
   abstention_statement: string
   summary_entries: Array<{ key: string; value: string }>
   governance_details?: CatalogGovernanceVerificationDetails
+  unified_matrix_details?: UnifiedMatrixVerificationDetails
   errors: string[]
   verification_sha256: string
 }
@@ -6849,11 +6866,12 @@ export async function verifyCatalogAuditOffline(
   const detectedSchema = typeof root.schema === 'string' ? root.schema.trim() : ''
   if (!CATALOG_AUDIT_SCHEMAS.includes(detectedSchema as CatalogAuditSchema)) {
     throw new Error(
-      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1 ou catalog-governance-summary/v1.`,
+      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1, catalog-governance-summary/v1 ou unified-matrix-summary/v1.`,
     )
   }
   const isGovSummary = detectedSchema === CATALOG_GOVERNANCE_SUMMARY_SCHEMA
-  const hashField = isGovSummary ? 'summary_sha256' : 'audit_sha256'
+  const isUnifiedMatrix = detectedSchema === UNIFIED_MATRIX_SUMMARY_SCHEMA
+  const hashField = isGovSummary || isUnifiedMatrix ? 'summary_sha256' : 'audit_sha256'
   const declaredSha = typeof root[hashField] === 'string' ? (root[hashField] as string).trim() : ''
   if (!isSha256Hex64(declaredSha)) {
     throw new Error(`Campo '${hashField}' ausente ou inválido na auditoria de catálogo.`)
@@ -6914,6 +6932,7 @@ export async function verifyCatalogAuditOffline(
     typeof summaryObj.structural_errors_count === 'number' ? summaryObj.structural_errors_count : 0
   let governanceStructureOk = true
   let governanceDetails: CatalogGovernanceVerificationDetails | undefined
+  let unifiedMatrixDetails: UnifiedMatrixVerificationDetails | undefined
 
   if (isGovSummary) {
     structuralValid = Boolean(summaryObj.governance_valid)
@@ -6980,6 +6999,40 @@ export async function verifyCatalogAuditOffline(
       audits: auditsOut,
       cross_checks: crossOut,
     }
+  } else if (isUnifiedMatrix) {
+    const matricesOut: UnifiedMatrixComponentRef[] = []
+    if (!Array.isArray(root.matrices) || root.matrices.length === 0) {
+      governanceStructureOk = false
+      errors.push("Lista 'matrices' ausente ou vazia no resumo unificado de matrizes.")
+    } else {
+      root.matrices.forEach((entry, idx) => {
+        if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+          governanceStructureOk = false
+          errors.push(`Entrada matrices[${idx}] inválida no resumo unificado.`)
+          return
+        }
+        const rec = entry as Record<string, unknown>
+        const msha = typeof rec.matrix_sha256 === 'string' ? rec.matrix_sha256.trim() : ''
+        if (!isSha256Hex64(msha)) {
+          governanceStructureOk = false
+          errors.push(`Entrada matrices[${idx}] com 'matrix_sha256' inválido no resumo unificado.`)
+        }
+        matricesOut.push({
+          matrix_id: String(rec.matrix_id ?? ''),
+          schema: String(rec.schema ?? ''),
+          matrix_sha256: msha,
+          total_items: typeof rec.total_items === 'number' ? rec.total_items : 0,
+          total_families: typeof rec.total_families === 'number' ? rec.total_families : 0,
+        })
+      })
+    }
+    unifiedMatrixDetails = {
+      matrices: matricesOut,
+      ontology_nodes_in_crosswalk:
+        typeof summaryObj.ontology_nodes_in_crosswalk === 'number' ? summaryObj.ontology_nodes_in_crosswalk : 0,
+      nodes_with_protocol_and_skae:
+        typeof summaryObj.nodes_with_protocol_and_skae === 'number' ? summaryObj.nodes_with_protocol_and_skae : 0,
+    }
   }
 
   const baseResult = {
@@ -7005,6 +7058,7 @@ export async function verifyCatalogAuditOffline(
     source_label: sourceLabel,
     summary_entries: summaryEntries,
     ...(governanceDetails ? { governance_details: governanceDetails } : {}),
+    ...(unifiedMatrixDetails ? { unified_matrix_details: unifiedMatrixDetails } : {}),
     verification_sha256: verificationSha,
   }
 }
@@ -7036,6 +7090,11 @@ export function buildCatalogAuditVerificationCsv(
       lines.push(['governance_cross_check', c.check_id, `${c.status} | ${c.detail}`].map(csvEsc).join(','))
     }
   }
+  if (result.unified_matrix_details) {
+    for (const m of result.unified_matrix_details.matrices) {
+      lines.push(['unified_matrix', m.matrix_id, `${m.schema} | ${m.matrix_sha256} | items=${m.total_items} | families=${m.total_families}`].map(csvEsc).join(','))
+    }
+  }
   return lines.join('\n') + '\n'
 }
 
@@ -7057,6 +7116,18 @@ export function buildPrintableCatalogAuditVerificationHtml(
       ? result.errors.map((e) => `<li>${esc(e)}</li>`).join('')
       : '<li>Nenhuma divergência detectada.</li>'
   const govBlocks: string[] = []
+  if (result.unified_matrix_details) {
+    const uRows = result.unified_matrix_details.matrices
+      .map(
+        (m) =>
+          `<tr><td><code>${esc(m.matrix_id)}</code></td><td><code>${esc(m.schema)}</code></td><td>${m.total_items}</td><td>${m.total_families}</td><td><code>${esc(m.matrix_sha256)}</code></td></tr>`,
+      )
+      .join('')
+    govBlocks.push(
+      '<h2>Matrizes componentes (unified-matrix-summary/v1)</h2>',
+      `<table><thead><tr><th>Matriz</th><th>Esquema</th><th>Itens</th><th>Famílias</th><th>SHA-256</th></tr></thead><tbody>${uRows}</tbody></table>`,
+    )
+  }
   if (result.governance_details) {
     const g = result.governance_details
     const auditRows = g.audits

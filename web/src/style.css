@@ -2776,3 +2776,60 @@ dd { margin: 0; overflow-wrap: anywhere; }
 .skae-lineage-unlinked {
   margin-top: 12px;
 }
+
+/* Matriz unificada de catálogos (Lote Accelerated 10) */
+.unified-matrix-page {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
+}
+.unified-matrix-page > *,
+.unified-matrix-kpis > *,
+.unified-matrix-filters > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.unified-matrix-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
+}
+.unified-matrix-kpis .kpi-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0.2rem 0;
+}
+.unified-matrix-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+}
+.unified-matrix-filters label {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.unified-matrix-filters select,
+.unified-matrix-filters input {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.unified-matrix-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.unified-matrix-bridges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.9rem;
+}
+.unified-matrix-page .table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}

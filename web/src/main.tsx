@@ -25,6 +25,7 @@ const ModelComparison = lazy(() => import('./dchim').then(({ DchimComparison }) 
 const PersonalResearch = lazy(() => import('./personal').then(({ PersonalResearch }) => ({ default: PersonalResearch })))
 const AdvancedAnalysis = lazy(() => import('./analysis').then(({ AdvancedAnalysis }) => ({ default: AdvancedAnalysis })))
 const EvidenceIntegration = lazy(() => import('./evidence-integration').then(({ EvidenceIntegration }) => ({ default: EvidenceIntegration })))
+const UnifiedMatrixExplorer = lazy(() => import('./unified-matrix-explorer').then(({ UnifiedMatrixExplorer }) => ({ default: UnifiedMatrixExplorer })))
 
 function App({ logout }: { logout: () => Promise<void> }) {
   const [route, setRoute] = useState(() => location.hash)
@@ -132,6 +133,9 @@ function App({ logout }: { logout: () => Promise<void> }) {
               </DeferredView>}
               {page === 'planejamento' && <AdaptivePlanning />}
               {page === 'catalogo' && <Registry foundation={foundation} />}
+              {page === 'matriz-unificada' && <DeferredView pending="Carregando a matriz unificada…" failure="Não foi possível carregar a matriz unificada.">
+                <UnifiedMatrixExplorer foundation={foundation} />
+              </DeferredView>}
               {page === 'atlas' && <Atlas foundation={foundation} route={route} />}
               {page === 'academy' && <Academy foundation={foundation} />}
               {page === 'privacidade' && <Privacy session={session} busy={busy}

@@ -1,0 +1,483 @@
+#!/usr/bin/env python3
+"""Gerador determinístico da matriz cruzada unificada de catálogos do HIRS Ultra.
+
+Compõe exclusivamente as três matrizes determinísticas já existentes no repositório:
+- Matriz de protocolos HMAA por indicadores (scripts/build_protocol_indicator_matrix.py)
+- Matriz de linhagem documental e instrumentos SKAE (scripts/build_skae_lineage_matrix.py)
+- Matriz das famílias de estímulos e variantes HMAA (scripts/build_hmaa_family_matrix.py)
+
+Princípios preservados:
+- Dados estritamente sintéticos e saídas estritamente descritivas (contagens inteiras,
+  referências estruturais existentes e digests SHA-256 canônicos).
+- Zero invenção científica: não cria protocolos, instrumentos, construtos, escores,
+  índices, normas, confiabilidade, rankings, recomendações ou diagnósticos.
+- Zero exposição de PII: exclui estruturalmente personal_entries.narrative e
+  personal_profile.alias.
+- Paridade byte-a-byte de digest SHA-256 (JSON canônico com chaves ordenadas) entre
+  CLI Python e verificação WebCrypto offline em #analise?secao=auditoria-catalogos.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import html
+import io
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from scripts import (
+    build_hmaa_family_matrix,
+    build_protocol_indicator_matrix,
+    build_skae_lineage_matrix,
+)
+
+SCHEMA_ID = "hirs-ultra.catalog.unified-matrix-summary/v1"
+SCHEMA_VERSION = "1.0.0"
+
+PRIVATE_FIELDS_EXCLUDED = [
+    "personal_entries.narrative",
+    "personal_profile.alias",
+]
+FORBIDDEN_KEYS = {
+    "personal_entries.narrative",
+    "personal_profile.alias",
+    "narrative",
+    "alias",
+    "personal_entries",
+    "personal_profile",
+}
+
+ABSTENTION_STATEMENT = (
+    "Índice cruzado unificado estritamente descritivo derivado exclusivamente das matrizes "
+    "determinísticas existentes (protocolos-indicadores HMAA, linhagem documental SKAE e "
+    "famílias de estímulos HMAA). Não constitui escore, índice psicométrico, norma, "
+    "estimativa de precisão ou confiabilidade, tendência, ranking, recomendação de instrumento "
+    "ou inferência clínica. Abstenção explícita de inferência conjunta ou clínica."
+)
+
+
+def canonical_json(payload: Any) -> str:
+    return json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def sha256_canonical(payload: Any) -> str:
+    return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
+
+
+def _has_forbidden_key(obj: Any) -> bool:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k in FORBIDDEN_KEYS or _has_forbidden_key(v):
+                return True
+    elif isinstance(obj, list):
+        return any(_has_forbidden_key(item) for item in obj)
+    return False
+
+
+def _is_sha256_hex64(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(c in "0123456789abcdefABCDEF" for c in value)
+    )
+
+
+def _load_json(path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def build_unified_summary(
+    root: Path = ROOT_DIR,
+    *,
+    coverage: str | None = None,
+    query: str | None = None,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """Constrói o resumo unificado e retorna (summary_payload, component_matrices)."""
+    catalog_dir = root / "catalog"
+    ontology = _load_json(catalog_dir / "ontology.json")
+    protocols_catalog = _load_json(catalog_dir / "hmaa-protocols.json")
+
+    prot_matrix = build_protocol_indicator_matrix.build_matrix(protocols_catalog, ontology)
+    skae_matrix = build_skae_lineage_matrix.build_matrix(root)
+    family_catalogs, source_digests, hmaa_protocols_raw, hmaa_ontology_raw = (
+        build_hmaa_family_matrix.load_inputs(catalog_dir)
+    )
+    hmaa_matrix = build_hmaa_family_matrix.build_matrix(
+        family_catalogs,
+        hmaa_protocols_raw,
+        hmaa_ontology_raw,
+        source_digests=source_digests,
+    )
+
+    # Índice da ontologia (revisão mais recente de cada nó)
+    ont_idx = build_protocol_indicator_matrix.build_ontology_index(ontology)
+    latest_nodes: dict[str, dict[str, Any]] = ont_idx["latest"]
+    macro_by_node: dict[str, list[str]] = ont_idx["macro_by_node"]
+
+    # Contagens por nó ontológico a partir das matrizes existentes
+    protocols_by_node: dict[str, set[str]] = {}
+    for row in prot_matrix.get("protocols", []):
+        pid = str(row.get("protocol_id") or "")
+        for key in ("scope_id", "atlas_node_id"):
+            nid = str(row.get(key) or "")
+            if nid:
+                protocols_by_node.setdefault(nid, set()).add(pid)
+        for ind_id in row.get("existing_indicator_ids", []) or []:
+            if ind_id:
+                protocols_by_node.setdefault(str(ind_id), set()).add(pid)
+
+    skae_records_by_node: dict[str, set[str]] = {}
+    skae_families_by_node: dict[str, set[str]] = {}
+    for rec in skae_matrix.get("registros", []):
+        rid = str(rec.get("id") or "")
+        cid = str(rec.get("canonical_id") or "")
+        for cid_node in rec.get("construct_ids", []) or []:
+            nid = str(cid_node)
+            if nid:
+                skae_records_by_node.setdefault(nid, set()).add(rid)
+                if cid:
+                    skae_families_by_node.setdefault(nid, set()).add(cid)
+
+    hmaa_families_by_node: dict[str, set[str]] = {}
+    for fam in hmaa_matrix.get("families", []):
+        fid = str(fam.get("family_id") or "")
+        decl = fam.get("declared_indicator")
+        if isinstance(decl, dict) and decl.get("id"):
+            hmaa_families_by_node.setdefault(str(decl["id"]), set()).add(fid)
+        for unit in fam.get("units", []) or []:
+            u_decl = unit.get("declared_indicator")
+            if isinstance(u_decl, dict) and u_decl.get("id"):
+                hmaa_families_by_node.setdefault(str(u_decl["id"]), set()).add(fid)
+
+    all_node_ids = sorted(
+        set(protocols_by_node.keys())
+        | set(skae_records_by_node.keys())
+        | set(hmaa_families_by_node.keys())
+    )
+
+    q = (query or "").strip().lower()
+    crosswalk: list[dict[str, Any]] = []
+    for nid in all_node_ids:
+        p_ids = sorted(protocols_by_node.get(nid, set()))
+        s_ids = sorted(skae_records_by_node.get(nid, set()))
+        sf_ids = sorted(skae_families_by_node.get(nid, set()))
+        hf_ids = sorted(hmaa_families_by_node.get(nid, set()))
+
+        has_p = len(p_ids) > 0
+        has_s = len(s_ids) > 0
+        if has_p and has_s:
+            cov_cat = "protocolo_e_skae"
+        elif has_p:
+            cov_cat = "apenas_protocolo"
+        elif has_s:
+            cov_cat = "apenas_skae"
+        else:
+            cov_cat = "apenas_familia_hmaa"
+
+        if coverage and cov_cat != coverage:
+            continue
+
+        meta = latest_nodes.get(nid, {})
+        label = str(meta.get("label") or nid)
+        kind = str(meta.get("kind") or "desconhecido")
+        macros = macro_by_node.get(nid, [])
+        primary_macro = macros[0] if macros else "sem_macrodominio"
+        primary_macro_label = str(latest_nodes.get(primary_macro, {}).get("label") or primary_macro)
+
+        if q:
+            hay = " ".join([nid, label, kind, primary_macro, primary_macro_label, cov_cat]).lower()
+            if q not in hay:
+                continue
+
+        crosswalk.append({
+            "node_id": nid,
+            "label": label,
+            "kind": kind,
+            "macrodominio_id": primary_macro,
+            "macrodominio_label": primary_macro_label,
+            "coverage_category": cov_cat,
+            "protocol_count": len(p_ids),
+            "skae_record_count": len(s_ids),
+            "skae_canonical_family_count": len(sf_ids),
+            "hmaa_stimulus_family_count": len(hf_ids),
+            "hmaa_stimulus_families": hf_ids,
+        })
+
+    nodes_both = sum(1 for r in crosswalk if r["coverage_category"] == "protocolo_e_skae")
+    nodes_prot_only = sum(1 for r in crosswalk if r["coverage_category"] == "apenas_protocolo")
+    nodes_skae_only = sum(1 for r in crosswalk if r["coverage_category"] == "apenas_skae")
+    nodes_hmaa_stim = sum(1 for r in crosswalk if r["hmaa_stimulus_family_count"] > 0)
+
+    matrices_meta = [
+        {
+            "matrix_id": "protocol_indicator",
+            "schema": str(prot_matrix["schema"]),
+            "matrix_sha256": str(prot_matrix["matrix_sha256"]),
+            "total_items": int(prot_matrix["summary"]["total_protocols"]),
+            "total_families": int(prot_matrix["summary"]["total_families"]),
+        },
+        {
+            "matrix_id": "skae_lineage",
+            "schema": str(skae_matrix["schema"]),
+            "matrix_sha256": str(skae_matrix["matrix_sha256"]),
+            "total_items": int(skae_matrix["resumo"]["total_registros_catalogo"]),
+            "total_families": int(skae_matrix["resumo"]["familias_canonicas_catalogo"]),
+        },
+        {
+            "matrix_id": "hmaa_families",
+            "schema": str(hmaa_matrix["schema"]),
+            "matrix_sha256": str(hmaa_matrix["matrix_sha256"]),
+            "total_items": int(hmaa_matrix["summary"]["unit_count_total"]),
+            "total_families": int(hmaa_matrix["summary"]["family_count"]),
+        },
+    ]
+
+    structural_errors: list[str] = []
+    for m in matrices_meta:
+        if not _is_sha256_hex64(m["matrix_sha256"]):
+            structural_errors.append(f"Digest inválido para matriz componente '{m['matrix_id']}'.")
+
+    base_payload: dict[str, Any] = {
+        "schema": SCHEMA_ID,
+        "version": SCHEMA_VERSION,
+        "synthetic_data_only": True,
+        "catalog_versions": {
+            "ontology_release": str(ontology.get("release") or ""),
+            "ontology_schema_version": str(ontology.get("schema_version") or ""),
+            "hmaa_protocols_version": str(protocols_catalog.get("version") or ""),
+        },
+        "filters": {
+            "coverage": coverage,
+            "query": query,
+        },
+        "matrices": matrices_meta,
+        "summary": {
+            "matrices_total": len(matrices_meta),
+            "protocol_count": int(prot_matrix["summary"]["total_protocols"]),
+            "protocol_family_count": int(prot_matrix["summary"]["total_families"]),
+            "skae_records_total": int(skae_matrix["resumo"]["total_registros_catalogo"]),
+            "skae_canonical_families_total": int(skae_matrix["resumo"]["familias_canonicas_catalogo"]),
+            "hmaa_stimulus_families_total": int(hmaa_matrix["summary"]["family_count"]),
+            "hmaa_stimulus_units_total": int(hmaa_matrix["summary"]["unit_count_total"]),
+            "hmaa_linked_protocols_total": int(hmaa_matrix["summary"]["linked_protocols_total"]),
+            "ontology_nodes_in_crosswalk": len(crosswalk),
+            "nodes_with_protocol_and_skae": nodes_both,
+            "nodes_protocol_only": nodes_prot_only,
+            "nodes_skae_only": nodes_skae_only,
+            "nodes_with_hmaa_stimulus_link": nodes_hmaa_stim,
+            "structural_integrity_valid": len(structural_errors) == 0,
+            "structural_errors_count": len(structural_errors),
+        },
+        "construct_crosswalk": crosswalk,
+        "errors": structural_errors,
+        "private_fields_excluded": list(PRIVATE_FIELDS_EXCLUDED),
+        "abstention_statement": ABSTENTION_STATEMENT,
+    }
+    summary_sha256 = sha256_canonical(base_payload)
+    full_payload = {**base_payload, "summary_sha256": summary_sha256}
+    return full_payload, {
+        "protocol_indicator": prot_matrix,
+        "skae_lineage": skae_matrix,
+        "hmaa_families": hmaa_matrix,
+    }
+
+
+def verify_unified_summary_payload(payload: Any) -> dict[str, Any]:
+    """Verifica offline um resumo unified-matrix-summary/v1 (paridade com WebCrypto)."""
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return {"valid": False, "errors": ["Payload raiz deve ser um objeto JSON."]}
+    if payload.get("schema") != SCHEMA_ID:
+        errors.append(f"Esquema inesperado: {payload.get('schema')!r}.")
+    declared = payload.get("summary_sha256")
+    if not _is_sha256_hex64(declared):
+        errors.append("Campo 'summary_sha256' ausente ou inválido.")
+        recomputed = ""
+        hash_match = False
+    else:
+        without_hash = {k: v for k, v in payload.items() if k != "summary_sha256"}
+        recomputed = sha256_canonical(without_hash)
+        hash_match = recomputed == declared
+        if not hash_match:
+            errors.append(f"Digest summary_sha256 divergente: declarado={declared}, recalculado={recomputed}.")
+
+    if _has_forbidden_key(payload):
+        errors.append("Chaves privadas proibidas (narrative/alias) detectadas no payload.")
+
+    priv = payload.get("private_fields_excluded")
+    if not (
+        isinstance(priv, list)
+        and "personal_entries.narrative" in priv
+        and "personal_profile.alias" in priv
+    ):
+        errors.append("Lista 'private_fields_excluded' incompleta.")
+
+    abst = payload.get("abstention_statement")
+    if not isinstance(abst, str) or not abst.strip():
+        errors.append("Declaração de abstenção científica ausente.")
+
+    matrices = payload.get("matrices")
+    if not isinstance(matrices, list) or len(matrices) == 0:
+        errors.append("Lista 'matrices' ausente ou vazia.")
+    else:
+        for idx, m in enumerate(matrices):
+            if not isinstance(m, dict) or not _is_sha256_hex64(m.get("matrix_sha256")):
+                errors.append(f"Matriz componente matrices[{idx}] sem 'matrix_sha256' válido.")
+
+    return {
+        "valid": len(errors) == 0,
+        "hash_match": hash_match,
+        "declared_summary_sha256": declared if isinstance(declared, str) else "",
+        "recomputed_summary_sha256": recomputed,
+        "errors": errors,
+    }
+
+
+def render_csv(payload: dict[str, Any]) -> str:
+    buf = io.StringIO()
+    buf.write("\ufeff")
+    writer = csv.writer(buf, lineterminator="\r\n")
+    writer.writerow([
+        "node_id",
+        "label",
+        "kind",
+        "macrodominio_id",
+        "macrodominio_label",
+        "coverage_category",
+        "protocol_count",
+        "skae_record_count",
+        "skae_canonical_family_count",
+        "hmaa_stimulus_family_count",
+        "hmaa_stimulus_families",
+    ])
+    for row in payload.get("construct_crosswalk", []):
+        writer.writerow([
+            row["node_id"],
+            row["label"],
+            row["kind"],
+            row["macrodominio_id"],
+            row["macrodominio_label"],
+            row["coverage_category"],
+            row["protocol_count"],
+            row["skae_record_count"],
+            row["skae_canonical_family_count"],
+            row["hmaa_stimulus_family_count"],
+            ";".join(row.get("hmaa_stimulus_families", [])),
+        ])
+    return buf.getvalue()
+
+
+def render_html(payload: dict[str, Any]) -> str:
+    esc = html.escape
+    s = payload["summary"]
+    matrix_rows = "".join(
+        f"<tr><td><code>{esc(m['matrix_id'])}</code></td>"
+        f"<td><code>{esc(m['schema'])}</code></td>"
+        f"<td>{m['total_items']}</td>"
+        f"<td>{m['total_families']}</td>"
+        f"<td><code>{esc(m['matrix_sha256'][:16])}…</code></td></tr>"
+        for m in payload.get("matrices", [])
+    )
+    crosswalk_rows = "".join(
+        f"<tr><td><code>{esc(r['node_id'])}</code></td>"
+        f"<td>{esc(r['label'])}</td>"
+        f"<td>{esc(r['kind'])}</td>"
+        f"<td>{esc(r['macrodominio_label'])}</td>"
+        f"<td><code>{esc(r['coverage_category'])}</code></td>"
+        f"<td>{r['protocol_count']}</td>"
+        f"<td>{r['skae_record_count']}</td>"
+        f"<td>{r['hmaa_stimulus_family_count']}</td></tr>"
+        for r in payload.get("construct_crosswalk", [])
+    )
+    return (
+        "<!DOCTYPE html>\n"
+        '<html lang="pt-BR">\n<head>\n'
+        '<meta charset="utf-8">\n'
+        "<title>Matriz Cruzada Unificada de Catálogos — HIRS Ultra</title>\n"
+        "</head>\n<body>\n"
+        "<h1>Matriz Cruzada Unificada de Catálogos — HIRS Ultra</h1>\n"
+        f"<p><strong>Esquema:</strong> <code>{esc(payload['schema'])}</code> (v{esc(payload['version'])})</p>\n"
+        f"<p><strong>Digest SHA-256 canônico:</strong> <code>{esc(payload['summary_sha256'])}</code></p>\n"
+        f"<p><strong>Abstenção científica:</strong> {esc(payload['abstention_statement'])}</p>\n"
+        "<h2>Resumo descritivo</h2>\n<ul>\n"
+        f"<li>Protocolos HMAA: {s['protocol_count']} ({s['protocol_family_count']} famílias)</li>\n"
+        f"<li>Registros SKAE: {s['skae_records_total']} ({s['skae_canonical_families_total']} famílias canônicas)</li>\n"
+        f"<li>Famílias de estímulos HMAA: {s['hmaa_stimulus_families_total']} ({s['hmaa_stimulus_units_total']} unidades)</li>\n"
+        f"<li>Nós ontológicos no cruzamento: {s['ontology_nodes_in_crosswalk']} "
+        f"(protocolo+SKAE: {s['nodes_with_protocol_and_skae']}, "
+        f"apenas protocolo: {s['nodes_protocol_only']}, "
+        f"apenas SKAE: {s['nodes_skae_only']})</li>\n"
+        "</ul>\n"
+        "<h2>Matrizes componentes</h2>\n"
+        "<table><thead><tr><th>Matriz</th><th>Esquema</th><th>Itens</th><th>Famílias</th><th>SHA-256</th></tr></thead>"
+        f"<tbody>{matrix_rows}</tbody></table>\n"
+        "<h2>Cruzamento descritivo por nó ontológico</h2>\n"
+        "<table><thead><tr><th>Nó</th><th>Rótulo</th><th>Tipo</th><th>Macrodomínio</th>"
+        "<th>Cobertura</th><th>Protocolos</th><th>SKAE</th><th>Famílias HMAA</th></tr></thead>"
+        f"<tbody>{crosswalk_rows}</tbody></table>\n"
+        "</body>\n</html>\n"
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Gera ou verifica a matriz cruzada unificada de catálogos do HIRS Ultra."
+    )
+    parser.add_argument("--root", type=Path, default=ROOT_DIR, help="Raiz do repositório.")
+    parser.add_argument(
+        "--coverage",
+        choices=("protocolo_e_skae", "apenas_protocolo", "apenas_skae", "apenas_familia_hmaa"),
+        default=None,
+        help="Filtra o cruzamento por categoria de cobertura observada.",
+    )
+    parser.add_argument("--query", default=None, help="Filtro textual descritivo por nó/rótulo/macrodomínio.")
+    parser.add_argument("--json-out", type=Path, default=None, help="Grava o resumo JSON canônico.")
+    parser.add_argument("--csv-out", type=Path, default=None, help="Grava o cruzamento em CSV UTF-8 com BOM.")
+    parser.add_argument("--html-out", type=Path, default=None, help="Grava relatório HTML imprimível compatível com CSP.")
+    parser.add_argument("--bundle-dir", type=Path, default=None, help="Grava as 3 matrizes componentes e o resumo unificado.")
+    parser.add_argument("--verify", type=Path, default=None, help="Verifica offline um arquivo unified-matrix-summary/v1.")
+    args = parser.parse_args(argv)
+
+    if args.verify:
+        data = _load_json(args.verify)
+        result = verify_unified_summary_payload(data)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["valid"] else 1
+
+    summary, components = build_unified_summary(args.root, coverage=args.coverage, query=args.query)
+
+    if args.bundle_dir:
+        args.bundle_dir.mkdir(parents=True, exist_ok=True)
+        for name, mat in components.items():
+            (args.bundle_dir / f"{name}-matrix.json").write_text(
+                json.dumps(mat, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+        (args.bundle_dir / "unified-matrix-summary.json").write_text(
+            json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+
+    if args.json_out:
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.csv_out:
+        args.csv_out.parent.mkdir(parents=True, exist_ok=True)
+        args.csv_out.write_text(render_csv(summary), encoding="utf-8")
+    if args.html_out:
+        args.html_out.parent.mkdir(parents=True, exist_ok=True)
+        args.html_out.write_text(render_html(summary), encoding="utf-8")
+
+    if not any([args.json_out, args.csv_out, args.html_out, args.bundle_dir]):
+        print(json.dumps(summary["summary"], ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
