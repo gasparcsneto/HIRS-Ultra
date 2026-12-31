@@ -11,6 +11,7 @@ import {
 } from 'lucide-react'
 import { api, latestOntologyNodes, send, type Foundation, type Session, type Questionnaire, type Report } from './api'
 import { CurationReview } from './curation'
+import { SkaeLineageExplorer } from './skae-lineage-explorer'
 import { DeferredView } from './deferred'
 import { DigitalSources } from './digital'
 import { AdaptivePlanning } from './asie'
@@ -296,6 +297,7 @@ function Registry({ foundation }: { foundation: Foundation }) {
       </section>
       <CurationReview nodes={foundation.ontology.nodes} />
       <Adaptation protocol={foundation.tpae} />
+      <SkaeLineageExplorer foundation={foundation} />
       <details className="card panel">
         <summary>SKAE · {foundation.skae_ota.candidates.length} instrumentos candidatos do Open Test Archive</summary>
         <p>Metadados do Open Test Archive, do IPIP e de estudos brasileiros. A aplicação depende de revisão da edição e da finalidade.</p>

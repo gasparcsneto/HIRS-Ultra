@@ -212,6 +212,7 @@ export function ParticipantDashboard({ foundation }: { foundation: Foundation })
       <div className="dashboard-empty-actions">
         <a className="button secondary" href="#biblioteca">Explorar biblioteca de protocolos</a>
         <a className="text-link" href="#analise">Abrir Análise descritiva (HIAV)</a>
+        <a className="text-link" href="#catalogo">Explorar registro e linhagem SKAE</a>
       </div>
     </section>
     <section className="history card panel">
