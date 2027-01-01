@@ -146,3 +146,47 @@ Durante a implementação, antes do bloco integral, os testes do seletor falhara
 - Arquivos protegidos intactos: `AGENTS.md`, `docs/haes.md`, `docs/haes-retomada.md` e `Cargo.lock`.
 - A fila, a espera até o primeiro job e a execução das duas execuções da CI do SHA final deste lote ficam no PR, para não criar commit após a verificação.
 - Tokens e CPU por agente: não medidos.
+
+## 5. Corrida no filtro da lista de seções e correção com useLayoutEffect
+
+### 5.1 Causa
+
+No primeiro commit verificado do lote, `59e91deabdf37647512584b85318c7c844911010`, a execução de `push` #806 passou e a de `pull_request` #807 falhou no shard chromium-desktop 1/4. O teste `web/e2e/analysis-navigation-skae-address.spec.ts:131` esperava que a lista de seções abrisse ao filtrar, mas o atributo `open` não apareceu. A corrida foi reproduzida em Chromium e WebKit.
+
+A propriedade `open` do elemento `<details>` era `sectionListOpen || sectionGroupFilter !== 'todas' || sectionSearch.trim() !== ''`. O navegador altera imediatamente o atributo `open` quando o usuário clica em `<summary>`, mas o evento `toggle` de `<details>` é assíncrono: o HTML enfileira uma tarefa para dispará-lo. Assim, com a lista aberta e sem filtro, o usuário podia fechá-la e aplicar um filtro antes de o evento atualizar `sectionListOpen`. Nessa sequência:
+
+1. A lista estava aberta no DOM e `sectionListOpen` era verdadeiro.
+2. O usuário fechou a lista. O DOM passou a fechado, mas `sectionListOpen` continuou verdadeiro até o evento `toggle`.
+3. O filtro foi aplicado. O React calculou novamente `open=true`, igual ao valor anterior, e por isso não reescreveu o atributo no DOM.
+4. O evento de fechamento chegou com o filtro já ativo. Como `onToggle` só atualiza `sectionListOpen` quando não há filtro, o DOM permaneceu fechado, embora os resultados filtrados devessem estar visíveis.
+
+### 5.2 Correção
+
+Em `web/src/analysis.tsx`, um `ref` aponta para o elemento `<details>`. Um `useLayoutEffect` dependente de `sectionGroupFilter` e `sectionSearch` define diretamente `sectionListRef.current.open = true` sempre que há filtro ativo. A sincronização parte do DOM real, e não da comparação entre valores sucessivos da propriedade no React, corrigindo a divergência mesmo quando o React acreditava que a lista já estava aberta.
+
+`useLayoutEffect` é a escolha determinística porque o React o executa de forma síncrona ao concluir o commit no DOM, depois que o `ref` foi associado e antes de o navegador pintar a tela. A lista filtrada, portanto, já está aberta quando o navegador apresenta essa atualização. `useEffect` é um efeito passivo, executado depois da pintura, e poderia deixar um intervalo com a lista fechada. A correção não depende de qual dos dois ocorre primeiro, o evento `toggle` de fechamento ou a aplicação do filtro: em qualquer mudança que deixe um filtro ativo, o efeito abre diretamente o elemento. Quando o evento `toggle` atrasado chega com o filtro ativo, `onToggle` não altera `sectionListOpen` e lê o estado atual do elemento.
+
+O efeito só é reexecutado quando mudam a pesquisa ou o grupo, além da montagem. Outras renderizações não forçam a reabertura, e limpar os filtros não altera por si só o estado aberto ou fechado. Se o usuário fechar manualmente a lista enquanto um filtro está ativo, ela permanece fechada até uma nova mudança de filtro. Não foram adicionados temporizadores, esperas fixas, aumento de prazos ou novas tentativas automáticas.
+
+O novo teste `web/e2e/analysis-section-filter-disclosure.spec.ts` reproduz a sequência de forma controlada: abre a lista e aguarda o próprio evento `toggle`; depois fecha a lista e aplica a pesquisa na mesma tarefa síncrona, antes de o evento de fechamento poder ser disparado. Em seguida verifica que a lista está aberta e que o resultado filtrado está visível. Ele roda em Chromium e WebKit. Os testes direcionados passaram 6/6 antes do segundo bloco integral.
+
+### 5.3 Segundo bloco integral
+
+Executado de 07:46:38 a 08:04:17 (UTC-3), em 2027-01-01, com duração total de 1059 s. Registro em `/workspace/batch22/full-block.log` e relatório JSON do Playwright em `/workspace/batch22/after.json`, fora do repositório. As medições da seção 3 referem-se ao primeiro bloco.
+
+| Etapa | Tempo (s) | Resultado |
+| --- | ---: | --- |
+| `git diff --check` | 0,01 | Exit 0 |
+| `npx tsc --noEmit` | 9,42 | Exit 0 |
+| `npx vite build` | 2,99 | Exit 0 |
+| `cargo fmt --all -- --check` | 0,61 | Exit 0 |
+| `cargo clippy --locked --all-targets -- -D warnings` | 0,23 | Exit 0 |
+| `cargo build --locked` | 0,12 | Exit 0 |
+| `cargo test --locked` | 105,34 | Exit 0; 157/157 |
+| `Python unittest` | 152,18 | Exit 0; 414/414 |
+| `gitleaks dir` | 7,61 | Exit 0; sem vazamentos |
+| `gitleaks git` | 5,58 | Exit 0; sem vazamentos |
+| `actionlint` | 0,00 | Exit 0 |
+| `Playwright integral (--retries=0)` | 774,83 | Exit 0; **278/278**, 139 em chromium-desktop e 139 em webkit-iphone; sem testes ignorados, instáveis ou repetidos |
+
+O Playwright passou de 276 para 278 testes pelo novo teste executado nos dois navegadores. Rust permanece em 157 e Python em 414. Nenhum teste foi removido e nenhuma asserção foi enfraquecida. Esta seção foi acrescentada depois do segundo bloco integral; não altera código nem testes.
