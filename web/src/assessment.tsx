@@ -729,6 +729,13 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
           Voltar ao cruzamento da matriz unificada
         </a>
         <a className="text-link" href={atlasHref(construct, 'estrutural')}>Abrir nó no Atlas</a>
+        <a
+          className="text-link"
+          data-testid="protocol-library-construct-skae-link"
+          href={'#catalogo?constructo=' + encodeURIComponent(construct)}
+        >
+          Fichas SKAE que declaram este nó
+        </a>
       </div>
     </div>}
 

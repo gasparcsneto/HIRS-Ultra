@@ -7,6 +7,10 @@ on:
 concurrency:
   group: hirs-ci-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/feat/') }}
+  # A criação de uma branch feat/* apontando para um commit já existente (sem commits novos)
+  # não precisa de nova verificação: o SHA já foi verificado no push da branch de origem.
+  # Essa execução ocupava o grupo de concorrência e, no Lote 19, um job dela levou 300 s
+  # para concluir o cancelamento, deixando a execução do SHA final pendente por 304 s.
 
 permissions:
   contents: read
@@ -15,6 +19,7 @@ jobs:
   rust-web:
     name: Rust, SQLCipher e pacote web
     runs-on: ubuntu-24.04
+    if: ${{ !(github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/heads/feat/') && toJSON(github.event.commits) == '[]') }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -63,6 +68,7 @@ jobs:
   python:
     name: Contratos dos catálogos e automação
     runs-on: ubuntu-24.04
+    if: ${{ !(github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/heads/feat/') && toJSON(github.event.commits) == '[]') }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -196,7 +202,7 @@ jobs:
   synthetic:
     name: Testes sintéticos
     needs: [rust-web, python, e2e]
-    if: ${{ always() }}
+    if: ${{ always() && !(github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/heads/feat/') && toJSON(github.event.commits) == '[]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
@@ -221,6 +227,7 @@ jobs:
   secrets:
     name: Varredura de segredos
     runs-on: ubuntu-24.04
+    if: ${{ !(github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/heads/feat/') && toJSON(github.event.commits) == '[]') }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -239,7 +246,7 @@ jobs:
   result:
     name: Resultado da verificação
     needs: [synthetic, secrets]
-    if: ${{ always() }}
+    if: ${{ always() && !(github.event_name == 'push' && github.event.created && startsWith(github.ref, 'refs/heads/feat/') && toJSON(github.event.commits) == '[]') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
