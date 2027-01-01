@@ -328,7 +328,7 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
           <p className="muted">Nenhum nó corresponde aos filtros selecionados.</p>
         ) : (
           <>
-            <div className="table-wrap">
+            <div className="table-wrap" role="region" aria-labelledby="unified-matrix-table-title" tabIndex={0}>
               <table data-testid="unified-crosswalk-table" aria-labelledby="unified-matrix-table-title">
                 <thead>
                   <tr>
