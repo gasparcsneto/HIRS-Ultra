@@ -125,7 +125,7 @@ function App({ logout }: { logout: () => Promise<void> }) {
               </DeferredView>}
               {page === 'biblioteca' && <>
                 <Heading title="Biblioteca de atividades">Consulte os protocolos originais por nível mínimo antes de planejar uma atividade.</Heading>
-                <ProtocolLibrary activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
+                <ProtocolLibrary syncAddress activities={foundation.hmaa_library.protocols} levels={foundation.hmaa_library.levels} scopes={foundation.ontology.nodes} />
               </>}
               {page === 'dados-digitais' && <DigitalSources protocol={foundation.digital_consent} />}
               {page === 'modelos' && <DeferredView pending="Carregando a comparação de modelos…" failure="Não foi possível carregar a comparação de modelos.">

@@ -81,6 +81,7 @@ export type ProtocolSliceFilters = {
   mode: string
   scope: string
   query: string
+  construct?: string
 }
 
 export async function buildProtocolSlicePayload(
