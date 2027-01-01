@@ -27,7 +27,7 @@ class SelecaoTest(unittest.TestCase):
         plan = ta.select(["web/src/analysis.tsx", "web/src/style.css"])
         self.assertEqual(plan["modo"], "parcial")
         self.assertEqual(plan["suites"], ["python", "playwright"])
-        self.assertEqual(plan["python"], ["tests.test_integridade_links_internos"])
+        self.assertEqual(plan["python"], ["tests.test_integridade_links_internos", "tests.test_nomes_tabelas_interface"])
         self.assertIn("npm --prefix web run build", plan["comandos"])
         self.assertIn("cargo build --locked", plan["comandos"])
         estilo = ta.select(["web/src/style.css"])
@@ -59,7 +59,7 @@ class SelecaoTest(unittest.TestCase):
     def test_uniao_de_areas_diferentes(self):
         plan = ta.select(["web/src/main.tsx", "scripts/skae.py"])
         self.assertEqual(plan["suites"], ["python", "playwright"])
-        self.assertEqual(plan["python"], ["tests.test_integridade_links_internos", "tests.test_skae"])
+        self.assertEqual(plan["python"], ["tests.test_integridade_links_internos", "tests.test_nomes_tabelas_interface", "tests.test_skae"])
 
     def test_deterministico_independe_da_ordem_e_de_repeticoes(self):
         a = ta.select(["scripts/tpae.py", "web/src/main.tsx", "scripts/tpae.py"])
