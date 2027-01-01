@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { currentPage } from './navigation'
 import { ArrowDownToLine, ArrowRight, Search } from 'lucide-react'
 import type { Foundation } from './api'
 import { analysisHref, atlasHref } from './atlas-links'
@@ -17,6 +18,36 @@ import {
 
 type CoverageFilter = 'todos' | UnifiedCoverageCategory
 
+const COVERAGE_FILTERS: readonly CoverageFilter[] = ['todos', 'protocolo_e_skae', 'apenas_protocolo', 'apenas_skae']
+
+interface ExplorerFilters {
+  coverage: CoverageFilter
+  macro: string
+  query: string
+}
+
+// Lote Accelerated 17: filtros descritivos do explorador registrados no endereço (#matriz-unificada?cobertura=…&macro=…&busca=…).
+function readExplorerFilters(hash: string, macroIds: ReadonlySet<string>): ExplorerFilters {
+  const index = hash.indexOf('?')
+  const params = new URLSearchParams(index >= 0 ? hash.slice(index + 1) : '')
+  const coverageRaw = params.get('cobertura') ?? 'todos'
+  const macroRaw = params.get('macro') ?? 'todos'
+  return {
+    coverage: (COVERAGE_FILTERS as readonly string[]).includes(coverageRaw) ? (coverageRaw as CoverageFilter) : 'todos',
+    macro: macroRaw === 'todos' || macroIds.has(macroRaw) ? macroRaw : 'todos',
+    query: params.get('busca') ?? '',
+  }
+}
+
+function explorerHref(filters: ExplorerFilters): string {
+  const params = new URLSearchParams()
+  if (filters.coverage !== 'todos') params.set('cobertura', filters.coverage)
+  if (filters.macro !== 'todos') params.set('macro', filters.macro)
+  if (filters.query.trim()) params.set('busca', filters.query.trim())
+  const encoded = params.toString()
+  return encoded ? '#matriz-unificada?' + encoded : '#matriz-unificada'
+}
+
 function downloadText(filename: string, content: string, mime: string) {
   const blob = new Blob([content], { type: mime })
   const url = URL.createObjectURL(blob)
@@ -29,11 +60,37 @@ function downloadText(filename: string, content: string, mime: string) {
 
 export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }) {
   const crosswalk = useMemo(() => buildUnifiedCatalogCrosswalk(foundation), [foundation])
-  const [coverage, setCoverage] = useState<CoverageFilter>('todos')
-  const [macro, setMacro] = useState<string>('todos')
-  const [query, setQuery] = useState('')
+  const macroIds = useMemo(() => new Set(crosswalk.macrodominios.map((m) => m.id)), [crosswalk])
+  const [initialFilters] = useState(() => readExplorerFilters(window.location.hash, macroIds))
+  const [coverage, setCoverage] = useState<CoverageFilter>(initialFilters.coverage)
+  const [macro, setMacro] = useState<string>(initialFilters.macro)
+  const [query, setQuery] = useState(initialFilters.query)
   const [limit, setLimit] = useState(25)
   const [exportStatus, setExportStatus] = useState('')
+
+  // Registra os filtros no endereço sem criar entradas no histórico e sem disparar hashchange.
+  useEffect(() => {
+    if (currentPage(window.location.hash) !== 'matriz-unificada') return
+    const next = explorerHref({ coverage, macro, query })
+    if (window.location.hash !== next) window.history.replaceState(null, '', next)
+  }, [coverage, macro, query])
+
+  // Aplica filtros vindos de uma navegação pelo endereço (por exemplo, voltar/avançar ou um link com parâmetros).
+  useEffect(() => {
+    function applyFromHash() {
+      if (currentPage(window.location.hash) !== 'matriz-unificada') return
+      const next = readExplorerFilters(window.location.hash, macroIds)
+      setCoverage(next.coverage)
+      setMacro(next.macro)
+      setQuery(next.query)
+      setLimit(25)
+      // Parâmetros desconhecidos são descartados do endereço, mesmo quando os filtros resultantes não mudam.
+      const canonical = explorerHref(next)
+      if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
+    }
+    window.addEventListener('hashchange', applyFromHash)
+    return () => window.removeEventListener('hashchange', applyFromHash)
+  }, [macroIds])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -192,6 +249,12 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
           </button>
         </div>
         {exportStatus && <p className="muted" role="status" data-testid="unified-export-status">{exportStatus}</p>}
+
+        <p className="muted small" data-testid="unified-filter-address">
+          Filtros descritivos registrados no endereço desta página:{' '}
+          <code data-testid="unified-filter-address-value">{explorerHref({ coverage, macro, query })}</code>.
+          Recorte atual: {filterSummary}. O endereço pode ser copiado ou recarregado para reabrir o mesmo recorte.
+        </p>
 
         <div className="panel-links unified-matrix-bridges">
           <a className="text-link" href="#biblioteca">Biblioteca de protocolos HMAA <ArrowRight size={15} aria-hidden="true" /></a>
