@@ -167,18 +167,36 @@ jobs:
           download_deps() {
             (cd web && sudo env "PATH=$PATH" timeout --kill-after=10s "$1" node "$GITHUB_WORKSPACE/web/node_modules/@playwright/test/cli.js" install-deps "$HIRS_BROWSER")
           }
-          if ! download_deps 6m; then
-            echo "::warning::Download dos pacotes do sistema falhou ou excedeu 6 minutos; tentando o espelho oficial archive.ubuntu.com."
+          if ! download_deps 90s; then
+            echo "::warning::Download dos pacotes do sistema falhou ou excedeu 90 segundos; tentando o espelho oficial archive.ubuntu.com."
             for file in /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
               if [ -f "$file" ]; then
-                sudo sed -i -E 's#http://(azure\.archive|us-east-2\.ec2\.archive)\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$file"
+                sudo sed -i -E 's#https?://(azure\.archive|[a-z0-9-]+\.ec2\.archive)\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' "$file"
               fi
             done
             sleep 2
             download_deps 8m
           fi
           sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright-download
-          (cd web && npx playwright install-deps "$HIRS_BROWSER")
+          # A instalação usa os índices e os pacotes já obtidos, sem repetir o acesso à rede.
+          apt_wrapper="$RUNNER_TEMP/hirs-apt-offline"
+          mkdir -p "$apt_wrapper"
+          cat > "$apt_wrapper/apt-get" <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          if [ "$#" -eq 1 ] && [ "$1" = "update" ]; then
+            echo "Reutilizando os índices do APT obtidos no download anterior."
+            exit 0
+          fi
+          if [ "$#" -gt 0 ] && [ "$1" = "install" ]; then
+            exec /usr/bin/apt-get --no-download "$@"
+          fi
+          echo "Comando APT inesperado durante a instalação local." >&2
+          exit 1
+          EOF
+          chmod +x "$apt_wrapper/apt-get"
+          (cd web && sudo env "PATH=$apt_wrapper:$PATH" node "$GITHUB_WORKSPACE/web/node_modules/@playwright/test/cli.js" install-deps "$HIRS_BROWSER")
+          rm -rf "$apt_wrapper"
           sudo rm -f /etc/apt/apt.conf.d/99-hirs-playwright
 
           downloaded=(/var/cache/apt/archives/*.deb)

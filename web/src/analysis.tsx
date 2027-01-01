@@ -6261,7 +6261,7 @@ const HIAT_CLI_COMMAND = [
                         </p>
                       </div>
 
-                      <div className="matrix-scroll">
+                      <div className="matrix-scroll" role="region" aria-label="Elementos observados, protocolos HMAA e bloqueios estruturais" tabIndex={0}>
                         <table className="provenance-table readiness-table">
                           <thead>
                             <tr>
@@ -6347,7 +6347,7 @@ const HIAT_CLI_COMMAND = [
                   {readinessAudit.method_pairs.length === 0 ? (
                     <p className="muted small">Nenhum par de métodos coocorreu no mesmo elemento ativo até o momento.</p>
                   ) : (
-                    <div className="matrix-scroll">
+                    <div className="matrix-scroll" role="region" aria-label="Coocorrência descritiva entre pares de métodos" tabIndex={0}>
                       <table className="provenance-table readiness-table">
                         <thead>
                           <tr>
@@ -6486,7 +6486,7 @@ const HIAT_CLI_COMMAND = [
                   <p className="muted small">
                     Barras proporcionais ao total de elementos ativos em cada macrodomínio: observados, investigáveis sem observação (com protocolo HMAA) e sem indicador HMAA catalogado.
                   </p>
-                  <div className="operational-chart-scroll">
+                  <div className="operational-chart-scroll" role="region" aria-label="Gráfico da distribuição descritiva por macrodomínio" tabIndex={0}>
                     <svg
                       className="operational-chart"
                       role="img"
@@ -6525,7 +6525,7 @@ const HIAT_CLI_COMMAND = [
 
                 <div className="readiness-subsection">
                   <h3>Cobertura operacional por macrodomínio (ordem alfabética)</h3>
-                  <div className="matrix-scroll">
+                  <div className="matrix-scroll" role="region" aria-label="Cobertura operacional por macrodomínio" tabIndex={0}>
                     <table className="provenance-table readiness-table">
                       <thead>
                         <tr>
@@ -6560,7 +6560,7 @@ const HIAT_CLI_COMMAND = [
 
                 <div className="readiness-subsection">
                   <h3>Cobertura operacional por classe científica (ordem alfabética)</h3>
-                  <div className="matrix-scroll">
+                  <div className="matrix-scroll" role="region" aria-label="Cobertura operacional por classe científica" tabIndex={0}>
                     <table className="provenance-table readiness-table">
                       <thead>
                         <tr>
@@ -6711,7 +6711,7 @@ const HIAT_CLI_COMMAND = [
                       : '.'}
                   </p>
 
-                  <div className="matrix-scroll">
+                  <div className="matrix-scroll" role="region" aria-label="Fila factual alfabética de lacunas investigáveis" tabIndex={0}>
                     <table className="provenance-table readiness-table">
                       <thead>
                         <tr>
@@ -6918,7 +6918,7 @@ const HIAT_CLI_COMMAND = [
                   )}
                 </div>
 
-                <div className="matrix-scroll">
+                <div className="matrix-scroll" role="region" aria-label="Resumo descritivo por par de métodos" tabIndex={0}>
                   <h3>Resumo descritivo por par de métodos</h3>
                   <table>
                     <thead>
@@ -7064,7 +7064,7 @@ const HIAT_CLI_COMMAND = [
                     Exibindo {filteredCalibrationOverlaps.length} de {multimethodCalibration.method_pair_overlaps.length} sobreposições factuais por par de métodos.
                   </p>
 
-                  <div className="matrix-scroll">
+                  <div className="matrix-scroll" role="region" aria-label="Inventário factual de sobreposições por elemento e par de métodos" tabIndex={0}>
                     <table>
                       <thead>
                         <tr>
@@ -8893,7 +8893,7 @@ const HIAT_CLI_COMMAND = [
                 </div>
 
                 <h3>Manifesto por domínio de auditoria</h3>
-                <div className="matrix-scroll">
+                <div className="matrix-scroll" role="region" aria-label="Manifesto por domínio de auditoria" tabIndex={0}>
                   <table className="data-table consolidated-dossier-table">
                     <thead>
                       <tr>
@@ -8949,7 +8949,7 @@ const HIAT_CLI_COMMAND = [
                 <div className="consolidated-dossier-hygiene-grid">
                   <div className="card">
                     <h3>Inventário das 12 tabelas SQLCipher</h3>
-                    <div className="matrix-scroll">
+                    <div className="matrix-scroll" role="region" aria-label="Inventário das 12 tabelas SQLCipher" tabIndex={0}>
                       <table className="data-table">
                         <thead>
                           <tr>
@@ -9101,7 +9101,7 @@ const HIAT_CLI_COMMAND = [
                       </dl>
 
                       <h4>Comparação descritiva por domínio ({dossierVerification.domain_diffs.length})</h4>
-                      <div className="matrix-scroll">
+                      <div className="matrix-scroll" role="region" aria-label="Comparação descritiva por domínio do dossiê" tabIndex={0}>
                         <table className="data-table">
                           <thead>
                             <tr>
@@ -9137,7 +9137,7 @@ const HIAT_CLI_COMMAND = [
                       </div>
 
                       <h4>Comparação descritiva das tabelas SQLCipher ({dossierVerification.table_diffs.length})</h4>
-                      <div className="matrix-scroll">
+                      <div className="matrix-scroll" role="region" aria-label="Comparação descritiva das tabelas SQLCipher do dossiê" tabIndex={0}>
                         <table className="data-table">
                           <thead>
                             <tr>
@@ -9289,7 +9289,7 @@ const HIAT_CLI_COMMAND = [
                           </dl>
 
                           <h5>Diferenças descritivas por domínio (B − A)</h5>
-                          <div className="matrix-scroll">
+                          <div className="matrix-scroll" role="region" aria-label="Diferenças descritivas por domínio entre snapshots" tabIndex={0}>
                             <table className="data-table">
                               <thead>
                                 <tr>
@@ -9317,7 +9317,7 @@ const HIAT_CLI_COMMAND = [
                           </div>
 
                           <h5>Diferenças descritivas das tabelas SQLCipher (B − A)</h5>
-                          <div className="matrix-scroll">
+                          <div className="matrix-scroll" role="region" aria-label="Diferenças descritivas das tabelas SQLCipher entre snapshots" tabIndex={0}>
                             <table className="data-table">
                               <thead>
                                 <tr>
