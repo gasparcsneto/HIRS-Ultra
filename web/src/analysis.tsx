@@ -856,7 +856,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [attestationStatus, setAttestationStatus] = useState('')
   const [sectionGroupFilter, setSectionGroupFilter] = useState<'todas' | 'cobertura' | 'dominios' | 'integridade'>('todas')
   const [sectionSearch, setSectionSearch] = useState('')
-  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit' | 'ontology_integrity_audit' | 'scientific_reference_audit' | 'protocol_indicator_audit'>('todos')
+  const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit' | 'ontology_integrity_audit' | 'scientific_reference_audit' | 'protocol_indicator_audit' | 'unified_matrix_summary' | 'curriculum_matrix'>('todos')
   const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
   const [catalogAuditVer, setCatalogAuditVer] = useState<LocalCatalogAuditVerification | null>(null)
   const [catalogAuditRaw, setCatalogAuditRaw] = useState<unknown | null>(null)
@@ -10968,7 +10968,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </button>
               </div>
               <p className="muted">
-                Encadeamento local SHA-256 (<code>prev_entry_sha256</code> → <code>entry_sha256</code> → <code>ledger_sha256</code>) de artefatos HICP, HIAE e HIAB diretamente no navegador via WebCrypto, sem envio de arquivos ao servidor e com zero exposição de campos privados (PII).
+                Encadeamento local SHA-256 (<code>prev_entry_sha256</code> → <code>entry_sha256</code> → <code>ledger_sha256</code>) de artefatos HICP, HIAE, HIAB e das matrizes de catálogo (resumo unificado <code>unified-matrix-summary/v1</code> ou <code>v2</code> e matriz de currículo <code>curriculum-matrix/v1</code>) diretamente no navegador via WebCrypto, sem envio de arquivos ao servidor e com zero exposição de campos privados (PII).
               </p>
               <p className="muted small" data-testid="custody-ledger-abstention">
                 <strong>Abstenção científica explícita:</strong> {CUSTODY_ABSTENTION_TEXT}
@@ -11059,7 +11059,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               <div className="card custody-ledger-controls">
                 <div className="custody-ledger-control-row">
                   <label>
-                    Adicionar snapshots JSON locais (HICP / HIAE / HIAB){' '}
+                    Adicionar snapshots JSON locais (HICP / HIAE / HIAB / matrizes de catálogo){' '}
                     <input
                       ref={custodyFilesInputRef}
                       type="file"
@@ -11200,6 +11200,8 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         <option value="ontology_integrity_audit">Auditoria da ontologia</option>
                         <option value="scientific_reference_audit">Auditoria de referências científicas</option>
                         <option value="protocol_indicator_audit">Auditoria de protocolos e indicadores</option>
+                        <option value="unified_matrix_summary">Resumo unificado de matrizes de catálogos</option>
+                        <option value="curriculum_matrix">Matriz de currículo, questionário e curadoria</option>
                       </select>
                     </label>
                     <label>
@@ -12028,7 +12030,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
           <section id="auditoria-catalogos" className="section-card" tabIndex={-1} aria-labelledby="catalog-audit-verifier-title">
             <h2 id="catalog-audit-verifier-title">Verificação offline de auditorias de catálogos (WebCrypto)</h2>
             <p className="muted small">
-              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares, resumo composto catalog-governance-summary/v1, resumo unificado unified-matrix-summary/v1 e matriz de currículo, questionário e curadoria curriculum-matrix/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
+              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares, resumo composto catalog-governance-summary/v1, resumo unificado unified-matrix-summary/v1 ou unified-matrix-summary/v2 (com a matriz de currículo como componente) e matriz de currículo, questionário e curadoria curriculum-matrix/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
             </p>
             <div className="analysis-export-bar" role="group" aria-label="Carregar auditoria de catálogo JSON">
               <label className="button secondary">
@@ -12129,7 +12131,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 )}
                 {catalogAuditVer.unified_matrix_details && (
                   <div data-testid="catalog-unified-matrix-details">
-                    <h3>Detalhes da matriz unificada de catálogos (unified-matrix-summary/v1)</h3>
+                    <h3>Detalhes da matriz unificada de catálogos ({catalogAuditVer.unified_matrix_details.summary_schema})</h3>
                     <dl>
                       <dt>Matrizes componentes verificadas</dt>
                       <dd>{catalogAuditVer.unified_matrix_details.matrices.length}</dd>
@@ -12155,13 +12157,35 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                               <td><code>{m.matrix_id}</code></td>
                               <td><code>{m.schema}</code></td>
                               <td>{m.total_items}</td>
-                              <td>{m.total_families}</td>
+                              <td>{m.total_families ?? 'não declarado'}</td>
                               <td><code>{m.matrix_sha256.slice(0, 16)}…</code></td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
                     </div>
+                    {catalogAuditVer.unified_matrix_details.curriculum_matrix_counts && (
+                      <dl data-testid="catalog-unified-matrix-v2-curriculum-counts">
+                        <dt>Entradas declaradas na matriz de currículo, questionário e curadoria</dt>
+                        <dd>{catalogAuditVer.unified_matrix_details.curriculum_matrix_counts.entries_total ?? 0}</dd>
+                        <dt>Entradas de currículo</dt>
+                        <dd>{catalogAuditVer.unified_matrix_details.curriculum_matrix_counts.curriculum_entries ?? 0}</dd>
+                        <dt>Itens de questionário</dt>
+                        <dd>{catalogAuditVer.unified_matrix_details.curriculum_matrix_counts.questionnaire_items ?? 0}</dd>
+                        <dt>Candidatos de curadoria</dt>
+                        <dd>{catalogAuditVer.unified_matrix_details.curriculum_matrix_counts.curation_candidates ?? 0}</dd>
+                        <dt>Referências resolvidas / não resolvidas</dt>
+                        <dd>
+                          {catalogAuditVer.unified_matrix_details.curriculum_matrix_counts.resolved_references ?? 0} /{' '}
+                          {catalogAuditVer.unified_matrix_details.curriculum_matrix_counts.unresolved_references ?? 0}
+                        </dd>
+                      </dl>
+                    )}
+                    <p className="muted small">
+                      O resumo <code>unified-matrix-summary/v1</code> continua legível e verificável. O{' '}
+                      <code>unified-matrix-summary/v2</code>, gerado por <code>scripts/build_unified_catalog_matrix.py --include-curriculum</code>,
+                      acrescenta a matriz de currículo, questionário e curadoria como matriz componente, apenas com o digest e as contagens declaradas por ela.
+                    </p>
                   </div>
                 )}
                 {catalogAuditVer.curriculum_matrix_details && (
