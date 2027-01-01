@@ -120,6 +120,9 @@ test('Lote Accelerated 09: explorador parametrizado de linhagem SKAE, relatório
   await page.goto('/#painel')
   const catalogLink = page.getByRole('link', { name: 'Explorar registro e linhagem SKAE' })
   await expect(catalogLink).toBeVisible()
+  // O atalho aparece antes do fim do carregamento do painel, que desloca o conteúdo abaixo.
+  await expect(page.getByRole('status').filter({ hasText: 'Carregando a investigação…' })).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: 'Consultando vínculos no Atlas…' })).toHaveCount(0)
   await catalogLink.click()
   await expect(page).toHaveURL(/#catalogo$/)
 
@@ -201,6 +204,9 @@ test('Lote Accelerated 08: explorador parametrizado da Biblioteca de Protocolos,
 
   await page.goto('/#painel')
   await expect(page.getByRole('heading', { name: 'Biblioteca de protocolos originais' })).toBeVisible()
+  // O atalho aparece antes do fim do carregamento do painel, que desloca o conteúdo abaixo.
+  await expect(page.getByRole('status').filter({ hasText: 'Carregando a investigação…' })).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: 'Consultando vínculos no Atlas…' })).toHaveCount(0)
   await page.getByRole('link', { name: 'Explorar biblioteca de protocolos' }).click()
   await expect(page).toHaveURL(/#biblioteca$/)
 

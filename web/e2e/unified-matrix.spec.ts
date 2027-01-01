@@ -7,6 +7,9 @@ test('Lote Accelerated 10: explorador da Matriz Unificada de Catálogos (#matriz
   await page.goto('/#painel')
   const shortcut = page.locator('main a[href="#matriz-unificada"]').first()
   await expect(shortcut).toBeVisible()
+  // O atalho aparece antes do fim do carregamento do painel, que desloca o conteúdo abaixo.
+  await expect(page.getByRole('status').filter({ hasText: 'Carregando a investigação…' })).toHaveCount(0)
+  await expect(page.getByRole('status').filter({ hasText: 'Consultando vínculos no Atlas…' })).toHaveCount(0)
   await shortcut.click()
 
   await expect(page.getByRole('heading', { name: 'Matriz unificada de catálogos' })).toBeVisible()

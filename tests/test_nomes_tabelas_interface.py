@@ -50,6 +50,16 @@ class NomesDeTabelasTest(unittest.TestCase):
         self.assertIn('data-testid="unified-crosswalk-table" aria-labelledby="unified-matrix-table-title"', source)
         self.assertIn('id="unified-matrix-table-title"', source)
 
+    def test_regiao_de_rolagem_do_cruzamento_e_acessivel_por_teclado(self):
+        """Lote Accelerated 25: o contêiner rolável do cruzamento é uma região nomeada e focável."""
+        source = (ROOT / "web/src/unified-matrix-explorer.tsx").read_text(encoding="utf-8")
+        wrapper = '<div className="table-wrap" role="region" aria-labelledby="unified-matrix-table-title" tabIndex={0}>'
+        self.assertEqual(source.count(wrapper), 1)
+        start = source.index(wrapper)
+        table = source.index('data-testid="unified-crosswalk-table"', start)
+        self.assertNotIn("</div>", source[start:table])
+        self.assertIn('id="unified-matrix-table-title"', source)
+
 
 if __name__ == "__main__":
     unittest.main()
