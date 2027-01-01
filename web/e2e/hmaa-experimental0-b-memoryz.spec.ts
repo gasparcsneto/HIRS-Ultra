@@ -28,7 +28,7 @@ test('Lote Accelerated 09: fichas sem linhagem canônica, filtro OTA e ponte par
 
   // Checar links cruzados para HIAV e Biblioteca de Protocolos
   const hiavGovLink = explorer.getByRole('link', { name: /Abrir auditoria de governança dos catálogos na Análise/ })
-  await expect(hiavGovLink).toHaveAttribute('href', '#analise?secao=governanca-catalogos')
+  await expect(hiavGovLink).toHaveAttribute('href', '#analise?secao=auditoria-catalogos')
   const protoLibLink = explorer.getByRole('link', { name: 'Explorar biblioteca de protocolos HMAA' })
   await expect(protoLibLink).toHaveAttribute('href', '#biblioteca')
 
@@ -42,7 +42,7 @@ test('Lote Accelerated 09: fichas sem linhagem canônica, filtro OTA e ponte par
 
   // Navegar para a seção de governança de catálogos na Análise (HIAV)
   await hiavGovLink.click()
-  await expect(page).toHaveURL(/#analise\?secao=governanca-catalogos/)
+  await expect(page).toHaveURL(/#analise\?secao=auditoria-catalogos/)
   expect(errors).toEqual([])
 })
 

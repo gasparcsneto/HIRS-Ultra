@@ -425,7 +425,7 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
       )}
 
       <div className="panel-links skae-lineage-crosslinks">
-        <a className="text-link" href={analysisHref({ secao: 'governanca-catalogos' })}>
+        <a className="text-link" href={analysisHref({ secao: 'auditoria-catalogos' })}>
           Abrir auditoria de governança dos catálogos na Análise (HIAV)
         </a>
         <a className="text-link" href="#biblioteca">

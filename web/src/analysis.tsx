@@ -677,7 +677,9 @@ function parseAnalysisHash(hash: string): AnalysisFilterState {
     dateFrom: isIsoDate(rawDe) ? rawDe : '',
     dateTo: isIsoDate(rawAte) ? rawAte : '',
     elementQuery: params.get('busca') || '',
-    targetSection: params.get('secao') || '',
+    // Lote Accelerated 21: 'governanca-catalogos' era o destino do atalho da linhagem SKAE, mas nenhuma
+    // seção da Análise tem esse id; a verificação de governança de catálogos fica em 'auditoria-catalogos'.
+    targetSection: (params.get('secao') || '') === 'governanca-catalogos' ? 'auditoria-catalogos' : (params.get('secao') || ''),
   }
 }
 
