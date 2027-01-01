@@ -181,6 +181,123 @@ class GitTest(unittest.TestCase):
             self.assertEqual(changed, ["docs/0001.sql", "server/migrations/0001.sql"])
             self.assertEqual(ta.select(changed)["modo"], "integral")
 
+    def criar_repositorio(self, repo):
+        self.git(repo, "init", "--quiet")
+        (repo / ".gitignore").write_text("/target/\n/web/node_modules/\n*.local\n__pycache__/\n")
+        (repo / "docs").mkdir()
+        (repo / "docs" / "a.md").write_text("a\n")
+        self.git(repo, "add", ".")
+        self.git(repo, "commit", "--quiet", "-m", "base")
+        return self.git(repo, "rev-parse", "HEAD").strip()
+
+    def test_ignora_artefatos_locais_nao_rastreados_e_caminhos_ignorados(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as externo:
+            repo = Path(tmp)
+            base = self.criar_repositorio(repo)
+            (repo / "web" / "src").mkdir(parents=True)
+            (repo / "web" / "src" / "main.tsx").write_text("export {}\n")
+            # Regra de diretório (/web/node_modules/) não alcança um link simbólico.
+            (repo / "web" / "node_modules").symlink_to(externo, target_is_directory=True)
+            (repo / "target").symlink_to(externo, target_is_directory=True)
+            (repo / "web" / "dist").mkdir()
+            (repo / "web" / "dist" / "app.js").write_text("// gerado\n")
+            (repo / ".pytest_cache").mkdir()
+            (repo / ".pytest_cache" / "estado").write_text("sintético\n")
+            (repo / "ignorado.local").write_text("sintético\n")
+            (repo / ".DS_Store").write_text("sintético\n")
+
+            nao_rastreados = self.git(repo, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+            self.assertIn("web/node_modules", nao_rastreados)
+            changed = ta.changed_files(repo, base)
+            self.assertEqual(changed, ["web/src/main.tsx"])
+            plan = ta.select(changed)
+            self.assertEqual(plan["modo"], "parcial")
+            self.assertEqual(plan["suites"], ["playwright"])
+            self.assertEqual(plan["motivos_integral"], [])
+
+            # A consulta direta ao Git ignora apenas os caminhos marcados pelas regras.
+            self.assertEqual(
+                ta.ignored_untracked(repo, {"ignorado.local", "web/src/main.tsx", "desconhecido.txt"}),
+                {"ignorado.local"},
+            )
+
+    def test_caminhos_rastreados_e_desconhecidos_reais_continuam_exigindo_bateria_integral(self):
+        casos_rastreados = [
+            "desconhecido.txt",
+            "rastreado.local",
+            "web/dist/rastreado.js",
+            "node_modules/pacote/indice.js",
+        ]
+        for caminho in casos_rastreados:
+            for operacao in ("preparado", "commit", "modificado", "excluido"):
+                with self.subTest(caminho=caminho, operacao=operacao):
+                    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as externo:
+                        repo = Path(tmp)
+                        base = self.criar_repositorio(repo)
+                        arquivo = repo / caminho
+                        arquivo.parent.mkdir(parents=True, exist_ok=True)
+                        arquivo.write_text("inicial\n")
+                        self.git(repo, "add", "-f", caminho)
+                        if operacao != "preparado":
+                            self.git(repo, "commit", "--quiet", "-m", "adiciona")
+                        if operacao in ("modificado", "excluido"):
+                            base = self.git(repo, "rev-parse", "HEAD").strip()
+                        if operacao == "modificado":
+                            arquivo.write_text("alterado\n")
+                        if operacao == "excluido":
+                            arquivo.unlink()
+                        (repo / "web").mkdir(exist_ok=True)
+                        (repo / "web" / "node_modules").symlink_to(externo, target_is_directory=True)
+
+                        changed = ta.changed_files(repo, base)
+                        self.assertIn(caminho, changed)
+                        self.assertNotIn("web/node_modules", changed)
+                        plan = ta.select(changed)
+                        self.assertEqual(plan["modo"], "integral")
+                        self.assertIn({"arquivo": caminho, "motivo": "caminho desconhecido"}, plan["motivos_integral"])
+
+    def test_nao_rastreados_desconhecidos_e_fontes_continuam_selecionados(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as externo:
+            repo = Path(tmp)
+            base = self.criar_repositorio(repo)
+            desconhecidos = ["novo/arquivo.txt", "web/vite.config.ts", "web/node_modules_extra.ts", "target"]
+            (repo / "novo").mkdir()
+            (repo / "web" / "src").mkdir(parents=True)
+            for caminho in desconhecidos:
+                # Um arquivo comum chamado target não é um diretório de artefatos.
+                (repo / caminho).write_text("sintético\n")
+            (repo / "link-desconhecido").symlink_to(externo, target_is_directory=True)
+            (repo / "web" / "src" / "auth-panel.tsx").write_text("export {}\n")
+            desconhecidos.append("link-desconhecido")
+
+            changed = ta.changed_files(repo, base)
+            self.assertEqual(changed, sorted(desconhecidos + ["web/src/auth-panel.tsx"]))
+            plan = ta.select(changed)
+            self.assertEqual(plan["modo"], "integral")
+            for caminho in desconhecidos:
+                self.assertIn({"arquivo": caminho, "motivo": "caminho desconhecido"}, plan["motivos_integral"])
+
+    def test_exclusao_de_rastreado_seguida_de_artefato_mantem_a_exclusao(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as externo:
+            repo = Path(tmp)
+            self.criar_repositorio(repo)
+            (repo / "web").mkdir()
+            (repo / "web" / "node_modules").write_text("rastreado\n")
+            self.git(repo, "add", "-f", "web/node_modules")
+            self.git(repo, "commit", "--quiet", "-m", "rastreado")
+            base = self.git(repo, "rev-parse", "HEAD").strip()
+            self.git(repo, "rm", "--quiet", "--cached", "web/node_modules")
+            (repo / "web" / "node_modules").unlink()
+            (repo / "web" / "node_modules").symlink_to(externo, target_is_directory=True)
+            changed = ta.changed_files(repo, base)
+            self.assertEqual(changed, ["web/node_modules"])
+            self.assertEqual(ta.select(changed)["modo"], "integral")
+
+    def test_caminhos_explicitos_de_artefatos_continuam_classificados(self):
+        for caminho in ["web/node_modules", "target", "web/dist/app.js"]:
+            with self.subTest(caminho=caminho):
+                self.assertEqual(ta.select([caminho])["modo"], "integral")
+
     def test_linha_de_comando_json_com_arquivos(self):
         proc = subprocess.run([sys.executable, str(ROOT / "scripts" / "testes_afetados.py"), "--json",
                                "--arquivo", "web/src/main.tsx"], cwd=ROOT, capture_output=True, text=True)

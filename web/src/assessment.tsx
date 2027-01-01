@@ -6,6 +6,7 @@ import {
 } from './atlas-links'
 import type { CognitiveKind, Observation } from './cognitive-activity'
 import { DeferredView } from './deferred'
+import type { ProtocolSliceFilters } from './protocol-reports'
 import {
   buildHmaaReportHtml,
   buildHmaaReportPayload,
@@ -497,18 +498,66 @@ const executionModeLabels: Record<string, string> = {
   externo: 'Atividade externa',
 }
 
-export function ProtocolLibrary({ protocolId = null, activities, levels, scopes, chooseScope, enabled }: {
+// Lote Accelerated 19: filtros descritivos da biblioteca registrados no endereço
+// (#biblioteca?nivel=…&metodo=…&modo=…&escopo=…&busca=…&constructo=…).
+interface LibraryFilters {
+  level: string
+  method: string
+  mode: string
+  scope: string
+  query: string
+  construct: string
+}
+
+interface LibraryOptions {
+  levels: ReadonlySet<string>
+  scopes: ReadonlySet<string>
+  constructs: ReadonlySet<string>
+}
+
+function isLibraryHash(hash: string): boolean {
+  return hash.split('?')[0] === '#biblioteca'
+}
+
+function protocolDeclaresNode(task: Activity, node: string): boolean {
+  return Boolean(node) && (task.scope === node || task.protocol?.atlas_node === node)
+}
+
+function readLibraryFilters(hash: string, options: LibraryOptions): LibraryFilters {
+  const index = hash.indexOf('?')
+  const params = new URLSearchParams(index >= 0 ? hash.slice(index + 1) : '')
+  const pick = (key: string, allowed: ReadonlySet<string>, fallback: string) => {
+    const value = params.get(key)
+    return value !== null && allowed.has(value) ? value : fallback
+  }
+  return {
+    level: pick('nivel', options.levels, '1'),
+    method: pick('metodo', new Set(Object.keys(planningMethods)), 'todos'),
+    mode: pick('modo', new Set(Object.keys(executionModeLabels)), 'todos'),
+    scope: pick('escopo', options.scopes, 'todos'),
+    query: params.get('busca') ?? '',
+    construct: pick('constructo', options.constructs, ''),
+  }
+}
+
+function libraryHref(filters: LibraryFilters): string {
+  const params = new URLSearchParams()
+  if (filters.level !== '1') params.set('nivel', filters.level)
+  if (filters.method !== 'todos') params.set('metodo', filters.method)
+  if (filters.mode !== 'todos') params.set('modo', filters.mode)
+  if (filters.scope !== 'todos') params.set('escopo', filters.scope)
+  if (filters.query.trim()) params.set('busca', filters.query.trim())
+  if (filters.construct) params.set('constructo', filters.construct)
+  const encoded = params.toString()
+  return encoded ? '#biblioteca?' + encoded : '#biblioteca'
+}
+
+export function ProtocolLibrary({ protocolId = null, activities, levels, scopes, chooseScope, enabled, syncAddress = false }: {
   protocolId?: string | null; activities: Activity[]; levels: Level[]; scopes: { id: string; label: string }[]
   chooseScope?: (scope: string) => void; enabled?: (scope: string) => boolean
+  syncAddress?: boolean
 }) {
   const highlighted = activities.find((item) => item.id === protocolId)
-  const [level, setLevel] = useState<string>(() => String(highlighted?.level ?? 1))
-  const [methodFilter, setMethodFilter] = useState<string>('todos')
-  const [modeFilter, setModeFilter] = useState<string>('todos')
-  const [scopeFilter, setScopeFilter] = useState<string>('todos')
-  const [query, setQuery] = useState<string>('')
-  const [exportStatus, setExportStatus] = useState<string>('')
-
   const scopeLabels = useMemo(() => new Map(scopes.map((s) => [s.id, s.label])), [scopes])
 
   const availableScopes = useMemo(() => {
@@ -519,6 +568,57 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
       .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
   }, [activities, scopes])
 
+  const addressOptions: LibraryOptions = useMemo(() => {
+    const constructs = new Set<string>()
+    for (const task of activities) {
+      if (task.scope) constructs.add(task.scope)
+      if (task.protocol?.atlas_node) constructs.add(task.protocol.atlas_node)
+    }
+    return {
+      levels: new Set(['todos', ...levels.map((item) => String(item.id))]),
+      scopes: new Set(availableScopes.map((scope) => scope.id)),
+      constructs,
+    }
+  }, [activities, availableScopes, levels])
+  const [initialAddress] = useState<LibraryFilters | null>(() =>
+    syncAddress && typeof window !== 'undefined' && isLibraryHash(window.location.hash)
+      ? readLibraryFilters(window.location.hash, addressOptions)
+      : null)
+  const [level, setLevel] = useState<string>(() => initialAddress?.level ?? String(highlighted?.level ?? 1))
+  const [methodFilter, setMethodFilter] = useState<string>(initialAddress?.method ?? 'todos')
+  const [modeFilter, setModeFilter] = useState<string>(initialAddress?.mode ?? 'todos')
+  const [scopeFilter, setScopeFilter] = useState<string>(initialAddress?.scope ?? 'todos')
+  const [query, setQuery] = useState<string>(initialAddress?.query ?? '')
+  const [construct, setConstruct] = useState<string>(initialAddress?.construct ?? '')
+  const [exportStatus, setExportStatus] = useState<string>('')
+  const address = libraryHref({ level, method: methodFilter, mode: modeFilter, scope: scopeFilter, query, construct })
+
+  // Registra os filtros no endereço sem criar entradas no histórico e sem disparar hashchange.
+  useEffect(() => {
+    if (!syncAddress || !isLibraryHash(window.location.hash)) return
+    if (window.location.hash !== address) window.history.replaceState(null, '', address)
+  }, [syncAddress, address])
+
+  // Aplica filtros vindos de uma navegação pelo endereço (voltar/avançar ou um link com parâmetros).
+  useEffect(() => {
+    if (!syncAddress) return
+    function applyFromHash() {
+      if (!isLibraryHash(window.location.hash)) return
+      const next = readLibraryFilters(window.location.hash, addressOptions)
+      setLevel(next.level)
+      setMethodFilter(next.method)
+      setModeFilter(next.mode)
+      setScopeFilter(next.scope)
+      setQuery(next.query)
+      setConstruct(next.construct)
+      setExportStatus('')
+      const canonical = libraryHref(next)
+      if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
+    }
+    window.addEventListener('hashchange', applyFromHash)
+    return () => window.removeEventListener('hashchange', applyFromHash)
+  }, [syncAddress, addressOptions])
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return activities.filter((task) => {
@@ -527,6 +627,7 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
       const mode = task.protocol?.execution.mode ?? 'desconhecido'
       if (modeFilter !== 'todos' && mode !== modeFilter) return false
       if (scopeFilter !== 'todos' && task.scope !== scopeFilter) return false
+      if (construct && !protocolDeclaresNode(task, construct)) return false
       if (needle) {
         const scopeLabel = task.scope ? (scopeLabels.get(task.scope) ?? '') : ''
         const haystack = [
@@ -541,7 +642,7 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
       }
       return true
     })
-  }, [activities, level, methodFilter, modeFilter, scopeFilter, query, scopeLabels])
+  }, [activities, level, methodFilter, modeFilter, scopeFilter, query, construct, scopeLabels])
 
   const modeCounts = useMemo(() => {
     const counts = { orientado: 0, experimento: 0, externo: 0 }
@@ -553,7 +654,7 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
   }, [filtered])
 
   const maxModeCount = Math.max(modeCounts.orientado, modeCounts.experimento, modeCounts.externo, 1)
-  const hasActiveFilter = level !== String(highlighted?.level ?? 1) || methodFilter !== 'todos' || modeFilter !== 'todos' || scopeFilter !== 'todos' || query.trim() !== ''
+  const hasActiveFilter = level !== String(highlighted?.level ?? 1) || methodFilter !== 'todos' || modeFilter !== 'todos' || scopeFilter !== 'todos' || query.trim() !== '' || construct !== ''
 
   function clearFilters() {
     setLevel(String(highlighted?.level ?? 1))
@@ -561,11 +662,15 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
     setModeFilter('todos')
     setScopeFilter('todos')
     setQuery('')
+    setConstruct('')
     setExportStatus('')
   }
 
   async function handleExport(format: 'json' | 'csv' | 'html') {
-    const filters = { level, method: methodFilter, mode: modeFilter, scope: scopeFilter, query: query.trim() }
+    const filters: ProtocolSliceFilters = {
+      level, method: methodFilter, mode: modeFilter, scope: scopeFilter, query: query.trim(),
+      ...(construct ? { construct } : {}),
+    }
     if (format === 'csv') {
       const csv = buildProtocolSliceCsv(filtered, scopeLabels)
       downloadTextFile('hirs-protocolos-hmaa.csv', csv, 'text/csv;charset=utf-8')
@@ -605,6 +710,33 @@ export function ProtocolLibrary({ protocolId = null, activities, levels, scopes,
         placeholder="Ex.: leitura, rotina, chc21..." onChange={(event) => setQuery(event.target.value)} /></label>
       {hasActiveFilter && <button type="button" className="button secondary" onClick={clearFilters}>Limpar filtros</button>}
     </div>
+
+    {syncAddress && construct && <div className="protocol-library-node" role="note" data-testid="protocol-library-construct-filter">
+      <p>
+        Recorte por nó do Atlas: <strong>{scopeLabels.get(construct) ?? construct}</strong> (<code>{construct}</code>).{' '}
+        Mostra os protocolos que declaram exatamente este nó como escopo ou como característica do Atlas, o mesmo critério
+        do cruzamento da matriz unificada.{' '}
+        Protocolos deste recorte: <strong data-testid="protocol-library-construct-count">{filtered.length}</strong> de{' '}
+        {activities.filter((task) => protocolDeclaresNode(task, construct)).length} que declaram o nó.
+      </p>
+      <p className="muted small">
+        Recorte estritamente descritivo do catálogo. Não é escore, índice, ranking, recomendação nem inferência conjunta ou clínica.
+      </p>
+      <div className="protocol-library-node-actions">
+        <button type="button" className="button secondary" data-testid="protocol-library-construct-clear"
+          onClick={() => { setConstruct(''); setExportStatus('') }}>Remover recorte por nó</button>
+        <a className="text-link" href={'#matriz-unificada?' + new URLSearchParams({ busca: construct }).toString()}>
+          Voltar ao cruzamento da matriz unificada
+        </a>
+        <a className="text-link" href={atlasHref(construct, 'estrutural')}>Abrir nó no Atlas</a>
+      </div>
+    </div>}
+
+    {syncAddress && <p className="muted small protocol-library-address" data-testid="protocol-library-filter-address">
+      Filtros descritivos registrados no endereço desta página:{' '}
+      <code data-testid="protocol-library-filter-address-value">{address}</code>.
+      O endereço pode ser copiado ou recarregado para reabrir o mesmo recorte.
+    </p>}
 
     <figure className="chart-card protocol-dist-card" aria-labelledby="protocol-dist-title" aria-describedby="protocol-dist-note">
       <figcaption><h3 id="protocol-dist-title">Distribuição descritiva da fatia ({filtered.length} de {activities.length} protocolos)</h3></figcaption>

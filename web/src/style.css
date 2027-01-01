@@ -2921,3 +2921,45 @@ dd { margin: 0; overflow-wrap: anywhere; }
 #linhagem-skae {
   scroll-margin-top: 72px;
 }
+
+/* Lote Accelerated 19: recorte por nó e filtros da biblioteca de protocolos no endereço */
+.protocol-library-node {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.protocol-library-node p {
+  margin: 0 0 8px;
+}
+.protocol-library-node-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.protocol-library-node-actions .button,
+.protocol-library-node-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.protocol-library-address code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+@media (max-width: 480px) {
+  .unified-matrix-page [data-testid="unified-crosswalk-table"] td a.text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
