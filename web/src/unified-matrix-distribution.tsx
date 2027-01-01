@@ -56,7 +56,12 @@ export function summarizeCrosswalkByMacrodomain(
     }
     const group = groups.get(id) ?? {
       macrodominio_id: id,
-      macrodominio_label: typeof label === 'string' && label ? label : id === 'sem_macrodominio' ? 'Sem macrodomínio' : id,
+      macrodominio_label:
+        id === 'sem_macrodominio'
+          ? 'Sem macrodomínio'
+          : typeof label === 'string' && label
+            ? label
+            : id,
       protocolo_e_skae: 0,
       apenas_protocolo: 0,
       apenas_skae: 0,
