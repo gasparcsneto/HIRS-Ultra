@@ -198,7 +198,7 @@ Bloco integral único, executado em 2027-01-01 de 13:48:52 a 14:07:25 (UTC-3), e
 
 O Playwright passou de 282 para 284 testes pelo novo teste executado nos dois navegadores. Python passou de 417 para 418 pelo teste estático novo. Rust permanece em 157.
 
-Tempo desde o início do lote, às 13:34:45 (UTC-3), até o fim deste bloco: 1960 s. Foi executado um único bloco integral, sem correções posteriores. O tempo até a publicação e a CI deste lote ficam no relatório do PR, sem commit adicional depois da CI. Tokens e CPU por agente: não medidos.
+Tempo desde o início do lote, às 13:34:45 (UTC-3), até o fim deste bloco: 1960 s. Foi executado um único bloco integral, sem correções posteriores. O tempo até a publicação e a CI deste lote ficam no relatório do PR. Depois da falha do push #821 houve o retrabalho registrado na seção 4.1. Tokens e CPU por agente: não medidos.
 
 ---
 
@@ -213,6 +213,20 @@ Tempo desde o início do lote, às 13:34:45 (UTC-3), até o fim deste bloco: 196
 
 - Em todos os casos, a causa foi investigada e corrigida sem aumentar prazos, adicionar repetições ou enfraquecer asserções.
 - Duas das três ocorrências foram corridas de agendamento em testes ou na interface, reproduzidas de forma controlada antes da correção.
+
+---
+
+### 4.1 Retrabalho do lote 25 após a CI
+
+- **Falha:** o `push` #821 (execução 53170865995), job `Navegadores E2E (webkit-iphone 4/4)` (164654140566), no commit `e6031e45`, falhou em `web/e2e/unified-matrix.spec.ts:3`, "Lote Accelerated 10: explorador da Matriz Unificada de Catálogos (#matriz-unificada), filtros, exportações e 320 px". Na linha 12 original, depois do clique no atalho `main a[href="#matriz-unificada"]`, o título "Matriz unificada de catálogos" não foi encontrado em 5000 ms. Resultado: 1 falha e 33 aprovados. O teste já existia antes do lote 25. A CI não guardou artefatos de traço ou captura de tela.
+- **Shard:** 1 worker, `--retries=0`, 34 testes na mesma ordem. O teste foi o 33º; antes dele, protocolos HMAA, phase0, biblioteca de protocolos, linhagem SKAE e demais testes da matriz unificada, com o teste imediatamente anterior em `unified-matrix-url-filters.spec.ts`. O teste novo do lote 25 foi o 24º e passou. A execução `pull_request` #822, do mesmo commit e com a mesma imagem de runner, aprovou os 34 testes.
+- **Reprodução local:** a mesma falha ocorreu 1 vez localmente, numa das rodadas de diagnóstico. Os registros locais em formato de linha contêm 376 execuções desse teste específico (incluindo 18 da rodada interrompida); somando os demais testes e as sondas, foram mais de 1400 execuções. As duas rodadas com traço (240 execuções) e as 11 rodadas mistas posteriores concluídas (660 execuções) passaram. Na reprodução local, a página continuava no painel ("Minha investigação"), com o atalho ainda presente: o clique não navegou.
+- **Remontagem descartada:** em `web/src/participant-dashboard.tsx`, o atalho está numa seção incondicional, posterior aos blocos condicionais e sem `key`. Com `/api/personal/hmaa` retida até o atalho aparecer durante "Carregando a investigação…" e depois liberada, o mesmo nó do atalho e a mesma seção continuaram conectados em 10 execuções (5 sem perfil e 5 com perfil, webkit-iphone). O MutationObserver também registrou o mesmo nó durante a resposta. O nó só foi removido depois da navegação.
+- **Causa mais provável, não comprovada deterministicamente:** o atalho fica visível antes da resposta de `/api/personal/hmaa`. Numa sonda em webkit-iphone, ele passou de top 591 para top 786 quando essa resposta chegou. O Playwright pode calcular as coordenadas do clique e o deslocamento ocorrer antes do envio dos eventos, fazendo o clique atingir outro ponto. Isso é compatível com a página continuar no painel com o atalho presente. Como a CI não preservou o estado da página, não há prova direta de que foi isso que ocorreu na #821.
+- **Correção:** antes de clicar, o teste espera o atalho estar visível e depois aguarda, sem alterar prazos, que desapareçam as mensagens "Carregando a investigação…" e "Consultando vínculos no Atlas…". A mesma espera foi aplicada aos dois cliques equivalentes de `web/e2e/hmaa-experimental0-b-memoryz.spec.ts` (atalhos para o catálogo SKAE e para a biblioteca de protocolos). Nenhum prazo foi aumentado, nenhuma repetição foi adicionada e nenhum teste foi ignorado ou removido. O aplicativo não foi alterado: a altura do painel carregado varia conforme o perfil e o plano, de modo que reservar uma altura fixa não eliminaria o deslocamento. Portanto, um toque real ainda pode ocorrer durante esse deslocamento.
+- **Verificação:** testes afetados (`unified-matrix.spec.ts`, `hmaa-experimental0-b-memoryz.spec.ts` e `unified-matrix-crosswalk-scroll-accessibility.spec.ts`) em chromium-desktop e webkit-iphone, nas portas 3419 e 3420, com `--retries=0`: 24 aprovados.
+
+- **Bloco integral:** após os testes afetados, a correção foi submetida a um bloco integral (Rust, Python, Playwright nas portas 3419 e 3420 com `--retries=0`, tsc, build, cargo fmt, clippy, gitleaks e actionlint)), das 17:20:52 às 17:38:40 (UTC-3), em 1068 s, e todas as etapas terminaram com código 0. Rust: 157 aprovados; Python: 418 aprovados; Playwright: 284 aprovados (142 em chromium-desktop e 142 em webkit-iphone), sem testes ignorados, instáveis ou repetidos.
 
 ---
 
