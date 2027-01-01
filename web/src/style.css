@@ -2840,3 +2840,25 @@ dd { margin: 0; overflow-wrap: anywhere; }
 
 /* Lote Accelerated 13: nomes longos de scripts e esquemas quebram linha em 320 px. */
 .unified-matrix-page code { overflow-wrap: anywhere; word-break: break-word; }
+/* Lote Accelerated 14: distribuição descritiva do cruzamento unificado por macrodomínio. */
+.unified-dist { display: grid; gap: 0.75rem; min-width: 0; max-width: 100%; }
+.unified-dist-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.unified-dist-legend li { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; }
+.unified-dist-swatch { width: 12px; height: 12px; flex: 0 0 auto; }
+.unified-dist-bars { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.3rem; }
+.unified-dist-row { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 3.5rem; align-items: center; gap: 0.5rem; min-width: 0; }
+.unified-dist-row-selected .unified-dist-label { font-weight: 700; text-decoration: underline; }
+.unified-dist-label { overflow-wrap: anywhere; font-size: 0.9rem; }
+.unified-dist-svg { width: 100%; height: 12px; display: block; }
+.unified-dist-count { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+.unified-dist-track { fill: rgba(148, 163, 184, 0.25); }
+.unified-dist-seg-both { fill: #0f766e; }
+.unified-dist-seg-protocol { fill: #2563eb; }
+.unified-dist-seg-skae { fill: #9b4d3b; }
+.unified-dist-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+.unified-dist-filter-btn { white-space: nowrap; }
+.catalog-unified-distribution { display: grid; gap: 0.6rem; min-width: 0; max-width: 100%; margin-top: 0.8rem; }
+@media (max-width: 480px) {
+  .unified-dist-row { grid-template-columns: minmax(0, 1fr) 3rem; }
+  .unified-dist-label { grid-column: 1 / -1; }
+}

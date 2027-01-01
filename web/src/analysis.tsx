@@ -53,6 +53,10 @@ import {
   type SnapshotSeriesAuditReport,
   type AtlasDomainCoverage, type AtlasNodeCoverageStatus, type ConsentGovernanceAudit, type ConsolidatedDossier, type ConsolidatedDossierVerification, type Coverage, type SnapshotPairComparisonResult, type DigitalSourcesAudit, type EvidenceTimeline, type ExternalAssessmentsAudit, type InvestigationPlansAudit, type MultimethodCalibrationAudit, type OperationalCoverageAudit, type PersonalEntriesAudit, type ProvenanceAudit, type ReadinessAudit, type StructuralIntegrityAudit, type StructuralIntegrityCategory, type StructuralIntegrityStatus, type TimelineEntry,
 } from './evidence-integration'
+import {
+  distributionFromLoadedSummary,
+  UnifiedMacroCoverageDistribution,
+} from './unified-matrix-distribution'
 export { analysisHref }
 
 const methodLabels: Record<string, string> = {
@@ -10191,6 +10195,11 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <pre><code>python3 scripts/verify_archival_catalog_attachments.py hirs-pacote-arquivavel-com-anexos.json</code></pre>
                 </div>
                 <p className="muted small">{ARCHIVAL_CATALOG_ATTACHMENT_ABSTENTION}</p>
+                <div className="panel-links">
+                  <a className="text-link" href="#matriz-unificada" data-testid="archival-unified-explorer-link">
+                    Explorar a matriz unificada de catálogos
+                  </a>
+                </div>
               </div>
 
               {archivalExportStatus && (
@@ -10211,6 +10220,11 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   <h2 id="snapshot-comparator-title">Comparador descritivo de snapshots locais (HIDE)</h2>
                   <p className="muted small">
                     Compare dois arquivos JSON locais (dossiê consolidado HICP ou pacote/manifesto arquivável HIAE) 100% no navegador via WebCrypto SHA-256, sem enviar arquivos ao servidor e sem leitura de narrativas ou apelidos.
+                  </p>
+                  <p className="muted small">
+                    <a className="text-link" href="#matriz-unificada" data-testid="comparator-unified-explorer-link">
+                      Explorar a matriz unificada de catálogos
+                    </a>
                   </p>
                 </div>
               </div>
@@ -12187,6 +12201,55 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                       acrescenta a matriz de currículo, questionário e curadoria como matriz componente, apenas com o digest e as contagens declaradas por ela.
                     </p>
                   </div>
+                )}
+                {catalogAuditVer.unified_matrix_details && (
+                  <>
+                      {(() => {
+                        if (!catalogAuditVer.catalog_audit_valid) {
+                          return (
+                            <p className="muted small" role="note" data-testid="catalog-unified-distribution-withheld">
+                              A distribuição descritiva por macrodomínio só é exibida quando o resumo carregado está íntegro.
+                            </p>
+                          )
+                        }
+                        const loaded = distributionFromLoadedSummary(catalogAuditRaw)
+                        if (loaded.kind !== 'ok') {
+                          return (
+                            <p className="muted small" role="note" data-testid="catalog-unified-distribution-missing">
+                              O resumo carregado não traz a lista <code>construct_crosswalk</code>; a distribuição por macrodomínio não pode ser exibida.
+                            </p>
+                          )
+                        }
+                        const d = loaded.distribution
+                        const mismatch = loaded.declared_nodes !== null && loaded.declared_nodes !== d.nodes_counted + d.rows_ignored
+                        return (
+                          <div className="catalog-unified-distribution" data-testid="catalog-unified-distribution-panel">
+                            <p className="unified-dist-title" id="catalog-unified-distribution-title"><strong>Distribuição descritiva dos nós do cruzamento por macrodomínio</strong></p>
+                            <p className="muted small">
+                              Contagem dos nós da lista <code>construct_crosswalk</code> do resumo carregado (<code>{loaded.schema}</code>),
+                              por macrodomínio e categoria de cobertura observada.
+                              {loaded.filters_applied && ' O resumo foi gerado com filtro de cobertura ou de busca; a distribuição descreve apenas esse recorte.'}
+                            </p>
+                            <UnifiedMacroCoverageDistribution distribution={d} idPrefix="catalog-unified" />
+                            <p className="muted small" data-testid="catalog-unified-distribution-check">
+                              Nós na lista do cruzamento: {d.nodes_counted + d.rows_ignored}
+                              {loaded.declared_nodes !== null && <> · nós declarados no resumo: {loaded.declared_nodes}</>}
+                              {d.rows_ignored > 0 && <> · linhas sem macrodomínio ou categoria reconhecível, não contadas: {d.rows_ignored}</>}
+                              {mismatch && ' · a contagem da lista difere da contagem declarada no resumo.'}
+                            </p>
+                            <p className="muted small" role="note">
+                              Contagens inteiras em ordem alfabética de macrodomínio. Não é ranking, escore, índice nem medida de qualidade,
+                              e não sustenta inferência conjunta ou clínica.
+                            </p>
+                            <div className="panel-links">
+                              <a className="text-link" href="#matriz-unificada" data-testid="catalog-unified-explorer-link">
+                                Abrir a matriz unificada de catálogos
+                              </a>
+                            </div>
+                          </div>
+                        )
+                      })()}
+                  </>
                 )}
                 {catalogAuditVer.curriculum_matrix_details && (
                   <div data-testid="catalog-curriculum-matrix-details">

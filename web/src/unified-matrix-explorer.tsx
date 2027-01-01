@@ -10,6 +10,10 @@ import {
   UNIFIED_MATRIX_ABSTENTION,
   type UnifiedCoverageCategory,
 } from './unified-matrix-reports'
+import {
+  summarizeCrosswalkByMacrodomain,
+  UnifiedMacroCoverageDistribution,
+} from './unified-matrix-distribution'
 
 type CoverageFilter = 'todos' | UnifiedCoverageCategory
 
@@ -43,6 +47,21 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
       return true
     })
   }, [crosswalk.rows, coverage, macro, query])
+
+  // Distribuição descritiva: respeita cobertura e busca, mas não o filtro de macrodomínio,
+  // para que todos os macrodomínios do recorte continuem comparáveis lado a lado.
+  const distribution = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const rows = crosswalk.rows.filter((row) => {
+      if (coverage !== 'todos' && row.coverage_category !== coverage) return false
+      if (q) {
+        const hay = [row.node_id, row.label, row.kind, row.macrodominio_label].join(' ').toLowerCase()
+        if (!hay.includes(q)) return false
+      }
+      return true
+    })
+    return summarizeCrosswalkByMacrodomain(rows)
+  }, [crosswalk.rows, coverage, query])
 
   const filterSummary = [
     coverage === 'todos' ? 'todas as coberturas' : COVERAGE_LABELS[coverage],
@@ -181,7 +200,36 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
           <a className="text-link" href={analysisHref({ secao: 'auditoria-catalogos' })}>
             Verificar resumo offline (WebCrypto) na Análise <ArrowRight size={15} aria-hidden="true" />
           </a>
+          <a className="text-link" href={analysisHref({ secao: 'pacote-arquivavel' })} data-testid="unified-link-archival">
+            Anexar matrizes ao pacote arquivável <ArrowRight size={15} aria-hidden="true" />
+          </a>
+          <a className="text-link" href={analysisHref({ secao: 'comparador-snapshots' })} data-testid="unified-link-comparator">
+            Comparar anexos de catálogo entre snapshots <ArrowRight size={15} aria-hidden="true" />
+          </a>
         </div>
+      </section>
+
+      <section className="card panel" aria-labelledby="unified-matrix-distribution-title" data-testid="unified-matrix-distribution-panel">
+        <h2 id="unified-matrix-distribution-title">Distribuição descritiva por macrodomínio</h2>
+        <p className="muted">
+          Contagem de nós do cruzamento em cada macrodomínio, separada pela categoria de cobertura observada
+          (protocolo HMAA + SKAE, apenas protocolo HMAA ou apenas registro SKAE). A distribuição acompanha os filtros de
+          cobertura e de busca, mas não o filtro de macrodomínio. Nós sem macrodomínio ancestral declarado aparecem em
+          "Sem macrodomínio".
+        </p>
+        <UnifiedMacroCoverageDistribution
+          distribution={distribution}
+          idPrefix="unified-explorer"
+          selectedMacro={macro}
+          onSelectMacro={(macroId) => {
+            setMacro(macroId)
+            setLimit(25)
+          }}
+        />
+        <p className="muted small" role="note">
+          Contagens inteiras de nós catalogados, em ordem alfabética de macrodomínio. Não é ranking, escore, índice nem
+          medida de qualidade, e não sustenta inferência conjunta ou clínica.
+        </p>
       </section>
 
       <section className="card panel" aria-labelledby="unified-matrix-curriculum-title" data-testid="unified-matrix-curriculum-component">
