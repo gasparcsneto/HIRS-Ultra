@@ -358,7 +358,14 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
                         {row.protocol_count > 0 && (
                           <>
                             {' · '}
-                            <a className="text-link" href="#biblioteca">Protocolos</a>
+                            <a
+                              className="text-link"
+                              href={'#biblioteca?' + new URLSearchParams({ nivel: 'todos', constructo: row.node_id }).toString()}
+                              aria-label={'Protocolos HMAA que declaram o nó ' + row.label}
+                              title={'Protocolos HMAA que declaram o nó ' + row.label}
+                            >
+                              Protocolos
+                            </a>
                           </>
                         )}
                         {row.skae_record_count > 0 && (
