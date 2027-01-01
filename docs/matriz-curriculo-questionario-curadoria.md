@@ -82,3 +82,22 @@ python3 scripts/build_curriculum_matrix.py \
 `tests/test_curriculum_matrix.py` contém 7 testes: contagens e referências dos catálogos atuais; determinismo e SHA-256 canônico; vínculos declarados, ausentes e não encontrados; exclusão de campos pessoais com sentinelas; exportações, escape de conteúdo e abstenção; CLI e proteção das entradas; rejeição de estruturas inválidas.
 
 O script não foi registrado em `scripts/testes_afetados.py` nem em `scripts/verify_consolidated_dossier.py`, porque esses arquivos estão reservados à outra faixa paralela (lote 10). A CI executa a suíte Python completa.
+
+## 7. Verificação offline (Lote Accelerated 12)
+
+A CLI passou a aceitar `--verify ARQUIVO`, sem alterar a geração nem as saídas anteriores. A verificação lê o arquivo com a mesma rejeição de chaves duplicadas e constantes inválidas usada nos catálogos e confere:
+
+- esquema `hirs-ultra.catalog.curriculum-matrix/v1` e versão `1.0.0`;
+- `matrix_sha256` recalculado sobre o JSON canônico do conteúdo sem o próprio digest;
+- presença da declaração de abstenção;
+- exclusão declarada de `personal_entries.narrative` e `personal_profile.alias` e ausência de chaves pessoais;
+- presença da lista `entries` e do objeto `summary`.
+
+Com `--expect-current-catalogs`, a matriz também é regenerada a partir dos catálogos atuais e o digest é comparado. Isso distingue uma matriz íntegra, mas gerada de outros catálogos. A saída é `hirs-ultra.catalog.curriculum-matrix-verification/v1`. Códigos de saída: 0 válida, 1 divergente ou inválida, 2 erro de uso ou de leitura.
+
+```bash
+python3 scripts/build_curriculum_matrix.py --verify matriz.json
+python3 scripts/build_curriculum_matrix.py --verify matriz.json --expect-current-catalogs
+```
+
+Na interface, a seção `#analise?secao=auditoria-catalogos` aceita `curriculum-matrix/v1` e verifica `matrix_sha256` via WebCrypto, com as mesmas regras de digest canônico, abstenção e campos privados. Ela mostra contagens descritivas declaradas na matriz e não a compara com os catálogos atuais.
