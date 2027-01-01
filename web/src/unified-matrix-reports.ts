@@ -97,21 +97,33 @@ export function buildUnifiedCatalogCrosswalk(foundation: Foundation): UnifiedCro
     }
   }
 
-  // SKAE records indexed by construct_ids
+  // SKAE records indexed by construct_ids.
+  // Mesmo universo da matriz de linhagem SKAE usada pela CLI (scripts/build_skae_lineage_matrix.py):
+  // candidatos SKAE, OTA e expansão, instrumentos do registro principal e registros presentes apenas
+  // na linhagem (estes sem constructos declarados). A primeira ocorrência de cada id prevalece.
   const skaeByNode = new Map<string, Set<string>>()
   const skaeFamiliesByNode = new Map<string, Set<string>>()
   const lineageRecords = foundation.skae_lineage?.records ?? {}
-  const allSkae = [
-    ...foundation.skae.candidates,
-    ...foundation.skae_ota.candidates,
-    ...foundation.skae_expansion.candidates,
-  ]
-  for (const cand of allSkae) {
-    const cid = lineageRecords[cand.id]?.canonical_id ?? ''
-    for (const nid of cand.construct_ids ?? []) {
+  const skaeCatalogIndex = new Map<string, { id: string; construct_ids?: string[] }>()
+  for (const cand of foundation.skae.candidates) {
+    skaeCatalogIndex.set(cand.id, cand)
+  }
+  for (const cand of [...foundation.skae_ota.candidates, ...foundation.skae_expansion.candidates]) {
+    if (!skaeCatalogIndex.has(cand.id)) skaeCatalogIndex.set(cand.id, cand)
+  }
+  for (const item of foundation.registry.instruments) {
+    if (!skaeCatalogIndex.has(item.id)) {
+      skaeCatalogIndex.set(item.id, { id: item.id, construct_ids: item.construct_ids ?? [] })
+    }
+  }
+  const skaeRecordIds = new Set<string>([...skaeCatalogIndex.keys(), ...Object.keys(lineageRecords)])
+  for (const recordId of skaeRecordIds) {
+    const cand = skaeCatalogIndex.get(recordId)
+    const cid = lineageRecords[recordId]?.canonical_id ?? ''
+    for (const nid of cand?.construct_ids ?? []) {
       if (!nid) continue
       const set = skaeByNode.get(nid) ?? new Set<string>()
-      set.add(cand.id)
+      set.add(recordId)
       skaeByNode.set(nid, set)
       if (cid) {
         const fset = skaeFamiliesByNode.get(nid) ?? new Set<string>()
@@ -161,7 +173,7 @@ export function buildUnifiedCatalogCrosswalk(foundation: Foundation): UnifiedCro
     version: '1.0.0',
     ontology_release: foundation.ontology.release,
     total_protocols_catalog: foundation.hmaa_library.protocols.length,
-    total_skae_records_catalog: allSkae.length,
+    total_skae_records_catalog: skaeRecordIds.size,
     total_skae_canonical_identities: Object.keys(foundation.skae_lineage?.identities ?? {}).length,
     total_crosswalk_nodes: rows.length,
     nodes_with_protocol_and_skae: rows.filter((r) => r.coverage_category === 'protocolo_e_skae').length,
