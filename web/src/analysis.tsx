@@ -945,6 +945,25 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setDateTo(parsed.dateTo)
     setElementQuery(parsed.elementQuery)
     setTargetSection(parsed.targetSection)
+    // Lote Accelerated 21: o endereço antigo 'secao=governanca-catalogos' é levado ao canônico aqui, onde o
+    // endereço recebido é lido. A sincronização abaixo só roda quando algum filtro muda; se a Análise já está
+    // aberta em 'auditoria-catalogos' e o endereço passa a ser o antigo, nenhum filtro muda e ela não rodaria.
+    const queryIndex = route.indexOf('?')
+    if (queryIndex >= 0 && new URLSearchParams(route.slice(queryIndex + 1)).get('secao') === 'governanca-catalogos') {
+      const canonical = analysisHref({
+        metodo: parsed.methodFilter,
+        macro: parsed.macroFilter,
+        contexto: parsed.contextFilter,
+        direcao: parsed.directionFilter,
+        origem: parsed.dateOriginFilter,
+        tipo: parsed.resultKindFilter,
+        de: parsed.dateFrom,
+        ate: parsed.dateTo,
+        busca: parsed.elementQuery,
+        secao: parsed.targetSection,
+      })
+      if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
+    }
   }, [route])
 
   useEffect(() => {

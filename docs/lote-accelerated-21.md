@@ -49,6 +49,14 @@ Na página `#catalogo`, a linhagem SKAE mostra o atalho "Abrir auditoria de gove
 - `web/src/analysis.tsx`: ao ler o endereço, `secao=governanca-catalogos` passa a ser tratado como `auditoria-catalogos`. Endereços antigos, copiados ou salvos, abrem a mesma seção, e o endereço é reescrito para o canônico pelo mecanismo já existente de registro dos filtros.
 - Nenhuma contagem, exportação, esquema ou texto de abstenção foi alterado. Sem `style=`.
 
+### 2.4 Falha no `push` #799 e causa encontrada
+
+Depois da primeira publicação (SHA `dcbf1541`), a execução `pull_request` #800 passou, e a execução `push` #799 falhou em 1 teste: `webkit-iphone`, shard 4/4, spec novo, no passo do endereço antigo. A seção `#auditoria-catalogos` estava visível e com foco, mas o endereço permaneceu `#analise?secao=governanca-catalogos` durante os 5 s da asserção. A asserção não foi alterada.
+
+Causa, reproduzida localmente com a versão publicada: a sincronização que registra os filtros no endereço só roda quando algum filtro ou `targetSection` muda. Se a Análise já está aberta com `targetSection` igual a `auditoria-catalogos` e o endereço passa a ser o antigo `secao=governanca-catalogos`, o valor lido continua `auditoria-catalogos`, nenhum estado muda e a sincronização não roda. O endereço antigo fica como está. No passo 2 do teste, isso acontece quando a ida a `#painel` e a volta ao endereço antigo são processadas pelo React antes de a Análise ser desmontada, de modo que ela continua montada. É uma corrida de agendamento, não reproduzida nas repetições locais do teste completo, mas reproduzida de forma determinística trocando apenas a consulta do endereço da Análise já aberta: o endereço permaneceu `#analise?secao=governanca-catalogos`.
+
+Correção determinística, sem temporizador: o efeito que lê o endereço recebido (`route`) passa a reescrever o endereço antigo para o canônico com `history.replaceState`, usando os filtros lidos desse mesmo endereço. Esse efeito roda sempre que o endereço recebido muda, inclusive quando a Análise continua montada. Depois da correção, trocar a consulta da Análise já aberta para o endereço antigo levou a `#analise?secao=auditoria-catalogos`, e abrir `#analise?busca=sono&secao=governanca-catalogos` levou a `#analise?busca=sono&secao=auditoria-catalogos`, preservando os demais filtros.
+
 ### 2.3 Testes
 
 - `web/e2e/skae-catalog-governance-link.spec.ts` (novo, 1 teste, 2 execuções em Chromium e WebKit): com consentimento sintético, confere o `href` do atalho, a navegação até `#auditoria-catalogos` com foco na seção e o título da verificação offline, a ausência de elemento `#governanca-catalogos`, a abertura direta pelo endereço antigo `#analise?secao=governanca-catalogos` com canonicalização, a abertura pelo endereço canônico, a ausência das sentinelas sintéticas de apelido e narrativa e `scrollWidth <= clientWidth` em 320 px.
@@ -67,21 +75,21 @@ Na página `#catalogo`, a linhagem SKAE mostra o atalho "Abrir auditoria de gove
 
 ## 4. Medições da verificação final
 
-Tempos de relógio no computador do agente, 2027-01-01 (UTC-3). Um único bloco integral, iniciado às 05:41 (UTC-3) e registrado em `/workspace/batch21/full-block.log` (fora do repositório). O registro da etapa Python foi salvo separadamente. O bloco rodou antes da inclusão deste documento, que não altera código nem testes.
+Tempos de relógio no computador do agente, 2027-01-01 (UTC-3). Um único bloco integral, iniciado às 06:26 (UTC-3) e registrado em `/workspace/batch21/full-block.log` (fora do repositório). O registro da etapa Python foi salvo separadamente. A tabela abaixo é do bloco integral repetido depois da correção da seção 2.4, com o código final. O primeiro bloco, anterior a essa correção, também passou com 157/157 Rust, 402/402 Python e 276/276 E2E (766,59 s). Um bloco intermediário foi invalidado porque a pasta `web/dist` foi refeita por outra compilação durante a execução, e o servidor E2E não iniciou; ele não indica falha de teste.
 
 | Etapa | Tempo (s) | Resultado |
 | --- | ---: | --- |
 | `git diff --check` | 0,01 | Exit 0 |
-| `npx tsc --noEmit` | 9,70 | Exit 0 |
-| `npx vite build` | 2,93 | Exit 0 |
-| `cargo fmt --all -- --check` | 0,56 | Exit 0 |
-| `cargo clippy --locked --all-targets -- -D warnings` | 24,19 | Exit 0 |
-| `cargo build --locked` | 0,16 | Exit 0 |
-| `cargo test --locked` | 132,75 | 157/157 |
-| `Python unittest` | 139,75 | 402/402 |
-| `gitleaks dir` | 7,73 | Exit 0, sem vazamentos |
-| `gitleaks git` | 5,39 | Exit 0, sem vazamentos |
+| `npx tsc --noEmit` | 9,58 | Exit 0 |
+| `npx vite build` | 2,82 | Exit 0 |
+| `cargo fmt --all -- --check` | 0,60 | Exit 0 |
+| `cargo clippy --locked --all-targets -- -D warnings` | 0,21 | Exit 0 |
+| `cargo build --locked` | 0,19 | Exit 0 |
+| `cargo test --locked` | 107,37 | 157/157 |
+| `Python unittest` | 136,87 | 402/402 |
+| `gitleaks dir` | 7,80 | Exit 0, sem vazamentos |
+| `gitleaks git` | 5,15 | Exit 0, sem vazamentos |
 | `actionlint` | 0,01 | Exit 0 |
-| `Playwright integral (--retries=0, portas 3419/3420)` | 766,59 | **276/276** |
+| `Playwright integral (--retries=0, portas 3419/3420)` | 773,99 | **276/276** |
 
 Nenhuma reexecução foi necessária no bloco integral. Tokens e CPU por agente: não medidos.
