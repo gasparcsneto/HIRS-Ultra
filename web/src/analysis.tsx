@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState , type ChangeEvent } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
   ATTACHMENT_STATUS_LABELS,
@@ -866,6 +866,14 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [sectionListOpen, setSectionListOpen] = useState(
     () => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 480px)').matches,
   )
+  const sectionListRef = useRef<HTMLDetailsElement>(null)
+  // O evento toggle de <details> é assíncrono. Se o usuário fecha a lista e filtra antes de o evento
+  // atualizar sectionListOpen, a propriedade open do React continua verdadeira e não altera o DOM.
+  useLayoutEffect(() => {
+    if ((sectionGroupFilter !== 'todas' || sectionSearch.trim() !== '') && sectionListRef.current) {
+      sectionListRef.current.open = true
+    }
+  }, [sectionGroupFilter, sectionSearch])
   const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit' | 'ontology_integrity_audit' | 'scientific_reference_audit' | 'protocol_indicator_audit' | 'unified_matrix_summary' | 'curriculum_matrix'>('todos')
   const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
   const [catalogAuditVer, setCatalogAuditVer] = useState<LocalCatalogAuditVerification | null>(null)
@@ -4890,6 +4898,7 @@ const HIAT_CLI_COMMAND = [
             </p>
           </div>
           <details
+            ref={sectionListRef}
             className="section-jump-disclosure"
             data-testid="analysis-section-list-disclosure"
             open={sectionListOpen || sectionGroupFilter !== 'todas' || sectionSearch.trim() !== ''}
@@ -10065,9 +10074,12 @@ const HIAT_CLI_COMMAND = [
                             onClick={(e) => {
                               e.preventDefault()
                               setTargetSection(dom.section_anchor)
-                              const el = document.getElementById(dom.section_anchor)
+                              // 'cobertura' é tratada pelo título da Análise, que não tem o id 'cobertura'.
+                              const el = document.getElementById(
+                                dom.section_anchor === 'cobertura' ? 'analysis-page-title' : dom.section_anchor,
+                              )
                               el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                              el?.focus()
+                              if (dom.section_anchor !== 'cobertura') el?.focus()
                             }}
                           >
                             #{dom.section_anchor}

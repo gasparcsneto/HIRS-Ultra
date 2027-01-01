@@ -26,9 +26,12 @@ class SelecaoTest(unittest.TestCase):
     def test_interface_seleciona_playwright(self):
         plan = ta.select(["web/src/analysis.tsx", "web/src/style.css"])
         self.assertEqual(plan["modo"], "parcial")
-        self.assertEqual(plan["suites"], ["playwright"])
+        self.assertEqual(plan["suites"], ["python", "playwright"])
+        self.assertEqual(plan["python"], ["tests.test_integridade_links_internos"])
         self.assertIn("npm --prefix web run build", plan["comandos"])
         self.assertIn("cargo build --locked", plan["comandos"])
+        estilo = ta.select(["web/src/style.css"])
+        self.assertEqual(estilo["suites"], ["playwright"])
 
     def test_pesquisa_rust_seleciona_rust_e_playwright(self):
         plan = ta.select(["server/src/research/graph.rs"])
@@ -56,7 +59,7 @@ class SelecaoTest(unittest.TestCase):
     def test_uniao_de_areas_diferentes(self):
         plan = ta.select(["web/src/main.tsx", "scripts/skae.py"])
         self.assertEqual(plan["suites"], ["python", "playwright"])
-        self.assertEqual(plan["python"], ["tests.test_skae"])
+        self.assertEqual(plan["python"], ["tests.test_integridade_links_internos", "tests.test_skae"])
 
     def test_deterministico_independe_da_ordem_e_de_repeticoes(self):
         a = ta.select(["scripts/tpae.py", "web/src/main.tsx", "scripts/tpae.py"])
@@ -212,7 +215,7 @@ class GitTest(unittest.TestCase):
             self.assertEqual(changed, ["web/src/main.tsx"])
             plan = ta.select(changed)
             self.assertEqual(plan["modo"], "parcial")
-            self.assertEqual(plan["suites"], ["playwright"])
+            self.assertEqual(plan["suites"], ["python", "playwright"])
             self.assertEqual(plan["motivos_integral"], [])
 
             # A consulta direta ao Git ignora apenas os caminhos marcados pelas regras.
@@ -303,7 +306,7 @@ class GitTest(unittest.TestCase):
                                "--arquivo", "web/src/main.tsx"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         plan = json.loads(proc.stdout)
-        self.assertEqual(plan["suites"], ["playwright"])
+        self.assertEqual(plan["suites"], ["python", "playwright"])
         self.assertIsNone(plan["base"])
 
 

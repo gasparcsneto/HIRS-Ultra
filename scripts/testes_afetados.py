@@ -132,9 +132,13 @@ def classify(path: str):
     if path.startswith("catalog/") or path.startswith("schemas/"):
         return {"rust", "python", "playwright"}, {PYTHON_ALL}, None
     if path.startswith("web/src/") or path in {"web/index.html", "web/tsconfig.json"}:
-        return {"playwright"}, set(), None
+        if path == "web/src/style.css" or path == "web/tsconfig.json":
+            return {"playwright"}, set(), None
+        return {"python", "playwright"}, {"tests.test_integridade_links_internos"}, None
     if path.startswith("web/e2e/"):
         return {"playwright"}, set(), None
+    if path == "server/src/research/hmaa.rs":
+        return {"rust", "python", "playwright"}, {"tests.test_integridade_links_internos"}, None
     if path.startswith("server/src/") and path.endswith(".rs"):
         return {"rust", "playwright"}, set(), None
     if path.startswith("tests/") and path.endswith(".py"):
