@@ -10065,9 +10065,12 @@ const HIAT_CLI_COMMAND = [
                             onClick={(e) => {
                               e.preventDefault()
                               setTargetSection(dom.section_anchor)
-                              const el = document.getElementById(dom.section_anchor)
+                              // 'cobertura' é tratada pelo título da Análise, que não tem o id 'cobertura'.
+                              const el = document.getElementById(
+                                dom.section_anchor === 'cobertura' ? 'analysis-page-title' : dom.section_anchor,
+                              )
                               el?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                              el?.focus()
+                              if (dom.section_anchor !== 'cobertura') el?.focus()
                             }}
                           >
                             #{dom.section_anchor}
