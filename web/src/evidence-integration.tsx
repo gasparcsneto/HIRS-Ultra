@@ -3516,6 +3516,7 @@ const AUXILIARY_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.auxiliary-catalog-au
 const OPERATIONAL_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.operational-catalogs-audit/v1'
 const CATALOG_GOVERNANCE_SUMMARY_SCHEMA = 'hirs-ultra.analysis.catalog-governance-summary/v1'
 const UNIFIED_MATRIX_SUMMARY_SCHEMA = 'hirs-ultra.catalog.unified-matrix-summary/v1'
+const CURRICULUM_MATRIX_SCHEMA = 'hirs-ultra.catalog.curriculum-matrix/v1'
 const CATALOG_AUDIT_SCHEMA_TO_KIND: Record<string, CustodyArtifactKind> = {
   [ONTOLOGY_INTEGRITY_AUDIT_SCHEMA]: 'ontology_integrity_audit',
   [SCIENTIFIC_REFERENCE_AUDIT_SCHEMA]: 'scientific_reference_audit',
@@ -6790,6 +6791,7 @@ export const CATALOG_AUDIT_SCHEMAS = [
   'hirs-ultra.analysis.operational-catalogs-audit/v1',
   'hirs-ultra.analysis.catalog-governance-summary/v1',
   'hirs-ultra.catalog.unified-matrix-summary/v1',
+  'hirs-ultra.catalog.curriculum-matrix/v1',
 ] as const
 
 export type CatalogAuditSchema = (typeof CATALOG_AUDIT_SCHEMAS)[number]
@@ -6832,6 +6834,17 @@ export interface UnifiedMatrixVerificationDetails {
   nodes_with_protocol_and_skae: number
 }
 
+export interface CurriculumMatrixVerificationDetails {
+  entries_total: number
+  curriculum_entries: number
+  questionnaire_items: number
+  curation_candidates: number
+  entries_with_declared_links: number
+  entries_without_declared_links: number
+  resolved_references: number
+  unresolved_references: number
+}
+
 export interface LocalCatalogAuditVerification {
   schema: 'hirs-ultra.analysis.catalog-audit-verification/v1'
   version: '1.0.0'
@@ -6850,6 +6863,7 @@ export interface LocalCatalogAuditVerification {
   summary_entries: Array<{ key: string; value: string }>
   governance_details?: CatalogGovernanceVerificationDetails
   unified_matrix_details?: UnifiedMatrixVerificationDetails
+  curriculum_matrix_details?: CurriculumMatrixVerificationDetails
   errors: string[]
   verification_sha256: string
 }
@@ -6866,12 +6880,17 @@ export async function verifyCatalogAuditOffline(
   const detectedSchema = typeof root.schema === 'string' ? root.schema.trim() : ''
   if (!CATALOG_AUDIT_SCHEMAS.includes(detectedSchema as CatalogAuditSchema)) {
     throw new Error(
-      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1, catalog-governance-summary/v1 ou unified-matrix-summary/v1.`,
+      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1, catalog-governance-summary/v1, unified-matrix-summary/v1 ou curriculum-matrix/v1.`,
     )
   }
   const isGovSummary = detectedSchema === CATALOG_GOVERNANCE_SUMMARY_SCHEMA
   const isUnifiedMatrix = detectedSchema === UNIFIED_MATRIX_SUMMARY_SCHEMA
-  const hashField = isGovSummary || isUnifiedMatrix ? 'summary_sha256' : 'audit_sha256'
+  const isCurriculumMatrix = detectedSchema === CURRICULUM_MATRIX_SCHEMA
+  const hashField = isCurriculumMatrix
+    ? 'matrix_sha256'
+    : isGovSummary || isUnifiedMatrix
+      ? 'summary_sha256'
+      : 'audit_sha256'
   const declaredSha = typeof root[hashField] === 'string' ? (root[hashField] as string).trim() : ''
   if (!isSha256Hex64(declaredSha)) {
     throw new Error(`Campo '${hashField}' ausente ou inválido na auditoria de catálogo.`)
@@ -6933,6 +6952,7 @@ export async function verifyCatalogAuditOffline(
   let governanceStructureOk = true
   let governanceDetails: CatalogGovernanceVerificationDetails | undefined
   let unifiedMatrixDetails: UnifiedMatrixVerificationDetails | undefined
+  let curriculumMatrixDetails: CurriculumMatrixVerificationDetails | undefined
 
   if (isGovSummary) {
     structuralValid = Boolean(summaryObj.governance_valid)
@@ -7035,6 +7055,34 @@ export async function verifyCatalogAuditOffline(
     }
   }
 
+  if (isCurriculumMatrix) {
+    const structureErrors: string[] = []
+    if (root.version !== '1.0.0') {
+      structureErrors.push("Versão inesperada na matriz de currículo: '" + String(root.version ?? '') + "'.")
+    }
+    if (!Array.isArray(root.entries)) structureErrors.push("Lista 'entries' ausente ou inválida na matriz de currículo.")
+    if (!root.summary || typeof root.summary !== 'object' || Array.isArray(root.summary)) {
+      structureErrors.push("Objeto 'summary' ausente ou inválido na matriz de currículo.")
+    }
+    if (structureErrors.length > 0) {
+      governanceStructureOk = false
+      errors.push(...structureErrors)
+    }
+    structuralValid = structureErrors.length === 0
+    structuralErrorsCount = structureErrors.length
+    const count = (key: string) => (typeof summaryObj[key] === 'number' ? (summaryObj[key] as number) : 0)
+    curriculumMatrixDetails = {
+      entries_total: count('entries_total'),
+      curriculum_entries: count('curriculum_entries'),
+      questionnaire_items: count('questionnaire_items'),
+      curation_candidates: count('curation_candidates'),
+      entries_with_declared_links: count('entries_with_declared_links'),
+      entries_without_declared_links: count('entries_without_declared_links'),
+      resolved_references: count('resolved_references'),
+      unresolved_references: count('unresolved_references'),
+    }
+  }
+
   const baseResult = {
     schema: 'hirs-ultra.analysis.catalog-audit-verification/v1' as const,
     version: '1.0.0' as const,
@@ -7059,6 +7107,7 @@ export async function verifyCatalogAuditOffline(
     summary_entries: summaryEntries,
     ...(governanceDetails ? { governance_details: governanceDetails } : {}),
     ...(unifiedMatrixDetails ? { unified_matrix_details: unifiedMatrixDetails } : {}),
+    ...(curriculumMatrixDetails ? { curriculum_matrix_details: curriculumMatrixDetails } : {}),
     verification_sha256: verificationSha,
   }
 }
@@ -7088,6 +7137,11 @@ export function buildCatalogAuditVerificationCsv(
     }
     for (const c of result.governance_details.cross_checks) {
       lines.push(['governance_cross_check', c.check_id, `${c.status} | ${c.detail}`].map(csvEsc).join(','))
+    }
+  }
+  if (result.curriculum_matrix_details) {
+    for (const [k, v] of Object.entries(result.curriculum_matrix_details)) {
+      lines.push(['curriculum_matrix', k, String(v)].map(csvEsc).join(','))
     }
   }
   if (result.unified_matrix_details) {
