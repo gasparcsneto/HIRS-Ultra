@@ -12230,7 +12230,16 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                               por macrodomínio e categoria de cobertura observada.
                               {loaded.filters_applied && ' O resumo foi gerado com filtro de cobertura ou de busca; a distribuição descreve apenas esse recorte.'}
                             </p>
-                            <UnifiedMacroCoverageDistribution distribution={d} idPrefix="catalog-unified" />
+                            <UnifiedMacroCoverageDistribution
+                              distribution={d}
+                              idPrefix="catalog-unified"
+                              explorerHrefForMacro={(macroId) => '#matriz-unificada?macro=' + encodeURIComponent(macroId)}
+                            />
+                            <p className="muted small" data-testid="catalog-unified-explorer-macro-note">
+                              O atalho "Abrir no explorador" de cada linha abre a matriz unificada de catálogos desta edição
+                              já filtrada por aquele macrodomínio. As contagens do explorador vêm dos catálogos carregados na edição
+                              e podem diferir das contagens do arquivo carregado aqui.
+                            </p>
                             <p className="muted small" data-testid="catalog-unified-distribution-check">
                               Nós na lista do cruzamento: {d.nodes_counted + d.rows_ignored}
                               {loaded.declared_nodes !== null && <> · nós declarados no resumo: {loaded.declared_nodes}</>}

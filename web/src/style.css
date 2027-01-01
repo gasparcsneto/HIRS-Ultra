@@ -2862,3 +2862,7 @@ dd { margin: 0; overflow-wrap: anywhere; }
   .unified-dist-row { grid-template-columns: minmax(0, 1fr) 3rem; }
   .unified-dist-label { grid-column: 1 / -1; }
 }
+
+/* Lote Accelerated 17: atalho por macrodomínio da auditoria de catálogos para o explorador filtrado. */
+.unified-dist-explorer-link { white-space: nowrap; }
+.unified-matrix-page [data-testid="unified-filter-address"] code { overflow-wrap: anywhere; word-break: break-word; }

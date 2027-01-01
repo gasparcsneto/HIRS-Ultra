@@ -124,11 +124,13 @@ export function UnifiedMacroCoverageDistribution({
   idPrefix,
   onSelectMacro,
   selectedMacro,
+  explorerHrefForMacro,
 }: {
   distribution: MacroCoverageDistribution
   idPrefix: string
   onSelectMacro?: (macroId: string) => void
   selectedMacro?: string
+  explorerHrefForMacro?: (macroId: string) => string
 }) {
   const maxTotal = distribution.rows.reduce((m, r) => Math.max(m, r.total), 0)
   return (
@@ -186,6 +188,7 @@ export function UnifiedMacroCoverageDistribution({
               <th scope="col">Apenas registro SKAE</th>
               <th scope="col">Nós no cruzamento</th>
               {onSelectMacro && <th scope="col">Filtro</th>}
+              {explorerHrefForMacro && <th scope="col">Explorador</th>}
             </tr>
           </thead>
           <tbody>
@@ -209,6 +212,18 @@ export function UnifiedMacroCoverageDistribution({
                     </button>
                   </td>
                 )}
+                {explorerHrefForMacro && (
+                  <td>
+                    <a
+                      className="text-link unified-dist-explorer-link"
+                      href={explorerHrefForMacro(row.macrodominio_id)}
+                      data-testid={idPrefix + '-explorer-' + row.macrodominio_id}
+                      aria-label={'Abrir no explorador da matriz unificada o macrodomínio ' + row.macrodominio_label + ' (' + row.total + ' nós)'}
+                    >
+                      Abrir no explorador
+                    </a>
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
@@ -220,6 +235,7 @@ export function UnifiedMacroCoverageDistribution({
               <td>{distribution.totals.apenas_skae}</td>
               <td>{distribution.nodes_counted}</td>
               {onSelectMacro && <td />}
+              {explorerHrefForMacro && <td />}
             </tr>
           </tfoot>
         </table>
