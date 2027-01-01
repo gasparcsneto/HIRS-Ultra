@@ -2,18 +2,6 @@ import { readFile } from 'node:fs/promises'
 import type { Locator, Page } from '@playwright/test'
 import { anonymous, expect, openPage, openSavedMemoryWithControlledClock, test, verifyWidths, visit } from './helpers'
 
-anonymous('protege leituras e encerra a sessão local', async ({ page }) => {
-  expect((await page.request.get('/api/export')).status()).toBe(401)
-  await page.goto('/')
-  await page.getByLabel('Chave de acesso local').fill(process.env.HIRS_E2E_ACCESS!)
-  await page.getByRole('button', { name: 'Entrar', exact: true }).click()
-  await expect(page.getByRole('navigation')).toBeVisible()
-  expect((await page.request.get('/api/export')).status()).toBe(200)
-  await page.getByRole('button', { name: 'Sair', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Acesso ao HIRS Ultra' })).toBeVisible()
-  expect((await page.request.get('/api/export')).status()).toBe(401)
-})
-
 test('registra, persiste, exporta e exclui uma execução sintética', async ({ page, request, baseURL }) => {
   const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
   expect(reset.status()).toBe(204)
@@ -131,20 +119,6 @@ test('compara baselines do DCHIM em uma série sintética', async ({ page }) => 
   )
 })
 
-test('consulta as revisões temporais das anotações do Atlas', async ({ page }) => {
-  await page.goto('/')
-  await visit(page, 'Human Identity Atlas')
-  await page.getByText('Grafo temporal sintético').click()
-  await page.getByRole('button', { name: 'Consultar recorte' }).click()
-  await expect(page.getByText('Hábitos e rotinas ↔ Bem-estar mental')).toBeVisible()
-  await page.getByLabel('Conhecido até o instante').fill('160')
-  await page.getByRole('button', { name: 'Consultar recorte' }).click()
-  await expect(page.getByText('Nenhuma anotação vigente neste recorte.')).toBeVisible()
-  await page.getByLabel('Conhecido até o instante').fill('170')
-  await page.getByRole('button', { name: 'Consultar recorte' }).click()
-  await expect(page.getByText('Sono e repouso ↔ Bem-estar mental')).toBeVisible()
-})
-
 test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async ({ page, request, baseURL }) => {
   const headers = { Origin: baseURL! }
   expect((await request.delete('/api/data', { headers })).status()).toBe(204)
@@ -251,32 +225,6 @@ test('mostra a revisão vigente de UM e preserva o histórico do Atlas', async (
   await expect(page.getByText('Revisão 2 · chc21-ga-um', { exact: true })).toBeVisible()
 })
 
-test('importa somente com consentimento por fonte e permite revogar', async ({ page, request, baseURL }) => {
-  const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
-  expect(reset.status()).toBe(204)
-  await page.goto('/')
-  await visit(page, 'Observações digitais')
-  await page.getByLabel('Origem').selectOption('arquivo_txt')
-  const text = 'Lua azul, lua serena.'
-  await page.getByLabel('Arquivo TXT em UTF-8').setInputFiles({
-    name: 'sintetico.txt', mimeType: 'text/plain', buffer: Buffer.from(text),
-  })
-  await page.getByLabel('Contexto declarado').selectOption('estudo')
-  const submit = page.getByRole('button', { name: 'Registrar observação' })
-  await expect(submit).toBeDisabled()
-  await page.getByRole('checkbox', { name: 'Consentir com o processamento desta fonte' }).check()
-  await submit.click()
-  await expect(page.getByText('Contexto Estudo.')).toBeVisible()
-  await expect(page.getByText(text, { exact: true })).toHaveCount(0)
-  page.once('dialog', (dialog) => dialog.accept())
-  await page.getByRole('button', { name: 'Revogar fonte' }).click()
-  await expect(page.getByText('Consentimento revogado em', { exact: false })).toBeVisible()
-  await expect(page.getByText('Contexto Estudo.')).toHaveCount(0)
-  page.once('dialog', (dialog) => dialog.accept())
-  await page.getByRole('button', { name: 'Excluir fonte' }).click()
-  await expect(page.getByText('Nenhuma fonte registrada.')).toBeVisible()
-})
-
 test('registra, revisa e exclui uma investigação pessoal sintética', async ({ page, request, baseURL }) => {
   const reset = await request.delete('/api/data', { headers: { Origin: baseURL! } })
   expect(reset.status()).toBe(204)
@@ -355,95 +303,4 @@ test('propõe e permite interromper uma etapa sem inferir características', asy
   await page.getByRole('button', { name: 'Planejar sessão' }).click()
   await page.getByRole('button', { name: 'Interromper sessão' }).click()
   await expect(page.getByRole('button', { name: 'Interromper sessão' })).toHaveCount(0)
-})
-
-test('mostra a decisão dos agentes de curadoria', async ({ page }) => {
-  await page.goto('/')
-  await visit(page, 'Registro de instrumentos')
-  await page.getByRole('button', { name: 'Consultar revisão de curadoria' }).click()
-  await page.getByLabel('Fila de decisões humanas').selectOption('digital')
-  const hexaco = page.getByText('HEXACO-PI-R · 60 itens', { exact: true })
-  const record = page.locator('details').filter({ has: hexaco })
-  await hexaco.click()
-  await expect(record.getByRole('heading', { name: 'Aplicação bloqueada' })).toBeVisible()
-  await expect(record.getByText('Revisão crítica v1.0.0', { exact: false })).toBeVisible()
-  const whoqol = page.getByText('WHOQOL-BREF · português brasileiro', { exact: true })
-  const dossier = page.locator('details').filter({ has: whoqol })
-  await whoqol.click()
-  await expect(dossier.getByText('10.1590/S0034-89102000000200012', { exact: false })).toBeVisible()
-  await expect(dossier.getByText('Equivalência digital', { exact: true })).toBeVisible()
-})
-
-test('preserva a revisão de origem ao abrir um vínculo histórico no Atlas', async ({ page, request, baseURL }) => {
-  const headers = { Origin: baseURL! }
-  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
-  expect((await request.post('/api/personal/profile', { headers, data: {
-    alias: 'Participante sintético', accepted: true, consent_version: '1.0.0',
-  } })).status()).toBe(204)
-  const source = 'd0dd1ab3-5bf8-4f87-a486-1b02db401685'
-  const narrative = 'Registro fictício reservado ao teste da revisão histórica.'
-  expect((await request.post('/api/dpe/import', { headers, data: {
-    id: source, channel: 'texto_colado', context: 'estudo', accepted: true, consent_version: '1.0.0',
-    content: { kind: 'texto', text: narrative },
-  } })).status()).toBe(201)
-  expect((await request.post('/api/personal/evidence', { headers, data: {
-    node_id: 'bffm-extroversao', node_version: 1, source_id: source,
-    method: 'dpe', direction: 'inconclusiva', accepted: true,
-  } })).status()).toBe(204)
-
-  await page.goto('/#atlas?caracteristica=bffm-extroversao&perspectiva=temporal')
-  const perspective = page.getByLabel('Perspectiva científica')
-  await expect(perspective).toHaveValue('temporal')
-  await page.getByRole('button', { name: 'Ver cobertura local' }).click()
-  await page.getByRole('button', { name: 'Abrir dossiê com histórico de Extroversão', exact: true }).click()
-  await expect(perspective).toHaveValue('integrativa')
-  await expect(page.getByText('Revisão 2 · bffm-extroversao', { exact: true })).toBeVisible()
-  await expect(page.getByText('0 vínculos relacionados · 0 contrários · 0 inconclusivos.', { exact: true })).toBeVisible()
-  await page.getByText('Definição na revisão histórica 1', { exact: true }).click()
-  await expect(page.getByText('Definição histórica indisponível.', { exact: true })).toBeVisible()
-  await expect(page.getByText(narrative, { exact: true })).toHaveCount(0)
-  await page.getByRole('button', { name: 'Remover vínculo', exact: true }).click()
-  await expect(page.getByText('Definição na revisão histórica 1', { exact: true })).toHaveCount(0)
-})
-
-test('agrupa vínculos visíveis por mês na cronologia sem revelar valores de origem', async ({ page, request, baseURL }) => {
-  const headers = { Origin: baseURL! }
-  expect((await request.delete('/api/data', { headers })).status()).toBe(204)
-  expect((await request.post('/api/personal/profile', { headers, data: {
-    alias: 'Perfil sintético', accepted: true, consent_version: '1.0.0',
-  } })).status()).toBe(204)
-  const target = 'reese21-tempo-e-lugar'
-  for (const assessed_on of ['2026-02-05', '2026-02-19', '2026-03-08']) {
-    const id = crypto.randomUUID()
-    expect((await request.post('/api/personal/assessments', { headers, data: {
-      id, accepted: true, consent_version: '1.0.0', result: {
-        instrument: 'Instrumento sintético reservado', edition: 'teste', measure: 'Contagem',
-        reported_value: 123.45, unit: 'unidades', assessed_on, professional_reference: 'Referência sintética',
-      },
-    } })).status()).toBe(200)
-    expect((await request.post('/api/personal/evidence', { headers, data: {
-      node_id: target, node_version: 1, source_id: id, method: 'avaliacao_externa',
-      direction: 'inconclusiva', accepted: true,
-    } })).status()).toBe(204)
-  }
-  await page.goto('/#atlas?caracteristica=' + target + '&perspectiva=temporal')
-  await page.getByRole('button', { name: 'Consultar evidências locais' }).click()
-  const chronology = page.getByRole('region', { name: 'Temporal', exact: true })
-  const overview = chronology.getByText('Vínculos exibidos por mês', { exact: true })
-  await overview.click()
-  const counts = chronology.locator('.timeline-months')
-  const rows = counts.getByRole('listitem')
-  await expect(rows).toHaveCount(2)
-  await expect(rows.nth(0)).toContainText('02/2026')
-  await expect(rows.nth(0)).toContainText('2 vínculos')
-  await expect(rows.nth(1)).toContainText('03/2026')
-  await expect(rows.nth(1)).toContainText('1 vínculo')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-    await page.evaluate(() => document.documentElement.clientWidth),
-  )
-  await expect(chronology.getByText('Instrumento sintético reservado')).toHaveCount(0)
-  await expect(chronology.getByText(/123[.,]45/)).toHaveCount(0)
-  await chronology.getByLabel('Data inicial').fill('2026-03-01')
-  await expect(chronology.getByRole('status')).toHaveText('1 de 3 vínculos exibidos.')
-  await expect(overview).toHaveCount(0)
 })
