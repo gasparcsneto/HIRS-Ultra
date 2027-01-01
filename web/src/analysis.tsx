@@ -1,6 +1,16 @@
 import { useEffect, useMemo, useRef, useState , type ChangeEvent } from 'react'
 import { api, latestOntologyNodes, type Foundation } from './api'
 import {
+  ATTACHMENT_STATUS_LABELS,
+  ARCHIVAL_CATALOG_ATTACHMENT_ABSTENTION,
+  buildArchivalCatalogAttachmentBundle,
+  compareSnapshotCatalogAttachments,
+  unwrapSnapshotForComparator,
+  verifyCatalogAttachment,
+  type CatalogAttachmentCheck,
+  type SnapshotAttachmentComparison,
+} from './archival-catalog-attachments'
+import {
   analysisHref, atlasHref, auditLocalSnapshotSeries, buildPrintableArchivalHtml, buildPrintableReproducibilityBundleHtml, buildPrintableSnapshotDiffHtml, buildPrintableSnapshotSeriesHtml, buildSnapshotSeriesSvg, compareConsolidatedDossierSnapshots, compareLocalSnapshotsOffline, fetchArchivalDossierManifest, fetchAtlasDomainCoverage, fetchConsentGovernanceAudit, fetchConsolidatedDossier, fetchDigitalSourcesAudit, fetchInvestigationPlansAudit, fetchPersonalEntriesAudit, fetchReproducibilityBundle, fetchStructuralIntegrityAudit, observationDateOrigin, resultKinds, verifyConsolidatedDossier, verifyReproducibilityBundleOffline,
   CUSTODY_ABSTENTION_TEXT,
   appendCustodyLedgerOffline,
@@ -783,6 +793,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [atlasQuery, setAtlasQuery] = useState('')
   const [atlasExportStatus, setAtlasExportStatus] = useState('')
   const [archivalManifest, setArchivalManifest] = useState<ArchivalDossierManifest>()
+  const [catalogAttachments, setCatalogAttachments] = useState<{ name: string; check: CatalogAttachmentCheck; raw: unknown }[]>([])
+  const [catalogAttachmentError, setCatalogAttachmentError] = useState('')
+  const [catalogAttachmentStatus, setCatalogAttachmentStatus] = useState('')
+  const [hideAttachmentComparison, setHideAttachmentComparison] = useState<SnapshotAttachmentComparison | null>(null)
   const [hideSnapA, setHideSnapA] = useState<unknown>(null)
   const [hideSnapALabel, setHideSnapALabel] = useState('')
   const [hideSnapB, setHideSnapB] = useState<unknown>(null)
@@ -3230,6 +3244,51 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setAtlasExportStatus(`Mapa de cobertura Atlas ↔ 12 domínios exportado em CSV (${filteredAtlasNodes.length} nós no recorte, SHA-256 ${atlasDomainCoverage.atlas_coverage_sha256.slice(0, 12)}…).`)
   }
 
+  const handleCatalogAttachmentSelected = async (file: File | null) => {
+    if (!file) return
+    setCatalogAttachmentError('')
+    setCatalogAttachmentStatus('')
+    try {
+      const raw: unknown = JSON.parse(await file.text())
+      const check = await verifyCatalogAttachment(raw, file.name)
+      if (!check.valid) {
+        setCatalogAttachmentError(`Anexo ${file.name} inválido: ${check.errors.join(' ')}`)
+        return
+      }
+      setCatalogAttachments((prev) => [...prev.filter((a) => a.check.attachment_kind !== check.attachment_kind), { name: file.name, check, raw }])
+      setCatalogAttachmentStatus(`Anexo ${check.attachment_kind} verificado via WebCrypto (${check.digest_field} ${check.declared_sha256.slice(0, 12)}…).`)
+    } catch (err) {
+      setCatalogAttachmentError(err instanceof Error ? err.message : 'Arquivo JSON inválido.')
+    }
+  }
+
+  const exportArchivalCatalogAttachmentBundle = async () => {
+    if (!archivalManifest || catalogAttachments.length === 0) return
+    try {
+      const exportedAt = new Date().toISOString()
+      const stamp = exportedAt.slice(0, 19).replace(/[:T]/g, '-')
+      const envelope = await buildArchivalCatalogAttachmentBundle(
+        archivalManifest as unknown as Record<string, unknown>,
+        catalogAttachments.map((a) => a.raw),
+        exportedAt,
+      )
+      triggerDownload(
+        `hirs-pacote-arquivavel-com-anexos-${stamp}.json`,
+        JSON.stringify(envelope, null, 2),
+        'application/json;charset=utf-8',
+      )
+      setCatalogAttachmentStatus(`Pacote arquivável com ${envelope.catalog_attachments.length} anexo(s) de catálogo exportado (índice SHA-256 ${envelope.attachment_index_sha256.slice(0, 12)}…).`)
+    } catch (err) {
+      setCatalogAttachmentError(err instanceof Error ? err.message : 'Falha ao montar o pacote com anexos.')
+    }
+  }
+
+  const clearCatalogAttachments = () => {
+    setCatalogAttachments([])
+    setCatalogAttachmentError('')
+    setCatalogAttachmentStatus('Anexos de catálogo removidos. A exportação padrão do pacote arquivável não muda.')
+  }
+
   const exportArchivalBundleJson = () => {
     if (!archivalManifest) return
     const exportedAt = new Date().toISOString()
@@ -3283,8 +3342,11 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setHideDiffBusy(true)
     setHideDiffError('')
     try {
-      const report = await compareLocalSnapshotsOffline(rawA, rawB)
+      const report = await compareLocalSnapshotsOffline(unwrapSnapshotForComparator(rawA), unwrapSnapshotForComparator(rawB))
       setHideDiffReport(report)
+      setHideAttachmentComparison(
+        await compareSnapshotCatalogAttachments(rawA, rawB, hideSnapALabel || 'Snapshot A', hideSnapBLabel || 'Snapshot B'),
+      )
       setHideDiffStatus(
         report.both_self_integrity_valid
           ? `Comparação local concluída com integridade SHA-256 verificada para A e B (${report.domains_modified_count + report.domains_added_count + report.domains_removed_count} domínios alterados, ${report.tables_modified_count} tabelas com variação).`
@@ -3292,6 +3354,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
       )
     } catch (err) {
       setHideDiffReport(null)
+      setHideAttachmentComparison(null)
       setHideDiffError(err instanceof Error ? err.message : 'Falha ao comparar snapshots localmente.')
     } finally {
       setHideDiffBusy(false)
@@ -3357,6 +3420,7 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
     setHideSnapB(null)
     setHideSnapBLabel('')
     setHideDiffReport(null)
+    setHideAttachmentComparison(null)
     setHideDiffError('')
     setHideDiffStatus('Comparação de snapshots limpa.')
     if (hideInputARef.current) hideInputARef.current.value = ''
@@ -10067,6 +10131,68 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </div>
               </div>
 
+              <div className="card archival-catalog-attachments" data-testid="archival-catalog-attachments">
+                <h3>Anexos descritivos de matrizes de catálogo (archival-catalog-attachment-bundle/v1)</h3>
+                <p className="muted small">
+                  Carregue localmente o resumo unificado (<code>unified-matrix-summary/v1</code>, gerado por <code>scripts/build_unified_catalog_matrix.py</code>) e/ou a matriz de currículo, questionário e curadoria (<code>curriculum-matrix/v1</code>, gerada por <code>scripts/build_curriculum_matrix.py</code>). Cada anexo é verificado aqui via WebCrypto SHA-256, sem envio ao servidor. A exportação gera um envelope novo que envolve, sem alterar, o pacote arquivável <code>archival-dossier-bundle/v1</code>; o botão padrão acima continua exportando o pacote v1.
+                </p>
+                <label htmlFor="archival-catalog-attachment-input"><strong>Anexar matriz de catálogo (JSON)</strong></label>
+                <input
+                  id="archival-catalog-attachment-input"
+                  className="archival-catalog-attachment-file"
+                  data-testid="archival-catalog-attachment-input"
+                  type="file"
+                  accept=".json,application/json"
+                  onChange={(e) => void handleCatalogAttachmentSelected(e.target.files?.[0] ?? null)}
+                />
+                {catalogAttachments.length > 0 && (
+                  <div className="table-scroll">
+                    <table data-testid="archival-catalog-attachments-table">
+                      <thead>
+                        <tr>
+                          <th>Anexo</th>
+                          <th>Esquema</th>
+                          <th>Campo de digest</th>
+                          <th>SHA-256 declarado</th>
+                          <th>WebCrypto</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {catalogAttachments.map((a) => (
+                          <tr key={a.check.attachment_kind}>
+                            <td><code>{a.check.attachment_kind}</code></td>
+                            <td><code>{a.check.schema}</code></td>
+                            <td><code>{a.check.digest_field}</code></td>
+                            <td><code className="archival-sha-code">{a.check.declared_sha256}</code></td>
+                            <td>{a.check.valid ? 'íntegro' : 'divergente'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                <div className="analysis-export-bar" role="group" aria-label="Exportação do pacote arquivável com anexos de catálogo">
+                  <button
+                    type="button"
+                    className="button secondary"
+                    data-testid="archival-catalog-attachment-export"
+                    disabled={catalogAttachments.length === 0}
+                    onClick={() => void exportArchivalCatalogAttachmentBundle()}
+                  >
+                    Exportar pacote arquivável com anexos de catálogo (JSON)
+                  </button>
+                  <button type="button" className="button secondary" onClick={clearCatalogAttachments} disabled={catalogAttachments.length === 0}>
+                    Remover anexos de catálogo
+                  </button>
+                </div>
+                {catalogAttachmentError && <p className="alert" role="alert" data-testid="archival-catalog-attachment-error">{catalogAttachmentError}</p>}
+                {catalogAttachmentStatus && <p className="muted small" role="status" data-testid="archival-catalog-attachment-status">{catalogAttachmentStatus}</p>}
+                <div className="archival-manifest-code-wrap">
+                  <pre><code>python3 scripts/verify_archival_catalog_attachments.py hirs-pacote-arquivavel-com-anexos.json</code></pre>
+                </div>
+                <p className="muted small">{ARCHIVAL_CATALOG_ATTACHMENT_ABSTENTION}</p>
+              </div>
+
               {archivalExportStatus && (
                 <p className="muted small" role="status">{archivalExportStatus}</p>
               )}
@@ -10304,6 +10430,53 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     </button>
                   </div>
                 </>
+              )}
+
+              {hideAttachmentComparison && (
+                <div className="card" data-testid="snapshot-attachment-comparison">
+                  <h3>Anexos de matrizes de catálogo nos snapshots comparados</h3>
+                  <p className="muted small" data-testid="snapshot-attachment-envelope-a">
+                    Snapshot A ({hideAttachmentComparison.a.label}): {hideAttachmentComparison.a.envelope
+                      ? `envelope com anexos, ${hideAttachmentComparison.a.envelope_valid ? 'íntegro' : 'com divergência'} (${hideAttachmentComparison.a.attachments.length} anexo(s))`
+                      : 'sem envelope de anexos'}
+                  </p>
+                  <p className="muted small" data-testid="snapshot-attachment-envelope-b">
+                    Snapshot B ({hideAttachmentComparison.b.label}): {hideAttachmentComparison.b.envelope
+                      ? `envelope com anexos, ${hideAttachmentComparison.b.envelope_valid ? 'íntegro' : 'com divergência'} (${hideAttachmentComparison.b.attachments.length} anexo(s))`
+                      : 'sem envelope de anexos'}
+                  </p>
+                  {[...hideAttachmentComparison.a.errors.map((e) => `A: ${e}`), ...hideAttachmentComparison.b.errors.map((e) => `B: ${e}`)].length > 0 && (
+                    <ul className="small" data-testid="snapshot-attachment-errors">
+                      {[...hideAttachmentComparison.a.errors.map((e) => `A: ${e}`), ...hideAttachmentComparison.b.errors.map((e) => `B: ${e}`)].map((e) => <li key={e}>{e}</li>)}
+                    </ul>
+                  )}
+                  <div className="table-scroll">
+                    <table data-testid="snapshot-attachment-comparison-table">
+                      <thead>
+                        <tr>
+                          <th>Anexo</th>
+                          <th>Situação descritiva</th>
+                          <th>SHA-256 em A</th>
+                          <th>SHA-256 em B</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {hideAttachmentComparison.rows.map((row) => (
+                          <tr key={row.attachment_kind} data-testid={`snapshot-attachment-row-${row.attachment_kind}`}>
+                            <td><code>{row.attachment_kind}</code></td>
+                            <td>{ATTACHMENT_STATUS_LABELS[row.status]}</td>
+                            <td><code className="archival-sha-code">{row.sha256_a ?? '—'}</code></td>
+                            <td><code className="archival-sha-code">{row.sha256_b ?? '—'}</code></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <div className="archival-manifest-code-wrap">
+                    <pre><code>python3 scripts/verify_archival_catalog_attachments.py --compare snapshot-a.json snapshot-b.json</code></pre>
+                  </div>
+                  <p className="muted small">{hideAttachmentComparison.abstention_statement}</p>
+                </div>
               )}
 
               <div className="card snapshot-comparator-cli">
