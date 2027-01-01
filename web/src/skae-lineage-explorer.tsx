@@ -413,6 +413,13 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
           </button>{' '}
           <a className="text-link" href={'#matriz-unificada?busca=' + encodeURIComponent(construct)}>
             Voltar ao cruzamento da matriz unificada
+          </a>{' '}
+          <a
+            className="text-link"
+            data-testid="skae-lineage-construct-protocols-link"
+            href={'#biblioteca?' + new URLSearchParams({ nivel: 'todos', constructo: construct }).toString()}
+          >
+            Protocolos HMAA que declaram este constructo
           </a>
         </p>
       )}
