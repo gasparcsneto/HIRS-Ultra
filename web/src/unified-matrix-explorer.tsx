@@ -184,6 +184,31 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
         </div>
       </section>
 
+      <section className="card panel" aria-labelledby="unified-matrix-curriculum-title" data-testid="unified-matrix-curriculum-component">
+        <h2 id="unified-matrix-curriculum-title">Matriz de currículo, questionário e curadoria como componente</h2>
+        <p>
+          Entradas de currículo declaradas no catálogo carregado nesta edição:{' '}
+          <strong data-testid="unified-matrix-curriculum-entries">{foundation.curriculum.length}</strong>.
+        </p>
+        <p className="muted">
+          O resumo <code>unified-matrix-summary/v1</code> continua sendo gerado sem alterações por{' '}
+          <code>scripts/build_unified_catalog_matrix.py</code>. A opção <code>--include-curriculum</code> gera o resumo{' '}
+          <code>unified-matrix-summary/v2</code>, que acrescenta a matriz de currículo, questionário e curadoria{' '}
+          (<code>curriculum-matrix/v1</code>) como quarta matriz componente, registrando apenas o digest{' '}
+          <code>matrix_sha256</code> e as contagens inteiras declaradas por ela. O cruzamento por nó ontológico exibido
+          nesta página não muda. Ambos os resumos podem ser verificados offline via WebCrypto na auditoria de catálogos.
+        </p>
+        <p className="muted small">
+          Contagem estritamente descritiva. Não relaciona as entradas de currículo aos nós do cruzamento e não constitui
+          escore, índice, ranking ou inferência conjunta ou clínica.
+        </p>
+        <div className="panel-links">
+          <a className="text-link" href={analysisHref({ secao: 'auditoria-catalogos' })}>
+            Verificar resumo v1 ou v2 (WebCrypto) na Análise <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+
       <section className="card panel" aria-labelledby="unified-matrix-table-title">
         <h2 id="unified-matrix-table-title">
           Cruzamento por nó ontológico ({filtered.length} {filtered.length === 1 ? 'nó exibido' : 'nós exibidos'})

@@ -2837,3 +2837,6 @@ dd { margin: 0; overflow-wrap: anywhere; }
 /* Lote Accelerated 11: campo de anexos de catálogo contido em 320 px. */
 .archival-catalog-attachments { min-width: 0; max-width: 100%; }
 .archival-catalog-attachments input[type="file"] { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+/* Lote Accelerated 13: nomes longos de scripts e esquemas quebram linha em 320 px. */
+.unified-matrix-page code { overflow-wrap: anywhere; word-break: break-word; }

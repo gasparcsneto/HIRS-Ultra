@@ -33,6 +33,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from scripts import (
+    build_curriculum_matrix,
     build_hmaa_family_matrix,
     build_protocol_indicator_matrix,
     build_skae_lineage_matrix,
@@ -40,6 +41,12 @@ from scripts import (
 
 SCHEMA_ID = "hirs-ultra.catalog.unified-matrix-summary/v1"
 SCHEMA_VERSION = "1.0.0"
+# Lote Accelerated 13: versão nova e versionada que acrescenta a matriz de currículo,
+# questionário e curadoria (curriculum-matrix/v1) como quarta matriz componente.
+# O esquema v1 continua sendo gerado por padrão, byte a byte idêntico, e verificável.
+SCHEMA_ID_V2 = "hirs-ultra.catalog.unified-matrix-summary/v2"
+SCHEMA_VERSION_V2 = "2.0.0"
+CURRICULUM_MATRIX_ID = "curriculum_questionnaire_curation"
 
 PRIVATE_FIELDS_EXCLUDED = [
     "personal_entries.narrative",
@@ -60,6 +67,28 @@ ABSTENTION_STATEMENT = (
     "famílias de estímulos HMAA). Não constitui escore, índice psicométrico, norma, "
     "estimativa de precisão ou confiabilidade, tendência, ranking, recomendação de instrumento "
     "ou inferência clínica. Abstenção explícita de inferência conjunta ou clínica."
+)
+
+ABSTENTION_STATEMENT_V2 = (
+    "Índice cruzado unificado estritamente descritivo derivado exclusivamente das matrizes "
+    "determinísticas existentes (protocolos-indicadores HMAA, linhagem documental SKAE, "
+    "famílias de estímulos HMAA e matriz de currículo, questionário e curadoria). Registra "
+    "apenas digests SHA-256 das matrizes componentes e contagens inteiras declaradas por elas. "
+    "Não constitui escore, índice psicométrico, norma, estimativa de precisão ou confiabilidade, "
+    "tendência, ranking, recomendação de instrumento ou inferência clínica. Abstenção explícita "
+    "de inferência conjunta ou clínica."
+)
+
+CURRICULUM_COUNT_KEYS = (
+    "entries_total",
+    "curriculum_entries",
+    "questionnaires",
+    "questionnaire_items",
+    "curation_candidates",
+    "entries_with_declared_links",
+    "entries_without_declared_links",
+    "resolved_references",
+    "unresolved_references",
 )
 
 
@@ -290,13 +319,70 @@ def build_unified_summary(
     }
 
 
+def build_curriculum_component(root: Path = ROOT_DIR) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Gera a matriz de currículo e sua referência descritiva para o resumo unificado v2."""
+    primary, targets = build_curriculum_matrix.load_inputs(root / "catalog")
+    matrix = build_curriculum_matrix.build_matrix(primary, targets)
+    summary = matrix.get("summary") if isinstance(matrix.get("summary"), dict) else {}
+    counts = {key: int(summary.get(key, 0)) for key in CURRICULUM_COUNT_KEYS}
+    component = {
+        "matrix_id": CURRICULUM_MATRIX_ID,
+        "schema": str(matrix["schema"]),
+        "matrix_sha256": str(matrix["matrix_sha256"]),
+        "total_items": counts["entries_total"],
+        "declared_counts": counts,
+    }
+    return component, matrix
+
+
+def build_unified_summary_v2(
+    root: Path = ROOT_DIR,
+    *,
+    coverage: str | None = None,
+    query: str | None = None,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """Constrói o resumo unificado v2 (v1 + matriz de currículo como componente).
+
+    O cruzamento por nó ontológico (construct_crosswalk) e os filtros permanecem os mesmos
+    do v1; a matriz de currículo entra apenas como referência de digest e contagens declaradas.
+    """
+    v1, components = build_unified_summary(root, coverage=coverage, query=query)
+    component, curriculum_matrix = build_curriculum_component(root)
+
+    base_payload = {k: v for k, v in v1.items() if k != "summary_sha256"}
+    base_payload["schema"] = SCHEMA_ID_V2
+    base_payload["version"] = SCHEMA_VERSION_V2
+    base_payload["abstention_statement"] = ABSTENTION_STATEMENT_V2
+    matrices = [dict(m) for m in base_payload["matrices"]] + [component]
+    base_payload["matrices"] = matrices
+
+    errors = list(base_payload.get("errors", []))
+    if not _is_sha256_hex64(component["matrix_sha256"]):
+        errors.append(f"Digest inválido para matriz componente '{CURRICULUM_MATRIX_ID}'.")
+    base_payload["errors"] = errors
+
+    summary = dict(base_payload["summary"])
+    summary["matrices_total"] = len(matrices)
+    summary["structural_integrity_valid"] = len(errors) == 0
+    summary["structural_errors_count"] = len(errors)
+    summary["curriculum_matrix_counts"] = dict(component["declared_counts"])
+    base_payload["summary"] = summary
+
+    full_payload = {**base_payload, "summary_sha256": sha256_canonical(base_payload)}
+    return full_payload, {**components, CURRICULUM_MATRIX_ID: curriculum_matrix}
+
+
 def verify_unified_summary_payload(payload: Any) -> dict[str, Any]:
     """Verifica offline um resumo unified-matrix-summary/v1 (paridade com WebCrypto)."""
     errors: list[str] = []
     if not isinstance(payload, dict):
         return {"valid": False, "errors": ["Payload raiz deve ser um objeto JSON."]}
-    if payload.get("schema") != SCHEMA_ID:
-        errors.append(f"Esquema inesperado: {payload.get('schema')!r}.")
+    schema = payload.get("schema")
+    if schema not in (SCHEMA_ID, SCHEMA_ID_V2):
+        errors.append(f"Esquema inesperado: {schema!r}.")
+    is_v2 = schema == SCHEMA_ID_V2
+    if is_v2 and payload.get("version") != SCHEMA_VERSION_V2:
+        errors.append(f"Versão inesperada para {SCHEMA_ID_V2}: {payload.get('version')!r}.")
     declared = payload.get("summary_sha256")
     if not _is_sha256_hex64(declared):
         errors.append("Campo 'summary_sha256' ausente ou inválido.")
@@ -331,9 +417,23 @@ def verify_unified_summary_payload(payload: Any) -> dict[str, Any]:
         for idx, m in enumerate(matrices):
             if not isinstance(m, dict) or not _is_sha256_hex64(m.get("matrix_sha256")):
                 errors.append(f"Matriz componente matrices[{idx}] sem 'matrix_sha256' válido.")
+        if is_v2:
+            curriculum_refs = [
+                m for m in matrices if isinstance(m, dict) and m.get("matrix_id") == CURRICULUM_MATRIX_ID
+            ]
+            if len(curriculum_refs) != 1:
+                errors.append(
+                    f"Resumo v2 deve referenciar exatamente 1 matriz componente '{CURRICULUM_MATRIX_ID}'."
+                )
+            elif curriculum_refs[0].get("schema") != build_curriculum_matrix.SCHEMA_ID:
+                errors.append(
+                    f"Matriz componente '{CURRICULUM_MATRIX_ID}' com esquema inesperado: "
+                    f"{curriculum_refs[0].get('schema')!r}."
+                )
 
     return {
         "valid": len(errors) == 0,
+        "detected_schema": schema if isinstance(schema, str) else "",
         "hash_match": hash_match,
         "declared_summary_sha256": declared if isinstance(declared, str) else "",
         "recomputed_summary_sha256": recomputed,
@@ -378,11 +478,12 @@ def render_csv(payload: dict[str, Any]) -> str:
 def render_html(payload: dict[str, Any]) -> str:
     esc = html.escape
     s = payload["summary"]
+    cc = s.get("curriculum_matrix_counts")
     matrix_rows = "".join(
         f"<tr><td><code>{esc(m['matrix_id'])}</code></td>"
         f"<td><code>{esc(m['schema'])}</code></td>"
         f"<td>{m['total_items']}</td>"
-        f"<td>{m['total_families']}</td>"
+        f"<td>{m['total_families'] if 'total_families' in m else 'não declarado'}</td>"
         f"<td><code>{esc(m['matrix_sha256'][:16])}…</code></td></tr>"
         for m in payload.get("matrices", [])
     )
@@ -415,7 +516,15 @@ def render_html(payload: dict[str, Any]) -> str:
         f"(protocolo+SKAE: {s['nodes_with_protocol_and_skae']}, "
         f"apenas protocolo: {s['nodes_protocol_only']}, "
         f"apenas SKAE: {s['nodes_skae_only']})</li>\n"
-        "</ul>\n"
+        + (
+            f"<li>Matriz de currículo, questionário e curadoria: {cc['entries_total']} entradas "
+            f"({cc['curriculum_entries']} de currículo, "
+            f"{cc['questionnaire_items']} itens de questionário, "
+            f"{cc['curation_candidates']} candidatos de curadoria)</li>\n"
+            if payload.get("schema") == SCHEMA_ID_V2 and isinstance(cc, dict)
+            else ""
+        )
+        + "</ul>\n"
         "<h2>Matrizes componentes</h2>\n"
         "<table><thead><tr><th>Matriz</th><th>Esquema</th><th>Itens</th><th>Famílias</th><th>SHA-256</th></tr></thead>"
         f"<tbody>{matrix_rows}</tbody></table>\n"
@@ -442,9 +551,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json-out", type=Path, default=None, help="Grava o resumo JSON canônico.")
     parser.add_argument("--csv-out", type=Path, default=None, help="Grava o cruzamento em CSV UTF-8 com BOM.")
     parser.add_argument("--html-out", type=Path, default=None, help="Grava relatório HTML imprimível compatível com CSP.")
-    parser.add_argument("--bundle-dir", type=Path, default=None, help="Grava as 3 matrizes componentes e o resumo unificado.")
-    parser.add_argument("--verify", type=Path, default=None, help="Verifica offline um arquivo unified-matrix-summary/v1.")
+    parser.add_argument("--bundle-dir", type=Path, default=None, help="Grava as matrizes componentes e o resumo unificado.")
+    parser.add_argument(
+        "--verify",
+        type=Path,
+        default=None,
+        help="Verifica offline um arquivo unified-matrix-summary/v1 ou unified-matrix-summary/v2.",
+    )
+    parser.add_argument(
+        "--include-curriculum",
+        action="store_true",
+        help=(
+            "Gera o resumo unified-matrix-summary/v2, que inclui a matriz de currículo, "
+            "questionário e curadoria como matriz componente. Sem esta opção, gera o v1 inalterado."
+        ),
+    )
     args = parser.parse_args(argv)
+
+    if args.include_curriculum and args.verify:
+        parser.error("--include-curriculum não se aplica a --verify (o esquema é detectado no arquivo).")
 
     if args.verify:
         data = _load_json(args.verify)
@@ -452,7 +577,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["valid"] else 1
 
-    summary, components = build_unified_summary(args.root, coverage=args.coverage, query=args.query)
+    builder = build_unified_summary_v2 if args.include_curriculum else build_unified_summary
+    summary, components = builder(args.root, coverage=args.coverage, query=args.query)
 
     if args.bundle_dir:
         args.bundle_dir.mkdir(parents=True, exist_ok=True)

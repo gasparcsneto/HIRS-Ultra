@@ -110,5 +110,102 @@ class UnifiedCatalogMatrixTest(unittest.TestCase):
             self.assertEqual(um.main(["--verify", str(bad_path)]), 1)
 
 
+
+class UnifiedCatalogMatrixV2CurriculumTest(unittest.TestCase):
+    """Lote Accelerated 13: resumo unified-matrix-summary/v2 com a matriz de currículo."""
+
+    def test_v1_permanece_inalterado_por_padrao(self):
+        v1, comps = um.build_unified_summary(ROOT)
+        self.assertEqual(v1["schema"], "hirs-ultra.catalog.unified-matrix-summary/v1")
+        self.assertEqual(v1["version"], "1.0.0")
+        self.assertEqual(len(v1["matrices"]), 3)
+        self.assertNotIn("curriculum_matrix_counts", v1["summary"])
+        self.assertEqual(set(comps), {"protocol_indicator", "skae_lineage", "hmaa_families"})
+        self.assertTrue(um.verify_unified_summary_payload(v1)["valid"])
+
+    def test_v2_inclui_matriz_de_curriculo_e_preserva_cruzamento_v1(self):
+        from scripts import build_curriculum_matrix as cm
+
+        v1, _ = um.build_unified_summary(ROOT)
+        v2, comps = um.build_unified_summary_v2(ROOT)
+        again, _ = um.build_unified_summary_v2(ROOT)
+        self.assertEqual(v2["schema"], "hirs-ultra.catalog.unified-matrix-summary/v2")
+        self.assertEqual(v2["version"], "2.0.0")
+        self.assertEqual(um.canonical_json(v2), um.canonical_json(again))
+        self.assertEqual(v2["construct_crosswalk"], v1["construct_crosswalk"])
+        self.assertEqual(v2["filters"], v1["filters"])
+        self.assertEqual(v2["matrices"][:3], v1["matrices"])
+        self.assertEqual(len(v2["matrices"]), 4)
+        ref = v2["matrices"][3]
+        self.assertEqual(ref["matrix_id"], um.CURRICULUM_MATRIX_ID)
+        self.assertEqual(ref["schema"], cm.SCHEMA_ID)
+        primary, targets = cm.load_inputs(ROOT / "catalog")
+        curriculum = cm.build_matrix(primary, targets)
+        self.assertEqual(ref["matrix_sha256"], curriculum["matrix_sha256"])
+        self.assertEqual(ref["total_items"], curriculum["summary"]["entries_total"])
+        self.assertNotIn("total_families", ref)
+        self.assertEqual(v2["summary"]["matrices_total"], 4)
+        self.assertEqual(
+            v2["summary"]["curriculum_matrix_counts"]["entries_total"],
+            curriculum["summary"]["entries_total"],
+        )
+        self.assertIn("Abstenção explícita", v2["abstention_statement"])
+        self.assertEqual(
+            v2["private_fields_excluded"],
+            ["personal_entries.narrative", "personal_profile.alias"],
+        )
+        text = um.canonical_json(v2)
+        self.assertNotIn('"narrative"', text)
+        self.assertNotIn('"alias"', text)
+        result = um.verify_unified_summary_payload(v2)
+        self.assertTrue(result["valid"], result["errors"])
+        self.assertEqual(result["detected_schema"], um.SCHEMA_ID_V2)
+
+    def test_v2_adulterado_ou_sem_componente_de_curriculo_e_rejeitado(self):
+        v2, _ = um.build_unified_summary_v2(ROOT)
+        tampered = copy.deepcopy(v2)
+        tampered["matrices"][3]["matrix_sha256"] = "0" * 64
+        self.assertFalse(um.verify_unified_summary_payload(tampered)["valid"])
+
+        missing = copy.deepcopy(v2)
+        missing["matrices"] = missing["matrices"][:3]
+        base = {k: v for k, v in missing.items() if k != "summary_sha256"}
+        missing["summary_sha256"] = um.sha256_canonical(base)
+        result = um.verify_unified_summary_payload(missing)
+        self.assertFalse(result["valid"])
+        self.assertTrue(any(um.CURRICULUM_MATRIX_ID in e for e in result["errors"]))
+
+        wrong_version = copy.deepcopy(v2)
+        wrong_version["version"] = "1.0.0"
+        base = {k: v for k, v in wrong_version.items() if k != "summary_sha256"}
+        wrong_version["summary_sha256"] = um.sha256_canonical(base)
+        self.assertFalse(um.verify_unified_summary_payload(wrong_version)["valid"])
+
+        unknown = copy.deepcopy(v2)
+        unknown["schema"] = "hirs-ultra.catalog.unified-matrix-summary/v3"
+        self.assertFalse(um.verify_unified_summary_payload(unknown)["valid"])
+
+    def test_cli_v2_gera_bundle_e_html_sem_estilo_inline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            rc = um.main([
+                "--root", str(ROOT),
+                "--include-curriculum",
+                "--bundle-dir", str(tmp_path / "bundle"),
+                "--json-out", str(tmp_path / "v2.json"),
+                "--html-out", str(tmp_path / "v2.html"),
+            ])
+            self.assertEqual(rc, 0)
+            self.assertTrue((tmp_path / "bundle" / "curriculum_questionnaire_curation-matrix.json").exists())
+            payload = json.loads((tmp_path / "v2.json").read_text(encoding="utf-8"))
+            self.assertEqual(payload["schema"], um.SCHEMA_ID_V2)
+            self.assertEqual(um.main(["--verify", str(tmp_path / "v2.json")]), 0)
+            html_text = (tmp_path / "v2.html").read_text(encoding="utf-8")
+            self.assertIn("Matriz de currículo, questionário e curadoria:", html_text)
+            self.assertNotIn("style=", html_text.lower())
+            self.assertNotIn("<script", html_text.lower())
+
+
+
 if __name__ == "__main__":
     unittest.main()

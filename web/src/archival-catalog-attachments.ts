@@ -20,6 +20,10 @@ export const ATTACHABLE_CATALOG_SCHEMAS = {
     attachment_kind: 'unified_matrix_summary',
     digest_field: 'summary_sha256',
   },
+  'hirs-ultra.catalog.unified-matrix-summary/v2': {
+    attachment_kind: 'unified_matrix_summary',
+    digest_field: 'summary_sha256',
+  },
   'hirs-ultra.catalog.curriculum-matrix/v1': {
     attachment_kind: 'curriculum_matrix',
     digest_field: 'matrix_sha256',
@@ -159,7 +163,7 @@ export async function verifyCatalogAttachment(raw: unknown, label: string): Prom
   const schema = typeof raw.schema === 'string' ? raw.schema.trim() : ''
   if (!isAttachableCatalogSchema(schema)) {
     throw new Error(
-      `${label}: esquema não anexável ("${schema || 'ausente'}"). Use unified-matrix-summary/v1 ou curriculum-matrix/v1.`,
+      `${label}: esquema não anexável ("${schema || 'ausente'}"). Use unified-matrix-summary/v1, unified-matrix-summary/v2 ou curriculum-matrix/v1.`,
     )
   }
   const spec = ATTACHABLE_CATALOG_SCHEMAS[schema]

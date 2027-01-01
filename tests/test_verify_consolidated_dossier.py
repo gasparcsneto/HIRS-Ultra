@@ -2987,3 +2987,82 @@ class TestHICGHISICanonicalVerificationAndFullHIRP(unittest.TestCase):
         self.assertFalse(r_div["reconciliation_valid"])
         gov_anchor = next(a for a in r_div["anchor_checks"] if a["anchor_key"] == "governance_sha256")
         self.assertEqual(gov_anchor["status"], "divergente")
+
+
+class CustodyCatalogMatrixArtifactsTest(unittest.TestCase):
+    """Lote Accelerated 13: matrizes de catálogo como tipos de artefato da cadeia de custódia."""
+
+    def _write_matrices(self, tmp: Path) -> dict[str, Path]:
+        from scripts import build_curriculum_matrix as cm
+        from scripts import build_unified_catalog_matrix as um
+
+        paths: dict[str, Path] = {}
+        v1, _ = um.build_unified_summary(REPO_ROOT)
+        v2, _ = um.build_unified_summary_v2(REPO_ROOT)
+        primary, targets = cm.load_inputs(REPO_ROOT / "catalog")
+        curriculum = cm.build_matrix(primary, targets)
+        for name, payload in (("v1", v1), ("v2", v2), ("curriculum", curriculum)):
+            path = tmp / f"{name}.json"
+            path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            paths[name] = path
+        paths["payloads"] = {"v1": v1, "v2": v2, "curriculum": curriculum}  # type: ignore[assignment]
+        return paths
+
+    def test_matrizes_entram_na_cadeia_com_digest_canonico_e_livro_verificavel(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            paths = self._write_matrices(tmp)
+            payloads = paths["payloads"]
+            ledger = verifier.audit_custody_batch([paths["v1"], paths["curriculum"], paths["v2"]])
+            self.assertEqual(ledger["schema"], "hirs-ultra.analysis.custody-ledger/v1")
+            self.assertTrue(ledger["summary"]["all_artifacts_valid"])
+            by_label = {e["artifact_label"]: e for e in ledger["entries"]}
+            self.assertEqual(by_label["v1.json"]["artifact_kind"], "unified_matrix_summary")
+            self.assertEqual(by_label["v2.json"]["artifact_kind"], "unified_matrix_summary")
+            self.assertEqual(by_label["curriculum.json"]["artifact_kind"], "curriculum_matrix")
+            self.assertEqual(by_label["v1.json"]["canonical_sha256"], payloads["v1"]["summary_sha256"])
+            self.assertEqual(by_label["v2.json"]["canonical_sha256"], payloads["v2"]["summary_sha256"])
+            self.assertEqual(by_label["v2.json"]["detected_schema"], "hirs-ultra.catalog.unified-matrix-summary/v2")
+            self.assertEqual(by_label["curriculum.json"]["canonical_sha256"], payloads["curriculum"]["matrix_sha256"])
+            self.assertTrue(verifier.verify_custody_ledger(ledger)["ledger_valid"])
+            text = json.dumps(ledger, ensure_ascii=False)
+            self.assertNotIn('"narrative"', text)
+            self.assertNotIn('"alias"', text)
+
+            lp = tmp / "ledger.json"
+            lp.write_text(json.dumps(ledger, ensure_ascii=False), encoding="utf-8")
+            before = [(e["entry_sha256"], e["prev_entry_sha256"]) for e in ledger["entries"]]
+            extended = verifier.append_custody_ledger(lp, [paths["curriculum"]])
+            self.assertEqual(extended["summary"]["total_artifacts"], 4)
+            self.assertEqual(
+                [(e["entry_sha256"], e["prev_entry_sha256"]) for e in extended["entries"][:3]],
+                before,
+            )
+            self.assertEqual(extended["entries"][3]["prev_entry_sha256"], ledger["entries"][2]["entry_sha256"])
+            self.assertTrue(verifier.verify_custody_ledger(extended)["ledger_valid"])
+
+    def test_matriz_adulterada_e_registrada_como_invalida(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            paths = self._write_matrices(tmp)
+            bad = copy.deepcopy(paths["payloads"]["curriculum"])
+            bad["summary"]["entries_total"] = bad["summary"]["entries_total"] + 1
+            bad_path = tmp / "curriculum-adulterada.json"
+            bad_path.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+            ledger = verifier.audit_custody_batch([paths["v1"], bad_path])
+            self.assertFalse(ledger["summary"]["all_artifacts_valid"])
+            entry = next(e for e in ledger["entries"] if e["artifact_label"] == "curriculum-adulterada.json")
+            self.assertEqual(entry["artifact_kind"], "curriculum_matrix")
+            self.assertFalse(entry["valid"])
+            self.assertTrue(any("divergente" in err for err in entry["errors"]))
+            ver = verifier.verify_custody_ledger(ledger)
+            self.assertTrue(ver["chain_intact"])
+            self.assertFalse(ver["ledger_valid"])
+
+            bad_v2 = copy.deepcopy(paths["payloads"]["v2"])
+            bad_v2["summary"]["matrices_total"] = 9
+            bad_v2_path = tmp / "v2-adulterado.json"
+            bad_v2_path.write_text(json.dumps(bad_v2, ensure_ascii=False), encoding="utf-8")
+            ledger2 = verifier.audit_custody_batch([bad_v2_path])
+            self.assertEqual(ledger2["entries"][0]["artifact_kind"], "unified_matrix_summary")
+            self.assertFalse(ledger2["entries"][0]["valid"])

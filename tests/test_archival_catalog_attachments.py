@@ -167,5 +167,24 @@ class EnvelopeTest(unittest.TestCase):
         self.assertEqual(res["claimed_manifest_sha256"], RUST_VECTOR_MANIFEST_SHA256)
 
 
+class EnvelopeUnifiedV2Test(unittest.TestCase):
+    """Lote Accelerated 13: o resumo unified-matrix-summary/v2 também pode ser anexado."""
+
+    def test_resumo_v2_anexavel_e_v1_continua_aceito(self) -> None:
+        v1, _ = bucm.build_unified_summary()
+        v2, _ = bucm.build_unified_summary_v2()
+        curriculum = bcm.build_matrix(*bcm.load_inputs(ROOT / "catalog"))
+        env_v1 = vaca.build_envelope(archival_bundle(), [v1, curriculum], "2026-12-31T18:00:00.000Z")
+        self.assertTrue(vaca.verify_envelope(env_v1)["valid"])
+        env_v2 = vaca.build_envelope(archival_bundle(), [v2, curriculum], "2026-12-31T18:00:00.000Z")
+        res = vaca.verify_envelope(env_v2)
+        self.assertTrue(res["valid"], res["errors"])
+        schemas = {e["attachment_kind"]: e["schema"] for e in env_v2["catalog_attachments"]}
+        self.assertEqual(schemas["unified_matrix_summary"], "hirs-ultra.catalog.unified-matrix-summary/v2")
+        with self.assertRaises(vaca.EnvelopeUsageError):
+            vaca.build_envelope(archival_bundle(), [v1, v2], "2026-12-31T18:00:00.000Z")
+
+
+
 if __name__ == "__main__":
     unittest.main()
