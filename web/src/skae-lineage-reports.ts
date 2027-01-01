@@ -94,6 +94,8 @@ export interface SkaeLineageFilters {
   kind?: string
   lineage_status?: '' | 'vinculado' | 'sem_linhagem_canonica'
   query?: string
+  // Lote Accelerated 18: constructo do Atlas declarado na ficha (mesmo critério de --construct na CLI).
+  construct?: string
 }
 
 export interface SkaeLineageMatrix {
@@ -267,6 +269,7 @@ export function buildSkaeLineageMatrixBody(
     if (filters.source_catalog && row.source_catalog !== filters.source_catalog) return false
     if (filters.kind && row.kind !== filters.kind) return false
     if (filters.lineage_status && row.lineage_status !== filters.lineage_status) return false
+    if (filters.construct && !row.construct_ids.includes(filters.construct)) return false
     if (q) {
       const haystack = [
         row.id,
@@ -338,6 +341,8 @@ export function buildSkaeLineageMatrixBody(
       kind: filters.kind || null,
       lineage_status: filters.lineage_status || null,
       query: filters.query?.trim() ? filters.query.trim() : null,
+      // Registrado apenas quando o recorte por constructo está ativo, para manter inalteradas as exportações sem esse recorte.
+      ...(filters.construct ? { construct: filters.construct } : {}),
     },
     resumo: {
       total_registros_catalogo: allRows.length,

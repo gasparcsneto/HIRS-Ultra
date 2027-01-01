@@ -2866,3 +2866,58 @@ dd { margin: 0; overflow-wrap: anywhere; }
 /* Lote Accelerated 17: atalho por macrodomínio da auditoria de catálogos para o explorador filtrado. */
 .unified-dist-explorer-link { white-space: nowrap; }
 .unified-matrix-page [data-testid="unified-filter-address"] code { overflow-wrap: anywhere; word-break: break-word; }
+
+/* Lote Accelerated 18: navegação compacta entre seções da análise e lista de seções recolhível. */
+.analysis-section-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.analysis-section-compact-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 220px;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+.analysis-section-compact-label select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+}
+.analysis-section-step {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.analysis-section-step .button {
+  min-height: 44px;
+}
+.analysis-section-position {
+  flex-basis: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.section-jump-disclosure {
+  margin-bottom: 12px;
+}
+.section-jump-disclosure > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+}
+.section-jump-disclosure > .section-jump-nav {
+  margin-top: 8px;
+}
+.skae-lineage-filter-address code {
+  overflow-wrap: anywhere;
+}
+#linhagem-skae {
+  scroll-margin-top: 72px;
+}

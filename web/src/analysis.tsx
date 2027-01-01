@@ -860,6 +860,10 @@ export function AdvancedAnalysis({ foundation, route }: { foundation: Foundation
   const [attestationStatus, setAttestationStatus] = useState('')
   const [sectionGroupFilter, setSectionGroupFilter] = useState<'todas' | 'cobertura' | 'dominios' | 'integridade'>('todas')
   const [sectionSearch, setSectionSearch] = useState('')
+  // Lote Accelerated 18: em telas estreitas (até 480 px) a lista de seções começa recolhida.
+  const [sectionListOpen, setSectionListOpen] = useState(
+    () => typeof window === 'undefined' || typeof window.matchMedia !== 'function' || !window.matchMedia('(max-width: 480px)').matches,
+  )
   const [custodyKindFilter, setCustodyKindFilter] = useState<'todos' | 'consolidated_dossier' | 'archival_manifest' | 'reproducibility_bundle' | 'compliance_attestation' | 'atlas_domain_coverage' | 'consent_governance_audit' | 'structural_integrity_audit' | 'ontology_integrity_audit' | 'scientific_reference_audit' | 'protocol_indicator_audit' | 'unified_matrix_summary' | 'curriculum_matrix'>('todos')
   const [reconciliationReport, setReconciliationReport] = useState<ProvenanceReconciliationReport | null>(null)
   const [catalogAuditVer, setCatalogAuditVer] = useState<LocalCatalogAuditVerification | null>(null)
@@ -4453,6 +4457,8 @@ const HIAT_CLI_COMMAND = [
     archivalManifest, reproBundle, complianceAttestation,
   ])
 
+  const currentAnalysisSectionIndex = analysisSectionLinks.findIndex((item) => item.id === targetSection)
+
   const filteredAnalysisSectionLinks = useMemo(() => {
     const query = sectionSearch.trim().toLocaleLowerCase('pt-BR')
     return analysisSectionLinks.filter((item) => {
@@ -4823,6 +4829,57 @@ const HIAT_CLI_COMMAND = [
               </span>
             </div>
           </div>
+          <div className="analysis-section-compact" role="group" aria-label="Ir diretamente para uma seção da análise" data-testid="analysis-section-compact">
+            <label className="analysis-section-compact-label">
+              Ir para a seção
+              <select
+                data-testid="analysis-section-select"
+                value={analysisSectionLinks.some((item) => item.id === targetSection) ? targetSection : ''}
+                onChange={(event) => jumpToAnalysisSection(event.target.value)}
+              >
+                {analysisSectionLinks.map((item) => (
+                  <option key={item.id || 'cobertura-descritiva'} value={item.id}>{item.label}</option>
+                ))}
+              </select>
+            </label>
+            <div className="analysis-section-step">
+              <button
+                type="button"
+                className="button secondary"
+                data-testid="analysis-section-prev"
+                disabled={currentAnalysisSectionIndex <= 0}
+                onClick={() => jumpToAnalysisSection(analysisSectionLinks[currentAnalysisSectionIndex - 1].id)}
+              >
+                Seção anterior
+              </button>
+              <button
+                type="button"
+                className="button secondary"
+                data-testid="analysis-section-next"
+                disabled={currentAnalysisSectionIndex < 0 || currentAnalysisSectionIndex >= analysisSectionLinks.length - 1}
+                onClick={() => jumpToAnalysisSection(analysisSectionLinks[currentAnalysisSectionIndex + 1].id)}
+              >
+                Próxima seção
+              </button>
+            </div>
+            <p className="muted small analysis-section-position" role="status" data-testid="analysis-section-position">
+              {currentAnalysisSectionIndex >= 0
+                ? 'Seção ' + (currentAnalysisSectionIndex + 1) + ' de ' + analysisSectionLinks.length + ': ' + analysisSectionLinks[currentAnalysisSectionIndex].label
+                : 'Seção indicada no endereço não está disponível nesta visão.'}
+            </p>
+          </div>
+          <details
+            className="section-jump-disclosure"
+            data-testid="analysis-section-list-disclosure"
+            open={sectionListOpen || sectionGroupFilter !== 'todas' || sectionSearch.trim() !== ''}
+            onToggle={(event) => {
+              const isOpen = event.currentTarget.open
+              if (sectionGroupFilter === 'todas' && sectionSearch.trim() === '' && isOpen !== sectionListOpen) setSectionListOpen(isOpen)
+            }}
+          >
+            <summary data-testid="analysis-section-list-summary">
+              Lista de seções ({filteredAnalysisSectionLinks.length} de {analysisSectionLinks.length})
+            </summary>
           <nav className="section-jump-nav" aria-label="Seções da análise descritiva">
             {filteredAnalysisSectionLinks.map((item) => {
               const active = targetSection === item.id
@@ -4845,6 +4902,7 @@ const HIAT_CLI_COMMAND = [
               <p className="muted small" role="status">Nenhuma seção corresponde ao filtro informado.</p>
             )}
           </nav>
+          </details>
           <div className="filters" role="group" aria-label="Filtros da análise">
             <label>Método
               <select value={methodFilter} onChange={(event) => setMethodFilter(event.target.value)}>
