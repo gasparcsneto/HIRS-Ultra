@@ -329,16 +329,16 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
         ) : (
           <>
             <div className="table-wrap">
-              <table data-testid="unified-crosswalk-table">
+              <table data-testid="unified-crosswalk-table" aria-labelledby="unified-matrix-table-title">
                 <thead>
                   <tr>
-                    <th>Nó / Rótulo</th>
-                    <th>Macrodomínio</th>
-                    <th>Cobertura</th>
-                    <th>Protocolos HMAA</th>
-                    <th>Registros SKAE</th>
-                    <th>Famílias SKAE</th>
-                    <th>Atalhos</th>
+                    <th scope="col">Nó / Rótulo</th>
+                    <th scope="col">Macrodomínio</th>
+                    <th scope="col">Cobertura</th>
+                    <th scope="col">Protocolos HMAA</th>
+                    <th scope="col">Registros SKAE</th>
+                    <th scope="col">Famílias SKAE</th>
+                    <th scope="col">Atalhos</th>
                   </tr>
                 </thead>
                 <tbody>

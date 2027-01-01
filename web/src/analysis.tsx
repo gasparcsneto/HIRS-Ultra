@@ -5739,7 +5739,7 @@ const HIAT_CLI_COMMAND = [
                         Quando a mesma observação (método + identificador de fonte) sustenta vínculos em dois ou mais elementos do Atlas, esses registros compartilham origem comum e não são observações independentes.
                       </p>
                       <div className="matrix-scroll" role="region" aria-label="Tabela de fontes com origem comum" tabIndex={0}>
-                        <table className="provenance-table">
+                        <table className="provenance-table" aria-label="Tabela de fontes com origem comum">
                           <thead>
                             <tr>
                               <th scope="col">Método e fonte</th>
@@ -5838,7 +5838,7 @@ const HIAT_CLI_COMMAND = [
                         </div>
                       ) : (
                         <div className="matrix-scroll" role="region" aria-label="Tabela de auditoria de revisões ontológicas" tabIndex={0}>
-                          <table className="provenance-table">
+                          <table className="provenance-table" aria-label="Tabela de auditoria de revisões ontológicas">
                             <thead>
                               <tr>
                                 <th scope="col">Elemento (ordem alfabética)</th>
@@ -5890,7 +5890,7 @@ const HIAT_CLI_COMMAND = [
                     </p>
                   ) : (
                     <div className="matrix-scroll" role="region" aria-label="Tabela de proveniência de versões de protocolo" tabIndex={0}>
-                      <table className="provenance-table">
+                      <table className="provenance-table" aria-label="Tabela de proveniência de versões de protocolo">
                         <thead>
                           <tr>
                             <th scope="col">Atividade</th>
@@ -6262,7 +6262,7 @@ const HIAT_CLI_COMMAND = [
                       </div>
 
                       <div className="matrix-scroll" role="region" aria-label="Elementos observados, protocolos HMAA e bloqueios estruturais" tabIndex={0}>
-                        <table className="provenance-table readiness-table">
+                        <table className="provenance-table readiness-table" aria-label="Elementos observados, protocolos HMAA e bloqueios estruturais">
                           <thead>
                             <tr>
                               <th scope="col">Elemento do Atlas</th>
@@ -6348,7 +6348,7 @@ const HIAT_CLI_COMMAND = [
                     <p className="muted small">Nenhum par de métodos coocorreu no mesmo elemento ativo até o momento.</p>
                   ) : (
                     <div className="matrix-scroll" role="region" aria-label="Coocorrência descritiva entre pares de métodos" tabIndex={0}>
-                      <table className="provenance-table readiness-table">
+                      <table className="provenance-table readiness-table" aria-label="Coocorrência descritiva entre pares de métodos">
                         <thead>
                           <tr>
                             <th scope="col">Método A</th>
@@ -6526,7 +6526,7 @@ const HIAT_CLI_COMMAND = [
                 <div className="readiness-subsection">
                   <h3>Cobertura operacional por macrodomínio (ordem alfabética)</h3>
                   <div className="matrix-scroll" role="region" aria-label="Cobertura operacional por macrodomínio" tabIndex={0}>
-                    <table className="provenance-table readiness-table">
+                    <table className="provenance-table readiness-table" aria-label="Cobertura operacional por macrodomínio">
                       <thead>
                         <tr>
                           <th scope="col">Macrodomínio</th>
@@ -6561,7 +6561,7 @@ const HIAT_CLI_COMMAND = [
                 <div className="readiness-subsection">
                   <h3>Cobertura operacional por classe científica (ordem alfabética)</h3>
                   <div className="matrix-scroll" role="region" aria-label="Cobertura operacional por classe científica" tabIndex={0}>
-                    <table className="provenance-table readiness-table">
+                    <table className="provenance-table readiness-table" aria-label="Cobertura operacional por classe científica">
                       <thead>
                         <tr>
                           <th scope="col">Classe científica</th>
@@ -6712,7 +6712,7 @@ const HIAT_CLI_COMMAND = [
                   </p>
 
                   <div className="matrix-scroll" role="region" aria-label="Fila factual alfabética de lacunas investigáveis" tabIndex={0}>
-                    <table className="provenance-table readiness-table">
+                    <table className="provenance-table readiness-table" aria-label="Fila factual alfabética de lacunas investigáveis">
                       <thead>
                         <tr>
                           <th scope="col">Elemento</th>
@@ -6920,7 +6920,7 @@ const HIAT_CLI_COMMAND = [
 
                 <div className="matrix-scroll" role="region" aria-label="Resumo descritivo por par de métodos" tabIndex={0}>
                   <h3>Resumo descritivo por par de métodos</h3>
-                  <table>
+                  <table aria-label="Resumo descritivo por par de métodos">
                     <thead>
                       <tr>
                         <th scope="col">Par de métodos</th>
@@ -7065,7 +7065,7 @@ const HIAT_CLI_COMMAND = [
                   </p>
 
                   <div className="matrix-scroll" role="region" aria-label="Inventário factual de sobreposições por elemento e par de métodos" tabIndex={0}>
-                    <table>
+                    <table aria-label="Inventário factual de sobreposições por elemento e par de métodos">
                       <thead>
                         <tr>
                           <th scope="col">Elemento</th>
@@ -7285,7 +7285,7 @@ const HIAT_CLI_COMMAND = [
                   <p className="muted">Nenhuma avaliação externa registrada sob o consentimento ativo.</p>
                 ) : (
                   <div className="table-wrap">
-                    <table className="data-table">
+                    <table className="data-table" aria-label="Agregado descritivo por instrumento registrado">
                       <thead>
                         <tr>
                           <th scope="col">Instrumento</th>
@@ -7416,7 +7416,7 @@ const HIAT_CLI_COMMAND = [
                 </p>
 
                 <div className="table-wrap">
-                  <table className="data-table">
+                  <table className="data-table" aria-label="Inventário factual de avaliações externas registradas">
                     <thead>
                       <tr>
                         <th scope="col">Instrumento e edição</th>
@@ -7480,7 +7480,7 @@ const HIAT_CLI_COMMAND = [
                   Manifesto de curadoria {externalAssessmentsAudit.curation_version} e linhagem {externalAssessmentsAudit.lineage_version}. A tabela é bibliográfica e não habilita aplicação ou pontuação automática.
                 </p>
                 <div className="table-wrap">
-                  <table className="data-table">
+                  <table className="data-table" aria-label="Curadoria e cotejo documental do catálogo (ordem alfabética)">
                     <thead>
                       <tr>
                         <th scope="col">ID e instrumento</th>
@@ -8894,7 +8894,7 @@ const HIAT_CLI_COMMAND = [
 
                 <h3>Manifesto por domínio de auditoria</h3>
                 <div className="matrix-scroll" role="region" aria-label="Manifesto por domínio de auditoria" tabIndex={0}>
-                  <table className="data-table consolidated-dossier-table">
+                  <table className="data-table consolidated-dossier-table" aria-label="Manifesto por domínio de auditoria">
                     <thead>
                       <tr>
                         <th scope="col">Fase</th>
@@ -8950,7 +8950,7 @@ const HIAT_CLI_COMMAND = [
                   <div className="card">
                     <h3>Inventário das 12 tabelas SQLCipher</h3>
                     <div className="matrix-scroll" role="region" aria-label="Inventário das 12 tabelas SQLCipher" tabIndex={0}>
-                      <table className="data-table">
+                      <table className="data-table" aria-label="Inventário das 12 tabelas SQLCipher">
                         <thead>
                           <tr>
                             <th scope="col">Tabela</th>
@@ -9102,7 +9102,7 @@ const HIAT_CLI_COMMAND = [
 
                       <h4>Comparação descritiva por domínio ({dossierVerification.domain_diffs.length})</h4>
                       <div className="matrix-scroll" role="region" aria-label="Comparação descritiva por domínio do dossiê" tabIndex={0}>
-                        <table className="data-table">
+                        <table className="data-table" aria-label="Comparação descritiva por domínio do dossiê">
                           <thead>
                             <tr>
                               <th scope="col">Fase</th>
@@ -9138,7 +9138,7 @@ const HIAT_CLI_COMMAND = [
 
                       <h4>Comparação descritiva das tabelas SQLCipher ({dossierVerification.table_diffs.length})</h4>
                       <div className="matrix-scroll" role="region" aria-label="Comparação descritiva das tabelas SQLCipher do dossiê" tabIndex={0}>
-                        <table className="data-table">
+                        <table className="data-table" aria-label="Comparação descritiva das tabelas SQLCipher do dossiê">
                           <thead>
                             <tr>
                               <th scope="col">Tabela</th>
@@ -9290,7 +9290,7 @@ const HIAT_CLI_COMMAND = [
 
                           <h5>Diferenças descritivas por domínio (B − A)</h5>
                           <div className="matrix-scroll" role="region" aria-label="Diferenças descritivas por domínio entre snapshots" tabIndex={0}>
-                            <table className="data-table">
+                            <table className="data-table" aria-label="Diferenças descritivas por domínio entre snapshots">
                               <thead>
                                 <tr>
                                   <th scope="col">Fase</th>
@@ -9318,7 +9318,7 @@ const HIAT_CLI_COMMAND = [
 
                           <h5>Diferenças descritivas das tabelas SQLCipher (B − A)</h5>
                           <div className="matrix-scroll" role="region" aria-label="Diferenças descritivas das tabelas SQLCipher entre snapshots" tabIndex={0}>
-                            <table className="data-table">
+                            <table className="data-table" aria-label="Diferenças descritivas das tabelas SQLCipher entre snapshots">
                               <thead>
                                 <tr>
                                   <th scope="col">Tabela</th>
@@ -9529,17 +9529,17 @@ const HIAT_CLI_COMMAND = [
 
                 <div className="table-scroll">
                   <h3>Estado atual por escopo de consentimento</h3>
-                  <table>
+                  <table aria-label="Estado atual por escopo de consentimento">
                     <thead>
                       <tr>
-                        <th>Escopo</th>
-                        <th>Situação atual</th>
-                        <th>Eventos</th>
-                        <th>Aceitos</th>
-                        <th>Revogados</th>
-                        <th>Última versão</th>
-                        <th>Versões observadas</th>
-                        <th>Intervalo temporal</th>
+                        <th scope="col">Escopo</th>
+                        <th scope="col">Situação atual</th>
+                        <th scope="col">Eventos</th>
+                        <th scope="col">Aceitos</th>
+                        <th scope="col">Revogados</th>
+                        <th scope="col">Última versão</th>
+                        <th scope="col">Versões observadas</th>
+                        <th scope="col">Intervalo temporal</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -9569,14 +9569,14 @@ const HIAT_CLI_COMMAND = [
 
                 <div className="table-scroll">
                   <h3>Resumo por versão de termo</h3>
-                  <table>
+                  <table aria-label="Resumo por versão de termo">
                     <thead>
                       <tr>
-                        <th>Versão do termo</th>
-                        <th>Eventos</th>
-                        <th>Aceitos</th>
-                        <th>Revogados</th>
-                        <th>Escopos</th>
+                        <th scope="col">Versão do termo</th>
+                        <th scope="col">Eventos</th>
+                        <th scope="col">Aceitos</th>
+                        <th scope="col">Revogados</th>
+                        <th scope="col">Escopos</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -9600,15 +9600,15 @@ const HIAT_CLI_COMMAND = [
 
                 <div className="table-scroll">
                   <h3>Trilha cronológica de eventos de consentimento</h3>
-                  <table>
+                  <table aria-label="Trilha cronológica de eventos de consentimento">
                     <thead>
                       <tr>
-                        <th>Identificador</th>
-                        <th>Escopo</th>
-                        <th>Ação</th>
-                        <th>Versão do termo</th>
-                        <th>Registrado em</th>
-                        <th>Execuções vinculadas</th>
+                        <th scope="col">Identificador</th>
+                        <th scope="col">Escopo</th>
+                        <th scope="col">Ação</th>
+                        <th scope="col">Versão do termo</th>
+                        <th scope="col">Registrado em</th>
+                        <th scope="col">Execuções vinculadas</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -9754,16 +9754,16 @@ const HIAT_CLI_COMMAND = [
 
               <div className="table-scroll">
                 <h3>Invariantes estruturais cross-domain</h3>
-                <table>
+                <table aria-label="Invariantes estruturais cross-domain">
                   <thead>
                     <tr>
-                      <th>Verificação</th>
-                      <th>Categoria</th>
-                      <th>Tabelas</th>
-                      <th>Status</th>
-                      <th>Inspecionados</th>
-                      <th>Achados</th>
-                      <th>Detalhe factual</th>
+                      <th scope="col">Verificação</th>
+                      <th scope="col">Categoria</th>
+                      <th scope="col">Tabelas</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Inspecionados</th>
+                      <th scope="col">Achados</th>
+                      <th scope="col">Detalhe factual</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -9792,14 +9792,14 @@ const HIAT_CLI_COMMAND = [
 
               <div className="table-scroll">
                 <h3>Diversidade descritiva de versões de esquema</h3>
-                <table>
+                <table aria-label="Diversidade descritiva de versões de esquema">
                   <thead>
                     <tr>
-                      <th>Tabela</th>
-                      <th>Coluna</th>
-                      <th>Registros</th>
-                      <th>Versões distintas</th>
-                      <th>Versões observadas</th>
+                      <th scope="col">Tabela</th>
+                      <th scope="col">Coluna</th>
+                      <th scope="col">Registros</th>
+                      <th scope="col">Versões distintas</th>
+                      <th scope="col">Versões observadas</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -10009,16 +10009,16 @@ const HIAT_CLI_COMMAND = [
 
               <div className="table-scroll">
                 <h3>Perspectivas do Atlas</h3>
-                <table>
+                <table aria-label="Perspectivas do Atlas">
                   <thead>
                     <tr>
-                      <th>Perspectiva</th>
-                      <th>Total de nós</th>
-                      <th>Com vínculos</th>
-                      <th>Sem vínculos</th>
-                      <th>Vínculos</th>
-                      <th>Métodos distintos</th>
-                      <th>Domínios relacionados</th>
+                      <th scope="col">Perspectiva</th>
+                      <th scope="col">Total de nós</th>
+                      <th scope="col">Com vínculos</th>
+                      <th scope="col">Sem vínculos</th>
+                      <th scope="col">Vínculos</th>
+                      <th scope="col">Métodos distintos</th>
+                      <th scope="col">Domínios relacionados</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -10046,15 +10046,15 @@ const HIAT_CLI_COMMAND = [
 
               <div className="table-scroll">
                 <h3>Ponte dos 12 domínios consolidados</h3>
-                <table>
+                <table aria-label="Ponte dos 12 domínios consolidados">
                   <thead>
                     <tr>
-                      <th>Fase</th>
-                      <th>Domínio</th>
-                      <th>Registros</th>
-                      <th>Vínculos</th>
-                      <th>Perspectivas cobertas</th>
-                      <th>Seção</th>
+                      <th scope="col">Fase</th>
+                      <th scope="col">Domínio</th>
+                      <th scope="col">Registros</th>
+                      <th scope="col">Vínculos</th>
+                      <th scope="col">Perspectivas cobertas</th>
+                      <th scope="col">Seção</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -10093,14 +10093,14 @@ const HIAT_CLI_COMMAND = [
 
               <div className="table-scroll">
                 <h3>Nós ontológicos filtrados</h3>
-                <table data-testid="atlas-coverage-nodes-table">
+                <table data-testid="atlas-coverage-nodes-table" aria-label="Nós ontológicos filtrados">
                   <thead>
                     <tr>
-                      <th>Nó ontológico</th>
-                      <th>Perspectiva</th>
-                      <th>Status</th>
-                      <th>Vínculos</th>
-                      <th>Métodos distintos</th>
+                      <th scope="col">Nó ontológico</th>
+                      <th scope="col">Perspectiva</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Vínculos</th>
+                      <th scope="col">Métodos distintos</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -10178,12 +10178,12 @@ const HIAT_CLI_COMMAND = [
 
               <div className="table-scroll">
                 <h3>Digests de componentes no manifesto</h3>
-                <table data-testid="archival-component-digests-table">
+                <table data-testid="archival-component-digests-table" aria-label="Digests de componentes no manifesto">
                   <thead>
                     <tr>
-                      <th>Componente</th>
-                      <th>Fase</th>
-                      <th>SHA-256 canônico</th>
+                      <th scope="col">Componente</th>
+                      <th scope="col">Fase</th>
+                      <th scope="col">SHA-256 canônico</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -10242,14 +10242,14 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 />
                 {catalogAttachments.length > 0 && (
                   <div className="table-scroll">
-                    <table data-testid="archival-catalog-attachments-table">
+                    <table data-testid="archival-catalog-attachments-table" aria-label="Anexos descritivos de matrizes de catálogo (archival-catalog-attachment-bundle/v1)">
                       <thead>
                         <tr>
-                          <th>Anexo</th>
-                          <th>Esquema</th>
-                          <th>Campo de digest</th>
-                          <th>SHA-256 declarado</th>
-                          <th>WebCrypto</th>
+                          <th scope="col">Anexo</th>
+                          <th scope="col">Esquema</th>
+                          <th scope="col">Campo de digest</th>
+                          <th scope="col">SHA-256 declarado</th>
+                          <th scope="col">WebCrypto</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10407,12 +10407,12 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
                   <div className="table-scroll">
                     <h3>Resumo de integridade SHA-256 (A vs B)</h3>
-                    <table data-testid="snapshot-diff-meta-table">
+                    <table data-testid="snapshot-diff-meta-table" aria-label="Resumo de integridade SHA-256 (A vs B)">
                       <thead>
                         <tr>
-                          <th>Campo</th>
-                          <th>Snapshot A</th>
-                          <th>Snapshot B</th>
+                          <th scope="col">Campo</th>
+                          <th scope="col">Snapshot A</th>
+                          <th scope="col">Snapshot B</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10439,15 +10439,15 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
                   <div className="table-scroll">
                     <h3>Diferenças descritivas por domínio ({hideDiffReport.domain_diffs.length})</h3>
-                    <table data-testid="snapshot-diff-domains-table">
+                    <table data-testid="snapshot-diff-domains-table" aria-label="Diferenças descritivas por domínio">
                       <thead>
                         <tr>
-                          <th>Fase</th>
-                          <th>Domínio</th>
-                          <th>Situação</th>
-                          <th>Registros A → B (Δ)</th>
-                          <th>Vínculos A → B (Δ)</th>
-                          <th>SHA-256 A → B</th>
+                          <th scope="col">Fase</th>
+                          <th scope="col">Domínio</th>
+                          <th scope="col">Situação</th>
+                          <th scope="col">Registros A → B (Δ)</th>
+                          <th scope="col">Vínculos A → B (Δ)</th>
+                          <th scope="col">SHA-256 A → B</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10476,13 +10476,13 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
                   <div className="table-scroll">
                     <h3>Variação de contagens nas tabelas SQLCipher ({hideDiffReport.table_diffs.length})</h3>
-                    <table data-testid="snapshot-diff-tables-table">
+                    <table data-testid="snapshot-diff-tables-table" aria-label="Variação de contagens nas tabelas SQLCipher">
                       <thead>
                         <tr>
-                          <th>Tabela</th>
-                          <th>Linhas A</th>
-                          <th>Linhas B</th>
-                          <th>Δ (B − A)</th>
+                          <th scope="col">Tabela</th>
+                          <th scope="col">Linhas A</th>
+                          <th scope="col">Linhas B</th>
+                          <th scope="col">Δ (B − A)</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10501,13 +10501,13 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   {hideDiffReport.component_digests_diffs.length > 0 && (
                     <div className="table-scroll">
                       <h3>Digests de componentes ({hideDiffReport.component_digests_diffs.length})</h3>
-                      <table data-testid="snapshot-diff-components-table">
+                      <table data-testid="snapshot-diff-components-table" aria-label="Digests de componentes">
                         <thead>
                           <tr>
-                            <th>Componente</th>
-                            <th>Fase</th>
-                            <th>Situação</th>
-                            <th>SHA-256 A → B</th>
+                            <th scope="col">Componente</th>
+                            <th scope="col">Fase</th>
+                            <th scope="col">Situação</th>
+                            <th scope="col">SHA-256 A → B</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -10556,13 +10556,13 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     </ul>
                   )}
                   <div className="table-scroll">
-                    <table data-testid="snapshot-attachment-comparison-table">
+                    <table data-testid="snapshot-attachment-comparison-table" aria-label="Anexos de matrizes de catálogo nos snapshots comparados">
                       <thead>
                         <tr>
-                          <th>Anexo</th>
-                          <th>Situação descritiva</th>
-                          <th>SHA-256 em A</th>
-                          <th>SHA-256 em B</th>
+                          <th scope="col">Anexo</th>
+                          <th scope="col">Situação descritiva</th>
+                          <th scope="col">SHA-256 em A</th>
+                          <th scope="col">SHA-256 em B</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10680,15 +10680,15 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
                   <div className="table-scroll">
                     <h3>Snapshots ordenados cronologicamente ({hiasReport.snapshot_count})</h3>
-                    <table data-testid="snapshot-series-snapshots-table">
+                    <table data-testid="snapshot-series-snapshots-table" aria-label="Snapshots ordenados cronologicamente">
                       <thead>
                         <tr>
-                          <th>Posição</th>
-                          <th>Origem</th>
-                          <th>Gerado em</th>
-                          <th>Integridade</th>
-                          <th>Master SHA-256</th>
-                          <th>Linhas</th>
+                          <th scope="col">Posição</th>
+                          <th scope="col">Origem</th>
+                          <th scope="col">Gerado em</th>
+                          <th scope="col">Integridade</th>
+                          <th scope="col">Master SHA-256</th>
+                          <th scope="col">Linhas</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10708,15 +10708,15 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
                   <div className="table-scroll">
                     <h3>Transições consecutivas ({hiasReport.transition_count})</h3>
-                    <table data-testid="snapshot-series-transitions-table">
+                    <table data-testid="snapshot-series-transitions-table" aria-label="Transições consecutivas">
                       <thead>
                         <tr>
-                          <th>Transição</th>
-                          <th>Master idêntico</th>
-                          <th>Domínios alterados</th>
-                          <th>Tabelas alteradas</th>
-                          <th>Δ linhas</th>
-                          <th>Tabelas com variação</th>
+                          <th scope="col">Transição</th>
+                          <th scope="col">Master idêntico</th>
+                          <th scope="col">Domínios alterados</th>
+                          <th scope="col">Tabelas alteradas</th>
+                          <th scope="col">Δ linhas</th>
+                          <th scope="col">Tabelas com variação</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10736,13 +10736,13 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
                   <div className="table-scroll">
                     <h3>Matriz de linhas das tabelas SQLCipher — S1 → S{hiasReport.net_span.to_position}</h3>
-                    <table data-testid="snapshot-series-matrix-table">
+                    <table data-testid="snapshot-series-matrix-table" aria-label="Matriz de linhas das tabelas SQLCipher">
                       <thead>
                         <tr>
-                          <th>Tabela</th>
-                          <th>1º snapshot</th>
-                          <th>Último snapshot</th>
-                          <th>Δ líquido</th>
+                          <th scope="col">Tabela</th>
+                          <th scope="col">1º snapshot</th>
+                          <th scope="col">Último snapshot</th>
+                          <th scope="col">Δ líquido</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -10835,12 +10835,12 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
 
               <h3>Matriz de Verificação Cruzada</h3>
               <div className="table-scroll">
-                <table className="data-table" data-testid="repro-crosscheck-table">
+                <table className="data-table" data-testid="repro-crosscheck-table" aria-label="Matriz de Verificação Cruzada">
                   <thead>
                     <tr>
-                      <th>Eixo de verificação</th>
-                      <th>Status</th>
-                      <th>Referência / Digest</th>
+                      <th scope="col">Eixo de verificação</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Referência / Digest</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -10905,12 +10905,12 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                       </div>
                     </div>
                     <div className="table-scroll">
-                      <table className="data-table" data-testid="repro-embedded-attestation-digests">
+                      <table className="data-table" data-testid="repro-embedded-attestation-digests" aria-label="Atestado de conformidade científica embutido (HIAT)">
                         <thead>
                           <tr>
-                            <th>Digest de origem (HIAT)</th>
-                            <th>Referência no pacote</th>
-                            <th>Cruzamento</th>
+                            <th scope="col">Digest de origem (HIAT)</th>
+                            <th scope="col">Referência no pacote</th>
+                            <th scope="col">Cruzamento</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -10960,14 +10960,14 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 </label>
               </div>
               <div className="table-scroll">
-                <table className="data-table" data-testid="repro-schema-catalog">
+                <table className="data-table" data-testid="repro-schema-catalog" aria-label="Catálogo de Esquemas">
                   <thead>
                     <tr>
-                      <th>Schema ID</th>
-                      <th>Categoria</th>
-                      <th>Campo Hash Canônico</th>
-                      <th>Política PII</th>
-                      <th>Descrição</th>
+                      <th scope="col">Schema ID</th>
+                      <th scope="col">Categoria</th>
+                      <th scope="col">Campo Hash Canônico</th>
+                      <th scope="col">Política PII</th>
+                      <th scope="col">Descrição</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -11109,14 +11109,14 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                     </div>
                   </div>
                   <div className="table-scroll">
-                    <table className="data-table" data-testid="live-custody-table">
+                    <table className="data-table" data-testid="live-custody-table" aria-label="Livro-razão vivo do snapshot atual (HIAL)">
                       <thead>
                         <tr>
-                          <th>#</th>
-                          <th>Artefato canônico</th>
-                          <th>Esquema</th>
-                          <th>canonical_sha256</th>
-                          <th>entry_sha256</th>
+                          <th scope="col">#</th>
+                          <th scope="col">Artefato canônico</th>
+                          <th scope="col">Esquema</th>
+                          <th scope="col">canonical_sha256</th>
+                          <th scope="col">entry_sha256</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -11351,17 +11351,17 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   </p>
 
                   <div className="table-scroll">
-                    <table className="data-table" data-testid="custody-ledger-table">
+                    <table className="data-table" data-testid="custody-ledger-table" aria-label="Cadeia em tela carregada do livro-razão exportado (HILC)">
                       <thead>
                         <tr>
-                          <th>#</th>
-                          <th>Artefato</th>
-                          <th>Esquema</th>
-                          <th>generated_at</th>
-                          <th>Hash canônico</th>
-                          <th>prev_entry_sha256</th>
-                          <th>entry_sha256</th>
-                          <th>Status</th>
+                          <th scope="col">#</th>
+                          <th scope="col">Artefato</th>
+                          <th scope="col">Esquema</th>
+                          <th scope="col">generated_at</th>
+                          <th scope="col">Hash canônico</th>
+                          <th scope="col">prev_entry_sha256</th>
+                          <th scope="col">entry_sha256</th>
+                          <th scope="col">Status</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -11528,15 +11528,15 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                 {custodyCompareResult && (
                   <div className="card" data-testid="custody-compare-result" role="status">
                     <div className="table-scroll">
-                      <table className="data-table" data-testid="custody-compare-sides">
+                      <table className="data-table" data-testid="custody-compare-sides" aria-label="Comparação Offline de Livros-Razão de Custódia (HICL)">
                         <thead>
                           <tr>
-                            <th>Lado</th>
-                            <th>Origem</th>
-                            <th>Validade (WebCrypto)</th>
-                            <th>Entradas</th>
-                            <th>ledger_sha256</th>
-                            <th>Motivos</th>
+                            <th scope="col">Lado</th>
+                            <th scope="col">Origem</th>
+                            <th scope="col">Validade (WebCrypto)</th>
+                            <th scope="col">Entradas</th>
+                            <th scope="col">ledger_sha256</th>
+                            <th scope="col">Motivos</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -11586,12 +11586,12 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         </div>
                         {custodyCompareResult.first_divergence && (
                           <div className="table-scroll">
-                            <table className="data-table" data-testid="custody-compare-divergence">
+                            <table className="data-table" data-testid="custody-compare-divergence" aria-label="Primeira divergência posicional entre livros-razão">
                               <thead>
                                 <tr>
-                                  <th>Índice</th>
-                                  <th>Lado A: rótulo · tipo · entry_sha256</th>
-                                  <th>Lado B: rótulo · tipo · entry_sha256</th>
+                                  <th scope="col">Índice</th>
+                                  <th scope="col">Lado A: rótulo · tipo · entry_sha256</th>
+                                  <th scope="col">Lado B: rótulo · tipo · entry_sha256</th>
                                 </tr>
                               </thead>
                               <tbody>
@@ -11839,14 +11839,14 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
               </p>
 
               <div className="table-wrap">
-                <table className="data-table" data-testid="compliance-attestation-table">
+                <table className="data-table" data-testid="compliance-attestation-table" aria-label="Atestado descritivo de conformidade científica (HIAT)">
                   <thead>
                     <tr>
-                      <th>Invariante</th>
-                      <th>Tipo</th>
-                      <th>Estado</th>
-                      <th>Evidência factual observada</th>
-                      <th>Contagens</th>
+                      <th scope="col">Invariante</th>
+                      <th scope="col">Tipo</th>
+                      <th scope="col">Estado</th>
+                      <th scope="col">Evidência factual observada</th>
+                      <th scope="col">Contagens</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -12052,13 +12052,13 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   </div>
 
                   <div className="table-wrap">
-                    <table data-testid="reconciliation-anchors-table">
+                    <table data-testid="reconciliation-anchors-table" aria-label="Âncoras SHA-256 conciliadas">
                       <thead>
                         <tr>
-                          <th>Âncora SHA-256</th>
-                          <th>Fontes</th>
-                          <th>Estado</th>
-                          <th>Digests distintos</th>
+                          <th scope="col">Âncora SHA-256</th>
+                          <th scope="col">Fontes</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Digests distintos</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -12079,12 +12079,12 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                   </div>
 
                   <div className="table-wrap">
-                    <table data-testid="reconciliation-coverage-table">
+                    <table data-testid="reconciliation-coverage-table" aria-label="Checagens estruturais e de cobertura">
                       <thead>
                         <tr>
-                          <th>Checagem estrutural / cobertura</th>
-                          <th>Estado</th>
-                          <th>Evidência factual</th>
+                          <th scope="col">Checagem estrutural / cobertura</th>
+                          <th scope="col">Estado</th>
+                          <th scope="col">Evidência factual</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -12211,13 +12211,13 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                       <dd>{catalogAuditVer.governance_details.cross_checks.length}</dd>
                     </dl>
                     <div className="table-wrap">
-                      <table>
+                      <table aria-label="Detalhes do resumo composto de governança (catalog-governance-summary/v1)">
                         <thead>
                           <tr>
-                            <th>Tipo</th>
-                            <th>Esquema</th>
-                            <th>SHA-256</th>
-                            <th>Estado</th>
+                            <th scope="col">Tipo</th>
+                            <th scope="col">Esquema</th>
+                            <th scope="col">SHA-256</th>
+                            <th scope="col">Estado</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -12246,14 +12246,14 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                       <dd>{catalogAuditVer.unified_matrix_details.nodes_with_protocol_and_skae}</dd>
                     </dl>
                     <div className="table-wrap">
-                      <table>
+                      <table aria-label="Detalhes da matriz unificada de catálogos">
                         <thead>
                           <tr>
-                            <th>Matriz</th>
-                            <th>Esquema</th>
-                            <th>Itens</th>
-                            <th>Famílias</th>
-                            <th>SHA-256</th>
+                            <th scope="col">Matriz</th>
+                            <th scope="col">Esquema</th>
+                            <th scope="col">Itens</th>
+                            <th scope="col">Famílias</th>
+                            <th scope="col">SHA-256</th>
                           </tr>
                         </thead>
                         <tbody>
