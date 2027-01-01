@@ -842,15 +842,139 @@ def e_plain(value: Any) -> str:
     return str(value)
 
 
+
+def _has_private_key(value: Any) -> bool:
+    if isinstance(value, dict):
+        return any(is_private_key(str(k)) or _has_private_key(v) for k, v in value.items())
+    if isinstance(value, list):
+        return any(_has_private_key(v) for v in value)
+    return False
+
+
+def verify_matrix_payload(payload: Any, catalog_dir: Path | None = None) -> dict[str, Any]:
+    """Verifica offline uma matriz curriculum-matrix/v1 (paridade com WebCrypto).
+
+    Confere esquema, versão, digest matrix_sha256, abstenção e exclusão de campos
+    pessoais. Com catalog_dir, também regenera a matriz a partir dos catálogos e
+    compara o digest (detecta matriz íntegra, porém gerada de outros catálogos).
+    """
+    errors: list[str] = []
+    if not isinstance(payload, dict):
+        return {
+            "schema": "hirs-ultra.catalog.curriculum-matrix-verification/v1",
+            "valid": False,
+            "errors": ["Payload raiz deve ser um objeto JSON."],
+        }
+    if payload.get("schema") != SCHEMA_ID:
+        errors.append(f"Esquema inesperado: {payload.get('schema')!r}.")
+    if payload.get("version") != SCHEMA_VERSION:
+        errors.append(f"Versão inesperada: {payload.get('version')!r}.")
+    declared = payload.get("matrix_sha256")
+    declared_ok = isinstance(declared, str) and re.fullmatch(r"[0-9a-f]{64}", declared) is not None
+    if not declared_ok:
+        errors.append("Campo 'matrix_sha256' ausente ou inválido.")
+    base = {k: v for k, v in payload.items() if k != "matrix_sha256"}
+    recomputed = sha256_canonical(base)
+    hash_match = declared_ok and recomputed == declared
+    if declared_ok and not hash_match:
+        errors.append(f"Digest matrix_sha256 divergente: declarado={declared}, recalculado={recomputed}.")
+    private_keys_present = _has_private_key(payload)
+    if private_keys_present:
+        errors.append("Chaves privadas proibidas (narrative/alias) detectadas na matriz.")
+    priv = payload.get("private_fields_excluded")
+    privacy_ok = (
+        isinstance(priv, list)
+        and all(field in priv for field in PRIVATE_FIELDS_EXCLUDED)
+        and not private_keys_present
+    )
+    if not privacy_ok:
+        errors.append("Exclusão declarada de campos privados (narrative/alias) ausente ou incompleta.")
+    abst = payload.get("abstention_statement")
+    abstention_present = isinstance(abst, str) and bool(abst.strip())
+    if not abstention_present:
+        errors.append("Declaração de abstenção científica ausente.")
+    entries = payload.get("entries")
+    summary = payload.get("summary")
+    structure_ok = isinstance(entries, list) and isinstance(summary, dict)
+    if not isinstance(entries, list):
+        errors.append("Lista 'entries' ausente ou inválida.")
+    if not isinstance(summary, dict):
+        errors.append("Objeto 'summary' ausente ou inválido.")
+    result: dict[str, Any] = {
+        "schema": "hirs-ultra.catalog.curriculum-matrix-verification/v1",
+        "version": "1.0.0",
+        "detected_schema": payload.get("schema") if isinstance(payload.get("schema"), str) else "",
+        "declared_matrix_sha256": declared if isinstance(declared, str) else "",
+        "recomputed_matrix_sha256": recomputed,
+        "hash_match": hash_match,
+        "abstention_present": abstention_present,
+        "privacy_ok": privacy_ok,
+        "structure_ok": structure_ok,
+    }
+    if catalog_dir is not None:
+        primary, targets = load_inputs(catalog_dir)
+        current = build_matrix(primary, targets)["matrix_sha256"]
+        matches_current = declared_ok and declared == current
+        result["current_catalogs_matrix_sha256"] = current
+        result["matches_current_catalogs"] = matches_current
+        if not matches_current:
+            errors.append(
+                f"A matriz não corresponde aos catálogos atuais: declarado={declared}, atual={current}."
+            )
+    result["valid"] = len(errors) == 0
+    result["descriptive_only"] = True
+    result["private_fields_excluded"] = list(PRIVATE_FIELDS_EXCLUDED)
+    result["abstention_statement"] = (
+        "Verificação offline estritamente descritiva do digest SHA-256 canônico de curriculum-matrix/v1. "
+        "Não constitui escore, índice, norma, tendência, ranking ou inferência conjunta, causal ou clínica."
+    )
+    result["errors"] = errors
+    return result
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Gera matriz determinística e descritiva de currículo, questionário e curadoria."
+        description=(
+            "Gera ou verifica a matriz determinística e descritiva de currículo, questionário e curadoria."
+        )
     )
     parser.add_argument("--catalog-dir", default=str(ROOT / "catalog"))
     parser.add_argument("--output-json", default=None, help="Grava o JSON canônico em UTF-8.")
     parser.add_argument("--output-csv", default=None)
     parser.add_argument("--output-html", default=None)
+    parser.add_argument("--verify", default=None, metavar="ARQUIVO", help="Verifica offline uma matriz curriculum-matrix/v1.")
+    parser.add_argument(
+        "--expect-current-catalogs",
+        action="store_true",
+        help="Com --verify, exige que a matriz corresponda aos catálogos atuais.",
+    )
     args = parser.parse_args(argv)
+
+    if args.expect_current_catalogs and not args.verify:
+        print("Erro: --expect-current-catalogs exige --verify.", file=sys.stderr)
+        return 2
+    if args.verify:
+        if args.output_json or args.output_csv or args.output_html:
+            print("Erro: --verify não pode ser combinado com opções de saída.", file=sys.stderr)
+            return 2
+        try:
+            data = json.loads(
+                Path(args.verify).read_text(encoding="utf-8"),
+                object_pairs_hook=_pairs,
+                parse_constant=_bad_constant,
+            )
+        except (OSError, ValueError, UnicodeError) as exc:
+            print(f"Erro: {exc}", file=sys.stderr)
+            return 2
+        try:
+            result = verify_matrix_payload(
+                data, Path(args.catalog_dir) if args.expect_current_catalogs else None
+            )
+        except (OSError, ValueError, UnicodeError) as exc:
+            print(f"Erro: {exc}", file=sys.stderr)
+            return 2
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0 if result["valid"] else 1
     catalog_dir = Path(args.catalog_dir)
 
     try:

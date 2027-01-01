@@ -12028,7 +12028,7 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
           <section id="auditoria-catalogos" className="section-card" tabIndex={-1} aria-labelledby="catalog-audit-verifier-title">
             <h2 id="catalog-audit-verifier-title">Verificação offline de auditorias de catálogos (WebCrypto)</h2>
             <p className="muted small">
-              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares, resumo composto catalog-governance-summary/v1 e resumo unificado unified-matrix-summary/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
+              Verifica no navegador via WebCrypto SHA-256 (RFC 8785, zero envio ao servidor) os relatórios JSON das auditorias determinísticas de catálogos científicos (ontologia, referências científicas, protocolos/indicadores, catálogos auxiliares, resumo composto catalog-governance-summary/v1, resumo unificado unified-matrix-summary/v1 e matriz de currículo, questionário e curadoria curriculum-matrix/v1). Estritamente descritivo; sem escores, rankings ou inferência clínica.
             </p>
             <div className="analysis-export-bar" role="group" aria-label="Carregar auditoria de catálogo JSON">
               <label className="button secondary">
@@ -12162,6 +12162,30 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         </tbody>
                       </table>
                     </div>
+                  </div>
+                )}
+                {catalogAuditVer.curriculum_matrix_details && (
+                  <div data-testid="catalog-curriculum-matrix-details">
+                    <h3>Detalhes da matriz de currículo, questionário e curadoria (curriculum-matrix/v1)</h3>
+                    <dl>
+                      <dt>Entradas da matriz</dt>
+                      <dd data-testid="catalog-curriculum-entries-total">{catalogAuditVer.curriculum_matrix_details.entries_total}</dd>
+                      <dt>Entradas do currículo</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.curriculum_entries}</dd>
+                      <dt>Itens do questionário</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.questionnaire_items}</dd>
+                      <dt>Candidatos de curadoria</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.curation_candidates}</dd>
+                      <dt>Entradas com vínculo declarado</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.entries_with_declared_links}</dd>
+                      <dt>Entradas sem vínculo declarado</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.entries_without_declared_links}</dd>
+                      <dt>Referências encontradas</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.resolved_references}</dd>
+                      <dt>Referências não encontradas</dt>
+                      <dd>{catalogAuditVer.curriculum_matrix_details.unresolved_references}</dd>
+                    </dl>
+                    <p className="muted small">Contagens descritivas declaradas na matriz carregada. A verificação confere o digest, a estrutura, a abstenção e a exclusão de campos privados; não compara a matriz com os catálogos atuais (use <code>scripts/build_curriculum_matrix.py --verify ARQUIVO --expect-current-catalogs</code> para essa comparação).</p>
                   </div>
                 )}
                 {catalogAuditVer.errors.length > 0 && (

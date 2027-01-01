@@ -410,5 +410,104 @@ class TestCurriculumMatrix(unittest.TestCase):
                     mod.load_inputs(directory)
 
 
+
+class CurriculumMatrixOfflineVerificationTests(unittest.TestCase):
+    """Lote Accelerated 12: verificação offline de curriculum-matrix/v1."""
+
+    def _write(self, directory: Path, payload) -> Path:
+        path = directory / "matriz.json"
+        text = payload if isinstance(payload, str) else json.dumps(payload, ensure_ascii=False)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def _verify(self, *args: str) -> tuple[int, str]:
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(io.StringIO()):
+            rc = mod.main(list(args))
+        return rc, stdout.getvalue()
+
+    def test_valid_matrix_is_accepted_and_matches_current_catalogs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "matriz.json"
+            self.assertEqual(mod.main(["--output-json", str(path)]), 0)
+            rc, out = self._verify("--verify", str(path))
+            self.assertEqual(rc, 0)
+            result = json.loads(out)
+            self.assertTrue(result["valid"])
+            self.assertTrue(result["hash_match"])
+            self.assertEqual(result["detected_schema"], mod.SCHEMA_ID)
+            self.assertEqual(result["declared_matrix_sha256"], result["recomputed_matrix_sha256"])
+            self.assertNotIn("matches_current_catalogs", result)
+            rc, out = self._verify("--verify", str(path), "--expect-current-catalogs")
+            self.assertEqual(rc, 0)
+            self.assertTrue(json.loads(out)["matches_current_catalogs"])
+
+    def test_tampered_matrix_is_rejected(self):
+        matrix = mod.build_matrix(*mod.load_inputs(CATALOG))
+        tampered = copy.deepcopy(matrix)
+        tampered["summary"]["entries_total"] += 1
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(Path(tmp), tampered)
+            rc, out = self._verify("--verify", str(path))
+            self.assertEqual(rc, 1)
+            result = json.loads(out)
+            self.assertFalse(result["valid"])
+            self.assertFalse(result["hash_match"])
+
+    def test_rehashed_matrix_from_other_content_fails_current_catalog_check(self):
+        matrix = mod.build_matrix(*mod.load_inputs(CATALOG))
+        changed = copy.deepcopy(matrix)
+        changed["summary"]["entries_total"] += 1
+        changed["matrix_sha256"] = mod.sha256_canonical({k: v for k, v in changed.items() if k != "matrix_sha256"})
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._write(Path(tmp), changed)
+            rc, out = self._verify("--verify", str(path))
+            self.assertEqual(rc, 0)
+            self.assertTrue(json.loads(out)["hash_match"])
+            rc, out = self._verify("--verify", str(path), "--expect-current-catalogs")
+            self.assertEqual(rc, 1)
+            self.assertFalse(json.loads(out)["matches_current_catalogs"])
+
+    def test_schema_privacy_and_abstention_are_checked(self):
+        matrix = mod.build_matrix(*mod.load_inputs(CATALOG))
+
+        def rehash(payload):
+            payload["matrix_sha256"] = mod.sha256_canonical({k: v for k, v in payload.items() if k != "matrix_sha256"})
+            return payload
+
+        wrong_schema = rehash({**copy.deepcopy(matrix), "schema": "hirs-ultra.catalog.unified-matrix-summary/v1"})
+        no_abstention = rehash({**copy.deepcopy(matrix), "abstention_statement": ""})
+        no_privacy = rehash({**copy.deepcopy(matrix), "private_fields_excluded": []})
+        with_private = copy.deepcopy(matrix)
+        with_private["entries"][0]["fields"]["alias"] = "sentinela"
+        rehash(with_private)
+        with tempfile.TemporaryDirectory() as tmp:
+            for payload in (wrong_schema, no_abstention, no_privacy, with_private, [1, 2]):
+                with self.subTest():
+                    path = self._write(Path(tmp), payload)
+                    rc, out = self._verify("--verify", str(path))
+                    self.assertEqual(rc, 1)
+                    self.assertFalse(json.loads(out)["valid"])
+
+    def test_usage_errors_return_exit_code_2(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            rc, _ = self._verify("--verify", str(directory / "ausente.json"))
+            self.assertEqual(rc, 2)
+            bad = self._write(directory, "{nao json")
+            rc, _ = self._verify("--verify", str(bad))
+            self.assertEqual(rc, 2)
+            dup = self._write(directory, '{"schema": "a", "schema": "b"}')
+            rc, _ = self._verify("--verify", str(dup))
+            self.assertEqual(rc, 2)
+            rc, _ = self._verify("--expect-current-catalogs")
+            self.assertEqual(rc, 2)
+            good = directory / "ok.json"
+            self.assertEqual(mod.main(["--output-json", str(good)]), 0)
+            rc, _ = self._verify("--verify", str(good), "--output-json", str(directory / "x.json"))
+            self.assertEqual(rc, 2)
+            self.assertFalse((directory / "x.json").exists())
+
+
 if __name__ == "__main__":
     unittest.main()
