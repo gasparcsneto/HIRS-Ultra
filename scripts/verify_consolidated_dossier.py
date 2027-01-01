@@ -2577,6 +2577,51 @@ def _collect_bundle_errors(ver: dict[str, Any]) -> list[str]:
     return errs
 
 
+
+# Lote Accelerated 13: matrizes de catálogo como tipos de artefato da cadeia de custódia.
+UNIFIED_MATRIX_SUMMARY_SCHEMAS = (
+    "hirs-ultra.catalog.unified-matrix-summary/v1",
+    "hirs-ultra.catalog.unified-matrix-summary/v2",
+)
+CURRICULUM_MATRIX_SCHEMA = "hirs-ultra.catalog.curriculum-matrix/v1"
+
+
+def _verify_catalog_matrix_for_custody(raw_json: dict[str, Any]) -> tuple[str, str, bool, list[str]] | None:
+    """Classifica e verifica matrizes de catálogo para a cadeia de custódia.
+
+    Retorna (artifact_kind, canonical_sha256, valid, errors) ou None se o esquema não for
+    de uma matriz de catálogo aceita. Usa os mesmos verificadores offline dos geradores
+    (digest SHA-256 canônico, abstenção, exclusão de campos privados e estrutura).
+    """
+    schema = raw_json.get("schema")
+    if schema in UNIFIED_MATRIX_SUMMARY_SCHEMAS:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import build_unified_catalog_matrix as unified  # noqa: E402
+
+        ver = unified.verify_unified_summary_payload(raw_json)
+        return (
+            "unified_matrix_summary",
+            str(ver.get("recomputed_summary_sha256") or ""),
+            bool(ver["valid"]),
+            [str(e) for e in ver.get("errors", [])],
+        )
+    if schema == CURRICULUM_MATRIX_SCHEMA:
+        scripts_dir = str(Path(__file__).resolve().parent)
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import build_curriculum_matrix as curriculum  # noqa: E402
+
+        ver = curriculum.verify_matrix_payload(raw_json)
+        return (
+            "curriculum_matrix",
+            str(ver.get("recomputed_matrix_sha256") or ""),
+            bool(ver["valid"]),
+            [str(e) for e in ver.get("errors", [])],
+        )
+    return None
+
 def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
     """Audita em lote 1+ artefatos HIRS Ultra (HICP, HIAE, HIAB JSON ou HIAB ZIP) e gera cadeia de custódia encadeada."""
     if len(paths) < 1:
@@ -2649,6 +2694,14 @@ def audit_custody_batch(paths: list[Path]) -> dict[str, Any]:
                 canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
                 valid = bool(ver["structural_integrity_valid"])
                 errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and _verify_catalog_matrix_for_custody(raw_json) is not None:
+                matrix_kind, matrix_sha, matrix_valid, matrix_errors = _verify_catalog_matrix_for_custody(raw_json)
+                artifact_kind = matrix_kind
+                detected_schema = str(raw_json.get("schema"))
+                generated_at = raw_json.get("generated_at") if isinstance(raw_json.get("generated_at"), str) else None
+                canonical_sha256 = matrix_sha
+                valid = matrix_valid
+                errors = matrix_errors
             elif isinstance(raw_json, dict) and raw_json.get("schema") in CATALOG_AUDIT_SCHEMA_TO_KIND:
                 ver = verify_catalog_audit(raw_json)
                 artifact_kind = CATALOG_AUDIT_SCHEMA_TO_KIND[str(raw_json.get("schema"))]
@@ -2828,6 +2881,14 @@ def _audit_custody_artifact_paths(
                 canonical_sha256 = ver["recomputed_structural_integrity_sha256"]
                 valid = bool(ver["structural_integrity_valid"])
                 errors = list(ver["errors"])
+            elif isinstance(raw_json, dict) and _verify_catalog_matrix_for_custody(raw_json) is not None:
+                matrix_kind, matrix_sha, matrix_valid, matrix_errors = _verify_catalog_matrix_for_custody(raw_json)
+                artifact_kind = matrix_kind
+                detected_schema = str(raw_json.get("schema"))
+                generated_at = raw_json.get("generated_at") if isinstance(raw_json.get("generated_at"), str) else None
+                canonical_sha256 = matrix_sha
+                valid = matrix_valid
+                errors = matrix_errors
             elif isinstance(raw_json, dict) and raw_json.get("schema") in CATALOG_AUDIT_SCHEMA_TO_KIND:
                 ver = verify_catalog_audit(raw_json)
                 artifact_kind = CATALOG_AUDIT_SCHEMA_TO_KIND[str(raw_json.get("schema"))]
