@@ -18,7 +18,7 @@ import argparse
 import json
 import subprocess
 import sys
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 ROOT_DIR = None
 
@@ -211,14 +211,78 @@ def default_base(root) -> str:
     raise SystemExit("Não foi possível determinar a base; informe --base.")
 
 
+# Artefatos locais de dependências e ferramentas. Diretórios com estes nomes também
+# podem ser links simbólicos (por exemplo, worktrees que compartilham dependências).
+LOCAL_ARTIFACT_DIRS = {
+    "node_modules", "__pycache__", ".venv", "venv",
+    ".pytest_cache", ".mypy_cache", ".ruff_cache",
+}
+LOCAL_ARTIFACT_ROOTS = (
+    "target", "web/dist", "web/playwright-report", "web/test-results",
+)
+LOCAL_ARTIFACT_FILES = {".DS_Store", "Thumbs.db"}
+
+
+def is_local_artifact(root, path: str) -> bool:
+    """Identifica artefatos locais; a decisão de ignorá-los vale apenas para caminhos não rastreados."""
+    clean = path.rstrip("/")
+    posix = PurePosixPath(clean)
+    if not clean or posix.is_absolute() or ".." in posix.parts:
+        return False
+
+    def container(prefix: str) -> bool:
+        # Conteúdo de um diretório de artefatos, ou o próprio diretório/link simbólico.
+        if clean != prefix:
+            return True
+        full = Path(root or ".") / clean
+        return full.is_symlink() or full.is_dir()
+
+    parts = posix.parts
+    if posix.name in LOCAL_ARTIFACT_FILES:
+        return True
+    for root_name in LOCAL_ARTIFACT_ROOTS:
+        if (clean == root_name or clean.startswith(root_name + "/")) and container(root_name):
+            return True
+    for i, part in enumerate(parts):
+        if part in LOCAL_ARTIFACT_DIRS and container("/".join(parts[: i + 1])):
+            return True
+    return False
+
+
+def ignored_untracked(root, untracked: set[str]) -> set[str]:
+    """Retorna os caminhos não rastreados que o Git ignora. Em caso de erro, não descarta nenhum."""
+    if not untracked:
+        return set()
+    proc = subprocess.run(
+        ["git", "check-ignore", "-z", "--stdin"],
+        cwd=root,
+        input="\0".join(sorted(untracked)) + "\0",
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode not in (0, 1):
+        return set()
+    return {n for n in proc.stdout.split("\0") if n}
+
+
 def changed_files(root, base: str):
     names = set()
     for args in (
         ("diff", "--name-only", "--no-renames", "-z", base, "--"),
         ("diff", "--name-only", "--no-renames", "-z", "--cached", "--"),
-        ("ls-files", "--others", "--exclude-standard", "-z"),
     ):
         names.update(n for n in git(root, *args).split("\0") if n)
+
+    # Somente caminhos não rastreados podem ser descartados. Toda alteração rastreada,
+    # preparada ou registrada desde a base continua sendo classificada.
+    untracked = {n for n in git(root, "ls-files", "--others", "--exclude-standard", "-z").split("\0") if n}
+    tracked = {n for n in git(root, "ls-files", "-z").split("\0") if n}
+    candidates = untracked - names - tracked
+    ignored = ignored_untracked(root, candidates)
+    for path in untracked:
+        if path in candidates and (path in ignored or is_local_artifact(root, path)):
+            continue
+        names.add(path)
     return sorted(names)
 
 
