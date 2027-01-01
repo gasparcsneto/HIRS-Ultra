@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { currentPage } from './navigation'
 import type { Foundation } from './api'
 import { analysisHref, atlasHref } from './atlas-links'
 import { downloadTextFile } from './protocol-reports'
@@ -16,7 +17,65 @@ import {
   type SkaeLineageRow,
 } from './skae-lineage-reports'
 
+
 const INITIAL_FAMILY_LIMIT = 15
+
+interface LineageExplorerState {
+  relation: string
+  language: string
+  sourceCatalog: string
+  kind: string
+  lineageStatus: '' | 'vinculado' | 'sem_linhagem_canonica'
+  query: string
+  construct: string
+}
+
+const EMPTY_LINEAGE_STATE: LineageExplorerState = {
+  relation: '', language: '', sourceCatalog: '', kind: '', lineageStatus: '', query: '', construct: '',
+}
+
+interface LineageOptionSets {
+  relations: ReadonlySet<string>
+  languages: ReadonlySet<string>
+  catalogs: ReadonlySet<string>
+  kinds: ReadonlySet<string>
+  constructs: ReadonlySet<string>
+}
+
+// Lote Accelerated 18: filtros descritivos da linhagem SKAE registrados no endereço
+// (#catalogo?busca=…&relacao=…&idioma=…&origem=…&tipo=…&linhagem=…&constructo=…).
+function readLineageState(hash: string, sets: LineageOptionSets): LineageExplorerState {
+  if (currentPage(hash) !== 'catalogo') return EMPTY_LINEAGE_STATE
+  const index = hash.indexOf('?')
+  const params = new URLSearchParams(index >= 0 ? hash.slice(index + 1) : '')
+  const pick = (key: string, allowed: ReadonlySet<string>) => {
+    const value = params.get(key) ?? ''
+    return allowed.has(value) ? value : ''
+  }
+  const lineage = params.get('linhagem') ?? ''
+  return {
+    relation: pick('relacao', sets.relations),
+    language: pick('idioma', sets.languages),
+    sourceCatalog: pick('origem', sets.catalogs),
+    kind: pick('tipo', sets.kinds),
+    lineageStatus: lineage === 'vinculado' || lineage === 'sem_linhagem_canonica' ? lineage : '',
+    query: params.get('busca') ?? '',
+    construct: pick('constructo', sets.constructs),
+  }
+}
+
+function lineageHref(state: LineageExplorerState): string {
+  const params = new URLSearchParams()
+  if (state.query.trim()) params.set('busca', state.query.trim())
+  if (state.relation) params.set('relacao', state.relation)
+  if (state.language) params.set('idioma', state.language)
+  if (state.sourceCatalog) params.set('origem', state.sourceCatalog)
+  if (state.kind) params.set('tipo', state.kind)
+  if (state.lineageStatus) params.set('linhagem', state.lineageStatus)
+  if (state.construct) params.set('constructo', state.construct)
+  const encoded = params.toString()
+  return encoded ? '#catalogo?' + encoded : '#catalogo'
+}
 
 export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) {
   const [relation, setRelation] = useState('')
@@ -27,7 +86,9 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
   const [query, setQuery] = useState('')
   const [familyLimit, setFamilyLimit] = useState(INITIAL_FAMILY_LIMIT)
   const [digest, setDigest] = useState('')
+  const [construct, setConstruct] = useState('')
   const [exportStatus, setExportStatus] = useState('')
+  const [addressReady, setAddressReady] = useState(false)
 
   const allRows = useMemo(() => collectSkaeLineageRows(foundation), [foundation])
 
@@ -39,6 +100,65 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
     return { relations, languages, catalogs, kinds }
   }, [allRows])
 
+  const optionSets: LineageOptionSets = useMemo(() => ({
+    relations: new Set(options.relations),
+    languages: new Set(options.languages),
+    catalogs: new Set(options.catalogs),
+    kinds: new Set(options.kinds),
+    constructs: new Set(foundation.ontology.nodes.map((node) => node.id)),
+  }), [options, foundation])
+
+  const applyState = (next: LineageExplorerState) => {
+    setRelation(next.relation)
+    setLanguage(next.language)
+    setSourceCatalog(next.sourceCatalog)
+    setKind(next.kind)
+    setLineageStatus(next.lineageStatus)
+    setQuery(next.query)
+    setConstruct(next.construct)
+    setFamilyLimit(INITIAL_FAMILY_LIMIT)
+  }
+
+  // Lê o recorte do endereço ao abrir a página.
+  useEffect(() => {
+    const initial = readLineageState(window.location.hash, optionSets)
+    applyState(initial)
+    setAddressReady(true)
+    if (lineageHref(initial) !== '#catalogo') {
+      document.getElementById('linhagem-skae')?.scrollIntoView({ block: 'start' })
+    }
+    // Executado uma vez, na montagem.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Registra os filtros no endereço sem criar entradas no histórico e sem disparar hashchange.
+  useEffect(() => {
+    if (!addressReady || currentPage(window.location.hash) !== 'catalogo') return
+    const next = lineageHref({ relation, language, sourceCatalog, kind, lineageStatus, query, construct })
+    if (window.location.hash !== next) window.history.replaceState(null, '', next)
+  }, [addressReady, relation, language, sourceCatalog, kind, lineageStatus, query, construct])
+
+  // Aplica filtros vindos de uma navegação pelo endereço (voltar/avançar ou um link com parâmetros).
+  useEffect(() => {
+    function applyFromHash() {
+      if (currentPage(window.location.hash) !== 'catalogo') return
+      const next = readLineageState(window.location.hash, optionSets)
+      applyState(next)
+      const canonical = lineageHref(next)
+      if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical)
+      if (canonical !== '#catalogo') document.getElementById('linhagem-skae')?.scrollIntoView({ block: 'start' })
+    }
+    window.addEventListener('hashchange', applyFromHash)
+    return () => window.removeEventListener('hashchange', applyFromHash)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [optionSets])
+
+  const constructLabels = useMemo(() => {
+    const map = new Map<string, string>()
+    for (const node of foundation.ontology.nodes) map.set(node.id, node.label)
+    return map
+  }, [foundation])
+
   const filters: SkaeLineageFilters = useMemo(
     () => ({
       relation: relation || undefined,
@@ -47,8 +167,9 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
       kind: kind || undefined,
       lineage_status: lineageStatus || undefined,
       query: query || undefined,
+      construct: construct || undefined,
     }),
-    [relation, language, sourceCatalog, kind, lineageStatus, query],
+    [relation, language, sourceCatalog, kind, lineageStatus, query, construct],
   )
 
   const matrixBody = useMemo(
@@ -83,7 +204,7 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
     }
   }, [foundation, allRows, filters])
 
-  const hasFilters = Boolean(relation || language || sourceCatalog || kind || lineageStatus || query.trim())
+  const hasFilters = Boolean(relation || language || sourceCatalog || kind || lineageStatus || query.trim() || construct)
 
   function clearFilters() {
     setRelation('')
@@ -92,6 +213,7 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
     setKind('')
     setLineageStatus('')
     setQuery('')
+    setConstruct('')
     setFamilyLimit(INITIAL_FAMILY_LIMIT)
     setExportStatus('')
   }
@@ -126,7 +248,7 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
   const r = matrixBody.resumo
 
   return (
-    <section className="card panel skae-lineage-explorer" aria-labelledby="skae-lineage-explorer-title">
+    <section id="linhagem-skae" tabIndex={-1} className="card panel skae-lineage-explorer" aria-labelledby="skae-lineage-explorer-title">
       <h2 id="skae-lineage-explorer-title">Matriz parametrizada de linhagem e instrumentos · SKAE</h2>
       <p className="muted">
         Agrupamento determinístico de {r.familias_canonicas_catalogo} famílias canônicas e {r.total_registros_catalogo} fichas
@@ -273,6 +395,27 @@ export function SkaeLineageExplorer({ foundation }: { foundation: Foundation }) 
         <code data-testid="skae-lineage-sha256">{digest || 'calculando…'}</code>
       </p>
       {exportStatus && <p role="status" className="muted small">{exportStatus}</p>}
+
+      <p className="muted small skae-lineage-filter-address" data-testid="skae-lineage-filter-address">
+        Filtros descritivos registrados no endereço desta página:{' '}
+        <code data-testid="skae-lineage-filter-address-value">
+          {lineageHref({ relation, language, sourceCatalog, kind, lineageStatus, query, construct })}
+        </code>.
+        O endereço pode ser copiado ou recarregado para reabrir o mesmo recorte.
+      </p>
+      {construct && (
+        <p className="muted small" role="status" data-testid="skae-lineage-construct-filter">
+          Recorte por constructo do Atlas declarado nas fichas:{' '}
+          <strong>{constructLabels.get(construct) ?? construct}</strong> (<code>{construct}</code>).{' '}
+          Fichas deste recorte: {matrixBody.resumo.registros_filtrados}.{' '}
+          <button type="button" className="button secondary" data-testid="skae-lineage-construct-clear" onClick={() => setConstruct('')}>
+            Remover recorte por constructo
+          </button>{' '}
+          <a className="text-link" href={'#matriz-unificada?busca=' + encodeURIComponent(construct)}>
+            Voltar ao cruzamento da matriz unificada
+          </a>
+        </p>
+      )}
 
       <div className="panel-links skae-lineage-crosslinks">
         <a className="text-link" href={analysisHref({ secao: 'governanca-catalogos' })}>

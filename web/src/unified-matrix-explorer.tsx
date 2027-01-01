@@ -364,7 +364,13 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
                         {row.skae_record_count > 0 && (
                           <>
                             {' · '}
-                            <a className="text-link" href="#catalogo">SKAE</a>
+                            <a
+                              className="text-link"
+                              href={'#catalogo?constructo=' + encodeURIComponent(row.node_id)}
+                              aria-label={'Fichas SKAE que declaram o constructo ' + row.label}
+                            >
+                              SKAE
+                            </a>
                           </>
                         )}
                       </td>
