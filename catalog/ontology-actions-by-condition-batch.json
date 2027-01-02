@@ -63,7 +63,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Usar personagens geométricas originais sem imagens de pessoas reais. Apresentar rótulos no início, comparar identificação a partir de dois conjuntos de pistas e guardar omissões por condição."
     },
@@ -279,7 +279,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

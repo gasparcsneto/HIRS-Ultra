@@ -206,7 +206,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Apresentar situação autoral com posição inicial escolhida e depois um interesse pertinente diferente. Conservar posição anterior, nova e motivo categorizado. Caso neutro e ficcional, mantendo opção de conservar posição respeitosamente e sem exigir concessão da personagem, concordância ou conflito real. De forma pareada, antes e depois de apresentar o interesse divergente e antes de qualquer acordo. Ceder sob exigência, apenas explicitar opinião e trocar concessões recíprocas têm outras condições. A revisão situada não mede traço do HEXACO. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -219,7 +219,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Oferecer decisão autoral neutra com duas opções e informação opcional a consultar. Guardar indicação de consequência, consulta efetiva e momento anterior ou posterior à escolha. Cenário sem consequências materiais ou risco real, com alternativa de não escolher. Guardar apenas categorias de opção e de verificação. Antes da decisão final depois de apresentar as opções, distinguindo consulta posterior quando ocorrer. Aguardar sem procurar informação e listar consequências sem verificar alguma delas não exemplificam a operação. O registro não estima prudência como traço. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     }
@@ -446,7 +446,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -460,7 +460,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     }
   ],

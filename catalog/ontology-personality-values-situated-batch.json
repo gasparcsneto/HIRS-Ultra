@@ -11,7 +11,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Usar caso ficcional em que uma avaliação favorável poderia render tratamento preferencial. Registrar a resposta que a pessoa escolheria e a razão, incluindo franqueza, discrição, interesse próprio ou evidência insuficiente. Separar escolha imaginada de ação e intenção já observadas."
     },
@@ -24,7 +24,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Apresentar distribuição fictícia simples em que o total atribuído é claramente incorreto e favorece uma personagem. Registrar se a pessoa escolheria apontar a diferença e a justificativa, incluindo dúvida, omissão ou recusa. Preservar regra e consequência fictícias."
     },
@@ -37,7 +37,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em cenário inventado, apresentar dois objetos de função, qualidade e custo equivalentes. Só um é socialmente apresentado como exclusivo. Registrar escolha, interesse ou desinteresse no prestígio, razões concorrentes e ausência. Não solicitar renda ou marcas reais."
     },
@@ -63,7 +63,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em material próprio, autorizado e genérico, registrar critério escolhido para manter o conjunto organizado, como agrupamento por uso. Descrever disposição antes e depois ou ausência de comparação. Separar ordem realizada de preferência, plano antecipado e sucesso de localização."
     },
@@ -76,7 +76,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolher episódio comum com critério descrito antes da execução ou situar o critério como reconstruído. Registrar que esforço adicional escolheu fazer, ações ou ajustes de fato relatados, e se o esforço poderia ser adiado. Separar eventual desempenho, exigência externa e esforço percebido."
     },
@@ -89,7 +89,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em exemplo autoral com dois procedimentos seguros e possíveis, distinguir alternativa apresentada como habitual e como incomum, sem alterar sua adequação. Registrar quais consideraria, com que justificativa, e separar aceitação, curiosidade, preferência por novidade e execução."
     },
@@ -102,7 +102,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolher contrariedade cotidiana leve e voluntária que possa ser descrita sem dados íntimos. Registrar o que sentiu, o que fez antes e ao responder, eventual demora e o que ficou incerto. Aguardar ou permanecer em silêncio não demonstra calma."
     },
@@ -145,7 +145,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -159,7 +159,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -173,7 +173,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -201,7 +201,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -215,7 +215,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -229,7 +229,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -243,7 +243,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

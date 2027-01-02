@@ -11,7 +11,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolha aberta em cenário autoral com companhia, realização individual, ausência de preferência e indeterminação. Comparar duas maneiras de organizar uma tarefa fictícia curta. Igualar objetivo, duração, custo e ajuda disponível, variar a ordem de apresentação e permitir uma justificativa em categoria geral. Após ler as duas maneiras e antes de revelar comentário, expectativa de outra pessoa ou resultado. Guardar somente tipo genérico da tarefa, ordem, escolha declarada, categoria da razão e ausência ou incerteza. Escolha declarada não vira participação observada ou traço. Apoio esperado, privacidade, necessidade de concentração e conveniência podem explicar a opção. Permitir recusa ou ausência de preferência. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
     },
@@ -67,7 +67,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

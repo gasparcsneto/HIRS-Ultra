@@ -154,7 +154,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Contar seleções de abstenção voluntária por condição e conservar separadamente falta de resposta por tempo."
     },
@@ -167,7 +167,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Contar o estado de tempo sem escolha em cada condição e conservar separadamente a abstenção explícita."
     },
@@ -180,7 +180,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Contar presenças de justificativa estruturada, mantendo escolha e condição. Usar categorias previstas no protocolo para conservar a proteção de texto livre."
     },
@@ -403,7 +403,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -417,7 +417,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -431,7 +431,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

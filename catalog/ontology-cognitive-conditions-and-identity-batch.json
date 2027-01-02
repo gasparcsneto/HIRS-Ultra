@@ -115,7 +115,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Conservar a resposta e a confiança por condição, incluindo a opção informação insuficiente e omissão em campos separados."
     },
@@ -387,7 +387,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

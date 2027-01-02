@@ -1,0 +1,42 @@
+{
+  "schema": "hirs-ultra.catalog.intentional-shared-locators/v1",
+  "version": "1.0.0",
+  "decision_note": "decisão do proprietário",
+  "decided_by": "Gaspar da Silveira Neto (proprietário)",
+  "decided_on": "2027-01-02",
+  "decision_context": "Decisão registrada em 2027-01-02 às 00:48 (UTC-3): dos 6 localizadores normalizados compartilhados apontados pela auditoria de referências, 4 pares foram mantidos como IDs separados por citarem seções distintas do mesmo documento; os pares HEXACO e RDoC definições foram fundidos.",
+  "entries": [
+    {
+      "normalized_locator": "doi:10.3389/fpsyg.2017.00422",
+      "source_ids": [
+        "panadero-revisao-srl-2017-pintrich",
+        "panadero-revisao-srl-2017-zimmerman"
+      ],
+      "reason": "seções distintas do mesmo documento"
+    },
+    {
+      "normalized_locator": "https://selfdeterminationtheory.org/questionnaires",
+      "source_ids": [
+        "sdt-acta-descricao-institucional",
+        "sdt-diretorio-aspiracoes-e-condutas-treinador"
+      ],
+      "reason": "seções distintas do mesmo documento"
+    },
+    {
+      "normalized_locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception",
+      "source_ids": [
+        "nimh-rdoc-auditory-perception-behavior-2026",
+        "nimh-rdoc-auditory-perception-paradigms-2026"
+      ],
+      "reason": "seções distintas do mesmo documento"
+    },
+    {
+      "normalized_locator": "https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf",
+      "source_ids": [
+        "oms-cif-checklist-2003",
+        "oms-cif-lista-2-1a"
+      ],
+      "reason": "seções distintas do mesmo documento"
+    }
+  ]
+}

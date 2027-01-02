@@ -89,7 +89,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Guardar categoria da propriedade julgada e a escolha de prosseguir, destacando possibilidade de admiração sem continuar e de continuar por outro motivo. Contato facultativo com material original neutro, sem avaliação de obra protegida, norma de qualidade ou dados pessoais. Após conhecer a propriedade e antes de comentário ou teste de desempenho. Sentir beleza e descrever uma propriedade apreciada são operações distintas. A continuidade não mede uma disposição estável. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -102,7 +102,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Apresentar caso autoral com necessidade prática explícita, opção de auxiliar, alternativa de seguir sem auxiliar e categoria de razão. Guardar escolha e razão separadamente. Cena cooperativa fictícia e neutra, sem simulação de dor ou custo material, sanção, benefício ou obrigação de ajudar. Após apresentar a necessidade e antes de mostrar eventual desfecho do auxílio. Simpatia, favor obrigatório e resultado presumido não estabelecem oferta voluntária. Uma escolha situada não representa altruísmo como traço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -229,7 +229,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -243,7 +243,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

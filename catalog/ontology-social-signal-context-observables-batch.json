@@ -167,7 +167,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Guardar presença e categoria de intensidade relatada e se o vínculo é referido como parte do afeto. Separar emoção própria de interpretação da outra pessoa. Vinheta original neutra de despedida cotidiana com possível reencontro, sem perdas reais, lembranças exigidas ou informações identificáveis. Depois de apresentar a despedida e antes de interpretar a continuidade do contato. Empatia geral, necessidade de apoio ou perda clínica têm referentes distintos. O relato não mede sentimentalidade como traço. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -391,7 +391,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

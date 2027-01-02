@@ -50,7 +50,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Comparação descritiva entre atribuição própria e externa em cenários autorais com contingência conhecida. Efeito visual simples, representado por deslocar uma marca após a ação própria ou exibir o mesmo deslocamento iniciado pelo sistema. Ordem e oportunidade de agir identificadas. Logo após a ocorrência de cada efeito, antes de revelar qual condição o gerou. Distinguir ação observada, condição, causa atribuída e falta de informação. Contiguidade temporal pode induzir atribuição. O registro não infere propriedade do corpo, diagnóstico ou agência geral."
     },
@@ -63,7 +63,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Justificativa situada em cenas autorais pareadas sobre informação acessível à personagem. Situações fictícias equivalentes quanto à localização final de um cartão. Em uma, a personagem estava presente quando mudou; na outra, a cena não estabelece se viu ou recebeu informação posterior. Variar rótulo e ordem. Imediatamente após cada cena, antes de oferecer informação faltante ou comentários. Separar o estado do mundo, a informação acessível, a crença atribuída e a justificativa. Quando a cena não estabelece acesso, admitir mais de uma leitura e abstenção. Cenas de uma origem não são provas independentes."
     }
@@ -122,7 +122,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -136,7 +136,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     }
   ],

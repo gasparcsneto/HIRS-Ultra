@@ -28,3 +28,21 @@ python3 scripts/audit_scientific_references.py --json --html-report /tmp/auditor
 python3 scripts/audit_protocols_and_indicators.py --json --html-report /tmp/auditoria-protocolos.html
 python3 scripts/verify_consolidated_dossier.py --verify-catalog-audit /tmp/auditoria-referencias.json --json --html-report /tmp/verificacao-catalogo.html
 ```
+
+## Compartilhamentos intencionais registrados (Lote Accelerated 29)
+
+Em 2027-01-02, às 00:48 (UTC-3), o proprietário (Gaspar da Silveira Neto) decidiu sobre os 6 localizadores normalizados compartilhados por múltiplos IDs que a auditoria apontava em `catalog/ontology.json`:
+
+- **4 pares mantidos como IDs separados**, por citarem seções distintas do mesmo documento (compartilhamento intencional): `panadero-revisao-srl-2017-pintrich` / `panadero-revisao-srl-2017-zimmerman`; `sdt-acta-descricao-institucional` / `sdt-diretorio-aspiracoes-e-condutas-treinador`; `nimh-rdoc-auditory-perception-behavior-2026` / `nimh-rdoc-auditory-perception-paradigms-2026`; `oms-cif-checklist-2003` / `oms-cif-lista-2-1a`.
+- **2 pares fundidos** em um único ID: `hexaco-official-facets` passou a `hexaco-descricoes`, e `nimh-rdoc-matriz-definicoes` passou a `nimh-rdoc-definitions`.
+
+A decisão dos 4 pares fica registrada em `catalog/intentional-shared-locators.json` (esquema `hirs-ultra.catalog.intentional-shared-locators/v1`), com a data da decisão, a nota "decisão do proprietário" e o motivo "seções distintas do mesmo documento".
+
+A auditoria de referências passou à versão `1.1.0`, mantendo o esquema `hirs-ultra.analysis.scientific-reference-audit/v1`, para que exportações anteriores continuem verificáveis offline. Ela agora separa:
+
+- `intentional_shared_normalized_locators_count` e `intentional_shared_normalized_locators`: compartilhamentos intencionais registrados;
+- `unreviewed_shared_normalized_locators_count` e `unreviewed_shared_normalized_locators`: compartilhamentos não revisados.
+
+`shared_normalized_locators_count` continua sendo o total de localizadores compartilhados (intencionais + não revisados). Um compartilhamento só conta como intencional quando o localizador normalizado e o conjunto exato de IDs coincidem com uma entrada da lista. Se um ID novo passar a compartilhar um localizador já registrado, o caso volta a aparecer como não revisado. Entradas da lista que não correspondem a nenhum compartilhamento atual são listadas em `intentional_shared_locators_registry.unmatched_entries`. Lista ausente: todos os compartilhamentos contam como não revisados. Lista inválida: erro estrutural.
+
+Resultado no catálogo após o Lote 29: 4 localizadores compartilhados, 4 intencionais registrados e 0 não revisados. A auditoria continua estritamente descritiva e nunca funde IDs automaticamente.

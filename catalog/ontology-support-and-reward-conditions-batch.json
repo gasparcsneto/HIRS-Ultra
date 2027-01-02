@@ -89,7 +89,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Escolher sons ou ilustrações próprias de baixa intensidade com interrupção livre. Quando a pessoa desejar, registrar preferência inicial, número de exposições e avaliação posterior."
     },
@@ -333,7 +333,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

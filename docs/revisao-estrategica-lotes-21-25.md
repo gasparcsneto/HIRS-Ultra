@@ -244,7 +244,7 @@ Tempo desde o início do lote, às 13:34:45 (UTC-3), até o fim deste bloco: 196
 
 As melhorias autônomas restantes estão diminuindo. Nos Lotes 21 a 24, cada lote entregou uma ou duas correções pontuais de navegação ou acessibilidade, encontradas por inspeção. A inspeção deste ciclo (seção 3) encontrou uma lacuna do mesmo tipo. Os itens de maior impacto que restam dependem de decisão ou revisão humana de Gaspar e não foram automatizados:
 
-1. **Decisão editorial sobre os 6 localizadores/DOIs normalizados compartilhados por múltiplos IDs** em `catalog/ontology.json`.
+1. **Decisão editorial sobre os 6 localizadores/DOIs normalizados compartilhados por múltiplos IDs** em `catalog/ontology.json`. **Decidido pelo proprietário em 2027-01-02** e aplicado no Lote Accelerated 29 (`docs/lote-accelerated-29.md`): 4 pares mantidos como seções distintas do mesmo documento e registrados em `catalog/intentional-shared-locators.json`; pares HEXACO e RDoC definições fundidos.
 2. **Decisão científica sobre as 3 fontes não referenciadas e os 6 indicadores sem operacionalização** em `catalog/ontology.json`.
 3. **Curadoria instrumental, revisão humana de itens IPIP e decisões de licença/edição** registradas em `HUMAN_ACTION_REQUIRED.md` e `docs/revisao-humana-ipip.md`.
 4. **Revisão profissional de tradução/reconciliação TPAE e definição de pilotos empíricos com participantes reais.**
@@ -279,4 +279,4 @@ Esta revisão não recomenda solução para esses itens, para não antecipar as 
 
 ### B. Itens que exigem decisão ou revisão humana de Gaspar (não automatizar)
 
-Os seis itens listados na seção 6 permanecem pendentes de decisão de Gaspar.
+Os seis itens listados na seção 6 permanecem pendentes de decisão de Gaspar. Atualização do Lote Accelerated 29: o item 1 (6 localizadores/DOIs compartilhados) foi decidido pelo proprietário em 2027-01-02; os demais itens continuam pendentes.

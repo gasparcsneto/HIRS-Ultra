@@ -167,7 +167,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Usar episódio rotineiro de livre escolha. Registrar detalhes e incertezas, diferenciando lembrança espontânea de consulta a registros. Não contar relatos como acertos sem critério independente."
     },
@@ -180,7 +180,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Conservar resposta inicial ou omissão, tipo de consulta e eventual correção. Separar informação já lembrada de informação consultada. Um único material não representa repertório geral."
     },
@@ -258,7 +258,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar categoria da ação, momento, contexto geral ou lacuna, sem identificar outras pessoas. A ação não confirma vínculo, resposta dos demais ou qualidade da interação."
     },
@@ -469,7 +469,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -483,7 +483,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -567,7 +567,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

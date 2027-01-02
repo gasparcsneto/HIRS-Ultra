@@ -102,7 +102,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Registrar a ocasião, a necessidade percebida e, em campo separado, eventual pedido de amparo. Marcar dados ausentes e manter o apoio recebido ou oferecido em registro próprio. Preservar o anonimato de outras pessoas."
     },
@@ -230,7 +230,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

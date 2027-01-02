@@ -6516,7 +6516,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs38-amparo-emocional-necessidade-declarada, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs38-amparo-emocional-necessidade-declarada, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -6831,7 +6831,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs34-ato-manter-contato-relatado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_humor_episodio, edição 1.0.0. Indicador hirs34-ato-manter-contato-relatado, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -9081,7 +9081,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador rdoc21-atraso-declarado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de criterio_decisao, edição 1.0.0. Indicador rdoc21-atraso-declarado, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -10041,7 +10041,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_propostas_divergentes, edição 1.0.0. Indicador hirs42-conferencias-e-revisoes-de-producao, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_propostas_divergentes, edição 1.0.0. Indicador hirs42-conferencias-e-revisoes-de-producao, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -10413,7 +10413,7 @@
         "execution": {
           "version": "1.0.0",
           "mode": "experimento",
-          "reason": "Experimento autoral sobre acesso desigual a avisos. Indicador hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado, revisão 1. Fonte nimh-rdoc-matriz-definicoes. Coleta própria.",
+          "reason": "Experimento autoral sobre acesso desigual a avisos. Indicador hirs59-atribuicao-de-crenca-a-personagem-com-acesso-limitado, revisão 1. Fonte nimh-rdoc-definitions. Coleta própria.",
           "steps": [],
           "experiment": "acesso_informacao_personagem"
         },
@@ -12666,7 +12666,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs95-oferta-opcional-de-auxilio-com-etapa-adicional, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs95-oferta-opcional-de-auxilio-com-etapa-adicional, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -12711,7 +12711,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs95-propriedade-apreciada-e-disposicao-para-prosseguir, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs95-propriedade-apreciada-e-disposicao-para-prosseguir, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -12756,7 +12756,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs42-confianca-e-iniciativa-social, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs42-confianca-e-iniciativa-social, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -12801,7 +12801,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs57-sinal-material-de-prestigio-na-escolha, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs57-sinal-material-de-prestigio-na-escolha, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -12846,7 +12846,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs57-ordenacao-propria-mantida-em-conjunto, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs57-ordenacao-propria-mantida-em-conjunto, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -12891,7 +12891,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs91-verificacao-de-consequencia-antes-de-compromisso, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de registro_ativacao_episodio, edição 1.0.0. Indicador hirs91-verificacao-de-consequencia-antes-de-compromisso, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",
@@ -26974,7 +26974,7 @@
         "execution": {
           "mode": "orientado",
           "version": "1.0.0",
-          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-pergunta-construida-a-partir-de-lacuna, revisão 1. Fonte hexaco-official-facets. Coleta própria.",
+          "reason": "Família observacao_justificada 1.0.0. Estrutura de entrada_de_apoio, edição 1.0.0. Indicador hirs176-pergunta-construida-a-partir-de-lacuna, revisão 1. Fonte hexaco-descricoes. Coleta própria.",
           "steps": [
             {
               "id": "contextualizar",

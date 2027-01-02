@@ -11,7 +11,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolher uma ocasião e registrar algo que valorizou ou desaprovou na própria forma de conviver. Assinalar avaliação própria, opinião alheia percebida e falta de informação em campos distintos."
     },
@@ -24,7 +24,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Guardar a oportunidade e a iniciativa que ocorreu, se houver. Guardar à parte a confiança declarada e informar se ela foi registrada antes da interação ou lembrada depois."
     },
@@ -37,7 +37,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Registrar se a disposição de voltar a confiar se modificou após um desentendimento leve. Separar disposição, conduta efetivamente adotada e limites mantidos. A pessoa pode pular o registro."
     },
@@ -50,7 +50,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Descrever a avaliação inicial de um erro de personagem fictício. Acrescentar a avaliação após nova informação sobre a situação e registrar separadamente o que mudou na interpretação da intenção."
     },
@@ -63,7 +63,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Preservar a versão produzida e as ações usadas para conferir restrições declaradas. Distinguir conferência sem diferença encontrada, diferença identificada e alteração de resposta. Excluir material de terceiros."
     },
@@ -470,7 +470,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -484,7 +484,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -498,7 +498,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -512,7 +512,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -526,7 +526,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

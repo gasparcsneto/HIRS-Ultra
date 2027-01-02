@@ -3974,7 +3974,7 @@
       "definition": "Disposição a expressar-se de modo genuíno, com menor recurso a manipulação em benefício próprio.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -3986,7 +3986,7 @@
       "definition": "Tendência a evitar exploração e práticas desonestas para obter benefício.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -3998,7 +3998,7 @@
       "definition": "Propensão a recear perigos físicos ou situações percebidas como arriscadas.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -4010,7 +4010,7 @@
       "definition": "Preferência pela companhia de outras pessoas e por atividades de interação.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -4022,7 +4022,7 @@
       "definition": "Disposição a ceder e negociar quando surgem desacordos.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -4034,7 +4034,7 @@
       "definition": "Tendência a deliberar sobre alternativas antes de agir.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -4046,7 +4046,7 @@
       "definition": "Preferência por inovação, experimentação e soluções originais.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -6487,7 +6487,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6499,7 +6499,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6511,7 +6511,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6523,7 +6523,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6535,7 +6535,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6547,7 +6547,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6559,7 +6559,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6571,7 +6571,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6583,7 +6583,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6595,7 +6595,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6607,7 +6607,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6619,7 +6619,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -6631,7 +6631,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8573,7 +8573,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8585,7 +8585,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8597,7 +8597,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8609,7 +8609,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8621,7 +8621,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8633,7 +8633,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8645,7 +8645,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8657,7 +8657,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8669,7 +8669,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8681,7 +8681,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8693,7 +8693,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8705,7 +8705,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8717,7 +8717,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8729,7 +8729,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8741,7 +8741,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8753,7 +8753,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8765,7 +8765,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8777,7 +8777,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8789,7 +8789,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8801,7 +8801,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8813,7 +8813,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8825,7 +8825,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -8837,7 +8837,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -10003,7 +10003,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Registrar as opções, a espera anunciada e a alternativa selecionada. Distinguir espera prevista de duração medida."
     },
@@ -10016,7 +10016,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar o esforço declarado e uma medida descritiva disponível, como minutos de trabalho, com datas e unidade."
     },
@@ -10029,7 +10029,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Definir previamente uma medida e unidade comuns. Registrar expectativa e resultado e calcular diferença apenas quando ambos estiverem presentes."
     },
@@ -10042,7 +10042,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Escrever separadamente o movimento observado e duas interpretações possíveis. Marcar o que foi diretamente visto."
     },
@@ -20554,7 +20554,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Apresentar dois valores. Conservar a operação de atualização ou a instrução de manutenção, o valor consultado, a resposta e as omissões."
     },
@@ -20775,7 +20775,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar a previsão em palavras próprias antes da atividade e o que ocorreu na sessão, com incerteza em campos separados."
     },
@@ -20853,7 +20853,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar valores apresentados, valor consultado, exposição, resposta e omissão nas tentativas sem alteração."
     },
@@ -20866,7 +20866,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Anotar valor anterior, entrada nova e se a resposta descreve o valor antigo, o atualizado ou outro."
     },
@@ -21500,7 +21500,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
     },
@@ -21799,7 +21799,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Usar episódio rotineiro de livre escolha. Registrar detalhes e incertezas, diferenciando lembrança espontânea de consulta a registros. Não contar relatos como acertos sem critério independente."
     },
@@ -21812,7 +21812,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Conservar resposta inicial ou omissão, tipo de consulta e eventual correção. Separar informação já lembrada de informação consultada. Um único material não representa repertório geral."
     },
@@ -21890,7 +21890,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar categoria da ação, momento, contexto geral ou lacuna, sem identificar outras pessoas. A ação não confirma vínculo, resposta dos demais ou qualidade da interação."
     },
@@ -22163,7 +22163,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Em tarefa autoral e com automação informada no consentimento, registrar ação, regra do evento, escolha e omissão. Separar autoria no cenário de percepção geral de agência."
     },
@@ -22638,7 +22638,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -22650,7 +22650,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -22662,7 +22662,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -22674,7 +22674,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -23120,7 +23120,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Registrar a ocasião, a necessidade percebida e, em campo separado, eventual pedido de amparo. Marcar dados ausentes e manter o apoio recebido ou oferecido em registro próprio. Preservar o anonimato de outras pessoas."
     },
@@ -24490,7 +24490,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24502,7 +24502,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24514,7 +24514,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24526,7 +24526,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24538,7 +24538,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24550,7 +24550,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24562,7 +24562,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24574,7 +24574,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24586,7 +24586,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24598,7 +24598,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24610,7 +24610,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24622,7 +24622,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24634,7 +24634,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -24946,7 +24946,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolher uma ocasião e registrar algo que valorizou ou desaprovou na própria forma de conviver. Assinalar avaliação própria, opinião alheia percebida e falta de informação em campos distintos."
     },
@@ -24959,7 +24959,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Guardar a oportunidade e a iniciativa que ocorreu, se houver. Guardar à parte a confiança declarada e informar se ela foi registrada antes da interação ou lembrada depois."
     },
@@ -24972,7 +24972,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Registrar se a disposição de voltar a confiar se modificou após um desentendimento leve. Separar disposição, conduta efetivamente adotada e limites mantidos. A pessoa pode pular o registro."
     },
@@ -24985,7 +24985,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Descrever a avaliação inicial de um erro de personagem fictício. Acrescentar a avaliação após nova informação sobre a situação e registrar separadamente o que mudou na interpretação da intenção."
     },
@@ -24998,7 +24998,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Preservar a versão produzida e as ações usadas para conferir restrições declaradas. Distinguir conferência sem diferença encontrada, diferença identificada e alteração de resposta. Excluir material de terceiros."
     },
@@ -27376,7 +27376,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Usar caso ficcional em que uma avaliação favorável poderia render tratamento preferencial. Registrar a resposta que a pessoa escolheria e a razão, incluindo franqueza, discrição, interesse próprio ou evidência insuficiente. Separar escolha imaginada de ação e intenção já observadas."
     },
@@ -27389,7 +27389,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Apresentar distribuição fictícia simples em que o total atribuído é claramente incorreto e favorece uma personagem. Registrar se a pessoa escolheria apontar a diferença e a justificativa, incluindo dúvida, omissão ou recusa. Preservar regra e consequência fictícias."
     },
@@ -27402,7 +27402,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em cenário inventado, apresentar dois objetos de função, qualidade e custo equivalentes. Só um é socialmente apresentado como exclusivo. Registrar escolha, interesse ou desinteresse no prestígio, razões concorrentes e ausência. Não solicitar renda ou marcas reais."
     },
@@ -27428,7 +27428,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em material próprio, autorizado e genérico, registrar critério escolhido para manter o conjunto organizado, como agrupamento por uso. Descrever disposição antes e depois ou ausência de comparação. Separar ordem realizada de preferência, plano antecipado e sucesso de localização."
     },
@@ -27441,7 +27441,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolher episódio comum com critério descrito antes da execução ou situar o critério como reconstruído. Registrar que esforço adicional escolheu fazer, ações ou ajustes de fato relatados, e se o esforço poderia ser adiado. Separar eventual desempenho, exigência externa e esforço percebido."
     },
@@ -27454,7 +27454,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em exemplo autoral com dois procedimentos seguros e possíveis, distinguir alternativa apresentada como habitual e como incomum, sem alterar sua adequação. Registrar quais consideraria, com que justificativa, e separar aceitação, curiosidade, preferência por novidade e execução."
     },
@@ -27467,7 +27467,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolher contrariedade cotidiana leve e voluntária que possa ser descrita sem dados íntimos. Registrar o que sentiu, o que fez antes e ao responder, eventual demora e o que ficou incerto. Aguardar ou permanecer em silêncio não demonstra calma."
     },
@@ -27732,7 +27732,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Comparação descritiva entre atribuição própria e externa em cenários autorais com contingência conhecida. Efeito visual simples, representado por deslocar uma marca após a ação própria ou exibir o mesmo deslocamento iniciado pelo sistema. Ordem e oportunidade de agir identificadas. Logo após a ocorrência de cada efeito, antes de revelar qual condição o gerou. Distinguir ação observada, condição, causa atribuída e falta de informação. Contiguidade temporal pode induzir atribuição. O registro não infere propriedade do corpo, diagnóstico ou agência geral."
     },
@@ -27745,7 +27745,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Justificativa situada em cenas autorais pareadas sobre informação acessível à personagem. Situações fictícias equivalentes quanto à localização final de um cartão. Em uma, a personagem estava presente quando mudou; na outra, a cena não estabelece se viu ou recebeu informação posterior. Variar rótulo e ordem. Imediatamente após cada cena, antes de oferecer informação faltante ou comentários. Separar o estado do mundo, a informação acessível, a crença atribuída e a justificativa. Quando a cena não estabelece acesso, admitir mais de uma leitura e abstenção. Cenas de uma origem não são provas independentes."
     },
@@ -27980,7 +27980,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Escolha aberta em cenário autoral com companhia, realização individual, ausência de preferência e indeterminação. Comparar duas maneiras de organizar uma tarefa fictícia curta. Igualar objetivo, duração, custo e ajuda disponível, variar a ordem de apresentação e permitir uma justificativa em categoria geral. Após ler as duas maneiras e antes de revelar comentário, expectativa de outra pessoa ou resultado. Guardar somente tipo genérico da tarefa, ordem, escolha declarada, categoria da razão e ausência ou incerteza. Escolha declarada não vira participação observada ou traço. Apoio esperado, privacidade, necessidade de concentração e conveniência podem explicar a opção. Permitir recusa ou ausência de preferência. Registros do mesmo estímulo, ocasião ou pessoa podem compartilhar origem. Não presumir independência."
     },
@@ -31303,7 +31303,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Expor conjuntos simultâneos de figuras próprias, com tempo suficiente e igual por condição, posições balanceadas e resposta de presença por elemento. Guardar quantos foram expostos e consultados em cada tamanho. Caso autoral neutro, com regras e exposições efetivamente comparáveis e sem pedir ordem serial, cálculos ou substituição de regra. Logo após retirar cada conjunto, com a mesma janela e antes de qualquer feedback. A pontuação de ordem serial e o julgamento de recombinação de pares têm demandas diferentes. Acerto, substituição, omissão e unidade não apresentada devem ficar separados. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -31672,7 +31672,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Apresentar situação autoral com posição inicial escolhida e depois um interesse pertinente diferente. Conservar posição anterior, nova e motivo categorizado. Caso neutro e ficcional, mantendo opção de conservar posição respeitosamente e sem exigir concessão da personagem, concordância ou conflito real. De forma pareada, antes e depois de apresentar o interesse divergente e antes de qualquer acordo. Ceder sob exigência, apenas explicitar opinião e trocar concessões recíprocas têm outras condições. A revisão situada não mede traço do HEXACO. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -31685,7 +31685,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Oferecer decisão autoral neutra com duas opções e informação opcional a consultar. Guardar indicação de consequência, consulta efetiva e momento anterior ou posterior à escolha. Cenário sem consequências materiais ou risco real, com alternativa de não escolher. Guardar apenas categorias de opção e de verificação. Antes da decisão final depois de apresentar as opções, distinguindo consulta posterior quando ocorrer. Aguardar sem procurar informação e listar consequências sem verificar alguma delas não exemplificam a operação. O registro não estima prudência como traço. A interpretação fica restrita à condição ou ao relato descrito nessa ocasião. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -32010,7 +32010,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Guardar presença e categoria de intensidade relatada e se o vínculo é referido como parte do afeto. Separar emoção própria de interpretação da outra pessoa. Vinheta original neutra de despedida cotidiana com possível reencontro, sem perdas reais, lembranças exigidas ou informações identificáveis. Depois de apresentar a despedida e antes de interpretar a continuidade do contato. Empatia geral, necessidade de apoio ou perda clínica têm referentes distintos. O relato não mede sentimentalidade como traço. A ficha é uma proposta de observação na condição indicada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -32344,7 +32344,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Guardar categoria da propriedade julgada e a escolha de prosseguir, destacando possibilidade de admiração sem continuar e de continuar por outro motivo. Contato facultativo com material original neutro, sem avaliação de obra protegida, norma de qualidade ou dados pessoais. Após conhecer a propriedade e antes de comentário ou teste de desempenho. Sentir beleza e descrever uma propriedade apreciada são operações distintas. A continuidade não mede uma disposição estável. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -32357,7 +32357,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Apresentar caso autoral com necessidade prática explícita, opção de auxiliar, alternativa de seguir sem auxiliar e categoria de razão. Guardar escolha e razão separadamente. Cena cooperativa fictícia e neutra, sem simulação de dor ou custo material, sanção, benefício ou obrigação de ajudar. Após apresentar a necessidade e antes de mostrar eventual desfecho do auxílio. Simpatia, favor obrigatório e resultado presumido não estabelecem oferta voluntária. Uma escolha situada não representa altruísmo como traço. A ficha é uma proposta de observação na ocasião delimitada. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -34508,7 +34508,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Cotejar sequência autoral na qual uma resposta antes ligada a retorno continua após a personagem declarar que o retorno perdeu valor; manter pista e oportunidade comparáveis e registrar o histórico explicitado. Duas cenas ficcionais pareadas, sem alterar retornos de participantes, provocar privação ou gerar consequência real. Duas ocasiões fictícias antes/depois de mudança de valor declarada. A persistência descrita não fundamenta diagnóstico ou atribuição de hábito individual. Repetir com retorno igualmente valorizado, ausência de oportunidade ou simples repetição treinada não informa persistência frente à mudança de valor. Não alterar retornos de pessoas, inferir hábito individual ou induzir privação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -34521,7 +34521,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Em vinheta textual neutra, identificar menção explícita de personagem de que uma parte do corpo observada é sua, separando reconhecimento de pertencimento e controle de movimento. Vinheta textual fictícia, sem imagens corporais, instruções de estimulação, medições ou contexto de saúde. Durante a cena ficcional única, sem estimulação visual/corporal nem contexto de saúde. Esta ficha trata uma declaração da personagem, sem inferir alteração clínica. Dizer quem moveu uma peça, controle da ação e mera correspondência visual não estabelecem propriedade relatada. Excluir sem contraste explícito; nenhuma medida clínica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -48969,7 +48969,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Confrontar cada resposta explícita com a condição de acesso apresentada no cenário e registrar a escolha de informação insuficiente."
     },
@@ -50758,7 +50758,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Num cenário fictício de esperar confirmação de uma tarefa neutra, descrever a preocupação atribuída e o que a personagem relata depois de receber uma atualização."
     },
@@ -50771,7 +50771,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Propor um arranjo com fichas fictícias e, ao receber uma restrição escrita de espaço, descrever o que mudou e por que foi escolhido."
     },
@@ -50784,7 +50784,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em uma ficha fictícia de materiais com duas informações omitidas, formular voluntariamente uma pergunta e indicar onde procuraria a resposta."
     },
@@ -50797,7 +50797,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em um relato fictício de uma rota que apresenta um aviso de piso escorregadio, distinguir a condição de risco indicada, a eventual reação nomeada e a ação descrita."
     },
@@ -50810,7 +50810,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em exemplo ficcional de preparação e encerramento de uma atividade leve, registrar o que a personagem descreve sobre a disposição e qual atividade ocorria em cada momento."
     },
@@ -52149,7 +52149,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Em cenário próprio com benefícios simbólicos, registrar a chance, o valor e a escolha, deixando chance desconhecida explícita quando aplicável."
     },
@@ -52743,7 +52743,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Registrar a previsão antes de devolver o resultado e indicar se a regra do retorno era descrita, aprendida ou desconhecida."
     },
@@ -52756,7 +52756,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Indicar se houve ação na primeira oportunidade posterior, com identificação do retorno e da janela prevista."
     },
@@ -52769,7 +52769,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Em tarefa original com retornos simbólicos, agrupar as escolhas por bloco e distinguir retorno observado, não observado e mudança de condição."
     },
@@ -53284,7 +53284,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Usar personagens geométricas originais sem imagens de pessoas reais. Apresentar rótulos no início, comparar identificação a partir de dois conjuntos de pistas e guardar omissões por condição."
     },
@@ -53908,7 +53908,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Contar seleções de abstenção voluntária por condição e conservar separadamente falta de resposta por tempo."
     },
@@ -53921,7 +53921,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Contar o estado de tempo sem escolha em cada condição e conservar separadamente a abstenção explícita."
     },
@@ -53934,7 +53934,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Contar presenças de justificativa estruturada, mantendo escolha e condição. Usar categorias previstas no protocolo para conservar a proteção de texto livre."
     },
@@ -54077,7 +54077,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Escolher sons ou ilustrações próprias de baixa intensidade com interrupção livre. Quando a pessoa desejar, registrar preferência inicial, número de exposições e avaliação posterior."
     },
@@ -55188,7 +55188,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Conservar a resposta e a confiança por condição, incluindo a opção informação insuficiente e omissão em campos separados."
     },
@@ -61092,7 +61092,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61106,7 +61106,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61120,7 +61120,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61134,7 +61134,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61148,7 +61148,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61162,7 +61162,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61176,7 +61176,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -61190,7 +61190,7 @@
       },
       "predicate": "relacionado",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -64230,7 +64230,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64244,7 +64244,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64258,7 +64258,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64272,7 +64272,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64286,7 +64286,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64300,7 +64300,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64314,7 +64314,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64328,7 +64328,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64342,7 +64342,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64356,7 +64356,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64370,7 +64370,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64384,7 +64384,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64398,7 +64398,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64412,7 +64412,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64426,7 +64426,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64440,7 +64440,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64454,7 +64454,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -64468,7 +64468,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -66918,7 +66918,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -66932,7 +66932,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -66946,7 +66946,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -66960,7 +66960,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -66974,7 +66974,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -66988,7 +66988,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67002,7 +67002,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67016,7 +67016,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67030,7 +67030,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67044,7 +67044,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67058,7 +67058,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67072,7 +67072,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67086,7 +67086,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67100,7 +67100,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67114,7 +67114,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67128,7 +67128,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67142,7 +67142,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67156,7 +67156,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67170,7 +67170,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67184,7 +67184,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67198,7 +67198,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67212,7 +67212,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67226,7 +67226,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67240,7 +67240,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67254,7 +67254,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67268,7 +67268,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67282,7 +67282,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -67296,7 +67296,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -69088,7 +69088,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -69102,7 +69102,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -69116,7 +69116,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -69130,7 +69130,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -75998,7 +75998,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "via-classificacao-2004",
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -76898,7 +76898,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "nimh-rdoc-matriz-2026",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -77517,7 +77517,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "miyake-executivas-2000",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -81586,7 +81586,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -81824,7 +81824,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -81908,7 +81908,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -81922,7 +81922,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -82636,7 +82636,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -82958,7 +82958,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -82972,7 +82972,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -83056,7 +83056,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -83350,7 +83350,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -83942,7 +83942,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -83956,7 +83956,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -83970,7 +83970,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -83984,7 +83984,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -84578,7 +84578,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -85738,7 +85738,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "hofmann-ierq-2016",
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86445,7 +86445,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86459,7 +86459,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86474,7 +86474,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86488,7 +86488,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86502,7 +86502,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86517,7 +86517,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86531,7 +86531,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86546,7 +86546,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "rothbart-atq-temperamento"
       ]
     },
@@ -86561,7 +86561,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86575,7 +86575,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "via-classificacao-2004"
       ]
     },
@@ -86590,7 +86590,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86604,7 +86604,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86619,7 +86619,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86633,7 +86633,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86648,7 +86648,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86662,7 +86662,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86677,7 +86677,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86691,7 +86691,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86706,7 +86706,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86720,7 +86720,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86734,7 +86734,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86749,7 +86749,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86763,7 +86763,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86778,7 +86778,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -86792,7 +86792,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -86807,7 +86807,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "via-classificacao-2004"
       ]
     },
@@ -87247,7 +87247,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -87261,7 +87261,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -87275,7 +87275,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -87289,7 +87289,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -87303,7 +87303,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90143,7 +90143,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90157,7 +90157,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90171,7 +90171,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90199,7 +90199,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90213,7 +90213,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90227,7 +90227,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90241,7 +90241,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -90535,7 +90535,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -90549,7 +90549,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -90815,7 +90815,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -94553,7 +94553,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -94959,7 +94959,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -94973,7 +94973,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -95337,7 +95337,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -95715,7 +95715,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -95729,7 +95729,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -98137,7 +98137,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -98151,7 +98151,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -98949,7 +98949,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -98963,7 +98963,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -98977,7 +98977,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -108748,7 +108748,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "obo-mf-2025-07-08",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -109969,7 +109969,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "cogatlas-concepts-2026-12-13",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -110195,7 +110195,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "cogatlas-concepts-2026-12-13",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -111672,7 +111672,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "white-et-al-mpq-bf-2023",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -116843,7 +116843,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -118775,7 +118775,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -118789,7 +118789,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -118803,7 +118803,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -118817,7 +118817,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -118831,7 +118831,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -120273,7 +120273,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -120932,7 +120932,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -120946,7 +120946,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -120960,7 +120960,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -121550,7 +121550,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -122222,7 +122222,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -122236,7 +122236,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -122250,7 +122250,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -122404,7 +122404,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -123608,7 +123608,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -125352,12 +125352,6 @@
       "accessed_on": "2026-12-05"
     },
     {
-      "id": "hexaco-official-facets",
-      "citation": "Lee e Ashton, HEXACO-PI-R Scale Descriptions",
-      "locator": "https://hexaco.org/scaledescriptions",
-      "accessed_on": "2026-12-05"
-    },
-    {
       "id": "via-classificacao-2004",
       "citation": "Peterson e Seligman (2004), Character Strengths and Virtues; classificação VIA",
       "locator": "https://www.viacharacter.org/character-strengths",
@@ -125457,12 +125451,6 @@
       "id": "rothbart-atq-temperamento",
       "citation": "Evans e Rothbart. Developing a model for adult temperament (2007), DOI 10.1016/j.jrp.2006.11.002. Hierarquia descrita no diretório oficial do ATQ.",
       "locator": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
-      "accessed_on": "2026-12-06"
-    },
-    {
-      "id": "nimh-rdoc-matriz-definicoes",
-      "citation": "NIMH. Definitions of the RDoC Domains and Constructs, matriz pública consultada em 6 de dezembro de 2026.",
-      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
       "accessed_on": "2026-12-06"
     },
     {

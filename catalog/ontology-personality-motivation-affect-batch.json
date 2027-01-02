@@ -11,7 +11,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -23,7 +23,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -35,7 +35,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -47,7 +47,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -59,7 +59,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -71,7 +71,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -83,7 +83,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -95,7 +95,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -107,7 +107,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -119,7 +119,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -131,7 +131,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -155,7 +155,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -471,7 +471,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -485,7 +485,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -500,7 +500,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -514,7 +514,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -528,7 +528,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -543,7 +543,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -557,7 +557,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -572,7 +572,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "rothbart-atq-temperamento"
       ]
     },
@@ -587,7 +587,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -601,7 +601,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "via-classificacao-2004"
       ]
     },
@@ -616,7 +616,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -630,7 +630,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -645,7 +645,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -659,7 +659,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -674,7 +674,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -688,7 +688,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -703,7 +703,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -717,7 +717,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -732,7 +732,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -746,7 +746,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -760,7 +760,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -775,7 +775,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -789,7 +789,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -804,7 +804,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -818,7 +818,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "soto-john-bfi2-2017"
       ]
     },
@@ -833,7 +833,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "hexaco-official-facets",
+        "hexaco-descricoes",
         "via-classificacao-2004"
       ]
     },

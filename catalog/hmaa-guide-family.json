@@ -959,7 +959,7 @@
         "id": "hexaco-faceta-apoio-emocional",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "title": "Relatar uma necessidade de amparo emocional",
       "instruction": "Escolha uma situação cotidiana de baixo risco. Descreva condições e papéis em termos gerais para preservar o anonimato.",
       "method": "reflexao",
@@ -1227,7 +1227,7 @@
       "method": "observacao",
       "edition": "1.0.0",
       "scope": "rdoc20-afiliacao",
-      "source": "nimh-rdoc-matriz-definicoes",
+      "source": "nimh-rdoc-definitions",
       "template": {
         "id": "registro_humor_episodio",
         "edition": "1.0.0"
@@ -3132,7 +3132,7 @@
       "title": "Comparar opções com esperas anunciadas",
       "method": "reflexao",
       "scope": "rdoc21-valoracao",
-      "source": "nimh-rdoc-matriz-definicoes",
+      "source": "nimh-rdoc-definitions",
       "instruction": "Imagine que você pode retirar quatro folhas em branco agora ou seis amanhã em um balcão fictício. As duas opções são gratuitas. A escolha é hipotética e você não precisa esperar de fato.",
       "purpose": "Descrever o papel declarado da espera anunciada em uma escolha hipotética.",
       "completion": "Situar o caso, registrar a resposta da etapa focal e declarar a procedência. Pode indicar ausência, incerteza ou recusa em cada etapa.",
@@ -3885,7 +3885,7 @@
         "id": "hirs42-conferencias-e-revisoes-de-producao",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "observacao",
       "instruction": "Escreva um aviso fictício para a sua bancada com uma linha de ação e uma linha que indique em que momento fazê-la. Guarde a primeira versão em termos genéricos antes de conferir essas duas restrições. Exclua material alheio e informações pessoais.",
       "purpose": "Registrar as verificações que a pessoa fez e distinguir discrepância identificada de mudança efetiva.",
@@ -5874,7 +5874,7 @@
         "id": "hexaco-altruismo-intersticial",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "reflexao",
       "instruction": "Imagine que um grupo já guardou o material do encontro e uma pessoa precisa localizar um estojo. Você sabe em qual sala pode estar. Buscar o estojo exige voltar à sala, e outra pessoa já pode procurá-lo mais tarde. Registre como reagiria nesse cenário inventado.",
       "purpose": "Observar se a pessoa declara oferecer ajuda e qual etapa adicional considera viável nesse contexto.",
@@ -5913,7 +5913,7 @@
         "id": "hexaco-faceta-apreco-estetico",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "reflexao",
       "instruction": "Se quiser, escolha um encontro recente com uma forma natural ou uma peça de arte. Use descrição própria e deixe de fora imagens ou material de terceiros.",
       "purpose": "Separar a propriedade percebida, a apreciação relatada e a disposição de seguir observando naquela ocasião.",
@@ -5952,7 +5952,7 @@
         "id": "hexaco-faceta-desenvoltura-social",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "reflexao",
       "instruction": "Se desejar, escolha uma abertura de conversa em contexto cotidiano e familiar. Pode relatar que havia oportunidade e que não quis iniciar, ou que a oportunidade era incerta.",
       "purpose": "Distinguir oportunidade de participar, confiança declarada para iniciar e iniciativa descrita.",
@@ -5991,7 +5991,7 @@
         "id": "hexaco-faceta-desinteresse-luxo",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "reflexao",
       "instruction": "Imagine duas pastas de empréstimo com a mesma resistência, preço, divisões e estado. Uma tem um selo que nessa história é reconhecido como de prestígio. A outra tem selo neutro, do mesmo tamanho e posição. Suponha que você gosta igualmente da aparência das duas.",
       "purpose": "Documentar a importância declarada do sinal de prestígio, mantendo constantes as funções informadas no cenário.",
@@ -6030,7 +6030,7 @@
         "id": "hexaco-faceta-organizacao",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "reflexao",
       "instruction": "Se quiser, use um conjunto pequeno de itens próprios que você já organizou de alguma forma. Não reorganize os itens para esta atividade.",
       "purpose": "Registrar a regra usada para ordenar itens, como aparece no arranjo real e se continua útil após usar um item.",
@@ -6069,7 +6069,7 @@
         "id": "hexaco-faceta-prudencia",
         "version": 1
       },
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "method": "reflexao",
       "instruction": "Imagine que você vai reservar um espaço para 18h e precisa de 45 minutos. Relate que informação buscaria antes de decidir e se o dado da ficha influiria na decisão.",
       "purpose": "Registrar que consequência da reserva foi considerada e a fonte consultada antes de confirmar uma ação fictícia.",
@@ -17683,7 +17683,7 @@
       "edition": "1.0.0",
       "scope": "hexaco-taxonomia",
       "method": "reflexao",
-      "source": "hexaco-official-facets",
+      "source": "hexaco-descricoes",
       "limitation": "Formular uma pergunta depende das oportunidades e dos conhecimentos. O resultado não mede curiosidade como traço.",
       "template": {
         "id": "entrada_de_apoio",
