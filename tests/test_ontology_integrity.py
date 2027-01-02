@@ -104,5 +104,115 @@ class TestOntologyIntegrityAudit(unittest.TestCase):
             self.assertIn("Auditoria de Integridade Estrutural e Deduplicação da Ontologia HIRS", content)
 
 
+class IntentionalPendingOperationalizationsTest(unittest.TestCase):
+    """Lote Accelerated 30: decisão do proprietário de 2027-01-02 sobre os 6 indicadores sem operacionalização."""
+
+    FILLED = ("nih-lista-ordenada-total", "nih-psmt-pares-adjacentes", "nih-simbolo-digito-acertos",
+              "simon-contraste-latencia")
+    ERQ = ["erq-episodio-reavaliacao", "erq-episodio-supressao"]
+
+    @staticmethod
+    def _ontology():
+        return json.loads((ROOT / "catalog/ontology.json").read_text(encoding="utf-8"))
+
+    def test_four_indicators_repeat_their_definition_in_revision_two(self):
+        ontology = self._ontology()
+        for nid in self.FILLED:
+            versions = {n["version"]: n for n in ontology["nodes"] if n["id"] == nid}
+            self.assertEqual(sorted(versions), [1, 2], nid)
+            self.assertNotIn("operationalization", versions[1], nid)
+            self.assertEqual(versions[2]["operationalization"], versions[1]["definition"], nid)
+            self.assertEqual(versions[2]["status"], "candidato", nid)
+            self.assertEqual({k: v for k, v in versions[2].items() if k not in ("version", "operationalization")},
+                             {k: v for k, v in versions[1].items() if k != "version"}, nid)
+        flanker = [n for n in ontology["nodes"] if n["id"] == "flanker-latencia-por-condicao"][-1]
+        self.assertEqual(flanker["operationalization"], flanker["definition"])
+
+    def test_erq_indicators_stay_without_operationalization(self):
+        ontology = self._ontology()
+        for nid in self.ERQ:
+            versions = [n for n in ontology["nodes"] if n["id"] == nid]
+            self.assertEqual([n["version"] for n in versions], [1], nid)
+            self.assertFalse(str(versions[0].get("operationalization", "")).strip(), nid)
+
+    def test_pending_registry_records_owner_decision_for_erq(self):
+        registry = json.loads((ROOT / "catalog" / aoi.PENDING_OPERATIONALIZATIONS_FILE).read_text(encoding="utf-8"))
+        self.assertEqual(registry["schema"], aoi.PENDING_OPERATIONALIZATIONS_SCHEMA)
+        self.assertEqual(registry["decision_note"], "decisão do proprietário")
+        self.assertEqual(registry["decided_on"], "2027-01-02")
+        self.assertEqual([e["indicator_id"] for e in registry["entries"]], self.ERQ)
+        self.assertTrue(all(e["reason"] == "pendência intencional até a revisão de edição e licença do ERQ"
+                            for e in registry["entries"]))
+
+    def test_real_catalog_has_two_intentional_and_zero_unreviewed_pendings(self):
+        ont = self._ontology()
+        cls = json.loads((ROOT / "catalog/ontology-scientific-classes.json").read_text(encoding="utf-8"))
+        guides = json.loads((ROOT / "catalog/ontology-observation-guides.json").read_text(encoding="utf-8"))
+        report = aoi.audit_ontology_integrity(ont, scientific_classes=cls, observation_guides=guides)
+        comp = report["indicator_completeness"]
+        self.assertEqual(comp["indicators_without_operationalization_sample"], self.ERQ)
+        self.assertEqual(comp["intentional_pending_operationalizations_count"], 2)
+        self.assertEqual(comp["unreviewed_indicators_without_operationalization_count"], 0)
+        self.assertEqual(comp["intentional_pending_operationalizations_registry"]["unmatched_entries"], [])
+        self.assertEqual(report["version"], "1.1.0")
+        self.assertEqual(report["ontology_release"], "0.201.0")
+
+    SYNTHETIC = {
+        "schema_version": "1.0.0",
+        "release": "0.0.1-sintetico",
+        "sources": [],
+        "nodes": [
+            {"id": "ind-pendente", "version": 1, "kind": "indicador", "label": "Indicador pendente", "status": "candidato", "source_ids": []},
+            {"id": "ind-sem-revisao", "version": 1, "kind": "indicador", "label": "Indicador sem revisão", "status": "candidato", "source_ids": []},
+            {"id": "ind-preenchido", "version": 1, "kind": "indicador", "label": "Indicador preenchido", "status": "candidato", "definition": "Definição sintética.", "operationalization": "Definição sintética.", "source_ids": []},
+        ],
+        "relations": [],
+    }
+
+    @staticmethod
+    def _registry(ids, schema=None):
+        return {
+            "schema": schema or aoi.PENDING_OPERATIONALIZATIONS_SCHEMA,
+            "version": "1.0.0",
+            "decision_note": "decisão do proprietário",
+            "decided_on": "2027-01-02",
+            "entries": [{"indicator_id": i, "reason": "pendência intencional sintética"} for i in ids],
+        }
+
+    def test_missing_operationalizations_are_split_into_intentional_and_unreviewed(self):
+        absent = aoi.audit_ontology_integrity(self.SYNTHETIC, pending_operationalizations=None,
+                                              pending_operationalizations_present=False)
+        comp = absent["indicator_completeness"]
+        self.assertEqual(comp["indicators_without_operationalization_sample"], ["ind-pendente", "ind-sem-revisao"])
+        self.assertEqual(comp["unreviewed_indicators_without_operationalization_count"], 2)
+        self.assertFalse(comp["intentional_pending_operationalizations_registry"]["present"])
+
+        report = aoi.audit_ontology_integrity(
+            self.SYNTHETIC,
+            pending_operationalizations=self._registry(["ind-pendente", "ind-preenchido"]),
+            pending_operationalizations_present=True)
+        comp = report["indicator_completeness"]
+        self.assertTrue(report["summary"]["structural_integrity_valid"], report["structural_errors"])
+        self.assertEqual(comp["intentional_pending_operationalizations"], [{
+            "indicator_id": "ind-pendente",
+            "review_status": aoi.PENDING_STATUS_INTENTIONAL,
+            "reason": "pendência intencional sintética",
+            "decision_note": "decisão do proprietário",
+            "decided_on": "2027-01-02",
+        }])
+        self.assertEqual([i["indicator_id"] for i in comp["unreviewed_indicators_without_operationalization"]],
+                         ["ind-sem-revisao"])
+        self.assertEqual(comp["intentional_pending_operationalizations_registry"]["unmatched_entries"], ["ind-preenchido"])
+
+    def test_invalid_pending_registry_is_reported_as_structural_error(self):
+        report = aoi.audit_ontology_integrity(self.SYNTHETIC, pending_operationalizations={"__invalid__": True},
+                                              pending_operationalizations_present=True)
+        self.assertFalse(report["summary"]["structural_integrity_valid"])
+        bad = aoi.audit_ontology_integrity(self.SYNTHETIC,
+                                           pending_operationalizations=self._registry(["ind-pendente"], "outro/v9"),
+                                           pending_operationalizations_present=True)
+        self.assertFalse(bad["summary"]["structural_integrity_valid"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -14,6 +14,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import re
+from datetime import date
 import html
 import json
 import unicodedata
@@ -22,7 +24,16 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA_ID = "hirs-ultra.analysis.ontology-integrity-audit/v1"
-SCHEMA_VERSION = "1.0.0"
+SCHEMA_VERSION = "1.1.0"
+
+# Lista versionada de pendências intencionais de operacionalização decididas pelo proprietário
+# (Lote Accelerated 30).
+PENDING_OPERATIONALIZATIONS_FILE = "intentional-pending-operationalizations.json"
+PENDING_OPERATIONALIZATIONS_SCHEMA = "hirs-ultra.catalog.intentional-pending-operationalizations/v1"
+PENDING_STATUS_INTENTIONAL = "pendência intencional registrada"
+PENDING_STATUS_UNREVIEWED = "não revisado"
+DEFAULT_CATALOG_DIR = Path(__file__).resolve().parent.parent / "catalog"
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 ABSTENTION_STATEMENT = (
     "Abstenção explícita de inferência conceitual ou clínica: esta auditoria "
@@ -34,6 +45,28 @@ ABSTENTION_STATEMENT = (
 )
 
 REQUIRED_GUIDE_FIELDS = ("method", "context", "window", "limitation")
+
+
+def _is_valid_iso_date(raw: Any) -> bool:
+    if not isinstance(raw, str) or not ISO_DATE_RE.match(raw.strip()):
+        return False
+    try:
+        date.fromisoformat(raw.strip())
+        return True
+    except ValueError:
+        return False
+
+
+def load_pending_operationalizations(catalog_dir: Path) -> tuple[dict[str, Any] | None, bool]:
+    """Lê a lista versionada de pendências intencionais, se existir no diretório de catálogos."""
+    path = Path(catalog_dir) / PENDING_OPERATIONALIZATIONS_FILE
+    if not path.is_file():
+        return None, False
+    try:
+        data = _load_json(path)
+    except (ValueError, OSError):
+        return {"__invalid__": True}, True
+    return data, True
 
 
 def _canonical_json_bytes(obj: Any) -> bytes:
@@ -63,6 +96,8 @@ def audit_ontology_integrity(
     ontology: dict[str, Any],
     scientific_classes: dict[str, Any] | None = None,
     observation_guides: dict[str, Any] | None = None,
+    pending_operationalizations: dict[str, Any] | None = None,
+    pending_operationalizations_present: bool | None = None,
 ) -> dict[str, Any]:
     """Executa auditoria determinística de estrutura, referências e deduplicação."""
     nodes = ontology.get("nodes", [])
@@ -247,6 +282,83 @@ def audit_ontology_integrity(
         nid for nid in indicator_ids if not str(latest_node_map[nid].get("operationalization", "")).strip()
     )
 
+    # 4b. Pendências intencionais registradas (decisão humana versionada).
+    # Um indicador sem operacionalização só é "pendência intencional registrada" quando seu ID
+    # consta da lista. Se ele passar a ter operacionalização, deixa de ser pendente e aparece em
+    # unmatched_entries, sem ser contado como intencional.
+    if pending_operationalizations is None and pending_operationalizations_present is None:
+        pending_operationalizations, pending_operationalizations_present = load_pending_operationalizations(
+            DEFAULT_CATALOG_DIR
+        )
+    pending_errors: list[str] = []
+    pending_entries: dict[str, str] = {}
+    pending_decision: dict[str, Any] = {
+        "file": PENDING_OPERATIONALIZATIONS_FILE,
+        "present": bool(pending_operationalizations_present),
+        "schema": None,
+        "decision_note": None,
+        "decided_on": None,
+    }
+    if pending_operationalizations_present:
+        raw = pending_operationalizations
+        if not isinstance(raw, dict) or raw.get("__invalid__"):
+            pending_errors.append(f"{PENDING_OPERATIONALIZATIONS_FILE}: JSON inválido ou esperado objeto JSON.")
+        else:
+            pending_decision["schema"] = raw.get("schema")
+            pending_decision["decision_note"] = raw.get("decision_note")
+            pending_decision["decided_on"] = raw.get("decided_on")
+            if raw.get("schema") != PENDING_OPERATIONALIZATIONS_SCHEMA:
+                pending_errors.append(
+                    f"{PENDING_OPERATIONALIZATIONS_FILE}: esquema inesperado "
+                    f"(esperado '{PENDING_OPERATIONALIZATIONS_SCHEMA}')."
+                )
+            if not _is_valid_iso_date(raw.get("decided_on")):
+                pending_errors.append(
+                    f"{PENDING_OPERATIONALIZATIONS_FILE}: decided_on inválido (esperado YYYY-MM-DD)."
+                )
+            entries = raw.get("entries")
+            if not isinstance(entries, list):
+                pending_errors.append(f"{PENDING_OPERATIONALIZATIONS_FILE}: entries deve ser lista.")
+            else:
+                for eidx, entry in enumerate(entries):
+                    if not isinstance(entry, dict):
+                        pending_errors.append(
+                            f"{PENDING_OPERATIONALIZATIONS_FILE} entries[{eidx}]: entrada não é objeto JSON."
+                        )
+                        continue
+                    iid = str(entry.get("indicator_id", "")).strip()
+                    reason = str(entry.get("reason", "")).strip()
+                    if not iid or not reason:
+                        pending_errors.append(
+                            f"{PENDING_OPERATIONALIZATIONS_FILE} entries[{eidx}]: exige indicator_id e reason."
+                        )
+                        continue
+                    if iid in pending_entries:
+                        pending_errors.append(
+                            f"{PENDING_OPERATIONALIZATIONS_FILE} entries[{eidx}]: indicador repetido '{iid}'."
+                        )
+                        continue
+                    pending_entries[iid] = reason
+
+    pending_with_status: list[dict[str, Any]] = []
+    intentional_pending: list[dict[str, Any]] = []
+    unreviewed_pending: list[dict[str, Any]] = []
+    for nid in indicators_without_operationalization:
+        if nid in pending_entries:
+            item = {
+                "indicator_id": nid,
+                "review_status": PENDING_STATUS_INTENTIONAL,
+                "reason": pending_entries[nid],
+                "decision_note": pending_decision["decision_note"],
+                "decided_on": pending_decision["decided_on"],
+            }
+            intentional_pending.append(item)
+        else:
+            item = {"indicator_id": nid, "review_status": PENDING_STATUS_UNREVIEWED}
+            unreviewed_pending.append(item)
+        pending_with_status.append(item)
+    unmatched_pending = sorted(set(pending_entries) - set(indicators_without_operationalization))
+
     guides_audit: dict[str, Any] = {
         "provided": observation_guides is not None,
         "total_guides": 0,
@@ -350,6 +462,7 @@ def audit_ontology_integrity(
         structural_errors.append("Inconsistência em ontology-scientific-classes.json (órfãos ou classes desconhecidas).")
     if guides_audit["orphan_guide_ids_count"] > 0 or guides_audit["indicators_with_incomplete_guide_count"] > 0:
         structural_errors.append("Inconsistência em ontology-observation-guides.json (órfãos ou campos obrigatórios vazios).")
+    structural_errors.extend(pending_errors)
 
     payload: dict[str, Any] = {
         "schema": SCHEMA_ID,
@@ -372,6 +485,8 @@ def audit_ontology_integrity(
             "duplicate_edges_count": len(duplicate_edges),
             "dangling_source_refs_count": len(dangling_node_source_refs) + len(dangling_relation_source_refs),
             "indicators_without_operationalization_count": len(indicators_without_operationalization),
+            "intentional_pending_operationalizations_count": len(intentional_pending),
+            "unreviewed_indicators_without_operationalization_count": len(unreviewed_pending),
             "structural_integrity_valid": len(structural_errors) == 0,
             "structural_errors_count": len(structural_errors),
         },
@@ -399,6 +514,16 @@ def audit_ontology_integrity(
             "total_indicators": len(indicator_ids),
             "indicators_without_operationalization_count": len(indicators_without_operationalization),
             "indicators_without_operationalization_sample": indicators_without_operationalization[:25],
+            "indicators_without_operationalization_with_review_status": pending_with_status[:25],
+            "intentional_pending_operationalizations_count": len(intentional_pending),
+            "intentional_pending_operationalizations": intentional_pending,
+            "unreviewed_indicators_without_operationalization_count": len(unreviewed_pending),
+            "unreviewed_indicators_without_operationalization": unreviewed_pending,
+            "intentional_pending_operationalizations_registry": {
+                **pending_decision,
+                "entries_count": len(pending_entries),
+                "unmatched_entries": unmatched_pending,
+            },
         },
         "scientific_classes_alignment": classes_audit,
         "observation_guides_alignment": guides_audit,
@@ -464,6 +589,7 @@ code {{ font-family: ui-monospace, SFMono-Regular, monospace; word-break: break-
   <div class="card"><div>Arestas pendentes / duplicadas</div><strong>{s['dangling_edges_count']} / {s['duplicate_edges_count']}</strong></div>
   <div class="card"><div>Guias completos / sem guia</div><strong>{guides['indicators_with_complete_guide']} / {guides['indicators_without_guide_count']}</strong></div>
   <div class="card"><div>Nós sem classe científica</div><strong>{cls['nodes_without_class_count']}</strong></div>
+  <div class="card"><div>Indicadores sem operacionalização (intencionais / não revisados)</div><strong>{s['indicators_without_operationalization_count']} ({s['intentional_pending_operationalizations_count']} / {s['unreviewed_indicators_without_operationalization_count']})</strong></div>
 </div>
 <h2>Erros estruturais</h2>
 <ul>{err_items}</ul>
@@ -507,6 +633,9 @@ def main(argv: list[str] | None = None) -> int:
             f"{s['total_relations']} relações, {s['total_indicators']} indicadores, "
             f"erros_estruturais={s['structural_errors_count']}, "
             f"colisoes_rotulo={s['normalized_label_collisions_count']}, "
+        f"sem_operacionalizacao={s['indicators_without_operationalization_count']} "
+        f"(intencionais={s['intentional_pending_operationalizations_count']}, "
+        f"nao_revisados={s['unreviewed_indicators_without_operationalization_count']}), "
             f"audit_sha256={report['audit_sha256']}"
         )
     return 0 if report["summary"]["structural_integrity_valid"] else 1

@@ -46,3 +46,13 @@ A auditoria de referências passou à versão `1.1.0`, mantendo o esquema `hirs-
 `shared_normalized_locators_count` continua sendo o total de localizadores compartilhados (intencionais + não revisados). Um compartilhamento só conta como intencional quando o localizador normalizado e o conjunto exato de IDs coincidem com uma entrada da lista. Se um ID novo passar a compartilhar um localizador já registrado, o caso volta a aparecer como não revisado. Entradas da lista que não correspondem a nenhum compartilhamento atual são listadas em `intentional_shared_locators_registry.unmatched_entries`. Lista ausente: todos os compartilhamentos contam como não revisados. Lista inválida: erro estrutural.
 
 Resultado no catálogo após o Lote 29: 4 localizadores compartilhados, 4 intencionais registrados e 0 não revisados. A auditoria continua estritamente descritiva e nunca funde IDs automaticamente.
+
+## Fontes sem referência: contexto intencional registrado (Lote Accelerated 30)
+
+Em 2027-01-02, às 00:50 (UTC-3), o proprietário (Gaspar da Silveira Neto) decidiu ligar cada uma das 3 fontes da ontologia sem referência (`nih-pattern-comparison`, `nih-toolbox-motor-domain-index-2026`, `patrick-curtin-tellegen-mpq-bf-2002`) ao nó ou aos nós que ela documenta claramente, como proveniência adicional, e registrar como fonte de contexto intencional apenas uma fonte sem nó claro. As 3 fontes foram ligadas na edição 0.201.0, em revisão 2 dos nós (detalhes em `docs/lote-accelerated-30.md`).
+
+`catalog/intentional-unused-sources.json` (esquema `hirs-ultra.catalog.intentional-unused-sources/v1`) registra essa decisão, com a data, a nota "decisão do proprietário" e o contexto, e fica sem entradas.
+
+A auditoria de referências passou à versão `1.2.0`, mantendo o esquema `hirs-ultra.analysis.scientific-reference-audit/v1`. Ela separa `intentional_unused_source_ids_count` / `intentional_unused_sources` (contexto intencional registrado) de `unreviewed_unused_source_ids_count` / `unreviewed_unused_source_ids` (não revisadas). `unused_source_ids_count` continua sendo o total. Entradas da lista que correspondem a fontes já citadas aparecem em `intentional_unused_sources_registry.unmatched_entries`. Lista ausente: todas contam como não revisadas. Lista inválida: erro estrutural.
+
+Resultado após o Lote 30: 0 fontes sem referência, 0 de contexto intencional e 0 não revisadas.

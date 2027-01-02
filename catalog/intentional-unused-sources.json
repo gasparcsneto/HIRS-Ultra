@@ -1,0 +1,9 @@
+{
+  "schema": "hirs-ultra.catalog.intentional-unused-sources/v1",
+  "version": "1.0.0",
+  "decision_note": "decisão do proprietário",
+  "decided_by": "Gaspar da Silveira Neto (proprietário)",
+  "decided_on": "2027-01-02",
+  "decision_context": "Decisão registrada em 2027-01-02 às 00:50 (UTC-3): cada uma das 3 fontes da ontologia sem referência apontadas pela auditoria de referências foi ligada, como proveniência adicional, ao nó ou aos nós que documenta claramente; se não houvesse nó claro, a fonte seria registrada nesta lista como fonte de contexto intencional. As 3 fontes foram ligadas na edição 0.201.0, e esta lista fica sem entradas.",
+  "entries": []
+}
