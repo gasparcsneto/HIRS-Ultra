@@ -41,6 +41,7 @@ ARCHIVAL_MANIFEST_SCHEMA = "hirs-ultra.evidence.archival-dossier-manifest/v1"
 ATTACHABLE = {
     "hirs-ultra.catalog.unified-matrix-summary/v1": ("unified_matrix_summary", "summary_sha256"),
     "hirs-ultra.catalog.unified-matrix-summary/v2": ("unified_matrix_summary", "summary_sha256"),
+    "hirs-ultra.catalog.unified-matrix-summary/v3": ("unified_matrix_summary", "summary_sha256"),
     "hirs-ultra.catalog.curriculum-matrix/v1": ("curriculum_matrix", "matrix_sha256"),
 }
 PRIVATE_FIELDS_EXCLUDED = ["personal_entries.narrative", "personal_profile.alias"]
@@ -94,7 +95,7 @@ def verify_attachment(raw: Any, label: str) -> dict[str, Any]:
     if schema not in ATTACHABLE:
         raise EnvelopeUsageError(
             f"{label}: esquema não anexável ('{schema or 'ausente'}'). "
-            "Use unified-matrix-summary/v1, unified-matrix-summary/v2 ou curriculum-matrix/v1."
+            "Use unified-matrix-summary/v1, unified-matrix-summary/v2, unified-matrix-summary/v3 ou curriculum-matrix/v1."
         )
     kind, field = ATTACHABLE[schema]
     errors: list[str] = []

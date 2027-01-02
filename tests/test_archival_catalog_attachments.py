@@ -186,5 +186,21 @@ class EnvelopeUnifiedV2Test(unittest.TestCase):
 
 
 
+class EnvelopeUnifiedV3Test(unittest.TestCase):
+    """Lote Accelerated 31: o resumo unified-matrix-summary/v3 também pode ser anexado."""
+
+    def test_resumo_v3_anexavel_e_duplicidade_rejeitada(self) -> None:
+        v2, _ = bucm.build_unified_summary_v2()
+        v3, _ = bucm.build_unified_summary_v3()
+        curriculum = bcm.build_matrix(*bcm.load_inputs(ROOT / "catalog"))
+        env_v3 = vaca.build_envelope(archival_bundle(), [v3, curriculum], "2027-01-02T20:00:00.000Z")
+        res = vaca.verify_envelope(env_v3)
+        self.assertTrue(res["valid"], res["errors"])
+        schemas = {e["attachment_kind"]: e["schema"] for e in env_v3["catalog_attachments"]}
+        self.assertEqual(schemas["unified_matrix_summary"], "hirs-ultra.catalog.unified-matrix-summary/v3")
+        with self.assertRaises(vaca.EnvelopeUsageError):
+            vaca.build_envelope(archival_bundle(), [v2, v3], "2027-01-02T20:00:00.000Z")
+
+
 if __name__ == "__main__":
     unittest.main()

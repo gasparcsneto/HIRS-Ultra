@@ -46,6 +46,14 @@ SCHEMA_VERSION = "1.0.0"
 # O esquema v1 continua sendo gerado por padrão, byte a byte idêntico, e verificável.
 SCHEMA_ID_V2 = "hirs-ultra.catalog.unified-matrix-summary/v2"
 SCHEMA_VERSION_V2 = "2.0.0"
+# Lote Accelerated 31: versão nova e versionada que cruza a matriz de currículo,
+# questionário e curadoria (curriculum-matrix/v1) com os nós da ontologia usando
+# exclusivamente os vínculos estruturais já declarados (linkage_policy).
+# As entradas sem vínculo permanecem marcadas como "não declarado".
+# Os esquemas v1 e v2 continuam sendo gerados de forma byte a byte idêntica.
+SCHEMA_ID_V3 = "hirs-ultra.catalog.unified-matrix-summary/v3"
+SCHEMA_VERSION_V3 = "3.0.0"
+UNLINKED_STATUS = "não declarado"
 CURRICULUM_MATRIX_ID = "curriculum_questionnaire_curation"
 
 PRIVATE_FIELDS_EXCLUDED = [
@@ -77,6 +85,32 @@ ABSTENTION_STATEMENT_V2 = (
     "Não constitui escore, índice psicométrico, norma, estimativa de precisão ou confiabilidade, "
     "tendência, ranking, recomendação de instrumento ou inferência clínica. Abstenção explícita "
     "de inferência conjunta ou clínica."
+)
+
+ABSTENTION_STATEMENT_V3 = (
+    "Índice cruzado unificado estritamente descritivo derivado exclusivamente das matrizes "
+    "determinísticas existentes (protocolos-indicadores HMAA, linhagem documental SKAE, "
+    "famílias de estímulos HMAA e matriz de currículo, questionário e curadoria). O cruzamento "
+    "da matriz de currículo com os nós da ontologia usa exclusivamente os campos estruturais de "
+    "identificador e de referência já declarados (conforme linkage_policy); entradas sem vínculo "
+    "permanecem registradas como 'não declarado', sem inferência. Não constitui escore, índice "
+    "psicométrico, norma, estimativa de precisão ou confiabilidade, tendência, ranking, "
+    "recomendação de instrumento ou inferência clínica. Abstenção explícita de inferência "
+    "conjunta ou clínica."
+)
+
+CURRICULUM_ONTOLOGY_COUNT_KEYS = (
+    "entries_total",
+    "entries_with_declared_links",
+    "entries_without_declared_links",
+    "entries_with_ontology_links",
+    "entries_with_non_ontology_links_only",
+    "ontology_references_total",
+    "resolved_ontology_references",
+    "unresolved_ontology_references",
+    "distinct_ontology_nodes_linked",
+    "nodes_also_in_construct_crosswalk",
+    "nodes_only_in_curriculum_matrix",
 )
 
 CURRICULUM_COUNT_KEYS = (
@@ -372,17 +406,228 @@ def build_unified_summary_v2(
     return full_payload, {**components, CURRICULUM_MATRIX_ID: curriculum_matrix}
 
 
+def build_curriculum_ontology_crosswalk(
+    curriculum_matrix: dict[str, Any],
+    ontology: dict[str, Any],
+    construct_crosswalk: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Cruza curriculum-matrix/v1 com nós da ontologia usando apenas vínculos estruturais declarados."""
+    ont_idx = build_protocol_indicator_matrix.build_ontology_index(ontology)
+    latest_nodes: dict[str, dict[str, Any]] = ont_idx["latest"]
+    macro_by_node: dict[str, list[str]] = ont_idx["macro_by_node"]
+    crosswalk_by_node = {
+        str(row["node_id"]): str(row["coverage_category"])
+        for row in construct_crosswalk
+        if isinstance(row, dict) and row.get("node_id")
+    }
+
+    node_entries: dict[str, set[str]] = {}
+    node_ref_fields: dict[str, set[str]] = {}
+    entries_out: list[dict[str, Any]] = []
+    unlinked_entry_ids: list[str] = []
+
+    entries_with_declared_links = 0
+    entries_without_declared_links = 0
+    entries_with_ontology_links = 0
+    entries_with_non_ontology_links_only = 0
+    ontology_references_total = 0
+    resolved_ontology_references = 0
+    unresolved_ontology_references = 0
+
+    for raw_entry in curriculum_matrix.get("entries", []):
+        entry_id = str(raw_entry.get("entry") or "")
+        source_catalog = str(raw_entry.get("source_catalog") or "")
+        kind = str(raw_entry.get("kind") or "")
+        link_status = str(raw_entry.get("link_status") or UNLINKED_STATUS)
+
+        if link_status != "declarado":
+            entries_without_declared_links += 1
+            unlinked_entry_ids.append(entry_id)
+            entries_out.append({
+                "entry": entry_id,
+                "source_catalog": source_catalog,
+                "kind": kind,
+                "link_status": UNLINKED_STATUS,
+                "ontology_link_status": UNLINKED_STATUS,
+                "linked_catalogs": UNLINKED_STATUS,
+                "ontology_node_ids": UNLINKED_STATUS,
+                "ontology_reference_count": 0,
+                "unresolved_ontology_reference_count": 0,
+            })
+            continue
+
+        entries_with_declared_links += 1
+        linked_catalogs_raw = raw_entry.get("linked_catalogs")
+        linked_catalogs = (
+            [str(c) for c in linked_catalogs_raw]
+            if isinstance(linked_catalogs_raw, list)
+            else []
+        )
+        cross_refs = raw_entry.get("cross_references")
+        ont_refs = (
+            cross_refs.get("catalog/ontology.json")
+            if isinstance(cross_refs, dict)
+            else None
+        )
+
+        resolved_nodes: set[str] = set()
+        entry_ref_count = 0
+        entry_unresolved_count = 0
+
+        if isinstance(ont_refs, list) and len(ont_refs) > 0:
+            entries_with_ontology_links += 1
+            for ref in ont_refs:
+                if not isinstance(ref, dict):
+                    continue
+                entry_ref_count += 1
+                ontology_references_total += 1
+                ref_id = str(ref.get("reference_id") or "")
+                src_field = str(ref.get("source_field") or "")
+                if ref.get("status") == "encontrado" and ref_id:
+                    resolved_ontology_references += 1
+                    resolved_nodes.add(ref_id)
+                    node_entries.setdefault(ref_id, set()).add(entry_id)
+                    if src_field:
+                        node_ref_fields.setdefault(ref_id, set()).add(src_field)
+                else:
+                    entry_unresolved_count += 1
+                    unresolved_ontology_references += 1
+
+            entries_out.append({
+                "entry": entry_id,
+                "source_catalog": source_catalog,
+                "kind": kind,
+                "link_status": "declarado",
+                "ontology_link_status": "declarado",
+                "linked_catalogs": linked_catalogs,
+                "ontology_node_ids": sorted(resolved_nodes),
+                "ontology_reference_count": entry_ref_count,
+                "unresolved_ontology_reference_count": entry_unresolved_count,
+            })
+        else:
+            entries_with_non_ontology_links_only += 1
+            entries_out.append({
+                "entry": entry_id,
+                "source_catalog": source_catalog,
+                "kind": kind,
+                "link_status": "declarado",
+                "ontology_link_status": UNLINKED_STATUS,
+                "linked_catalogs": linked_catalogs,
+                "ontology_node_ids": [],
+                "ontology_reference_count": 0,
+                "unresolved_ontology_reference_count": 0,
+            })
+
+    nodes_out: list[dict[str, Any]] = []
+    nodes_also_in_crosswalk = 0
+    nodes_only_in_curriculum = 0
+    for nid in sorted(node_entries.keys()):
+        meta = latest_nodes.get(nid, {})
+        label = str(meta.get("label") or nid)
+        kind = str(meta.get("kind") or "desconhecido")
+        macros = macro_by_node.get(nid, [])
+        primary_macro = macros[0] if macros else "sem_macrodominio"
+        primary_macro_label = str(latest_nodes.get(primary_macro, {}).get("label") or primary_macro)
+        in_cw = nid in crosswalk_by_node
+        if in_cw:
+            nodes_also_in_crosswalk += 1
+        else:
+            nodes_only_in_curriculum += 1
+        linked_entries = sorted(node_entries[nid])
+        nodes_out.append({
+            "node_id": nid,
+            "label": label,
+            "kind": kind,
+            "macrodominio_id": primary_macro,
+            "macrodominio_label": primary_macro_label,
+            "in_construct_crosswalk": in_cw,
+            "construct_crosswalk_coverage": crosswalk_by_node.get(nid, UNLINKED_STATUS),
+            "curriculum_entry_count": len(linked_entries),
+            "curriculum_entries": linked_entries,
+            "reference_fields": sorted(node_ref_fields.get(nid, set())),
+        })
+
+    crosswalk_summary = {
+        "entries_total": len(entries_out),
+        "entries_with_declared_links": entries_with_declared_links,
+        "entries_without_declared_links": entries_without_declared_links,
+        "entries_with_ontology_links": entries_with_ontology_links,
+        "entries_with_non_ontology_links_only": entries_with_non_ontology_links_only,
+        "ontology_references_total": ontology_references_total,
+        "resolved_ontology_references": resolved_ontology_references,
+        "unresolved_ontology_references": unresolved_ontology_references,
+        "distinct_ontology_nodes_linked": len(nodes_out),
+        "nodes_also_in_construct_crosswalk": nodes_also_in_crosswalk,
+        "nodes_only_in_curriculum_matrix": nodes_only_in_curriculum,
+        "unlinked_entries_status": UNLINKED_STATUS,
+    }
+    return {
+        "linkage_policy": str(curriculum_matrix.get("linkage_policy") or ""),
+        "source_matrix_id": CURRICULUM_MATRIX_ID,
+        "source_matrix_schema": str(curriculum_matrix.get("schema") or ""),
+        "source_matrix_sha256": str(curriculum_matrix.get("matrix_sha256") or ""),
+        "summary": crosswalk_summary,
+        "nodes": nodes_out,
+        "entries": entries_out,
+        "unlinked_entries": {
+            "status": UNLINKED_STATUS,
+            "count": len(unlinked_entry_ids),
+            "entries": unlinked_entry_ids,
+        },
+    }
+
+
+def build_unified_summary_v3(
+    root: Path = ROOT_DIR,
+    *,
+    coverage: str | None = None,
+    query: str | None = None,
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]]]:
+    """Constrói o resumo unificado v3 (v2 + cruzamento estrutural currículo ↔ ontologia).
+
+    Usa exclusivamente os vínculos estruturais declarados na matriz de currículo
+    (linkage_policy); as entradas sem vínculo permanecem como "não declarado".
+    """
+    v2, components = build_unified_summary_v2(root, coverage=coverage, query=query)
+    ontology = _load_json(root / "catalog" / "ontology.json")
+    curriculum_matrix = components[CURRICULUM_MATRIX_ID]
+    curriculum_crosswalk = build_curriculum_ontology_crosswalk(
+        curriculum_matrix,
+        ontology,
+        v2["construct_crosswalk"],
+    )
+
+    base_payload = {k: v for k, v in v2.items() if k != "summary_sha256"}
+    base_payload["schema"] = SCHEMA_ID_V3
+    base_payload["version"] = SCHEMA_VERSION_V3
+    base_payload["abstention_statement"] = ABSTENTION_STATEMENT_V3
+    base_payload["curriculum_ontology_crosswalk"] = curriculum_crosswalk
+
+    summary = dict(base_payload["summary"])
+    summary["curriculum_ontology_crosswalk_counts"] = {
+        key: int(curriculum_crosswalk["summary"][key])
+        for key in CURRICULUM_ONTOLOGY_COUNT_KEYS
+    }
+    base_payload["summary"] = summary
+
+    full_payload = {**base_payload, "summary_sha256": sha256_canonical(base_payload)}
+    return full_payload, components
+
+
 def verify_unified_summary_payload(payload: Any) -> dict[str, Any]:
     """Verifica offline um resumo unified-matrix-summary/v1 (paridade com WebCrypto)."""
     errors: list[str] = []
     if not isinstance(payload, dict):
         return {"valid": False, "errors": ["Payload raiz deve ser um objeto JSON."]}
     schema = payload.get("schema")
-    if schema not in (SCHEMA_ID, SCHEMA_ID_V2):
+    if schema not in (SCHEMA_ID, SCHEMA_ID_V2, SCHEMA_ID_V3):
         errors.append(f"Esquema inesperado: {schema!r}.")
     is_v2 = schema == SCHEMA_ID_V2
+    is_v3 = schema == SCHEMA_ID_V3
     if is_v2 and payload.get("version") != SCHEMA_VERSION_V2:
         errors.append(f"Versão inesperada para {SCHEMA_ID_V2}: {payload.get('version')!r}.")
+    if is_v3 and payload.get("version") != SCHEMA_VERSION_V3:
+        errors.append(f"Versão inesperada para {SCHEMA_ID_V3}: {payload.get('version')!r}.")
     declared = payload.get("summary_sha256")
     if not _is_sha256_hex64(declared):
         errors.append("Campo 'summary_sha256' ausente ou inválido.")
@@ -417,19 +662,79 @@ def verify_unified_summary_payload(payload: Any) -> dict[str, Any]:
         for idx, m in enumerate(matrices):
             if not isinstance(m, dict) or not _is_sha256_hex64(m.get("matrix_sha256")):
                 errors.append(f"Matriz componente matrices[{idx}] sem 'matrix_sha256' válido.")
-        if is_v2:
+        curriculum_component_sha = ""
+        if is_v2 or is_v3:
             curriculum_refs = [
                 m for m in matrices if isinstance(m, dict) and m.get("matrix_id") == CURRICULUM_MATRIX_ID
             ]
+            ver_label = "v3" if is_v3 else "v2"
             if len(curriculum_refs) != 1:
                 errors.append(
-                    f"Resumo v2 deve referenciar exatamente 1 matriz componente '{CURRICULUM_MATRIX_ID}'."
+                    f"Resumo {ver_label} deve referenciar exatamente 1 matriz componente '{CURRICULUM_MATRIX_ID}'."
                 )
             elif curriculum_refs[0].get("schema") != build_curriculum_matrix.SCHEMA_ID:
                 errors.append(
                     f"Matriz componente '{CURRICULUM_MATRIX_ID}' com esquema inesperado: "
                     f"{curriculum_refs[0].get('schema')!r}."
                 )
+            else:
+                curriculum_component_sha = str(curriculum_refs[0].get("matrix_sha256") or "")
+
+        if is_v3:
+            coc = payload.get("curriculum_ontology_crosswalk")
+            if not isinstance(coc, dict):
+                errors.append("Objeto 'curriculum_ontology_crosswalk' ausente ou inválido no resumo v3.")
+            else:
+                if not isinstance(coc.get("linkage_policy"), str) or not coc["linkage_policy"].strip():
+                    errors.append("Política 'linkage_policy' ausente em 'curriculum_ontology_crosswalk'.")
+                if coc.get("source_matrix_id") != CURRICULUM_MATRIX_ID:
+                    errors.append(
+                        f"Campo 'source_matrix_id' inesperado em 'curriculum_ontology_crosswalk': "
+                        f"{coc.get('source_matrix_id')!r}."
+                    )
+                if coc.get("source_matrix_schema") != build_curriculum_matrix.SCHEMA_ID:
+                    errors.append(
+                        f"Campo 'source_matrix_schema' inesperado em 'curriculum_ontology_crosswalk': "
+                        f"{coc.get('source_matrix_schema')!r}."
+                    )
+                src_sha = coc.get("source_matrix_sha256")
+                if not _is_sha256_hex64(src_sha):
+                    errors.append("Digest 'source_matrix_sha256' inválido em 'curriculum_ontology_crosswalk'.")
+                elif curriculum_component_sha and src_sha != curriculum_component_sha:
+                    errors.append(
+                        "Digest 'source_matrix_sha256' em 'curriculum_ontology_crosswalk' difere da matriz componente."
+                    )
+                if not isinstance(coc.get("summary"), dict):
+                    errors.append("Objeto 'summary' ausente em 'curriculum_ontology_crosswalk'.")
+                if not isinstance(coc.get("nodes"), list):
+                    errors.append("Lista 'nodes' ausente em 'curriculum_ontology_crosswalk'.")
+                coc_entries = coc.get("entries")
+                if not isinstance(coc_entries, list):
+                    errors.append("Lista 'entries' ausente em 'curriculum_ontology_crosswalk'.")
+                unlinked = coc.get("unlinked_entries")
+                if not isinstance(unlinked, dict) or unlinked.get("status") != UNLINKED_STATUS or not isinstance(unlinked.get("entries"), list):
+                    errors.append(
+                        f"Objeto 'unlinked_entries' inválido em 'curriculum_ontology_crosswalk' "
+                        f"(esperado status='{UNLINKED_STATUS}' e lista 'entries')."
+                    )
+                elif isinstance(coc_entries, list):
+                    by_id = {
+                        str(e.get("entry")): e
+                        for e in coc_entries
+                        if isinstance(e, dict) and e.get("entry")
+                    }
+                    for uid in unlinked["entries"]:
+                        rec = by_id.get(str(uid))
+                        if not isinstance(rec, dict):
+                            errors.append(f"Entrada sem vínculo '{uid}' ausente em 'curriculum_ontology_crosswalk.entries'.")
+                        elif (
+                            rec.get("link_status") != UNLINKED_STATUS
+                            or rec.get("ontology_link_status") != UNLINKED_STATUS
+                            or rec.get("ontology_node_ids") != UNLINKED_STATUS
+                        ):
+                            errors.append(
+                                f"Entrada sem vínculo '{uid}' deve permanecer marcada como '{UNLINKED_STATUS}' sem inferência."
+                            )
 
     return {
         "valid": len(errors) == 0,
@@ -521,7 +826,18 @@ def render_html(payload: dict[str, Any]) -> str:
             f"({cc['curriculum_entries']} de currículo, "
             f"{cc['questionnaire_items']} itens de questionário, "
             f"{cc['curation_candidates']} candidatos de curadoria)</li>\n"
-            if payload.get("schema") == SCHEMA_ID_V2 and isinstance(cc, dict)
+            if payload.get("schema") in (SCHEMA_ID_V2, SCHEMA_ID_V3) and isinstance(cc, dict)
+            else ""
+        )
+        + (
+            f"<li>Cruzamento estrutural currículo ↔ ontologia: "
+            f"{s['curriculum_ontology_crosswalk_counts']['entries_with_declared_links']} entradas com vínculo declarado "
+            f"({s['curriculum_ontology_crosswalk_counts']['entries_with_ontology_links']} ligadas à ontologia em "
+            f"{s['curriculum_ontology_crosswalk_counts']['resolved_ontology_references']} referências resolvidas e "
+            f"{s['curriculum_ontology_crosswalk_counts']['distinct_ontology_nodes_linked']} nós distintos), "
+            f"{s['curriculum_ontology_crosswalk_counts']['entries_without_declared_links']} entradas sem vínculo "
+            f"(marcadas como '{UNLINKED_STATUS}')</li>\n"
+            if payload.get("schema") == SCHEMA_ID_V3 and isinstance(s.get("curriculum_ontology_crosswalk_counts"), dict)
             else ""
         )
         + "</ul>\n"
@@ -556,7 +872,7 @@ def main(argv: list[str] | None = None) -> int:
         "--verify",
         type=Path,
         default=None,
-        help="Verifica offline um arquivo unified-matrix-summary/v1 ou unified-matrix-summary/v2.",
+        help="Verifica offline um arquivo unified-matrix-summary/v1, /v2 ou /v3.",
     )
     parser.add_argument(
         "--include-curriculum",
@@ -566,10 +882,19 @@ def main(argv: list[str] | None = None) -> int:
             "questionário e curadoria como matriz componente. Sem esta opção, gera o v1 inalterado."
         ),
     )
+    parser.add_argument(
+        "--cross-curriculum-ontology",
+        action="store_true",
+        help=(
+            "Gera o resumo unified-matrix-summary/v3, que cruza a matriz de currículo, "
+            "questionário e curadoria com os nós da ontologia usando apenas vínculos estruturais "
+            "já declarados (entradas sem vínculo ficam como 'não declarado')."
+        ),
+    )
     args = parser.parse_args(argv)
 
-    if args.include_curriculum and args.verify:
-        parser.error("--include-curriculum não se aplica a --verify (o esquema é detectado no arquivo).")
+    if (args.include_curriculum or args.cross_curriculum_ontology) and args.verify:
+        parser.error("--include-curriculum e --cross-curriculum-ontology não se aplicam a --verify (o esquema é detectado no arquivo).")
 
     if args.verify:
         data = _load_json(args.verify)
@@ -577,7 +902,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0 if result["valid"] else 1
 
-    builder = build_unified_summary_v2 if args.include_curriculum else build_unified_summary
+    if args.cross_curriculum_ontology:
+        builder = build_unified_summary_v3
+    elif args.include_curriculum:
+        builder = build_unified_summary_v2
+    else:
+        builder = build_unified_summary
     summary, components = builder(args.root, coverage=args.coverage, query=args.query)
 
     if args.bundle_dir:

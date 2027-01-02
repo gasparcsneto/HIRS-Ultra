@@ -2999,13 +2999,14 @@ class CustodyCatalogMatrixArtifactsTest(unittest.TestCase):
         paths: dict[str, Path] = {}
         v1, _ = um.build_unified_summary(REPO_ROOT)
         v2, _ = um.build_unified_summary_v2(REPO_ROOT)
+        v3, _ = um.build_unified_summary_v3(REPO_ROOT)
         primary, targets = cm.load_inputs(REPO_ROOT / "catalog")
         curriculum = cm.build_matrix(primary, targets)
-        for name, payload in (("v1", v1), ("v2", v2), ("curriculum", curriculum)):
+        for name, payload in (("v1", v1), ("v2", v2), ("v3", v3), ("curriculum", curriculum)):
             path = tmp / f"{name}.json"
             path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             paths[name] = path
-        paths["payloads"] = {"v1": v1, "v2": v2, "curriculum": curriculum}  # type: ignore[assignment]
+        paths["payloads"] = {"v1": v1, "v2": v2, "v3": v3, "curriculum": curriculum}  # type: ignore[assignment]
         return paths
 
     def test_matrizes_entram_na_cadeia_com_digest_canonico_e_livro_verificavel(self) -> None:
@@ -3058,6 +3059,21 @@ class CustodyCatalogMatrixArtifactsTest(unittest.TestCase):
             ver = verifier.verify_custody_ledger(ledger)
             self.assertTrue(ver["chain_intact"])
             self.assertFalse(ver["ledger_valid"])
+
+            ledger_v3 = verifier.audit_custody_batch([paths["v3"]])
+            self.assertTrue(ledger_v3["summary"]["all_artifacts_valid"])
+            self.assertEqual(ledger_v3["entries"][0]["artifact_kind"], "unified_matrix_summary")
+            self.assertEqual(ledger_v3["entries"][0]["detected_schema"], "hirs-ultra.catalog.unified-matrix-summary/v3")
+            self.assertEqual(ledger_v3["entries"][0]["canonical_sha256"], paths["payloads"]["v3"]["summary_sha256"])
+            self.assertTrue(verifier.verify_custody_ledger(ledger_v3)["ledger_valid"])
+
+            bad_v3 = copy.deepcopy(paths["payloads"]["v3"])
+            bad_v3["summary"]["curriculum_ontology_crosswalk_counts"]["entries_without_declared_links"] = 0
+            bad_v3_path = tmp / "v3-adulterado.json"
+            bad_v3_path.write_text(json.dumps(bad_v3, ensure_ascii=False), encoding="utf-8")
+            ledger_bad_v3 = verifier.audit_custody_batch([bad_v3_path])
+            self.assertFalse(ledger_bad_v3["summary"]["all_artifacts_valid"])
+            self.assertFalse(ledger_bad_v3["entries"][0]["valid"])
 
             bad_v2 = copy.deepcopy(paths["payloads"]["v2"])
             bad_v2["summary"]["matrices_total"] = 9
