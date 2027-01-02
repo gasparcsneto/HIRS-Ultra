@@ -179,3 +179,63 @@ esse valor é uma meta, não um resultado medido.
 - Dados sintéticos apenas. O perfil não autoriza inferência conjunta ou
   clínica, nem exposição de `personal_entries.narrative` ou
   `personal_profile.alias`.
+
+## Autorização permanente de desenvolvimento
+
+Autorização permanente concedida pelo proprietário, Gaspar da Silveira Neto, e registrada em 2 de janeiro de 2027. Este registro é declarativo e não altera controles críticos de segurança, critérios de aprovação, regras de consentimento, verificações obrigatórias da CI nem a lógica do supervisor determinístico do HAES.
+
+A autorização abrange todas as modalidades e áreas descritas em [Autorização permanente de desenvolvimento](../AGENTS.md#autorização-permanente-de-desenvolvimento) e no [plano diretor](plano-diretor.md#autorização-permanente-de-desenvolvimento). As declarações de governança também estão em [Engenharia autônoma do HIRS](haes.md#autorização-permanente-de-desenvolvimento).
+
+### Autorização 6. Desenvolvimento multiagente
+
+Autorizo a utilização de até quatro agentes simultâneos, incluindo o Strategic Review Agent, desde que a infraestrutura e os limites da assinatura permitam.
+
+Priorize:
+
+* Um agente de revisão estratégica.
+* Um executor científico.
+* Um executor tecnológico.
+* Um executor especializado adicional, ativado sob demanda.
+
+Utilize a quantidade mínima necessária para cada lote.
+
+Reduza automaticamente a concorrência quando houver desperdício de tokens, conflitos, retrabalho ou ausência de benefício mensurável.
+
+Preserve o HAES como supervisor determinístico.
+
+Utilize contexto seletivo, memória compartilhada, comunicação estruturada, reutilização de componentes e automação convencional.
+
+Não habilite despesas adicionais.
+
+### Autorização 7. Desenvolvimento acelerado
+
+Autorizo o agrupamento de implementações relacionadas em lotes maiores.
+
+Utilize testes direcionados durante a implementação e testes integrais nos checkpoints obrigatórios.
+
+Priorize paralelização segura, compilação incremental, cache, famílias parametrizadas, processamento em lote e reutilização de resultados verificáveis.
+
+Não reduza cobertura científica ou tecnológica.
+
+Não ignore falhas, verificações obrigatórias ou controles críticos.
+
+**Decisão do proprietário em 2 de janeiro de 2027, às 15:33 (UTC-3):** Gaspar da Silveira Neto decidiu que os merges automáticos na `main` continuam após CI 100% verde. Esta decisão prevalece sobre a linha "Não faça merge automático na main", da seção 9 do documento de autorização, e mantém a regra já vigente e a permissão salva do proprietário.
+
+### Autorização 9. Limites da autorização
+
+Esta autorização não substitui:
+
+* Licenças de terceiros.
+* Pareceres profissionais.
+* Aprovações éticas.
+* Validação psicométrica empírica.
+* Consentimento de participantes.
+* Requisitos legais e regulamentares.
+
+Não altere unilateralmente controles críticos de segurança ou critérios de aprovação.
+
+Não contrate serviços pagos.
+
+Não publique dados pessoais ou materiais protegidos.
+
+Classifique os impedimentos e registre as decisões humanas conforme [Classificação dos impedimentos e fila de decisões humanas](../HUMAN_ACTION_REQUIRED.md#classificação-dos-impedimentos-e-fila-de-decisões-humanas).
