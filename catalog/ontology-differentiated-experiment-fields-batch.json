@@ -50,7 +50,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Confrontar cada resposta explícita com a condição de acesso apresentada no cenário e registrar a escolha de informação insuficiente."
     },
@@ -161,7 +161,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

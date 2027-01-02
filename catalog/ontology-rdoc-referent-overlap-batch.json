@@ -7,19 +7,19 @@
       "from": {"id": "rdoc23-mentalizacao", "version": 1},
       "to": {"id": "rdoc-compreensao-estados-mentais", "version": 1},
       "predicate": "sobrepoe",
-      "source_ids": ["nimh-rdoc-matriz-definicoes"]
+      "source_ids": ["nimh-rdoc-definitions"]
     },
     {
       "from": {"id": "rdoc23-animacidade", "version": 1},
       "to": {"id": "rdoc-percepcao-animacidade", "version": 1},
       "predicate": "sobrepoe",
-      "source_ids": ["nimh-rdoc-matriz-definicoes"]
+      "source_ids": ["nimh-rdoc-definitions"]
     },
     {
       "from": {"id": "rdoc21-erro-previsao", "version": 1},
       "to": {"id": "rdoc-erro-predicao-recompensa", "version": 1},
       "predicate": "sobrepoe",
-      "source_ids": ["nimh-rdoc-matriz-definicoes"]
+      "source_ids": ["nimh-rdoc-definitions"]
     }
   ],
   "sources": []
