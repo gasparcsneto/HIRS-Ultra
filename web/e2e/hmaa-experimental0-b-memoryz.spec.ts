@@ -49,6 +49,9 @@ test('Lote Accelerated 09: fichas sem linhagem canônica, filtro OTA e ponte par
 test('consulta as revisões temporais das anotações do Atlas', async ({ page }) => {
   await page.goto('/')
   await visit(page, 'Human Identity Atlas')
+  // O grafo temporal fica abaixo da integração de evidências, carregada sob demanda;
+  // enquanto "Carregando a integração de evidências…" está visível, o conteúdo abaixo ainda pode se deslocar.
+  await expect(page.getByRole('status').filter({ hasText: 'Carregando a integração de evidências…' })).toHaveCount(0)
   await page.getByText('Grafo temporal sintético').click()
   await page.getByRole('button', { name: 'Consultar recorte' }).click()
   await expect(page.getByText('Hábitos e rotinas ↔ Bem-estar mental')).toBeVisible()
