@@ -3,6 +3,7 @@ import { COVERAGE_LABELS, type UnifiedCoverageCategory } from './unified-matrix-
 export const UNIFIED_SUMMARY_SCHEMAS = [
   'hirs-ultra.catalog.unified-matrix-summary/v1',
   'hirs-ultra.catalog.unified-matrix-summary/v2',
+  'hirs-ultra.catalog.unified-matrix-summary/v3',
 ] as const
 
 const CATEGORIES: UnifiedCoverageCategory[] = ['protocolo_e_skae', 'apenas_protocolo', 'apenas_skae']

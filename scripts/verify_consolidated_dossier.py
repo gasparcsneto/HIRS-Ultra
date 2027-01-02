@@ -2582,6 +2582,7 @@ def _collect_bundle_errors(ver: dict[str, Any]) -> list[str]:
 UNIFIED_MATRIX_SUMMARY_SCHEMAS = (
     "hirs-ultra.catalog.unified-matrix-summary/v1",
     "hirs-ultra.catalog.unified-matrix-summary/v2",
+    "hirs-ultra.catalog.unified-matrix-summary/v3",
 )
 CURRICULUM_MATRIX_SCHEMA = "hirs-ultra.catalog.curriculum-matrix/v1"
 
