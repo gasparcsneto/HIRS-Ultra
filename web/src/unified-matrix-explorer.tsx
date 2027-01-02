@@ -306,16 +306,20 @@ export function UnifiedMatrixExplorer({ foundation }: { foundation: Foundation }
           <code>scripts/build_unified_catalog_matrix.py</code>. A opção <code>--include-curriculum</code> gera o resumo{' '}
           <code>unified-matrix-summary/v2</code>, que acrescenta a matriz de currículo, questionário e curadoria{' '}
           (<code>curriculum-matrix/v1</code>) como quarta matriz componente, registrando apenas o digest{' '}
-          <code>matrix_sha256</code> e as contagens inteiras declaradas por ela. O cruzamento por nó ontológico exibido
-          nesta página não muda. Ambos os resumos podem ser verificados offline via WebCrypto na auditoria de catálogos.
+          <code>matrix_sha256</code> e as contagens inteiras declaradas por ela. A opção{' '}
+          <code>--cross-curriculum-ontology</code> gera o resumo <code>unified-matrix-summary/v3</code>, que cruza a
+          matriz de currículo com os nós da ontologia usando apenas os vínculos estruturais já declarados
+          (<code>linkage_policy</code>) e mantém as entradas sem vínculo marcadas como &ldquo;não declarado&rdquo;.
+          Os três resumos podem ser verificados offline via WebCrypto na auditoria de catálogos.
         </p>
         <p className="muted small">
-          Contagem estritamente descritiva. Não relaciona as entradas de currículo aos nós do cruzamento e não constitui
-          escore, índice, ranking ou inferência conjunta ou clínica.
+          Contagem estritamente descritiva. O cruzamento por nó ontológico exibido nesta página permanece o do catálogo
+          principal; nenhum vínculo é inferido e nenhum resumo constitui escore, índice, ranking ou inferência conjunta
+          ou clínica.
         </p>
         <div className="panel-links">
           <a className="text-link" href={analysisHref({ secao: 'auditoria-catalogos' })}>
-            Verificar resumo v1 ou v2 (WebCrypto) na Análise <ArrowRight size={15} aria-hidden="true" />
+            Verificar resumo v1, v2 ou v3 (WebCrypto) na Análise <ArrowRight size={15} aria-hidden="true" />
           </a>
         </div>
       </section>

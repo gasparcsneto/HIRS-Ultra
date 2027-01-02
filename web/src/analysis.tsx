@@ -12286,10 +12286,45 @@ python3 scripts/verify_consolidated_dossier.py hirs-pacote-arquivavel.json --htm
                         </dd>
                       </dl>
                     )}
+                    {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts && (
+                      <div data-testid="catalog-unified-matrix-v3-curriculum-crosswalk-counts">
+                        <h4>Cruzamento estrutural currículo ↔ ontologia (v3)</h4>
+                        <dl>
+                          <dt>Entradas com vínculo declarado</dt>
+                          <dd data-testid="catalog-unified-v3-linked-entries">
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.entries_with_declared_links ?? 0}
+                          </dd>
+                          <dt>Entradas ligadas à ontologia</dt>
+                          <dd data-testid="catalog-unified-v3-ontology-entries">
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.entries_with_ontology_links ?? 0}
+                          </dd>
+                          <dt>Entradas sem vínculo (não declarado)</dt>
+                          <dd data-testid="catalog-unified-v3-unlinked-entries">
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.entries_without_declared_links ?? 0}{' '}
+                            ({catalogAuditVer.unified_matrix_details.unlinked_entries_status ?? 'não declarado'})
+                          </dd>
+                          <dt>Referências à ontologia (resolvidas / não resolvidas)</dt>
+                          <dd data-testid="catalog-unified-v3-ontology-refs">
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.resolved_ontology_references ?? 0} /{' '}
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.unresolved_ontology_references ?? 0}
+                          </dd>
+                          <dt>Nós ontológicos cruzados</dt>
+                          <dd data-testid="catalog-unified-v3-ontology-nodes">
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.distinct_ontology_nodes_linked ?? 0}{' '}
+                            ({catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.nodes_also_in_construct_crosswalk ?? 0} também no cruzamento principal,{' '}
+                            {catalogAuditVer.unified_matrix_details.curriculum_ontology_crosswalk_counts.nodes_only_in_curriculum_matrix ?? 0} apenas na matriz de currículo)
+                          </dd>
+                        </dl>
+                        <p className="muted small">
+                          Cruzamento estritamente descritivo derivado apenas de campos estruturais de identificador e referência já declarados (<code>linkage_policy</code>). Entradas sem vínculo permanecem como &ldquo;não declarado&rdquo;; abstenção explícita de inferência conjunta ou clínica.
+                        </p>
+                      </div>
+                    )}
                     <p className="muted small">
-                      O resumo <code>unified-matrix-summary/v1</code> continua legível e verificável. O{' '}
+                      Os resumos <code>unified-matrix-summary/v1</code> e <code>unified-matrix-summary/v2</code> continuam legíveis e verificáveis. O{' '}
                       <code>unified-matrix-summary/v2</code>, gerado por <code>scripts/build_unified_catalog_matrix.py --include-curriculum</code>,
-                      acrescenta a matriz de currículo, questionário e curadoria como matriz componente, apenas com o digest e as contagens declaradas por ela.
+                      acrescenta a matriz de currículo como componente; o <code>unified-matrix-summary/v3</code>, gerado por{' '}
+                      <code>scripts/build_unified_catalog_matrix.py --cross-curriculum-ontology</code>, cruza apenas os vínculos estruturais declarados com a ontologia.
                     </p>
                   </div>
                 )}

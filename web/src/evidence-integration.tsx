@@ -3519,6 +3519,8 @@ const OPERATIONAL_CATALOG_AUDIT_SCHEMA = 'hirs-ultra.analysis.operational-catalo
 const CATALOG_GOVERNANCE_SUMMARY_SCHEMA = 'hirs-ultra.analysis.catalog-governance-summary/v1'
 const UNIFIED_MATRIX_SUMMARY_SCHEMA = 'hirs-ultra.catalog.unified-matrix-summary/v1'
 const UNIFIED_MATRIX_SUMMARY_SCHEMA_V2 = 'hirs-ultra.catalog.unified-matrix-summary/v2'
+const UNIFIED_MATRIX_SUMMARY_SCHEMA_V3 = 'hirs-ultra.catalog.unified-matrix-summary/v3'
+const UNIFIED_UNLINKED_STATUS = 'não declarado'
 const CURRICULUM_COMPONENT_MATRIX_ID = 'curriculum_questionnaire_curation'
 const CURRICULUM_MATRIX_SCHEMA = 'hirs-ultra.catalog.curriculum-matrix/v1'
 const CATALOG_AUDIT_SCHEMA_TO_KIND: Record<string, CustodyArtifactKind> = {
@@ -3782,6 +3784,7 @@ export async function buildCustodyLedgerOffline(
     } else if (
       obj.schema === UNIFIED_MATRIX_SUMMARY_SCHEMA ||
       obj.schema === UNIFIED_MATRIX_SUMMARY_SCHEMA_V2 ||
+      obj.schema === UNIFIED_MATRIX_SUMMARY_SCHEMA_V3 ||
       obj.schema === CURRICULUM_MATRIX_SCHEMA
     ) {
       // Lote Accelerated 13: matrizes de catálogo como tipos de artefato da cadeia de custódia.
@@ -6815,6 +6818,7 @@ export const CATALOG_AUDIT_SCHEMAS = [
   'hirs-ultra.analysis.catalog-governance-summary/v1',
   'hirs-ultra.catalog.unified-matrix-summary/v1',
   'hirs-ultra.catalog.unified-matrix-summary/v2',
+  'hirs-ultra.catalog.unified-matrix-summary/v3',
   'hirs-ultra.catalog.curriculum-matrix/v1',
 ] as const
 
@@ -6858,6 +6862,8 @@ export interface UnifiedMatrixVerificationDetails {
   nodes_with_protocol_and_skae: number
   summary_schema: string
   curriculum_matrix_counts?: Record<string, number>
+  curriculum_ontology_crosswalk_counts?: Record<string, number>
+  unlinked_entries_status?: string
 }
 
 export interface CurriculumMatrixVerificationDetails {
@@ -6906,12 +6912,14 @@ export async function verifyCatalogAuditOffline(
   const detectedSchema = typeof root.schema === 'string' ? root.schema.trim() : ''
   if (!CATALOG_AUDIT_SCHEMAS.includes(detectedSchema as CatalogAuditSchema)) {
     throw new Error(
-      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1, catalog-governance-summary/v1, unified-matrix-summary/v1, unified-matrix-summary/v2 ou curriculum-matrix/v1.`,
+      `Esquema de auditoria de catálogo não suportado: '${detectedSchema}'. Esperado ontology-integrity-audit/v1, scientific-reference-audit/v1, protocol-indicator-audit/v1, auxiliary-catalog-audit/v1, operational-catalogs-audit/v1, catalog-governance-summary/v1, unified-matrix-summary/v1, unified-matrix-summary/v2, unified-matrix-summary/v3 ou curriculum-matrix/v1.`,
     )
   }
   const isGovSummary = detectedSchema === CATALOG_GOVERNANCE_SUMMARY_SCHEMA
   const isUnifiedMatrixV2 = detectedSchema === UNIFIED_MATRIX_SUMMARY_SCHEMA_V2
-  const isUnifiedMatrix = detectedSchema === UNIFIED_MATRIX_SUMMARY_SCHEMA || isUnifiedMatrixV2
+  const isUnifiedMatrixV3 = detectedSchema === UNIFIED_MATRIX_SUMMARY_SCHEMA_V3
+  const isUnifiedMatrix =
+    detectedSchema === UNIFIED_MATRIX_SUMMARY_SCHEMA || isUnifiedMatrixV2 || isUnifiedMatrixV3
   const isCurriculumMatrix = detectedSchema === CURRICULUM_MATRIX_SCHEMA
   const hashField = isCurriculumMatrix
     ? 'matrix_sha256'
@@ -7078,10 +7086,15 @@ export async function verifyCatalogAuditOffline(
         })
       })
     }
-    if (isUnifiedMatrixV2) {
-      if (root.version !== '2.0.0') {
+    let curriculumComponentSha = ''
+    if (isUnifiedMatrixV2 || isUnifiedMatrixV3) {
+      const expectedVersion = isUnifiedMatrixV3 ? '3.0.0' : '2.0.0'
+      const verLabel = isUnifiedMatrixV3 ? 'v3' : 'v2'
+      if (root.version !== expectedVersion) {
         governanceStructureOk = false
-        errors.push("Versão inesperada para unified-matrix-summary/v2: '" + String(root.version ?? '') + "'.")
+        errors.push(
+          "Versão inesperada para unified-matrix-summary/" + verLabel + ": '" + String(root.version ?? '') + "'.",
+        )
       }
       const curriculumRefs = root.matrices && Array.isArray(root.matrices)
         ? root.matrices.filter(
@@ -7093,20 +7106,124 @@ export async function verifyCatalogAuditOffline(
       if (curriculumRefs.length !== 1) {
         governanceStructureOk = false
         errors.push(
-          `Resumo v2 deve referenciar exatamente 1 matriz componente '${CURRICULUM_COMPONENT_MATRIX_ID}'.`,
+          `Resumo ${verLabel} deve referenciar exatamente 1 matriz componente '${CURRICULUM_COMPONENT_MATRIX_ID}'.`,
         )
       } else if (curriculumRefs[0].schema !== CURRICULUM_MATRIX_SCHEMA) {
         governanceStructureOk = false
         errors.push(
           `Matriz componente '${CURRICULUM_COMPONENT_MATRIX_ID}' com esquema inesperado: '${String(curriculumRefs[0].schema ?? '')}'.`,
         )
+      } else if (typeof curriculumRefs[0].matrix_sha256 === 'string') {
+        curriculumComponentSha = curriculumRefs[0].matrix_sha256.trim()
+      }
+    }
+    let unlinkedEntriesStatus: string | undefined
+    if (isUnifiedMatrixV3) {
+      const cocRaw = root.curriculum_ontology_crosswalk
+      if (!cocRaw || typeof cocRaw !== 'object' || Array.isArray(cocRaw)) {
+        governanceStructureOk = false
+        errors.push("Objeto 'curriculum_ontology_crosswalk' ausente ou inválido no resumo v3.")
+      } else {
+        const coc = cocRaw as Record<string, unknown>
+        if (typeof coc.linkage_policy !== 'string' || !coc.linkage_policy.trim()) {
+          governanceStructureOk = false
+          errors.push("Política 'linkage_policy' ausente em 'curriculum_ontology_crosswalk'.")
+        }
+        if (coc.source_matrix_id !== CURRICULUM_COMPONENT_MATRIX_ID) {
+          governanceStructureOk = false
+          errors.push(
+            `Campo 'source_matrix_id' inesperado em 'curriculum_ontology_crosswalk': '${String(coc.source_matrix_id ?? '')}'.`,
+          )
+        }
+        if (coc.source_matrix_schema !== CURRICULUM_MATRIX_SCHEMA) {
+          governanceStructureOk = false
+          errors.push(
+            `Campo 'source_matrix_schema' inesperado em 'curriculum_ontology_crosswalk': '${String(coc.source_matrix_schema ?? '')}'.`,
+          )
+        }
+        const srcSha = typeof coc.source_matrix_sha256 === 'string' ? coc.source_matrix_sha256.trim() : ''
+        if (!isSha256Hex64(srcSha)) {
+          governanceStructureOk = false
+          errors.push("Digest 'source_matrix_sha256' inválido em 'curriculum_ontology_crosswalk'.")
+        } else if (curriculumComponentSha && srcSha !== curriculumComponentSha) {
+          governanceStructureOk = false
+          errors.push("Digest 'source_matrix_sha256' em 'curriculum_ontology_crosswalk' difere da matriz componente.")
+        }
+        if (!coc.summary || typeof coc.summary !== 'object' || Array.isArray(coc.summary)) {
+          governanceStructureOk = false
+          errors.push("Objeto 'summary' ausente em 'curriculum_ontology_crosswalk'.")
+        }
+        if (!Array.isArray(coc.nodes)) {
+          governanceStructureOk = false
+          errors.push("Lista 'nodes' ausente em 'curriculum_ontology_crosswalk'.")
+        }
+        const cocEntries = coc.entries
+        if (!Array.isArray(cocEntries)) {
+          governanceStructureOk = false
+          errors.push("Lista 'entries' ausente em 'curriculum_ontology_crosswalk'.")
+        }
+        const unlinkedRaw = coc.unlinked_entries
+        if (
+          !unlinkedRaw ||
+          typeof unlinkedRaw !== 'object' ||
+          Array.isArray(unlinkedRaw) ||
+          (unlinkedRaw as Record<string, unknown>).status !== UNIFIED_UNLINKED_STATUS ||
+          !Array.isArray((unlinkedRaw as Record<string, unknown>).entries)
+        ) {
+          governanceStructureOk = false
+          errors.push(
+            `Objeto 'unlinked_entries' inválido em 'curriculum_ontology_crosswalk' (esperado status='${UNIFIED_UNLINKED_STATUS}' e lista 'entries').`,
+          )
+        } else {
+          unlinkedEntriesStatus = UNIFIED_UNLINKED_STATUS
+          if (Array.isArray(cocEntries)) {
+            const byId = new Map<string, Record<string, unknown>>()
+            for (const entryItem of cocEntries) {
+              if (entryItem && typeof entryItem === 'object' && !Array.isArray(entryItem)) {
+                const rec = entryItem as Record<string, unknown>
+                if (typeof rec.entry === 'string' && rec.entry) byId.set(rec.entry, rec)
+              }
+            }
+            for (const uid of (unlinkedRaw as Record<string, unknown>).entries as unknown[]) {
+              const rec = byId.get(String(uid))
+              if (!rec) {
+                governanceStructureOk = false
+                errors.push(`Entrada sem vínculo '${String(uid)}' ausente em 'curriculum_ontology_crosswalk.entries'.`)
+              } else if (
+                rec.link_status !== UNIFIED_UNLINKED_STATUS ||
+                rec.ontology_link_status !== UNIFIED_UNLINKED_STATUS ||
+                rec.ontology_node_ids !== UNIFIED_UNLINKED_STATUS
+              ) {
+                governanceStructureOk = false
+                errors.push(
+                  `Entrada sem vínculo '${String(uid)}' deve permanecer marcada como '${UNIFIED_UNLINKED_STATUS}' sem inferência.`,
+                )
+              }
+            }
+          }
+        }
       }
     }
     const curriculumCountsRaw = summaryObj.curriculum_matrix_counts
     const curriculumCounts =
-      isUnifiedMatrixV2 && curriculumCountsRaw && typeof curriculumCountsRaw === 'object' && !Array.isArray(curriculumCountsRaw)
+      (isUnifiedMatrixV2 || isUnifiedMatrixV3) &&
+      curriculumCountsRaw &&
+      typeof curriculumCountsRaw === 'object' &&
+      !Array.isArray(curriculumCountsRaw)
         ? Object.fromEntries(
             Object.entries(curriculumCountsRaw as Record<string, unknown>).filter(
+              (pair): pair is [string, number] => typeof pair[1] === 'number',
+            ),
+          )
+        : undefined
+    const crosswalkCountsRaw = summaryObj.curriculum_ontology_crosswalk_counts
+    const crosswalkCounts =
+      isUnifiedMatrixV3 &&
+      crosswalkCountsRaw &&
+      typeof crosswalkCountsRaw === 'object' &&
+      !Array.isArray(crosswalkCountsRaw)
+        ? Object.fromEntries(
+            Object.entries(crosswalkCountsRaw as Record<string, unknown>).filter(
               (pair): pair is [string, number] => typeof pair[1] === 'number',
             ),
           )
@@ -7115,6 +7232,8 @@ export async function verifyCatalogAuditOffline(
       matrices: matricesOut,
       summary_schema: detectedSchema,
       ...(curriculumCounts ? { curriculum_matrix_counts: curriculumCounts } : {}),
+      ...(crosswalkCounts ? { curriculum_ontology_crosswalk_counts: crosswalkCounts } : {}),
+      ...(unlinkedEntriesStatus ? { unlinked_entries_status: unlinkedEntriesStatus } : {}),
       ontology_nodes_in_crosswalk:
         typeof summaryObj.ontology_nodes_in_crosswalk === 'number' ? summaryObj.ontology_nodes_in_crosswalk : 0,
       nodes_with_protocol_and_skae:
