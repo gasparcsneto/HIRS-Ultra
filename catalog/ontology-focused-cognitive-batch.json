@@ -59,7 +59,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -71,7 +71,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -83,7 +83,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -95,7 +95,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -242,7 +242,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -256,7 +256,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -270,7 +270,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -284,7 +284,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

@@ -502,7 +502,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Guardar as condições declaradas, a ação ou reação descrita e a informação ausente; não preencher lacunas."
     },
@@ -1209,7 +1209,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

@@ -1427,7 +1427,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1439,7 +1439,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1451,7 +1451,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1463,7 +1463,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1475,7 +1475,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1487,7 +1487,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1499,7 +1499,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1511,7 +1511,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1523,7 +1523,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1535,7 +1535,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1547,7 +1547,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1559,7 +1559,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -1571,7 +1571,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4027,7 +4027,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4041,7 +4041,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4055,7 +4055,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4069,7 +4069,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4083,7 +4083,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4097,7 +4097,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4111,7 +4111,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4125,7 +4125,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4139,7 +4139,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4153,7 +4153,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4167,7 +4167,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4181,7 +4181,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4195,7 +4195,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4209,7 +4209,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4223,7 +4223,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4237,7 +4237,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4251,7 +4251,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -4265,7 +4265,7 @@
       },
       "predicate": "sobrepoe",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -5008,12 +5008,6 @@
       "id": "rothbart-atq-temperamento",
       "citation": "Evans e Rothbart. Developing a model for adult temperament (2007), DOI 10.1016/j.jrp.2006.11.002. Hierarquia descrita no diretório oficial do ATQ.",
       "locator": "https://research.bowdoin.edu/rothbart-temperament-questionnaires/instrument-descriptions/the-adult-temperament-questionnaire/",
-      "accessed_on": "2026-12-06"
-    },
-    {
-      "id": "nimh-rdoc-matriz-definicoes",
-      "citation": "NIMH. Definitions of the RDoC Domains and Constructs, matriz pública consultada em 6 de dezembro de 2026.",
-      "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
       "accessed_on": "2026-12-06"
     },
     {

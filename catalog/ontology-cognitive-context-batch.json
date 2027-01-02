@@ -57,12 +57,6 @@
       "accessed_on": "2026-12-05"
     },
     {
-      "id": "hexaco-official-facets",
-      "citation": "Lee e Ashton, HEXACO-PI-R Scale Descriptions",
-      "locator": "https://hexaco.org/scaledescriptions",
-      "accessed_on": "2026-12-05"
-    },
-    {
       "id": "via-classificacao-2004",
       "citation": "Peterson e Seligman (2004), Character Strengths and Virtues; classificação VIA",
       "locator": "https://www.viacharacter.org/character-strengths",
@@ -936,7 +930,7 @@
       "definition": "Disposição a expressar-se de modo genuíno, com menor recurso a manipulação em benefício próprio.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -948,7 +942,7 @@
       "definition": "Tendência a evitar exploração e práticas desonestas para obter benefício.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -960,7 +954,7 @@
       "definition": "Propensão a recear perigos físicos ou situações percebidas como arriscadas.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -972,7 +966,7 @@
       "definition": "Preferência pela companhia de outras pessoas e por atividades de interação.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -984,7 +978,7 @@
       "definition": "Disposição a ceder e negociar quando surgem desacordos.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -996,7 +990,7 @@
       "definition": "Tendência a deliberar sobre alternativas antes de agir.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -1008,7 +1002,7 @@
       "definition": "Preferência por inovação, experimentação e soluções originais.",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2350,7 +2344,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2364,7 +2358,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2378,7 +2372,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2392,7 +2386,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2406,7 +2400,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2420,7 +2414,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2434,7 +2428,7 @@
       },
       "predicate": "parte_de",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2448,7 +2442,7 @@
       },
       "predicate": "relacionado",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {

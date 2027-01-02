@@ -193,7 +193,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Expor conjuntos simultâneos de figuras próprias, com tempo suficiente e igual por condição, posições balanceadas e resposta de presença por elemento. Guardar quantos foram expostos e consultados em cada tamanho. Caso autoral neutro, com regras e exposições efetivamente comparáveis e sem pedir ordem serial, cálculos ou substituição de regra. Logo após retirar cada conjunto, com a mesma janela e antes de qualquer feedback. A pontuação de ordem serial e o julgamento de recombinação de pares têm demandas diferentes. Acerto, substituição, omissão e unidade não apresentada devem ficar separados. A ficha propõe uma observação descritiva em contexto delimitado. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -471,7 +471,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

@@ -113,3 +113,145 @@ class ScientificReferencesAuditTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IntentionalSharedLocatorsAndMergeTest(unittest.TestCase):
+    """Lote Accelerated 29: decisão do proprietário de 2027-01-02 sobre os 6 localizadores compartilhados."""
+
+    REMOVED = ("hexaco-official-facets", "nimh-rdoc-matriz-definicoes")
+    SURVIVORS = {
+        "hexaco-descricoes": {
+            "citation": "Lee e Ashton. Descrições das escalas HEXACO-PI-R.",
+            "locator": "https://hexaco.org/scaledescriptions",
+            "accessed_on": "2026-12-05",
+        },
+        "nimh-rdoc-definitions": {
+            "citation": "National Institute of Mental Health. Definitions of the RDoC Domains and Constructs. "
+            "Rótulos traduzidos e definições de curadoria do HIRS.",
+            "locator": "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/definitions-of-the-rdoc-domains-and-constructs",
+            "accessed_on": "2026-12-05",
+        },
+    }
+    INTENTIONAL = {
+        "doi:10.3389/fpsyg.2017.00422": ["panadero-revisao-srl-2017-pintrich", "panadero-revisao-srl-2017-zimmerman"],
+        "https://selfdeterminationtheory.org/questionnaires": [
+            "sdt-acta-descricao-institucional", "sdt-diretorio-aspiracoes-e-condutas-treinador"],
+        "https://www.nimh.nih.gov/research/research-funded-by-nimh/rdoc/constructs/auditory-perception": [
+            "nimh-rdoc-auditory-perception-behavior-2026", "nimh-rdoc-auditory-perception-paradigms-2026"],
+        "https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf": [
+            "oms-cif-checklist-2003", "oms-cif-lista-2-1a"],
+    }
+
+    def test_owner_decision_registry_records_four_intentional_pairs(self):
+        registry = json.loads((ROOT / "catalog" / "intentional-shared-locators.json").read_text(encoding="utf-8"))
+        self.assertEqual(registry["schema"], mod.INTENTIONAL_SHARED_LOCATORS_SCHEMA)
+        self.assertEqual(registry["decision_note"], "decisão do proprietário")
+        self.assertEqual(registry["decided_on"], "2027-01-02")
+        recorded = {e["normalized_locator"]: sorted(e["source_ids"]) for e in registry["entries"]}
+        self.assertEqual(recorded, self.INTENTIONAL)
+        self.assertTrue(all(e["reason"] == "seções distintas do mesmo documento" for e in registry["entries"]))
+
+    def test_real_catalog_has_zero_unreviewed_and_four_intentional_shared_locators(self):
+        report = mod.audit_scientific_references(ROOT / "catalog")
+        s = report["summary"]
+        self.assertEqual(s["shared_normalized_locators_count"], 4)
+        self.assertEqual(s["intentional_shared_normalized_locators_count"], 4)
+        self.assertEqual(s["unreviewed_shared_normalized_locators_count"], 0)
+        audit = report["ontology_sources_audit"]
+        self.assertEqual(audit["unreviewed_shared_normalized_locators"], [])
+        observed = {i["normalized_locator"]: i["source_ids"] for i in audit["intentional_shared_normalized_locators"]}
+        self.assertEqual(observed, self.INTENTIONAL)
+        self.assertTrue(all(i["review_status"] == mod.REVIEW_STATUS_INTENTIONAL
+                            for i in audit["intentional_shared_normalized_locators"]))
+        self.assertEqual(audit["intentional_shared_locators_registry"]["unmatched_entries"], [])
+        self.assertEqual(report["schema"], "hirs-ultra.analysis.scientific-reference-audit/v1")
+        self.assertEqual(report["version"], "1.1.0")
+        self.assertTrue(verifier.verify_catalog_audit(report)["catalog_audit_valid"])
+
+    def _synthetic_catalog(self, tmp, extra_sources=(), registry=None):
+        cat = Path(tmp)
+        (cat / "sources").mkdir()
+        (cat / "sources" / "a.json").write_text("[]", encoding="utf-8")
+        sources = [
+            {"id": "sint-a", "citation": "Fonte sintética A.", "locator": "https://example.org/doc", "accessed_on": "2026-12-30"},
+            {"id": "sint-b", "citation": "Fonte sintética B.", "locator": "https://example.org/doc#parte-2", "accessed_on": "2026-12-30"},
+        ] + list(extra_sources)
+        (cat / "ontology.json").write_text(json.dumps({
+            "sources": sources,
+            "nodes": [{"id": "n1", "version": 1, "source_ids": [s["id"] for s in sources]}],
+            "relations": [],
+        }), encoding="utf-8")
+        (cat / "registry.json").write_text(json.dumps({"instruments": []}), encoding="utf-8")
+        (cat / "reading.json").write_text("[]", encoding="utf-8")
+        (cat / "sire.json").write_text(json.dumps({"dossiers": []}), encoding="utf-8")
+        if registry is not None:
+            (cat / mod.INTENTIONAL_SHARED_LOCATORS_FILE).write_text(
+                registry if isinstance(registry, str) else json.dumps(registry), encoding="utf-8")
+        return cat
+
+    @staticmethod
+    def _registry(source_ids):
+        return {
+            "schema": mod.INTENTIONAL_SHARED_LOCATORS_SCHEMA,
+            "version": "1.0.0",
+            "decision_note": "decisão do proprietário",
+            "decided_on": "2027-01-02",
+            "entries": [{"normalized_locator": "https://example.org/doc",
+                          "source_ids": source_ids,
+                          "reason": "seções distintas do mesmo documento"}],
+        }
+
+    def test_recorded_pair_is_intentional_but_new_sharer_or_missing_registry_is_unreviewed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = mod.audit_scientific_references(self._synthetic_catalog(tmp, registry=self._registry(["sint-a", "sint-b"])))
+            s = report["summary"]
+            self.assertEqual((s["shared_normalized_locators_count"], s["intentional_shared_normalized_locators_count"],
+                              s["unreviewed_shared_normalized_locators_count"]), (1, 1, 0))
+            self.assertTrue(s["structural_integrity_valid"], report["structural_errors"])
+        with tempfile.TemporaryDirectory() as tmp:
+            extra = [{"id": "sint-c", "citation": "Fonte sintética C.", "locator": "https://example.org/doc",
+                      "accessed_on": "2026-12-30"}]
+            report = mod.audit_scientific_references(
+                self._synthetic_catalog(tmp, extra_sources=extra, registry=self._registry(["sint-a", "sint-b"])))
+            s = report["summary"]
+            self.assertEqual((s["shared_normalized_locators_count"], s["intentional_shared_normalized_locators_count"],
+                              s["unreviewed_shared_normalized_locators_count"]), (1, 0, 1))
+            unreviewed = report["ontology_sources_audit"]["unreviewed_shared_normalized_locators"]
+            self.assertEqual(unreviewed[0]["source_ids"], ["sint-a", "sint-b", "sint-c"])
+            self.assertEqual(unreviewed[0]["review_status"], mod.REVIEW_STATUS_UNREVIEWED)
+            self.assertEqual(report["ontology_sources_audit"]["intentional_shared_locators_registry"]["unmatched_entries"],
+                             ["https://example.org/doc"])
+        with tempfile.TemporaryDirectory() as tmp:
+            report = mod.audit_scientific_references(self._synthetic_catalog(tmp))
+            s = report["summary"]
+            self.assertEqual((s["shared_normalized_locators_count"], s["intentional_shared_normalized_locators_count"],
+                              s["unreviewed_shared_normalized_locators_count"]), (1, 0, 1))
+            self.assertFalse(report["ontology_sources_audit"]["intentional_shared_locators_registry"]["present"])
+
+    def test_invalid_registry_is_reported_as_structural_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = mod.audit_scientific_references(self._synthetic_catalog(tmp, registry="{inválido"))
+            self.assertFalse(report["summary"]["structural_integrity_valid"])
+            self.assertEqual(report["summary"]["unreviewed_shared_normalized_locators_count"], 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = self._registry(["sint-a", "sint-b"])
+            bad["schema"] = "outro/v9"
+            report = mod.audit_scientific_references(self._synthetic_catalog(tmp, registry=bad))
+            self.assertFalse(report["summary"]["structural_integrity_valid"])
+
+    def test_merged_source_ids_are_removed_and_survivors_keep_their_citation(self):
+        ontology = json.loads((ROOT / "catalog" / "ontology.json").read_text(encoding="utf-8"))
+        by_id = {s["id"]: s for s in ontology["sources"]}
+        for removed in self.REMOVED:
+            self.assertNotIn(removed, by_id)
+        for sid, expected in self.SURVIVORS.items():
+            self.assertEqual({k: by_id[sid][k] for k in expected}, expected)
+        for path in sorted((ROOT / "catalog").rglob("*")):
+            if path.is_file() and path.suffix in {".json", ".tsv"}:
+                text = path.read_text(encoding="utf-8")
+                for removed in self.REMOVED:
+                    self.assertNotIn(removed, text, f"{path.relative_to(ROOT)} ainda cita {removed}")
+        referenced = {sid for rec in ontology["nodes"] + ontology["relations"] for sid in rec.get("source_ids", [])}
+        self.assertTrue(set(self.SURVIVORS) <= referenced)
+        self.assertTrue(all(len(rec.get("source_ids", [])) == len(set(rec.get("source_ids", [])))
+                            for rec in ontology["nodes"] + ontology["relations"]))

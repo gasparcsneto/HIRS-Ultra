@@ -245,7 +245,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Em tarefa autoral e com automação informada no consentimento, registrar ação, regra do evento, escolha e omissão. Separar autoria no cenário de percepção geral de agência."
     },
@@ -657,7 +657,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

@@ -1366,7 +1366,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "via-classificacao-2004",
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -2266,7 +2266,7 @@
       "predicate": "sobrepoe",
       "source_ids": [
         "nimh-rdoc-matriz-2026",
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

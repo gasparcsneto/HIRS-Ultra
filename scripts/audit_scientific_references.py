@@ -29,7 +29,7 @@ from typing import Any
 from urllib.parse import unquote, urlparse
 
 SCHEMA = "hirs-ultra.analysis.scientific-reference-audit/v1"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ABSTENTION_STATEMENT = (
     "Auditoria estritamente descritiva de formato, deduplicação lexical/normalizada e "
     "integridade referencial sobre metadados de referências científicas catalogadas. "
@@ -46,6 +46,12 @@ DOI_PATTERN = re.compile(r"^10\.\d{4,9}/\S+$")
 DOI_URL_RE = re.compile(r'https?://(?:dx\.)?doi\.org/(10\.\d{4,9}/[^\s"\'<>]+)', re.IGNORECASE)
 URL_RE = re.compile(r'https?://[^\s"\'<>]+', re.IGNORECASE)
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+# Lista versionada de compartilhamentos intencionais decididos pelo proprietário (Lote Accelerated 29).
+INTENTIONAL_SHARED_LOCATORS_FILE = "intentional-shared-locators.json"
+INTENTIONAL_SHARED_LOCATORS_SCHEMA = "hirs-ultra.catalog.intentional-shared-locators/v1"
+REVIEW_STATUS_INTENTIONAL = "compartilhamento intencional registrado"
+REVIEW_STATUS_UNREVIEWED = "não revisado"
 
 
 def _canonical_json_bytes(value: Any) -> bytes:
@@ -283,6 +289,96 @@ def audit_scientific_references(
         key=lambda item: (-item["count"], item["normalized_locator"]),
     )
 
+    # 2b. Compartilhamentos intencionais registrados (decisão humana versionada).
+    # Um localizador compartilhado só é "intencional registrado" quando existe entrada na lista
+    # com o mesmo localizador normalizado e exatamente o mesmo conjunto de IDs. Qualquer ID novo
+    # que passe a compartilhar o localizador volta a aparecer como "não revisado".
+    intentional_path = catalog_dir / INTENTIONAL_SHARED_LOCATORS_FILE
+    intentional_entries: dict[str, dict[str, Any]] = {}
+    intentional_decision: dict[str, Any] = {
+        "file": INTENTIONAL_SHARED_LOCATORS_FILE,
+        "present": intentional_path.is_file(),
+        "schema": None,
+        "decision_note": None,
+        "decided_on": None,
+    }
+    if intentional_path.is_file():
+        try:
+            intentional_raw = _load_json(intentional_path)
+        except (ValueError, OSError):
+            intentional_raw = None
+            structural_errors.append(f"{INTENTIONAL_SHARED_LOCATORS_FILE}: JSON inválido.")
+        if intentional_raw is not None:
+            if not isinstance(intentional_raw, dict):
+                structural_errors.append(f"{INTENTIONAL_SHARED_LOCATORS_FILE}: esperado objeto JSON.")
+            else:
+                intentional_decision["schema"] = intentional_raw.get("schema")
+                intentional_decision["decision_note"] = intentional_raw.get("decision_note")
+                intentional_decision["decided_on"] = intentional_raw.get("decided_on")
+                if intentional_raw.get("schema") != INTENTIONAL_SHARED_LOCATORS_SCHEMA:
+                    structural_errors.append(
+                        f"{INTENTIONAL_SHARED_LOCATORS_FILE}: esquema inesperado "
+                        f"(esperado '{INTENTIONAL_SHARED_LOCATORS_SCHEMA}')."
+                    )
+                if not _is_valid_iso_date(intentional_raw.get("decided_on")):
+                    structural_errors.append(
+                        f"{INTENTIONAL_SHARED_LOCATORS_FILE}: decided_on inválido (esperado YYYY-MM-DD)."
+                    )
+                entries = intentional_raw.get("entries")
+                if not isinstance(entries, list):
+                    structural_errors.append(f"{INTENTIONAL_SHARED_LOCATORS_FILE}: entries deve ser lista.")
+                else:
+                    for eidx, entry in enumerate(entries):
+                        if not isinstance(entry, dict):
+                            structural_errors.append(
+                                f"{INTENTIONAL_SHARED_LOCATORS_FILE} entries[{eidx}]: entrada não é objeto JSON."
+                            )
+                            continue
+                        norm = str(entry.get("normalized_locator", "")).strip()
+                        sids = entry.get("source_ids")
+                        reason = str(entry.get("reason", "")).strip()
+                        if not norm or not isinstance(sids, list) or len(sids) < 2 or not all(
+                            isinstance(s, str) and s.strip() for s in sids
+                        ) or not reason:
+                            structural_errors.append(
+                                f"{INTENTIONAL_SHARED_LOCATORS_FILE} entries[{eidx}]: exige normalized_locator, "
+                                "ao menos dois source_ids e reason."
+                            )
+                            continue
+                        if norm in intentional_entries:
+                            structural_errors.append(
+                                f"{INTENTIONAL_SHARED_LOCATORS_FILE} entries[{eidx}]: localizador repetido '{norm}'."
+                            )
+                            continue
+                        intentional_entries[norm] = {
+                            "source_ids": sorted({s.strip() for s in sids}),
+                            "reason": reason,
+                        }
+
+    intentional_shared: list[dict[str, Any]] = []
+    unreviewed_shared: list[dict[str, Any]] = []
+    matched_intentional: set[str] = set()
+    for item in shared_normalized_locators:
+        recorded = intentional_entries.get(item["normalized_locator"])
+        if recorded is not None and recorded["source_ids"] == item["source_ids"]:
+            matched_intentional.add(item["normalized_locator"])
+            intentional_shared.append(
+                {
+                    **item,
+                    "review_status": REVIEW_STATUS_INTENTIONAL,
+                    "reason": recorded["reason"],
+                    "decision_note": intentional_decision["decision_note"],
+                    "decided_on": intentional_decision["decided_on"],
+                }
+            )
+        else:
+            unreviewed_shared.append({**item, "review_status": REVIEW_STATUS_UNREVIEWED})
+    unmatched_intentional = sorted(set(intentional_entries) - matched_intentional)
+    shared_with_status = sorted(
+        intentional_shared + unreviewed_shared,
+        key=lambda item: (-item["count"], item["normalized_locator"]),
+    )
+
     # 3. catalog/registry.json (sources and brazilian_validation.evidence)
     registry = _load_json(registry_path) if registry_path.is_file() else {"instruments": []}
     reg_instruments = registry.get("instruments", []) or []
@@ -384,6 +480,8 @@ def audit_scientific_references(
             "conflicting_source_ids_across_files_count": len(conflicting_source_ids_across_files),
             "cross_catalog_metadata_conflicts_count": len(cross_catalog_metadata_conflicts),
             "shared_normalized_locators_count": len(shared_normalized_locators),
+            "intentional_shared_normalized_locators_count": len(intentional_shared),
+            "unreviewed_shared_normalized_locators_count": len(unreviewed_shared),
             "unlinked_catalog_source_ids_count": len(unlinked_catalog_source_ids),
             "ontology_only_source_ids_count": len(ontology_only_source_ids),
             "registry_instruments_audited": len(reg_instruments),
@@ -408,7 +506,16 @@ def audit_scientific_references(
             "unused_source_ids_count": len(unused_ontology_source_ids),
             "unused_source_ids_sample": unused_ontology_source_ids[:25],
             "shared_normalized_locators_count": len(shared_normalized_locators),
-            "shared_normalized_locators_sample": shared_normalized_locators[:25],
+            "shared_normalized_locators_sample": shared_with_status[:25],
+            "intentional_shared_normalized_locators_count": len(intentional_shared),
+            "intentional_shared_normalized_locators": intentional_shared,
+            "unreviewed_shared_normalized_locators_count": len(unreviewed_shared),
+            "unreviewed_shared_normalized_locators": unreviewed_shared,
+            "intentional_shared_locators_registry": {
+                **intentional_decision,
+                "entries_count": len(intentional_entries),
+                "unmatched_entries": unmatched_intentional,
+            },
         },
         "cross_catalog_alignment": {
             "unlinked_catalog_source_ids_count": len(unlinked_catalog_source_ids),
@@ -440,9 +547,10 @@ def render_html_report(report: dict[str, Any]) -> str:
     shared_rows = "".join(
         f"<tr><td><code>{esc(item['normalized_locator'])}</code></td>"
         f"<td>{item['count']}</td>"
-        f"<td>{', '.join('<code>' + esc(sid) + '</code>' for sid in item['source_ids'])}</td></tr>"
+        f"<td>{', '.join('<code>' + esc(sid) + '</code>' for sid in item['source_ids'])}</td>"
+        f"<td>{esc(item['review_status'])}</td></tr>"
         for item in report["ontology_sources_audit"]["shared_normalized_locators_sample"]
-    ) or "<tr><td colspan='3'>Nenhum localizador normalizado compartilhado por múltiplos IDs.</td></tr>"
+    ) or "<tr><td colspan='4'>Nenhum localizador normalizado compartilhado por múltiplos IDs.</td></tr>"
     err_items = (
         "".join(f"<li>{esc(e)}</li>" for e in report["structural_errors"])
         or "<li>Nenhum erro estrutural detectado.</li>"
@@ -484,12 +592,14 @@ def render_html_report(report: dict[str, Any]) -> str:
     <tr><td>Leituras em <code>catalog/reading.json</code></td><td>{s['reading_entries_audited']}</td></tr>
     <tr><td>Dossiês SIRE / referências / fontes de campo</td><td>{s['sire_dossiers_audited']} / {s['sire_references_audited']} / {s['sire_field_sources_audited']}</td></tr>
     <tr><td>Localizadores normalizados compartilhados (observação descritiva)</td><td>{s['shared_normalized_locators_count']}</td></tr>
+    <tr><td>Compartilhamentos intencionais registrados</td><td>{s['intentional_shared_normalized_locators_count']}</td></tr>
+    <tr><td>Compartilhamentos não revisados</td><td>{s['unreviewed_shared_normalized_locators_count']}</td></tr>
     <tr><td>Conflitos de metadados entre catálogos</td><td>{s['cross_catalog_metadata_conflicts_count']}</td></tr>
   </tbody>
 </table>
 <h2>Amostra de localizadores normalizados compartilhados (revisão humana)</h2>
 <table>
-  <thead><tr><th>Localizador normalizado</th><th>Qtd. IDs</th><th>IDs de fonte</th></tr></thead>
+  <thead><tr><th>Localizador normalizado</th><th>Qtd. IDs</th><th>IDs de fonte</th><th>Situação da revisão</th></tr></thead>
   <tbody>{shared_rows}</tbody>
 </table>
 <h2>Erros estruturais</h2>
@@ -527,6 +637,8 @@ def main(argv: list[str] | None = None) -> int:
             f"válida={s['structural_integrity_valid']} | erros={s['structural_errors_count']} | "
             f"fontes_ontologia={s['ontology_unique_source_ids']} | "
             f"localizadores_compartilhados={s['shared_normalized_locators_count']} | "
+            f"intencionais_registrados={s['intentional_shared_normalized_locators_count']} | "
+            f"nao_revisados={s['unreviewed_shared_normalized_locators_count']} | "
             f"sha256={report['audit_sha256']}"
         )
     return 0 if report["summary"]["structural_integrity_valid"] else 1

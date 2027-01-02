@@ -37,7 +37,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Cotejar sequência autoral na qual uma resposta antes ligada a retorno continua após a personagem declarar que o retorno perdeu valor; manter pista e oportunidade comparáveis e registrar o histórico explicitado. Duas cenas ficcionais pareadas, sem alterar retornos de participantes, provocar privação ou gerar consequência real. Duas ocasiões fictícias antes/depois de mudança de valor declarada. A persistência descrita não fundamenta diagnóstico ou atribuição de hábito individual. Repetir com retorno igualmente valorizado, ausência de oportunidade ou simples repetição treinada não informa persistência frente à mudança de valor. Não alterar retornos de pessoas, inferir hábito individual ou induzir privação. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -50,7 +50,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ],
       "operationalization": "Em vinheta textual neutra, identificar menção explícita de personagem de que uma parte do corpo observada é sua, separando reconhecimento de pertencimento e controle de movimento. Vinheta textual fictícia, sem imagens corporais, instruções de estimulação, medições ou contexto de saúde. Durante a cena ficcional única, sem estimulação visual/corporal nem contexto de saúde. Esta ficha trata uma declaração da personagem, sem inferir alteração clínica. Dizer quem moveu uma peça, controle da ação e mera correspondência visual não estabelecem propriedade relatada. Excluir sem contraste explícito; nenhuma medida clínica. Registrar ausência, indeterminação, omissão ou recusa separadamente. Campos da mesma ocasião podem compartilhar origem."
     },
@@ -251,7 +251,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {
@@ -265,7 +265,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "nimh-rdoc-matriz-definicoes"
+        "nimh-rdoc-definitions"
       ]
     },
     {

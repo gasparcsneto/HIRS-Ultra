@@ -11,7 +11,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Num cenário fictício de esperar confirmação de uma tarefa neutra, descrever a preocupação atribuída e o que a personagem relata depois de receber uma atualização."
     },
@@ -24,7 +24,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Propor um arranjo com fichas fictícias e, ao receber uma restrição escrita de espaço, descrever o que mudou e por que foi escolhido."
     },
@@ -37,7 +37,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em uma ficha fictícia de materiais com duas informações omitidas, formular voluntariamente uma pergunta e indicar onde procuraria a resposta."
     },
@@ -50,7 +50,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em um relato fictício de uma rota que apresenta um aviso de piso escorregadio, distinguir a condição de risco indicada, a eventual reação nomeada e a ação descrita."
     },
@@ -63,7 +63,7 @@
       "language": "pt-BR",
       "status": "candidato",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ],
       "operationalization": "Em exemplo ficcional de preparação e encerramento de uma atividade leve, registrar o que a personagem descreve sobre a disposição e qual atividade ocorria em cada momento."
     },
@@ -301,7 +301,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -315,7 +315,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -329,7 +329,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -343,7 +343,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
@@ -357,7 +357,7 @@
       },
       "predicate": "operacionaliza",
       "source_ids": [
-        "hexaco-official-facets"
+        "hexaco-descricoes"
       ]
     },
     {
