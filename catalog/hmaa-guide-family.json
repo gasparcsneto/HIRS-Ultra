@@ -8837,7 +8837,7 @@
       },
       "characteristic": {
         "id": "nih-tbm-destreza",
-        "version": 1
+        "version": 2
       },
       "source": "nih-toolbox-motor-development-2013",
       "instruction": "Pense em uma atividade cotidiana já realizada com um objeto comum. Descreva os ajustes de apoio ou posição que puder recordar. Evite refazer a ação para esta atividade.",
@@ -8876,7 +8876,7 @@
       },
       "characteristic": {
         "id": "nih-tbm-locomocao",
-        "version": 1
+        "version": 2
       },
       "source": "nih-toolbox-motor-development-2013",
       "instruction": "Escolha um trajeto cotidiano já concluído. Use categorias gerais de terreno e deslocamento, sem endereço, coordenadas ou registros de terceiros.",
@@ -8915,7 +8915,7 @@
       },
       "characteristic": {
         "id": "nih-tbm-resistencia",
-        "version": 1
+        "version": 2
       },
       "source": "nih-toolbox-motor-development-2013",
       "instruction": "Selecione uma atividade rotineira já concluída. Descreva sua duração, pausas e motivo declarado de término. Não estenda uma atividade para preencher o registro.",
@@ -9422,7 +9422,7 @@
       },
       "characteristic": {
         "id": "nih-tbm-forca",
-        "version": 1
+        "version": 2
       },
       "source": "nih-toolbox-motor-development-2013",
       "instruction": "Descreva uma atividade cotidiana que já realizou com carga habitual. Registre apenas a categoria da carga, o apoio e a condição da ocasião. Não refaça a ação para medir desempenho.",
@@ -9461,7 +9461,7 @@
       },
       "characteristic": {
         "id": "nih-tbm-equilibrio",
-        "version": 1
+        "version": 2
       },
       "source": "nih-toolbox-motor-development-2013",
       "instruction": "Pense em uma atividade cotidiana segura já realizada. Descreva apoios usados, postura e superfície, sem repetir a ação ou provocar instabilidade.",
@@ -12352,7 +12352,7 @@
       },
       "characteristic": {
         "id": "mpq-bf-sp",
-        "version": 1
+        "version": 2
       },
       "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Descrever quem coordenou um acordo simples». Posso omitir, pausar ou excluir.",
       "prompts": [
@@ -12391,7 +12391,7 @@
       },
       "characteristic": {
         "id": "mpq-bf-con",
-        "version": 1
+        "version": 2
       },
       "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Comparar lista e ordem seguida». Posso omitir, pausar ou excluir.",
       "prompts": [
@@ -12430,7 +12430,7 @@
       },
       "characteristic": {
         "id": "mpq-bf-abs",
-        "version": 1
+        "version": 2
       },
       "consent": "Autorizo o registro cifrado das minhas respostas voluntárias a «Descrever um momento de envolvimento em uma atividade». Posso omitir, pausar ou excluir.",
       "prompts": [
