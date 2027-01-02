@@ -1927,7 +1927,7 @@ class OntologyExpansionTest(unittest.TestCase):
             self.assertEqual(set(new_links[target]), {indicator})
             source = {"hexaco-modestia": "hexaco-descricoes",
                       "schwartz21-imagem": "schwartz-refinado-2012",
-                      "schwartz21-realizacao": "schwartz-refinado-2012"}.get(target, "hexaco-official-facets")
+                      "schwartz21-realizacao": "schwartz-refinado-2012"}.get(target, "hexaco-descricoes")
             self.assertEqual(edge["source_ids"], [source])
             guide = guides["indicators"][indicator]
             self.assertTrue(all(guide[key].strip() for key in ("method", "context", "window", "limitation")))
@@ -2017,7 +2017,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(cognitive_social_base, cognitive_social), cognitive_social_release)
         verify_pair(cognitive_social_base, cognitive_social_release)
         chc = "mcgrew-chc-codebook-2014"
-        rdoc = "nimh-rdoc-matriz-definicoes"
+        rdoc = "nimh-rdoc-definitions"
         cognitive_social_targets = {
             "hirs59-fonte-pratica-para-localizar-informacao": ("chc21-gc-k0", "macro-24", chc),
             "hirs59-nomes-de-objetos-e-tempo-observado": ("chc21-glr-recuperar-na", "macro-17", chc),
@@ -2207,7 +2207,7 @@ class OntologyExpansionTest(unittest.TestCase):
         self.assertEqual(review.expand_batch(base, batch), release)
         self.assertEqual(batch["sources"], [])
         targets = {
-            "hirs63-companhia-escolhida-com-tarefa-equivalente": ("hexaco-faceta-sociabilidade", "hexaco-official-facets", "macro-01"),
+            "hirs63-companhia-escolhida-com-tarefa-equivalente": ("hexaco-faceta-sociabilidade", "hexaco-descricoes", "macro-01"),
             "hirs63-segmento-inicial-de-fala-discriminado": ("chc21-ga-pc", "mcgrew-chc-codebook-2014", "macro-16"),
             "hirs63-gesto-nao-facial-emitido-para-mensagem-neutra": ("rdoc-producao-sinais-nao-faciais", "nimh-rdoc-definitions", "macro-25"),
             "hirs63-anseio-pelo-passado-evocado-na-apreciacao": ("estetica-schindler-nostalgia", "schindler-emocoes-esteticas-2017", "macro-35"),
@@ -2838,7 +2838,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-aesthetic-cognitive-observables-batch.json",
             "hio-observaveis-de-apreciacao-e-cognicao.tsv", 20,
             {"macro-17", "macro-24", "macro-27", "macro-35", "macro-38", "macro-47", "macro-49"},
-            {"mcgrew-chc-codebook-2014", "nimh-rdoc-matriz-definicoes", "oms-cif-lista-2-1a",
+            {"mcgrew-chc-codebook-2014", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
              "pekrun-controle-valor-2024", "promis-adult-core-domains", "schindler-emocoes-esteticas-2017"},
         )
 
@@ -2847,7 +2847,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-interest-function-context-observables-batch.json",
             "hio-observaveis-de-interesse-funcao-e-contexto.tsv", 17,
             {"macro-01", "macro-07", "macro-14", "macro-28", "macro-31", "macro-49"},
-            {"hexaco-official-facets", "oms-cif-lista-2-1a",
+            {"hexaco-descricoes", "oms-cif-lista-2-1a",
              "promis-adult-core-domains", "renninger-bachrach-hidi-interesse-2019"},
         )
 
@@ -2856,7 +2856,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-social-signal-context-observables-batch.json",
             "hio-observaveis-de-sinal-social-e-contexto.tsv", 16,
             {"macro-01", "macro-06", "macro-25", "macro-26", "macro-31", "macro-42", "macro-45"},
-            {"condon-sapa-spi-preprint-v1", "hexaco-official-facets", "nimh-rdoc-definitions",
+            {"condon-sapa-spi-preprint-v1", "hexaco-descricoes", "nimh-rdoc-definitions",
              "oms-cif-lista-2-1a", "promis-adult-core-domains", "ryff-bem-estar-revisao-2014"},
         )
 
@@ -2865,7 +2865,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-reference-learning-observables-batch.json",
             "hio-observaveis-de-referencia-e-aprendizagem.tsv", 10,
             {"macro-01", "macro-06", "macro-10", "macro-14", "macro-41", "macro-49"},
-            {"hexaco-descricoes", "hexaco-official-facets", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
+            {"hexaco-descricoes", "nimh-rdoc-definitions", "oms-cif-lista-2-1a",
              "promis-adult-core-domains", "schraw-moshman-teorias-metacognitivas-1995",
              "vignoles-motivos-identidade-2006"},
         )
@@ -2916,7 +2916,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "hio-observaveis-de-autodescricao-acao-e-participacao.tsv", 16,
             {"macro-04", "macro-08", "macro-22", "macro-26", "macro-27", "macro-28", "macro-33", "macro-37",
              "macro-38", "macro-39", "macro-49"},
-            {"mdmq-br-2017", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes", "ocde-pisa-criatividade",
+            {"mdmq-br-2017", "nimh-rdoc-definitions", "ocde-pisa-criatividade",
              "oms-cif-lista-2-1a", "pekrun-controle-valor-2024", "via-classificacao-2004", "zaki-williams-regulacao-interpessoal-2013"},
         )
 
@@ -3211,7 +3211,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-support-and-reward-conditions-batch.json",
             "hio-condicoes-de-apoio-e-recompensa.tsv", 18,
             {"macro-02", "macro-03", "macro-06", "macro-16", "macro-28", "macro-46"},
-            {"carver-white-1994", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes",
+            {"carver-white-1994", "nimh-rdoc-definitions",
              "oms-cif-lista-2-1a", "oms-cif-capitulo-d8", "oms-cif-checklist-2003"},
         )
 
@@ -3228,7 +3228,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-actions-by-condition-batch.json",
             "hio-acoes-em-condicoes-distintas.tsv", 16,
             {"macro-04", "macro-08", "macro-09", "macro-24", "macro-26", "macro-27", "macro-35", "macro-37"},
-            {"cogatlas-concepts-2026-12-13", "nimh-rdoc-definitions", "nimh-rdoc-matriz-definicoes",
+            {"cogatlas-concepts-2026-12-13", "nimh-rdoc-definitions",
              "obo-mf-2025-07-08", "obo-mfoem-2025-07-31", "ocde-sses-2023", "via-classificacao-2004"},
         )
 
@@ -3245,7 +3245,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "hio-contextos-e-respostas-candidatas.tsv", 23,
             {"macro-03", "macro-06", "macro-18", "macro-22", "macro-25", "macro-29"},
             {"mcgrew-chc-codebook-2014", "murphy-ackermann-handgraaf-2011-svo", "nimh-rdoc-definitions",
-             "nimh-rdoc-matriz-definicoes", "obo-mf-2025-07-08", "obo-mfoem-2025-07-31",
+             "obo-mf-2025-07-08", "obo-mfoem-2025-07-31",
              "pekrun-controle-valor-2024"},
         )
 
@@ -3327,7 +3327,7 @@ class OntologyExpansionTest(unittest.TestCase):
             "ontology-temperament-motivation-observables-batch.json",
             "hio-observaveis-de-temperamento-e-motivacao.tsv", 22,
             {"macro-01", "macro-02", "macro-06", "macro-12", "macro-22"},
-            {"hexaco-official-facets", "gutierrez-zotes-tci-r-2015", "ryan-deci-2000", "mdmq-br-2017"},
+            {"hexaco-descricoes", "gutierrez-zotes-tci-r-2015", "ryan-deci-2000", "mdmq-br-2017"},
         )
 
     def test_learning_and_participation_observations_keep_time_and_action_distinct(self):
@@ -3375,7 +3375,7 @@ class OntologyExpansionTest(unittest.TestCase):
             {"macro-03", "macro-04", "macro-06", "macro-14", "macro-17", "macro-22", "macro-38"},
             {"baddeley-buffer-2000", "barrett-diferenciacao-emocional-2001", "bjureberg-et-al-ders16-2016",
              "bruine-de-bruin-admc", "frederick-crt-2005", "michie-com-b-2011", "nimh-rdoc-definitions",
-             "nimh-rdoc-matriz-definicoes", "schraw-moshman-teorias-metacognitivas-1995"},
+             "schraw-moshman-teorias-metacognitivas-1995"},
         )
 
     def test_dpe_fields_replay_as_properties_of_the_textual_artifact(self):
