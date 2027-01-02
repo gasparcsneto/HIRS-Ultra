@@ -82,3 +82,37 @@ considerar o uso descritivo privado e a equivalência no navegador.
 | Curador, titular dos direitos e psicólogo habilitado | Usar a ordem de trabalho, a tabela de edições e as minutas deste documento para completar cada dossiê. O proprietário decide se autoriza o contato. | Direitos e edição conferidos, revisão da evidência e da modalidade, enquadramento da finalidade e parecer de elegibilidade por edição. |
 
 [Procedimento administrativo](docs/engenharia-ci.md) · [Checklist físico](docs/alpha-operacao.md) · [Plano de validação](docs/plano-validacao-beta.md)
+
+## Classificação dos impedimentos e fila de decisões humanas
+
+Conforme a [Autorização permanente de desenvolvimento](AGENTS.md#autorização-permanente-de-desenvolvimento), registrada em 2 de janeiro de 2027:
+
+Classifique os impedimentos em:
+
+* Bloqueio local.
+* Bloqueio documental.
+* Bloqueio instrumental.
+* Bloqueio profissional.
+* Bloqueio ético ou jurídico.
+* Bloqueio de infraestrutura.
+* Bloqueio global.
+
+Uma pendência local não deverá interromper atividades independentes.
+
+Registre decisões humanas em uma fila separada, preferencialmente no HUMAN_ACTION_REQUIRED.md.
+
+Agrupe solicitações de autorização para evitar interrupções frequentes.
+
+Continue trabalhando nas demais atividades elegíveis enquanto aguarda decisões humanas.
+
+A classificação e as decisões humanas desta seção não reordenam nem removem as pendências já registradas neste documento ou na fila do HAES.
+
+### Fila separada de decisões humanas
+
+| Decisão humana pendente | Registro existente |
+| --- | --- |
+| Definir edições, direitos, equivalência digital e responsáveis dos instrumentos da primeira bateria | [Decisões humanas do HIRS Ultra](#decisões-humanas-do-hirs-ultra) |
+| Decidir sobre o envio de comunicações externas, que exige aprovação específica | [Minutas para revisão do proprietário](#minutas-para-revisão-do-proprietário) |
+| Decidir as ações operacionais da beta privada, a revisão profissional e as autorizações para dados reais | [Decisões operacionais da beta privada](#decisões-operacionais-da-beta-privada) |
+
+Registre nesta fila separada as novas decisões humanas, com a classificação do impedimento, entre as sete categorias acima, e agrupe as solicitações de autorização.

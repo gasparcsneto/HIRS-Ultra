@@ -57,7 +57,10 @@
    observado, SHA, causas, tentativas e links. Resultados ausentes, pendentes,
    cancelados, inacessíveis ou reprovados mantêm a entrega em verificação.
 5. Preserve asserções científicas e controles de segurança. Nunca ignore
-   checks, vaze credenciais ou faça merge automático na `main`. Ao encerrar a
+   checks ou vaze credenciais. Os merges automáticos na `main` continuam
+   após CI 100% verde, conforme decisão do proprietário de 2 de janeiro de
+   2027 registrada na [autorização permanente](#autorização-permanente-de-desenvolvimento).
+   Ao encerrar a
    sessão, o GitHub Actions continua registrando o resultado e notifica quem
    habilitou suas notificações. A correção de código exige uma sessão ativa.
 
@@ -101,3 +104,211 @@ a reserva de cada ação. Confirme o executor antes de anunciar
 continuidade fora da sessão. Mudanças nos próprios gates
 exigem validação humana em ambiente confiável.
 [Operação e limites do HAES](docs/haes.md)
+
+## Autorização permanente de desenvolvimento
+
+Autorização permanente concedida pelo proprietário, Gaspar da Silveira Neto, e registrada em 2 de janeiro de 2027. Este registro é declarativo e não altera controles críticos de segurança, critérios de aprovação, regras de consentimento, verificações obrigatórias da CI nem a lógica do supervisor determinístico do HAES.
+
+Na condição de proprietário do projeto HIRS Ultra, concedo autorização permanente para o desenvolvimento científico, matemático, tecnológico e operacional da plataforma, dentro das condições estabelecidas neste documento.
+
+### Autorização 1. Autonomia de desenvolvimento
+
+Autorizo os agentes a planejar, pesquisar, implementar, testar, revisar, corrigir, integrar e aprimorar autonomamente:
+
+* HIO e Human Identity Atlas.
+* HMAA.
+* DPE.
+* HPCL.
+* DCHIM.
+* HC3LM.
+* HIIE.
+* ASIE.
+* SKAE.
+* SIRE.
+* TPAE.
+* HAES e EFM, respeitando os controles críticos vigentes.
+* Protocolos autorais.
+* Experimentos cognitivos.
+* Indicadores científicos.
+* Modelos matemáticos.
+* Inteligência artificial.
+* Investigação longitudinal.
+* Integração multimétodo.
+* Interface e relatórios.
+* Segurança, desempenho e estabilidade.
+
+Não é necessária aprovação individual do proprietário para atividades rotineiras, reversíveis e compreendidas no escopo autorizado.
+
+### Autorização 2. Finalidade da plataforma
+
+A finalidade inicial do HIRS Ultra é constituir um laboratório pessoal, privado e experimental de investigação científica da identidade humana.
+
+A plataforma deverá distinguir:
+
+* Personal Research: autoinvestigação descritiva.
+* Experimental Research: investigação científica experimental.
+* Validated Psychometrics: avaliação psicométrica validada.
+
+Desenvolva as três modalidades paralelamente, com critérios independentes de elegibilidade e liberação.
+
+Não condicione o desenvolvimento das modalidades descritiva e experimental à liberação integral dos instrumentos psicométricos.
+
+### Autorização 3. Curadoria e licenciamento
+
+Autorizo a investigação autônoma de instrumentos científicos, direitos autorais, licenças, traduções, edições e evidências.
+
+Priorize:
+
+* Instrumentos em domínio público.
+* Instrumentos com licenças abertas.
+* Materiais de reprodução e adaptação autorizadas.
+* Protocolos científicos autorais.
+* Fontes científicas verificáveis.
+
+Utilize o IPIP como uma das prioridades documentais, considerando a declaração oficial de domínio público dos materiais originais.
+
+Investigue separadamente os direitos das traduções, a edição exata, a adequação científica e os requisitos profissionais.
+
+Autorizo a preparação de traduções preliminares próprias quando os direitos permitirem.
+
+Não considere a ausência de resposta de um autor como autorização.
+
+Não libere instrumentos que ainda não atendam aos critérios aplicáveis.
+
+### Autorização 4. TPAE e revisão profissional
+
+Autorizo o desenvolvimento integral da infraestrutura de tradução, adaptação transcultural, comparação semântica, retrotradução, rastreabilidade e preparação de dossiês.
+
+Execute autonomamente todas as etapas computacionais e documentais possíveis.
+
+Prepare materiais para futura revisão de psicólogos, psicometristas e especialistas.
+
+Pesquise universidades, pesquisadores, laboratórios e possibilidades de colaboração acadêmica gratuita.
+
+Prepare propostas de parceria e minutas de contato.
+
+Não envie comunicações externas sem aprovação específica.
+
+Não fabrique pareceres profissionais, assinaturas ou validações empíricas.
+
+### Autorização 5. Dados e investigação experimental
+
+Autorizo:
+
+* Geração de dados sintéticos.
+* Simulações computacionais.
+* Estudos de recuperação de parâmetros.
+* Análises de sensibilidade.
+* Investigação de vieses.
+* Calibração sintética.
+* Testes de hipóteses em ambientes simulados.
+* Preparação de estudos intraindividuais.
+* Preparação de protocolos de pesquisa.
+* Preparação de consentimento informado.
+* Preparação da infraestrutura de investigação pessoal privada.
+
+Não inicie coleta de dados pessoais reais sem autorização específica e atendimento dos requisitos aplicáveis.
+
+Não envie dados psicológicos pessoais a serviços externos.
+
+Não apresente resultados sintéticos como evidências empíricas reais.
+
+### Autorização 6. Desenvolvimento multiagente
+
+Autorizo a utilização de até quatro agentes simultâneos, incluindo o Strategic Review Agent, desde que a infraestrutura e os limites da assinatura permitam.
+
+Priorize:
+
+* Um agente de revisão estratégica.
+* Um executor científico.
+* Um executor tecnológico.
+* Um executor especializado adicional, ativado sob demanda.
+
+Utilize a quantidade mínima necessária para cada lote.
+
+Reduza automaticamente a concorrência quando houver desperdício de tokens, conflitos, retrabalho ou ausência de benefício mensurável.
+
+Preserve o HAES como supervisor determinístico.
+
+Utilize contexto seletivo, memória compartilhada, comunicação estruturada, reutilização de componentes e automação convencional.
+
+Não habilite despesas adicionais.
+
+### Autorização 7. Desenvolvimento acelerado
+
+Autorizo o agrupamento de implementações relacionadas em lotes maiores.
+
+Utilize testes direcionados durante a implementação e testes integrais nos checkpoints obrigatórios.
+
+Priorize paralelização segura, compilação incremental, cache, famílias parametrizadas, processamento em lote e reutilização de resultados verificáveis.
+
+Não reduza cobertura científica ou tecnológica.
+
+Não ignore falhas, verificações obrigatórias ou controles críticos.
+
+### Autorização 8. Gestão de dependências humanas
+
+Classifique os impedimentos em:
+
+* Bloqueio local.
+* Bloqueio documental.
+* Bloqueio instrumental.
+* Bloqueio profissional.
+* Bloqueio ético ou jurídico.
+* Bloqueio de infraestrutura.
+* Bloqueio global.
+
+Uma pendência local não deverá interromper atividades independentes.
+
+Registre decisões humanas em uma fila separada, preferencialmente no HUMAN_ACTION_REQUIRED.md.
+
+Agrupe solicitações de autorização para evitar interrupções frequentes.
+
+Continue trabalhando nas demais atividades elegíveis enquanto aguarda decisões humanas.
+
+### Autorização 9. Limites da autorização
+
+Esta autorização não substitui:
+
+* Licenças de terceiros.
+* Pareceres profissionais.
+* Aprovações éticas.
+* Validação psicométrica empírica.
+* Consentimento de participantes.
+* Requisitos legais e regulamentares.
+
+**Decisão do proprietário em 2 de janeiro de 2027, às 15:33 (UTC-3):** Gaspar da Silveira Neto decidiu que os merges automáticos na `main` continuam após CI 100% verde. Esta decisão prevalece sobre a linha "Não faça merge automático na main", da seção 9 do documento de autorização, e mantém a regra já vigente e a permissão salva do proprietário.
+
+Não altere unilateralmente controles críticos de segurança ou critérios de aprovação.
+
+Não contrate serviços pagos.
+
+Não publique dados pessoais ou materiais protegidos.
+
+### Autorização 10. Continuidade permanente
+
+Registre esta autorização no AGENTS.md, no plano diretor e na configuração de governança existente do HAES.
+
+Na mesma data e hora, o proprietário autorizou editar o `AGENTS.md` e a governança do HAES para registrar esta autorização, sem alterar controles críticos.
+
+O Strategic Review Agent deverá assumir o planejamento, a revisão, a priorização e a geração das próximas tarefas.
+
+Não solicite novos prompts para atividades já abrangidas por esta autorização.
+
+Não interrompa o desenvolvimento após a conclusão de lotes, versões candidatas ou entregas intermediárias.
+
+Continue até alcançar os objetivos científicos e tecnológicos vigentes, respeitando os limites autorizados.
+
+Interrompa somente diante de:
+
+* Impedimento global legítimo.
+* Risco crítico.
+* Limite real de infraestrutura ou recursos.
+* Decisão humana indispensável que impeça todas as demais atividades elegíveis.
+* Solicitação expressa do proprietário.
+
+Preserve a fila, os checkpoints, as candidatas privadas e as evidências verificáveis.
+
+Apresente relatórios consolidados e solicite participação humana somente quando realmente indispensável.
+
+A partir desta autorização, prossiga autonomamente com o desenvolvimento do HIRS Ultra, utilizando o máximo de capacidade científica e tecnológica disponível, com economia de recursos e sem depender de novas autorizações para tarefas rotineiras.

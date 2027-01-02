@@ -181,3 +181,116 @@ executor de desenvolvimento após o encerramento permanece
 sem comprovação. A fila e os recibos permitem retomar o
 trabalho quando houver novamente um executor autorizado.
 [Procedimento de retomada pelo proprietário](haes-retomada.md)
+
+## Autorização permanente de desenvolvimento
+
+Autorização permanente concedida pelo proprietário, Gaspar da Silveira Neto, e registrada em 2 de janeiro de 2027. Este registro é declarativo e não altera controles críticos de segurança, critérios de aprovação, regras de consentimento, verificações obrigatórias da CI nem a lógica do supervisor determinístico do HAES.
+
+O texto integral está registrado nos dois documentos seguintes: [Autorização permanente de desenvolvimento](../AGENTS.md#autorização-permanente-de-desenvolvimento) · [Plano diretor](plano-diretor.md#autorização-permanente-de-desenvolvimento).
+
+| Declaração de governança | Conteúdo autorizado |
+| --- | --- |
+| Escopo | Desenvolvimento científico, matemático, tecnológico e operacional autônomo de HIO e Human Identity Atlas, HMAA, DPE, HPCL, DCHIM, HC3LM, HIIE, ASIE, SKAE, SIRE, TPAE, HAES e EFM (respeitando os controles críticos vigentes), protocolos autorais, experimentos cognitivos, indicadores científicos, modelos matemáticos, inteligência artificial, investigação longitudinal, integração multimétodo, interface e relatórios, segurança, desempenho e estabilidade. Atividades rotineiras, reversíveis e compreendidas no escopo autorizado não exigem aprovação individual do proprietário. |
+| Finalidade e modalidades | Laboratório pessoal, privado e experimental de investigação científica da identidade humana, como finalidade inicial. Personal Research (autoinvestigação descritiva), Experimental Research (investigação científica experimental) e Validated Psychometrics (avaliação psicométrica validada) são desenvolvidas paralelamente, com critérios independentes de elegibilidade e liberação. O desenvolvimento das modalidades descritiva e experimental não fica condicionado à liberação integral dos instrumentos psicométricos. |
+| Curadoria e licenciamento | Investigação autônoma de instrumentos científicos, direitos autorais, licenças, traduções, edições e evidências. Prioridades: instrumentos em domínio público, instrumentos com licenças abertas, materiais de reprodução e adaptação autorizadas, protocolos científicos autorais e fontes científicas verificáveis. IPIP é uma das prioridades documentais, considerando a declaração oficial de domínio público dos materiais originais. Investigar separadamente direitos das traduções, edição exata, adequação científica e requisitos profissionais. Traduções preliminares próprias somente quando os direitos permitirem. Ausência de resposta de um autor não é autorização. Não liberar instrumentos que ainda não atendam aos critérios aplicáveis. |
+| TPAE | Desenvolvimento integral da infraestrutura de tradução, adaptação transcultural, comparação semântica, retrotradução, rastreabilidade e preparação de dossiês. Executar todas as etapas computacionais e documentais possíveis, preparar materiais para psicólogos, psicometristas e especialistas, pesquisar colaborações acadêmicas gratuitas e preparar propostas de parceria e minutas de contato. Não enviar comunicações externas sem aprovação específica. Não fabricar pareceres profissionais, assinaturas ou validações empíricas. |
+| Dados | Autorizados: dados sintéticos, simulações computacionais, estudos de recuperação de parâmetros, análises de sensibilidade, investigação de vieses, calibração sintética, testes de hipóteses em ambientes simulados, preparação de estudos intraindividuais, de protocolos de pesquisa, de consentimento informado e da infraestrutura de investigação pessoal privada. Não iniciar coleta de dados pessoais reais sem autorização específica e atendimento dos requisitos aplicáveis. Não enviar dados psicológicos pessoais a serviços externos. Não apresentar resultados sintéticos como evidências empíricas reais. |
+| Agentes | Até quatro agentes simultâneos, incluindo o Strategic Review Agent, desde que a infraestrutura e os limites da assinatura permitam, nas condições detalhadas abaixo. |
+| Desenvolvimento acelerado | Agrupar implementações relacionadas em lotes maiores; testes direcionados durante a implementação e testes integrais nos checkpoints obrigatórios; priorizar paralelização segura, compilação incremental, cache, famílias parametrizadas, processamento em lote e reutilização de resultados verificáveis. Não reduzir cobertura científica ou tecnológica. Não ignorar falhas, verificações obrigatórias ou controles críticos. |
+| Merge na `main` | Continuam os merges automáticos na `main` após CI 100% verde, por decisão do proprietário de 2 de janeiro de 2027, registrada abaixo. |
+
+**Decisão do proprietário em 2 de janeiro de 2027, às 15:33 (UTC-3):** Gaspar da Silveira Neto decidiu que os merges automáticos na `main` continuam após CI 100% verde. Esta decisão prevalece sobre a linha "Não faça merge automático na main", da seção 9 do documento de autorização, e mantém a regra já vigente e a permissão salva do proprietário.
+
+Na mesma data e hora, o proprietário autorizou editar o `AGENTS.md` e a governança do HAES para registrar esta autorização, sem alterar controles críticos.
+
+### Autorização 6. Desenvolvimento multiagente
+
+Autorizo a utilização de até quatro agentes simultâneos, incluindo o Strategic Review Agent, desde que a infraestrutura e os limites da assinatura permitam.
+
+Priorize:
+
+* Um agente de revisão estratégica.
+* Um executor científico.
+* Um executor tecnológico.
+* Um executor especializado adicional, ativado sob demanda.
+
+Utilize a quantidade mínima necessária para cada lote.
+
+Reduza automaticamente a concorrência quando houver desperdício de tokens, conflitos, retrabalho ou ausência de benefício mensurável.
+
+Preserve o HAES como supervisor determinístico.
+
+Utilize contexto seletivo, memória compartilhada, comunicação estruturada, reutilização de componentes e automação convencional.
+
+Não habilite despesas adicionais.
+
+### Autorização 8. Gestão de dependências humanas
+
+Classifique os impedimentos em:
+
+* Bloqueio local.
+* Bloqueio documental.
+* Bloqueio instrumental.
+* Bloqueio profissional.
+* Bloqueio ético ou jurídico.
+* Bloqueio de infraestrutura.
+* Bloqueio global.
+
+Uma pendência local não deverá interromper atividades independentes.
+
+Registre decisões humanas em uma fila separada, preferencialmente no HUMAN_ACTION_REQUIRED.md.
+
+Agrupe solicitações de autorização para evitar interrupções frequentes.
+
+Continue trabalhando nas demais atividades elegíveis enquanto aguarda decisões humanas.
+
+### Autorização 9. Limites da autorização
+
+Esta autorização não substitui:
+
+* Licenças de terceiros.
+* Pareceres profissionais.
+* Aprovações éticas.
+* Validação psicométrica empírica.
+* Consentimento de participantes.
+* Requisitos legais e regulamentares.
+
+**Decisão do proprietário em 2 de janeiro de 2027, às 15:33 (UTC-3):** Gaspar da Silveira Neto decidiu que os merges automáticos na `main` continuam após CI 100% verde. Esta decisão prevalece sobre a linha "Não faça merge automático na main", da seção 9 do documento de autorização, e mantém a regra já vigente e a permissão salva do proprietário.
+
+Não altere unilateralmente controles críticos de segurança ou critérios de aprovação.
+
+Não contrate serviços pagos.
+
+Não publique dados pessoais ou materiais protegidos.
+
+### Autorização 10. Continuidade permanente
+
+Registre esta autorização no AGENTS.md, no plano diretor e na configuração de governança existente do HAES.
+
+Na mesma data e hora, o proprietário autorizou editar o `AGENTS.md` e a governança do HAES para registrar esta autorização, sem alterar controles críticos.
+
+O Strategic Review Agent deverá assumir o planejamento, a revisão, a priorização e a geração das próximas tarefas.
+
+Não solicite novos prompts para atividades já abrangidas por esta autorização.
+
+Não interrompa o desenvolvimento após a conclusão de lotes, versões candidatas ou entregas intermediárias.
+
+Continue até alcançar os objetivos científicos e tecnológicos vigentes, respeitando os limites autorizados.
+
+Interrompa somente diante de:
+
+* Impedimento global legítimo.
+* Risco crítico.
+* Limite real de infraestrutura ou recursos.
+* Decisão humana indispensável que impeça todas as demais atividades elegíveis.
+* Solicitação expressa do proprietário.
+
+Preserve a fila, os checkpoints, as candidatas privadas e as evidências verificáveis.
+
+Apresente relatórios consolidados e solicite participação humana somente quando realmente indispensável.
+
+A partir desta autorização, prossiga autonomamente com o desenvolvimento do HIRS Ultra, utilizando o máximo de capacidade científica e tecnológica disponível, com economia de recursos e sem depender de novas autorizações para tarefas rotineiras.
+
+[Classificação e fila de decisões humanas](../HUMAN_ACTION_REQUIRED.md#classificação-dos-impedimentos-e-fila-de-decisões-humanas)
+
+Preserve a fila existente do HAES, sem reordenar ou remover entradas. Os perfis, limites, filas e regras de despacho implementados em `scripts/haes.py` e `scripts/haes_next_lot.py` permanecem inalterados.
