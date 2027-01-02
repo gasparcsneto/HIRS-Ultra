@@ -28,6 +28,17 @@ def reviewed_sheet_classes(folder):
     }
     # The second published revision names short auditory retention explicitly.
     declared = {("chc21-ga-um", 2): "capacidade_cognitiva"}
+    # Lote Accelerated 30: a edição 0.201.0 publicou a revisão 2 destes nós (proveniência
+    # adicional decidida pelo proprietário em 2027-01-02), com a mesma classe da ficha.
+    declared.update({
+        (identifier, 2): "agrupamento" for identifier in (
+            "nih-tbm-destreza", "nih-tbm-forca", "nih-tbm-equilibrio", "nih-tbm-locomocao",
+            "nih-tbm-resistencia", "mpq-bf-recorte-documentado",
+        )
+    })
+    declared.update({
+        (f"mpq-bf-{code}", 2): "faceta" for code in ("sp", "sr", "con", "sc", "ha", "abs", "ag")
+    })
     for sheet in sorted(folder.glob("hio-*.tsv")):
         if sheet.name in historical:
             continue

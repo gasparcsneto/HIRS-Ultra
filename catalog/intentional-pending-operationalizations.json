@@ -1,0 +1,18 @@
+{
+  "schema": "hirs-ultra.catalog.intentional-pending-operationalizations/v1",
+  "version": "1.0.0",
+  "decision_note": "decisão do proprietário",
+  "decided_by": "Gaspar da Silveira Neto (proprietário)",
+  "decided_on": "2027-01-02",
+  "decision_context": "Decisão registrada em 2027-01-02 às 00:51 (UTC-3): dos 6 indicadores sem o campo operationalization apontados pela auditoria de integridade, 4 foram preenchidos na edição 0.201.0 somente com o texto da própria definição; os 2 indicadores do ERQ ficam como pendência intencional até a revisão de edição e licença do ERQ.",
+  "entries": [
+    {
+      "indicator_id": "erq-episodio-reavaliacao",
+      "reason": "pendência intencional até a revisão de edição e licença do ERQ"
+    },
+    {
+      "indicator_id": "erq-episodio-supressao",
+      "reason": "pendência intencional até a revisão de edição e licença do ERQ"
+    }
+  ]
+}

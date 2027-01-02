@@ -29,7 +29,7 @@ from typing import Any
 from urllib.parse import unquote, urlparse
 
 SCHEMA = "hirs-ultra.analysis.scientific-reference-audit/v1"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 ABSTENTION_STATEMENT = (
     "Auditoria estritamente descritiva de formato, deduplicação lexical/normalizada e "
     "integridade referencial sobre metadados de referências científicas catalogadas. "
@@ -52,6 +52,12 @@ INTENTIONAL_SHARED_LOCATORS_FILE = "intentional-shared-locators.json"
 INTENTIONAL_SHARED_LOCATORS_SCHEMA = "hirs-ultra.catalog.intentional-shared-locators/v1"
 REVIEW_STATUS_INTENTIONAL = "compartilhamento intencional registrado"
 REVIEW_STATUS_UNREVIEWED = "não revisado"
+
+# Lista versionada de fontes sem referência registradas como contexto intencional (Lote Accelerated 30).
+INTENTIONAL_UNUSED_SOURCES_FILE = "intentional-unused-sources.json"
+INTENTIONAL_UNUSED_SOURCES_SCHEMA = "hirs-ultra.catalog.intentional-unused-sources/v1"
+UNUSED_STATUS_INTENTIONAL = "fonte de contexto intencional registrada"
+UNUSED_STATUS_UNREVIEWED = "não revisada"
 
 
 def _canonical_json_bytes(value: Any) -> bytes:
@@ -374,6 +380,84 @@ def audit_scientific_references(
         else:
             unreviewed_shared.append({**item, "review_status": REVIEW_STATUS_UNREVIEWED})
     unmatched_intentional = sorted(set(intentional_entries) - matched_intentional)
+
+    # 2c. Fontes sem referência registradas como contexto intencional (decisão humana versionada).
+    # Uma fonte sem referência só é "contexto intencional registrado" quando seu ID consta da lista.
+    # Uma fonte registrada que passe a ser citada deixa de ser sem referência e aparece em
+    # unmatched_entries, sem ser contada como intencional.
+    unused_path = catalog_dir / INTENTIONAL_UNUSED_SOURCES_FILE
+    unused_entries: dict[str, str] = {}
+    unused_decision: dict[str, Any] = {
+        "file": INTENTIONAL_UNUSED_SOURCES_FILE,
+        "present": unused_path.is_file(),
+        "schema": None,
+        "decision_note": None,
+        "decided_on": None,
+    }
+    if unused_path.is_file():
+        try:
+            unused_raw = _load_json(unused_path)
+        except (ValueError, OSError):
+            unused_raw = None
+            structural_errors.append(f"{INTENTIONAL_UNUSED_SOURCES_FILE}: JSON inválido.")
+        if unused_raw is not None:
+            if not isinstance(unused_raw, dict):
+                structural_errors.append(f"{INTENTIONAL_UNUSED_SOURCES_FILE}: esperado objeto JSON.")
+            else:
+                unused_decision["schema"] = unused_raw.get("schema")
+                unused_decision["decision_note"] = unused_raw.get("decision_note")
+                unused_decision["decided_on"] = unused_raw.get("decided_on")
+                if unused_raw.get("schema") != INTENTIONAL_UNUSED_SOURCES_SCHEMA:
+                    structural_errors.append(
+                        f"{INTENTIONAL_UNUSED_SOURCES_FILE}: esquema inesperado "
+                        f"(esperado '{INTENTIONAL_UNUSED_SOURCES_SCHEMA}')."
+                    )
+                if not _is_valid_iso_date(unused_raw.get("decided_on")):
+                    structural_errors.append(
+                        f"{INTENTIONAL_UNUSED_SOURCES_FILE}: decided_on inválido (esperado YYYY-MM-DD)."
+                    )
+                entries = unused_raw.get("entries")
+                if not isinstance(entries, list):
+                    structural_errors.append(f"{INTENTIONAL_UNUSED_SOURCES_FILE}: entries deve ser lista.")
+                else:
+                    for eidx, entry in enumerate(entries):
+                        if not isinstance(entry, dict):
+                            structural_errors.append(
+                                f"{INTENTIONAL_UNUSED_SOURCES_FILE} entries[{eidx}]: entrada não é objeto JSON."
+                            )
+                            continue
+                        sid = str(entry.get("source_id", "")).strip()
+                        reason = str(entry.get("reason", "")).strip()
+                        if not sid or not reason:
+                            structural_errors.append(
+                                f"{INTENTIONAL_UNUSED_SOURCES_FILE} entries[{eidx}]: exige source_id e reason."
+                            )
+                            continue
+                        if sid in unused_entries:
+                            structural_errors.append(
+                                f"{INTENTIONAL_UNUSED_SOURCES_FILE} entries[{eidx}]: fonte repetida '{sid}'."
+                            )
+                            continue
+                        unused_entries[sid] = reason
+
+    unused_with_status: list[dict[str, Any]] = []
+    intentional_unused: list[dict[str, Any]] = []
+    unreviewed_unused: list[dict[str, Any]] = []
+    for sid in unused_ontology_source_ids:
+        if sid in unused_entries:
+            item = {
+                "source_id": sid,
+                "review_status": UNUSED_STATUS_INTENTIONAL,
+                "reason": unused_entries[sid],
+                "decision_note": unused_decision["decision_note"],
+                "decided_on": unused_decision["decided_on"],
+            }
+            intentional_unused.append(item)
+        else:
+            item = {"source_id": sid, "review_status": UNUSED_STATUS_UNREVIEWED}
+            unreviewed_unused.append(item)
+        unused_with_status.append(item)
+    unmatched_unused = sorted(set(unused_entries) - set(unused_ontology_source_ids))
     shared_with_status = sorted(
         intentional_shared + unreviewed_shared,
         key=lambda item: (-item["count"], item["normalized_locator"]),
@@ -476,6 +560,8 @@ def audit_scientific_references(
             "ontology_unique_source_ids": len(onto_sources_by_id),
             "ontology_referenced_source_ids": len(referenced_in_ontology),
             "unused_ontology_source_ids_count": len(unused_ontology_source_ids),
+            "intentional_unused_ontology_source_ids_count": len(intentional_unused),
+            "unreviewed_unused_ontology_source_ids_count": len(unreviewed_unused),
             "duplicate_source_ids_across_files_count": len(duplicate_source_ids_across_files),
             "conflicting_source_ids_across_files_count": len(conflicting_source_ids_across_files),
             "cross_catalog_metadata_conflicts_count": len(cross_catalog_metadata_conflicts),
@@ -505,6 +591,16 @@ def audit_scientific_references(
             "duplicate_source_ids": sorted(set(duplicate_ontology_source_ids)),
             "unused_source_ids_count": len(unused_ontology_source_ids),
             "unused_source_ids_sample": unused_ontology_source_ids[:25],
+            "unused_sources_with_review_status": unused_with_status[:25],
+            "intentional_unused_source_ids_count": len(intentional_unused),
+            "intentional_unused_sources": intentional_unused,
+            "unreviewed_unused_source_ids_count": len(unreviewed_unused),
+            "unreviewed_unused_source_ids": unreviewed_unused,
+            "intentional_unused_sources_registry": {
+                **unused_decision,
+                "entries_count": len(unused_entries),
+                "unmatched_entries": unmatched_unused,
+            },
             "shared_normalized_locators_count": len(shared_normalized_locators),
             "shared_normalized_locators_sample": shared_with_status[:25],
             "intentional_shared_normalized_locators_count": len(intentional_shared),
@@ -594,6 +690,9 @@ def render_html_report(report: dict[str, Any]) -> str:
     <tr><td>Localizadores normalizados compartilhados (observação descritiva)</td><td>{s['shared_normalized_locators_count']}</td></tr>
     <tr><td>Compartilhamentos intencionais registrados</td><td>{s['intentional_shared_normalized_locators_count']}</td></tr>
     <tr><td>Compartilhamentos não revisados</td><td>{s['unreviewed_shared_normalized_locators_count']}</td></tr>
+    <tr><td>Fontes da ontologia sem referência</td><td>{s['unused_ontology_source_ids_count']}</td></tr>
+    <tr><td>Fontes sem referência registradas como contexto intencional</td><td>{s['intentional_unused_ontology_source_ids_count']}</td></tr>
+    <tr><td>Fontes sem referência não revisadas</td><td>{s['unreviewed_unused_ontology_source_ids_count']}</td></tr>
     <tr><td>Conflitos de metadados entre catálogos</td><td>{s['cross_catalog_metadata_conflicts_count']}</td></tr>
   </tbody>
 </table>
@@ -639,6 +738,8 @@ def main(argv: list[str] | None = None) -> int:
             f"localizadores_compartilhados={s['shared_normalized_locators_count']} | "
             f"intencionais_registrados={s['intentional_shared_normalized_locators_count']} | "
             f"nao_revisados={s['unreviewed_shared_normalized_locators_count']} | "
+            f"fontes_sem_referencia={s['unused_ontology_source_ids_count']} | "
+            f"sem_referencia_nao_revisadas={s['unreviewed_unused_ontology_source_ids_count']} | "
             f"sha256={report['audit_sha256']}"
         )
     return 0 if report["summary"]["structural_integrity_valid"] else 1

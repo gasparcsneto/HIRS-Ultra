@@ -25,3 +25,13 @@ O utilitário `scripts/audit_ontology_integrity.py` (esquema `hirs-ultra.analysi
 ```bash
 python3 scripts/audit_ontology_integrity.py --json --html-report /tmp/auditoria-ontologia.html
 ```
+
+## Pendências intencionais de operacionalização (Lote Accelerated 30)
+
+Em 2027-01-02, às 00:51 (UTC-3), o proprietário (Gaspar da Silveira Neto) decidiu preencher `operationalization` de `nih-lista-ordenada-total`, `nih-psmt-pares-adjacentes`, `nih-simbolo-digito-acertos` e `simon-contraste-latencia` somente com o texto da própria definição, mantendo o status `candidato`, e registrar `erq-episodio-reavaliacao` e `erq-episodio-supressao` como pendência intencional até a revisão de edição e licença do ERQ. Os 4 preenchimentos foram publicados como revisão 2 na edição 0.201.0 (detalhes em `docs/lote-accelerated-30.md`).
+
+A pendência fica em `catalog/intentional-pending-operationalizations.json` (esquema `hirs-ultra.catalog.intentional-pending-operationalizations/v1`), com a data, a nota "decisão do proprietário" e o motivo.
+
+A auditoria de integridade passou à versão `1.1.0`, mantendo o esquema `hirs-ultra.analysis.ontology-integrity-audit/v1`. Ela lê a lista em `catalog/` e separa `intentional_pending_operationalizations_count` / `intentional_pending_operationalizations` de `unreviewed_indicators_without_operationalization_count` / `unreviewed_indicators_without_operationalization`. `indicators_without_operationalization_count` continua sendo o total. Entradas cujo indicador já tem operacionalização aparecem em `intentional_pending_operationalizations_registry.unmatched_entries`. Lista ausente: todos contam como não revisados. Lista inválida: erro estrutural.
+
+Resultado após o Lote 30: 2 indicadores sem operacionalização, 2 pendências intencionais registradas e 0 não revisados.

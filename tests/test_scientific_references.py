@@ -111,6 +111,142 @@ class ScientificReferencesAuditTest(unittest.TestCase):
             self.assertNotIn("<script", html_text.lower())
 
 
+class IntentionalUnusedSourcesAndProvenanceTest(unittest.TestCase):
+    """Lote Accelerated 30: decisão do proprietário de 2027-01-02 sobre as 3 fontes sem referência."""
+
+    LINKS = {
+        "nih-pattern-comparison": ["nih-comparacao-correta-indicador", "nih-velocidade-comparacao-visual"],
+        "nih-toolbox-motor-domain-index-2026": [
+            "nih-tbm-destreza", "nih-tbm-equilibrio", "nih-tbm-forca", "nih-tbm-locomocao", "nih-tbm-resistencia"],
+        "patrick-curtin-tellegen-mpq-bf-2002": [
+            "mpq-bf-abs", "mpq-bf-ag", "mpq-bf-con", "mpq-bf-ha", "mpq-bf-recorte-documentado",
+            "mpq-bf-sc", "mpq-bf-sp", "mpq-bf-sr"],
+    }
+
+    @staticmethod
+    def _latest(ontology):
+        latest = {}
+        for node in ontology["nodes"]:
+            if node["id"] not in latest or node["version"] > latest[node["id"]]["version"]:
+                latest[node["id"]] = node
+        return latest
+
+    def test_three_sources_are_linked_as_additional_provenance_in_revision_two(self):
+        ontology = json.loads((ROOT / "catalog" / "ontology.json").read_text(encoding="utf-8"))
+        self.assertEqual(ontology["release"], "0.201.0")
+        latest = self._latest(ontology)
+        for sid, targets in self.LINKS.items():
+            citing = sorted(nid for nid, node in latest.items() if sid in node.get("source_ids", []))
+            self.assertEqual(citing, targets, sid)
+            for nid in targets:
+                node = latest[nid]
+                self.assertEqual(node["version"], 2, nid)
+                previous = [n for n in ontology["nodes"] if n["id"] == nid and n["version"] == 1]
+                self.assertEqual(len(previous), 1, nid)
+                self.assertEqual(node["source_ids"], previous[0]["source_ids"] + [sid], nid)
+                for key in ("label", "definition", "kind", "status", "language"):
+                    self.assertEqual(node.get(key), previous[0].get(key), f"{nid}: {key}")
+
+    def test_revision_batch_reissues_relations_for_revised_nodes(self):
+        catalog = ROOT / "catalog"
+        batch = json.loads((catalog / "ontology-owner-decisions-provenance-batch.json").read_text(encoding="utf-8"))
+        self.assertEqual((batch["base_release"], batch["release"]), ("0.200.0", "0.201.0"))
+        self.assertEqual(len(batch["nodes"]), 19)
+        self.assertTrue(all(node["version"] == 2 for node in batch["nodes"]))
+        revised = {node["id"] for node in batch["nodes"]}
+        ontology = json.loads((catalog / "ontology.json").read_text(encoding="utf-8"))
+        history = ontology["relations"][:-len(batch["relations"])]
+        old_touching = [r for r in history if r["from"]["id"] in revised or r["to"]["id"] in revised]
+        self.assertEqual(len(batch["relations"]), len(old_touching))
+        for old, new in zip(old_touching, batch["relations"]):
+            for end in ("from", "to"):
+                expected = 2 if old[end]["id"] in revised else old[end]["version"]
+                self.assertEqual(new[end], {"id": old[end]["id"], "version": expected})
+            self.assertEqual(new["predicate"], old["predicate"])
+            self.assertEqual(new["source_ids"], old["source_ids"])
+
+    def test_unused_sources_registry_is_empty_and_records_owner_decision(self):
+        registry = json.loads((ROOT / "catalog" / mod.INTENTIONAL_UNUSED_SOURCES_FILE).read_text(encoding="utf-8"))
+        self.assertEqual(registry["schema"], mod.INTENTIONAL_UNUSED_SOURCES_SCHEMA)
+        self.assertEqual(registry["decision_note"], "decisão do proprietário")
+        self.assertEqual(registry["decided_on"], "2027-01-02")
+        self.assertEqual(registry["entries"], [])
+
+    def test_real_catalog_has_zero_unused_and_zero_unreviewed_sources(self):
+        report = mod.audit_scientific_references(ROOT / "catalog")
+        s = report["summary"]
+        self.assertEqual(s["unused_ontology_source_ids_count"], 0)
+        self.assertEqual(s["intentional_unused_ontology_source_ids_count"], 0)
+        self.assertEqual(s["unreviewed_unused_ontology_source_ids_count"], 0)
+        self.assertEqual(report["ontology_sources_audit"]["intentional_unused_sources_registry"]["unmatched_entries"], [])
+        self.assertEqual(report["version"], "1.2.0")
+
+    def _catalog_with_unused(self, tmp, registry=None):
+        cat = Path(tmp)
+        (cat / "sources").mkdir()
+        (cat / "sources" / "a.json").write_text("[]", encoding="utf-8")
+        (cat / "ontology.json").write_text(json.dumps({
+            "sources": [
+                {"id": "sint-usada", "citation": "Fonte sintética usada.", "locator": "https://example.org/a", "accessed_on": "2026-12-30"},
+                {"id": "sint-contexto", "citation": "Fonte sintética de contexto.", "locator": "https://example.org/b", "accessed_on": "2026-12-30"},
+                {"id": "sint-sem-revisao", "citation": "Fonte sintética sem revisão.", "locator": "https://example.org/c", "accessed_on": "2026-12-30"},
+            ],
+            "nodes": [{"id": "n1", "version": 1, "source_ids": ["sint-usada"]}],
+            "relations": [],
+        }), encoding="utf-8")
+        (cat / "registry.json").write_text(json.dumps({"instruments": []}), encoding="utf-8")
+        (cat / "reading.json").write_text("[]", encoding="utf-8")
+        (cat / "sire.json").write_text(json.dumps({"dossiers": []}), encoding="utf-8")
+        if registry is not None:
+            (cat / mod.INTENTIONAL_UNUSED_SOURCES_FILE).write_text(
+                registry if isinstance(registry, str) else json.dumps(registry), encoding="utf-8")
+        return cat
+
+    @staticmethod
+    def _registry(source_ids):
+        return {
+            "schema": mod.INTENTIONAL_UNUSED_SOURCES_SCHEMA,
+            "version": "1.0.0",
+            "decision_note": "decisão do proprietário",
+            "decided_on": "2027-01-02",
+            "entries": [{"source_id": sid, "reason": "fonte de contexto intencional"} for sid in source_ids],
+        }
+
+    def test_unused_sources_are_split_into_intentional_and_unreviewed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            audit = mod.audit_scientific_references(self._catalog_with_unused(tmp))["ontology_sources_audit"]
+            self.assertEqual(audit["unused_source_ids_sample"], ["sint-contexto", "sint-sem-revisao"])
+            self.assertEqual([i["source_id"] for i in audit["unreviewed_unused_source_ids"]],
+                             ["sint-contexto", "sint-sem-revisao"])
+            self.assertFalse(audit["intentional_unused_sources_registry"]["present"])
+        with tempfile.TemporaryDirectory() as tmp:
+            report = mod.audit_scientific_references(
+                self._catalog_with_unused(tmp, self._registry(["sint-contexto", "sint-usada"])))
+            audit = report["ontology_sources_audit"]
+            self.assertTrue(report["summary"]["structural_integrity_valid"], report["structural_errors"])
+            self.assertEqual(audit["intentional_unused_sources"], [{
+                "source_id": "sint-contexto",
+                "review_status": mod.UNUSED_STATUS_INTENTIONAL,
+                "reason": "fonte de contexto intencional",
+                "decision_note": "decisão do proprietário",
+                "decided_on": "2027-01-02",
+            }])
+            self.assertEqual([i["source_id"] for i in audit["unreviewed_unused_source_ids"]], ["sint-sem-revisao"])
+            self.assertEqual(report["summary"]["unreviewed_unused_ontology_source_ids_count"], 1)
+            self.assertEqual(audit["intentional_unused_sources_registry"]["unmatched_entries"], ["sint-usada"])
+
+    def test_invalid_unused_sources_registry_is_reported_as_structural_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = mod.audit_scientific_references(self._catalog_with_unused(tmp, "{inválido"))
+            self.assertFalse(report["summary"]["structural_integrity_valid"])
+            self.assertEqual(report["summary"]["unreviewed_unused_ontology_source_ids_count"], 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = self._registry(["sint-contexto"])
+            bad["schema"] = "outro/v9"
+            report = mod.audit_scientific_references(self._catalog_with_unused(tmp, bad))
+            self.assertFalse(report["summary"]["structural_integrity_valid"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -165,7 +301,7 @@ class IntentionalSharedLocatorsAndMergeTest(unittest.TestCase):
                             for i in audit["intentional_shared_normalized_locators"]))
         self.assertEqual(audit["intentional_shared_locators_registry"]["unmatched_entries"], [])
         self.assertEqual(report["schema"], "hirs-ultra.analysis.scientific-reference-audit/v1")
-        self.assertEqual(report["version"], "1.1.0")
+        self.assertEqual(report["version"], "1.2.0")
         self.assertTrue(verifier.verify_catalog_audit(report)["catalog_audit_valid"])
 
     def _synthetic_catalog(self, tmp, extra_sources=(), registry=None):

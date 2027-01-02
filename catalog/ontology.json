@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "release": "0.200.0",
+  "release": "0.201.0",
   "nodes": [
     {
       "id": "macro-01",
@@ -56664,6 +56664,254 @@
         "ocde-piaac-c2-2021-problema"
       ],
       "operationalization": "Localizar os canais disponíveis antes da escolha e conferir origem pelos emissores, registros ou referências explícitas. Agrupar cópias conhecidas e manter origens desconhecidas distintas de origens próprias documentadas."
+    },
+    {
+      "id": "nih-velocidade-comparacao-visual",
+      "version": 2,
+      "kind": "construto",
+      "label": "Velocidade de comparação visual",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Rapidez para indicar se dois estímulos apresentados correspondem ou são diferentes.",
+      "source_ids": [
+        "nih-toolbox-cognition",
+        "nih-pattern-comparison"
+      ]
+    },
+    {
+      "id": "nih-comparacao-correta-indicador",
+      "version": 2,
+      "kind": "indicador",
+      "label": "Comparações visuais corretas no tempo da tarefa",
+      "language": "pt-BR",
+      "status": "candidato",
+      "definition": "Número de julgamentos de igualdade ou diferença corretos na janela cronometrada da comparação de padrões.",
+      "source_ids": [
+        "nih-toolbox-v2-scores",
+        "nih-pattern-comparison"
+      ],
+      "operationalization": "Contagem de comparações corretas em 85 segundos de resposta na edição iPad descrita no manual v1.7."
+    },
+    {
+      "id": "nih-tbm-destreza",
+      "kind": "subdominio",
+      "label": "Destreza no domínio motor NIH Toolbox",
+      "definition": "Agrupamento motor centrado no manejo preciso de objetos e condições das ações manuais.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "nih-toolbox-motor-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbm-forca",
+      "kind": "subdominio",
+      "label": "Força no domínio motor NIH Toolbox",
+      "definition": "Agrupamento de funções motoras relacionadas à produção de força. A classificação científica não depende da aplicação de uma forma instrumental.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "nih-toolbox-motor-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbm-equilibrio",
+      "kind": "subdominio",
+      "label": "Equilíbrio no domínio motor NIH Toolbox",
+      "definition": "Agrupamento centrado na estabilidade postural nas condições em que foi observada.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "nih-toolbox-motor-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbm-locomocao",
+      "kind": "subdominio",
+      "label": "Locomoção no domínio motor NIH Toolbox",
+      "definition": "Agrupamento de processos de deslocamento corporal em condições especificadas.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "nih-toolbox-motor-domain-index-2026"
+      ]
+    },
+    {
+      "id": "nih-tbm-resistencia",
+      "kind": "subdominio",
+      "label": "Resistência no domínio motor NIH Toolbox",
+      "definition": "Agrupamento relativo à manutenção de atividade motora sob duração e condições descritas.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "nih-toolbox-motor-domain-index-2026"
+      ]
+    },
+    {
+      "id": "mpq-bf-recorte-documentado",
+      "kind": "subdominio",
+      "label": "Facetas documentadas da forma breve do MPQ",
+      "definition": "Agrupamento editorial de sete facetas da forma breve identificadas nos métodos do Estudo 1 de White et al. A organização do Atlas não representa um fator do instrumento.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-sp",
+      "kind": "faceta",
+      "label": "Potência social no MPQ-BF",
+      "definition": "Disposição relacionada a iniciar ou orientar a ação em situações sociais. No estudo foi empregada como medida de agência.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-sr",
+      "kind": "faceta",
+      "label": "Reatividade ao estresse no MPQ-BF",
+      "definition": "Disposição relacionada à reação diante de incerteza, avaliação desfavorável ou retorno negativo. Preserva o recorte usado no estudo da forma breve.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-con",
+      "kind": "faceta",
+      "label": "Controle planejado da conduta no MPQ-BF",
+      "definition": "Disposição relacionada a organizar a ação previamente, em contraste com conduzi-la de modo espontâneo.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-sc",
+      "kind": "faceta",
+      "label": "Proximidade social no MPQ-BF",
+      "definition": "Disposição relacionada à afiliação e ao envolvimento com outras pessoas. O estudo separa esse referente da iniciativa social.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-ha",
+      "kind": "faceta",
+      "label": "Evitação de situações temidas no MPQ-BF",
+      "definition": "Disposição relacionada ao receio e à reserva diante de possíveis consequências temidas. O estudo distingue o referente da reatividade ao estresse.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-abs",
+      "kind": "faceta",
+      "label": "Absorção experiencial no MPQ-BF",
+      "definition": "Disposição relacionada ao envolvimento intenso com a experiência emocional ou mental em curso. O estudo distingue esse referente de flexibilidade comportamental.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "mpq-bf-ag",
+      "kind": "faceta",
+      "label": "Agressão interpessoal no MPQ-BF",
+      "definition": "Disposição proposta relacionada a hostilidade e intenção de causar dano. A interpretação requer distinguir ações, declarações e atribuições.",
+      "version": 2,
+      "language": "pt-BR",
+      "status": "candidato",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "patrick-curtin-tellegen-mpq-bf-2002"
+      ]
+    },
+    {
+      "id": "nih-lista-ordenada-total",
+      "version": 2,
+      "kind": "indicador",
+      "label": "Total de itens recordados e ordenados",
+      "language": "pt-BR",
+      "definition": "Soma de itens recordados na posição correta nas duas condições da edição publicada de List Sorting. Unidade: itens; conservar condição, lista e tentativa.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-list-sorting-acertos-fonte"
+      ],
+      "operationalization": "Soma de itens recordados na posição correta nas duas condições da edição publicada de List Sorting. Unidade: itens; conservar condição, lista e tentativa."
+    },
+    {
+      "id": "nih-psmt-pares-adjacentes",
+      "version": 2,
+      "kind": "indicador",
+      "label": "Pares adjacentes em ordem correta",
+      "language": "pt-BR",
+      "definition": "Contagem de pares apresentados consecutivamente que aparecem adjacentes e na mesma ordem na reconstrução. Unidade: pares por tentativa; registrar a extensão da sequência.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-psmt-pares-fonte"
+      ],
+      "operationalization": "Contagem de pares apresentados consecutivamente que aparecem adjacentes e na mesma ordem na reconstrução. Unidade: pares por tentativa; registrar a extensão da sequência."
+    },
+    {
+      "id": "nih-simbolo-digito-acertos",
+      "version": 2,
+      "kind": "indicador",
+      "label": "Associações orais símbolo–dígito corretas",
+      "language": "pt-BR",
+      "definition": "Contagem de respostas orais corretas em 120 segundos na edição do manual 1.23. Registrar edição, duração e condições de aplicação.",
+      "status": "candidato",
+      "source_ids": [
+        "nih-simbolo-digito-regras-fonte"
+      ],
+      "operationalization": "Contagem de respostas orais corretas em 120 segundos na edição do manual 1.23. Registrar edição, duração e condições de aplicação."
+    },
+    {
+      "id": "simon-contraste-latencia",
+      "version": 2,
+      "kind": "indicador",
+      "label": "Diferença de latência por compatibilidade espacial",
+      "language": "pt-BR",
+      "definition": "Diferença, em milissegundos, entre os tempos médios das tentativas incompatíveis e compatíveis conforme o protocolo. Registrar modalidade, condição, erros e tempos esgotados separadamente.",
+      "status": "candidato",
+      "source_ids": [
+        "psytoolkit-simon-saidas"
+      ],
+      "operationalization": "Diferença, em milissegundos, entre os tempos médios das tentativas incompatíveis e compatíveis conforme o protocolo. Registrar modalidade, condição, erros e tempos esgotados separadamente."
     }
   ],
   "relations": [
@@ -125233,6 +125481,545 @@
       "predicate": "operacionaliza",
       "source_ids": [
         "ocde-piaac-c2-2021-problema"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-velocidade-comparacao-visual",
+        "version": 2
+      },
+      "to": {
+        "id": "nih-processamento-rapido",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-cognition"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-comparacao-correta-indicador",
+        "version": 2
+      },
+      "to": {
+        "id": "nih-velocidade-comparacao-visual",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-v2-scores"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-lista-ordenada-total",
+        "version": 2
+      },
+      "to": {
+        "id": "nih-ordenacao-listas",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-list-sorting-acertos-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-psmt-pares-adjacentes",
+        "version": 2
+      },
+      "to": {
+        "id": "nih-memoria-sequencia-figuras",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-psmt-pares-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-simbolo-digito-acertos",
+        "version": 2
+      },
+      "to": {
+        "id": "nih-velocidade-associacao-simbolo-digito",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-simbolo-digito-regras-fonte"
+      ]
+    },
+    {
+      "from": {
+        "id": "simon-contraste-latencia",
+        "version": 2
+      },
+      "to": {
+        "id": "rdoc-inibicao-resposta",
+        "version": 1
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "psytoolkit-simon-saidas"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-destreza",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-destreza",
+        "version": 2
+      },
+      "to": {
+        "id": "cif-d440",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-forca",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-forca",
+        "version": 2
+      },
+      "to": {
+        "id": "cif-b730",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "oms-cif-checklist-2003"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-equilibrio",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-37",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-locomocao",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-42",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-locomocao",
+        "version": 2
+      },
+      "to": {
+        "id": "cif-d450",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013",
+        "oms-cif-lista-2-1a"
+      ]
+    },
+    {
+      "from": {
+        "id": "nih-tbm-resistencia",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-42",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-objeto-usual-manuseado-e-ajustes-observados",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-destreza",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-carga-usual-e-apoio-na-acao-registrada",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-forca",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-apoio-usado-e-condicoes-posturais-na-ocasiao",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-equilibrio",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-deslocamento-fonte-do-trajeto-e-pausas",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-locomocao",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs127-continuidade-e-interrupcao-em-atividade-habitual",
+        "version": 1
+      },
+      "to": {
+        "id": "nih-tbm-resistencia",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "nih-toolbox-motor-development-2013"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "to": {
+        "id": "macro-01",
+        "version": 1
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sp",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sp",
+        "version": 2
+      },
+      "to": {
+        "id": "bfas-assertividade",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "ipip-bfas"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sr",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sr",
+        "version": 2
+      },
+      "to": {
+        "id": "tci-r-ha2",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "gutierrez-zotes-tci-r-2015"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-con",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sc",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-sc",
+        "version": 2
+      },
+      "to": {
+        "id": "rdoc20-vinculo-afiliativo",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "nimh-rdoc-definitions"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-ha",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-ha",
+        "version": 2
+      },
+      "to": {
+        "id": "tci-dano",
+        "version": 1
+      },
+      "predicate": "sobrepoe",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023",
+        "tci-cloninger-1993"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-abs",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "mpq-bf-ag",
+        "version": 2
+      },
+      "to": {
+        "id": "mpq-bf-recorte-documentado",
+        "version": 2
+      },
+      "predicate": "parte_de",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-proposta-de-coordenacao-em-acordo",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-sp",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-relato-de-reacao-a-avaliacao-incerta",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-sr",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-ordem-anotada-e-ordem-usada",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-con",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-manter-contato-depois-de-tarefa",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-sc",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-caminho-evitado-por-consequencia-prevista",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-ha",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-imersao-relatada-com-elemento-concreto",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-abs",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
+      ]
+    },
+    {
+      "from": {
+        "id": "hirs148-hostilidade-declarada-ou-atribuida-em-cena",
+        "version": 1
+      },
+      "to": {
+        "id": "mpq-bf-ag",
+        "version": 2
+      },
+      "predicate": "operacionaliza",
+      "source_ids": [
+        "white-et-al-mpq-bf-2023"
       ]
     }
   ],
